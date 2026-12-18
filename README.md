@@ -50,6 +50,13 @@ và mở http://localhost:5173.
 **macOS với Command Line Tools mới (SDK 27):** nếu `cargo build` báo `ld: tapi error: malformed file ... unknown architecture arm64e.x1-macos`,
 trình liên kết chưa đọc được SDK 27. Chỉ định SDK cũ hơn: `export SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk`.
 
+## Quy trình đặc tả (OpenSpec)
+
+Thay đổi lớn đi qua OpenSpec: đề xuất trong `openspec/changes/`, bản nền trong `openspec/specs/`, quy ước ở
+`openspec/config.yaml`. Skill cho trợ lý AI không commit; sau khi clone chạy
+`openspec init --tools agents,claude --scope project` để sinh lại `.agents/skills/` và `.claude/skills/`
+(`/openspec-propose`, `/openspec-apply-change`, `/openspec-archive-change`…).
+
 ## Kiểm thử
 
 ```bash
