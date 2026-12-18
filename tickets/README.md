@@ -85,3 +85,16 @@ Lập ngày 18/12/2026 từ `docs/product-brief.md`. Phần **Xong khi** và **T
 | T12 | Xếp mức bậc thang 8 câu; lên mức khi trung bình ≥ 90%, xuống khi 2 bài liên tiếp < 70% | Cần nhiều bài hơn ở mỗi mức |
 | T13 | Ôn câu sai sau 1, 3, 7 ngày (trên máy học sinh) | |
 | T14 | Tự luyện không tài khoản, tiến độ trên máy; vào lớp phải tick phụ huynh đồng ý | Xác minh phụ huynh, rút lại đồng ý, xoá dữ liệu theo yêu cầu, đồng bộ tiến độ |
+
+## Lộ trình 6 tuần (xem `docs/roadmap.md`)
+
+| Ticket | Việc | Ai làm | Ước lượng | Phụ thuộc | Change OpenSpec | Trạng thái |
+|---|---|---|---|---|---|---|
+| T22 | Đợt 0: đặc tả nền OpenSpec, tách api.rs, test API với Postgres | Agent | 1 ngày | — | `add-baseline-specs` | Chưa làm |
+| T23 | Đợt A: chấm trả lời ngắn bằng Gemini theo từng ý, gợi ý từng bước, giải thích phương án sai | Agent | 4–5 ngày | T22 | `add-ai-grading` | Chưa làm |
+| T24 | Đợt A5: bộ đo chất lượng chấm (≥ 80 bài làm có điểm giáo viên) | Cả hai | 2 ngày | — | `add-ai-grading` | Chưa làm |
+| T25 | Đợt B: dây chuyền soạn nội dung, 60 bài/300 câu, hiệu chỉnh độ khó, đề thi thử | Cả hai | 2–3 tuần (song song) | T02, T23 | `add-content-pipeline` | Chưa làm |
+| T26 | Đợt C: màn đọc mới, tô cụm từ, thử lại có gợi ý, nhiệm vụ hằng ngày, chạy khi mất mạng | Agent | 1,5 tuần | T23 | `redesign-student-practice` | Chưa làm |
+| T27 | Đợt D: đăng nhập Google cho giáo viên, nhập văn bản riêng, bảng điểm hữu ích | Agent | 1 tuần | T22 | `add-teacher-accounts-import` | Chưa làm |
+| T28 | Đợt E: triển khai (Pages + Azure + Neon), lớp mẫu, kịch bản demo | Cả hai | 2 ngày | T23–T27 | `deploy-demo` | Chưa làm |
+| T29 | Đợt F: phụ huynh đồng ý đủ luật, đo lường ẩn danh, đề trước/sau, thử nghiệm 20 học sinh | Cả hai | 3 tuần | T28, T14 | `prepare-pilot` | Chưa làm |
