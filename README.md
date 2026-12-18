@@ -61,6 +61,8 @@ Thay đổi lớn đi qua OpenSpec: đề xuất trong `openspec/changes/`, bả
 
 ```bash
 cd server && cargo test              # tách câu, độ khó, chấm theo rubric, bất biến của gateway
+# test API với Postgres thật (mỗi test tạo cơ sở dữ liệu tạm):
+READCLUE_TEST_DATABASE_URL=postgres://readclue:change-me@127.0.0.1:5433/readclue cargo test --test api
 cd server && cargo run --bin seed -- ../content/seed --check   # kiểm ngữ liệu: giấy phép, đáp án, neo căn cứ
 cd web && npm test                   # xếp mức, lên/xuống cấp, ôn 1-3-7 ngày, kỹ năng × thể loại
 ```

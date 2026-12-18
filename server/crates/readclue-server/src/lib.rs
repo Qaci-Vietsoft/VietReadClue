@@ -8,7 +8,7 @@ pub mod content;
 pub mod grading;
 pub mod text;
 
-mod api;
+mod routes;
 mod error;
 
 use std::sync::Arc;
@@ -52,5 +52,5 @@ pub fn gateway_from_env() -> anyhow::Result<Option<Arc<Gateway>>> {
 }
 
 pub fn router(state: AppState) -> Router {
-    api::routes().with_state(state)
+    routes::routes().with_state(state)
 }

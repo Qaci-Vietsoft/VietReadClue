@@ -1,0 +1,214 @@
+//! Các đường API. Kiểu dữ liệu và hàm dùng chung nằm ở đây; mỗi nhóm đường một module con:
+//! `practice` (luyện tập ẩn danh, xếp mức), `classroom` (học sinh trong lớp, giáo viên),
+//! `review` (duyệt kho câu hỏi).
+
+mod classroom;
+mod practice;
+mod review;
+
+use classroom::*;
+use practice::*;
+use review::*;
+
+use std::collections::BTreeMap;
+
+use axum::extract::{Path, Query, State};
+use axum::http::HeaderMap;
+use axum::routing::{get, patch, post};
+use axum::{Json, Router};
+use chrono::{DateTime, Utc};
+use llm_gateway::Task;
+use pii_shield::ShieldSession;
+use rand::Rng;
+use serde::{Deserialize, Serialize};
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+use sqlx::FromRow;
+use uuid::Uuid;
+
+use crate::grading::{self, RubricPoint, PASS};
+use crate::text::{split_sentences, Anchor, Sentence};
+use crate::{ApiError, AppState};
+
+type ApiResult<T> = Result<Json<T>, ApiError>;
+
+pub fn routes() -> Router<AppState> {
+    Router::new()
+        .route("/api/health", get(health))
+        .route("/api/passages", get(list_passages))
+        .route("/api/passages/:id", get(get_passage))
+        .route("/api/passages/:id/grade", post(grade))
+        .route("/api/placement/items", get(placement_items))
+        .route("/api/questions/:id/check", post(check_choice))
+        .route("/api/join", post(join_class))
+        .route("/api/me", get(me))
+        .route("/api/classes", post(create_class))
+        .route("/api/teacher/class", get(teacher_class))
+        .route("/api/teacher/assignments", post(create_assignment))
+        .route("/api/teacher/gradebook", get(gradebook))
+        .route("/api/teacher/submissions/:id", get(submission_detail))
+        .route("/api/review/questions", get(review_questions))
+        .route("/api/review/questions/:id", patch(update_question))
+        .route("/api/review/passages/:id/draft-questions", post(draft_questions))
+}
+
+// ---------- Kiểu dữ liệu ----------
+
+#[derive(Debug, FromRow)]
+struct PassageRow {
+    id: Uuid,
+    slug: String,
+    title: String,
+    author: Option<String>,
+    source: Option<String>,
+    license: String,
+    genre: String,
+    grade: i16,
+    level: i16,
+    body: String,
+}
+
+impl PassageRow {
+    fn sentences(&self) -> Vec<Sentence> {
+        split_sentences(&self.body, self.genre == "tho")
+    }
+}
+
+const PASSAGE_COLS: &str = "id, slug, title, author, source, license, genre, grade, level, body";
+
+#[derive(Debug, FromRow, Clone)]
+struct QuestionRow {
+    id: Uuid,
+    passage_id: Uuid,
+    position: i32,
+    kind: String,
+    skill: String,
+    prompt: String,
+    choices: Option<Value>,
+    answer_index: Option<i32>,
+    rubric: Option<Value>,
+    evidence: Value,
+    explanation: Option<String>,
+    status: String,
+    origin: String,
+}
+
+const QUESTION_COLS: &str = "id, passage_id, position, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin";
+
+impl QuestionRow {
+    fn rubric(&self) -> Vec<RubricPoint> {
+        self.rubric.clone().and_then(|r| serde_json::from_value(r).ok()).unwrap_or_default()
+    }
+    /// Số thứ tự câu căn cứ, đã neo lại theo trích dẫn với văn bản hiện tại.
+    fn evidence_indices(&self, sentences: &[Sentence]) -> Vec<usize> {
+        let anchors: Vec<Anchor> = serde_json::from_value(self.evidence.clone()).unwrap_or_default();
+        anchors.iter().filter_map(|a| crate::text::reanchor(sentences, a)).collect()
+    }
+    /// Dạng gửi cho học sinh: không có đáp án, rubric hay căn cứ.
+    fn public(&self) -> Value {
+        json!({ "id": self.id, "kind": self.kind, "skill": self.skill, "prompt": self.prompt, "choices": self.choices })
+    }
+}
+
+#[derive(Serialize)]
+struct PassageSummary {
+    id: Uuid,
+    slug: String,
+    title: String,
+    author: Option<String>,
+    genre: String,
+    grade: i16,
+    level: i16,
+    license: String,
+    question_count: i64,
+}
+
+// ---------- Luyện tập ----------
+
+async fn health(State(state): State<AppState>) -> Json<Value> {
+    Json(json!({ "ok": true, "model": state.gateway.is_some() }))
+}
+
+async fn load_passage(state: &AppState, id: Uuid) -> Result<PassageRow, ApiError> {
+    sqlx::query_as::<_, PassageRow>(&format!("SELECT {PASSAGE_COLS} FROM passages WHERE id = $1"))
+        .bind(id)
+        .fetch_optional(&state.pool)
+        .await?
+        .ok_or_else(|| ApiError::not_found("Không tìm thấy văn bản."))
+}
+
+async fn approved_questions(state: &AppState, passage: Uuid) -> Result<Vec<QuestionRow>, ApiError> {
+    Ok(sqlx::query_as::<_, QuestionRow>(&format!(
+        "SELECT {QUESTION_COLS} FROM questions WHERE passage_id = $1 AND status = 'approved' ORDER BY position"
+    ))
+    .bind(passage)
+    .fetch_all(&state.pool)
+    .await?)
+}
+
+fn passage_json(p: &PassageRow) -> Value {
+    json!({
+        "id": p.id, "slug": p.slug, "title": p.title, "author": p.author, "source": p.source,
+        "license": p.license, "genre": p.genre, "grade": p.grade, "level": p.level,
+        "sentences": p.sentences(),
+    })
+}
+
+
+// ---------- Lớp học: mã truy cập ----------
+
+fn hash_token(token: &str) -> String {
+    hex::encode(Sha256::digest(token.trim().as_bytes()))
+}
+
+fn new_token() -> String {
+    let bytes: [u8; 24] = rand::thread_rng().gen();
+    hex::encode(bytes)
+}
+
+/// Mã lớp 6 ký tự, bỏ các ký tự dễ nhầm (0/O, 1/I/L).
+fn new_class_code() -> String {
+    const ALPHABET: &[u8] = b"ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    let mut rng = rand::thread_rng();
+    (0..6).map(|_| ALPHABET[rng.gen_range(0..ALPHABET.len())] as char).collect()
+}
+
+#[derive(FromRow)]
+struct Member {
+    id: Uuid,
+    class_id: Uuid,
+    nickname: String,
+}
+
+async fn member_by_token(state: &AppState, token: &str) -> Result<Member, ApiError> {
+    sqlx::query_as::<_, Member>("SELECT id, class_id, nickname FROM class_members WHERE token_hash = $1")
+        .bind(hash_token(token))
+        .fetch_optional(&state.pool)
+        .await?
+        .ok_or_else(ApiError::unauthorized)
+}
+
+async fn teacher_class_id(state: &AppState, headers: &HeaderMap) -> Result<Uuid, ApiError> {
+    let key = headers.get("x-teacher-key").and_then(|v| v.to_str().ok()).ok_or_else(ApiError::unauthorized)?;
+    sqlx::query_scalar("SELECT id FROM classes WHERE teacher_key_hash = $1")
+        .bind(hash_token(key))
+        .fetch_optional(&state.pool)
+        .await?
+        .ok_or_else(ApiError::unauthorized)
+}
+
+/// Quyền duyệt kho câu hỏi dùng chung: tách khỏi khoá lớp, vì ai cũng tự tạo được lớp.
+/// Khoá đặt bằng `READCLUE_REVIEWER_KEY`; chưa đặt thì không ai duyệt được.
+fn require_reviewer(headers: &HeaderMap) -> Result<String, ApiError> {
+    let expected = std::env::var("READCLUE_REVIEWER_KEY").unwrap_or_default();
+    let given = headers.get("x-reviewer-key").and_then(|v| v.to_str().ok()).unwrap_or_default();
+    if expected.trim().len() < 12 {
+        return Err(ApiError(axum::http::StatusCode::FORBIDDEN, "Máy chủ chưa bật quyền duyệt câu hỏi (READCLUE_REVIEWER_KEY).".into()));
+    }
+    // So sánh băm để thời gian so sánh không phụ thuộc nội dung khoá.
+    if hash_token(given) != hash_token(&expected) {
+        return Err(ApiError::unauthorized());
+    }
+    Ok(format!("reviewer:{}", &hash_token(given)[..8]))
+}
+
