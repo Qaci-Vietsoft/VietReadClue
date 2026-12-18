@@ -1,0 +1,67 @@
+# Ticket ReadClue
+
+Mỗi việc là một tệp `Txx-*.md` trong thư mục này. Bảng dưới là nơi xem nhanh đã làm tới đâu.
+
+**Cách dùng**
+- Bắt đầu một ticket: sửa **Trạng thái** thành `Đang làm`, điền **Người nhận / PR** ở cả tệp ticket và bảng dưới.
+- Xong: tick các mục **Xong khi**, đổi trạng thái thành `Xong`, ghi PR đã merge.
+- **Ai làm**: `Agent` = việc giao cho agent AI; `Người` = cần thành viên nhóm; `Cả hai` = chia phần trong ticket.
+- Chỉ ghi `Xong` khi đã thử trên giao diện thật, không chỉ test xanh.
+
+Lập ngày 18/12/2026 từ `docs/product-brief.md`. Phần **Xong khi** và **Tệp liên quan** của từng ticket sẽ điền khi nhận việc.
+
+## Phase 0: nền móng và quyết định
+
+| Ticket | Việc | Ai làm | Ước lượng | Phụ thuộc | Trạng thái | Người nhận / PR |
+|---|---|---|---|---|---|---|
+| [T01](T01-dung-khung-repo-may-chu-axum-postgresql-web-react-vite.md) | Dựng khung repo: máy chủ axum + PostgreSQL + web React/Vite + CI | Agent | 1–2 ngày | — | Chưa làm | |
+| [T02](T02-lap-danh-sach-nguon-ngu-lieu-duoc-phep-dung-ban-quyen.md) | Lập danh sách nguồn ngữ liệu được phép dùng (bản quyền) | Người | 1 ngày | — | Chưa làm | |
+
+## Phase 1: nội dung và dữ liệu (P0)
+
+| Ticket | Việc | Ai làm | Ước lượng | Phụ thuộc | Trạng thái | Người nhận / PR |
+|---|---|---|---|---|---|---|
+| [T03](T03-kho-ngu-lieu-luoc-do-du-lieu-va-nap-120-bai-4-the-loai.md) | Kho ngữ liệu: lược đồ dữ liệu và nạp ~120 bài (4 thể loại × lớp 6–9) | Cả hai | 2–3 ngày | T01, T02 | Chưa làm | |
+| [T04](T04-do-kho-van-ban-am-tiet-do-dai-cau-tu-hiem-va-hieu-chinh.md) | Độ khó văn bản (âm tiết, độ dài câu, từ hiếm) và hiệu chỉnh theo ViMMRC 2.0 | Agent | 2 ngày | T03 | Chưa làm | |
+| [T05](T05-soan-cau-hoi-bang-mo-hinh-lon-theo-khung-3-muc-va-bo-do.md) | Soạn câu hỏi bằng mô hình lớn theo khung 3 mức và bộ đo chất lượng | Cả hai | 2–3 ngày | T03 | Chưa làm | |
+| [T06](T06-giao-vien-duyet-sua-cau-hoi-ai-soan-truoc-khi-vao-kho.md) | Giáo viên duyệt, sửa câu hỏi AI soạn trước khi vào kho | Agent | 1,5 ngày | T05 | Chưa làm | |
+| [T14](T14-thu-khong-tai-khoan-luu-may-dang-nhap-co-cha-me-dong-y.md) | Thử không tài khoản (lưu máy); đăng nhập có cha mẹ đồng ý mới đồng bộ | Cả hai | 2–3 ngày | T01 | Chưa làm | |
+
+## Phase 2: luyện tập (P0)
+
+| Ticket | Việc | Ai làm | Ước lượng | Phụ thuộc | Trạng thái | Người nhận / PR |
+|---|---|---|---|---|---|---|
+| [T07](T07-bai-luyen-kieu-de-thi-4-5-cau-trac-nghiem-khoi-dong-tra.md) | Bài luyện kiểu đề thi: 4–5 câu, trắc nghiệm khởi động + trả lời ngắn | Agent | 2 ngày | T03, T06 | Chưa làm | |
+| [T08](T08-smart-highlight-to-cau-can-cu-va-hien-doan-can-cu-dung.md) | Smart Highlight: tô câu căn cứ và hiện đoạn căn cứ đúng khi sai | Agent | 2–3 ngày | T07 | Chưa làm | |
+| [T09](T09-cham-tra-loi-ngan-theo-rubric-phan-hoi-goi-mo-qua-llm-g.md) | Chấm trả lời ngắn theo rubric, phản hồi gợi mở (qua llm-gateway + pii-shield) | Agent | 2–3 ngày | T05, T07 | Chưa làm | |
+| [T12](T12-bai-xep-muc-8-cau-len-xuong-cap-theo-nguong.md) | Bài xếp mức 8 câu, lên/xuống cấp theo ngưỡng | Agent | 2 ngày | T07 | Chưa làm | |
+| [T13](T13-on-cau-sai-quay-lai-sau-1-3-7-ngay.md) | Ôn câu sai: quay lại sau 1, 3, 7 ngày | Agent | 1 ngày | T07 | Chưa làm | |
+
+## Phase 3: lớp học (P0)
+
+| Ticket | Việc | Ai làm | Ước lượng | Phụ thuộc | Trạng thái | Người nhận / PR |
+|---|---|---|---|---|---|---|
+| [T10](T10-lop-hoc-tao-lop-ma-lop-giao-bai-tu-kho.md) | Lớp học: tạo lớp, mã lớp, giao bài từ kho | Agent | 2–3 ngày | T07 | Chưa làm | |
+| [T11](T11-bang-diem-lop-theo-ky-nang-the-loai-xem-tra-loi-va-can.md) | Bảng điểm lớp theo kỹ năng × thể loại; xem trả lời và căn cứ đã tô | Agent | 2 ngày | T08, T09, T10 | Chưa làm | |
+
+## Phase 4: kiểm chứng P0
+
+| Ticket | Việc | Ai làm | Ước lượng | Phụ thuộc | Trạng thái | Người nhận / PR |
+|---|---|---|---|---|---|---|
+| [T15](T15-thu-nghiem-p0-20-hoc-sinh-2-tuan-do-quay-lai-ngay-7-ti.md) | Thử nghiệm P0: 20 học sinh, 2 tuần, đo quay lại ngày 7, tỉ lệ duyệt, điểm trước/sau | Người | 2 tuần | T08–T14 | Chưa làm | |
+
+## Phase 5: P1, sau khi có người dùng thật
+
+| Ticket | Việc | Ai làm | Ước lượng | Phụ thuộc | Trạng thái | Người nhận / PR |
+|---|---|---|---|---|---|---|
+| [T16](T16-p1-smart-import-ai-quiz-generator-van-ban-pdf-anh-sau.md) | P1: Smart Import + AI Quiz Generator (văn bản, PDF; ảnh sau) | Agent | — | T15 | Chưa làm | |
+| [T17](T17-p1-phan-tich-hoc-tap-cho-hoc-sinh-va-phu-huynh.md) | P1: Phân tích học tập cho học sinh và phụ huynh | Agent | — | T15 | Chưa làm | |
+| [T18](T18-p1-giao-vien-mo-rong-nhap-de-kieu-azota-han-nop-nhac-ba.md) | P1: Giáo viên mở rộng (nhập đề kiểu Azota, hạn nộp, nhắc bài, xuất bảng điểm) | Agent | — | T15 | Chưa làm | |
+| [T19](T19-p1-tro-choi-hoa-nhe-chuoi-ngay-muc-tieu-tuan.md) | P1: Trò chơi hoá nhẹ (chuỗi ngày, mục tiêu tuần) | Agent | — | T15 | Chưa làm | |
+
+## Phase 6: P2, khi hạ tầng sẵn
+
+| Ticket | Việc | Ai làm | Ước lượng | Phụ thuộc | Trạng thái | Người nhận / PR |
+|---|---|---|---|---|---|---|
+| [T20](T20-p2-ai-chay-tren-may-v-eco-local-ai-mo-hinh-nho-tren-die.md) | P2: AI chạy trên máy (V-Eco Local AI, mô hình nhỏ trên điện thoại) | Cả hai | — | T15 | Chưa làm | |
+| [T21](T21-p2-ocr-anh-kho-cham-phan-viet-doc-to-van-ban.md) | P2: OCR ảnh khó, chấm phần Viết, đọc to văn bản | Cả hai | — | T15 | Chưa làm | |
