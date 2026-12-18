@@ -1,0 +1,31 @@
+schema: spec-driven
+
+context: |
+  Viết mọi artifact OpenSpec bằng tiếng Việt. Giữ nguyên tiếng Anh các từ khóa định dạng mà
+  schema yêu cầu: SHALL, MUST, WHEN, THEN, GIVEN, và tiêu đề "#### Scenario:".
+
+  Nguồn chuẩn là docs/product-brief.md (đã chốt 18/12/2026) và bảng tickets/README.md.
+  Mức ưu tiên P0, P1, P2 trong brief quyết định thứ tự làm. Mỗi capability ghi "**Mức:**"
+  (P0, P1 hoặc P2) ngay dưới "## Purpose" và ghi ticket Txx tương ứng.
+
+  Bản nền nằm ở openspec/specs/, chia hai cấp <nhóm>/<capability>. Năm nhóm: content (kho
+  ngữ liệu, độ khó, câu hỏi, duyệt), practice (bài luyện, tô căn cứ, chấm), adaptive (xếp mức,
+  lên/xuống cấp, ôn tập, tiến độ), classroom (lớp, giao bài, bảng điểm), platform (quyền riêng
+  tư, gateway mô hình, triển khai).
+
+  Lưu ý khi chạy openspec archive: lệnh này ghi capability vào openspec/specs/<tên>/ một cấp, nên
+  sau mỗi lần archive phải chuyển thư mục mới sinh vào đúng nhóm.
+
+  Việc mới mở một change nhỏ trong openspec/changes/, đặt tên theo kiểu động từ đứng đầu
+  (add-..., fix-...), rồi lưu trữ khi xong.
+
+  Ràng buộc xuyên suốt, phải phản ánh trong scenario ở những capability liên quan:
+  - Người dùng là học sinh 11–15 tuổi: tự luyện không cần tài khoản, tiến độ lưu trên máy; dữ
+    liệu chỉ lên máy chủ khi vào lớp và có phụ huynh đồng ý (Luật BVDLCN 91/2025, NĐ 356/2025).
+  - Đề thi thật là tự luận ngắn theo 3 mức nhận biết, thông hiểu, vận dụng; không thiết kế chỉ
+    cho trắc nghiệm.
+  - AI gợi mở, không làm hộ: không trả đáp án mẫu cho câu trả lời ngắn.
+  - Câu hỏi do AI soạn chỉ đến học sinh sau khi giáo viên duyệt.
+  - Ngữ liệu chỉ gồm văn bản hết bảo hộ, nhóm tự viết hoặc được phép dùng; repo là công khai.
+  - So khớp tiếng Việt phải đúng cả khi học sinh gõ không dấu.
+  - Mọi văn bản gửi cho LLM phải đi qua PII Shield (crate llm-gateway).

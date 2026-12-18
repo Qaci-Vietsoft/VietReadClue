@@ -20,6 +20,9 @@ src-tauri/gen/
 *.pem
 *.key
 .claude/settings.local.json
+# Skill của trợ lý AI: sinh lại bằng `openspec init --tools agents,claude --scope project`
+.claude/
+.agents/
 
 # Ngữ liệu chưa kiểm bản quyền: không đưa lên repo công khai
 corpus/private/
