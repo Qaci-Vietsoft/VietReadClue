@@ -1,0 +1,132 @@
+{
+  "slug": "chiec-ao-len",
+  "title": "Chiếc áo len xanh rêu",
+  "author": "Nhóm ReadClue",
+  "source": "Truyện ngắn do nhóm ReadClue viết",
+  "license": "original",
+  "license_note": "Nhóm ReadClue tự viết.",
+  "genre": "truyen",
+  "grade": 8,
+  "body": "Mùa đông năm ấy, Lan được mẹ đan cho một chiếc áo len màu xanh rêu. Áo ấm, nhưng Lan thấy nó quê mùa quá, chẳng giống chiếc áo khoác in hình mà mấy bạn trong lớp mới mua.\nSáng nào ra khỏi nhà, Lan cũng mặc áo len, nhưng vừa đến đầu ngõ là cởi ra nhét vào cặp. Cô bé chịu lạnh suốt buổi học, hai bàn tay tím tái.\nMột tối, Lan thấy mẹ ngồi bên bóng đèn, cặm cụi gỡ một chiếc áo len cũ. Lan hỏi mẹ làm gì. Mẹ cười: “Mẹ gỡ ra đan cho con đôi găng tay. Len này mẹ giữ từ hồi còn con gái đấy.”\nLan nhìn những sợi len xanh rêu cuộn tròn trong rổ, cùng màu với chiếc áo nằm trong cặp mình. Cô bé chợt hiểu chiếc áo ấy được đan từ đâu. Mẹ đã gỡ áo của mẹ, để mùa đông này mẹ chỉ còn chiếc áo bông mỏng.\nLan không nói gì. Cô bé lấy chiếc áo len trong cặp ra, gấp lại thật phẳng.\nSáng hôm sau, gió mùa về, trời rét căm căm. Lan mặc áo len đi suốt từ nhà đến trường. Lần đầu tiên, cô bé thấy màu xanh rêu đẹp đến thế.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Vì sao lúc đầu Lan cởi áo len ra khi đi học?",
+      "choices": [
+        "Vì áo bị rách",
+        "Vì thấy áo quê mùa, không giống áo của các bạn",
+        "Vì trời nóng",
+        "Vì mẹ dặn như vậy"
+      ],
+      "answer_index": 1,
+      "evidence": [
+        "Lan thấy nó quê mùa quá"
+      ],
+      "explanation": "Đoạn đầu: Lan thấy áo “quê mùa quá”, không giống áo khoác của các bạn."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Truyện được kể theo ngôi thứ mấy?",
+      "choices": [
+        "Ngôi thứ hai",
+        "Ngôi thứ ba",
+        "Ngôi thứ nhất",
+        "Nhiều ngôi đan xen"
+      ],
+      "answer_index": 1,
+      "evidence": [
+        "Lan được mẹ đan cho"
+      ],
+      "explanation": "Người kể gọi nhân vật là “Lan”, “cô bé”, không xưng “tôi”: ngôi thứ ba."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Chi tiết những sợi len “cùng màu với chiếc áo” giúp Lan nhận ra điều gì?",
+      "choices": [
+        "Mẹ vừa mua len mới",
+        "Mẹ không thích màu xanh",
+        "Áo của Lan được đan từ len áo cũ của mẹ",
+        "Mẹ định bán chiếc áo"
+      ],
+      "answer_index": 2,
+      "evidence": [
+        "cùng màu với chiếc áo nằm trong cặp mình",
+        "Mẹ đã gỡ áo của mẹ"
+      ],
+      "explanation": "Lan hiểu mẹ đã gỡ áo của mình để đan áo cho con."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hành động “gấp lại thật phẳng” chiếc áo cho thấy Lan đã thay đổi như thế nào?",
+      "rubric": [
+        {
+          "y": "Trân trọng chiếc áo và tình mẹ",
+          "tu_khoa": [
+            "trân trọng",
+            "quý",
+            "nâng niu",
+            "biết ơn",
+            "yêu quý",
+            "trân quý"
+          ],
+          "goi_y": "Trước đó Lan đối xử với chiếc áo thế nào? Bây giờ thì sao?"
+        },
+        {
+          "y": "Hiểu ra, hối hận",
+          "tu_khoa": [
+            "hối hận",
+            "ân hận",
+            "hiểu ra",
+            "nhận ra",
+            "thấm thía",
+            "xấu hổ",
+            "day dứt"
+          ],
+          "goi_y": "Lan “không nói gì” sau khi biết sự thật: em đoán cô bé đang cảm thấy gì?"
+        }
+      ],
+      "evidence": [
+        "gấp lại thật phẳng"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Câu cuối “Lần đầu tiên, cô bé thấy màu xanh rêu đẹp đến thế” gửi gắm thông điệp gì? Viết 5–7 dòng.",
+      "rubric": [
+        {
+          "y": "Giá trị của đồ vật nằm ở tình cảm, không ở vẻ ngoài",
+          "tu_khoa": [
+            "tình cảm",
+            "tấm lòng",
+            "giá trị",
+            "vẻ bề ngoài",
+            "bề ngoài",
+            "hình thức",
+            "ý nghĩa"
+          ],
+          "goi_y": "Chiếc áo không đổi màu. Vậy điều gì đã thay đổi khiến Lan thấy nó đẹp?"
+        },
+        {
+          "y": "Tình mẹ, lòng biết ơn",
+          "tu_khoa": [
+            "tình mẹ",
+            "hi sinh",
+            "hy sinh",
+            "biết ơn",
+            "yêu thương",
+            "tình yêu của mẹ"
+          ],
+          "goi_y": "Mẹ đã làm gì để có chiếc áo? Điều đó nhắc em về ai trong gia đình mình?"
+        }
+      ],
+      "evidence": [
+        "Lần đầu tiên, cô bé thấy màu xanh rêu đẹp đến thế"
+      ]
+    }
+  ]
+}

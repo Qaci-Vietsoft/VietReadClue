@@ -1,0 +1,132 @@
+{
+  "slug": "that-bai-la-nguoi-thay",
+  "title": "Thất bại là người thầy",
+  "author": "Nhóm ReadClue",
+  "source": "Bài nghị luận do nhóm ReadClue viết",
+  "license": "original",
+  "license_note": "Nhóm ReadClue tự viết.",
+  "genre": "nghi_luan",
+  "grade": 9,
+  "body": "Không ai thích thất bại. Một bài kiểm tra điểm thấp, một trận đấu thua, một lần nói trước lớp bị vấp: những lúc ấy, ta chỉ muốn quên đi cho nhanh. Thế nhưng, nếu biết nhìn lại, thất bại có thể là người thầy nghiêm khắc mà tận tâm nhất.\nThất bại chỉ ra chính xác chỗ ta còn yếu. Khi làm đúng, ta ít khi hỏi vì sao mình đúng. Khi làm sai, ta buộc phải dừng lại, xem lại từng bước, và nhờ thế hiểu bài sâu hơn. Nhiều nhà khoa học đã thử hàng trăm lần mới thành công; mỗi lần hỏng là một cách làm sai được loại bỏ.\nThất bại còn rèn cho ta sức bền. Người chưa từng vấp ngã dễ gục ngay lần đầu gặp khó. Người đã đứng dậy nhiều lần thì biết rằng nỗi buồn rồi sẽ qua, và việc cần làm là bắt tay vào sửa.\nTuy nhiên, thất bại chỉ trở thành người thầy khi ta chịu học. Nếu đổ lỗi cho đề khó, cho người khác, hay cho may rủi, ta sẽ lặp lại đúng sai lầm cũ. Cũng không nên vì sợ thất bại mà không dám thử điều mới.\nThất bại không đáng sợ. Đáng sợ là thất bại mà không rút ra được điều gì. Lần tới khi vấp ngã, hãy tự hỏi: mình đã học được gì?",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Câu nào nêu luận điểm chính của văn bản?",
+      "choices": [
+        "Thất bại có thể là người thầy nghiêm khắc mà tận tâm nhất.",
+        "Người chưa từng vấp ngã dễ gục ngay lần đầu gặp khó.",
+        "Cũng không nên vì sợ thất bại mà không dám thử điều mới.",
+        "Không ai thích thất bại."
+      ],
+      "answer_index": 0,
+      "evidence": [
+        "người thầy nghiêm khắc mà tận tâm nhất"
+      ],
+      "explanation": "Luận điểm được nêu ở cuối đoạn mở đầu, các đoạn sau đều làm rõ nó."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Dẫn chứng về các nhà khoa học được dùng để làm rõ ý nào?",
+      "choices": [
+        "Nhà khoa học rất thông minh",
+        "Không nên thử điều mới",
+        "Thất bại làm con người buồn",
+        "Thất bại chỉ ra chỗ sai và giúp loại bỏ cách làm sai"
+      ],
+      "answer_index": 3,
+      "evidence": [
+        "Nhiều nhà khoa học đã thử hàng trăm lần"
+      ],
+      "explanation": "Dẫn chứng nằm trong đoạn “Thất bại chỉ ra chính xác chỗ ta còn yếu”."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Đoạn bắt đầu bằng “Tuy nhiên” có tác dụng gì?",
+      "choices": [
+        "Phủ nhận toàn bộ ý trước",
+        "Kể chuyện minh họa",
+        "Nêu điều kiện để thất bại có ích, tránh hiểu phiến diện",
+        "Kết thúc văn bản"
+      ],
+      "answer_index": 2,
+      "evidence": [
+        "thất bại chỉ trở thành người thầy khi ta chịu học"
+      ],
+      "explanation": "Tác giả bổ sung: thất bại chỉ có ích khi ta chịu học, không đổ lỗi."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Theo tác giả, thất bại có ích cho người học ở những điểm nào? Nêu hai ý.",
+      "rubric": [
+        {
+          "y": "Chỉ ra chỗ yếu, giúp hiểu sâu",
+          "tu_khoa": [
+            "chỗ yếu",
+            "điểm yếu",
+            "chỗ sai",
+            "hiểu bài sâu",
+            "hiểu sâu",
+            "xem lại",
+            "nhận ra lỗi",
+            "biết mình sai"
+          ],
+          "goi_y": "Đọc đoạn thứ hai: khi làm sai, ta buộc phải làm gì?"
+        },
+        {
+          "y": "Rèn sức bền",
+          "tu_khoa": [
+            "sức bền",
+            "kiên trì",
+            "bền bỉ",
+            "đứng dậy",
+            "không gục ngã",
+            "vượt khó",
+            "ý chí"
+          ],
+          "goi_y": "Đoạn thứ ba so sánh người chưa từng vấp ngã với người đã đứng dậy nhiều lần. Họ khác nhau ở điểm nào?"
+        }
+      ],
+      "evidence": [
+        "Thất bại chỉ ra chính xác chỗ ta còn yếu",
+        "Thất bại còn rèn cho ta sức bền"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Kể ngắn một lần em thất bại và điều em học được từ lần đó (5–7 dòng).",
+      "rubric": [
+        {
+          "y": "Kể một trải nghiệm cụ thể",
+          "tu_khoa": [
+            "lần",
+            "hôm",
+            "khi em",
+            "em đã",
+            "năm"
+          ],
+          "goi_y": "Hãy nói rõ chuyện gì đã xảy ra, vào lúc nào."
+        },
+        {
+          "y": "Rút ra bài học",
+          "tu_khoa": [
+            "học được",
+            "bài học",
+            "rút ra",
+            "hiểu rằng",
+            "nhận ra",
+            "từ đó"
+          ],
+          "goi_y": "Câu cuối của em nên trả lời: mình đã học được gì?"
+        }
+      ],
+      "evidence": [
+        "mình đã học được gì"
+      ]
+    }
+  ]
+}

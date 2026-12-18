@@ -1,0 +1,44 @@
+use std::net::SocketAddr;
+
+use anyhow::Context;
+use axum::http::{header, HeaderValue, Method};
+use readclue_server::{gateway_from_env, router, AppState};
+use sqlx::postgres::PgPoolOptions;
+use tower_http::cors::CorsLayer;
+use tower_http::services::{ServeDir, ServeFile};
+use tracing_subscriber::EnvFilter;
+
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+    dotenvy::dotenv().ok();
+    tracing_subscriber::fmt().with_env_filter(EnvFilter::try_from_default_env().unwrap_or_else(|_| "info".into())).init();
+
+    let url = std::env::var("DATABASE_URL").context("thiếu DATABASE_URL (xem server/.env.example)")?;
+    let pool = PgPoolOptions::new().max_connections(10).connect(&url).await.context("không kết nối được PostgreSQL")?;
+    sqlx::migrate!("../../migrations").run(&pool).await.context("chạy migration")?;
+
+    let gateway = gateway_from_env()?;
+    if gateway.is_none() {
+        tracing::info!("chưa cấu hình mô hình: trả lời ngắn chấm theo từ khoá rubric");
+    }
+    let mut app = router(AppState::new(pool, gateway));
+
+    if let Ok(dir) = std::env::var("READCLUE_WEB_DIR") {
+        if !dir.trim().is_empty() {
+            let index = format!("{dir}/index.html");
+            app = app.fallback_service(ServeDir::new(&dir).fallback(ServeFile::new(index)));
+        }
+    }
+    // Chỉ cho phép trang web chạy bằng Vite ở máy cá nhân gọi chéo nguồn.
+    let cors = CorsLayer::new()
+        .allow_origin(HeaderValue::from_static("http://localhost:5173"))
+        .allow_methods([Method::GET, Method::POST, Method::PATCH])
+        .allow_headers([header::CONTENT_TYPE, "x-teacher-key".parse()?, "x-member-token".parse()?, "x-reviewer-key".parse()?]);
+    app = app.layer(cors);
+
+    let addr: SocketAddr = std::env::var("READCLUE_ADDR").unwrap_or_else(|_| "127.0.0.1:8090".into()).parse()?;
+    tracing::info!(%addr, "ReadClue đang chạy");
+    let listener = tokio::net::TcpListener::bind(addr).await?;
+    axum::serve(listener, app).with_graceful_shutdown(async { let _ = tokio::signal::ctrl_c().await; }).await?;
+    Ok(())
+}

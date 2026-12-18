@@ -1,0 +1,130 @@
+{
+  "slug": "banh-troi-nuoc",
+  "title": "Bánh trôi nước",
+  "author": "Hồ Xuân Hương",
+  "source": "Thơ Nôm Hồ Xuân Hương",
+  "license": "public-domain",
+  "license_note": "Tác giả mất đầu thế kỷ XIX, tác phẩm đã hết thời hạn bảo hộ. Có trong SGK cũ: chỉ dùng để chạy thử, không phải ngữ liệu ngoài SGK.",
+  "genre": "tho",
+  "grade": 7,
+  "body": "Thân em vừa trắng lại vừa tròn,\nBảy nổi ba chìm với nước non.\nRắn nát mặc dầu tay kẻ nặn,\nMà em vẫn giữ tấm lòng son.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ được viết theo thể thơ nào?",
+      "choices": [
+        "Thất ngôn bát cú",
+        "Thơ tự do",
+        "Lục bát",
+        "Thất ngôn tứ tuyệt"
+      ],
+      "answer_index": 3,
+      "evidence": [
+        "Thân em vừa trắng lại vừa tròn"
+      ],
+      "explanation": "Bốn câu, mỗi câu bảy chữ: thất ngôn tứ tuyệt."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Ở nghĩa thứ nhất, bài thơ tả sự vật nào?",
+      "choices": [
+        "Vầng trăng",
+        "Viên ngọc trai",
+        "Chiếc bánh trôi nước",
+        "Bông hoa sen"
+      ],
+      "answer_index": 2,
+      "evidence": [
+        "Thân em vừa trắng lại vừa tròn"
+      ],
+      "explanation": "Trắng, tròn, lúc nổi lúc chìm khi luộc, có nhân đỏ bên trong: chiếc bánh trôi."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Thành ngữ “bảy nổi ba chìm” gợi điều gì về số phận người phụ nữ xưa?",
+      "choices": [
+        "Được mọi người che chở",
+        "Giàu sang, sung sướng",
+        "Thích đi đây đi đó",
+        "Long đong, lênh đênh, không tự quyết được"
+      ],
+      "answer_index": 3,
+      "evidence": [
+        "Bảy nổi ba chìm với nước non"
+      ],
+      "explanation": "“Bảy nổi ba chìm” chỉ cuộc đời nhiều trôi nổi, vất vả."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hình ảnh “tấm lòng son” nói lên phẩm chất gì của người phụ nữ?",
+      "rubric": [
+        {
+          "y": "Thủy chung, son sắt, giữ phẩm giá",
+          "tu_khoa": [
+            "thủy chung",
+            "chung thủy",
+            "son sắt",
+            "sắt son",
+            "phẩm chất",
+            "phẩm giá",
+            "trong sạch",
+            "kiên định",
+            "không thay đổi"
+          ],
+          "goi_y": "Dù bị “rắn nát” thế nào, người phụ nữ vẫn giữ điều gì không đổi?"
+        },
+        {
+          "y": "Trong hoàn cảnh bị người khác định đoạt",
+          "tu_khoa": [
+            "hoàn cảnh",
+            "số phận",
+            "kẻ nặn",
+            "phụ thuộc",
+            "người khác",
+            "rắn nát",
+            "không tự quyết"
+          ],
+          "goi_y": "Câu thơ thứ ba cho thấy số phận người phụ nữ do ai định đoạt?"
+        }
+      ],
+      "evidence": [
+        "Mà em vẫn giữ tấm lòng son",
+        "Rắn nát mặc dầu tay kẻ nặn"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Bài thơ có hai lớp nghĩa. Em hiểu hai lớp nghĩa ấy thế nào? Viết 3–5 câu.",
+      "rubric": [
+        {
+          "y": "Nghĩa tả chiếc bánh trôi",
+          "tu_khoa": [
+            "bánh trôi",
+            "chiếc bánh",
+            "làm bánh",
+            "luộc bánh"
+          ],
+          "goi_y": "Ở nghĩa thứ nhất, các chi tiết “trắng”, “tròn”, “nổi chìm” tả món ăn nào?"
+        },
+        {
+          "y": "Nghĩa nói về người phụ nữ",
+          "tu_khoa": [
+            "người phụ nữ",
+            "phụ nữ",
+            "thân phận",
+            "người con gái"
+          ],
+          "goi_y": "Cách mở đầu “Thân em…” thường là lời của ai trong ca dao?"
+        }
+      ],
+      "evidence": [
+        "Thân em vừa trắng lại vừa tròn"
+      ]
+    }
+  ]
+}

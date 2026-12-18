@@ -1,0 +1,195 @@
+// Gọi API máy chủ ReadClue. Mọi lỗi trả về câu tiếng Việt đọc được.
+
+export type Genre = "tho" | "truyen" | "nghi_luan" | "thong_tin";
+export type Skill = "nhan_biet" | "thong_hieu" | "van_dung";
+
+export interface Sentence {
+  text: string;
+  para: number;
+}
+
+export interface PassageSummary {
+  id: string;
+  slug: string;
+  title: string;
+  author: string | null;
+  genre: Genre;
+  grade: number;
+  level: number;
+  license: string;
+  question_count: number;
+}
+
+export interface Question {
+  id: string;
+  kind: "mcq" | "short";
+  skill: Skill;
+  prompt: string;
+  choices: string[] | null;
+}
+
+export interface Passage extends Omit<PassageSummary, "question_count"> {
+  source: string | null;
+  sentences: Sentence[];
+  questions: Question[];
+}
+
+export interface AnswerIn {
+  question_id: string;
+  choice?: number;
+  text?: string;
+  evidence: number[];
+}
+
+export interface GradedAnswer {
+  question_id: string;
+  kind: "mcq" | "short";
+  skill: Skill;
+  score: number;
+  correct: boolean;
+  feedback: string[];
+  evidence_ok: boolean | null;
+  expected_evidence: number[];
+  explanation: string | null;
+  correct_index: number | null;
+  graded_by: "rule" | "model";
+}
+
+export interface GradeResult {
+  score: number;
+  results: GradedAnswer[];
+}
+
+export interface PlacementItem extends Omit<Passage, "questions"> {
+  question: Question;
+}
+
+export class ApiError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
+
+async function request<T>(method: string, path: string, body?: unknown, headers: Record<string, string> = {}): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(path, {
+      method,
+      headers: { ...(body !== undefined ? { "content-type": "application/json" } : {}), ...headers },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new ApiError(0, "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.");
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new ApiError(res.status, data.error ?? `Lỗi ${res.status}`);
+  return data as T;
+}
+
+const member = (token?: string | null): Record<string, string> => (token ? { "x-member-token": token } : {});
+const teacher = (key: string) => ({ "x-teacher-key": key });
+const reviewer = (key: string) => ({ "x-reviewer-key": key });
+
+export const api = {
+  health: () => request<{ ok: boolean; model: boolean }>("GET", "/api/health"),
+  passages: (q: { genre?: Genre; grade?: number } = {}) => {
+    const params = new URLSearchParams();
+    if (q.genre) params.set("genre", q.genre);
+    if (q.grade) params.set("grade", String(q.grade));
+    const s = params.toString();
+    return request<PassageSummary[]>("GET", `/api/passages${s ? `?${s}` : ""}`);
+  },
+  passage: (id: string) => request<Passage>("GET", `/api/passages/${id}`),
+  grade: (id: string, answers: AnswerIn[], opts: { memberToken?: string | null; assignmentId?: string | null } = {}) =>
+    request<GradeResult>("POST", `/api/passages/${id}/grade`, { answers, assignment_id: opts.assignmentId ?? null }, member(opts.memberToken)),
+  placementItems: () => request<PlacementItem[]>("GET", "/api/placement/items"),
+  check: (questionId: string, choice: number) => request<{ correct: boolean }>("POST", `/api/questions/${questionId}/check`, { choice }),
+
+  join: (code: string, nickname: string, parentConsent: boolean) =>
+    request<{ member_token: string; class_name: string; nickname: string }>("POST", "/api/join", { code, nickname, parent_consent: parentConsent }),
+  me: (token: string) => request<StudentHome>("GET", "/api/me", undefined, member(token)),
+
+  createClass: (name: string) => request<{ id: string; name: string; code: string; teacher_key: string }>("POST", "/api/classes", { name }),
+  teacherClass: (key: string) => request<TeacherClass>("GET", "/api/teacher/class", undefined, teacher(key)),
+  assign: (key: string, passageId: string, dueAt: string | null) =>
+    request<{ id: string }>("POST", "/api/teacher/assignments", { passage_id: passageId, due_at: dueAt }, teacher(key)),
+  gradebook: (key: string) => request<Gradebook>("GET", "/api/teacher/gradebook", undefined, teacher(key)),
+  submission: (key: string, id: string) => request<SubmissionDetail>("GET", `/api/teacher/submissions/${id}`, undefined, teacher(key)),
+
+  reviewQuestions: (key: string, status: string) => request<ReviewQuestion[]>("GET", `/api/review/questions?status=${status}`, undefined, reviewer(key)),
+  updateQuestion: (key: string, id: string, patch: Partial<ReviewPatch>) => request<{ ok: boolean }>("PATCH", `/api/review/questions/${id}`, patch, reviewer(key)),
+  draftQuestions: (key: string, passageId: string) => request<{ drafted: number }>("POST", `/api/review/passages/${passageId}/draft-questions`, undefined, reviewer(key)),
+};
+
+export interface StudentHome {
+  nickname: string;
+  class_name: string;
+  assignments: { id: string; passage_id: string; title: string; genre: Genre; level: number; due_at: string | null; best_score: number | null }[];
+}
+
+export interface TeacherClass {
+  id: string;
+  name: string;
+  code: string;
+  members: { id: string; nickname: string; joined_at: string }[];
+  assignments: { id: string; passage_id: string; title: string; genre: Genre; level: number; due_at: string | null; submitted: number }[];
+}
+
+export interface Gradebook {
+  members: { id: string; nickname: string; cells: Record<string, { avg: number; n: number }> }[];
+  submissions: { id: string; nickname: string; title: string; score: number; created_at: string }[];
+}
+
+export interface SubmissionDetail extends Omit<Passage, "questions"> {
+  nickname: string;
+  score: number;
+  answers: {
+    question_id: string;
+    kind: "mcq" | "short";
+    skill: Skill;
+    prompt: string;
+    choice: number | null;
+    text: string | null;
+    evidence: number[];
+    expected_evidence: number[];
+    score: number;
+    evidence_ok: boolean | null;
+    feedback: string | null;
+    graded_by: string;
+  }[];
+}
+
+export interface RubricPoint {
+  y: string;
+  tu_khoa: string[];
+  goi_y: string;
+  trong_so?: number;
+}
+
+export interface ReviewQuestion {
+  id: string;
+  passage_id: string;
+  passage_title: string;
+  position: number;
+  kind: "mcq" | "short";
+  skill: Skill;
+  prompt: string;
+  choices: string[] | null;
+  answer_index: number | null;
+  rubric: RubricPoint[] | null;
+  evidence: number[];
+  explanation: string | null;
+  status: "draft" | "approved" | "rejected";
+  origin: "seed" | "ai" | "teacher";
+  sentences: Sentence[];
+}
+
+export interface ReviewPatch {
+  prompt: string;
+  choices: string[];
+  answer_index: number;
+  rubric: RubricPoint[];
+  evidence: number[];
+  explanation: string;
+  status: "draft" | "approved" | "rejected";
+}

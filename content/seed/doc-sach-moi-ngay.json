@@ -1,0 +1,128 @@
+{
+  "slug": "doc-sach-moi-ngay",
+  "title": "Mười lăm phút đọc sách mỗi ngày",
+  "author": "Nhóm ReadClue",
+  "source": "Bài nghị luận do nhóm ReadClue viết",
+  "license": "original",
+  "license_note": "Nhóm ReadClue tự viết.",
+  "genre": "nghi_luan",
+  "grade": 7,
+  "body": "Nhiều bạn trẻ hôm nay nói rằng mình không có thời gian đọc sách. Điện thoại lúc nào cũng có video mới, trò chơi mới, tin nhắn mới. Thế nhưng, dành mỗi ngày mười lăm phút cho một cuốn sách là thói quen nhỏ mang lại lợi ích lớn.\nTrước hết, đọc sách giúp ta hiểu biết rộng hơn. Một cuốn sách có thể đưa ta đến những vùng đất chưa từng đặt chân, gặp những con người sống cách ta hàng trăm năm. Những điều ấy, một đoạn video ngắn khó mà chở hết.\nKhông chỉ vậy, đọc sách còn rèn sự tập trung. Khi đọc, ta phải theo dõi một mạch ý dài, tự hình dung, tự đặt câu hỏi. Đó là cách luyện cho đầu óc biết suy nghĩ chậm và sâu.\nCó người cho rằng đọc trên mạng cũng là đọc. Điều đó không sai. Nhưng những dòng chữ lướt qua trên màn hình thường ngắn, vụn và dễ quên. Sách, nhất là những cuốn sách hay, được viết cẩn thận để ta đọc chậm và nghĩ lâu.\nVì vậy, đừng đợi có thật nhiều thời gian mới đọc. Hãy bắt đầu bằng mười lăm phút trước khi ngủ, với một cuốn sách em thích. Một thói quen nhỏ, giữ đều mỗi ngày, sẽ làm nên một con người khác.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Vấn đề chính được bàn trong văn bản là gì?",
+      "choices": [
+        "Cách chọn sách hay",
+        "Lịch sử của sách",
+        "Lợi ích của việc đọc sách mỗi ngày",
+        "Tác hại của điện thoại"
+      ],
+      "answer_index": 2,
+      "evidence": [
+        "dành mỗi ngày mười lăm phút cho một cuốn sách"
+      ],
+      "explanation": "Câu cuối đoạn đầu nêu vấn đề: đọc sách mỗi ngày là thói quen nhỏ mang lại lợi ích lớn."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Theo tác giả, ngoài mở rộng hiểu biết, đọc sách còn giúp gì?",
+      "choices": [
+        "Ngủ ngon hơn",
+        "Rèn sự tập trung",
+        "Kiếm thêm tiền",
+        "Có nhiều bạn hơn"
+      ],
+      "answer_index": 1,
+      "evidence": [
+        "đọc sách còn rèn sự tập trung"
+      ],
+      "explanation": "Đoạn thứ ba: “đọc sách còn rèn sự tập trung”."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Đoạn bắt đầu bằng “Có người cho rằng đọc trên mạng cũng là đọc” có vai trò gì?",
+      "choices": [
+        "Kể một câu chuyện",
+        "Kết luận vấn đề",
+        "Nêu ý kiến khác rồi phản bác để lập luận chặt hơn",
+        "Giới thiệu tác giả"
+      ],
+      "answer_index": 2,
+      "evidence": [
+        "Có người cho rằng đọc trên mạng cũng là đọc"
+      ],
+      "explanation": "Tác giả thừa nhận một phần (“không sai”) rồi chỉ ra điểm yếu: đó là nêu ý kiến trái chiều và phản bác."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Ở cuối văn bản, tác giả đưa ra lời khuyên cụ thể nào?",
+      "rubric": [
+        {
+          "y": "Đọc mười lăm phút mỗi ngày, trước khi ngủ",
+          "tu_khoa": [
+            "mười lăm phút",
+            "15 phút",
+            "trước khi ngủ",
+            "mỗi ngày"
+          ],
+          "goi_y": "Đọc lại đoạn cuối: tác giả đề nghị đọc bao lâu, vào lúc nào?"
+        },
+        {
+          "y": "Bắt đầu ngay với cuốn sách mình thích",
+          "tu_khoa": [
+            "sách em thích",
+            "sách mình thích",
+            "sách yêu thích",
+            "đừng đợi",
+            "không đợi",
+            "bắt đầu"
+          ],
+          "goi_y": "Tác giả khuyên chọn cuốn sách thế nào để bắt đầu?"
+        }
+      ],
+      "evidence": [
+        "Hãy bắt đầu bằng mười lăm phút"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Em có đồng ý rằng chữ trên mạng “thường ngắn, vụn và dễ quên” không? Viết 5–7 dòng nêu ý kiến và ít nhất một lí lẽ.",
+      "rubric": [
+        {
+          "y": "Nêu rõ ý kiến",
+          "tu_khoa": [
+            "đồng ý",
+            "không đồng ý",
+            "tán thành",
+            "phản đối",
+            "em nghĩ",
+            "theo em",
+            "em cho rằng"
+          ],
+          "goi_y": "Câu đầu của em nên nói rõ: em đồng ý hay không?"
+        },
+        {
+          "y": "Có lí lẽ hoặc dẫn chứng",
+          "tu_khoa": [
+            "vì",
+            "bởi vì",
+            "ví dụ",
+            "chẳng hạn",
+            "bởi",
+            "do"
+          ],
+          "goi_y": "Thêm một lí do hoặc một ví dụ từ chính việc đọc của em."
+        }
+      ],
+      "evidence": [
+        "ngắn, vụn và dễ quên"
+      ]
+    }
+  ]
+}

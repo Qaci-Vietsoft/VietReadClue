@@ -1,0 +1,136 @@
+{
+  "slug": "thu-dieu",
+  "title": "Thu điếu (Câu cá mùa thu)",
+  "author": "Nguyễn Khuyến",
+  "source": "Thơ Nôm Nguyễn Khuyến",
+  "license": "public-domain",
+  "license_note": "Nguyễn Khuyến (1835–1909), tác phẩm đã hết thời hạn bảo hộ. Có trong SGK: chỉ dùng để chạy thử.",
+  "genre": "tho",
+  "grade": 8,
+  "body": "Ao thu lạnh lẽo nước trong veo,\nMột chiếc thuyền câu bé tẻo teo.\nSóng biếc theo làn hơi gợn tí,\nLá vàng trước gió sẽ đưa vèo.\nTầng mây lơ lửng trời xanh ngắt,\nNgõ trúc quanh co khách vắng teo.\nTựa gối ôm cần lâu chẳng được,\nCá đâu đớp động dưới chân bèo.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ được viết theo thể thơ nào?",
+      "choices": [
+        "Lục bát",
+        "Song thất lục bát",
+        "Thất ngôn tứ tuyệt",
+        "Thất ngôn bát cú Đường luật"
+      ],
+      "answer_index": 3,
+      "evidence": [
+        "Ao thu lạnh lẽo nước trong veo"
+      ],
+      "explanation": "Tám câu, mỗi câu bảy chữ, vần “eo” ở cuối các câu 1, 2, 4, 6, 8: thất ngôn bát cú."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Không gian chính của bài thơ là gì?",
+      "choices": [
+        "Một dòng sông lớn",
+        "Một phiên chợ đông",
+        "Một ao thu ở làng quê",
+        "Một bờ biển"
+      ],
+      "answer_index": 2,
+      "evidence": [
+        "Ao thu lạnh lẽo nước trong veo"
+      ],
+      "explanation": "Câu mở đầu: “Ao thu lạnh lẽo nước trong veo”."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Âm thanh duy nhất được nhắc tới trong bài là gì?",
+      "choices": [
+        "Tiếng cá đớp động dưới chân bèo",
+        "Tiếng chim hót",
+        "Tiếng gió thổi mạnh",
+        "Tiếng người gọi đò"
+      ],
+      "answer_index": 0,
+      "evidence": [
+        "Cá đâu đớp động dưới chân bèo"
+      ],
+      "explanation": "Câu cuối: tiếng cá đớp khẽ càng làm nổi bật sự tĩnh lặng."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Các từ “trong veo”, “tẻo teo”, “vắng teo” gợi không khí cảnh thu như thế nào?",
+      "rubric": [
+        {
+          "y": "Tĩnh lặng, vắng vẻ",
+          "tu_khoa": [
+            "tĩnh lặng",
+            "yên tĩnh",
+            "vắng vẻ",
+            "vắng lặng",
+            "im lặng",
+            "tĩnh mịch",
+            "yên ắng",
+            "lặng lẽ"
+          ],
+          "goi_y": "Trong bài có ai qua lại hay có tiếng động nào lớn không?"
+        },
+        {
+          "y": "Nhỏ bé, trong trẻo, thanh sơ",
+          "tu_khoa": [
+            "nhỏ bé",
+            "bé nhỏ",
+            "nhỏ nhắn",
+            "trong trẻo",
+            "trong sáng",
+            "thanh sơ",
+            "thanh đạm"
+          ],
+          "goi_y": "Chiếc thuyền và mặt nước được tả bằng những từ gợi kích thước, màu sắc ra sao?"
+        }
+      ],
+      "evidence": [
+        "Một chiếc thuyền câu bé tẻo teo",
+        "Ngõ trúc quanh co khách vắng teo"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Tư thế “tựa gối ôm cần lâu chẳng được” cho em hiểu gì về tâm trạng nhân vật trữ tình?",
+      "rubric": [
+        {
+          "y": "Không chú tâm câu cá, đang suy tư",
+          "tu_khoa": [
+            "suy tư",
+            "trầm tư",
+            "suy nghĩ",
+            "nghĩ ngợi",
+            "không tập trung",
+            "không chú ý",
+            "mải nghĩ",
+            "trăn trở"
+          ],
+          "goi_y": "Người câu cá “lâu chẳng được” cá: có phải vì người ấy đang chăm chú câu không?"
+        },
+        {
+          "y": "Buồn, cô đơn, có nỗi niềm",
+          "tu_khoa": [
+            "buồn",
+            "cô đơn",
+            "u uất",
+            "nỗi niềm",
+            "tâm sự",
+            "lẻ loi",
+            "day dứt"
+          ],
+          "goi_y": "Cảnh vắng người và tư thế ngồi lâu ấy gợi cảm xúc gì?"
+        }
+      ],
+      "evidence": [
+        "Tựa gối ôm cần lâu chẳng được"
+      ]
+    }
+  ]
+}

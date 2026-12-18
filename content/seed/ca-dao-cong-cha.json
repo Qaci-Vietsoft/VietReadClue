@@ -1,0 +1,131 @@
+{
+  "slug": "ca-dao-cong-cha",
+  "title": "Công cha như núi Thái Sơn",
+  "author": "Ca dao",
+  "source": "Ca dao Việt Nam",
+  "license": "public-domain",
+  "license_note": "Văn học dân gian, không có tác giả, không còn bảo hộ quyền tác giả.",
+  "genre": "tho",
+  "grade": 6,
+  "body": "Công cha như núi Thái Sơn,\nNghĩa mẹ như nước trong nguồn chảy ra.\nMột lòng thờ mẹ kính cha,\nCho tròn chữ hiếu mới là đạo con.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Bài ca dao được viết theo thể thơ nào?",
+      "choices": [
+        "Thất ngôn bát cú",
+        "Lục bát",
+        "Song thất lục bát",
+        "Thơ năm chữ"
+      ],
+      "answer_index": 1,
+      "evidence": [
+        "Công cha như núi Thái Sơn",
+        "Nghĩa mẹ như nước trong nguồn"
+      ],
+      "explanation": "Dòng 6 chữ và dòng 8 chữ xen nhau: đó là thể lục bát."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Nghĩa mẹ được so sánh với hình ảnh nào?",
+      "choices": [
+        "Biển Đông",
+        "Nước trong nguồn chảy ra",
+        "Núi Thái Sơn",
+        "Ánh trăng rằm"
+      ],
+      "answer_index": 1,
+      "evidence": [
+        "Nghĩa mẹ như nước trong nguồn"
+      ],
+      "explanation": "Dòng thứ hai: “Nghĩa mẹ như nước trong nguồn chảy ra”."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Hình ảnh “núi Thái Sơn” gợi điều gì về công cha?",
+      "choices": [
+        "To lớn, vững chãi",
+        "Lạnh lùng, nghiêm khắc",
+        "Xa xôi, khó gặp",
+        "Nhỏ bé, bình dị"
+      ],
+      "answer_index": 0,
+      "evidence": [
+        "Công cha như núi Thái Sơn"
+      ],
+      "explanation": "Núi cao, lớn, vững vàng: công cha to lớn, là chỗ dựa vững chắc."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hai dòng đầu dùng biện pháp tu từ nào? Nêu tác dụng.",
+      "rubric": [
+        {
+          "y": "Biện pháp so sánh",
+          "tu_khoa": [
+            "so sánh"
+          ],
+          "goi_y": "Hai dòng đầu dùng từ “như” để nối công cha, nghĩa mẹ với hình ảnh nào? Đó là biện pháp gì?"
+        },
+        {
+          "y": "Nhấn mạnh công lao to lớn, vô tận của cha mẹ",
+          "tu_khoa": [
+            "to lớn",
+            "lớn lao",
+            "vô tận",
+            "vô hạn",
+            "bao la",
+            "không bao giờ cạn",
+            "mãi mãi",
+            "không cùng"
+          ],
+          "goi_y": "Núi cao và dòng nước chảy mãi gợi cho em cảm nhận gì về công lao cha mẹ?"
+        }
+      ],
+      "evidence": [
+        "Công cha như núi Thái Sơn",
+        "Nghĩa mẹ như nước trong nguồn"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Theo em, “tròn chữ hiếu” trong cuộc sống hôm nay thể hiện qua những việc làm nào? Viết 3–5 câu.",
+      "rubric": [
+        {
+          "y": "Nêu việc làm cụ thể",
+          "tu_khoa": [
+            "giúp",
+            "vâng lời",
+            "nghe lời",
+            "chăm sóc",
+            "học tập",
+            "việc nhà",
+            "lễ phép",
+            "hỏi han",
+            "quan tâm",
+            "chăm ngoan"
+          ],
+          "goi_y": "Hãy nghĩ tới một việc cụ thể em có thể làm cho bố mẹ mỗi ngày."
+        },
+        {
+          "y": "Gắn với lòng biết ơn, kính trọng",
+          "tu_khoa": [
+            "biết ơn",
+            "kính trọng",
+            "yêu thương",
+            "hiếu thảo",
+            "kính cha"
+          ],
+          "goi_y": "Vì sao những việc đó thể hiện chữ hiếu? Hãy nói về tình cảm đằng sau việc làm."
+        }
+      ],
+      "evidence": [
+        "Cho tròn chữ hiếu"
+      ]
+    }
+  ]
+}

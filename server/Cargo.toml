@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = ["crates/readclue-server", "crates/vn-text", "crates/pii-shield", "crates/llm-gateway"]
+
+[workspace.package]
+edition = "2021"
