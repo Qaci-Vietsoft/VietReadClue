@@ -20,41 +20,46 @@ Nghiên cứu ngày 18/12/2026 (3 agent: đối thủ quốc tế, bối cảnh 
 |---|---|---|
 | ReadTheory | Bài xếp mức 8 câu, lên/xuống cấp theo ngưỡng 90/70, đọc liên tục bài ngắn, miễn phí cơ bản [V] | Chỉ tiếng Anh, chỉ trắc nghiệm, một cấp tổng chung; học sinh chê nhàm, bực khi bị đẩy xuống bài dễ [V]; bản free 4 quiz/tuần [V] |
 | CommonLit, Newsela, ReadWorks, Achieve3000 | Kho bài lớn có cấp độ, một bài nhiều mức đọc, báo cáo cho giáo viên [V] | Tiếng Anh, bám chuẩn Mỹ; gói trường hàng nghìn USD/năm [V] |
-| NotebookLM, Wayground, ChatGPT/Gemini | Tạo quiz từ tài liệu tải lên, có giải thích kèm trích dẫn (NotebookLM) [V] | Không phân cấp, không theo chương trình, không có lộ trình; ưu đãi Gemini chỉ cho người ≥18 tuổi [V]; học sinh dùng để làm thay, báo chí lo "tắt não" [V] |
-| Azota | Kênh phân phối qua giáo viên rất mạnh (~700 nghìn GV, 10 triệu HS năm 2022), chụp đề → OCR → giao bài [V] | Không có nội dung, không thích ứng; giáo viên tự lo ngữ liệu [V/I] |
-| VietJack, Loigiaihay, Hoc247 | Lưu lượng lớn (Loigiaihay ~4,5 triệu/tháng), đủ lời giải SGK [V] | Khuyến khích chép văn mẫu, đi ngược yêu cầu ngữ liệu ngoài SGK [I] |
-| OLM, Hocmai, VioEdu, Tuyensinh247 | Khoá học, kho đề ôn thi vào 10; VioEdu thích ứng cho Toán/Anh [V] | Không luyện kỹ năng đọc hiểu theo cấp độ; chưa thấy module Ngữ văn thích ứng [I] |
-
-Chưa thấy app nào luyện đọc hiểu tiếng Việt theo cấp độ, có thích ứng, cho THCS [I; kèm bài tạp chí ĐHQGHN nói chưa có nghiên cứu hướng dẫn dùng AI dạy đọc hiểu].
+| ChatGPT, Gemini | [ChatGPT](https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt) và [Gemini](https://support.google.com/gemini/answer/16448384?hl=en-ec) tạo câu hỏi, gợi ý, giải thích. Có thể yêu cầu [phản hồi theo rubric](https://academy.openai.com/en/public/clubs/higher-education-05x4z/blogs/built-for-better-teaching-5-gpts-every-faculty-member-should-use-2025-08-13) [V]. | Kiểm xem HS có tự sửa nhanh hơn khi đề, thang điểm, căn cứ và lần sửa nằm cùng một chỗ [I]. |
+| Azota | [AI chấm tự luận](https://docs.azota.vn/docs/huong-dan-su-dung/thi-online/cham-bai-thi-tu-luan/) theo tiêu chí GV, [gợi ý và làm lại](https://docs.azota.vn/docs/huong-dan-su-dung/thi-online/cai-dat-che-do-luyen-tap/), [thống kê năng lực](https://docs.azota.vn/docs/huong-dan-su-dung/thi-online/thong-ke-theo-nang-luc/) [V]. | So tổng phút từ soạn đến duyệt điểm trên cùng quy mô lớp, kể cả công sửa nháp [I]. |
+| OLM | Có [đề Văn vào 10](https://olm.vn/chu-de/de-thi-thu-ki-tuyen-sinh-vao-10-4714892649), [báo cáo PH](https://olm.vn/index.php/gioi-thieu/phu-huynh-va-hoc-sinh) và đã [chấm tự luận Văn bằng AI trong thi thử tốt nghiệp THPT](https://olm.vn/bai-viet/23000-hoc-sinh-ca-nuoc-tham-gia-thi-thu-tot-nghiep-thpt-tren-may-tinh-cua-olm-675624313) [V]. | Chưa xác minh chức năng AI cho mọi đề riêng của GV THCS. So khả năng chuyển lỗi thành bài tiếp theo [I]. |
+| HocKha | [Đề Hà Nội 2026](https://hockha.com/de-thi/tuyen-sinh-10/ha-noi-so-gddt-ngu-van-2026-ma-000) có đồng hồ. [Đề và chấm AI theo barem, nhận xét từng ý đều miễn phí](https://hockha.com/luyen-thi) [V]. | Đối chứng trực tiếp khi thử thu phí. Đo việc HS tự sửa và kết quả câu mới [I]. |
+| Loigiaihay, VietJack | [Loigiaihay](https://loigiaihay.com/luyen-dang-doc-hieu-c122.html) và [VietJack](https://www.vietjack.com/tai-lieu-mon-ngu-van/ngu-lieu-ngoai-sgk-lop-9-phan-van-ban-nghi-luan.jsp) đều có ngữ liệu Đọc hiểu ngoài SGK [V]. | Kiểm xem phản hồi trên chính câu trả lời của HS giúp ích hơn tự đối chiếu đáp án ở đâu [I]. |
+| HOCMAI, Tuyensinh247, VioEdu | [HOCMAI](https://hocmai.vn/khoa-hoc-truc-tuyen/3170/hm10-tong-on-ngu-van.html) và [Tuyensinh247](https://tuyensinh247.com/s3-co-lan-luyen-de-thi-thu-vao-10-mon-ngu-van-nam-2027-co-video-chua-k3992.html) có khoá Văn vào 10. [VioEdu](https://apps.apple.com/vn/app/vioedu-h%E1%BB%8Dc-sinh/id1504040583?platform=vision) có gói học trả phí [V]. | Hỏi PH đã trả cho phần chữa bài nào và còn thiếu gì sau khoá học [I]. |
 
 ## 3. Vì sao người ta dùng ReadClue
 
-1. **Luyện đúng đề thi vào 10.** Ngữ liệu ngoài SGK, gắn nhãn thể loại (thơ, truyện, nghị luận, thông tin) và cấp độ, câu hỏi theo 3 mức như đề Hà Nội/TP.HCM. ReadTheory không có tiếng Việt; trang lời giải chỉ có bài trong SGK.
-2. **Biết vì sao mình sai, chỉ ra được câu căn cứ.** Học sinh tô câu làm bằng chứng; app chấm câu trả lời ngắn theo rubric và chỉ lại đúng đoạn trong văn bản. Khác ChatGPT (làm thay) và Loigiaihay (chép đáp án): AI gợi mở, không làm hộ, nên giáo viên và phụ huynh yên tâm.
-3. **Lộ trình riêng theo từng kỹ năng.** Thích ứng theo kỹ năng × thể loại (ví dụ giỏi nhận biết ở thơ, yếu suy luận ở nghị luận), không chỉ một cấp tổng như ReadTheory.
-4. **Thử ngay, rẻ, an toàn cho trẻ.** Không cần tài khoản để thử, lõi luyện tập chạy không cần mạng, thu thập ít dữ liệu nhất, có luồng cha mẹ đồng ý đúng luật 2025–2026.
+**Khác biệt cần chứng minh là vòng học hoàn chỉnh [I].**
+
+> Làm bài → Chấm từng ý → Chỉ ý thiếu → Gợi mở → Tô căn cứ → Tự sửa → Luyện lại điểm yếu → Báo cáo tiến bộ.
+
+Bắt đầu với lớp 9 ôn vào 10 qua giáo viên. HS thấy lời mình viết được tính điểm ở ý nào, tìm dẫn chứng trong văn bản rồi sửa một lần. GV duyệt điểm cả lớp và giao bài tiếp theo theo kỹ năng × thể loại. PH thấy điểm lần đầu, một lỗi cụ thể và việc tuần tới. Chưa có bằng chứng PH sẽ mua gói 79.000đ/tháng.
+
+Xem [12 use case, ma trận bằng chứng và cách đo](use-cases.md). Dùng lại đề đã duyệt và giới hạn lượt chấm để giữ bản miễn phí. Học khi mất mạng ở P1. AI trên máy ở P2, chỉ đầu tư nếu giảm chi phí trên mỗi bài đạt chuẩn [I].
 
 ## 4. Danh sách tính năng và thứ tự
 
-Nguyên tắc: làm trước những gì chứng minh được 4 lý do trên; AI là công cụ dựng nội dung và chấm, không phải điểm bán đầu tiên.
+Ưu tiên phần giúp kiểm chứng vòng học trong demo và thử nghiệm.
 
-### P0, bản đầu (chứng minh lý do 1–4)
+### P0, bản đầu
 
 1. **Kho ngữ liệu có cấp độ:** khởi đầu ~120 bài (4 thể loại × lớp 6–9), chỉ dùng văn bản hết bản quyền hoặc được phép dùng; độ khó tính từ đặc trưng văn bản (âm tiết, độ dài câu, từ hiếm), tham chiếu ViMMRC 2.0 (bài và câu hỏi từ SGK Ngữ văn 1–12) để hiệu chỉnh.
 2. **Câu hỏi soạn trước bằng mô hình lớn** theo khung 3 mức, giáo viên duyệt trước khi đưa vào kho (không phụ thuộc AI trên máy học sinh).
-3. **Bài luyện kiểu đề thi:** 4–5 câu, trắc nghiệm để khởi động + trả lời ngắn.
-4. **Smart Highlight:** tô câu căn cứ khi trả lời; trả lời sai thì hiện đoạn căn cứ đúng.
+3. **Đề thi thử Đọc hiểu vào 10** theo mẫu Hà Nội, 5 câu tự luận trên thang 4. Bài luyện thường có thể dùng trắc nghiệm khởi động.
+4. **Smart Highlight:** tô câu căn cứ khi trả lời; xem gợi ý theo bậc, sửa một lần và đối chiếu đoạn đúng.
 5. **Chấm câu trả lời ngắn theo rubric**, phản hồi gợi mở (gọi mô hình ở máy chủ; có lựa chọn khoá riêng như VietNotion/VietPDF).
 6. **Bài xếp mức 8 câu,** lên/xuống cấp theo ngưỡng; giảm cảm giác bị phạt khi xuống cấp.
 7. **Ôn câu sai:** tự đưa câu sai quay lại sau 1, 3, 7 ngày.
 8. **Thử không cần tài khoản,** tiến độ lưu trên máy; đăng nhập có cha mẹ đồng ý mới đồng bộ.
 9. **Chế độ giáo viên tối thiểu** (phục vụ cả hai phía từ đầu): tạo lớp, học sinh vào bằng mã lớp; giao bài từ kho; bảng điểm lớp theo kỹ năng × thể loại; xem câu trả lời ngắn và căn cứ học sinh đã tô.
-10. **Duyệt câu hỏi:** giáo viên sửa hoặc duyệt câu hỏi AI soạn trước khi vào kho.
+10. **Nhập và duyệt đề riêng.** GV dán văn bản hoặc tải PDF có lớp chữ, sửa và duyệt câu AI soạn trước khi giao, kiểm tra điểm từng ý của cả lớp.
+11. **Báo cáo PH tối thiểu (T30).** Điểm đề thử, kỹ năng yếu nhất và bài tuần tới, có bản mẫu trước demo tuần 3.
 
 ### P1, sau khi có người dùng thật
 
-- Smart Import + AI Quiz Generator: dán văn bản, PDF có lớp chữ trước; ảnh chụp sau (Tesseract `vie` cho ảnh rõ). Câu hỏi gắn nhãn "AI tạo, chưa duyệt".
-- Phân tích học tập cho học sinh và phụ huynh: kỹ năng × thể loại, tiến bộ theo tuần.
+- GV nhập đề từ ảnh rõ và duyệt trước khi giao (T16).
+- Học khi mất mạng, nộp và chấm khi có mạng lại (C5).
+- Phân tích mở rộng cho học sinh và phụ huynh (T17): kỹ năng × thể loại, tiến bộ theo tuần.
 - Giáo viên mở rộng: nhập đề kiểu Azota, hạn nộp, nhắc bài, xuất bảng điểm.
 - Trò chơi hoá nhẹ: chuỗi ngày, mục tiêu tuần, chống nhàm (lời chê chính về ReadTheory).
 
@@ -88,7 +93,7 @@ Dùng lại từ VietNotion:
 ## 8. Kiểm chứng
 
 - Mỗi con số trong brief có nguồn và nhãn [V]/[I].
-- P0: 20 học sinh thử 2 tuần; đo tỉ lệ quay lại ngày 7, tỉ lệ câu AI được giáo viên duyệt, và điểm phần đọc hiểu trước/sau trên đề mẫu thi vào 10.
+- P0 thử với 20 học sinh trong 2 tuần. Đo [bốn chỉ số ở phụ lục E](use-cases.md#phụ-lục-e-đo-bốn-con-số-trong-thử-nghiệm), tỉ lệ câu AI được giáo viên duyệt và điểm trước/sau trên hai đề tương đương.
 
 ## Nguồn
 

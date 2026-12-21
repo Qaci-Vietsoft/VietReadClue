@@ -54,8 +54,8 @@ Lập ngày 18/12/2026 từ `docs/product-brief.md`. Phần **Xong khi** và **T
 
 | Ticket | Việc | Ai làm | Ước lượng | Phụ thuộc | Trạng thái | Người nhận / PR |
 |---|---|---|---|---|---|---|
-| [T16](T16-p1-smart-import-ai-quiz-generator-van-ban-pdf-anh-sau.md) | P1: Smart Import + AI Quiz Generator (văn bản, PDF; ảnh sau) | Agent | — | T15 | Chưa làm | |
-| [T17](T17-p1-phan-tich-hoc-tap-cho-hoc-sinh-va-phu-huynh.md) | P1: Phân tích học tập cho học sinh và phụ huynh | Agent | — | T15 | Chưa làm | |
+| [T16](T16-p1-smart-import-ai-quiz-generator-van-ban-pdf-anh-sau.md) | P1: GV nhập đề từ ảnh rõ. Dán chữ và PDF có lớp chữ đã tách sang T27/D2 ở P0 | Agent | — | T15 | Chưa làm | |
+| [T17](T17-p1-phan-tich-hoc-tap-cho-hoc-sinh-va-phu-huynh.md) | P1: Phân tích mở rộng cho HS và PH sau T15. Báo cáo tối thiểu tách sang [T30](T30-bao-cao-phu-huynh-toi-thieu.md) ở P0 | Agent | — | T15 | Chưa làm | |
 | [T18](T18-p1-giao-vien-mo-rong-nhap-de-kieu-azota-han-nop-nhac-ba.md) | P1: Giáo viên mở rộng (nhập đề kiểu Azota, hạn nộp, nhắc bài, xuất bảng điểm) | Agent | — | T15 | Chưa làm | |
 | [T19](T19-p1-tro-choi-hoa-nhe-chuoi-ngay-muc-tieu-tuan.md) | P1: Trò chơi hoá nhẹ (chuỗi ngày, mục tiêu tuần) | Agent | — | T15 | Chưa làm | |
 
@@ -94,7 +94,8 @@ Lập ngày 18/12/2026 từ `docs/product-brief.md`. Phần **Xong khi** và **T
 | T23 | Đợt A: chấm trả lời ngắn bằng Gemini theo từng ý, gợi ý từng bước, giải thích phương án sai | Agent | 4–5 ngày | T22 | `add-ai-grading` | Chưa làm |
 | T24 | Đợt A5: bộ đo chất lượng chấm (≥ 80 bài làm có điểm giáo viên) | Cả hai | 2 ngày | — | `add-ai-grading` | Chưa làm |
 | T25 | Đợt B: dây chuyền soạn nội dung, 60 bài/300 câu, hiệu chỉnh độ khó, đề thi thử | Cả hai | 2–3 tuần (song song) | T02, T23 | `add-content-pipeline` | Chưa làm |
-| T26 | Đợt C: màn đọc mới, tô cụm từ, thử lại có gợi ý, nhiệm vụ hằng ngày, chạy khi mất mạng | Agent | 1,5 tuần | T23 | `redesign-student-practice` | Chưa làm |
-| T27 | Đợt D: đăng nhập Google cho giáo viên, nhập văn bản riêng, bảng điểm hữu ích | Agent | 1 tuần | T22 | `add-teacher-accounts-import` | Chưa làm |
-| T28 | Đợt E: triển khai (Pages + Azure + Neon), lớp mẫu, kịch bản demo | Cả hai | 2 ngày | T23–T27 | `deploy-demo` | Chưa làm |
-| T29 | Đợt F: phụ huynh đồng ý đủ luật, đo lường ẩn danh, đề trước/sau, thử nghiệm 20 học sinh | Cả hai | 3 tuần | T28, T14 | `prepare-pilot` | Chưa làm |
+| T26 | Đợt C: màn đọc mới, tô cụm từ, thử lại có gợi ý, nhiệm vụ theo điểm yếu. C5 học khi mất mạng để P1 | Agent | 1,5 tuần | T23 | `redesign-student-practice` | Chưa làm |
+| T27 | Đợt D: đăng nhập Google cho giáo viên, nhập văn bản riêng, bảng điểm và sửa từng ý AI chấm | Agent | 1 tuần | T22 | `add-teacher-accounts-import` | Chưa làm |
+| [T30](T30-bao-cao-phu-huynh-toi-thieu.md) | P0 · D5 tuần 3, báo cáo PH tối thiểu (UC-08, tách từ T17) | Cả hai | — | T25, T26, T27 | `add-teacher-accounts-import` | Chưa làm |
+| T28 | Đợt E: triển khai (Pages + Azure + Neon), lớp mẫu, kịch bản demo | Cả hai | 2 ngày | T23–T27, T30 | `deploy-demo` | Chưa làm |
+| T29 | Đợt F: đồng ý của PH, thử 20 HS, đề trước/sau, thời gian GV, khớp AI, ngày 7 và giá 79.000đ/tháng | Cả hai | 3 tuần | T28, T14 | `prepare-pilot` | Chưa làm |

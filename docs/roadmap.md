@@ -18,18 +18,20 @@ Mục tiêu đã chốt với người dùng:
 
 Nguyên tắc: làm trước những gì **người xem demo thấy được trong 5 phút** và **học sinh thử nghiệm cần để quay lại**. AI là trọng tâm của demo, nhưng mọi đầu ra AI phải đo được và có giáo viên duyệt.
 
+**Ưu tiên từ [12 use case](use-cases.md).** Demo tuần 3 đi từ đề thi thử B4 qua vòng sửa C3 và bài ôn C4 tới bảng lớp D3 và báo cáo phụ huynh D5. Dùng dữ liệu giả lập cho demo. Chỉ dùng dữ liệu thật sau khi hoàn tất điều kiện đồng ý ở F.
+
 ## Lộ trình
 
 | Tuần | Đợt | Kết quả nhìn thấy được |
 |---|---|---|
-| 0 (1 ngày) | Dọn nền | PR P0 lên GitHub; đặc tả nền OpenSpec; tách `api.rs` thành module |
+| 0 (1 ngày) | Dọn nền | PR P0 lên GitHub; đặc tả nền OpenSpec, tách `api.rs` và ghi thời gian GV theo cách cũ |
 | 1 | A. AI thật | Chấm trả lời ngắn bằng Gemini theo từng ý rubric; gợi ý từng bước; bộ đo chất lượng chấm |
 | 1–3 (song song) | B. Nội dung | 60 bài (15/thể loại), 300 câu đã duyệt; độ khó hiệu chỉnh; đề thi thử đúng cấu trúc |
-| 2–3 | C. Trải nghiệm học sinh | Màn đọc mới, tô theo cụm từ, thử lại có gợi ý, nhiệm vụ hằng ngày, chạy được khi mất mạng |
-| 3 | D. Giáo viên | Đăng nhập Google, nhập văn bản của mình để AI soạn câu hỏi, bảng điểm có "ai cần chú ý" |
+| 2–3 | C. Trải nghiệm học sinh | Màn đọc mới, tô theo cụm từ, thử lại có gợi ý, nhiệm vụ hằng ngày theo điểm yếu |
+| 3 | D. Giáo viên | Đăng nhập Google, nhập văn bản của mình để AI soạn câu hỏi, bảng điểm có "ai cần chú ý" và báo cáo PH tối thiểu T30 |
 | cuối 3 | E. Triển khai + **DEMO** | Bản chạy trên mạng, lớp mẫu, kịch bản demo 7 phút |
-| 4 | F. Chuẩn bị thử nghiệm | Luồng phụ huynh đồng ý đủ luật, đo lường ẩn danh, đề trước/sau |
-| 5–6 | **Thử nghiệm 20 học sinh** | Sửa lỗi hằng ngày; báo cáo quay lại ngày 7, tỉ lệ câu AI được duyệt, điểm trước/sau |
+| 4 | F. Chuẩn bị thử nghiệm | Xác nhận đồng ý, đo bốn chỉ số, chuẩn bị đề trước/sau và trang đặt trước |
+| 5–6 | **Thử nghiệm 20 học sinh** | Báo cáo thời gian GV, độ khớp AI, ngày 7, chấp nhận giá, tỉ lệ duyệt và điểm trước/sau |
 
 Mỗi đợt A–F là một change OpenSpec (`add-ai-grading`, `add-content-pipeline`, `redesign-student-practice`, `add-teacher-accounts-import`, `deploy-demo`, `prepare-pilot`) và một PR riêng. Bảng `tickets/README.md` thêm T22+ trỏ tới các change này.
 
@@ -40,6 +42,7 @@ Mỗi đợt A–F là một change OpenSpec (`add-ai-grading`, `add-content-pip
 - Push `feat/p0-khung`, mở PR #2 (repo công khai, đã được đồng ý ở PR #1).
 - `/openspec-propose add-baseline-specs`: viết đặc tả cho những gì P0 đã có, chia theo 5 nhóm trong `openspec/config.yaml`.
 - Tách `server/crates/readclue-server/src/api.rs` (≈700 dòng) thành `routes/{practice,placement,classroom,review}.rs` + `auth.rs`, giữ nguyên hành vi; test API tích hợp với Postgres (`tests/api.rs`, chạy bằng docker compose trong CI qua service container).
+- Ghi mốc thời gian cho F trước khi dùng ReadClue. Mỗi GV ghi phút soạn và giao một đề, chấm và trả bài một lớp theo cách cũ, kèm sĩ số và số câu tự luận.
 
 ## Đợt A: AI thật (tuần 1)
 
@@ -63,7 +66,7 @@ Mỗi đợt A–F là một change OpenSpec (`add-ai-grading`, `add-content-pip
 
 **B3. Hiệu chỉnh độ khó (T04).** Thay `common_syllables.txt` bằng bảng tần suất âm tiết lấy từ ViMMRC 2.0 hoặc một kho tiếng Việt mở; khớp lại hệ số trong `text.rs::features` bằng hồi quy tuyến tính theo nhãn lớp của ViMMRC + 60 bài của ta. Kiểm: tương quan hạng giữa mức tính ra và lớp ≥ 0,6. Xếp mức dùng tối thiểu 3 câu ở mỗi mức 2–9.
 
-**B4. Đề thi thử vào 10.** Kiểu bài mới `exam`: 1 văn bản + 5 câu đúng cấu trúc phần Đọc hiểu Hà Nội (4 điểm), có đồng hồ, chấm thang điểm thi (0,5/0,75/1 điểm mỗi câu), báo cáo theo từng mức. Phần Viết (đoạn văn ~200 chữ, AI chấm theo rubric 4 tiêu chí) làm bản thử nghiệm, chỉ bật trong demo; chưa chấm chính thức cho tới khi qua bộ đo như A5.
+**B4. Đề thi thử vào 10 (UC-01).** Mẫu Hà Nội 2026 có 1 văn bản và 5 câu tự luận Đọc hiểu (0,5 + 0,5 + 1 + 1 + 1 = 4 điểm). Có đồng hồ, nhận xét từng câu và điểm theo mức. Khoá điểm lần đầu trước khi mở gợi ý ở chế độ chữa bài. Tách khỏi bài luyện B2. Chấm Viết để P2, cần bộ đo riêng.
 
 ## Đợt C: trải nghiệm học sinh (tuần 2–3)
 
@@ -75,9 +78,9 @@ Trước khi viết mã: chạy skill `improve-ui` trên các trang hiện có �
 
 **C3. Vòng thử lại:** sai lần đầu thì không hiện đáp án, chỉ hiện checklist từng ý ("đã nêu được / còn thiếu" từ A2) và nút "Gợi ý" (A3); được sửa một lần rồi mới xem giải thích. Ghi cả điểm lần đầu và lần sửa.
 
-**C4. Lý do để quay lại:** "Nhiệm vụ hôm nay" ở trang chủ (1 bài mới vừa sức + các câu ôn đến hạn, ước lượng số phút); mục tiêu tuần; tổng kết tuần theo kỹ năng × thể loại có câu nhận xét do AI viết từ số liệu (không gửi bài làm); huy hiệu theo kỹ năng. Không bảng xếp hạng công khai (học sinh 11–15 tuổi).
+**C4. Lý do để quay lại:** "Nhiệm vụ hôm nay" ở trang chủ (1 bài mới vừa sức theo kỹ năng × thể loại còn yếu + các câu sai đến hạn 1, 3, 7 ngày, ước lượng số phút); mục tiêu tuần; tổng kết tuần theo kỹ năng × thể loại có câu nhận xét do AI viết từ số liệu (không gửi bài làm); huy hiệu theo kỹ năng. Không bảng xếp hạng công khai (học sinh 11–15 tuổi).
 
-**C5. Chạy khi mất mạng** (lời hứa trong brief): service worker cache khung app + bài đã mở + 3 bài gợi ý tiếp theo. Khi mất mạng vẫn đọc và làm bài được; bài nộp được xếp hàng và chấm khi có mạng lại (đáp án không bao giờ gửi về máy học sinh). Tham khảo `27.VietNotion/web/src/offline.ts`, `offlineSync.ts`.
+**C5. Chạy khi mất mạng** (P1, ngoài phạm vi bắt buộc của demo): service worker cache khung app + bài đã mở + 3 bài gợi ý tiếp theo. Khi mất mạng vẫn đọc và làm bài được; bài nộp được xếp hàng và chấm khi có mạng lại (đáp án không bao giờ gửi về máy học sinh). Tham khảo `27.VietNotion/web/src/offline.ts`, `offlineSync.ts`.
 
 **C6. Chuyển máy không cần tài khoản:** "mã khôi phục" (xuất tiến độ thành chuỗi/QR, nhập ở máy khác). Không thu thêm dữ liệu cá nhân.
 
@@ -87,26 +90,32 @@ Trước khi viết mã: chạy skill `improve-ui` trên các trang hiện có �
 
 **D2. Nhập văn bản của mình (Smart Import, đưa P1 lên):** dán văn bản hoặc tải PDF có lớp chữ → AI soạn 5 câu (B2) → giáo viên sửa/duyệt ngay trong màn duyệt hiện có → giao cho lớp. Văn bản này **riêng của giáo viên**, không vào kho chung (cột `owner_teacher_id`, migration `0003`), nên không vướng bản quyền kho công khai.
 
-**D3. Bảng điểm hữu ích:** thẻ tổng quan (kỹ năng yếu nhất của lớp, học sinh chưa nộp, học sinh tụt điểm); lọc theo bài; giáo viên sửa điểm câu AI chấm (lưu cả hai điểm, điểm sửa đưa vào bộ đo A5); xuất CSV.
+**D3. Bảng điểm hữu ích:** thẻ tổng quan (kỹ năng yếu nhất của lớp, học sinh chưa nộp, học sinh tụt điểm); lọc theo bài; giáo viên kiểm và sửa từng ý AI chấm (lưu phán định từng ý và điểm trước/sau để đối chiếu A5); xuất CSV.
 
 **D4. Vào lớp bằng link/QR** thay vì gõ mã; giáo viên xoá học sinh khỏi lớp (xoá luôn bài làm).
+
+**D5. Báo cáo phụ huynh tối thiểu (UC-08, [T30](../tickets/T30-bao-cao-phu-huynh-toi-thieu.md)).** Trước demo cuối tuần 3, GV mở báo cáo của một HS từ D3. Hiện điểm ước tính của lần đầu trên đề thử Hà Nội /4, kỹ năng yếu nhất kèm số câu và một việc tuần tới từ C4. Tách điểm sau sửa, ghi rõ khi chưa đủ dữ liệu. Dùng lớp mẫu ở E. Gửi riêng sau khi GV kiểm và có đồng ý ở F. Phân tích mở rộng thuộc T17/P1.
 
 ## Đợt E: triển khai và demo (cuối tuần 3)
 
 - Theo đúng mẫu `27.VietNotion/deploy/`: web trên Cloudflare Pages (hàm `functions/api/[[path]].js` chuyển `/api/*`), máy chủ Rust trên Azure Container Apps (`server/Dockerfile`), Postgres trên Neon (Singapore), khoá Gemini trong secret.
 - Lệnh `seed --demo` tạo lớp mẫu 25 học sinh với lịch sử 2 tuần (bảng điểm có màu, có học sinh cần chú ý).
-- Kịch bản demo 7 phút trong `docs/demo-script.md`: học sinh xếp mức → đọc bài → trả lời ngắn chưa đủ ý → gợi ý bậc 2 → sửa và đạt → tô căn cứ → giáo viên dán một văn bản mới → AI soạn câu hỏi → duyệt, giao → bảng điểm lớp.
+- Kịch bản 7 phút trong `docs/demo-script.md` dành 1 phút cho B4, 3 phút cho chấm từng ý → gợi mở → tô căn cứ → tự sửa → bài tiếp theo, 2 phút cho GV dán văn bản → duyệt đề → giao lớp → kiểm tra điểm và tìm nhóm cần chú ý, 1 phút cho báo cáo D5.
 
 ## Đợt F: chuẩn bị và chạy thử nghiệm (tuần 4–6)
 
 - **Phụ huynh đồng ý (T14, bắt buộc trước thử nghiệm):** đề xuất cách đơn giản và đủ luật: giáo viên thu phiếu đồng ý (giấy hoặc biểu mẫu), app ghi nhận "giáo viên xác nhận đã có phiếu" khi thêm học sinh; trang chính sách quyền riêng tư; học sinh/phụ huynh yêu cầu xoá dữ liệu được. **Cần mentor/pháp chế duyệt trước tuần 4.**
-- **Đo lường ẩn danh:** bảng `events` (mã học sinh trong lớp, loại sự kiện, thời điểm; không nội dung bài làm) chỉ cho học sinh trong lớp thử nghiệm; trang thống kê cho nhóm: quay lại ngày 1/7, số bài/tuần, tỉ lệ dùng gợi ý, tỉ lệ câu AI được duyệt.
+- **Đo theo mã thử nghiệm.** Bảng `events` lưu mã giả, nhóm, loại sự kiện và thời điểm, không ghi nội dung bài làm. Theo dõi ngày 1/7, số bài, gợi ý và tỉ lệ câu được duyệt. Dùng [cách tính và mẫu số ở phụ lục E](use-cases.md#phụ-lục-e-đo-bốn-con-số-trong-thử-nghiệm).
+- **Thời gian GV giảm ≥ 30%.** So với tuần 0 trên cùng GV và lớp tương đương. Ghi từ dán/tải đến giao và từ bài nộp đầu đến duyệt xong. GV đối chiếu nhật ký, trừ thời gian chờ và cộng việc ngoài app. Lấy trung vị phần trăm tiết kiệm từng GV.
+- **AI khớp GV ≥ 85%.** Dùng A5 trước khi bật, giữ cả điều kiện sai số ≤ 0,2. Báo riêng số ý GV đổi / số ý AI đã được GV kiểm ở D3.
+- **Quay lại ngày 7 ≥ 40%.** Đếm HS nộp bài luyện ngày 7 / HS bắt đầu ngày 1, tính mỗi em một lần. Tách nhóm GV giao và tự chọn, dự kiến 10 em mỗi nhóm.
+- **PH chấp nhận giá ≥ 30%.** Cuối đợt gửi riêng T30 kèm trang đặt trước 79.000đ/tháng, chưa thu tiền. Sau 72 giờ tính số hộ chấp nhận / số hộ nhận thành công. Báo riêng số đặt trước, phỏng vấn 5–8 PH gồm cả người từ chối.
 - **Đề trước/sau:** 2 đề thi thử tương đương (B4), làm ở ngày 1 và ngày 14.
 - Nút "Góp ý" trong app; họp nhanh hằng ngày với giáo viên phụ trách; sửa lỗi trong 24 giờ.
 
 ## Ngoài phạm vi đợt này
 
-AI chạy trên máy học sinh, OCR ảnh chụp, đọc to văn bản, bản desktop V-Eco: giữ ở P2 như brief.
+P1 gồm C5, nhập ảnh rõ cho GV và phân tích mở rộng T17. P2 gồm AI trên máy, OCR ảnh khó, chấm Viết, đọc to và bản desktop V-Eco.
 
 ## Tệp chính sẽ đụng tới
 
@@ -120,13 +129,13 @@ AI chạy trên máy học sinh, OCR ảnh chụp, đọc to văn bản, bản d
 - Mỗi đợt: `cargo test`, `npm test`, `seed --check` xanh trong CI; test API tích hợp với Postgres.
 - Đợt A: `eval-grading` đạt ngưỡng (≥ 85% khớp đạt/không đạt, sai số ≤ 0,2) **trước khi** bật AI chấm cho học sinh; test `no_bypass.rs` vẫn xanh.
 - Đợt B: `seed --check` cho 60 bài; tương quan mức tính ra với lớp ≥ 0,6.
-- Đợt C–D: chạy kịch bản demo trên trình duyệt Orca ở 1280px và 390px (như đã làm với P0), chụp màn hình từng bước; kiểm chế độ máy bay với service worker.
+- Đợt C–D kiểm vòng sửa, điểm lần đầu và báo cáo D5 trên lớp mẫu ở 1280px và 390px. Kiểm chế độ máy bay khi triển khai C5 ở P1.
 - Đợt E: chạy toàn bộ kịch bản demo trên bản đã triển khai, 2 lần liên tiếp không lỗi.
-- Thử nghiệm: báo cáo cuối gồm quay lại ngày 7, tỉ lệ câu AI được duyệt, chênh điểm trước/sau, danh sách lỗi đã sửa.
+- Thử nghiệm báo cáo đủ bốn chỉ số ở F, số đặt trước, tỉ lệ câu AI được duyệt, chênh điểm trước/sau và lỗi đã sửa.
 
 ## Rủi ro
 
 - Gemini chấm tiếng Việt chưa đạt ngưỡng → giữ chấm từ khoá + giáo viên sửa điểm; thử thêm mô hình khác bằng cùng bộ đo (chỉ đổi `READCLUE_LLM_*`).
 - Không đủ văn bản hợp lệ → dồn vào văn bản nhóm tự viết và D2 (văn bản riêng của giáo viên).
 - Luồng phụ huynh đồng ý chưa được duyệt → lùi thử nghiệm, không lùi demo.
-- 1 người trong 6 tuần là sát: nếu trễ, cắt theo thứ tự C6 → B4 phần Viết → D4 → C5.
+- Nếu trễ, cắt theo thứ tự C5 (offline, P1) → C6 → D4. Giữ B4 Đọc hiểu, vòng sửa và báo cáo D5 trong demo. Chấm Viết đã để P2.
