@@ -3,14 +3,21 @@ import { Link } from "react-router-dom";
 import { api, type Gradebook, type TeacherClass } from "../api";
 import { ErrorBox, GenreChip, LevelChip, Loading, ScoreChip, SkillChip, useAsync } from "../components/common";
 import { PassageView } from "../components/PassageView";
+import { TeacherAccount } from "../components/TeacherAccount";
 import { HeatCell } from "../components/SkillGenreTable";
 import { GENRES, SKILLS, genreName, skillName } from "../labels";
 import { teacherKey } from "../store";
 
 export function Teacher() {
   const [key, setKey] = useState<string | null>(teacherKey.get());
-  if (!key) return <Start onKey={(k) => { teacherKey.set(k); setKey(k); }} />;
-  return <Dashboard teacherKey={key} onLogout={() => { teacherKey.set(null); setKey(null); }} />;
+  return (
+    <div className="stack">
+      <TeacherAccount />
+      {key
+        ? <Dashboard teacherKey={key} onLogout={() => { teacherKey.set(null); setKey(null); }} />
+        : <Start onKey={(k) => { teacherKey.set(k); setKey(k); }} />}
+    </div>
+  );
 }
 
 function Start({ onKey }: { onKey: (k: string) => void }) {

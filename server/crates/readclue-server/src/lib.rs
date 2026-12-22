@@ -4,12 +4,14 @@
 //! máy học sinh. Khi học sinh vào lớp bằng mã (có xác nhận phụ huynh đồng ý), bài làm được ghi
 //! lại để giáo viên xem.
 
+pub mod auth;
 pub mod content;
 pub mod grading;
 pub mod text;
 
-mod routes;
 mod error;
+mod google_keys;
+mod routes;
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -28,11 +30,19 @@ pub struct AppState {
     pub gateway: Option<Arc<Gateway>>,
     /// Giới hạn số lời gọi mô hình cùng lúc, để chấm bài ẩn danh không làm quá tải máy mô hình.
     pub model_slots: Arc<Semaphore>,
+    /// Đăng nhập giáo viên; `None` khi chưa cấu hình: mọi đường cần phiên giáo viên trả 503.
+    pub auth: Option<Arc<auth::TeacherAuth>>,
 }
 
 impl AppState {
     pub fn new(pool: PgPool, gateway: Option<Arc<Gateway>>) -> Self {
-        Self { pool, gateway, model_slots: Arc::new(Semaphore::new(4)) }
+        Self { pool, gateway, model_slots: Arc::new(Semaphore::new(4)), auth: None }
+    }
+
+    /// Bật đăng nhập giáo viên (xem [`auth::auth_from_env`]).
+    pub fn with_auth(mut self, auth: Option<Arc<auth::TeacherAuth>>) -> Self {
+        self.auth = auth;
+        self
     }
 }
 

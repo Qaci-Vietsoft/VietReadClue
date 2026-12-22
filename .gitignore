@@ -22,6 +22,8 @@ src-tauri/gen/
 !.env.example
 *.pem
 *.key
+# Cặp khoá RSA tự ký chỉ dùng trong test đăng nhập Google (không bảo vệ gì, không phải bí mật).
+!server/crates/readclue-server/tests/fixtures/*.pem
 .claude/settings.local.json
 # Skill của trợ lý AI: sinh lại bằng `openspec init --tools agents,claude --scope project`
 .claude/

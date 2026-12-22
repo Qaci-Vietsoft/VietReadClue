@@ -2,6 +2,7 @@ use std::net::SocketAddr;
 
 use anyhow::Context;
 use axum::http::{header, HeaderValue, Method};
+use readclue_server::auth::auth_from_env;
 use readclue_server::{gateway_from_env, router, AppState};
 use sqlx::postgres::PgPoolOptions;
 use tower_http::cors::CorsLayer;
@@ -21,7 +22,11 @@ async fn main() -> anyhow::Result<()> {
     if gateway.is_none() {
         tracing::info!("chưa cấu hình mô hình: trả lời ngắn chấm theo từ khoá rubric");
     }
-    let mut app = router(AppState::new(pool, gateway));
+    let auth = auth_from_env();
+    if auth.is_none() {
+        tracing::info!("chưa cấu hình đăng nhập giáo viên (READCLUE_FIREBASE_PROJECT_ID): đường giáo viên theo tài khoản trả 503");
+    }
+    let mut app = router(AppState::new(pool, gateway).with_auth(auth));
 
     if let Ok(dir) = std::env::var("READCLUE_WEB_DIR") {
         if !dir.trim().is_empty() {
@@ -33,7 +38,7 @@ async fn main() -> anyhow::Result<()> {
     let cors = CorsLayer::new()
         .allow_origin(HeaderValue::from_static("http://localhost:5173"))
         .allow_methods([Method::GET, Method::POST, Method::PATCH])
-        .allow_headers([header::CONTENT_TYPE, "x-teacher-key".parse()?, "x-member-token".parse()?, "x-reviewer-key".parse()?]);
+        .allow_headers([header::CONTENT_TYPE, header::AUTHORIZATION, "x-teacher-key".parse()?, "x-member-token".parse()?, "x-reviewer-key".parse()?]);
     app = app.layer(cors);
 
     let addr: SocketAddr = std::env::var("READCLUE_ADDR").unwrap_or_else(|_| "127.0.0.1:8090".into()).parse()?;
