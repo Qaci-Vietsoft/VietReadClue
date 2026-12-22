@@ -2,6 +2,7 @@ import { useState } from "react";
 import { api, type ReviewQuestion, type RubricPoint } from "../api";
 import { ErrorBox, Loading, SkillChip, useAsync } from "../components/common";
 import { PassageView } from "../components/PassageView";
+import { Highlighter, Icon, LogOut, Sparkles } from "../components/icons";
 import { reviewerKey } from "../store";
 
 type Status = "draft" | "approved" | "rejected";
@@ -35,7 +36,7 @@ function Queue({ reviewer, onLogout }: { reviewer: string; onLogout: () => void 
       <div className="row">
         <h1 style={{ margin: 0 }}>Duyệt câu hỏi</h1>
         <span className="spacer" />
-        <button className="btn sm ghost" onClick={onLogout}>Thoát</button>
+        <button className="btn sm ghost" onClick={onLogout}><Icon as={LogOut} />Thoát</button>
       </div>
       <div className="tabs" role="tablist">
         {(Object.keys(STATUS_NAME) as Status[]).map((s) => (
@@ -98,7 +99,7 @@ function Editor({ q, reviewer, onClose, onSaved }: { q: ReviewQuestion; reviewer
   return (
     <div className="practice">
       <article className="card reader">
-        <div className="hint-bar">Bấm vào câu để đặt hoặc bỏ <b>căn cứ</b> cho câu hỏi này.</div>
+        <div className="hint-bar"><Icon as={Highlighter} /><span>Bấm vào câu để đặt hoặc bỏ <b>căn cứ</b> cho câu hỏi này.</span></div>
         <PassageView
           sentences={q.sentences}
           isPoem={false}
@@ -156,7 +157,7 @@ function DraftWithAi({ reviewer, onDone }: { reviewer: string; onDone: () => voi
   const [err, setErr] = useState<string | null>(null);
   return (
     <div className="card stack">
-      <h3>Nhờ AI soạn nháp câu hỏi</h3>
+      <h3 className="title-icon"><Icon as={Sparkles} size={18} />Nhờ AI soạn nháp câu hỏi</h3>
       <p className="small muted" style={{ margin: 0 }}>Câu AI soạn vào mục “Chờ duyệt”, học sinh không thấy cho tới khi được duyệt.</p>
       <div className="row">
         <select value={pid} onChange={(e) => setPid(e.target.value)} aria-label="Chọn văn bản" style={{ maxWidth: 360 }}>

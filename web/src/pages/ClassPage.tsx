@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { api } from "../api";
 import { ErrorBox, GenreChip, LevelChip, Loading, ScoreChip, useAsync } from "../components/common";
 import { memberCard, type MemberCard } from "../store";
+import { Icon, LogOut } from "../components/icons";
 
 export function ClassPage() {
   const [card, setCard] = useState<MemberCard | null>(memberCard.get());
@@ -44,7 +45,7 @@ function Join({ onJoined }: { onJoined: (c: MemberCard) => void }) {
         <input id="nick" type="text" value={nickname} onChange={(e) => setNickname(e.target.value)} maxLength={30} placeholder="VD: Minh Anh 9A" required />
         <span className="small muted">Dùng tên gọi để thầy cô nhận ra em. Không ghi số điện thoại, ngày sinh hay địa chỉ.</span>
       </div>
-      <label className="row small" style={{ alignItems: "flex-start", gap: "0.5rem" }}>
+      <label className="row small" style={{ alignItems: "flex-start", gap: "0.5rem", flexWrap: "nowrap" }}>
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} style={{ marginTop: "0.3rem" }} />
         <span>
           <b>Phụ huynh xác nhận:</b> tôi đồng ý để con tôi dùng ReadClue trong lớp này. Bài làm và biệt danh của con được lưu trên máy
@@ -77,7 +78,7 @@ function MyClass({ card, onLeave }: { card: MemberCard; onLeave: () => void }) {
           <span className="muted">Em là <b>{data.nickname}</b></span>
         </div>
         <span className="spacer" />
-        <button className="btn sm ghost" onClick={() => confirm("Rời lớp trên máy này? Em cần mã lớp và biệt danh khác để vào lại.") && onLeave()}>Rời lớp trên máy này</button>
+        <button className="btn sm ghost" onClick={() => confirm("Rời lớp trên máy này? Em cần mã lớp và biệt danh khác để vào lại.") && onLeave()}><Icon as={LogOut} />Rời lớp trên máy này</button>
       </div>
       <h2>Bài được giao</h2>
       {data.assignments.length === 0 && <p className="muted">Thầy cô chưa giao bài nào.</p>}

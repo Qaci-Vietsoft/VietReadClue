@@ -4,6 +4,7 @@ import { api, type Gradebook, type TeacherClass } from "../api";
 import { ErrorBox, GenreChip, LevelChip, Loading, ScoreChip, SkillChip, useAsync } from "../components/common";
 import { PassageView } from "../components/PassageView";
 import { HeatCell } from "../components/SkillGenreTable";
+import { ArrowLeft, Highlighter, Icon, LogOut, RefreshCw } from "../components/icons";
 import { GENRES, SKILLS, genreName, skillName } from "../labels";
 import { teacherKey } from "../store";
 
@@ -99,8 +100,8 @@ function Dashboard({ teacherKey: key, onLogout }: { teacherKey: string; onLogout
           <span className="muted">Mã lớp: <b style={{ letterSpacing: "0.15em" }}>{c.code}</b> · {c.members.length} học sinh</span>
         </div>
         <span className="spacer" />
-        <button className="btn sm" onClick={refresh}>Làm mới</button>
-        <button className="btn sm ghost" onClick={onLogout}>Đóng lớp trên máy này</button>
+        <button className="btn sm" onClick={refresh}><Icon as={RefreshCw} />Làm mới</button>
+        <button className="btn sm ghost" onClick={onLogout}><Icon as={LogOut} />Đóng lớp trên máy này</button>
       </div>
       <div className="tabs" role="tablist">
         {([["bang-diem", "Bảng điểm"], ["giao-bai", "Giao bài"], ["bai-lam", "Bài làm"], ["hoc-sinh", "Học sinh"]] as [Tab, string][]).map(([t, label]) => (
@@ -253,13 +254,13 @@ function SubmissionView({ teacherKey: key, id, onBack }: { teacherKey: string; i
   return (
     <div className="stack">
       <div className="row">
-        <button className="btn sm" onClick={onBack}>← Danh sách</button>
+        <button className="btn sm" onClick={onBack}><Icon as={ArrowLeft} />Danh sách</button>
         <h2 style={{ margin: 0 }}>{s.nickname} · {s.title}</h2>
         <ScoreChip score={s.score} />
       </div>
       <div className="practice">
         <article className="card reader">
-          <div className="hint-bar">Câu {active + 1}: <span style={{ background: "var(--evidence)", padding: "0 0.3em", borderRadius: 4 }}>vàng</span> là căn cứ đáp án, gạch xanh là câu học sinh tô.</div>
+          <div className="hint-bar"><Icon as={Highlighter} /><span>Câu {active + 1}: <span className="mark-evidence">vàng</span> là căn cứ đáp án, <span className="mark-pick">gạch xanh</span> là câu học sinh tô.</span></div>
           <PassageView sentences={s.sentences} isPoem={s.genre === "tho"} picked={a?.evidence ?? []} expected={a?.expected_evidence ?? []} />
         </article>
         <div className="stack">

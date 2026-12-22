@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, type AnswerIn, type GradeResult } from "../api";
 import { ErrorBox, GenreChip, LevelChip, Loading, useAsync } from "../components/common";
 import { PassageView } from "../components/PassageView";
+import { Highlighter, Icon } from "../components/icons";
 import { QuestionCard, type Draft } from "../components/QuestionCard";
 import { pct } from "../labels";
 import { recordAttempt, type LevelChange } from "../progress";
@@ -86,12 +87,15 @@ export function Practice() {
           <h1>{p.title}</h1>
           <p className="muted small">{p.author}{p.source && p.source !== p.author ? ` · ${p.source}` : ""}</p>
           {!result && current && (
-            <div className="hint-bar">Đang tô căn cứ cho <b>câu {active + 1}</b>. Bấm lại vào câu đã tô để bỏ.</div>
+            <div className="hint-bar"><Icon as={Highlighter} /><span>Đang tô căn cứ cho <b>câu {active + 1}</b>. Bấm lại vào câu đã tô để bỏ.</span></div>
           )}
           {result && currentResult && (
             <div className="hint-bar">
-              Câu {active + 1}: <span style={{ background: "var(--evidence)", padding: "0 0.3em", borderRadius: 4 }}>tô vàng</span> là căn cứ đúng,
-              gạch xanh là câu em đã tô.
+              <Icon as={Highlighter} />
+              <span>
+                Câu {active + 1}: <span className="mark-evidence">tô vàng</span> là căn cứ đúng,{" "}
+                <span className="mark-pick">gạch xanh</span> là câu em đã tô.
+              </span>
             </div>
           )}
           <PassageView

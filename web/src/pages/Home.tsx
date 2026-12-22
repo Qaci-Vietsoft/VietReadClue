@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { api } from "../api";
 import { useAsync } from "../components/common";
+import type { LucideIcon } from "lucide-react";
+import { Highlighter, Icon, Route, ShieldCheck, Target } from "../components/icons";
 import { dueReviews, recommend, streak } from "../progress";
 import { useProgress } from "../store";
 
@@ -51,17 +53,17 @@ export function Home() {
         </div>
       </section>
 
-      <section className="grid">
-        <Feature n={1} title="Đúng cấu trúc đề">
+      <section className="grid grid-4">
+        <Feature icon={Target} title="Đúng cấu trúc đề">
           Câu hỏi theo ba mức như đề Hà Nội, TP.HCM: trắc nghiệm khởi động và trả lời ngắn.
         </Feature>
-        <Feature n={2} title="Tô câu căn cứ">
+        <Feature icon={Highlighter} title="Tô câu căn cứ">
           Em chỉ ra câu trong văn bản làm bằng chứng. Sai thì ReadClue tô vàng đúng chỗ cần đọc lại.
         </Feature>
-        <Feature n={3} title="Lộ trình theo kỹ năng">
+        <Feature icon={Route} title="Lộ trình theo kỹ năng">
           Theo dõi từng ô kỹ năng × thể loại, gợi ý bài vào chỗ em còn yếu.
         </Feature>
-        <Feature n={4} title="An toàn cho học sinh">
+        <Feature icon={ShieldCheck} title="An toàn cho học sinh">
           Luyện tự do không cần tài khoản. Vào lớp chỉ cần biệt danh và phụ huynh đồng ý.
         </Feature>
       </section>
@@ -69,10 +71,10 @@ export function Home() {
   );
 }
 
-function Feature({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+function Feature({ icon, title, children }: { icon: LucideIcon; title: string; children: React.ReactNode }) {
   return (
     <div className="card feature">
-      <h3><span className="num">{n}</span>{title}</h3>
+      <h3><span className="num"><Icon as={icon} size={18} /></span>{title}</h3>
       <p className="muted" style={{ margin: 0 }}>{children}</p>
     </div>
   );
