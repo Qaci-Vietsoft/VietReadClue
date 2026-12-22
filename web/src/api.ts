@@ -53,6 +53,25 @@ export interface GradedAnswer {
   explanation: string | null;
   correct_index: number | null;
   graded_by: "rule" | "model";
+  /** Kết quả theo từng ý (chỉ câu trả lời ngắn), hình dạng ở design D1 của add-rubric-item-grading. */
+  cham_y?: ChamY | null;
+}
+
+/** Một ý rubric trong kết quả trả cho học sinh: chỉ có gợi ý, không có nội dung ý hay từ khoá. */
+export interface ItemResult {
+  i: number;
+  goi_y: string;
+  dat: boolean;
+  trich: string;
+}
+
+export interface ChamY {
+  y: ItemResult[];
+  diem: number;
+  nhan_xet: string;
+  goi_y: string;
+  cach_cham: "rule" | "model";
+  du_phong: null | "het_tran_ngay" | "qua_nhanh" | "ban" | "loi_mo_hinh";
 }
 
 export interface GradeResult {
@@ -91,7 +110,7 @@ const teacher = (key: string) => ({ "x-teacher-key": key });
 const reviewer = (key: string) => ({ "x-reviewer-key": key });
 
 export const api = {
-  health: () => request<{ ok: boolean; model: boolean }>("GET", "/api/health"),
+  health: () => request<{ ok: boolean; model: boolean; ai_grading?: boolean }>("GET", "/api/health"),
   passages: (q: { genre?: Genre; grade?: number } = {}) => {
     const params = new URLSearchParams();
     if (q.genre) params.set("genre", q.genre);

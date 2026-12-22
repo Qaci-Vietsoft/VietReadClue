@@ -2,7 +2,7 @@ use std::net::SocketAddr;
 
 use anyhow::Context;
 use axum::http::{header, HeaderValue, Method};
-use readclue_server::{gateway_from_env, router, AppState};
+use readclue_server::{ai_grading_from_env, gateway_from_env, router, AppState};
 use sqlx::postgres::PgPoolOptions;
 use tower_http::cors::CorsLayer;
 use tower_http::services::{ServeDir, ServeFile};
@@ -18,10 +18,14 @@ async fn main() -> anyhow::Result<()> {
     sqlx::migrate!("../../migrations").run(&pool).await.context("chạy migration")?;
 
     let gateway = gateway_from_env()?;
+    let ai_grading = ai_grading_from_env();
     if gateway.is_none() {
         tracing::info!("chưa cấu hình mô hình: trả lời ngắn chấm theo từ khoá rubric");
+    } else {
+        let model = std::env::var("READCLUE_LLM_MODEL").unwrap_or_default();
+        tracing::info!(ai_grading, %model, "đã cấu hình mô hình; AI chấm cho học sinh {}", if ai_grading { "bật" } else { "tắt" });
     }
-    let mut app = router(AppState::new(pool, gateway));
+    let mut app = router(AppState::new(pool, gateway).with_ai_grading(ai_grading));
 
     if let Ok(dir) = std::env::var("READCLUE_WEB_DIR") {
         if !dir.trim().is_empty() {

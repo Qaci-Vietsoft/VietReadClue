@@ -26,7 +26,7 @@ use sha2::{Digest, Sha256};
 use sqlx::FromRow;
 use uuid::Uuid;
 
-use crate::grading::{self, RubricPoint, PASS};
+use crate::grading::{self, ChamY, Fallback, ItemGrade, RubricPoint, PASS};
 use crate::text::{split_sentences, Anchor, Sentence};
 use crate::{ApiError, AppState};
 
@@ -126,7 +126,8 @@ struct PassageSummary {
 // ---------- Luyện tập ----------
 
 async fn health(State(state): State<AppState>) -> Json<Value> {
-    Json(json!({ "ok": true, "model": state.gateway.is_some() }))
+    let ai_grading = state.ai_grading && state.gateway.is_some();
+    Json(json!({ "ok": true, "model": state.gateway.is_some(), "ai_grading": ai_grading }))
 }
 
 async fn load_passage(state: &AppState, id: Uuid) -> Result<PassageRow, ApiError> {

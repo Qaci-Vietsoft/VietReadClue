@@ -4,9 +4,15 @@
 //! `postgres://readclue:change-me@127.0.0.1:5433/readclue`). Mỗi test tạo một cơ sở dữ liệu tạm,
 //! nạp ngữ liệu mẫu, rồi xoá khi xong. Không đặt biến này thì test bỏ qua (in ra lý do).
 
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::Arc;
+use std::time::Duration;
+
+use async_trait::async_trait;
 use axum::body::Body;
 use axum::http::{Request, StatusCode};
 use http_body_util::BodyExt;
+use llm_gateway::{DeterministicFakeProvider, Gateway, ModelProvider, ModelReply, ProviderError, SealedPrompt};
 use readclue_server::content::{upsert, SeedPassage};
 use readclue_server::{router, AppState};
 use serde_json::{json, Value};
@@ -110,6 +116,193 @@ async fn luyen_tap_khong_lo_dap_an_va_cham_dung() {
     assert_eq!(res["graded_by"], "rule");
     assert!(res["score"].as_f64().unwrap() >= 0.5);
     assert_eq!(res["evidence_ok"], true);
+    // Chấm từ khoá cũng trả `cham_y` đúng mẫu, trích dẫn là đoạn học sinh viết.
+    assert_eq!(res["cham_y"]["cach_cham"], "rule");
+    assert_eq!(res["cham_y"]["du_phong"], Value::Null);
+    assert_eq!(res["cham_y"]["y"][0]["trich"], "yen tinh");
+    assert_eq!(res["cham_y"]["diem"], res["score"]);
+    assert_no_rubric_leak(&r);
+    db.drop().await;
+}
+
+// ---------- Chấm từng ý với máy chấm giả (TC-011-1 → TC-011-5) ----------
+
+/// Máy chấm giả: trả đúng câu trả lời viết sẵn và đếm số lần được gọi. Nó chỉ nhận
+/// `SealedPrompt`, nên vẫn đi qua gateway và lớp che như mô hình thật.
+struct ScriptedGrader {
+    reply: String,
+    calls: Arc<AtomicUsize>,
+}
+
+#[async_trait]
+impl ModelProvider for ScriptedGrader {
+    async fn complete(&self, _prompt: SealedPrompt) -> Result<ModelReply, ProviderError> {
+        self.calls.fetch_add(1, Ordering::SeqCst);
+        Ok(ModelReply::new(self.reply.clone()))
+    }
+}
+
+fn app_with_model(pool: PgPool, provider: Arc<dyn ModelProvider>, ai_grading: bool) -> App {
+    let gateway = Arc::new(Gateway::new(provider, Duration::from_secs(5)));
+    App(router(AppState::new(pool, Some(gateway)).with_ai_grading(ai_grading)))
+}
+
+fn scripted(pool: PgPool, reply: &str) -> (App, Arc<AtomicUsize>) {
+    let calls = Arc::new(AtomicUsize::new(0));
+    let provider = Arc::new(ScriptedGrader { reply: reply.to_string(), calls: calls.clone() });
+    (app_with_model(pool, provider, true), calls)
+}
+
+const BAI_A: &str = "Tấm lòng son cho thấy người phụ nữ luôn giữ phẩm giá, thủy chung dù số phận do người khác định đoạt.";
+const BAI_B: &str = "Người phụ nữ rất thủy chung và trong sạch.";
+const BAI_C: &str = "Nguoi phu nu van giu tam long thuy chung du so phan do nguoi khac quyet dinh.";
+
+/// Nộp một câu trả lời cho câu 4 bài "Bánh trôi nước", trả về kết quả của câu đó.
+async fn nop_cau_4(app: &App, text: &str) -> Value {
+    let id = passage_id(app, "banh-troi-nuoc").await;
+    let (_, p) = app.call("GET", &format!("/api/passages/{id}"), None, &[]).await;
+    let q = p["questions"].as_array().unwrap().iter().find(|q| q["prompt"].as_str().unwrap().contains("tấm lòng son")).unwrap().clone();
+    let (status, r) = app
+        .call("POST", &format!("/api/passages/{id}/grade"), Some(json!({"answers": [{"question_id": q["id"], "text": text}]})), &[])
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_no_rubric_leak(&r);
+    r["results"][0].clone()
+}
+
+/// Dữ liệu trả cho học sinh không có nội dung ý, từ khoá hay trọng số (design D1).
+fn assert_no_rubric_leak(r: &Value) {
+    let text = r.to_string();
+    for secret in ["tu_khoa", "trong_so", "Thủy chung, son sắt", "Trong hoàn cảnh bị người khác định đoạt", "Tĩnh lặng, vắng vẻ"] {
+        assert!(!text.contains(secret), "lộ {secret} cho học sinh");
+    }
+    for res in r["results"].as_array().unwrap() {
+        for item in res["cham_y"]["y"].as_array().into_iter().flatten() {
+            let mut keys: Vec<&str> = item.as_object().unwrap().keys().map(String::as_str).collect();
+            keys.sort();
+            assert_eq!(keys, ["dat", "goi_y", "i", "trich"], "mỗi ý chỉ có gợi ý, đạt hay không và trích dẫn");
+        }
+    }
+}
+
+fn verdicts(items: &[(bool, &str)], extra: &str) -> String {
+    let y: Vec<Value> = items.iter().map(|(dat, trich)| json!({"dat": dat, "trich": trich})).collect();
+    format!("{{\"y\": {}, \"nhan_xet\": \"Em đã nêu được phẩm chất.\", \"goi_y\": \"Em thử đọc lại câu thơ thứ ba.\"{extra}}}", Value::Array(y))
+}
+
+fn dat(res: &Value) -> Vec<bool> {
+    res["cham_y"]["y"].as_array().unwrap().iter().map(|v| v["dat"].as_bool().unwrap()).collect()
+}
+
+#[tokio::test]
+async fn tc_011_1_bai_du_y_duoc_diem_toi_da() {
+    let Some(db) = TestDb::new().await else { return };
+    let (app, calls) = scripted(db.pool.clone(), &verdicts(&[(true, "giữ phẩm giá, thủy chung"), (true, "số phận do người khác định đoạt")], ""));
+    let res = nop_cau_4(&app, BAI_A).await;
+    assert_eq!(calls.load(Ordering::SeqCst), 1);
+    assert_eq!(res["score"], 1.0);
+    assert_eq!(res["graded_by"], "model");
+    assert_eq!(res["cham_y"]["cach_cham"], "model");
+    assert_eq!(res["cham_y"]["du_phong"], Value::Null);
+    assert_eq!(dat(&res), [true, true], "cả 2 ý ở danh sách đã nêu");
+    assert_eq!(res["cham_y"]["y"][0]["trich"], "giữ phẩm giá, thủy chung");
+    assert_eq!(res["cham_y"]["y"][1]["trich"], "số phận do người khác định đoạt");
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn tc_011_2_bai_thieu_y_duoc_nua_diem() {
+    let Some(db) = TestDb::new().await else { return };
+    let (app, _) = scripted(db.pool.clone(), &verdicts(&[(true, "thủy chung"), (false, "")], ""));
+    let res = nop_cau_4(&app, BAI_B).await;
+    assert_eq!(res["score"], 0.5);
+    assert_eq!(dat(&res), [true, false]);
+    let missing = &res["cham_y"]["y"][1];
+    assert_eq!(missing["trich"], "");
+    assert!(missing["goi_y"].as_str().unwrap().starts_with("Câu thơ thứ ba"), "ý còn thiếu kèm gợi ý soạn sẵn");
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn tc_011_3_chan_may_cham_bia_cau_chu() {
+    let Some(db) = TestDb::new().await else { return };
+    let (app, _) = scripted(db.pool.clone(), &verdicts(&[(true, "thủy chung"), (true, "do người khác định đoạt")], ""));
+    let res = nop_cau_4(&app, BAI_B).await;
+    assert_eq!(dat(&res), [true, false], "ý 2 có trích dẫn không nằm trong bài B nên không đạt");
+    assert_eq!(res["cham_y"]["y"][1]["trich"], "");
+    assert_eq!(res["score"], 0.5);
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn tc_011_4_bai_go_khong_dau_van_khop() {
+    let Some(db) = TestDb::new().await else { return };
+    let (app, _) = scripted(db.pool.clone(), &verdicts(&[(true, "thủy chung"), (false, "")], ""));
+    let res = nop_cau_4(&app, BAI_C).await;
+    assert_eq!(res["cham_y"]["y"][0]["dat"], true);
+    assert_eq!(res["cham_y"]["y"][0]["trich"], "thuy chung", "trích trả về đúng nguyên văn học sinh gõ");
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn tc_011_5_bo_qua_diem_may_tu_cho() {
+    let Some(db) = TestDb::new().await else { return };
+    let (app, _) = scripted(db.pool.clone(), &verdicts(&[(true, "thủy chung"), (false, "")], ", \"diem\": 1.0"));
+    let res = nop_cau_4(&app, BAI_B).await;
+    assert_eq!(res["score"], 0.5);
+    assert_eq!(res["cham_y"]["diem"], 0.5);
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn may_cham_gia_tien_dinh_khong_thap_hon_tu_khoa() {
+    let Some(db) = TestDb::new().await else { return };
+    let fake = app_with_model(db.pool.clone(), Arc::new(DeterministicFakeProvider), true);
+    let rule = App::new(db.pool.clone());
+    for bai in [BAI_A, BAI_B, BAI_C] {
+        let by_model = nop_cau_4(&fake, bai).await;
+        let by_rule = nop_cau_4(&rule, bai).await;
+        assert_eq!(by_model["cham_y"]["cach_cham"], "model");
+        assert_eq!(by_model["cham_y"]["y"].as_array().unwrap().len(), 2);
+        assert!(by_model["score"].as_f64() >= by_rule["score"].as_f64(), "{bai}");
+    }
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn cham_tu_khoa_khi_tat_ai_cau_trong_hoac_mo_hinh_tra_sai() {
+    let Some(db) = TestDb::new().await else { return };
+    // AI chấm tắt: không gọi mô hình, không ghi lý do dự phòng.
+    let calls = Arc::new(AtomicUsize::new(0));
+    let provider = Arc::new(ScriptedGrader { reply: verdicts(&[(true, "thủy chung"), (true, "trong sạch")], ""), calls: calls.clone() });
+    let off = app_with_model(db.pool.clone(), provider, false);
+    let res = nop_cau_4(&off, BAI_B).await;
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
+    assert_eq!(res["cham_y"]["cach_cham"], "rule");
+    assert_eq!(res["cham_y"]["du_phong"], Value::Null);
+    let (_, health) = off.call("GET", "/api/health", None, &[]).await;
+    assert_eq!(health["ai_grading"], false);
+
+    // Câu trống: không gọi mô hình, mọi ý không đạt.
+    let (on, calls) = scripted(db.pool.clone(), &verdicts(&[(true, "x"), (true, "y")], ""));
+    let res = nop_cau_4(&on, "  ").await;
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
+    assert_eq!(dat(&res), [false, false]);
+    assert_eq!(res["cham_y"]["cach_cham"], "rule");
+    let (_, health) = on.call("GET", "/api/health", None, &[]).await;
+    assert_eq!(health["ai_grading"], true);
+
+    // Mô hình trả sai định dạng hoặc sai số ý: chấm từ khoá, ghi lý do mô hình lỗi.
+    let thieu_mot_y = verdicts(&[(true, "thủy chung")], "");
+    for reply in ["không phải JSON", thieu_mot_y.as_str()] {
+        let (bad, calls) = scripted(db.pool.clone(), reply);
+        let res = nop_cau_4(&bad, BAI_B).await;
+        assert_eq!(calls.load(Ordering::SeqCst), 1);
+        assert_eq!(res["graded_by"], "rule");
+        assert_eq!(res["cham_y"]["cach_cham"], "rule");
+        assert_eq!(res["cham_y"]["du_phong"], "loi_mo_hinh");
+        assert_eq!(res["score"], 0.5, "điểm từ khoá của bài B");
+    }
     db.drop().await;
 }
 
