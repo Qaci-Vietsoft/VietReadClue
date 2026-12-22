@@ -1,0 +1,26 @@
+{
+  "code": "ha-noi-2026",
+  "tinh": "Hà Nội",
+  "nam_thi": 2026,
+  "nam_hoc": "2026–2027",
+  "ten": "Hà Nội · tuyển sinh 10 năm 2026",
+  "thoi_gian_phut": 40,
+  "tong": 4,
+  "van_ban": [
+    { "so": 1, "goi_y_the_loai": ["tho"] }
+  ],
+  "cau": [
+    { "so": 1, "van_ban": 1, "muc": "nhan_biet", "loai": "short", "diem": 0.5 },
+    { "so": 2, "van_ban": 1, "muc": "nhan_biet", "loai": "short", "diem": 0.5 },
+    { "so": 3, "van_ban": 1, "muc": "thong_hieu", "loai": "short", "diem": 1 },
+    { "so": 4, "van_ban": 1, "muc": "thong_hieu", "loai": "short", "diem": 1 },
+    { "so": 5, "van_ban": 1, "muc": "van_dung", "loai": "short", "diem": 1 }
+  ],
+  "phan_viet": "Đề thật còn phần Viết, ReadClue chưa chấm phần này.",
+  "nguon": "https://img.loigiaihay.com/picture/share_img/2026/0601/de-thi-vao-10-mon-van-ha-noi-nam-2026-1780300633.pdf#page=1",
+  "gia_dinh": [
+    "Cấu trúc đã đối chiếu với đề thật: một bài thơ, 5 câu tự luận Đọc hiểu, 0,5 + 0,5 + 1 + 1 + 1 = 4 điểm (docs/use-cases.md phụ lục C).",
+    "Thời gian phần Đọc hiểu 40 phút là giả định tạm, chờ giáo viên chốt (đề thật tính giờ cho cả bài).",
+    "Phân mức câu 1–2 nhận biết, 3–4 thông hiểu, 5 vận dụng là giả định tạm, chờ giáo viên chốt trước khi duyệt đề."
+  ]
+}

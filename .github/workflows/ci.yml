@@ -31,6 +31,7 @@ jobs:
           workspaces: server
       - run: cargo test --workspace
       - run: cargo run --bin seed -- ../content/seed --check
+      - run: cargo run --bin seed -- ../content/exams --check
 
   web:
     runs-on: ubuntu-latest

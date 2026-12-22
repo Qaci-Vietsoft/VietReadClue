@@ -1,12 +1,14 @@
 //! Các đường API. Kiểu dữ liệu và hàm dùng chung nằm ở đây; mỗi nhóm đường một module con:
 //! `practice` (luyện tập ẩn danh, xếp mức), `classroom` (học sinh trong lớp, giáo viên),
-//! `review` (duyệt kho câu hỏi).
+//! `review` (duyệt kho câu hỏi), `exam` (đề thi thử).
 
 mod classroom;
+mod exam;
 mod practice;
 mod review;
 
 use classroom::*;
+use exam::*;
 use practice::*;
 use review::*;
 
@@ -50,6 +52,7 @@ pub fn routes() -> Router<AppState> {
         .route("/api/review/questions", get(review_questions))
         .route("/api/review/questions/:id", patch(update_question))
         .route("/api/review/passages/:id/draft-questions", post(draft_questions))
+        .route("/api/exams", get(list_exams))
 }
 
 // ---------- Kiểu dữ liệu ----------
@@ -137,9 +140,24 @@ async fn load_passage(state: &AppState, id: Uuid) -> Result<PassageRow, ApiError
         .ok_or_else(|| ApiError::not_found("Không tìm thấy văn bản."))
 }
 
+/// Điều kiện SQL "văn bản `p` không thuộc đề thi thử nào": văn bản của đề không hiện ở thư viện,
+/// bài luyện, xếp mức (học sinh chỉ gặp nó lần đầu khi làm đề).
+const NOT_EXAM_PASSAGE: &str = "NOT EXISTS (SELECT 1 FROM exam_passages ep WHERE ep.passage_id = p.id)";
+
+/// Văn bản cho bài luyện: văn bản của đề thi thử coi như không có (404).
+async fn load_practice_passage(state: &AppState, id: Uuid) -> Result<PassageRow, ApiError> {
+    sqlx::query_as::<_, PassageRow>(&format!("SELECT {PASSAGE_COLS} FROM passages p WHERE id = $1 AND {NOT_EXAM_PASSAGE}"))
+        .bind(id)
+        .fetch_optional(&state.pool)
+        .await?
+        .ok_or_else(|| ApiError::not_found("Không tìm thấy văn bản."))
+}
+
+/// Câu đã duyệt của bài luyện. Câu của đề thi thử (`exam_id`) không bao giờ vào bài luyện, nên
+/// đường chấm bài luyện từ chối chúng (400 "không thuộc văn bản này").
 async fn approved_questions(state: &AppState, passage: Uuid) -> Result<Vec<QuestionRow>, ApiError> {
     Ok(sqlx::query_as::<_, QuestionRow>(&format!(
-        "SELECT {QUESTION_COLS} FROM questions WHERE passage_id = $1 AND status = 'approved' ORDER BY position"
+        "SELECT {QUESTION_COLS} FROM questions WHERE passage_id = $1 AND status = 'approved' AND exam_id IS NULL ORDER BY position"
     ))
     .bind(passage)
     .fetch_all(&state.pool)
