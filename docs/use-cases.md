@@ -20,6 +20,11 @@ Giúp học sinh luyện Đọc hiểu Ngữ văn, biết mình mất điểm �
 
 Đối thủ đã làm được từng phần. ChatGPT và Gemini hỗ trợ soạn đề, giải thích, chấm bài. Azota và OLM hỗ trợ giao bài và đã dùng AI chấm tự luận. HocKha có thi thử vào 10 và chấm AI theo barem. Loigiaihay và VietJack có kho đề Đọc hiểu ngoài SGK. Phạm vi đã kiểm của từng sản phẩm nằm ở phụ lục A.
 
+Xem [features.md](features.md) để biết:
+- Mỗi tính năng phải bằng hay hơn đối thủ nào.
+- Cách so trực tiếp với HocKha, Azota và OLM.
+- Ngưỡng thành công của từng tính năng.
+
 **Khác biệt phải chứng minh là cả vòng học [I].**
 
 > Làm bài → Chấm từng ý → Chỉ ý thiếu → Gợi mở → Tô căn cứ → Tự sửa → Luyện lại điểm yếu → Báo cáo tiến bộ.

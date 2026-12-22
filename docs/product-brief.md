@@ -39,7 +39,7 @@ Xem [12 use case, ma trận bằng chứng và cách đo](use-cases.md). Dùng l
 
 ## 4. Danh sách tính năng và thứ tự
 
-Ưu tiên phần giúp kiểm chứng vòng học trong demo và thử nghiệm.
+Ưu tiên phần giúp kiểm chứng vòng học trong demo và thử nghiệm. Danh sách chi tiết theo hạng giá trị (F01–F13) nằm ở [features.md](features.md). Tài liệu đó có mức so với từng đối thủ, lý do dùng và tiêu chí thành công của mỗi tính năng.
 
 ### P0, bản đầu
 

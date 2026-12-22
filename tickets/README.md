@@ -86,16 +86,24 @@ Lập ngày 18/12/2026 từ `docs/product-brief.md`. Phần **Xong khi** và **T
 | T13 | Ôn câu sai sau 1, 3, 7 ngày (trên máy học sinh) | |
 | T14 | Tự luyện không tài khoản, tiến độ trên máy; vào lớp phải tick phụ huynh đồng ý | Xác minh phụ huynh, rút lại đồng ý, xoá dữ liệu theo yêu cầu, đồng bộ tiến độ |
 
-## Lộ trình 6 tuần (xem `docs/roadmap.md`)
+## Đợt feature theo OpenSpec (xem `docs/roadmap.md`)
 
-| Ticket | Việc | Ai làm | Ước lượng | Phụ thuộc | Change OpenSpec | Trạng thái |
+Thứ tự làm theo đợt: trong một đợt các luồng chạy song song; sang đợt sau khi phụ thuộc đã merge. Mỗi ticket là một change trong `openspec/changes/` (proposal, spec, design, tasks) và một PR. Bắt đầu một change bằng `/openspec-apply-change <tên>`. Tiêu chí thành công của từng ticket nằm ở [`docs/features.md`](../docs/features.md) (F01–F13).
+
+| Đợt | Ticket | Việc | Ai làm | Phụ thuộc | Change OpenSpec | Trạng thái |
 |---|---|---|---|---|---|---|
-| T22 | Đợt 0: đặc tả nền OpenSpec, tách api.rs, test API với Postgres | Agent | 1 ngày | — | `add-baseline-specs` | Chưa làm |
-| T23 | Đợt A: chấm trả lời ngắn bằng Gemini theo từng ý, gợi ý từng bước, giải thích phương án sai | Agent | 4–5 ngày | T22 | `add-ai-grading` | Chưa làm |
-| T24 | Đợt A5: bộ đo chất lượng chấm (≥ 80 bài làm có điểm giáo viên) | Cả hai | 2 ngày | — | `add-ai-grading` | Chưa làm |
-| T25 | Đợt B: dây chuyền soạn nội dung, 60 bài/300 câu, hiệu chỉnh độ khó, đề thi thử | Cả hai | 2–3 tuần (song song) | T02, T23 | `add-content-pipeline` | Chưa làm |
-| T26 | Đợt C: màn đọc mới, tô cụm từ, thử lại có gợi ý, nhiệm vụ theo điểm yếu. C5 học khi mất mạng để P1 | Agent | 1,5 tuần | T23 | `redesign-student-practice` | Chưa làm |
-| T27 | Đợt D: đăng nhập Google cho giáo viên, nhập văn bản riêng, bảng điểm và sửa từng ý AI chấm | Agent | 1 tuần | T22 | `add-teacher-accounts-import` | Chưa làm |
-| [T30](T30-bao-cao-phu-huynh-toi-thieu.md) | P0 · D5 tuần 3, báo cáo PH tối thiểu (UC-08, tách từ T17) | Cả hai | — | T25, T26, T27 | `add-teacher-accounts-import` | Chưa làm |
-| T28 | Đợt E: triển khai (Pages + Azure + Neon), lớp mẫu, kịch bản demo | Cả hai | 2 ngày | T23–T27, T30 | `deploy-demo` | Chưa làm |
-| T29 | Đợt F: đồng ý của PH, thử 20 HS, đề trước/sau, thời gian GV, khớp AI, ngày 7 và giá 79.000đ/tháng | Cả hai | 3 tuần | T28, T14 | `prepare-pilot` | Chưa làm |
+| 0 | T22 | Test cho hành vi nền rồi archive | Agent | — | [`add-baseline-specs`](../openspec/changes/add-baseline-specs/) | Chưa làm |
+| 1 | [T23](T23-cham-tung-y-rubric-bang-gemini.md) | Chấm từng ý rubric bằng Gemini, giải thích phương án sai, trần chi phí | Agent | T22 | [`add-rubric-item-grading`](../openspec/changes/add-rubric-item-grading/) | Chưa làm |
+| 1 | [T24](T24-bo-do-chat-luong-cham.md) | Bộ đo chất lượng chấm (≥ 80 bài có nhãn GV), lệnh `eval-grading` | Cả hai | — (chạy với T23) | [`add-grading-eval`](../openspec/changes/add-grading-eval/) | Chưa làm |
+| 1 | [T25](T25-day-chuyen-noi-dung-60-bai-300-cau-hieu-chinh-do-kho.md) | Dây chuyền nội dung: `draft-content`, hiệu chỉnh độ khó, 60 bài/300 câu | Cả hai | T02; T23 trước khi merge | [`add-content-pipeline`](../openspec/changes/add-content-pipeline/) | Chưa làm |
+| 1 | [T27](T27-tai-khoan-giao-vien-dang-nhap-google-vao-lop-bang-link.md) | Tài khoản GV (Google), nhiều lớp, vào lớp bằng link/QR, xoá HS | Agent | T22 | [`add-teacher-accounts`](../openspec/changes/add-teacher-accounts/) | Chưa làm |
+| 2 | [T26](T26-vong-sua-goi-y-ba-bac-to-cum-tu.md) | Vòng sửa: gợi ý 3 bậc, màn đọc mới, tô cụm từ, sửa một lần | Agent | T23 | [`add-revise-loop`](../openspec/changes/add-revise-loop/) | Chưa làm |
+| 2 | [T31](T31-de-thi-thu-doc-hieu-vao-10-theo-mau-tinh.md) | Đề thi thử Đọc hiểu vào 10 theo mẫu tỉnh | Agent | T23, T25; chữa bài chờ T26 | [`add-mock-exam`](../openspec/changes/add-mock-exam/) | Chưa làm |
+| 2 | [T32](T32-giao-vien-nhap-van-ban-rieng-ai-soan-cau-duyet-giao.md) | GV nhập văn bản riêng → AI soạn câu → duyệt → giao | Agent | T27 | [`add-teacher-import`](../openspec/changes/add-teacher-import/) | Chưa làm |
+| 2 | [T33](T33-bang-diem-ai-can-chu-y-giao-vien-sua-tung-y-xuat-csv.md) | Bảng điểm "ai cần chú ý", GV sửa từng ý, xuất CSV | Agent | T23, T27 | [`add-class-grading-review`](../openspec/changes/add-class-grading-review/) | Chưa làm |
+| 2 | [T34](T34-lam-quen-3-buoc-va-nhiem-vu-hom-nay.md) | Làm quen 3 bước, nhiệm vụ hôm nay theo điểm yếu (chỉ web) | Agent | T22 | [`add-daily-mission`](../openspec/changes/add-daily-mission/) | Chưa làm |
+| 3 | [T30](T30-bao-cao-phu-huynh-toi-thieu.md) | Báo cáo PH tối thiểu do GV kiểm | Cả hai | T31, T33, T34 | [`add-parent-report`](../openspec/changes/add-parent-report/) | Chưa làm |
+| 3 | [T28](T28-trien-khai-demo-lop-mau-kich-ban-7-phut.md) | Triển khai demo, lớp mẫu, kịch bản 7 phút | Cả hai | Đợt 1–2, T30 | [`deploy-demo`](../openspec/changes/deploy-demo/) | Chưa làm |
+| 4 | [T29](T29-chuan-bi-thu-nghiem-dong-y-ph-chi-so-dat-truoc.md) | Đồng ý PH, sự kiện ẩn danh, 4 chỉ số, trang đặt trước 79.000đ | Cả hai | T28, T14 | [`prepare-pilot`](../openspec/changes/prepare-pilot/) | Chưa làm |
+
+T19 (trò chơi hoá) chỉ còn huy hiệu và chuỗi ngày; mục tiêu tuần đã chuyển vào T34. P1 chưa mở change: học khi mất mạng, mã khôi phục, nhập đề từ ảnh (T16), trung tâm nhiều lớp.

@@ -4,7 +4,8 @@
 - **Ai làm** Cả hai
 - **Trạng thái** Chưa làm
 - **Ước lượng** —
-- **Phụ thuộc** T25/B4, T26/C4, T27/D3. Dữ liệu thật cần T14 và quy trình đồng ý ở T29/F.
+- **Phụ thuộc** T31 (đề thi thử), T33 (bảng điểm, phán định từng ý), T34 (nhiệm vụ theo điểm yếu). Dữ liệu thật cần T14 và quy trình đồng ý ở T29.
+- **Change OpenSpec** `openspec/changes/add-parent-report/`
 - **Người nhận / PR** (điền khi bắt đầu)
 
 ## Mục tiêu
@@ -13,14 +14,17 @@ Từ bảng lớp, GV mở báo cáo riêng để PH biết con đang mất đi�
 
 ## Xong khi
 
-- [ ] Từ D3, chọn một HS trong lớp mẫu và xem đúng dữ liệu của em đó, không lẫn tên hay bài của bạn cùng lớp.
-- [ ] Hiện điểm Đọc hiểu ước tính trên đề thử Hà Nội /4 theo lần nộp đầu đã được GV kiểm. Ghi riêng điểm sau sửa nếu có. Không dự báo điểm thi thật.
-- [ ] Nêu một kỹ năng còn yếu nhất kèm thể loại, số câu quan sát, ví dụ thiếu ý và một bài luyện tiếp theo từ C4. Nếu thiếu dữ liệu, ghi rõ thay vì tự suy đoán.
-- [ ] T28 trình diễn được trong một phút trên điện thoại và máy tính với dữ liệu giả lập, kể cả trường hợp chưa có bài.
-- [ ] Báo cáo cho GV xem trước. Chỉ gửi riêng trong đợt F sau khi rà soát đồng ý và người nhận. T29 đo phản hồi giá riêng, không yêu cầu mua để xem báo cáo thử.
+- [ ] Từ bảng lớp (D3), chọn một HS trong lớp mẫu và xem đúng dữ liệu của em đó trong tuần đã chọn, không lẫn biệt danh, bài hay thứ hạng của bạn cùng lớp; GV lớp khác mở thì nhận "không tìm thấy".
+- [ ] Hiện điểm Đọc hiểu ước tính trên đề thử theo thang của đề (Hà Nội /4) từ lần nộp đầu, tính theo phán định từng ý sau khi GV kiểm. Ghi riêng điểm sau sửa nếu có. Luôn kèm câu không dự báo điểm thi thật.
+- [ ] Nêu một kỹ năng còn yếu nhất kèm thể loại, số câu quan sát (≥ 3), số câu thiếu ý, ví dụ thiếu ý bằng gợi ý của ý (không lộ từ khoá) và một bài luyện tiếp theo cùng thể loại. Nếu thiếu dữ liệu, ghi "chưa đủ bài để nhận xét" thay vì tự suy đoán.
+- [ ] Báo cáo cho GV xem trước: nút "Đã kiểm" khoá khi còn ý đề thử chưa kiểm; bản đã kiểm được chốt. Chỉ đánh dấu gửi khi hồ sơ đồng ý ghi kênh nhận báo cáo (đợt F, T29); trước đó nút gửi khoá kèm lý do.
+- [ ] Không yêu cầu mua hay đăng ký để xem báo cáo; T29 đo phản hồi giá riêng. Xoá HS hoặc rút đồng ý thì xoá luôn mọi báo cáo của em đó.
+- [ ] T28 trình diễn được trong một phút trên điện thoại (390px) và máy tính (1280px) với dữ liệu giả lập, kể cả trường hợp chưa có bài.
 
 ## Tệp liên quan
 
+- [Change OpenSpec `add-parent-report`](../openspec/changes/add-parent-report/) (proposal, spec `classroom/parent-report`, design, tasks)
+- Mã dự kiến: `server/crates/readclue-server/src/report.rs`, `src/routes/parent_report.rs`, `server/migrations/0008_parent_reports.sql`, `web/src/pages/ParentReport.tsx`, nút ở `web/src/pages/Teacher.tsx`
 - [UC-08, báo cáo mẫu và phép đo E4](../docs/use-cases.md)
 - [Đợt D, E và F](../docs/roadmap.md)
 - [T17 và các phụ thuộc](README.md)

@@ -33,7 +33,40 @@ Nguyên tắc: làm trước những gì **người xem demo thấy được tro
 | 4 | F. Chuẩn bị thử nghiệm | Xác nhận đồng ý, đo bốn chỉ số, chuẩn bị đề trước/sau và trang đặt trước |
 | 5–6 | **Thử nghiệm 20 học sinh** | Báo cáo thời gian GV, độ khớp AI, ngày 7, chấp nhận giá, tỉ lệ duyệt và điểm trước/sau |
 
-Mỗi đợt A–F là một change OpenSpec (`add-ai-grading`, `add-content-pipeline`, `redesign-student-practice`, `add-teacher-accounts-import`, `deploy-demo`, `prepare-pilot`) và một PR riêng. Bảng `tickets/README.md` thêm T22+ trỏ tới các change này.
+Các mục A–F bên dưới mô tả **nội dung kỹ thuật**. **Thứ tự làm** do các đợt feature dưới đây quyết định: mỗi dòng là một change OpenSpec trong `openspec/changes/`, một ticket và một PR riêng.
+
+## Đợt feature theo OpenSpec (thứ tự làm)
+
+Nguyên tắc xếp: (1) change mở khoá nhiều use case P0 nhất làm trước; (2) trong cùng đợt, các luồng không đụng cùng tệp/bảng để chạy song song bằng nhiều agent; (3) change chỉ bắt đầu khi change nó phụ thuộc đã merge (hoặc đã chốt giao diện trong `design.md`).
+
+Hạng giá trị, mức so với đối thủ và tiêu chí thành công của từng change nằm ở [features.md](features.md).
+
+Spec chính ở `openspec/specs/` đã được sync từ `add-baseline-specs` (22/12/2026). Change đó vẫn mở để bổ sung test cho hành vi nền.
+
+| Đợt | Change | Ticket | Use case | Nội dung (mục kỹ thuật) | Phụ thuộc | Migration giữ chỗ |
+|---|---|---|---|---|---|---|
+| 0 | `add-baseline-specs` | T22 | — | Test cho hành vi nền, rồi archive | — | — |
+| **1** | `add-rubric-item-grading` | T23 | UC-01, 02, 06 | A1 nối Gemini, A2 chấm từng ý có trích, A4 giải thích phương án sai, A6 trần chi phí | T22 | `0002` |
+| **1** | `add-grading-eval` | T24 | UC-06 | A5 bộ đo ≥ 80 bài có nhãn GV, lệnh `eval-grading`, ngưỡng bật AI | — (gắn vào T23 khi chạy) | — |
+| **1** | `add-content-pipeline` | T25 | UC-01, 03, 05 | B1 nguồn hợp lệ, B2 lệnh `draft-content`, B3 hiệu chỉnh độ khó, 60 bài/300 câu | T02 (người) | — |
+| **1** | `add-teacher-accounts` | T27 | UC-05, 06 | D1 đăng nhập Google, nhiều lớp/GV, D4 vào lớp bằng link/QR, xoá HS | T22 | `0003` |
+| **2** | `add-revise-loop` | T26 | UC-02 | A3 gợi ý 3 bậc, C2 màn đọc mới + tô cụm từ, C3 sửa một lần, lưu điểm lần đầu/lần sửa | T23 | `0004` (+ `0010` nếu T33 merge trước, để cập nhật view điểm) |
+| **2** | `add-mock-exam` | T31 | UC-01 | B4 đề thi thử theo mẫu tỉnh (Hà Nội trước), đồng hồ, thang điểm thi, khoá điểm lần đầu | T23, T25; chế độ chữa (nhóm task 6) chờ T26 | `0005` |
+| **2** | `add-teacher-import` | T32 | UC-05 | D2 dán văn bản/PDF có lớp chữ → AI soạn 5 câu → duyệt → giao; văn bản riêng của GV | T27 | `0006` |
+| **2** | `add-class-grading-review` | T33 | UC-06 | D3 GV kiểm/sửa từng ý AI chấm, "ai cần chú ý", xuất CSV | T23, T27 | `0007` |
+| **2** | `add-daily-mission` | T34 | UC-03 | C1 làm quen 3 bước, C4 nhiệm vụ hôm nay theo kỹ năng × thể loại yếu + câu sai đến hạn | T22 (chỉ web, chạy song song bất cứ lúc nào) | — |
+| **3** | `add-parent-report` | T30 | UC-08 | D5 báo cáo PH tối thiểu do GV kiểm | T31, T33, T34 | `0008` |
+| **3** | `deploy-demo` | T28 | tất cả P0 | E triển khai, lớp mẫu, kịch bản demo 7 phút | đợt 1–2, T30 | — |
+| **4** | `prepare-pilot` | T29 | UC-07 + 4 chỉ số | F đồng ý PH, sự kiện ẩn danh, đề trước/sau, trang đặt trước 79.000đ | T28, T14 | `0009` |
+
+**Luồng song song gợi ý (1 người + agent):**
+- Đợt 1 có 4 luồng độc lập: chấm (T23), bộ đo (T24, phần gán nhãn là việc người), nội dung (T25, chạy dài 2–3 tuần), tài khoản GV (T27). T23 và T27 đụng tệp khác nhau (`grading.rs`/`llm-gateway` và `routes/classroom.rs`/auth).
+- Đợt 2 có 5 luồng: phía HS (T26, T31, T34) và phía GV (T32, T33). T26 và T31 cùng dùng kết quả chấm từng ý nên chốt kiểu dữ liệu ở `design.md` của T23 trước.
+- Đợt 3 hội tụ để demo cuối tuần 3; đợt 4 sau demo.
+- Thứ tự merge nên giữ: T23 trước T25 (cùng sửa lời nhắc soạn câu trong `local_model.rs`); T27 trước T32, T33; T26 trước nhóm task 6 của T31.
+- Giao diện dùng chung đã chốt trong `design.md`: kết quả chấm từng ý `cham_y` (T23), lần làm và cột `revised_*` (T26), phiên GV `Authorization: Bearer` + `/api/teacher/classes/:id/…` (T27), view `effective_submission_scores` và bảng `answer_item_reviews` (T33).
+
+**P1 chưa mở change:** học khi mất mạng (C5), mã khôi phục (C6), nhập đề từ ảnh (T16), trung tâm nhiều lớp (UC-09). Mở change khi có kết quả thử nghiệm.
 
 ---
 
@@ -88,7 +121,7 @@ Trước khi viết mã: chạy skill `improve-ui` trên các trang hiện có �
 
 **D1. Đăng nhập Google cho giáo viên** (giáo viên là người lớn): chép `FirebaseAuthProvider` từ `27.VietNotion/vietnotion/crates/server/src/auth.rs` và `google_keys.rs`, `web/src/firebase.ts`. Nhớ cập nhật `no_bypass.rs` cho đúng một đường ra thứ hai (tải khoá công khai Google), như VietNotion đã làm. Một giáo viên có nhiều lớp; khoá giáo viên cũ thành "nhập khoá để nhận lớp về tài khoản".
 
-**D2. Nhập văn bản của mình (Smart Import, đưa P1 lên):** dán văn bản hoặc tải PDF có lớp chữ → AI soạn 5 câu (B2) → giáo viên sửa/duyệt ngay trong màn duyệt hiện có → giao cho lớp. Văn bản này **riêng của giáo viên**, không vào kho chung (cột `owner_teacher_id`, migration `0003`), nên không vướng bản quyền kho công khai.
+**D2. Nhập văn bản của mình (Smart Import, đưa P1 lên):** dán văn bản hoặc tải PDF có lớp chữ → AI soạn 5 câu (B2) → giáo viên sửa/duyệt ngay trong màn duyệt hiện có → giao cho lớp. Văn bản này **riêng của giáo viên**, không vào kho chung (cột `owner_teacher_id`, migration `0006`), nên không vướng bản quyền kho công khai.
 
 **D3. Bảng điểm hữu ích:** thẻ tổng quan (kỹ năng yếu nhất của lớp, học sinh chưa nộp, học sinh tụt điểm); lọc theo bài; giáo viên kiểm và sửa từng ý AI chấm (lưu phán định từng ý và điểm trước/sau để đối chiếu A5); xuất CSV.
 
