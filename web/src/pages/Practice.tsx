@@ -1,13 +1,23 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, type AnswerIn, type GradeResult } from "../api";
 import { ErrorBox, GenreChip, LevelChip, Loading, useAsync } from "../components/common";
+import { BottomSheet, NARROW_QUERY, useMediaQuery } from "../components/BottomSheet";
 import { PassageView } from "../components/PassageView";
-import { Highlighter, Icon } from "../components/icons";
+import { BookOpenCheck, Highlighter, Icon } from "../components/icons";
 import { QuestionCard, type Draft } from "../components/QuestionCard";
 import { pct } from "../labels";
 import { recordAttempt, type LevelChange } from "../progress";
 import { memberCard, useProgress } from "../store";
+
+/**
+ * Màn đọc (design D6 của add-revise-loop): `doc` → `lam` → `ket_qua`.
+ * - `doc`: chỉ có văn bản và nút "Đã đọc xong"; câu hỏi đã tải nhưng chưa render.
+ * - `lam`: câu hỏi hiện ra, văn bản vẫn trên màn hình. Máy tính: hai cột như cũ. Điện thoại
+ *   (≤ 720px): câu hỏi nằm trong ngăn kéo dưới, văn bản cuộn và tô được phía trên.
+ * - `ket_qua`: đã nộp, xem kết quả từng câu.
+ */
+type Phase = "doc" | "lam" | "ket_qua";
 
 export function Practice() {
   const { id = "" } = useParams();
@@ -23,8 +33,12 @@ export function Practice() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [change, setChange] = useState<LevelChange>(null);
+  const [readDone, setReadDone] = useState(false);
+  const narrow = useMediaQuery(NARROW_QUERY);
+  const panelHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
+    setReadDone(false);
     setDrafts({});
     setResult(null);
     setActive(0);
@@ -34,6 +48,7 @@ export function Practice() {
   if (loading) return <Loading />;
   if (error || !p) return <ErrorBox message={error ?? "Không tải được bài."} onRetry={reload} />;
 
+  const phase: Phase = result ? "ket_qua" : readDone ? "lam" : "doc";
   const questions = p.questions;
   const draftOf = (qid: string): Draft => drafts[qid] ?? { evidence: [] };
   const current = questions[active];
@@ -44,7 +59,7 @@ export function Practice() {
   }).length;
 
   const toggle = (i: number) => {
-    if (!current || result) return;
+    if (!current || phase !== "lam") return;
     const d = draftOf(current.id);
     const evidence = d.evidence.includes(i) ? d.evidence.filter((x) => x !== i) : [...d.evidence, i].sort((a, b) => a - b);
     setDrafts({ ...drafts, [current.id]: { ...d, evidence } });
@@ -74,10 +89,50 @@ export function Practice() {
     }
   };
 
+  const finishReading = () => {
+    setReadDone(true);
+    setActive(0);
+    // Chuyển tiêu điểm tới phần câu hỏi vừa hiện. Điện thoại: câu hỏi ở ngăn kéo dưới nên đưa
+    // văn bản về đầu để em đọc lại khi làm bài; máy tính: cuộn tới câu hỏi nếu đang khuất.
+    if (narrow) window.scrollTo({ top: 0 });
+    requestAnimationFrame(() => panelHeading.current?.focus({ preventScroll: narrow }));
+  };
+
+  const memberNotice = member && <div className="notice small">Bài giao của lớp <b>{member.className}</b>. Kết quả sẽ gửi cho giáo viên.</div>;
+
+  const cards = questions.map((q, i) => (
+    <QuestionCard
+      key={q.id}
+      index={i}
+      question={q}
+      draft={draftOf(q.id)}
+      active={i === active}
+      result={result?.results.find((r) => r.question_id === q.id)}
+      onActivate={() => setActive(i)}
+      onChange={(d) => setDrafts({ ...drafts, [q.id]: d })}
+    />
+  ));
+
+  const actions = !result ? (
+    <div className="sticky-submit">
+      <span className="muted small" style={{ alignSelf: "center" }}>Đã làm {answered}/{questions.length}</span>
+      <button className="btn primary" disabled={submitting || answered === 0} onClick={submit}>
+        {submitting ? "Đang chấm…" : "Nộp bài"}
+      </button>
+    </div>
+  ) : (
+    <div className="row">
+      <Link className="btn primary" to="/thu-vien">Chọn bài tiếp theo</Link>
+      <button className="btn" onClick={() => { setResult(null); setDrafts({}); setActive(0); setChange(null); }}>Làm lại bài này</button>
+    </div>
+  );
+
+  const summary = result ? `Kết quả ${pct(result.score)}` : `Đã làm ${answered}/${questions.length}`;
+
   return (
     <div className="stack">
       {result && <ResultSummary score={result.score} change={change} inClass={!!member} />}
-      <div className="practice">
+      <div className={`practice${phase === "doc" ? " reading" : ""}${narrow ? " narrow" : ""}`}>
         <article className="card reader" aria-label="Văn bản">
           <div className="meta">
             <GenreChip genre={p.genre} />
@@ -86,7 +141,7 @@ export function Practice() {
           </div>
           <h1>{p.title}</h1>
           <p className="muted small">{p.author}{p.source && p.source !== p.author ? ` · ${p.source}` : ""}</p>
-          {!result && current && (
+          {phase === "lam" && current && (
             <div className="hint-bar"><Icon as={Highlighter} /><span>Đang tô căn cứ cho <b>câu {active + 1}</b>. Bấm lại vào câu đã tô để bỏ.</span></div>
           )}
           {result && currentResult && (
@@ -103,39 +158,39 @@ export function Practice() {
             isPoem={p.genre === "tho"}
             picked={current ? draftOf(current.id).evidence : []}
             expected={currentResult?.expected_evidence ?? []}
-            onToggle={result ? undefined : toggle}
+            onToggle={phase === "lam" ? toggle : undefined}
           />
-        </article>
-
-        <div className="stack">
-          {member && <div className="notice small">Bài giao của lớp <b>{member.className}</b>. Kết quả sẽ gửi cho giáo viên.</div>}
-          {questions.map((q, i) => (
-            <QuestionCard
-              key={q.id}
-              index={i}
-              question={q}
-              draft={draftOf(q.id)}
-              active={i === active}
-              result={result?.results.find((r) => r.question_id === q.id)}
-              onActivate={() => setActive(i)}
-              onChange={(d) => setDrafts({ ...drafts, [q.id]: d })}
-            />
-          ))}
-          {submitError && <ErrorBox message={submitError} />}
-          {!result ? (
-            <div className="sticky-submit">
-              <span className="muted small" style={{ alignSelf: "center" }}>Đã làm {answered}/{questions.length}</span>
-              <button className="btn primary" disabled={submitting || answered === 0} onClick={submit}>
-                {submitting ? "Đang chấm…" : "Nộp bài"}
+          {phase === "doc" && (
+            <div className="read-done">
+              {memberNotice}
+              <p className="muted small">Đọc hết văn bản một lượt. Đọc xong em bấm nút bên dưới để xem câu hỏi.</p>
+              <button type="button" className="btn primary" onClick={finishReading}>
+                <Icon as={BookOpenCheck} size={18} />
+                Đã đọc xong
               </button>
             </div>
-          ) : (
-            <div className="row">
-              <Link className="btn primary" to="/thu-vien">Chọn bài tiếp theo</Link>
-              <button className="btn" onClick={() => { setResult(null); setDrafts({}); setActive(0); setChange(null); }}>Làm lại bài này</button>
-            </div>
           )}
-        </div>
+        </article>
+
+        {phase !== "doc" && (narrow ? (
+          <BottomSheet title="Câu hỏi" summary={summary} footer={actions}>
+            <div className="stack">
+              <h2 className="sr-only" ref={panelHeading} tabIndex={-1}>Câu hỏi</h2>
+              {memberNotice}
+              {cards}
+              {submitError && <ErrorBox message={submitError} />}
+            </div>
+          </BottomSheet>
+        ) : (
+          <section className="stack" aria-labelledby="cau-hoi">
+            <h2 className="panel-title" id="cau-hoi" ref={panelHeading} tabIndex={-1}>Câu hỏi</h2>
+            {memberNotice}
+            {cards}
+            {submitError && <ErrorBox message={submitError} />}
+            {actions}
+          </section>
+        ))}
+
       </div>
     </div>
   );
