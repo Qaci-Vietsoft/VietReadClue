@@ -2,17 +2,17 @@
 
 ## 1. Đọc và kiểm bộ đo (làm được trước khi T23 merge)
 
-- [ ] 1.1 Tạo `src/eval.rs` với kiểu dòng theo design D1, đọc JSONL, nạp câu hỏi từ `content/seed/` và `content/eval/questions/` qua `content::check`; kiểm bằng test đơn vị: dòng trỏ câu không tồn tại, câu trắc nghiệm, `id` trùng, `gv.y` sai số phần tử đều bị loại kèm số dòng
-- [ ] 1.2 Kiểm `rubric_sha` (dùng hàm của T23; nếu T23 chưa merge thì viết tạm cùng thuật toán trong `eval.rs` và thay khi merge) và `nguoi_gan` dạng `GV<số>`; kiểm bằng test đơn vị: rubric thêm một ý thì dòng bị báo hết hiệu lực; `nguoi_gan = "model"` bị loại
-- [ ] 1.3 Kiểm độ phủ (≥ 80 hợp lệ; ≥ 15 mỗi mức; ≥ 8 mỗi nhóm `lac_de`, `khong_dau`, `chep_nguyen_van`) và `that_an_danh` phải có `dong_y: true`; kiểm bằng test đơn vị với bộ đo giả 72 bài (báo thiếu 8) và 90 bài có 5 bài không dấu (báo thiếu 3)
-- [ ] 1.4 Kiểm định danh bằng `PiiShield::mask` cục bộ (design D5), có danh sách tên nhân vật được phép; kiểm bằng test đơn vị: bài có "0912345678" bị loại và lỗi không in lại số; tên "Lan" trong danh sách được phép thì không bị loại; `cargo test -p llm-gateway --test no_bypass` vẫn xanh
+- [x] 1.1 Tạo `src/eval.rs` với kiểu dòng theo design D1, đọc JSONL, nạp câu hỏi từ `content/seed/` và `content/eval/questions/` qua `content::check`; kiểm bằng test đơn vị: dòng trỏ câu không tồn tại, câu trắc nghiệm, `id` trùng, `gv.y` sai số phần tử đều bị loại kèm số dòng
+- [x] 1.2 Kiểm `rubric_sha` (dùng hàm của T23; nếu T23 chưa merge thì viết tạm cùng thuật toán trong `eval.rs` và thay khi merge) và `nguoi_gan` dạng `GV<số>`; kiểm bằng test đơn vị: rubric thêm một ý thì dòng bị báo hết hiệu lực; `nguoi_gan = "model"` bị loại
+- [x] 1.3 Kiểm độ phủ (≥ 80 hợp lệ; ≥ 15 mỗi mức; ≥ 8 mỗi nhóm `lac_de`, `khong_dau`, `chep_nguyen_van`) và `that_an_danh` phải có `dong_y: true`; kiểm bằng test đơn vị với bộ đo giả 72 bài (báo thiếu 8) và 90 bài có 5 bài không dấu (báo thiếu 3)
+- [x] 1.4 Kiểm định danh bằng `PiiShield::mask` cục bộ (design D5), có danh sách tên nhân vật được phép; kiểm bằng test đơn vị: bài có "0912345678" bị loại và lỗi không in lại số; tên "Lan" trong danh sách được phép thì không bị loại; `cargo test -p llm-gateway --test no_bypass` vẫn xanh
 
 ## 2. Tính chỉ số và lệnh `eval-grading`
 
-- [ ] 2.1 Viết phần tính trong `eval.rs` theo D3 (độ khớp, sai số, độ khớp từng ý, theo mức và nhóm, lỗi mô hình tính là không khớp); kiểm bằng test đơn vị với số liệu của các scenario: 70/80 cho 87,5%; điểm (1; 0,5) so với (0,5; 0,5) cho 0,25; 4 lỗi trên 80 cho sai số tính trên 76 bài
-- [ ] 2.2 Viết kết luận ngưỡng và mã thoát (0/1/2); kiểm bằng test đơn vị: 88% và 0,24 cho chưa đạt (mã 1); 86% và 0,15 cho đạt (mã 0); bộ đo thiếu nhóm cho mã 2
-- [ ] 2.3 Tạo `src/bin/eval_grading.rs` và `[[bin]] eval-grading` trong `Cargo.toml` với `--kiem`, `--chi-tu-khoa`, `--tep`, `--bao-cao`; kiểm bằng `cargo run --bin eval-grading -- --kiem --tep <bộ đo mẫu trong tests/fixtures>` thoát mã 0 mà không đặt `READCLUE_LLM_URL`
-- [ ] 2.4 Báo cáo JSON chỉ chứa `id`, nhóm, phán định từng ý và chỉ số, không chứa `bai_lam`, `trich`, `nhan_xet`; kiểm bằng test đơn vị đọc lại tệp báo cáo và tìm chuỗi bài làm mẫu thì không thấy
+- [x] 2.1 Viết phần tính trong `eval.rs` theo D3 (độ khớp, sai số, độ khớp từng ý, theo mức và nhóm, lỗi mô hình tính là không khớp); kiểm bằng test đơn vị với số liệu của các scenario: 70/80 cho 87,5%; điểm (1; 0,5) so với (0,5; 0,5) cho 0,25; 4 lỗi trên 80 cho sai số tính trên 76 bài
+- [x] 2.2 Viết kết luận ngưỡng và mã thoát (0/1/2); kiểm bằng test đơn vị: 88% và 0,24 cho chưa đạt (mã 1); 86% và 0,15 cho đạt (mã 0); bộ đo thiếu nhóm cho mã 2
+- [x] 2.3 Tạo `src/bin/eval_grading.rs` và `[[bin]] eval-grading` trong `Cargo.toml` với `--kiem`, `--chi-tu-khoa`, `--tep`, `--bao-cao`; kiểm bằng `cargo run --bin eval-grading -- --kiem --tep <bộ đo mẫu trong tests/fixtures>` thoát mã 0 mà không đặt `READCLUE_LLM_URL`
+- [x] 2.4 Báo cáo JSON chỉ chứa `id`, nhóm, phán định từng ý và chỉ số, không chứa `bai_lam`, `trich`, `nhan_xet`; kiểm bằng test đơn vị đọc lại tệp báo cáo và tìm chuỗi bài làm mẫu thì không thấy
 
 ## 3. Đường mô hình (sau khi T23 merge)
 
