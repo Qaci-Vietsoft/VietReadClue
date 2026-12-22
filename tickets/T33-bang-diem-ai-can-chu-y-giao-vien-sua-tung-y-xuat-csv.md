@@ -27,3 +27,13 @@ Khi cả lớp nộp, giáo viên thấy ngay kỹ năng yếu nhất của lớ
 - `server/crates/readclue-server/src/routes/{gradebook.rs (mới),classroom.rs,mod.rs}`, `tests/api.rs`
 - `web/src/pages/Teacher.tsx`, `web/src/api.ts`, thành phần chi tiết bài làm trong `web/src/components/`
 - [Roadmap D3](../docs/roadmap.md), [UC-06 và phụ lục E1, E2](../docs/use-cases.md)
+
+## Chia nhỏ (22/12/2026)
+
+| Ticket | Giai đoạn | Việc | Feature | Nhóm task | Phụ thuộc |
+|---|---|---|---|---|---|
+| T33-2 | Draft | Thẻ “ai cần chú ý” | FR-091 | 3 | — (dùng bảng điểm hiện có) |
+| T33-1 | MVP | GV sửa điểm từng ý | FR-090, FR-092 | 1, 2, 4 | T23-1, T27-2 |
+| T33-3 | MVP | Duyệt xong, xuất CSV | FR-093, FR-094 | 5, 6, 7 | T33-1 |
+
+Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.

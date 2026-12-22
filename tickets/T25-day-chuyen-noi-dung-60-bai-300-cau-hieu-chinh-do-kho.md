@@ -28,3 +28,15 @@ Có đủ 60 bài (15 mỗi thể loại) và 300 câu đã duyệt trước dem
 - `server/crates/llm-gateway/src/local_model.rs` (lời nhắc `DraftQuestions`, chung tệp với T23)
 - `content/sources.json`, `content/drafts/`, `content/seed/`, `content/eval/difficulty.csv`
 - [T02](T02-lap-danh-sach-nguon-ngu-lieu-duoc-phep-dung-ban-quyen.md), [T04](T04-do-kho-van-ban-am-tiet-do-dai-cau-tu-hiem-va-hieu-chinh.md), T31 dùng lại `draft-content`
+
+## Chia nhỏ (22/12/2026)
+
+| Ticket | Giai đoạn | Việc | Feature | Nhóm task | Phụ thuộc |
+|---|---|---|---|---|---|
+| T25-1 | Draft | Danh sách nguồn được phép dùng | FR-030 | 1 | — |
+| T25-2 | Draft | Lệnh soạn đề, nạp và xuất câu đã duyệt | FR-032, FR-033 | 3, 4 | — (merge sau T23-1 vì cùng sửa lời nhắc soạn câu) |
+| T25-3 | MVP | Hiệu chỉnh độ khó | FR-031 | 2 | T25-1 |
+| T25-4 | MVP | Lô 1: 30 bài truyện, thơ | FR-034 | 5 | T25-2 |
+| T25-5 | MVP | Lô 2: 30 bài nghị luận, thông tin | FR-035 | 5 | T25-2 |
+
+Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.

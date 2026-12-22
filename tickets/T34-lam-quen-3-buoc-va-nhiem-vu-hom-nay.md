@@ -26,3 +26,13 @@ Cho học sinh lý do quay lại mỗi ngày (UC-03, chỉ số ngày 7 ≥ 40%)
 - [C1, C4 và đợt feature](../docs/roadmap.md), [UC-03 và phép đo E3](../docs/use-cases.md)
 - `web/src/progress.ts`, `web/src/progress.test.ts`, mới `web/src/mission.ts`, `web/src/mission.test.ts`, `web/src/pages/Onboarding.tsx`; sửa `web/src/pages/{Home,ProgressPage,Placement}.tsx`, `web/src/App.tsx`
 - [T19](T19-p1-tro-choi-hoa-nhe-chuoi-ngay-muc-tieu-tuan.md) (huy hiệu và trò chơi hoá còn lại ở P1), [T30](T30-bao-cao-phu-huynh-toi-thieu.md) (cùng quy tắc ô yếu nhất)
+
+## Chia nhỏ (22/12/2026)
+
+| Ticket | Giai đoạn | Việc | Feature | Nhóm task | Phụ thuộc |
+|---|---|---|---|---|---|
+| T34-1 | Draft | Làm quen 3 bước, tiến độ theo ô | FR-100, FR-101 | 1, 2 | — |
+| T34-2 | MVP | Nhiệm vụ hôm nay | FR-102 | 3 | T34-1 |
+| T34-3 | Thử nghiệm | Mục tiêu và tổng kết tuần | FR-103 | 4, 5 | T34-2 |
+
+Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.

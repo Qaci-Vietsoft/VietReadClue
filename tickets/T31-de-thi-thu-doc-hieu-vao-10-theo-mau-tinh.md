@@ -29,3 +29,15 @@ Học sinh lớp 9 làm đề Đọc hiểu đúng mẫu Hà Nội 2026 có gi�
 - `web/src/exam.ts`, mới `web/src/pages/{Exam,ExamList}.tsx`; sửa `App.tsx`, `pages/{ClassPage,Teacher,ProgressPage}.tsx`
 - `content/exams/templates/ha-noi-2026.json`, `content/exams/*.json`
 - [T25](T25-day-chuyen-noi-dung-60-bai-300-cau-hieu-chinh-do-kho.md), [T30](T30-bao-cao-phu-huynh-toi-thieu.md)
+
+## Chia nhỏ (22/12/2026)
+
+| Ticket | Giai đoạn | Việc | Feature | Nhóm task | Phụ thuộc |
+|---|---|---|---|---|---|
+| T31-2 | Draft | Làm đề có đồng hồ | FR-073 | 5 | — (dùng đề mẫu giả) |
+| T31-1 | Draft | Mẫu đề thi thử, tách khỏi luyện tập | FR-070 | 1, 2, 3 | — |
+| T31-4 | MVP | Chấm theo thang điểm đề | FR-072 | 4 | T23-1, T26-2, T31-1 |
+| T31-5 | MVP | Chữa đề, GV giao đề cho lớp | FR-074, FR-075 | 6, 7, 8 | T26-5, T31-2, T31-4, T27-2 |
+| T31-3 | MVP | 2 đề Hà Nội 2026 | FR-071 | 2 | T31-1, T25-2 |
+
+Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.

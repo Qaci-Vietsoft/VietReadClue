@@ -37,6 +37,8 @@ Các mục A–F bên dưới mô tả **nội dung kỹ thuật**. **Thứ tự
 
 ## Đợt feature theo OpenSpec (thứ tự làm)
 
+> **Cập nhật 22/12/2026:** thứ tự làm đã chia lại thành ticket nhỏ theo giai đoạn Draft → MVP → Thử nghiệm, 5 luồng song song. Xem [tickets/README.md](../tickets/README.md#ticket-theo-giai-đoạn-xem-tab-ticket-trong-docsreadclue-featuresxlsx) và tab Ticket trong `docs/readclue-features.xlsx`. Bảng đợt dưới đây giữ để tra phụ thuộc giữa các change và số migration.
+
 Nguyên tắc xếp: (1) change mở khoá nhiều use case P0 nhất làm trước; (2) trong cùng đợt, các luồng không đụng cùng tệp/bảng để chạy song song bằng nhiều agent; (3) change chỉ bắt đầu khi change nó phụ thuộc đã merge (hoặc đã chốt giao diện trong `design.md`).
 
 Hạng giá trị, mức so với đối thủ và tiêu chí thành công của từng change nằm ở [features.md](features.md).

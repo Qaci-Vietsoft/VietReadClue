@@ -29,3 +29,14 @@
 - [UC-07, phụ lục E (E1–E4)](../docs/use-cases.md)
 - [Đợt F](../docs/roadmap.md)
 - [T14, T15 và bảng ticket](README.md)
+
+## Chia nhỏ (22/12/2026)
+
+| Ticket | Giai đoạn | Việc | Feature | Nhóm task | Phụ thuộc |
+|---|---|---|---|---|---|
+| T29-1 | Draft | Chính sách dữ liệu và phiếu đồng ý | FR-130 | 1 | — (việc người, bắt đầu ngay vì chờ duyệt lâu) |
+| T29-2 | Thử nghiệm | Đồng ý phụ huynh, rút và xoá | FR-131, FR-132 | 2, 3 | T29-1, T27-2 |
+| T29-3 | Thử nghiệm | Ghi danh, sự kiện ẩn danh, thống kê | FR-133, FR-134 | 4, 5, 6 | T29-2, T31-3 |
+| T29-4 | Thử nghiệm | Trang đặt trước, bản thử nghiệm | FR-135, FR-136 | 7, 8, 9 | T30-2, T28-1 |
+
+Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.

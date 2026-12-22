@@ -28,3 +28,13 @@ Biết chắc AI chấm trả lời ngắn khớp giáo viên đến đâu trư�
 - `content/eval/{grading.jsonl, README.md, questions/, reports/}`
 - `.github/workflows/ci.yml`
 - Giao diện chấm dùng chung: `openspec/changes/add-rubric-item-grading/design.md` (D1–D3, D8)
+
+## Chia nhỏ (22/12/2026)
+
+| Ticket | Giai đoạn | Việc | Feature | Nhóm task | Phụ thuộc |
+|---|---|---|---|---|---|
+| T24-1 | Draft | Công cụ đo chất lượng chấm | FR-020, FR-021 | 1, 2 | — (dùng hàm chấm hiện có, đổi sang T23-1 khi merge) |
+| T24-2 | Draft | GV gán nhãn 80 bài mẫu | FR-022 | 4 | — (việc người, bắt đầu ngay vì lâu) |
+| T24-3 | MVP | Đo thật và quyết định bật máy chấm | FR-023 | 3, 5 | T23-2, T24-1, T24-2 |
+
+Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.

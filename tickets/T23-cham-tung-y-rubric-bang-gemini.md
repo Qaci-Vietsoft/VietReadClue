@@ -29,3 +29,13 @@ Học sinh nộp câu trả lời ngắn thì biết mình đã nêu ý nào, c�
 - `server/crates/llm-gateway/src/{local_model.rs, fake.rs}`
 - `server/migrations/0002_rubric_item_grading.sql`
 - `web/src/{api.ts, components/QuestionCard.tsx, pages/Practice.tsx, pages/Review.tsx}`
+
+## Chia nhỏ (22/12/2026)
+
+| Ticket | Giai đoạn | Việc | Feature | Nhóm task | Phụ thuộc |
+|---|---|---|---|---|---|
+| T23-1 | Draft | Chấm từng ý bằng máy chấm giả | FR-011 | 2, 5 | — |
+| T23-3 | Draft | Màn kết quả theo ý, giải thích đáp án sai | FR-014, FR-015 | 1, 6 | — (dùng dữ liệu giả theo mẫu cham_y) |
+| T23-2 | MVP | Gemini thật, lọc lộ ý, trần lượt gọi | FR-010, FR-012, FR-013 | 3, 4, 7 | T23-1 |
+
+Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.

@@ -8,8 +8,10 @@ Tài liệu này trả lời bốn câu hỏi cho từng tính năng:
 
 Lập ngày 22/12/2026 từ [use-cases.md](use-cases.md), [roadmap.md](roadmap.md) và 12 change trong `openspec/changes/`.
 
-Bản bảng tính: [readclue-features.xlsx](readclue-features.xlsx). File có 2 tab:
-- **Feature**: 70 feature (FR), mỗi FR 1–5 ngày công.
+Bản bảng tính: [readclue-features.xlsx](readclue-features.xlsx). File có 4 tab:
+- **Ticket**: 44 ticket chia theo giai đoạn Draft, MVP, Thử nghiệm và 5 luồng song song.
+- **Feature**: 72 feature (FR), mỗi FR 1–5 ngày công.
+- **Test case**: 182 test có dữ liệu, các bước và kết quả đúng.
 - **System design**: đánh giá các thành phần hệ thống.
 
 Nhãn dùng trong tài liệu:

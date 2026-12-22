@@ -27,3 +27,12 @@ Giáo viên dán văn bản hoặc chọn PDF có lớp chữ, AI soạn 5 câu 
 - `server/crates/readclue-server/src/routes/{teacher_content.rs (mới),review.rs,practice.rs,classroom.rs,mod.rs}`, `tests/api.rs`
 - `web/src/pages/{Import.tsx (mới),ReviewQuestions.tsx,Teacher.tsx}`, `web/src/{api.ts,App.tsx}`
 - [Roadmap D2](../docs/roadmap.md), [UC-05 và phụ lục E1](../docs/use-cases.md)
+
+## Chia nhỏ (22/12/2026)
+
+| Ticket | Giai đoạn | Việc | Feature | Nhóm task | Phụ thuộc |
+|---|---|---|---|---|---|
+| T32-1 | MVP | Văn bản riêng của GV, soạn nháp | FR-080, FR-081 | 1, 2, 3 | T27-2 |
+| T32-2 | MVP | Duyệt, giao bài, nhập PDF | FR-083, FR-082 | 4, 5, 6 | T32-1 |
+
+Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.

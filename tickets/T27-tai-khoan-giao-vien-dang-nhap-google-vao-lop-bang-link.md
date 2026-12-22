@@ -29,3 +29,13 @@ Giáo viên đăng nhập bằng Google thay cho khoá chép tay, quản lý nhi
 - `web/src/firebase.ts` (mới), `web/src/pages/{Teacher.tsx,ClassPage.tsx}`, `web/src/{api.ts,store.tsx,App.tsx}`
 - Tham khảo: `27.VietNotion/vietnotion/crates/server/src/{auth.rs,google_keys.rs}`, `27.VietNotion/web/src/firebase.ts`
 - [Roadmap D1, D4](../docs/roadmap.md), [UC-05, UC-06](../docs/use-cases.md)
+
+## Chia nhỏ (22/12/2026)
+
+| Ticket | Giai đoạn | Việc | Feature | Nhóm task | Phụ thuộc |
+|---|---|---|---|---|---|
+| T27-1 | Draft | Đăng nhập Google cho GV | FR-040 | 1, 2, 3 | — |
+| T27-2 | MVP | Nhiều lớp, phân quyền, xoá HS | FR-041, FR-043 | 4, 6 | T27-1 |
+| T27-3 | MVP | Vào lớp bằng link hoặc QR | FR-042 | 5 | T27-2 |
+
+Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.

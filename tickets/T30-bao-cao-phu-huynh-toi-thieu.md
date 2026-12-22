@@ -28,3 +28,12 @@ Từ bảng lớp, GV mở báo cáo riêng để PH biết con đang mất đi�
 - [UC-08, báo cáo mẫu và phép đo E4](../docs/use-cases.md)
 - [Đợt D, E và F](../docs/roadmap.md)
 - [T17 và các phụ thuộc](README.md)
+
+## Chia nhỏ (22/12/2026)
+
+| Ticket | Giai đoạn | Việc | Feature | Nhóm task | Phụ thuộc |
+|---|---|---|---|---|---|
+| T30-1 | MVP | Tính báo cáo phụ huynh | FR-110 | 1 | T31-4, T33-1, T34-1 (viết trước được với dữ liệu mẫu) |
+| T30-2 | MVP | Màn báo cáo phụ huynh | FR-111, FR-112 | 2, 3, 4 | T30-1 |
+
+Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.

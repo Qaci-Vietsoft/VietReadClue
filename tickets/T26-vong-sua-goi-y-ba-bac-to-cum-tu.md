@@ -30,3 +30,15 @@ Làm UC-02 chạy trọn vẹn. Học sinh đọc trước rồi mới thấy c�
 - `server/migrations/0004_revision_and_highlights.sql`
 - `web/src/{api.ts, progress.ts, pages/Practice.tsx, pages/Review.tsx, components/PassageView.tsx, components/QuestionCard.tsx, components/HintPanel.tsx, components/BottomSheet.tsx, components/ItemChecklist.tsx}`
 - Giao diện chấm dùng chung: `openspec/changes/add-rubric-item-grading/design.md` (D1, D4, D7)
+
+## Chia nhỏ (22/12/2026)
+
+| Ticket | Giai đoạn | Việc | Feature | Nhóm task | Phụ thuộc |
+|---|---|---|---|---|---|
+| T26-1 | Draft | Màn đọc mới | FR-064 | 5 (phần màn đọc) | — |
+| T26-3 | Draft | Tô theo cụm từ | FR-062 | 3 | — |
+| T26-2 | MVP | Lần làm, khoá điểm, sửa một lần | FR-060, FR-061 | 1, 2 | T23-1 |
+| T26-4 | MVP | Gợi ý 3 bậc | FR-063 | 4 | T26-2, T23-2 |
+| T26-5 | MVP | Giao diện vòng sửa | FR-065 | 5, 6 | T23-3, T26-1, T26-2, T26-4 |
+
+Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.

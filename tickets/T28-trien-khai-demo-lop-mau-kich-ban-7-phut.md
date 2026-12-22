@@ -27,3 +27,12 @@
 - [Kịch bản demo](../docs/demo-script.md) (tạo trong change này)
 - [Đợt E và kiểm chứng](../docs/roadmap.md)
 - [Mẫu triển khai VietNotion](../../27.VietNotion/deploy/README.md)
+
+## Chia nhỏ (22/12/2026)
+
+| Ticket | Giai đoạn | Việc | Feature | Nhóm task | Phụ thuộc |
+|---|---|---|---|---|---|
+| T28-1 | Draft | Đưa bản hiện tại lên mạng | FR-120, FR-121, FR-122 | 1, 2, 3 | — |
+| T28-2 | MVP | Lớp mẫu và kịch bản demo | FR-123, FR-124 | 4, 5, 6 | Các ticket MVP khác |
+
+Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.
