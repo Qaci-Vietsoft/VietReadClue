@@ -16,8 +16,9 @@ use serde_json::{json, Value};
 use crate::provider::{ModelProvider, ProviderError};
 use crate::sealed::{ModelReply, SealedPrompt, Task};
 
-/// CPU chậm: giới hạn độ dài đầu vào để một lần gọi không quá vài chục giây.
-const MAX_INPUT_CHARS: usize = 6_000;
+/// CPU chậm: giới hạn độ dài đầu vào để một lần gọi không quá vài chục giây. Công khai để nơi gọi
+/// (như `draft-content`) từ chối văn bản quá dài thay vì để [`clip`] cắt im lặng.
+pub const MAX_INPUT_CHARS: usize = 6_000;
 
 /// Dặn chung cho mọi việc: giữ nguyên chỗ giữ định danh.
 const KEEP_PLACEHOLDERS: &str = "Các mã trong ngoặc vuông viết hoa như [HO_TEN_1], [SDT_2], [CCCD_1] là thông tin đã được che để bảo vệ quyền riêng tư: giữ nguyên y hệt khi cần nhắc tới, không đoán, không dịch, không thay đổi.";
@@ -110,9 +111,16 @@ fn instructions(task: &Task) -> (String, u32) {
             "Bạn là giáo viên Ngữ văn THCS chấm phần Đọc hiểu trong ứng dụng ReadClue. Đầu vào gồm VĂN BẢN, CÂU HỎI, RUBRIC (các ý cần có) và TRẢ LỜI của học sinh. Chấm theo rubric, chấp nhận cách diễn đạt khác nếu đúng ý. Không viết lại đáp án hộ học sinh; phần góp ý phải gợi mở (đặt câu hỏi, chỉ chỗ cần đọc lại). Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác: {\"diem\": số từ 0 đến 1, \"nhan_xet\": \"1–2 câu nhận xét điều đã làm được\", \"goi_y\": \"1–2 câu gợi mở để học sinh tự sửa\"}".to_string(),
             300,
         ),
+        // T25 (`draft-content`): đúng 5 câu theo thứ tự đề vào 10; máy chủ kiểm lại từng điều ở
+        // đây (`drafting::validate_structure`) và thử lại một lần kèm danh sách chỗ còn thiếu.
         Task::DraftQuestions => (
-            "Bạn soạn câu hỏi Đọc hiểu Ngữ văn THCS theo cấu trúc đề thi vào lớp 10 cho ứng dụng ReadClue. Đầu vào là một văn bản, mỗi câu có số thứ tự [0], [1]… Soạn 5 câu: 2 câu nhận biết (trắc nghiệm 4 lựa chọn), 2 câu thông hiểu (1 trắc nghiệm, 1 trả lời ngắn), 1 câu vận dụng (trả lời ngắn 5–7 dòng). Mỗi câu ghi số các câu căn cứ trong văn bản. Chỉ trả về một mảng JSON, mỗi phần tử: {\"kind\": \"mcq\"|\"short\", \"skill\": \"nhan_biet\"|\"thong_hieu\"|\"van_dung\", \"prompt\": \"...\", \"choices\": [..] (chỉ với mcq), \"answer_index\": số (chỉ với mcq), \"rubric\": [{\"y\": \"ý cần có\", \"tu_khoa\": [\"...\"], \"goi_y\": \"...\"}] (chỉ với short), \"evidence\": [số câu], \"explanation\": \"...\"}".to_string(),
-            1800,
+            "Bạn soạn câu hỏi Đọc hiểu Ngữ văn THCS theo cấu trúc đề thi vào lớp 10 cho ứng dụng ReadClue. Đầu vào: dòng đầu ghi thể loại và lớp, sau đó là văn bản, mỗi câu có số thứ tự [0], [1]…; cuối có thể có mục \"LẦN TRƯỚC CÒN THIẾU HOẶC SAI\": khi đó sửa đúng các chỗ được nêu. \
+Soạn đúng 5 câu, theo đúng thứ tự: câu 1 và câu 2 nhận biết, trắc nghiệm; câu 3 thông hiểu, trắc nghiệm; câu 4 thông hiểu, trả lời ngắn; câu 5 vận dụng, trả lời ngắn, đề bài ghi rõ \"viết đoạn văn 5–7 dòng\". \
+Câu trắc nghiệm: đúng 4 lựa chọn, một đáp án; \"explanation\" nêu vì sao đáp án đúng, dựa vào văn bản; \"choice_explanations\" là mảng 4 phần tử theo thứ tự lựa chọn: null ở vị trí đáp án, mỗi phương án sai một câu giải thích vì sao sai, không chép lại nguyên văn phương án đúng. \
+Câu trả lời ngắn: rubric 2–4 ý; mỗi ý có \"y\" (ý cần có), \"tu_khoa\" (các từ khoá thay thế nhau, khớp một là đạt ý), \"goi_y\" (câu hỏi gợi mở cho học sinh còn thiếu ý này; không được chứa từ khoá nào của chính ý đó, không nói ra đáp án) và \"trong_so\" (số dương, ý quan trọng hơn thì lớn hơn). \
+Mỗi câu ghi \"evidence\" là các số thứ tự câu căn cứ, chỉ dùng số có trong văn bản. \
+Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác: {\"cau\": [5 phần tử]}, mỗi phần tử: {\"kind\": \"mcq\"|\"short\", \"skill\": \"nhan_biet\"|\"thong_hieu\"|\"van_dung\", \"prompt\": \"...\", \"choices\": [4 chuỗi] (chỉ với mcq), \"answer_index\": 0–3 (chỉ với mcq), \"choice_explanations\": [chuỗi hoặc null] (chỉ với mcq), \"rubric\": [{\"y\": \"...\", \"tu_khoa\": [\"...\"], \"goi_y\": \"...\", \"trong_so\": 1}] (chỉ với short), \"evidence\": [số câu], \"explanation\": \"...\"}".to_string(),
+            4000,
         ),
     };
     (format!("{text}\n{KEEP_PLACEHOLDERS}"), limit)
@@ -176,6 +184,15 @@ mod tests {
             assert!(limit > 0);
         }
         assert!(instructions(&Task::Translate { target_language: "tiếng Anh".into() }).0.contains("tiếng Anh"));
+    }
+
+    #[test]
+    fn loi_dan_soan_cau_neu_du_cau_truc_de() {
+        let (system, limit) = instructions(&Task::DraftQuestions);
+        for must in ["đúng 5 câu", "câu 4 thông hiểu, trả lời ngắn", "5–7 dòng", "choice_explanations", "trong_so", "không được chứa từ khoá", "{\"cau\":"] {
+            assert!(system.contains(must), "lời dặn thiếu {must}");
+        }
+        assert!(limit >= 3000, "5 câu kèm giải thích và rubric cần đủ chỗ sinh");
     }
 
     #[test]

@@ -44,7 +44,7 @@ fn answer(masked: &str, task: &Task) -> String {
         Task::Answer => answer_from_sources(masked),
         // Giả lập chấm: không hiểu ngôn ngữ, chỉ trả JSON đúng khuôn để kiểm luồng phân tích.
         Task::Grade => r#"{"diem": 0.5, "nhan_xet": "Đã trả lời đúng hướng.", "goi_y": "Đọc lại câu căn cứ và nêu thêm một ý."}"#.to_string(),
-        Task::DraftQuestions => "[]".to_string(),
+        Task::DraftQuestions => draft_questions(&lines),
         Task::Write => {
             let seed = lines
                 .last()
@@ -53,6 +53,83 @@ fn answer(masked: &str, task: &Task) -> String {
             format!("Viết tiếp: {seed}")
         }
     }
+}
+
+/// Giả lập soạn đề (ReadClue `draft-content`): không hiểu văn bản, chỉ dựng đúng khuôn 5 câu của
+/// đề vào 10 từ các dòng `[i] câu` (2 nhận biết trắc nghiệm, 1 thông hiểu trắc nghiệm, 1 thông
+/// hiểu trả lời ngắn, 1 vận dụng 5–7 dòng), kèm giải thích từng phương án và rubric có trọng số,
+/// để kiểm luồng phân tích, kiểm cấu trúc và ghi tệp. Phương án đúng chép chữ của câu căn cứ,
+/// nên chỗ giữ định danh đi nguyên vẹn tới bước khôi phục.
+fn draft_questions(lines: &[&str]) -> String {
+    let sentences: Vec<&str> = lines
+        .iter()
+        .filter_map(|line| {
+            let (number, text) = line.trim().strip_prefix('[')?.split_once(']')?;
+            number.parse::<usize>().ok()?;
+            Some(text.trim())
+        })
+        .collect();
+    if sentences.is_empty() {
+        return r#"{"cau": []}"#.to_string();
+    }
+    let n = sentences.len();
+    let clause = |i: usize, max: usize| -> String {
+        let words: Vec<&str> = sentences[i % n].split_whitespace().take(max).collect();
+        words.join(" ").trim_end_matches(['.', ',', ';', ':', '!', '?', '…']).to_string()
+    };
+    let mcq = |skill: &str, prompt: &str, i: usize, answer: usize| {
+        let mut choices: Vec<String> = (1..=3)
+            .map(|k| format!("Một chi tiết không có trong văn bản (phương án nhiễu {k})"))
+            .collect();
+        choices.insert(answer, clause(i, 10));
+        let explanations: Vec<serde_json::Value> = (0..4)
+            .map(|k| {
+                if k == answer {
+                    serde_json::Value::Null
+                } else {
+                    serde_json::json!("Văn bản không nhắc tới chi tiết này.")
+                }
+            })
+            .collect();
+        serde_json::json!({
+            "kind": "mcq", "skill": skill, "prompt": prompt, "choices": choices,
+            "answer_index": answer, "choice_explanations": explanations,
+            "evidence": [i % n], "explanation": "Chi tiết này nằm ngay trong câu căn cứ của văn bản.",
+        })
+    };
+    // Gợi ý không được chứa từ khoá: đổi sang câu khác nếu lỡ trùng.
+    let point = |i: usize| {
+        let keyword = clause(i, 2);
+        let hint = ["Câu căn cứ nói điều gì? Em hãy diễn đạt bằng lời của mình.", "Em hãy đọc lại đoạn có căn cứ và nêu ý chính."]
+            .into_iter()
+            .find(|h| !contains_words(&words(h), &words(&keyword)))
+            .unwrap_or("Em hãy nêu ý chính.");
+        serde_json::json!({ "y": format!("Nêu được ý: {}", clause(i, 8)), "tu_khoa": [keyword], "goi_y": hint, "trong_so": 1 })
+    };
+    serde_json::json!({ "cau": [
+        mcq("nhan_biet", "Chi tiết nào sau đây xuất hiện trong văn bản?", 0, 0),
+        mcq("nhan_biet", "Theo văn bản, điều nào sau đây được nhắc tới?", 1, 1),
+        mcq("thong_hieu", "Ý nào sau đây diễn đạt đúng nội dung của văn bản?", 2, 2),
+        {
+            "kind": "short", "skill": "thong_hieu", "prompt": "Nêu hai ý chính của văn bản.",
+            "rubric": [point(3), point(4)], "evidence": [3 % n, 4 % n],
+        },
+        {
+            "kind": "short", "skill": "van_dung",
+            "prompt": "Từ nội dung văn bản, em rút ra điều gì cho bản thân? Viết đoạn văn 5–7 dòng.",
+            "rubric": [
+                { "y": "Nêu điều rút ra gắn với văn bản", "tu_khoa": ["bài học", "em học được", "cần"], "goi_y": "Điều gì trong văn bản khiến em suy nghĩ nhiều nhất?", "trong_so": 2 },
+                { "y": "Lí giải bằng chi tiết trong văn bản", "tu_khoa": ["vì", "bởi", "chi tiết"], "goi_y": "Em dựa vào câu nào trong văn bản để nói như vậy?", "trong_so": 1 },
+            ],
+            "evidence": [n - 1],
+        },
+    ]})
+    .to_string()
+}
+
+/// `hay` có chứa liền dãy `needle` không.
+fn contains_words(hay: &[String], needle: &[String]) -> bool {
+    !needle.is_empty() && hay.windows(needle.len()).any(|w| w == needle)
 }
 
 /// Tách phần đánh dấu khối ở đầu dòng (tiêu đề, gạch đầu dòng, danh sách có số, trích
@@ -255,6 +332,21 @@ mod tests {
     fn summary_covers_exactly_the_selected_lines() {
         let out = answer("Đoạn một. Thêm.\nĐoạn hai. Thêm.", &Task::Summarize);
         assert_eq!(out, "Tóm tắt 2 đoạn: Đoạn một Đoạn hai");
+    }
+
+    #[test]
+    fn draft_questions_follow_the_exam_shape_and_keep_placeholders() {
+        let masked = "Thể loại: truyện. Lớp: 7.\n[0] Bạn [HO_TEN_1] sống ở làng chài.\n[1] Mỗi sáng bạn ra biển.\n[2] Biển hôm nay lặng sóng.";
+        let out: serde_json::Value = serde_json::from_str(&answer(masked, &Task::DraftQuestions)).unwrap();
+        let cau = out["cau"].as_array().unwrap();
+        let shape: Vec<(&str, &str)> = cau.iter().map(|q| (q["skill"].as_str().unwrap(), q["kind"].as_str().unwrap())).collect();
+        assert_eq!(shape, [("nhan_biet", "mcq"), ("nhan_biet", "mcq"), ("thong_hieu", "mcq"), ("thong_hieu", "short"), ("van_dung", "short")]);
+        assert!(cau[0]["choices"][0].as_str().unwrap().contains("[HO_TEN_1]"));
+        assert!(cau[0]["choice_explanations"][0].is_null());
+        assert!(cau.iter().all(|q| q["evidence"].as_array().unwrap().iter().all(|i| i.as_u64().unwrap() < 3)));
+        assert!(cau[4]["prompt"].as_str().unwrap().contains("5–7 dòng"));
+        assert_eq!(answer(masked, &Task::DraftQuestions), answer(masked, &Task::DraftQuestions));
+        assert_eq!(answer("không có câu đánh số", &Task::DraftQuestions), r#"{"cau": []}"#);
     }
 
     #[test]

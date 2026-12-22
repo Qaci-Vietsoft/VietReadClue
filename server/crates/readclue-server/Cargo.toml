@@ -12,6 +12,10 @@ path = "src/main.rs"
 name = "seed"
 path = "src/bin/seed.rs"
 
+[[bin]]
+name = "draft-content"
+path = "src/bin/draft_content.rs"
+
 [dependencies]
 anyhow = "1"
 axum = "0.7"
@@ -33,5 +37,6 @@ uuid = { version = "1", features = ["serde", "v4"] }
 vn-text = { path = "../vn-text" }
 
 [dev-dependencies]
+async-trait = "0.1"
 http-body-util = "0.1"
 tower = { version = "0.4", features = ["util"] }

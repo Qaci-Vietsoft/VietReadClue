@@ -54,7 +54,7 @@ pub fn rule_grade(answer: &str, rubric: &[RubricPoint]) -> RuleGrade {
     RuleGrade { score, matched }
 }
 
-fn contains_seq(hay: &[String], needle: &[String]) -> bool {
+pub(crate) fn contains_seq(hay: &[String], needle: &[String]) -> bool {
     !needle.is_empty() && hay.windows(needle.len()).any(|w| w == needle)
 }
 

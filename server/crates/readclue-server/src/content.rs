@@ -2,17 +2,33 @@
 //!
 //! Mỗi tệp là một văn bản kèm câu hỏi. Căn cứ của câu hỏi ghi bằng **trích dẫn** chứ không
 //! bằng số câu, để người soạn không phải đếm câu; trích dẫn không tìm thấy thì dừng nạp.
+//!
+//! Câu hỏi có `id` (do `draft-content` cấp, hoặc do lệnh xuất ghi lại) được nạp **theo mã**:
+//! chưa có thì thêm, đã có thì chỉ cập nhật khi tệp mang bản ghi duyệt mới hơn bản trong kho,
+//! nên nạp lại không làm mất bản người duyệt đã sửa trên `/duyet`. Câu không có `id` giữ cách
+//! nạp cũ (xoá rồi chèn lại).
+
+use std::collections::HashSet;
 
 use anyhow::{anyhow, bail, Context, Result};
-use serde::Deserialize;
+use chrono::{DateTime, Utc};
+use serde::{Deserialize, Serialize};
 use serde_json::json;
 use sqlx::PgPool;
 use uuid::Uuid;
 
+use crate::drafting::leaks_answer;
 use crate::grading::RubricPoint;
 use crate::text::{anchor_quote, features, split_sentences, Anchor};
 
-#[derive(Debug, Deserialize)]
+/// Người duyệt ghi cho câu mẫu khi nạp bằng `--approve-demo`. Không phải bản ghi duyệt thật:
+/// lệnh xuất không ghi nhãn này ra tệp.
+pub const DEMO_REVIEWER: &str = "demo-seed";
+
+/// Thể loại hợp lệ (khớp ràng buộc của bảng `passages`).
+pub const GENRES: [&str; 4] = ["tho", "truyen", "nghi_luan", "thong_tin"];
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SeedPassage {
     pub slug: String,
     pub title: String,
@@ -22,21 +38,64 @@ pub struct SeedPassage {
     pub license_note: Option<String>,
     pub genre: String,
     pub grade: i16,
+    /// Văn bản có trong SGK: vẫn nạp được nhưng không tính vào mục tiêu kho (báo cáo độ phủ).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub in_textbook: bool,
     pub body: String,
     pub questions: Vec<SeedQuestion>,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SeedQuestion {
+    /// Mã cố định (uuid). Có mã thì nạp theo mã, không ghi đè bản người duyệt đã sửa.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<Uuid>,
+    /// Nguồn soạn: `seed` (mặc định, người soạn) hoặc `ai` (`draft-content`). Câu `ai` không bao
+    /// giờ được `--approve-demo` duyệt sẵn.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub origin: Option<String>,
     pub kind: String,
     pub skill: String,
     pub prompt: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub choices: Option<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub answer_index: Option<i32>,
+    /// Giải thích từng phương án, cùng độ dài `choices`, `null` ở vị trí đáp án (định dạng T23 D9).
+    /// Kho chưa có cột này (migration `0002` của T23), nên hiện chỉ giữ trong tệp.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub choice_explanations: Option<Vec<Option<String>>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rubric: Option<Vec<RubricPoint>>,
     #[serde(default)]
     pub evidence: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub explanation: Option<String>,
+    /// Bản ghi duyệt: có thì câu nạp ở trạng thái `approved` với đúng người duyệt và thời điểm.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub review: Option<SeedReview>,
+}
+
+/// Ai duyệt, lúc nào. `by` là nhãn ẩn danh `reviewer:xxxxxxxx`, không bao giờ là khoá duyệt.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct SeedReview {
+    pub by: String,
+    pub at: DateTime<Utc>,
+}
+
+impl SeedQuestion {
+    pub fn origin(&self) -> &str {
+        self.origin.as_deref().unwrap_or("seed")
+    }
+}
+
+fn is_false(b: &bool) -> bool {
+    !*b
+}
+
+/// Chữ cái của phương án thứ `i` (A, B, C, D…).
+pub fn letter(i: usize) -> char {
+    (b'A' + i as u8) as char
 }
 
 /// Kiểm một văn bản mẫu và neo căn cứ. Lỗi nêu rõ tệp nào, câu hỏi nào.
@@ -44,17 +103,48 @@ pub fn check(p: &SeedPassage) -> Result<Vec<Vec<Anchor>>> {
     if !["public-domain", "original", "permission"].contains(&p.license.as_str()) {
         bail!("{}: giấy phép '{}' không hợp lệ", p.slug, p.license);
     }
+    if !GENRES.contains(&p.genre.as_str()) {
+        bail!("{}: thể loại '{}' không hợp lệ (tho, truyen, nghi_luan, thong_tin)", p.slug, p.genre);
+    }
+    if !(6..=9).contains(&p.grade) {
+        bail!("{}: lớp {} ngoài khoảng 6–9", p.slug, p.grade);
+    }
     let sentences = split_sentences(&p.body, p.genre == "tho");
+    let mut ids = HashSet::new();
     p.questions
         .iter()
         .enumerate()
         .map(|(n, q)| {
+            if !["seed", "ai"].contains(&q.origin()) {
+                bail!("{} câu {}: nguồn soạn '{}' không hợp lệ (seed hoặc ai)", p.slug, n + 1, q.origin());
+            }
+            if let Some(id) = q.id {
+                if !ids.insert(id) {
+                    bail!("{} câu {}: mã câu {id} bị trùng", p.slug, n + 1);
+                }
+            }
+            if let Some(r) = &q.review {
+                if r.by.trim().is_empty() || r.by == DEMO_REVIEWER {
+                    bail!("{} câu {}: bản ghi duyệt cần nhãn người duyệt thật", p.slug, n + 1);
+                }
+            }
             match q.kind.as_str() {
                 "mcq" => {
                     let choices = q.choices.as_ref().ok_or_else(|| anyhow!("{} câu {}: trắc nghiệm thiếu lựa chọn", p.slug, n + 1))?;
                     let idx = q.answer_index.ok_or_else(|| anyhow!("{} câu {}: thiếu đáp án", p.slug, n + 1))?;
                     if idx < 0 || idx as usize >= choices.len() {
                         bail!("{} câu {}: đáp án ngoài khoảng", p.slug, n + 1);
+                    }
+                    if let Some(ex) = &q.choice_explanations {
+                        if ex.len() != choices.len() {
+                            bail!("{} câu {}: giải thích phương án có {} phần tử, lựa chọn có {}", p.slug, n + 1, ex.len(), choices.len());
+                        }
+                        let correct = &choices[idx as usize];
+                        for (j, e) in ex.iter().enumerate() {
+                            if j != idx as usize && e.as_deref().is_some_and(|e| leaks_answer(e, correct)) {
+                                bail!("{} câu {}: giải thích phương án {} chứa nguyên văn đáp án", p.slug, n + 1, letter(j));
+                            }
+                        }
                     }
                 }
                 "short" => {
@@ -76,9 +166,17 @@ pub fn check(p: &SeedPassage) -> Result<Vec<Vec<Anchor>>> {
         .collect()
 }
 
-/// Ghi một văn bản (theo `slug`) và thay toàn bộ câu hỏi nguồn `seed` của nó.
-/// `approve` = đánh dấu đã duyệt để chạy thử; câu hỏi mẫu do AI soạn, giáo viên thật phải
-/// duyệt lại trước khi dùng với học sinh.
+/// Ghi một văn bản (theo `slug`) và câu hỏi của nó.
+///
+/// - Câu có `id`: thêm nếu chưa có; đã có thì chỉ cập nhật khi bản trong kho chưa có người duyệt
+///   thật đụng tới (chưa duyệt, hoặc chỉ được `demo-seed` duyệt sẵn), hoặc khi tệp mang bản ghi
+///   duyệt mới hơn.
+/// - Câu không có `id`: như cũ, xoá câu nguồn `seed` của văn bản (trừ câu có mã trong tệp) rồi chèn
+///   lại. Chỉ xoá khi tệp có câu nguồn `seed`, để nạp một tệp nháp toàn câu `ai` không xoá câu mẫu
+///   sẵn có của cùng văn bản.
+/// - Trạng thái: có `review` thì `approved` với đúng người duyệt và thời điểm; không thì `draft`,
+///   trừ câu nguồn `seed` khi `approve` (`--approve-demo`, duyệt sẵn để chạy thử: giáo viên thật
+///   phải duyệt lại trước khi dùng với học sinh). Câu `ai` không bao giờ được duyệt sẵn.
 pub async fn upsert(pool: &PgPool, p: &SeedPassage, approve: bool) -> Result<Uuid> {
     let anchors = check(p)?;
     let f = features(&p.body, p.genre == "tho");
@@ -106,15 +204,41 @@ pub async fn upsert(pool: &PgPool, p: &SeedPassage, approve: bool) -> Result<Uui
     .await
     .with_context(|| format!("ghi văn bản {}", p.slug))?;
 
-    sqlx::query("DELETE FROM questions WHERE passage_id = $1 AND origin = 'seed'")
+    let file_ids: Vec<Uuid> = p.questions.iter().filter_map(|q| q.id).collect();
+    let foreign: Option<Uuid> = sqlx::query_scalar("SELECT id FROM questions WHERE id = ANY($1) AND passage_id <> $2 LIMIT 1")
+        .bind(&file_ids)
         .bind(id)
-        .execute(&mut *tx)
+        .fetch_optional(&mut *tx)
         .await?;
+    if let Some(q) = foreign {
+        bail!("{}: mã câu {q} đã thuộc một văn bản khác trong kho", p.slug);
+    }
+    if p.questions.iter().any(|q| q.origin() == "seed") {
+        sqlx::query("DELETE FROM questions WHERE passage_id = $1 AND origin = 'seed' AND NOT (id = ANY($2))")
+            .bind(id)
+            .bind(&file_ids)
+            .execute(&mut *tx)
+            .await?;
+    }
     for (n, (q, anchors)) in p.questions.iter().zip(anchors).enumerate() {
+        let (status, by, at): (&str, Option<&str>, Option<DateTime<Utc>>) = match &q.review {
+            Some(r) => ("approved", Some(&r.by), Some(r.at)),
+            None if approve && q.origin() == "seed" => ("approved", Some(DEMO_REVIEWER), Some(Utc::now())),
+            None => ("draft", None, None),
+        };
+        // Sửa trên /duyet đặt `reviewed_at = now()` và nhãn người duyệt, nên tệp nháp cũ (không có
+        // `review`) không bao giờ ghi đè được bản đã sửa.
         sqlx::query(
-            "INSERT INTO questions (passage_id, position, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin, reviewed_by, reviewed_at)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'seed',$12, CASE WHEN $12::text IS NULL THEN NULL ELSE now() END)",
+            "INSERT INTO questions (id, passage_id, position, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin, reviewed_by, reviewed_at)
+             VALUES (coalesce($1, gen_random_uuid()),$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+             ON CONFLICT (id) DO UPDATE SET position=EXCLUDED.position, kind=EXCLUDED.kind, skill=EXCLUDED.skill,
+               prompt=EXCLUDED.prompt, choices=EXCLUDED.choices, answer_index=EXCLUDED.answer_index, rubric=EXCLUDED.rubric,
+               evidence=EXCLUDED.evidence, explanation=EXCLUDED.explanation, status=EXCLUDED.status, origin=EXCLUDED.origin,
+               reviewed_by=EXCLUDED.reviewed_by, reviewed_at=EXCLUDED.reviewed_at
+             WHERE questions.reviewed_at IS NULL OR questions.reviewed_by = 'demo-seed'
+               OR (EXCLUDED.reviewed_by <> 'demo-seed' AND EXCLUDED.reviewed_at > questions.reviewed_at)",
         )
+        .bind(q.id)
         .bind(id)
         .bind(n as i32)
         .bind(&q.kind)
@@ -125,12 +249,74 @@ pub async fn upsert(pool: &PgPool, p: &SeedPassage, approve: bool) -> Result<Uui
         .bind(q.rubric.as_ref().map(serde_json::to_value).transpose()?)
         .bind(serde_json::to_value(&anchors)?)
         .bind(&q.explanation)
-        .bind(if approve { "approved" } else { "draft" })
-        .bind(approve.then_some("demo-seed"))
+        .bind(status)
+        .bind(q.origin())
+        .bind(by)
+        .bind(at)
         .execute(&mut *tx)
         .await
         .with_context(|| format!("ghi câu hỏi {} của {}", n + 1, p.slug))?;
     }
     tx.commit().await?;
     Ok(id)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn doc_duoc_tep_cu_va_tep_co_truong_moi() {
+        let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../content/seed");
+        for entry in std::fs::read_dir(dir).unwrap().flatten() {
+            let p: SeedPassage = serde_json::from_str(&std::fs::read_to_string(entry.path()).unwrap()).unwrap();
+            check(&p).unwrap();
+            assert!(p.questions.iter().all(|q| q.id.is_none() && q.origin() == "seed" && q.review.is_none()));
+        }
+        let p: SeedPassage = serde_json::from_value(json!({
+            "slug": "x", "title": "X", "author": null, "source": "S", "license": "original", "license_note": "n",
+            "genre": "truyen", "grade": 7, "in_textbook": true, "body": "Câu một. Câu hai.",
+            "questions": [{
+                "id": "0b7f0c2e-8a1d-4c55-9d6e-2a6f3c1b9e10", "origin": "ai", "kind": "mcq", "skill": "nhan_biet",
+                "prompt": "P?", "choices": ["Một", "Hai", "Ba", "Bốn"], "answer_index": 0,
+                "choice_explanations": [null, "Sai vì b.", "Sai vì c.", "Sai vì d."], "evidence": ["Câu một"],
+                "review": {"by": "reviewer:1234abcd", "at": "2026-12-20T08:00:00Z"}
+            }]
+        }))
+        .unwrap();
+        check(&p).unwrap();
+        assert!(p.in_textbook);
+        assert_eq!(p.questions[0].origin(), "ai");
+        // Ghi ra rồi đọc lại không mất trường nào.
+        let back: SeedPassage = serde_json::from_str(&serde_json::to_string(&p).unwrap()).unwrap();
+        assert_eq!(back.questions[0].review, p.questions[0].review);
+        assert_eq!(back.questions[0].choice_explanations, p.questions[0].choice_explanations);
+    }
+
+    #[test]
+    fn tu_choi_nguon_soan_la_ma_trung_va_giai_thich_lo_dap_an() {
+        let base = json!({
+            "slug": "x", "title": "X", "author": null, "source": "S", "license": "original", "license_note": "n",
+            "genre": "truyen", "grade": 7, "body": "Câu một. Câu hai.",
+            "questions": [{"kind": "mcq", "skill": "nhan_biet", "prompt": "P?", "choices": ["Mùa thu", "Hai", "Ba", "Bốn"], "answer_index": 0}]
+        });
+        let with = |patch: serde_json::Value| {
+            let mut v = base.clone();
+            for (k, val) in patch.as_object().unwrap() {
+                v["questions"][0][k] = val.clone();
+            }
+            check(&serde_json::from_value::<SeedPassage>(v).unwrap()).map(|_| ()).unwrap_err().to_string()
+        };
+        assert!(with(json!({"origin": "teacher"})).contains("nguồn soạn"));
+        assert!(with(json!({"choice_explanations": [null, "a"]})).contains("phần tử"));
+        assert!(with(json!({"choice_explanations": [null, "Phải là mua thu mới đúng", "c", "d"]})).contains("phương án B"));
+        assert!(with(json!({"review": {"by": "demo-seed", "at": "2026-12-20T08:00:00Z"}})).contains("người duyệt thật"));
+        let mut dup = base.clone();
+        let id = json!("0b7f0c2e-8a1d-4c55-9d6e-2a6f3c1b9e10");
+        dup["questions"][0]["id"] = id;
+        let q = dup["questions"][0].clone();
+        dup["questions"].as_array_mut().unwrap().push(q);
+        let err = check(&serde_json::from_value::<SeedPassage>(dup).unwrap()).unwrap_err().to_string();
+        assert!(err.contains("bị trùng"), "{err}");
+    }
 }

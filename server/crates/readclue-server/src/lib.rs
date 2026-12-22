@@ -5,6 +5,9 @@
 //! lại để giáo viên xem.
 
 pub mod content;
+pub mod coverage;
+pub mod drafting;
+pub mod export;
 pub mod grading;
 pub mod text;
 
@@ -39,6 +42,11 @@ impl AppState {
 /// Dựng gateway mô hình từ biến môi trường `READCLUE_LLM_URL`, `READCLUE_LLM_MODEL`,
 /// `READCLUE_LLM_API_KEY`. Thiếu địa chỉ thì không dùng mô hình.
 pub fn gateway_from_env() -> anyhow::Result<Option<Arc<Gateway>>> {
+    gateway_from_env_with_timeout(Duration::from_secs(60))
+}
+
+/// Như [`gateway_from_env`] với thời gian chờ riêng (soạn 5 câu dài hơn chấm một câu).
+pub fn gateway_from_env_with_timeout(timeout: Duration) -> anyhow::Result<Option<Arc<Gateway>>> {
     let url = std::env::var("READCLUE_LLM_URL").unwrap_or_default();
     if url.trim().is_empty() {
         return Ok(None);
@@ -48,7 +56,7 @@ pub fn gateway_from_env() -> anyhow::Result<Option<Arc<Gateway>>> {
     if let Ok(key) = std::env::var("READCLUE_LLM_API_KEY") {
         provider = provider.with_api_key(&key);
     }
-    Ok(Some(Arc::new(Gateway::new(Arc::new(provider), Duration::from_secs(60)))))
+    Ok(Some(Arc::new(Gateway::new(Arc::new(provider), timeout))))
 }
 
 pub fn router(state: AppState) -> Router {
