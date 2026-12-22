@@ -2,11 +2,11 @@
 
 - **Mức** P0, giai đoạn Draft
 - **Ai làm** Agent
-- **Trạng thái** Đang làm
+- **Trạng thái** Review
 - **Ước lượng** 4 ngày công
 - **Phụ thuộc** Không. Các ticket web (T26-1, T26-3, T34-1, T23-3, T31-2, T33-2) chờ ticket này merge.
 - **Change OpenSpec** Không (chỉ đổi giao diện, không đổi hành vi)
-- **Người nhận / PR** agent, nhánh `feat/t37-1-giao-dien-vietnotion`
+- **Người nhận / PR** agent, PR #6
 
 ## Mục tiêu
 
