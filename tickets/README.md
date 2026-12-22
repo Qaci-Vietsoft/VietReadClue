@@ -100,7 +100,7 @@ Trong cùng giai đoạn, 5 luồng chạy song song. Trong một luồng, làm 
 
 | Ticket | Việc | Luồng | Feature | Change · nhóm task | Phụ thuộc | Ngày công | Ai làm | Trạng thái |
 |---|---|---|---|---|---|---|---|---|
-| [T22-1](T22-test-cho-hanh-vi-nen.md) | Test cho các phần đã có | 1 · Chấm bài (máy chủ) | FR-001 | `add-baseline-specs` · 1–6 | — | 2 | | Chưa làm |
+| [T22-1](T22-test-cho-hanh-vi-nen.md) | Test cho các phần đã có | 1 · Chấm bài (máy chủ) | FR-001 | `add-baseline-specs` · 1–6 | — | 2 | agent | Review |
 | [T23-1](T23-cham-tung-y-rubric-bang-gemini.md) | Chấm từng ý bằng máy chấm giả | 1 · Chấm bài (máy chủ) | FR-011 | `add-rubric-item-grading` · 2, 5 | — | 4 | | Chưa làm |
 | [T24-1](T24-bo-do-chat-luong-cham.md) | Công cụ đo chất lượng chấm | 1 · Chấm bài (máy chủ) | FR-020, FR-021 | `add-grading-eval` · 1, 2 | — (dùng hàm chấm hiện có, đổi sang T23-1 khi merge) | 3,5 | | Chưa làm |
 | [T23-3](T23-cham-tung-y-rubric-bang-gemini.md) | Màn kết quả theo ý, giải thích đáp án sai | 2 · App học sinh | FR-014, FR-015 | `add-rubric-item-grading` · 1, 6 | — (dùng dữ liệu giả theo mẫu cham_y) | 3,5 | | Chưa làm |

@@ -2,7 +2,7 @@
 
 - **Mức** P0, giai đoạn Draft
 - **Ai làm** Agent
-- **Trạng thái** Chưa làm
+- **Trạng thái** Review
 - **Ước lượng** 2 ngày công
 - **Phụ thuộc** Không. Nên merge trước các ticket máy chủ khác.
 - **Change OpenSpec** `openspec/changes/add-baseline-specs/`
@@ -14,6 +14,6 @@ Viết test cho các phần P0 đã có (xếp mức, ôn câu sai, lớp học,
 
 ## Xong khi
 
-- [ ] 13 task test xanh trên CI.
-- [ ] TC-001-1 → TC-001-3 đạt (tab Test case trong `docs/readclue-features.xlsx`).
+- [x] 13 task test xanh trên CI.
+- [x] TC-001-1 → TC-001-3 đạt (tab Test case trong `docs/readclue-features.xlsx`).
 - [ ] `openspec archive add-baseline-specs`, chuyển thư mục về đúng nhóm.
