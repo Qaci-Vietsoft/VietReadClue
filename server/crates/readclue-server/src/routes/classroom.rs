@@ -178,19 +178,33 @@ pub(super) async fn create_assignment(State(state): State<AppState>, headers: He
     Ok(Json(json!({ "id": id })))
 }
 
-/// Bảng điểm lớp: điểm trung bình mỗi học sinh theo ô kỹ năng × thể loại.
-pub(super) async fn gradebook(State(state): State<AppState>, headers: HeaderMap) -> ApiResult<Value> {
+#[derive(Deserialize)]
+pub(super) struct GradebookQuery {
+    /// Chỉ tính bài nộp cho bài giao này; bỏ trống thì tính mọi bài nộp của lớp.
+    assignment: Option<Uuid>,
+}
+
+/// Bảng điểm lớp: điểm trung bình mỗi học sinh theo ô kỹ năng × thể loại, danh sách bài làm
+/// và ba thẻ "ai cần chú ý"; lọc được theo một bài giao (`?assignment=`).
+pub(super) async fn gradebook(State(state): State<AppState>, headers: HeaderMap, Query(q): Query<GradebookQuery>) -> ApiResult<Value> {
+    use super::attention::{ANSWER_SCORES, SUBMISSION_SCORES};
     let class_id = teacher_class_id(&state, &headers).await?;
-    let cells: Vec<(Uuid, String, String, String, f64, i64)> = sqlx::query_as(
-        "SELECT m.id, m.nickname, sa.skill, p.genre, avg(sa.score)::float8, count(*)
+    let assignment = match q.assignment {
+        Some(a) => Some(super::attention::class_assignment(&state, class_id, a).await?),
+        None => None,
+    };
+    let cells: Vec<(Uuid, String, String, String, f64, i64)> = sqlx::query_as(&format!(
+        "WITH answer_scores AS ({ANSWER_SCORES})
+         SELECT m.id, m.nickname, sa.skill, p.genre, avg(sa.score)::float8, count(*)
          FROM class_members m
          JOIN submissions s ON s.member_id = m.id
-         JOIN submission_answers sa ON sa.submission_id = s.id
+         JOIN answer_scores sa ON sa.submission_id = s.id
          JOIN passages p ON p.id = s.passage_id
-         WHERE m.class_id = $1
-         GROUP BY m.id, m.nickname, sa.skill, p.genre",
-    )
+         WHERE m.class_id = $1 AND ($2::uuid IS NULL OR s.assignment_id = $2)
+         GROUP BY m.id, m.nickname, sa.skill, p.genre"
+    ))
     .bind(class_id)
+    .bind(assignment)
     .fetch_all(&state.pool)
     .await?;
     let mut members: BTreeMap<String, (Uuid, BTreeMap<String, Value>)> = BTreeMap::new();
@@ -201,17 +215,24 @@ pub(super) async fn gradebook(State(state): State<AppState>, headers: HeaderMap)
             .1
             .insert(format!("{skill}|{genre}"), json!({ "avg": avg, "n": n }));
     }
-    let submissions: Vec<(Uuid, String, String, f32, DateTime<Utc>)> = sqlx::query_as(
-        "SELECT s.id, m.nickname, p.title, s.score, s.created_at
-         FROM submissions s JOIN class_members m ON m.id = s.member_id JOIN passages p ON p.id = s.passage_id
-         WHERE m.class_id = $1 ORDER BY s.created_at DESC LIMIT 200",
-    )
+    let submissions: Vec<(Uuid, String, String, f32, DateTime<Utc>)> = sqlx::query_as(&format!(
+        "WITH submission_scores AS ({SUBMISSION_SCORES})
+         SELECT s.id, m.nickname, p.title, ss.score, s.created_at
+         FROM submissions s JOIN submission_scores ss ON ss.submission_id = s.id
+         JOIN class_members m ON m.id = s.member_id JOIN passages p ON p.id = s.passage_id
+         WHERE m.class_id = $1 AND ($2::uuid IS NULL OR s.assignment_id = $2)
+         ORDER BY s.created_at DESC LIMIT 200"
+    ))
     .bind(class_id)
+    .bind(assignment)
     .fetch_all(&state.pool)
     .await?;
+    let attention = super::attention::cards(&state, class_id, assignment).await?;
     Ok(Json(json!({
+        "assignment": assignment,
         "members": members.into_iter().map(|(nick, (id, cells))| json!({"id": id, "nickname": nick, "cells": cells})).collect::<Vec<_>>(),
         "submissions": submissions.into_iter().map(|(id, n, t, s, c)| json!({"id": id, "nickname": n, "title": t, "score": s, "created_at": c})).collect::<Vec<_>>(),
+        "attention": attention,
     })))
 }
 

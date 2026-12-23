@@ -133,7 +133,9 @@ export const api = {
   teacherClass: (key: string) => request<TeacherClass>("GET", "/api/teacher/class", undefined, teacher(key)),
   assign: (key: string, passageId: string, dueAt: string | null) =>
     request<{ id: string }>("POST", "/api/teacher/assignments", { passage_id: passageId, due_at: dueAt }, teacher(key)),
-  gradebook: (key: string) => request<Gradebook>("GET", "/api/teacher/gradebook", undefined, teacher(key)),
+  /** Bảng điểm, danh sách bài làm và thẻ "ai cần chú ý"; `assignment` lọc theo một bài giao. */
+  gradebook: (key: string, assignment: string | null = null) =>
+    request<Gradebook>("GET", `/api/teacher/gradebook${assignment ? `?assignment=${encodeURIComponent(assignment)}` : ""}`, undefined, teacher(key)),
   submission: (key: string, id: string) => request<SubmissionDetail>("GET", `/api/teacher/submissions/${id}`, undefined, teacher(key)),
 
   // Giáo viên đăng nhập: Google gửi `id_token`, đăng nhập thử (máy phát triển) gửi `subject`.
@@ -167,8 +169,35 @@ export interface TeacherClass {
 }
 
 export interface Gradebook {
+  /** Bài giao đang lọc, `null` khi tính mọi bài nộp của lớp. */
+  assignment: string | null;
   members: { id: string; nickname: string; cells: Record<string, { avg: number; n: number }> }[];
   submissions: { id: string; nickname: string; title: string; score: number; created_at: string }[];
+  attention: Attention;
+}
+
+export interface AssignmentRef {
+  id: string;
+  title: string;
+  due_at: string | null;
+  overdue: boolean;
+}
+
+/** Ba thẻ "ai cần chú ý" đầu bảng điểm. */
+export interface Attention {
+  /** Ô kỹ năng × thể loại thấp nhất trong các ô đủ ngưỡng; `cell` rỗng khi chưa ô nào đủ. */
+  weakest: {
+    cell: { skill: Skill; genre: Genre; avg: number; n: number; students: number } | null;
+    min_questions: number;
+    min_students: number;
+  };
+  /** Học sinh chưa nộp bài giao đang lọc (hoặc mới nhất); `null` khi lớp chưa giao bài. */
+  unsubmitted: { assignment: AssignmentRef; students: { id: string; nickname: string; missing: AssignmentRef[] }[] } | null;
+  declining: {
+    students: { id: string; nickname: string; before: number; recent: number; drop: number; assignments: number }[];
+    min_assignments: number;
+    min_drop: number;
+  };
 }
 
 export interface SubmissionDetail extends Omit<Passage, "questions"> {
