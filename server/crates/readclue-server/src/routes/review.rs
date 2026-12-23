@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::drafting::parse_drafts;
+use crate::model_budget::{self, Caller, ModelCallError};
 
 // ---------- Duyệt câu hỏi ----------
 
@@ -23,8 +24,8 @@ pub(super) async fn review_questions(State(state): State<AppState>, headers: Hea
     let mut cache: BTreeMap<Uuid, PassageRow> = BTreeMap::new();
     let mut out = Vec::new();
     for q in rows {
-        if !cache.contains_key(&q.passage_id) {
-            cache.insert(q.passage_id, load_passage(&state, q.passage_id).await?);
+        if let std::collections::btree_map::Entry::Vacant(slot) = cache.entry(q.passage_id) {
+            slot.insert(load_passage(&state, q.passage_id).await?);
         }
         let p = &cache[&q.passage_id];
         let sentences = p.sentences();
@@ -108,19 +109,22 @@ pub(super) async fn update_question(State(state): State<AppState>, headers: Head
 /// Nhờ mô hình soạn nháp câu hỏi cho một văn bản. Kết quả luôn ở trạng thái nháp.
 pub(super) async fn draft_questions(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>) -> ApiResult<Value> {
     require_reviewer(&headers)?;
-    let gateway = state
-        .gateway
-        .clone()
-        .ok_or_else(|| ApiError(axum::http::StatusCode::SERVICE_UNAVAILABLE, "Máy chủ chưa cấu hình mô hình ngôn ngữ.".into()))?;
+    if state.gateway.is_none() {
+        return Err(ModelCallError::NotConfigured.into_api_error());
+    }
     let p = load_passage(&state, id).await?;
     let sentences = p.sentences();
     let numbered: Vec<String> = sentences.iter().enumerate().map(|(i, s)| format!("[{i}] {}", s.text)).collect();
-    let mut session = ShieldSession::new();
-    let done = gateway
-        .send(&mut session, Task::DraftQuestions, &numbered.join("\n"))
+    // Không có đường dự phòng: hết trần hay mô hình lỗi đều trả lỗi có mã để giao diện báo đúng
+    // lý do (design D7). Soạn nháp không phụ thuộc công tắc AI chấm.
+    let done = model_budget::call(&state, &Caller::Staff, Task::DraftQuestions, &numbered.join("\n"), None)
         .await
-        .map_err(|e| ApiError(axum::http::StatusCode::BAD_GATEWAY, e.to_string()))?;
+        .map_err(ModelCallError::into_api_error)?;
     let drafts = parse_drafts(&done.text);
+    if drafts.is_empty() {
+        tracing::warn!("mô hình soạn nháp trả sai định dạng");
+        return Err(ModelCallError::bad_format().into_api_error());
+    }
     let next: i32 = sqlx::query_scalar("SELECT coalesce(max(position) + 1, 0) FROM questions WHERE passage_id = $1")
         .bind(id)
         .fetch_one(&state.pool)

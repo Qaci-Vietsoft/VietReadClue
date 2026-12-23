@@ -16,16 +16,16 @@
 
 ## 3. Gateway và Gemini
 
-- [ ] 3.1 `local_model.rs`: lời dặn `Task::Grade` mới (JSON từng ý, gợi mở, không viết đáp án), `max_tokens` 700, gửi `response_format: {"type":"json_object"}` cho `Grade` và `DraftQuestions`, gửi lại một lần không có trường đó khi máy chủ trả 400; lời dặn `DraftQuestions` thêm `choice_explanations`; kiểm bằng `cargo test -p llm-gateway` (test lời dặn giữ chỗ định danh vẫn xanh)
-- [ ] 3.2 `fake.rs`: `Task::Grade` trả JSON từng ý tiền định (đạt ý 1 với trích là 2 âm tiết đầu của bài làm, các ý sau không đạt); kiểm bằng test đơn vị trong `fake.rs` và `tests/no_bypass.rs` vẫn xanh
-- [ ] 3.3 Thử tay với Gemini: đặt `READCLUE_LLM_URL=https://generativelanguage.googleapis.com/v1beta/openai`, `READCLUE_LLM_MODEL`, `READCLUE_LLM_API_KEY`, `READCLUE_AI_GRADING=on`, nộp một câu trả lời ngắn có số điện thoại; kiểm bằng nhật ký `prompt_sent` chỉ có chỗ giữ `[SDT_1]` và kết quả có `cach_cham = "model"`; ghi kết quả vào PR
+- [x] 3.1 `local_model.rs`: lời dặn `Task::Grade` mới (JSON từng ý, gợi mở, không viết đáp án), `max_tokens` 700, gửi `response_format: {"type":"json_object"}` cho `Grade` và `DraftQuestions`, gửi lại một lần không có trường đó khi máy chủ trả 400; lời dặn `DraftQuestions` thêm `choice_explanations`; kiểm bằng `cargo test -p llm-gateway` (test lời dặn giữ chỗ định danh vẫn xanh)
+- [x] 3.2 `fake.rs`: `Task::Grade` trả JSON từng ý tiền định (đạt ý 1 với trích là 2 âm tiết đầu của bài làm, các ý sau không đạt); kiểm bằng test đơn vị trong `fake.rs` và `tests/no_bypass.rs` vẫn xanh
+- [x] 3.3 Thử tay với Gemini: đặt `READCLUE_LLM_URL=https://generativelanguage.googleapis.com/v1beta/openai`, `READCLUE_LLM_MODEL`, `READCLUE_LLM_API_KEY`, `READCLUE_AI_GRADING=on`, nộp một câu trả lời ngắn có số điện thoại; kiểm bằng nhật ký `prompt_sent` chỉ có chỗ giữ `[SDT_1]` và kết quả có `cach_cham = "model"`; ghi kết quả vào PR
 
 ## 4. Trần chi phí, lỗi phân biệt và lưu tạm
 
-- [ ] 4.1 Viết `model_budget.rs` (trần ngày bằng `llm_usage`, cửa sổ 60 giây theo người gửi, đọc `READCLUE_LLM_DAILY_CAP`, `READCLUE_LLM_PER_MIN`, `READCLUE_LLM_CONCURRENCY`) và hàm `client_ip` theo design D7 (tin `x-readclue-client-ip` chỉ khi `x-readclue-proxy` khớp `READCLUE_PROXY_SECRET`); `main.rs` dùng `into_make_service_with_connect_info`; kiểm bằng test đơn vị cửa sổ trượt, test đổi ngày theo UTC+7, test `client_ip` (khoá đúng thì lấy header, khoá sai hoặc thiếu thì lấy địa chỉ kết nối, không đặt biến thì bỏ qua header), và test API: trần 1 thì bài thứ hai có `du_phong = "het_tran_ngay"`
-- [ ] 4.2 Test API: hai thẻ học sinh khác nhau cùng IP không chung giới hạn; IP tự luyện vượt giới hạn có `du_phong = "qua_nhanh"`; kiểm bằng `cargo test --test api`; rà `grep -rn "ip" server/crates/readclue-server/src` không có chỗ ghi IP vào nhật ký hay cơ sở dữ liệu
-- [ ] 4.3 Viết `model_budget::call` trả `ModelCallError` (design D7) và thêm `code` vào `ApiError`; chuyển `routes/review.rs::draft_questions` sang hàm này; kiểm bằng test API: trần 0 thì soạn nháp trả 429 với `code = "het_tran_ngay"`; nhà cung cấp giả luôn lỗi thì trả 502 với `code = "loi_mo_hinh"`; chưa cấu hình thì 503
-- [ ] 4.4 Viết `grade_cache.rs` (LRU 5.000, hạn 24 giờ, khoá theo D6, chỉ lưu kết quả `model`); kiểm bằng test API với nhà cung cấp giả đếm lời gọi: nộp hai lần cùng bài thì số lời gọi là 1; sửa rubric qua `/api/review` rồi nộp lại thì số lời gọi là 2; luyện tự do không có hàng mới trong bảng nào ngoài `llm_usage`
+- [x] 4.1 Viết `model_budget.rs` (trần ngày bằng `llm_usage`, cửa sổ 60 giây theo người gửi, đọc `READCLUE_LLM_DAILY_CAP`, `READCLUE_LLM_PER_MIN`, `READCLUE_LLM_CONCURRENCY`) và hàm `client_ip` theo design D7 (tin `x-readclue-client-ip` chỉ khi `x-readclue-proxy` khớp `READCLUE_PROXY_SECRET`); `main.rs` dùng `into_make_service_with_connect_info`; kiểm bằng test đơn vị cửa sổ trượt, test đổi ngày theo UTC+7, test `client_ip` (khoá đúng thì lấy header, khoá sai hoặc thiếu thì lấy địa chỉ kết nối, không đặt biến thì bỏ qua header), và test API: trần 1 thì bài thứ hai có `du_phong = "het_tran_ngay"`
+- [x] 4.2 Test API: hai thẻ học sinh khác nhau cùng IP không chung giới hạn; IP tự luyện vượt giới hạn có `du_phong = "qua_nhanh"`; kiểm bằng `cargo test --test api`; rà `grep -rn "ip" server/crates/readclue-server/src` không có chỗ ghi IP vào nhật ký hay cơ sở dữ liệu
+- [x] 4.3 Viết `model_budget::call` trả `ModelCallError` (design D7) và thêm `code` vào `ApiError`; chuyển `routes/review.rs::draft_questions` sang hàm này; kiểm bằng test API: trần 0 thì soạn nháp trả 429 với `code = "het_tran_ngay"`; nhà cung cấp giả luôn lỗi thì trả 502 với `code = "loi_mo_hinh"`; chưa cấu hình thì 503
+- [x] 4.4 Viết `grade_cache.rs` (LRU 5.000, hạn 24 giờ, khoá theo D6, chỉ lưu kết quả `model`); kiểm bằng test API với nhà cung cấp giả đếm lời gọi: nộp hai lần cùng bài thì số lời gọi là 1; sửa rubric qua `/api/review` rồi nộp lại thì số lời gọi là 2; luyện tự do không có hàng mới trong bảng nào ngoài `llm_usage`
 
 ## 5. API chấm và lưu bài giao
 
@@ -42,8 +42,8 @@
 
 ## 7. Kiểm tích hợp
 
-- [ ] 7.1 Chạy `cargo test`, `npm test`, `seed --check` xanh trong CI; `openspec validate add-rubric-item-grading --strict` qua
-- [ ] 7.2 Chạy lại toàn bộ bài luyện mẫu với `READCLUE_AI_GRADING=off` và nhà cung cấp giả; kiểm bằng mắt rằng web cũ vẫn hiện điểm và góp ý như trước
+- [x] 7.1 Chạy `cargo test`, `npm test`, `seed --check` xanh trong CI; `openspec validate add-rubric-item-grading --strict` qua
+- [x] 7.2 Chạy lại toàn bộ bài luyện mẫu với `READCLUE_AI_GRADING=off` và nhà cung cấp giả; kiểm bằng mắt rằng web cũ vẫn hiện điểm và góp ý như trước
 
 ## Workflow follow-up
 

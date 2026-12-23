@@ -1,6 +1,11 @@
 //! Luyện tập ẩn danh, chấm bài, xếp mức.
 
+use std::net::SocketAddr;
+
+use axum::extract::ConnectInfo;
+
 use super::*;
+use crate::model_budget::{self, Sender};
 
 #[derive(Deserialize)]
 pub(super) struct PassageFilter {
@@ -110,15 +115,22 @@ const GRADE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(20);
 pub(super) async fn grade(
     State(state): State<AppState>,
     Path(id): Path<Uuid>,
+    connect: Option<ConnectInfo<SocketAddr>>,
     headers: HeaderMap,
     Json(input): Json<GradeIn>,
 ) -> ApiResult<Value> {
     let p = load_passage(&state, id).await?;
     let sentences = p.sentences();
     let questions = approved_questions(&state, id).await?;
-    let member = match headers.get("x-member-token").and_then(|v| v.to_str().ok()) {
+    let token = headers.get("x-member-token").and_then(|v| v.to_str().ok());
+    let member = match token {
         Some(token) => Some(member_by_token(&state, token).await?),
         None => None,
+    };
+    // Giới hạn mỗi phút (D7): học sinh trong lớp theo thẻ (băm), người tự luyện theo IP.
+    let sender = match token {
+        Some(token) if member.is_some() => Sender::Member(hash_token(token)[..16].to_string()),
+        _ => Sender::Ip(model_budget::client_ip(&headers, connect.map(|c| c.0), state.budget.config().proxy_secret.as_deref())),
     };
 
     let mut results = Vec::new();
@@ -156,7 +168,7 @@ pub(super) async fn grade(
                 r.feedback.push("Chưa đúng. Đọc lại câu được tô vàng trong văn bản rồi thử nghĩ vì sao đáp án đúng lại hợp hơn.".into());
             }
         } else {
-            grade_short(&state, &p, q, a.text.as_deref().unwrap_or(""), &mut r).await;
+            grade_short(&state, &sender, &p, q, a.text.as_deref().unwrap_or(""), &mut r).await;
         }
         match evidence_ok {
             Some(true) => r.feedback.push("Em đã tô đúng câu căn cứ.".into()),
@@ -174,12 +186,12 @@ pub(super) async fn grade(
     Ok(Json(json!({ "score": total, "results": results })))
 }
 
-pub(super) async fn grade_short(state: &AppState, p: &PassageRow, q: &QuestionRow, text: &str, r: &mut GradedAnswer) {
+pub(super) async fn grade_short(state: &AppState, sender: &Sender, p: &PassageRow, q: &QuestionRow, text: &str, r: &mut GradedAnswer) {
     let rubric = q.rubric();
     // Câu trống, AI chấm tắt hoặc chưa cấu hình mô hình: chấm từ khoá, không ghi lý do dự phòng.
     let use_model = state.ai_grading && state.gateway.is_some() && !text.trim().is_empty();
     let grade = if use_model {
-        match model_grade(state, p, q, &rubric, text).await {
+        match model_grade(state, sender, p, q, &rubric, text).await {
             Ok(grade) => grade,
             Err(reason) => ItemGrade { du_phong: Some(reason), ..grading::rule_items(text, &rubric) },
         }
@@ -208,29 +220,26 @@ pub(super) async fn grade_short(state: &AppState, p: &PassageRow, q: &QuestionRo
     r.cham_y = Some(grade.for_student(&rubric));
 }
 
-/// Chấm bằng mô hình theo từng ý. Lỗi trả về lý do để chấm từ khoá thay (design D7, phần
-/// semaphore và thời hạn; trần ngày, giới hạn người gửi và bộ nhớ tạm thuộc T23-2).
-pub(super) async fn model_grade(state: &AppState, p: &PassageRow, q: &QuestionRow, rubric: &[RubricPoint], text: &str) -> Result<ItemGrade, Fallback> {
-    let gateway = state.gateway.as_ref().ok_or(Fallback::ModelError)?;
-    let _slot = state.model_slots.try_acquire().map_err(|_| Fallback::Busy)?; // máy mô hình bận
+/// Chấm bằng mô hình theo từng ý (design D6, D7): bộ nhớ tạm → trần chi phí → gọi (hạn 20 giây)
+/// → gộp với từ khoá. Lỗi trả về lý do để chấm từ khoá thay.
+pub(super) async fn model_grade(state: &AppState, sender: &Sender, p: &PassageRow, q: &QuestionRow, rubric: &[RubricPoint], text: &str) -> Result<ItemGrade, Fallback> {
+    let key = state.grade_cache.key(q.id, &q.prompt, rubric, text);
+    if let Some(cached) = state.grade_cache.get(&key, std::time::Instant::now()) {
+        return Ok(cached);
+    }
     let prompt = grading::grade_prompt(&p.body, &q.prompt, rubric, text);
-    let mut session = ShieldSession::new();
-    let reply = match tokio::time::timeout(GRADE_TIMEOUT, gateway.send(&mut session, Task::Grade, &prompt)).await {
-        Ok(Ok(done)) => done.text,
-        Ok(Err(error)) => {
-            tracing::warn!(%error, "mô hình chấm lỗi, chấm theo từ khoá");
-            return Err(Fallback::ModelError);
-        }
-        Err(_) => {
-            tracing::warn!("mô hình chấm quá {} giây, chấm theo từ khoá", GRADE_TIMEOUT.as_secs());
-            return Err(Fallback::ModelError);
-        }
-    };
+    let caller = model_budget::Caller::Student(sender.clone());
+    let done = model_budget::call(state, &caller, Task::Grade, &prompt, Some(GRADE_TIMEOUT)).await.map_err(|error| {
+        tracing::info!(%error, "chấm theo từ khoá thay cho mô hình");
+        error.fallback()
+    })?;
     // Văn bản đã khôi phục chỗ giữ, nên trích dẫn so được với bài làm gốc.
-    grading::merge_model(text, rubric, &reply).ok_or_else(|| {
+    let grade = grading::merge_model(text, rubric, &done.text).ok_or_else(|| {
         tracing::warn!("mô hình chấm trả sai định dạng hoặc sai số ý, chấm theo từ khoá");
         Fallback::ModelError
-    })
+    })?;
+    state.grade_cache.put(key, &grade, std::time::Instant::now());
+    Ok(grade)
 }
 
 /// Đề xếp mức: mỗi văn bản một câu trắc nghiệm nhận biết/thông hiểu, xếp theo độ khó.

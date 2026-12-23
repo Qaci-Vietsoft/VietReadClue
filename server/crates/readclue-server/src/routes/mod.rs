@@ -21,7 +21,6 @@ use axum::routing::{get, patch, post};
 use axum::{Json, Router};
 use chrono::{DateTime, Utc};
 use llm_gateway::Task;
-use pii_shield::ShieldSession;
 use rand::Rng;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};

@@ -25,6 +25,11 @@ impl GatewayError {
     pub fn text_left_the_system(&self) -> bool {
         !matches!(self, GatewayError::Shield(_))
     }
+
+    /// Dịch vụ mô hình tạm quá tải hoặc hết hạn mức (429, 503), xem [`ProviderError::is_temporary`].
+    pub fn is_temporary(&self) -> bool {
+        matches!(self, GatewayError::Provider(error) if error.is_temporary())
+    }
 }
 
 impl fmt::Display for GatewayError {
