@@ -4,6 +4,7 @@
 
 import type { ExamDetail, ExamQuestion, ExamResult, ExamSubmitIn, ExamSummary } from "./api";
 import { ApiError } from "./api";
+import { BANK_EXAMS, fakeGuide, fakeScore } from "./examBank.fake";
 
 const sentences = [
   "Sáng nào bà cũng dậy từ khi trời còn tối, nhóm bếp rồi ra vườn tưới mấy luống rau.",
@@ -56,19 +57,31 @@ export async function fakeExamList(): Promise<ExamSummary[]> {
 }
 
 export async function fakeExam(id: string): Promise<ExamDetail> {
-  const e = EXAMS.find((x) => x.id === id);
+  // Đề thật giả của kho đề (examBank.fake.ts) mở được qua cùng đường như đề thi thử.
+  const e = [...EXAMS, ...BANK_EXAMS].find((x) => x.id === id);
   if (!e) throw new ApiError(404, "Không tìm thấy đề.");
   return e;
 }
 
-/** Chấm giả: câu đã viết được nửa số điểm, câu trống 0 điểm. Chỉ để thấy luồng nộp bài. */
+/**
+ * Chấm giả: câu đã viết được nửa số điểm, câu trống 0 điểm. Đề thật giả chấm theo độ dài
+ * (`fakeScore`) và trả kèm hướng dẫn chấm có nhãn. Chỉ để thấy luồng nộp bài.
+ */
 export async function fakeSubmit(id: string, body: ExamSubmitIn): Promise<ExamResult> {
   const e = await fakeExam(id);
   const graded = e.cau.map((q) => {
     const a = body.answers.find((x) => x.question_id === q.question_id);
     const done = (a?.text ?? "").trim().length > 0 || a?.choice !== undefined;
-    return { so: q.so, question_id: q.question_id, muc: q.muc, diem_toi_da: q.diem, diem: done ? q.diem / 2 : 0, evidence_ok: null };
+    const guide = e.nguon ? fakeGuide(q.question_id) : null;
+    const diem = guide ? fakeScore(a?.text, q.diem, guide.y.length).diem : done ? q.diem / 2 : 0;
+    return { so: q.so, question_id: q.question_id, muc: q.muc, diem_toi_da: q.diem, diem, evidence_ok: null, ...(q.dang ? { dang: q.dang } : {}) };
   });
+  const huong_dan = e.nguon
+    ? e.cau.flatMap((q) => {
+        const g = fakeGuide(q.question_id);
+        return g ? [{ question_id: q.question_id, ...g }] : [];
+      })
+    : undefined;
   const muc = [...new Set(e.cau.map((q) => q.muc))];
   return {
     lan: "dau",
@@ -80,5 +93,6 @@ export async function fakeSubmit(id: string, body: ExamSubmitIn): Promise<ExamRe
       toi_da: graded.filter((c) => c.muc === m).reduce((s, c) => s + c.diem_toi_da, 0),
     })),
     cau: graded,
+    ...(huong_dan ? { huong_dan } : {}),
   };
 }

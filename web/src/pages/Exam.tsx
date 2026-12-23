@@ -3,6 +3,8 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import type { ExamDetail, ExamQuestion, ExamResult } from "../api";
 import { ErrorBox, Loading, SkillChip, useAsync } from "../components/common";
 import { PassageView } from "../components/PassageView";
+import { QuestionNav } from "../components/QuestionNav";
+import { AUTO_NEXT_MS } from "./Practice";
 import { scaleStyle, TextSizeControl, useTextScale } from "../components/TextSize";
 import { ClockAlert, Highlighter, Icon, Timer } from "../components/icons";
 import {
@@ -10,7 +12,9 @@ import {
   remainingSeconds, saveStore, setAnswer, setEvidence, shouldWarn, spokenClock, startExam, type ExamAnswer, type ExamStore,
 } from "../exam";
 import { skillName } from "../labels";
-import { memberCard } from "../store";
+import { memberCard, useProgress } from "../store";
+import { recordBankExam, sourceLine } from "../examBank";
+import { GuideItems, GuideLabel, OriginalLink, SourceBlock } from "../components/ExamSource";
 
 /** Giờ hiện tại, cập nhật mỗi giây và ngay khi trang hiện lại (đổi tab, mở máy sau khi ngủ). */
 function useNow(active: boolean): Date {
@@ -37,15 +41,20 @@ function useNow(active: boolean): Date {
 const ESTIMATE_NOTE = "Điểm ước tính trên bài đã làm, không dự báo điểm thi thật.";
 
 /**
- * Làm một đề thi thử (`/de-thi/:id`): giới thiệu → làm bài có đồng hồ → đã nộp.
+ * Làm một đề (`/de-thi/:id`): giới thiệu → làm bài có đồng hồ → đã nộp.
  * Bài đang làm và mốc bắt đầu lưu trên máy sau mỗi lần gõ, nên tải lại trang vẫn tiếp tục đúng chỗ.
  * Trong lúc làm không có gợi ý, đáp án hay đúng/sai.
+ *
+ * Đề thật trong kho đề (có `nguon`): đầu trang có khối nguồn và link đề gốc, em chọn "Có giờ" hoặc
+ * "Không tính giờ" trước khi bắt đầu; nộp xong phần chữa hiện hướng dẫn chấm kèm nhãn, và điểm từng
+ * câu theo dạng được ghi vào tiến độ trên máy.
  */
 export function Exam() {
   const { id = "" } = useParams();
   const [search] = useSearchParams();
   const assignmentId = search.get("bai-giao");
   const { data: exam, error, loading, reload } = useAsync(() => examSource.get(id), [id]);
+  const { update: updateProgress } = useProgress();
 
   const [store, setStore] = useState<ExamStore>(loadStore);
   const commit = useCallback((next: ExamStore) => {
@@ -60,9 +69,10 @@ export function Exam() {
 
   const ip = store.inProgress?.examId === id ? store.inProgress : null;
   const doing = !!ip && !result;
-  const now = useNow(doing);
-  const left = ip ? remainingSeconds(ip, now) : 0;
-  const timeUp = doing && left === 0;
+  const untimed = !!ip?.untimed;
+  const now = useNow(doing && !untimed);
+  const left = ip && !untimed ? remainingSeconds(ip, now) : 0;
+  const timeUp = doing && !untimed && left === 0;
 
   const submit = useCallback(
     async (timedOut: boolean) => {
@@ -78,6 +88,12 @@ export function Exam() {
         const r = await examSource.submit(exam.id, buildSubmit(exam, work, timedOut), member?.token);
         const next = recordResult(current, exam, r, timedOut);
         commit(next);
+        // Đề thật: ghi điểm đề và điểm từng câu theo dạng vào tiến độ trên máy (không gửi máy chủ).
+        if (exam.nguon) {
+          const ma = exam.nguon.ma;
+          const dangOf = Object.fromEntries(exam.cau.map((q) => [q.question_id, q.dang]));
+          updateProgress((p) => recordBankExam(p, ma, r, dangOf));
+        }
         setResult({ r, timedOut, lan: next.history[next.history.length - 1].lan });
         window.scrollTo?.({ top: 0, behavior: "smooth" });
       } catch (e) {
@@ -88,7 +104,7 @@ export function Exam() {
         setSubmitting(false);
       }
     },
-    [exam, commit],
+    [exam, commit, updateProgress],
   );
 
   // Hết giờ thì tự nộp, kể cả khi em mở lại trang sau khi đã hết giờ. Nộp lỗi thì chờ em bấm nộp lại.
@@ -107,10 +123,10 @@ export function Exam() {
       <ExamIntro
         exam={exam}
         store={store}
-        onStart={() => {
+        onStart={(untimedStart) => {
           const other = store.inProgress;
           if (other && other.examId !== exam.id && !window.confirm(`Em đang làm dở "${other.ten}". Bỏ bài đó để bắt đầu đề này?`)) return;
-          commit(startExam(store, { id: exam.id, ten: exam.ten, minutes: exam.mau.thoi_gian_phut }, new Date(), assignmentId));
+          commit(startExam(store, { id: exam.id, ten: exam.ten, minutes: exam.mau.thoi_gian_phut }, new Date(), assignmentId, untimedStart));
         }}
       />
     );
@@ -129,7 +145,8 @@ export function Exam() {
       answers={ip.answers}
       evidence={ip.evidence}
       left={left}
-      warn={shouldWarn(ip, now)}
+      untimed={untimed}
+      warn={!untimed && shouldWarn(ip, now)}
       locked={timeUp || submitting}
       timeUp={timeUp}
       submitting={submitting}
@@ -153,21 +170,48 @@ function TemplateChips({ exam }: { exam: ExamDetail }) {
   );
 }
 
-function ExamIntro({ exam, store, onStart }: { exam: ExamDetail; store: ExamStore; onStart: () => void }) {
+function ExamIntro({ exam, store, onStart }: { exam: ExamDetail; store: ExamStore; onStart: (untimed: boolean) => void }) {
   const first = firstResult(store, exam.id);
+  // Chỉ đề thật trong kho đề mới cho luyện không tính giờ; đề thi thử luôn có giờ như phòng thi.
+  const canChoose = !!exam.nguon;
+  const [mode, setMode] = useState<"co_gio" | "khong_gio">("co_gio");
+  const untimed = canChoose && mode === "khong_gio";
   return (
     <div className="stack exam-intro">
-      <p className="small" style={{ margin: 0 }}><Link to="/de-thi">← Danh sách đề</Link></p>
+      <p className="small" style={{ margin: 0 }}><Link to="/de-thi">← Kho đề</Link></p>
       <div className="card stack">
+        {exam.nguon && <SourceBlock nguon={exam.nguon} />}
         <div>
           <h1>{exam.ten}</h1>
           <p className="muted" style={{ margin: 0 }}>{exam.mau.ten}</p>
         </div>
         <TemplateChips exam={exam} />
         <div className="notice warn">{exam.mau.phan_viet ?? "Đề thật còn phần Viết, ReadClue chưa chấm phần này."}</div>
+        {canChoose && (
+          <fieldset className="picks wide exam-mode">
+            <legend>Em muốn làm thế nào?</legend>
+            <label className="pick">
+              <input type="radio" name="che-do" value="co_gio" checked={mode === "co_gio"} onChange={() => setMode("co_gio")} />
+              <span>Có giờ<small>{exam.mau.thoi_gian_phut} phút như thi thật, hết giờ tự nộp.</small></span>
+            </label>
+            <label className="pick">
+              <input type="radio" name="che-do" value="khong_gio" checked={mode === "khong_gio"} onChange={() => setMode("khong_gio")} />
+              <span>Không tính giờ<small>Làm thong thả, không có đồng hồ. Điểm vẫn theo thang của đề.</small></span>
+            </label>
+          </fieldset>
+        )}
         <ul className="exam-rules">
-          <li>Đồng hồ đếm ngược {exam.mau.thoi_gian_phut} phút ngay khi em bấm <b>Bắt đầu</b>, và vẫn chạy nếu em tải lại trang hay rời trang.</li>
-          <li>Còn 5 phút sẽ có nhắc. Hết giờ, bài tự nộp với những câu em đã viết.</li>
+          {untimed ? (
+            <>
+              <li>Không có đồng hồ. Em làm xong thì bấm <b>Nộp bài</b>.</li>
+              <li>Điểm vẫn tính theo thang {formatPoints(exam.mau.tong)} điểm của đề.</li>
+            </>
+          ) : (
+            <>
+              <li>Đồng hồ đếm ngược {exam.mau.thoi_gian_phut} phút ngay khi em bấm <b>Bắt đầu</b>, và vẫn chạy nếu em tải lại trang hay rời trang.</li>
+              <li>Còn 5 phút sẽ có nhắc. Hết giờ, bài tự nộp với những câu em đã viết.</li>
+            </>
+          )}
           <li>Bài viết được lưu trên máy sau mỗi lần gõ.</li>
           <li>Trong lúc làm không có gợi ý. Nộp xong em mới xem điểm và nhận xét.</li>
         </ul>
@@ -177,7 +221,7 @@ function ExamIntro({ exam, store, onStart }: { exam: ExamDetail; store: ExamStor
           </p>
         )}
         <div className="row">
-          <button className="btn primary" onClick={onStart}>
+          <button className="btn primary" onClick={() => onStart(untimed)}>
             <Icon as={Timer} />
             Bắt đầu làm bài
           </button>
@@ -192,6 +236,7 @@ interface DoingProps {
   answers: Record<string, ExamAnswer>;
   evidence: Record<string, number[]>;
   left: number;
+  untimed: boolean;
   warn: boolean;
   locked: boolean;
   timeUp: boolean;
@@ -205,7 +250,7 @@ interface DoingProps {
 }
 
 function ExamDoing(props: DoingProps) {
-  const { exam, answers, evidence, left, warn, locked, timeUp, submitting, submitError, answered, inClass, onAnswer, onEvidence, onSubmit } = props;
+  const { exam, answers, evidence, left, untimed, warn, locked, timeUp, submitting, submitError, answered, inClass, onAnswer, onEvidence, onSubmit } = props;
   const [active, setActive] = useState(0);
   const [scale, setScale] = useTextScale();
   const current = exam.cau[active];
@@ -215,6 +260,26 @@ function ExamDoing(props: DoingProps) {
   }, [current]);
   const passage = exam.van_ban.find((v) => v.so === viewSo) ?? exam.van_ban[0];
   const canMark = !locked && !!current && passage?.so === current.van_ban;
+
+  /** Chuyển tới câu `i` và cuộn câu đó vào tầm mắt (như màn luyện). */
+  const goTo = (i: number) => {
+    if (i < 0 || i >= exam.cau.length) return;
+    setActive(i);
+    const smooth = !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() =>
+      document.getElementById(`cau-${exam.cau[i].question_id}`)?.scrollIntoView?.({ behavior: smooth ? "smooth" : "auto", block: "start" }),
+    );
+  };
+
+  const change = (i: number, a: ExamAnswer) => {
+    const q = exam.cau[i];
+    const before = answers[q.question_id]?.choice;
+    onAnswer(q.question_id, a);
+    // Chọn xong đáp án trắc nghiệm thì tự sang câu sau, dừng một nhịp để em thấy mình đã chọn.
+    if (q.kind === "mcq" && a.choice !== undefined && a.choice !== before && i < exam.cau.length - 1) {
+      window.setTimeout(() => goTo(i + 1), AUTO_NEXT_MS);
+    }
+  };
 
   const toggle = (i: number) => {
     if (!current) return;
@@ -228,6 +293,7 @@ function ExamDoing(props: DoingProps) {
       <div className="exam-bar card">
         <div className="exam-bar-title">
           <strong>{exam.ten}</strong>
+          {exam.nguon && <span className="muted small exam-bar-source">{sourceLine(exam.nguon)}</span>}
           <span className="muted small">Đã làm {answered}/{exam.cau.length}</span>
         </div>
         {/* Vùng thông báo luôn có trong trang để trình đọc màn hình đọc ngay khi nhắc xuất hiện. */}
@@ -241,14 +307,18 @@ function ExamDoing(props: DoingProps) {
           {timeUp && <div className="notice warn exam-warn">Hết giờ. {submitting ? "Đang nộp bài của em…" : "Bài sẽ được nộp với những câu em đã viết."}</div>}
         </div>
         <TextSizeControl scale={scale} onChange={setScale} />
-        <div
-          className={`exam-clock${left <= 300 ? " low" : ""}`}
-          role="timer"
-          aria-label={`Thời gian còn lại: ${spokenClock(left)}`}
-        >
-          <Icon as={Timer} size={18} />
-          <span aria-hidden="true">{formatClock(left)}</span>
-        </div>
+        {untimed ? (
+          <span className="chip exam-untimed">Không tính giờ</span>
+        ) : (
+          <div
+            className={`exam-clock${left <= 300 ? " low" : ""}`}
+            role="timer"
+            aria-label={`Thời gian còn lại: ${spokenClock(left)}`}
+          >
+            <Icon as={Timer} size={18} />
+            <span aria-hidden="true">{formatClock(left)}</span>
+          </div>
+        )}
       </div>
 
       <div className="practice">
@@ -280,17 +350,18 @@ function ExamDoing(props: DoingProps) {
         <div className="stack">
           {inClass && <div className="notice small">Đề giao của lớp. Kết quả sẽ gửi cho giáo viên.</div>}
           {exam.cau.map((q, i) => (
-            <ExamQuestionCard
-              key={q.question_id}
-              question={q}
-              answer={answers[q.question_id] ?? {}}
-              evidence={evidence[q.question_id] ?? []}
-              active={i === active}
-              locked={locked}
-              multiPassage={exam.van_ban.length > 1}
-              onActivate={() => setActive(i)}
-              onChange={(a) => onAnswer(q.question_id, a)}
-            />
+            <div key={q.question_id} id={`cau-${q.question_id}`} className="qcard-anchor">
+              <ExamQuestionCard
+                question={q}
+                answer={answers[q.question_id] ?? {}}
+                evidence={evidence[q.question_id] ?? []}
+                active={i === active}
+                locked={locked}
+                multiPassage={exam.van_ban.length > 1}
+                onActivate={() => setActive(i)}
+                onChange={(a) => change(i, a)}
+              />
+            </div>
           ))}
           {submitError && (
             <div className="error row" role="alert">
@@ -299,11 +370,23 @@ function ExamDoing(props: DoingProps) {
             </div>
           )}
           <div className="sticky-submit">
-            <span className="muted small exam-sticky-clock" aria-hidden="true">
-              <Icon as={Timer} /> {formatClock(left)}
-            </span>
+            {!untimed && (
+              <span className="muted small exam-sticky-clock" aria-hidden="true">
+                <Icon as={Timer} /> {formatClock(left)}
+              </span>
+            )}
+            <QuestionNav
+              count={exam.cau.length}
+              active={active}
+              onGo={goTo}
+              dot={(i) => {
+                const q = exam.cau[i];
+                const done = isAnswered(q.kind, answers[q.question_id]);
+                return { state: done ? "done" : "", label: `Câu ${q.so}${done ? ", đã làm" : ", chưa làm"}` };
+              }}
+            />
             <span className="spacer" />
-            <span className="muted small">Đã làm {answered}/{exam.cau.length}</span>
+            <span className="muted small qnav-count">Đã làm {answered}/{exam.cau.length}</span>
             <button className="btn primary" disabled={submitting || (timeUp && !submitError)} onClick={onSubmit}>
               {submitting ? "Đang nộp…" : "Nộp bài"}
             </button>
@@ -376,7 +459,10 @@ function ExamQuestionCard({
   );
 }
 
-/** Trạng thái đã nộp. Nhận xét từng ý của câu là phần của trang kết quả (task 5.3, cần T31-4). */
+/**
+ * Trạng thái đã nộp. Nhận xét từng ý của câu là phần của trang kết quả (task 5.3, cần T31-4).
+ * Đề thật: thêm khối nguồn, link đề gốc và phần chữa theo hướng dẫn chấm có nhãn.
+ */
 function ExamDone({
   exam, result, timedOut, lan, first, inClass, onRetake,
 }: {
@@ -400,6 +486,7 @@ function ExamDone({
           {inClass && <span className="chip good">Đã gửi cho giáo viên</span>}
         </div>
         <p className="muted" style={{ margin: 0 }}>{exam.ten} · {exam.mau.ten}</p>
+        {exam.nguon && <SourceBlock nguon={exam.nguon} />}
         <p className="exam-score" style={{ margin: 0 }}>
           {lan === "dau" ? "Điểm lần đầu" : "Điểm lần này"}: <b>{formatPoints(result.tong)}/{scale}</b>
         </p>
@@ -439,10 +526,46 @@ function ExamDone({
         </div>
       </div>
 
+      {result.huong_dan && result.huong_dan.length > 0 && <GuideSection exam={exam} result={result} />}
+
       <div className="row">
-        <Link className="btn primary" to="/de-thi">Về danh sách đề</Link>
+        <Link className="btn primary" to="/de-thi">Về Kho đề</Link>
         <button className="btn" onClick={onRetake}>Làm lại đề này</button>
+        {exam.nguon && <OriginalLink url={exam.nguon.nguon_url} className="btn" />}
       </div>
     </div>
+  );
+}
+
+/**
+ * Phần chữa của đề thật: nhãn hướng dẫn chấm ở đầu (chính thức / tham khảo kèm nguồn / barem AI đã
+ * duyệt), rồi từng câu với điểm em được và các ý của hướng dẫn chấm. Câu có nhãn khác nhãn của đề
+ * thì ghi nhãn riêng.
+ */
+function GuideSection({ exam, result }: { exam: ExamDetail; result: ExamResult }) {
+  const guides = result.huong_dan ?? [];
+  const head = exam.nguon ? { loai: exam.nguon.dap_an_loai, nguon: exam.nguon.dap_an_nguon } : { loai: guides[0].loai, nguon: guides[0].nguon };
+  return (
+    <section className="card stack exam-guide" aria-labelledby="huong-dan-cham">
+      <h2 id="huong-dan-cham" style={{ margin: 0 }}>Chữa bài theo hướng dẫn chấm</h2>
+      <GuideLabel loai={head.loai} nguon={head.nguon} />
+      {exam.cau.map((q) => {
+        const g = guides.find((x) => x.question_id === q.question_id);
+        const c = result.cau.find((x) => x.question_id === q.question_id);
+        if (!g) return null;
+        const own = g.loai !== head.loai || g.nguon !== head.nguon;
+        return (
+          <div key={q.question_id} className="guide-q">
+            <div className="qhead">
+              <strong>Câu {q.so}</strong>
+              {c && <span className="chip">{formatPoints(c.diem)}/{formatPoints(c.diem_toi_da)} điểm</span>}
+            </div>
+            <p className="guide-prompt">{q.prompt}</p>
+            {own && <GuideLabel loai={g.loai} nguon={g.nguon} />}
+            <GuideItems y={g.y} />
+          </div>
+        );
+      })}
+    </section>
   );
 }

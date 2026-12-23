@@ -9,7 +9,7 @@ import {
   BookOpen,
   ChartColumn,
   ClipboardCheck,
-  FileClock,
+  FileStack,
   GraduationCap,
   Icon,
   MonitorSmartphone,
@@ -30,7 +30,8 @@ import { ProgressPage } from "./pages/ProgressPage";
 import { ClassPage } from "./pages/ClassPage";
 import { Teacher } from "./pages/Teacher";
 import { ReviewQuestions } from "./pages/ReviewQuestions";
-import { ExamList } from "./pages/ExamList";
+import { ExamBank } from "./pages/ExamBank";
+import { TypePractice } from "./pages/TypePractice";
 import { Exam } from "./pages/Exam";
 
 /**
@@ -55,8 +56,9 @@ export function App() {
               <Route path="/luyen/:id" element={<Practice />} />
               <Route path="/xep-muc" element={<Placement />} />
               <Route path="/lam-quen" element={<Onboarding />} />
-              <Route path="/de-thi" element={<ExamList />} />
+              <Route path="/de-thi" element={<ExamBank />} />
               <Route path="/de-thi/:id" element={<Exam />} />
+              <Route path="/luyen-dang" element={<TypePractice />} />
               <Route path="/on-tap" element={<Review />} />
               <Route path="/tien-do" element={<ProgressPage />} />
               <Route path="/lop" element={<ClassPage />} />
@@ -146,7 +148,7 @@ function Sidebar() {
       <nav className="side-nav" aria-label="Điều hướng chính">
         <SideItem to="/thu-vien" icon={BookOpen} label="Luyện đọc" />
         <SideItem to="/on-tap" icon={RotateCcw} label="Ôn tập" extra={<DueBadge />} />
-        <SideItem to="/de-thi" icon={FileClock} label="Đề thi thử" />
+        <SideItem to="/de-thi" icon={FileStack} label="Kho đề" />
         <SideItem to="/tien-do" icon={ChartColumn} label="Tiến độ" />
         <SideItem to="/lop" icon={Users} label="Lớp của em" />
       </nav>
@@ -185,7 +187,7 @@ function BottomNav() {
     <nav className="nav" aria-label="Điều hướng chính">
       {item("/thu-vien", BookOpen, "Luyện đọc")}
       {item("/on-tap", RotateCcw, <>Ôn tập<DueBadge /></>)}
-      {item("/de-thi", FileClock, <><span className="long">Đề thi thử</span><span className="short">Đề thi</span></>)}
+      {item("/de-thi", FileStack, "Kho đề")}
       {item("/tien-do", ChartColumn, "Tiến độ")}
       {item("/lop", Users, <><span className="long">Lớp của em</span><span className="short">Lớp</span></>)}
       {item("/giao-vien", GraduationCap, "Giáo viên")}
