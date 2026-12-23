@@ -361,9 +361,9 @@ impl BankQuestion {
     fn rubric(&self) -> Vec<RubricPoint> {
         self.huong_dan_cham
             .iter()
-            .filter_map(|g| match g {
-                GuideItem::Text(s) => Some(RubricPoint { y: s.trim().to_string(), tu_khoa: Vec::new(), goi_y: String::new(), trong_so: 1.0 }),
-                GuideItem::Point(p) => Some(p.clone()),
+            .map(|g| match g {
+                GuideItem::Text(s) => RubricPoint { y: s.trim().to_string(), tu_khoa: Vec::new(), goi_y: String::new(), trong_so: 1.0 },
+                GuideItem::Point(p) => p.clone(),
             })
             .filter(|p| !p.y.trim().is_empty())
             .map(|mut p| {

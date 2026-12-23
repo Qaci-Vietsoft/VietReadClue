@@ -1,6 +1,6 @@
 //! Các đường API. Kiểu dữ liệu và hàm dùng chung nằm ở đây; mỗi nhóm đường một module con:
 //! `practice` (luyện tập ẩn danh, xếp mức), `classroom` (học sinh trong lớp, giáo viên),
-//! `review` (duyệt kho câu hỏi), `exam` (đề thi thử), `attention` (thẻ "ai cần chú ý" đầu bảng điểm),
+//! `review` (duyệt kho câu hỏi), `exam` (đề thi thử), `exam_bank` (kho đề thật, luyện theo dạng), `attention` (thẻ "ai cần chú ý" đầu bảng điểm),
 //! `revise` (sửa một lần và bỏ sửa sau lần nộp đầu).
 
 // Hàng SQL được đọc thẳng thành tuple ngay tại chỗ truy vấn; đặt tên kiểu cho từng truy vấn chỉ
@@ -11,12 +11,14 @@
 mod attention;
 mod classroom;
 mod exam;
+mod exam_bank;
 mod practice;
 mod review;
 mod revise;
 
 use classroom::*;
 use exam::*;
+use exam_bank::*;
 use practice::*;
 use review::*;
 use revise::*;
@@ -80,6 +82,12 @@ pub fn routes() -> Router<AppState> {
         .route("/api/review/questions/:id", patch(update_question))
         .route("/api/review/passages/:id/draft-questions", post(draft_questions))
         .route("/api/exams", get(list_exams))
+        .route("/api/exams/:id", get(get_exam))
+        .route("/api/exams/:id/submit", post(submit_exam))
+        .route("/api/exam-bank", get(bank_list))
+        .route("/api/exam-bank/question-types", get(bank_question_types))
+        .route("/api/exam-bank/questions", get(bank_questions))
+        .route("/api/exam-bank/questions/:id/grade", post(bank_grade))
 }
 
 // ---------- Kiểu dữ liệu ----------
@@ -123,9 +131,13 @@ struct QuestionRow {
     origin: String,
     /// Giải thích từng phương án (design D9). Không bao giờ có trong [`QuestionRow::public`].
     choice_explanations: Option<Value>,
+    /// Dạng câu hỏi (câu đề thật trong kho đề, T38).
+    question_type: Option<String>,
+    /// Nhãn hướng dẫn chấm riêng của câu (kho đề); `None` thì theo nhãn của đề.
+    answer_source: Option<String>,
 }
 
-const QUESTION_COLS: &str = "id, passage_id, position, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin, choice_explanations";
+const QUESTION_COLS: &str = "id, passage_id, position, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin, choice_explanations, question_type, answer_source";
 
 impl QuestionRow {
     fn rubric(&self) -> Vec<RubricPoint> {
