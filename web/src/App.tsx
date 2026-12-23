@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { NavLink, Route, Routes } from "react-router-dom";
 import type { LucideIcon } from "lucide-react";
 import { ProgressProvider, useProgress } from "./store";
@@ -14,6 +14,8 @@ import {
   Icon,
   MonitorSmartphone,
   Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
   RotateCcw,
   Sun,
   Users,
@@ -82,41 +84,76 @@ function Brand() {
   return (
     <NavLink to="/" className="brand" aria-label="ReadClue, trang chủ">
       <img src="/icon.svg" alt="" />
-      <span>ReadClue</span>
+      <span className="side-text">ReadClue</span>
     </NavLink>
   );
 }
 
-function SideItem({ to, icon, children }: { to: string; icon: LucideIcon; children: ReactNode }) {
+/** Một mục của thanh bên. Khi thu gọn chỉ còn biểu tượng; `label` thành chú thích khi rê chuột. */
+function SideItem({ to, icon, label, extra }: { to: string; icon: LucideIcon; label: string; extra?: ReactNode }) {
   return (
-    <NavLink to={to} className="side-item">
+    <NavLink to={to} className="side-item" title={label}>
       <span className="side-icon"><Icon as={icon} size={18} /></span>
-      {children}
+      <span className="side-label side-text">{label}</span>
+      {extra}
     </NavLink>
   );
 }
 
-/** Thanh bên trái cho máy tính: mục của học sinh, nhóm riêng cho giáo viên, nút giao diện ở dưới. */
+const SIDE_KEY = "readclue.sideCollapsed";
+
+function useSideCollapsed() {
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem(SIDE_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const toggle = () =>
+    setCollapsed((c) => {
+      try {
+        localStorage.setItem(SIDE_KEY, c ? "0" : "1");
+      } catch {
+        /* chế độ riêng tư: vẫn thu gọn được trong phiên này */
+      }
+      return !c;
+    });
+  return [collapsed, toggle] as const;
+}
+
+/**
+ * Thanh bên trái cho máy tính: mục của học sinh, nhóm riêng cho giáo viên, nút giao diện ở dưới.
+ * Thu gọn được thành dải biểu tượng (như Orca) để màn luyện đọc rộng hơn; nhớ trên máy.
+ */
 function Sidebar() {
+  const [collapsed, toggle] = useSideCollapsed();
   return (
-    <aside className="side" aria-label="Thanh bên">
+    <aside className={`side${collapsed ? " collapsed" : ""}`} aria-label="Thanh bên">
       <div className="side-top">
         <Brand />
+        <button
+          type="button"
+          className="side-toggle"
+          onClick={toggle}
+          aria-expanded={!collapsed}
+          aria-label={collapsed ? "Mở rộng thanh bên" : "Thu gọn thanh bên"}
+          title={collapsed ? "Mở rộng thanh bên" : "Thu gọn thanh bên"}
+        >
+          <Icon as={collapsed ? PanelLeftOpen : PanelLeftClose} size={18} />
+        </button>
       </div>
       <nav className="side-nav" aria-label="Điều hướng chính">
-        <SideItem to="/thu-vien" icon={BookOpen}>Luyện đọc</SideItem>
-        <SideItem to="/on-tap" icon={RotateCcw}>
-          <span className="side-label">Ôn tập</span>
-          <DueBadge />
-        </SideItem>
-        <SideItem to="/de-thi" icon={FileClock}>Đề thi thử</SideItem>
-        <SideItem to="/tien-do" icon={ChartColumn}>Tiến độ</SideItem>
-        <SideItem to="/lop" icon={Users}>Lớp của em</SideItem>
+        <SideItem to="/thu-vien" icon={BookOpen} label="Luyện đọc" />
+        <SideItem to="/on-tap" icon={RotateCcw} label="Ôn tập" extra={<DueBadge />} />
+        <SideItem to="/de-thi" icon={FileClock} label="Đề thi thử" />
+        <SideItem to="/tien-do" icon={ChartColumn} label="Tiến độ" />
+        <SideItem to="/lop" icon={Users} label="Lớp của em" />
       </nav>
       <nav className="side-nav" aria-labelledby="nhom-giao-vien">
-        <h2 id="nhom-giao-vien" className="side-group">Dành cho giáo viên</h2>
-        <SideItem to="/giao-vien" icon={GraduationCap}>Giáo viên</SideItem>
-        <SideItem to="/duyet" icon={ClipboardCheck}>Duyệt câu</SideItem>
+        <h2 id="nhom-giao-vien" className="side-group"><span className="side-text">Dành cho giáo viên</span></h2>
+        <SideItem to="/giao-vien" icon={GraduationCap} label="Giáo viên" />
+        <SideItem to="/duyet" icon={ClipboardCheck} label="Duyệt câu" />
       </nav>
       <div className="side-foot">
         <ThemeButton withLabel />
@@ -170,7 +207,7 @@ function ThemeButton({ withLabel = false }: { withLabel?: boolean }) {
       onClick={() => setTheme(next)}
     >
       <Icon as={glyph} size={18} />
-      {withLabel && <span>Giao diện: {THEME_LABEL[choice]}</span>}
+      {withLabel && <span className="side-text">Giao diện: {THEME_LABEL[choice]}</span>}
     </button>
   );
 }
