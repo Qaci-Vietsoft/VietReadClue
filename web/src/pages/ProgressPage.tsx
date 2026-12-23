@@ -13,7 +13,7 @@ export function ProgressPage() {
   return (
     <div className="stack">
       <h1>Tiến độ của em</h1>
-      <div className="grid">
+      <div className="grid grid-4">
         <div className="card stat"><span className="muted small">Mức đọc</span><b>{progress.level ?? "Chưa xếp"}</b></div>
         <div className="card stat"><span className="muted small">Chuỗi ngày học</span><b>{streak(progress)} ngày</b></div>
         <div className="card stat"><span className="muted small">Bài đã làm</span><b>{progress.attempts.length}</b></div>

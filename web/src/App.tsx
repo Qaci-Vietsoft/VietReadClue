@@ -1,6 +1,21 @@
+import type { ReactNode } from "react";
 import { NavLink, Route, Routes } from "react-router-dom";
+import type { LucideIcon } from "lucide-react";
 import { ProgressProvider, useProgress } from "./store";
 import { dueReviews } from "./progress";
+import { nextTheme, setTheme, THEME_LABEL, useTheme } from "./theme";
+import {
+  BookOpen,
+  ChartColumn,
+  ClipboardCheck,
+  GraduationCap,
+  Icon,
+  MonitorSmartphone,
+  Moon,
+  RotateCcw,
+  Sun,
+  Users,
+} from "./components/icons";
 import { Home } from "./pages/Home";
 import { Library } from "./pages/Library";
 import { Practice } from "./pages/Practice";
@@ -11,48 +26,140 @@ import { ClassPage } from "./pages/ClassPage";
 import { Teacher } from "./pages/Teacher";
 import { ReviewQuestions } from "./pages/ReviewQuestions";
 
+/**
+ * Khung trang theo VietNotion (design system VietSoft): máy tính có thanh bên trái và vùng nội
+ * dung nền xám nhạt; điện thoại (≤ 760px) bỏ thanh bên, dùng thanh trên gọn và thanh mục dưới
+ * đáy cho dễ bấm bằng ngón cái. Hai bộ điều hướng cùng trỏ một nhóm đường dẫn; CSS chỉ hiện một
+ * bộ tuỳ cỡ màn hình (bộ bị ẩn bằng `display: none` nên trình đọc màn hình cũng bỏ qua).
+ */
 export function App() {
   return (
     <ProgressProvider>
-      <TopBar />
-      <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/thu-vien" element={<Library />} />
-          <Route path="/luyen/:id" element={<Practice />} />
-          <Route path="/xep-muc" element={<Placement />} />
-          <Route path="/on-tap" element={<Review />} />
-          <Route path="/tien-do" element={<ProgressPage />} />
-          <Route path="/lop" element={<ClassPage />} />
-          <Route path="/giao-vien" element={<Teacher />} />
-          <Route path="/duyet" element={<ReviewQuestions />} />
-          <Route path="*" element={<p>Không tìm thấy trang. <a href="/">Về trang chủ</a></p>} />
-        </Routes>
-      </main>
+      <a className="skip-link" href="#noi-dung">Bỏ qua phần điều hướng</a>
+      <div className="app">
+        <Sidebar />
+        <div className="app-main">
+          <TopBar />
+          <main id="noi-dung" tabIndex={-1}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/thu-vien" element={<Library />} />
+              <Route path="/luyen/:id" element={<Practice />} />
+              <Route path="/xep-muc" element={<Placement />} />
+              <Route path="/on-tap" element={<Review />} />
+              <Route path="/tien-do" element={<ProgressPage />} />
+              <Route path="/lop" element={<ClassPage />} />
+              <Route path="/giao-vien" element={<Teacher />} />
+              <Route path="/duyet" element={<ReviewQuestions />} />
+              <Route path="*" element={<p>Không tìm thấy trang. <a href="/">Về trang chủ</a></p>} />
+            </Routes>
+          </main>
+        </div>
+        <BottomNav />
+      </div>
     </ProgressProvider>
   );
 }
 
-function TopBar() {
+/** Số câu ôn đến hạn, hiện cạnh mục Ôn tập. */
+function DueBadge() {
   const { progress } = useProgress();
   const due = dueReviews(progress).length;
+  if (due === 0) return null;
+  return <span className="badge-dot" aria-label={`${due} câu đến hạn`}>{due}</span>;
+}
+
+function Brand() {
+  return (
+    <NavLink to="/" className="brand" aria-label="ReadClue, trang chủ">
+      <img src="/icon.svg" alt="" />
+      <span>ReadClue</span>
+    </NavLink>
+  );
+}
+
+function SideItem({ to, icon, children }: { to: string; icon: LucideIcon; children: ReactNode }) {
+  return (
+    <NavLink to={to} className="side-item">
+      <span className="side-icon"><Icon as={icon} size={18} /></span>
+      {children}
+    </NavLink>
+  );
+}
+
+/** Thanh bên trái cho máy tính: mục của học sinh, nhóm riêng cho giáo viên, nút giao diện ở dưới. */
+function Sidebar() {
+  return (
+    <aside className="side" aria-label="Thanh bên">
+      <div className="side-top">
+        <Brand />
+      </div>
+      <nav className="side-nav" aria-label="Điều hướng chính">
+        <SideItem to="/thu-vien" icon={BookOpen}>Luyện đọc</SideItem>
+        <SideItem to="/on-tap" icon={RotateCcw}>
+          <span className="side-label">Ôn tập</span>
+          <DueBadge />
+        </SideItem>
+        <SideItem to="/tien-do" icon={ChartColumn}>Tiến độ</SideItem>
+        <SideItem to="/lop" icon={Users}>Lớp của em</SideItem>
+      </nav>
+      <nav className="side-nav" aria-labelledby="nhom-giao-vien">
+        <h2 id="nhom-giao-vien" className="side-group">Dành cho giáo viên</h2>
+        <SideItem to="/giao-vien" icon={GraduationCap}>Giáo viên</SideItem>
+        <SideItem to="/duyet" icon={ClipboardCheck}>Duyệt câu</SideItem>
+      </nav>
+      <div className="side-foot">
+        <ThemeButton withLabel />
+      </div>
+    </aside>
+  );
+}
+
+/** Thanh trên gọn cho điện thoại: logo và nút giao diện. */
+function TopBar() {
   return (
     <header className="topbar">
-      <div className="topbar-inner">
-        <NavLink to="/" className="brand" aria-label="ReadClue, trang chủ">
-          <img src="/icon.svg" alt="" />
-          <span>ReadClue</span>
-        </NavLink>
-        <nav className="nav" aria-label="Điều hướng chính">
-          <NavLink to="/thu-vien">Luyện đọc</NavLink>
-          <NavLink to="/on-tap">
-            Ôn tập{due > 0 && <span className="badge-dot" aria-label={`${due} câu đến hạn`}>{due}</span>}
-          </NavLink>
-          <NavLink to="/tien-do">Tiến độ</NavLink>
-          <NavLink to="/lop"><span className="long">Lớp của em</span><span className="short">Lớp</span></NavLink>
-          <NavLink to="/giao-vien">Giáo viên</NavLink>
-        </nav>
-      </div>
+      <Brand />
+      <span className="spacer" />
+      <ThemeButton />
     </header>
+  );
+}
+
+/** Thanh mục dưới đáy cho điện thoại: năm mục hay dùng như trước, thêm biểu tượng. */
+function BottomNav() {
+  const item = (to: string, icon: LucideIcon, label: ReactNode) => (
+    <NavLink to={to}>
+      <span className="nav-icon"><Icon as={icon} size={20} /></span>
+      <span className="nav-label">{label}</span>
+    </NavLink>
+  );
+  return (
+    <nav className="nav" aria-label="Điều hướng chính">
+      {item("/thu-vien", BookOpen, "Luyện đọc")}
+      {item("/on-tap", RotateCcw, <>Ôn tập<DueBadge /></>)}
+      {item("/tien-do", ChartColumn, "Tiến độ")}
+      {item("/lop", Users, <><span className="long">Lớp của em</span><span className="short">Lớp</span></>)}
+      {item("/giao-vien", GraduationCap, "Giáo viên")}
+    </nav>
+  );
+}
+
+/** Nút Giao diện như VietNotion: bấm để đổi Sáng → Tối → Theo máy. */
+function ThemeButton({ withLabel = false }: { withLabel?: boolean }) {
+  const { choice } = useTheme();
+  const next = nextTheme(choice);
+  const glyph = choice === "light" ? Sun : choice === "dark" ? Moon : MonitorSmartphone;
+  return (
+    <button
+      type="button"
+      className={`theme-button${withLabel ? " with-label" : " icon-button"}`}
+      aria-label={`Giao diện: ${THEME_LABEL[choice]}. Bấm để chuyển sang ${THEME_LABEL[next]}`}
+      title={`Giao diện: ${THEME_LABEL[choice]}`}
+      onClick={() => setTheme(next)}
+    >
+      <Icon as={glyph} size={18} />
+      {withLabel && <span>Giao diện: {THEME_LABEL[choice]}</span>}
+    </button>
   );
 }
