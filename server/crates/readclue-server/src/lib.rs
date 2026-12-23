@@ -4,6 +4,9 @@
 //! máy học sinh. Khi học sinh vào lớp bằng mã (có xác nhận phụ huynh đồng ý), bài làm được ghi
 //! lại để giáo viên xem.
 
+// Hàng đọc bằng `sqlx::query_as` là tuple nhiều cột; đặt tên kiểu cho từng truy vấn không rõ hơn.
+#![allow(clippy::type_complexity)]
+
 pub mod auth;
 pub mod content;
 pub mod eval;
@@ -11,6 +14,7 @@ pub mod coverage;
 pub mod drafting;
 pub mod export;
 pub mod exam;
+pub mod gate;
 pub mod grading;
 pub mod text;
 
@@ -40,12 +44,44 @@ pub struct AppState {
     pub ai_grading: bool,
     /// Đăng nhập giáo viên; `None` khi chưa cấu hình: mọi đường cần phiên giáo viên trả 503.
     pub auth: Option<Arc<auth::TeacherAuth>>,
+    /// Chế độ dữ liệu giả lập (`READCLUE_DEMO_MODE`, T28): chặn vào lớp, health báo `demo=true`.
+    pub demo: bool,
+    /// Mã phiên bản đang chạy (`READCLUE_VERSION`), health trả về.
+    pub version: Arc<str>,
+    /// Khoá cổng web (`READCLUE_PROXY_SECRET`); `None` thì không kiểm (xem [`gate`]).
+    pub proxy_secret: Option<gate::ProxySecret>,
 }
 
 impl AppState {
     /// AI chấm mặc định tắt; bật bằng [`AppState::with_ai_grading`].
     pub fn new(pool: PgPool, gateway: Option<Arc<Gateway>>) -> Self {
-        Self { pool, gateway, model_slots: Arc::new(Semaphore::new(4)), ai_grading: false, auth: None }
+        Self {
+            pool,
+            gateway,
+            model_slots: Arc::new(Semaphore::new(4)),
+            ai_grading: false,
+            auth: None,
+            demo: false,
+            version: Arc::from(format!("dev-{}", env!("CARGO_PKG_VERSION"))),
+            proxy_secret: None,
+        }
+    }
+
+    /// Bật chế độ dữ liệu giả lập (xem [`gate::demo_mode_from_env`]).
+    pub fn with_demo(mut self, on: bool) -> Self {
+        self.demo = on;
+        self
+    }
+
+    pub fn with_version(mut self, version: impl Into<Arc<str>>) -> Self {
+        self.version = version.into();
+        self
+    }
+
+    /// Bật khoá cổng web (xem [`gate::proxy_secret_from_env`]).
+    pub fn with_proxy_secret(mut self, secret: Option<gate::ProxySecret>) -> Self {
+        self.proxy_secret = secret;
+        self
     }
 
     /// Bật đăng nhập giáo viên (xem [`auth::auth_from_env`]).
@@ -86,5 +122,5 @@ pub fn gateway_from_env_with_timeout(timeout: Duration) -> anyhow::Result<Option
 }
 
 pub fn router(state: AppState) -> Router {
-    routes::routes().with_state(state)
+    routes::routes().layer(axum::middleware::from_fn_with_state(state.clone(), gate::gate)).with_state(state)
 }

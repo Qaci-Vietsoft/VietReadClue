@@ -23,8 +23,8 @@ pub(super) async fn review_questions(State(state): State<AppState>, headers: Hea
     let mut cache: BTreeMap<Uuid, PassageRow> = BTreeMap::new();
     let mut out = Vec::new();
     for q in rows {
-        if !cache.contains_key(&q.passage_id) {
-            cache.insert(q.passage_id, load_passage(&state, q.passage_id).await?);
+        if let std::collections::btree_map::Entry::Vacant(e) = cache.entry(q.passage_id) {
+            e.insert(load_passage(&state, q.passage_id).await?);
         }
         let p = &cache[&q.passage_id];
         let sentences = p.sentences();
@@ -119,7 +119,10 @@ pub(super) async fn draft_questions(State(state): State<AppState>, headers: Head
     let done = gateway
         .send(&mut session, Task::DraftQuestions, &numbered.join("\n"))
         .await
-        .map_err(|e| ApiError(axum::http::StatusCode::BAD_GATEWAY, e.to_string()))?;
+        .map_err(|e| {
+            crate::error::log_model_error("soạn nháp câu hỏi: mô hình lỗi", &e);
+            ApiError(axum::http::StatusCode::BAD_GATEWAY, crate::error::MODEL_ERROR_PUBLIC.into())
+        })?;
     let drafts = parse_drafts(&done.text);
     let next: i32 = sqlx::query_scalar("SELECT coalesce(max(position) + 1, 0) FROM questions WHERE passage_id = $1")
         .bind(id)

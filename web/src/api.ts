@@ -98,6 +98,18 @@ export interface PlacementItem extends Omit<Passage, "questions"> {
   question: Question;
 }
 
+/** `GET /api/health`: 503 khi cơ sở dữ liệu không trả lời (khi đó `request` ném lỗi). */
+export interface Health {
+  ok: boolean;
+  db?: boolean;
+  model: boolean;
+  ai_grading?: boolean;
+  auth: "google" | "dev" | null;
+  /** Bản trình diễn dữ liệu giả lập (`READCLUE_DEMO_MODE`). */
+  demo?: boolean;
+  version?: string;
+}
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message);
@@ -126,7 +138,7 @@ const reviewer = (key: string) => ({ "x-reviewer-key": key });
 const session = (token: string) => ({ authorization: `Bearer ${token}` });
 
 export const api = {
-  health: () => request<{ ok: boolean; model: boolean; ai_grading?: boolean; auth: "google" | "dev" | null }>("GET", "/api/health"),
+  health: () => request<Health>("GET", "/api/health"),
   passages: (q: { genre?: Genre; grade?: number } = {}) => {
     const params = new URLSearchParams();
     if (q.genre) params.set("genre", q.genre);

@@ -1084,3 +1084,193 @@ async fn van_ban_khong_thuoc_hai_de_hay_trung_bai_luyen() {
     assert!(err.contains("luyện tập"), "{err}");
     db.drop().await;
 }
+
+// ---------- Triển khai trên mạng (T28-1, change deploy-demo) ----------
+
+use readclue_server::gate::ProxySecret;
+
+const PROXY_KEY: &str = "khoa-cong-web-thu-nghiem-123";
+
+fn test_db_url(db: &TestDb) -> String {
+    replace_db(&db.admin_url, &db.name)
+}
+
+/// Scenario "Phản hồi bình thường": 200, đủ cờ và mã phiên bản, không lộ khoá mô hình hay chuỗi kết nối.
+#[tokio::test]
+async fn health_binh_thuong_khong_lo_bi_mat() {
+    let Some(db) = TestDb::new().await else { return };
+    let llm_key = "AIzaSyKHOA-MO-HINH-TRONG-TEST-health-000";
+    let provider = llm_gateway::LocalModelProvider::new("http://may-mo-hinh-noi-bo.internal:8080", "gemini-test").unwrap().with_api_key(llm_key);
+    let gateway = Arc::new(Gateway::new(Arc::new(provider), Duration::from_secs(5)));
+    let app = App(router(AppState::new(db.pool.clone(), Some(gateway)).with_version("abc1234").with_proxy_secret(ProxySecret::new(PROXY_KEY))));
+
+    let (status, h) = app.call("GET", "/api/health", None, &[]).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!((h["ok"].as_bool(), h["db"].as_bool(), h["model"].as_bool(), h["demo"].as_bool()), (Some(true), Some(true), Some(true), Some(false)));
+    assert_eq!(h["version"], "abc1234");
+    let text = h.to_string();
+    let url = test_db_url(&db);
+    for secret in [llm_key, url.as_str(), &db.name, PROXY_KEY, "may-mo-hinh-noi-bo", "gemini-test", "postgres://"] {
+        assert!(!text.contains(secret), "health lộ {secret}: {text}");
+    }
+    db.drop().await;
+}
+
+/// Scenario "Cơ sở dữ liệu mất kết nối": đóng pool thì 503, `db=false`.
+#[tokio::test]
+async fn health_mat_co_so_du_lieu_tra_503() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    db.pool.close().await;
+    let (status, h) = app.call("GET", "/api/health", None, &[]).await;
+    assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE);
+    assert_eq!((h["ok"].as_bool(), h["db"].as_bool()), (Some(false), Some(false)));
+    assert!(h["version"].as_str().is_some_and(|v| !v.is_empty()));
+    db.drop().await;
+}
+
+/// Scenario "Gọi thẳng địa chỉ máy chủ" và "Kiểm tra sức khoẻ gọi thẳng".
+#[tokio::test]
+async fn proxy_khoa_cong_web() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App(router(AppState::new(db.pool.clone(), None).with_proxy_secret(ProxySecret::new(PROXY_KEY))));
+
+    let (status, body) = app.call("GET", "/api/passages", None, &[]).await;
+    assert_eq!(status, StatusCode::FORBIDDEN, "gọi thẳng không có khoá phải bị cấm");
+    assert!(body["error"].as_str().is_some_and(|e| !e.contains(PROXY_KEY)));
+    let (status, _) = app.call("GET", "/api/passages", None, &[("x-readclue-proxy", "khoa-sai")]).await;
+    assert_eq!(status, StatusCode::FORBIDDEN, "khoá sai phải bị cấm");
+    let id = {
+        let (status, list) = app.call("GET", "/api/passages", None, &[("x-readclue-proxy", PROXY_KEY)]).await;
+        assert_eq!(status, StatusCode::OK, "qua cổng web với khoá đúng phải được phục vụ");
+        list[0]["id"].as_str().unwrap().to_string()
+    };
+    let grade = json!({"answers": []});
+    let (status, _) = app.call("POST", &format!("/api/passages/{id}/grade"), Some(grade.clone()), &[]).await;
+    assert_eq!(status, StatusCode::FORBIDDEN, "chấm bài gọi thẳng phải bị cấm");
+    let proxied = [("x-readclue-proxy", PROXY_KEY), ("x-readclue-client-ip", "203.0.113.7")];
+    let (status, _) = app.call("POST", &format!("/api/passages/{id}/grade"), Some(grade), &proxied).await;
+    assert_ne!(status, StatusCode::FORBIDDEN);
+
+    let (status, h) = app.call("GET", "/api/health", None, &[]).await;
+    assert_eq!(status, StatusCode::OK, "health gọi thẳng vẫn trả lời");
+    assert_eq!(h["db"], true);
+
+    // Chưa đặt khoá (máy cá nhân): như cũ, không cần header.
+    let open = App::new(db.pool.clone());
+    let (status, _) = open.call("GET", "/api/passages", None, &[]).await;
+    assert_eq!(status, StatusCode::OK);
+    db.drop().await;
+}
+
+/// Scenario "Học sinh thật vào lớp trên bản demo": 403, không tạo `class_members`; tự luyện vẫn được.
+#[tokio::test]
+async fn demo_mode_chan_vao_lop() {
+    let Some(db) = TestDb::new().await else { return };
+    let normal = App::new(db.pool.clone());
+    let (_, class) = normal.call("POST", "/api/classes", Some(json!({"name": "9A"})), &[]).await;
+    let code = class["code"].as_str().unwrap().to_string();
+
+    let demo = App(router(AppState::new(db.pool.clone(), None).with_demo(true)));
+    let join = json!({"code": code, "nickname": "Mèo", "parent_consent": true});
+    let (status, body) = demo.call("POST", "/api/join", Some(join.clone()), &[]).await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    assert!(body["error"].as_str().unwrap().contains("bản trình diễn"), "{body}");
+    let (status, _) = demo.call("POST", "/api/join/lien-ket-moi-abc", Some(join), &[]).await;
+    assert_eq!(status, StatusCode::FORBIDDEN, "đường vào lớp bằng liên kết dưới /api/join/ cũng bị chặn");
+    assert_eq!(count(&db.pool, "SELECT count(*) FROM class_members").await, 0);
+
+    let (_, h) = demo.call("GET", "/api/health", None, &[]).await;
+    assert_eq!(h["demo"], true);
+    let (status, list) = demo.call("GET", "/api/passages", None, &[]).await;
+    assert_eq!(status, StatusCode::OK, "học sinh vẫn tự luyện được");
+    assert!(!list.as_array().unwrap().is_empty());
+    db.drop().await;
+}
+
+fn free_port() -> u16 {
+    std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port()
+}
+
+/// GET tối giản qua TCP (không dùng khách HTTP: `no_bypass.rs` chỉ cho một tệp của máy chủ dùng).
+fn http_get(port: u16, path: &str) -> Option<(u16, Value)> {
+    use std::io::{Read, Write};
+    let mut s = std::net::TcpStream::connect(("127.0.0.1", port)).ok()?;
+    s.set_read_timeout(Some(Duration::from_secs(10))).ok()?;
+    write!(s, "GET {path} HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n").ok()?;
+    let mut raw = String::new();
+    s.read_to_string(&mut raw).ok()?;
+    let status = raw.split(' ').nth(1)?.parse().ok()?;
+    let body = raw.split_once("\r\n\r\n").map(|(_, b)| b).unwrap_or_default();
+    Some((status, serde_json::from_str(body).unwrap_or(Value::Null)))
+}
+
+fn spawn_server(url: &str, port: u16, version: &str) -> std::process::Child {
+    std::process::Command::new(env!("CARGO_BIN_EXE_server"))
+        .env_clear()
+        .current_dir(std::env::temp_dir()) // không đọc server/.env
+        .env("DATABASE_URL", url)
+        .env("READCLUE_ADDR", format!("127.0.0.1:{port}"))
+        .env("READCLUE_VERSION", version)
+        .env("READCLUE_PROXY_SECRET", PROXY_KEY)
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .expect("chạy nhị phân máy chủ")
+}
+
+/// Scenario "Di trú lỗi" (task 2.2): cùng một cơ sở dữ liệu, bản tốt khởi động và trả health; bản
+/// gặp di trú lỗi (ở đây: một migration đã chạy bị sửa, nên `sqlx::migrate!` từ chối) thoát mã khác
+/// 0, không mở cổng, lời báo không lộ chuỗi kết nối. Container Apps vì vậy không bao giờ chuyển
+/// lưu lượng sang revision hỏng (readiness probe `/api/health` không bao giờ qua).
+#[tokio::test]
+async fn di_tru_loi_tien_trinh_thoat_khac_0() {
+    let Some(db) = TestDb::new().await else { return };
+    let url = test_db_url(&db);
+
+    // Bản tốt.
+    let port = free_port();
+    let mut good = spawn_server(&url, port, "ban-tot");
+    let mut up = None;
+    for _ in 0..150 {
+        if let Some(res) = http_get(port, "/api/health") {
+            up = Some(res);
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(200)).await;
+    }
+    let passages = http_get(port, "/api/passages");
+    good.kill().unwrap();
+    let _ = good.wait();
+    let (status, h) = up.expect("bản tốt phải mở cổng và trả health");
+    assert_eq!((status, h["db"].as_bool(), h["version"].as_str()), (200, Some(true), Some("ban-tot")));
+    assert_eq!(passages.unwrap().0, 403, "nhị phân thật bật khoá cổng web theo READCLUE_PROXY_SECRET");
+
+    // Bản gặp di trú lỗi.
+    sqlx::query("UPDATE _sqlx_migrations SET checksum = '\\x00'::bytea WHERE version = (SELECT max(version) FROM _sqlx_migrations)")
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    let port = free_port();
+    let mut bad = spawn_server(&url, port, "ban-hong");
+    let mut exited = None;
+    for _ in 0..300 {
+        if let Some(code) = bad.try_wait().unwrap() {
+            exited = Some(code);
+            break;
+        }
+        assert!(std::net::TcpStream::connect(("127.0.0.1", port)).is_err(), "bản di trú lỗi không được mở cổng");
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
+    let Some(code) = exited else {
+        bad.kill().unwrap();
+        panic!("bản di trú lỗi phải tự thoát");
+    };
+    let out = bad.wait_with_output().unwrap();
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(!code.success(), "di trú lỗi phải thoát mã khác 0");
+    assert!(stderr.contains("migration"), "phải báo lỗi di trú: {stderr}");
+    assert!(!stderr.contains(&url), "lời báo lộ chuỗi kết nối: {stderr}");
+    assert!(std::net::TcpStream::connect(("127.0.0.1", port)).is_err());
+    db.drop().await;
+}
