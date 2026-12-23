@@ -601,26 +601,22 @@ impl MayCham for DuongCham {
 
 /// **CHỖ NỐI DUY NHẤT với hàm chấm của máy chủ.** Mọi bài trong bộ đo được chấm qua đây.
 ///
-/// Hiện dùng hàm chấm có sẵn trên `main` (giống `routes::practice::grade_short`):
-/// - từ khoá: `grading::rule_grade`;
-/// - mô hình: `grading::grade_prompt` → `Gateway::send(Task::Grade)` → `grading::parse_model_grade`,
-///   điểm = max(điểm mô hình, điểm từ khoá). Mô hình hiện chỉ trả điểm tổng nên phán định từng ý
-///   của máy tạm lấy từ từ khoá. Câu bỏ trống đi đường từ khoá như máy chủ.
-///
-/// KHI T23 MERGE: thay thân hàm này bằng `grading::rule_items(...)` cho từ khoá và
-/// lời nhắc của T23 + `grading::merge_model(...)` cho mô hình (`None` → `Err`), lấy
-/// `ItemGrade.items[i].dat` làm phán định từng ý và `ItemGrade.diem` làm điểm.
+/// Dùng đúng hàm chấm từng ý của máy chủ (T23):
+/// - từ khoá: `grading::rule_items`;
+/// - mô hình: `grading::grade_prompt` → `Gateway::send(Task::Grade)` → `grading::merge_model`
+///   (`None` = sai định dạng → `Err`, không thay bằng từ khoá). Phán định từng ý lấy từ
+///   `ItemGrade.items[i].dat`, điểm lấy `ItemGrade.diem`. Câu bỏ trống đi đường từ khoá như máy chủ.
 pub async fn cham_bai(duong: &DuongCham, bai: &BaiNhan) -> Result<KetQuaMay, String> {
-    let tu_khoa = grading::rule_grade(&bai.bai_lam, &bai.rubric);
+    let ket_qua = |g: grading::ItemGrade| KetQuaMay { y: g.items.iter().map(|v| v.dat).collect(), diem: g.diem };
     let gateway = match duong {
         DuongCham::MoHinh { gateway, .. } if !bai.bai_lam.trim().is_empty() => gateway,
-        _ => return Ok(KetQuaMay { y: tu_khoa.matched, diem: tu_khoa.score }),
+        _ => return Ok(ket_qua(grading::rule_items(&bai.bai_lam, &bai.rubric))),
     };
     let prompt = grading::grade_prompt(&bai.body, &bai.prompt, &bai.rubric, &bai.bai_lam);
     let mut session = ShieldSession::new();
     let done = gateway.send(&mut session, Task::Grade, &prompt).await.map_err(|e| format!("gateway: {e}"))?;
-    let model = grading::parse_model_grade(&done.text).ok_or("mô hình trả sai định dạng")?;
-    Ok(KetQuaMay { y: tu_khoa.matched, diem: model.diem.max(tu_khoa.score) })
+    let model = grading::merge_model(&bai.bai_lam, &bai.rubric, &done.text).ok_or("mô hình trả sai định dạng")?;
+    Ok(ket_qua(model))
 }
 
 // ---------------------------------------------------------------------------------------------
