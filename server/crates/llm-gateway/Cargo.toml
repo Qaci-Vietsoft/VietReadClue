@@ -1,0 +1,21 @@
+[package]
+name = "llm-gateway"
+version = "0.1.0"
+edition.workspace = true
+description = "Cửa duy nhất để gọi mô hình ngôn ngữ: mọi văn bản bắt buộc đi qua lớp che định danh."
+publish = false
+
+[dependencies]
+async-trait = "0.1"
+pii-shield = { path = "../pii-shield" }
+vn-text = { path = "../vn-text" }
+tokio = { version = "1", features = ["time"] }
+# Đường ra duy nhất tới mô hình thật (Ollama nội bộ), chỉ dùng trong `ollama.rs`; no_bypass.rs canh.
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+serde_json = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+
+[lints.clippy]
+all = "warn"

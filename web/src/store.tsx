@@ -1,0 +1,60 @@
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { load, save, type Progress } from "./progress";
+
+interface Ctx {
+  progress: Progress;
+  update: (fn: (p: Progress) => Progress) => void;
+}
+
+const ProgressCtx = createContext<Ctx | null>(null);
+
+export function ProgressProvider({ children }: { children: ReactNode }) {
+  const [progress, setProgress] = useState<Progress>(load);
+  const update = useCallback((fn: (p: Progress) => Progress) => {
+    setProgress((p) => {
+      const next = fn(p);
+      save(next);
+      return next;
+    });
+  }, []);
+  const value = useMemo(() => ({ progress, update }), [progress, update]);
+  return <ProgressCtx.Provider value={value}>{children}</ProgressCtx.Provider>;
+}
+
+export function useProgress(): Ctx {
+  const ctx = useContext(ProgressCtx);
+  if (!ctx) throw new Error("useProgress cần ProgressProvider");
+  return ctx;
+}
+
+// Thẻ học sinh trong lớp và khoá giáo viên: lưu trên máy này.
+const MEMBER = "readclue.member.v1";
+const TEACHER = "readclue.teacher.v1";
+const REVIEWER = "readclue.reviewer.v1";
+
+export interface MemberCard {
+  token: string;
+  className: string;
+  nickname: string;
+}
+
+function read<T>(key: string): T | null {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
+}
+function write(key: string, value: unknown) {
+  try {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* trình duyệt chặn lưu */
+  }
+}
+
+export const memberCard = { get: () => read<MemberCard>(MEMBER), set: (c: MemberCard | null) => write(MEMBER, c) };
+export const teacherKey = { get: () => read<string>(TEACHER), set: (k: string | null) => write(TEACHER, k) };
+export const reviewerKey = { get: () => read<string>(REVIEWER), set: (k: string | null) => write(REVIEWER, k) };

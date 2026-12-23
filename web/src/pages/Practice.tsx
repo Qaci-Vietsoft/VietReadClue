@@ -1,0 +1,158 @@
+import { useEffect, useState } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import { api, type AnswerIn, type GradeResult } from "../api";
+import { ErrorBox, GenreChip, LevelChip, Loading, useAsync } from "../components/common";
+import { PassageView } from "../components/PassageView";
+import { QuestionCard, type Draft } from "../components/QuestionCard";
+import { pct } from "../labels";
+import { recordAttempt, type LevelChange } from "../progress";
+import { memberCard, useProgress } from "../store";
+
+export function Practice() {
+  const { id = "" } = useParams();
+  const [search] = useSearchParams();
+  const assignmentId = search.get("bai-giao");
+  const member = assignmentId ? memberCard.get() : null;
+  const { progress, update } = useProgress();
+  const { data: p, error, loading, reload } = useAsync(() => api.passage(id), [id]);
+
+  const [drafts, setDrafts] = useState<Record<string, Draft>>({});
+  const [active, setActive] = useState(0);
+  const [result, setResult] = useState<GradeResult | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [change, setChange] = useState<LevelChange>(null);
+
+  useEffect(() => {
+    setDrafts({});
+    setResult(null);
+    setActive(0);
+    setChange(null);
+  }, [id]);
+
+  if (loading) return <Loading />;
+  if (error || !p) return <ErrorBox message={error ?? "Không tải được bài."} onRetry={reload} />;
+
+  const questions = p.questions;
+  const draftOf = (qid: string): Draft => drafts[qid] ?? { evidence: [] };
+  const current = questions[active];
+  const currentResult = result?.results.find((r) => r.question_id === current?.id);
+  const answered = questions.filter((q) => {
+    const d = draftOf(q.id);
+    return q.kind === "mcq" ? d.choice !== undefined : (d.text ?? "").trim().length > 0;
+  }).length;
+
+  const toggle = (i: number) => {
+    if (!current || result) return;
+    const d = draftOf(current.id);
+    const evidence = d.evidence.includes(i) ? d.evidence.filter((x) => x !== i) : [...d.evidence, i].sort((a, b) => a - b);
+    setDrafts({ ...drafts, [current.id]: { ...d, evidence } });
+  };
+
+  const submit = async () => {
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      const answers: AnswerIn[] = questions.map((q) => {
+        const d = draftOf(q.id);
+        return { question_id: q.id, choice: d.choice, text: d.text, evidence: d.evidence };
+      });
+      const r = await api.grade(p.id, answers, { memberToken: member?.token, assignmentId });
+      setResult(r);
+      const out = recordAttempt(progress, {
+        passageId: p.id, title: p.title, genre: p.genre, level: p.level, at: new Date().toISOString(), score: r.score,
+        results: r.results.map((x) => ({ questionId: x.question_id, skill: x.skill, score: x.score })),
+      });
+      update(() => out.progress);
+      setChange(out.change);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (e) {
+      setSubmitError((e as Error).message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="stack">
+      {result && <ResultSummary score={result.score} change={change} inClass={!!member} />}
+      <div className="practice">
+        <article className="card reader" aria-label="Văn bản">
+          <div className="meta">
+            <GenreChip genre={p.genre} />
+            <LevelChip level={p.level} />
+            <span className="chip">Lớp {p.grade}</span>
+          </div>
+          <h1>{p.title}</h1>
+          <p className="muted small">{p.author}{p.source && p.source !== p.author ? ` · ${p.source}` : ""}</p>
+          {!result && current && (
+            <div className="hint-bar">Đang tô căn cứ cho <b>câu {active + 1}</b>. Bấm lại vào câu đã tô để bỏ.</div>
+          )}
+          {result && currentResult && (
+            <div className="hint-bar">
+              Câu {active + 1}: <span style={{ background: "var(--evidence)", padding: "0 0.3em", borderRadius: 4 }}>tô vàng</span> là căn cứ đúng,
+              gạch xanh là câu em đã tô.
+            </div>
+          )}
+          <PassageView
+            sentences={p.sentences}
+            isPoem={p.genre === "tho"}
+            picked={current ? draftOf(current.id).evidence : []}
+            expected={currentResult?.expected_evidence ?? []}
+            onToggle={result ? undefined : toggle}
+          />
+        </article>
+
+        <div className="stack">
+          {member && <div className="notice small">Bài giao của lớp <b>{member.className}</b>. Kết quả sẽ gửi cho giáo viên.</div>}
+          {questions.map((q, i) => (
+            <QuestionCard
+              key={q.id}
+              index={i}
+              question={q}
+              draft={draftOf(q.id)}
+              active={i === active}
+              result={result?.results.find((r) => r.question_id === q.id)}
+              onActivate={() => setActive(i)}
+              onChange={(d) => setDrafts({ ...drafts, [q.id]: d })}
+            />
+          ))}
+          {submitError && <ErrorBox message={submitError} />}
+          {!result ? (
+            <div className="sticky-submit">
+              <span className="muted small" style={{ alignSelf: "center" }}>Đã làm {answered}/{questions.length}</span>
+              <button className="btn primary" disabled={submitting || answered === 0} onClick={submit}>
+                {submitting ? "Đang chấm…" : "Nộp bài"}
+              </button>
+            </div>
+          ) : (
+            <div className="row">
+              <Link className="btn primary" to="/thu-vien">Chọn bài tiếp theo</Link>
+              <button className="btn" onClick={() => { setResult(null); setDrafts({}); setActive(0); setChange(null); }}>Làm lại bài này</button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ResultSummary({ score, change, inClass }: { score: number; change: LevelChange; inClass: boolean }) {
+  return (
+    <div className="card stack" aria-live="polite">
+      <div className="row">
+        <h2 style={{ margin: 0 }}>Kết quả: {pct(score)}</h2>
+        <span className="spacer" />
+        {inClass && <span className="chip good">Đã gửi cho giáo viên</span>}
+      </div>
+      <div className="scorebar" aria-hidden><span style={{ width: pct(score) }} /></div>
+      {change && change.to > change.from && <div className="notice">Lên mức {change.to}! Bài tiếp theo sẽ khó hơn một chút.</div>}
+      {change && change.to < change.from && (
+        <div className="notice warn">
+          Mình củng cố lại ở mức {change.to} vài bài nhé. Đọc chắc ở mức này sẽ giúp em lên lại nhanh hơn.
+        </div>
+      )}
+      <p className="small muted" style={{ margin: 0 }}>Bấm vào từng câu bên dưới để xem căn cứ đúng được tô vàng trong văn bản.</p>
+    </div>
+  );
+}

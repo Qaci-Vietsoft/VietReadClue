@@ -1,0 +1,124 @@
+{
+  "slug": "la-cay-doi-mau",
+  "title": "Vì sao lá cây đổi màu vào mùa thu?",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản thông tin do nhóm ReadClue viết",
+  "license": "original",
+  "license_note": "Nhóm ReadClue tự viết. Cần giáo viên Sinh học soát lại kiến thức.",
+  "genre": "thong_tin",
+  "grade": 7,
+  "body": "Mùa hè, phần lớn lá cây có màu xanh. Màu xanh ấy đến từ chất diệp lục, chất giúp cây hấp thụ ánh sáng mặt trời để tạo ra chất dinh dưỡng. Trong lá, diệp lục nhiều đến mức che lấp những sắc tố khác.\nỞ các vùng có mùa thu rõ rệt, khi ngày ngắn lại và trời lạnh dần, cây chuẩn bị cho mùa đông. Cây ngừng tạo diệp lục mới, còn diệp lục cũ bị phân hủy dần. Màu xanh nhạt đi.\nLúc này, các sắc tố vàng và cam vốn có sẵn trong lá mới lộ ra. Đó là các sắc tố nhóm carotenoid, cũng là chất tạo màu cam cho củ cà rốt.\nMột số loài cây còn tạo ra sắc tố đỏ và tím gọi là anthocyanin. Những ngày thu nắng ấm, đêm se lạnh giúp cây tạo nhiều sắc tố này hơn, nên lá đỏ rực hơn.\nCuối cùng, ở cuống lá hình thành một lớp tế bào ngăn cách. Lá khô dần rồi rụng xuống. Nhờ rụng lá, cây giảm mất nước trong mùa đông giá rét.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Chất nào làm lá cây có màu xanh?",
+      "choices": [
+        "Carotenoid",
+        "Diệp lục",
+        "Anthocyanin",
+        "Nước"
+      ],
+      "answer_index": 1,
+      "evidence": [
+        "Màu xanh ấy đến từ chất diệp lục"
+      ],
+      "explanation": "Đoạn đầu: màu xanh đến từ chất diệp lục."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Sắc tố đỏ và tím trong lá cây gọi là gì?",
+      "choices": [
+        "Diệp lục",
+        "Anthocyanin",
+        "Tinh bột",
+        "Carotenoid"
+      ],
+      "answer_index": 1,
+      "evidence": [
+        "gọi là anthocyanin"
+      ],
+      "explanation": "Đoạn thứ tư: “sắc tố đỏ và tím gọi là anthocyanin”."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao màu vàng, cam chỉ “lộ ra” vào mùa thu?",
+      "choices": [
+        "Vì diệp lục bị phân hủy nên không còn che lấp",
+        "Vì mùa thu nắng nhiều hơn",
+        "Vì đến mùa thu cây mới tạo ra sắc tố vàng",
+        "Vì lá bị khô"
+      ],
+      "answer_index": 0,
+      "evidence": [
+        "che lấp những sắc tố khác",
+        "vốn có sẵn trong lá mới lộ ra"
+      ],
+      "explanation": "Sắc tố vàng, cam có sẵn từ trước; khi diệp lục mất đi, chúng mới hiện ra."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Văn bản trình bày thông tin theo trình tự nào? Dựa vào đâu em biết?",
+      "rubric": [
+        {
+          "y": "Trình tự thời gian, các giai đoạn",
+          "tu_khoa": [
+            "thời gian",
+            "các giai đoạn",
+            "diễn biến",
+            "quá trình",
+            "trước sau"
+          ],
+          "goi_y": "Để ý các từ “Mùa hè”, “Lúc này”, “Cuối cùng”: chúng sắp xếp thông tin theo gì?"
+        },
+        {
+          "y": "Dẫn từ ngữ chỉ thời gian",
+          "tu_khoa": [
+            "mùa hè",
+            "lúc này",
+            "cuối cùng",
+            "ngày ngắn lại"
+          ],
+          "goi_y": "Hãy dẫn ra ít nhất một từ ngữ chỉ thời gian trong văn bản."
+        }
+      ],
+      "evidence": [
+        "Lúc này, các sắc tố vàng",
+        "Cuối cùng, ở cuống lá"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Ở miền Nam Việt Nam gần như không có mùa thu lạnh. Em có nghĩ ở đó dễ thấy cả hàng cây đổi màu cùng lúc không? Giải thích dựa vào văn bản.",
+      "rubric": [
+        {
+          "y": "Không, hoặc ít thấy",
+          "tu_khoa": [
+            "không",
+            "ít",
+            "hiếm"
+          ],
+          "goi_y": "Văn bản nói hiện tượng này xảy ra ở những vùng như thế nào?"
+        },
+        {
+          "y": "Vì thiếu điều kiện ngày ngắn, trời lạnh",
+          "tu_khoa": [
+            "lạnh",
+            "ngày ngắn",
+            "mùa thu rõ rệt",
+            "nhiệt độ",
+            "thời tiết"
+          ],
+          "goi_y": "Điều gì khiến cây ngừng tạo diệp lục?"
+        }
+      ],
+      "evidence": [
+        "khi ngày ngắn lại và trời lạnh dần"
+      ]
+    }
+  ]
+}

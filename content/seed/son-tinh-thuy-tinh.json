@@ -1,0 +1,120 @@
+{
+  "slug": "son-tinh-thuy-tinh",
+  "title": "Sơn Tinh, Thủy Tinh (kể lại)",
+  "author": "Truyền thuyết, nhóm ReadClue kể lại",
+  "source": "Truyền thuyết dân gian Việt Nam",
+  "license": "original",
+  "license_note": "Cốt truyện dân gian (không còn bảo hộ); lời kể do nhóm ReadClue viết.",
+  "genre": "truyen",
+  "grade": 6,
+  "body": "Đời Hùng Vương thứ mười tám, nhà vua có người con gái tên là Mị Nương, người đẹp như hoa, tính nết hiền dịu. Vua muốn kén cho con một người chồng thật xứng đáng.\nMột hôm, có hai chàng trai đến cầu hôn. Một người ở vùng núi Tản Viên, có tài lạ: vẫy tay về phía đông, phía đông nổi cồn bãi; vẫy tay về phía tây, phía tây mọc lên từng dãy núi đồi. Người ta gọi chàng là Sơn Tinh. Người kia ở miền biển, tài năng cũng không kém: gọi gió, gió đến; hô mưa, mưa về. Người ta gọi chàng là Thủy Tinh.\nVua băn khoăn không biết chọn ai, bèn ra điều kiện: ai đem sính lễ đến trước thì được rước Mị Nương về. Sính lễ gồm một trăm ván cơm nếp, một trăm nệp bánh chưng, voi chín ngà, gà chín cựa, ngựa chín hồng mao.\nSáng hôm sau, Sơn Tinh đến trước, rước được Mị Nương về núi. Thủy Tinh đến sau, không lấy được vợ, nổi giận đem quân đuổi theo. Thần hô mưa, gọi gió, dâng nước sông lên cuồn cuộn đánh Sơn Tinh. Nước ngập ruộng đồng, nhà cửa. Sơn Tinh không hề nao núng, dùng phép bốc từng quả đồi, dời từng dãy núi chặn dòng nước lũ. Nước dâng lên bao nhiêu, đồi núi cao lên bấy nhiêu. Cuối cùng, Thủy Tinh đuối sức, đành rút quân về.\nTừ đó, oán nặng thù sâu, năm nào Thủy Tinh cũng dâng nước đánh Sơn Tinh, nhưng lần nào cũng thua.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Ai đến trước và rước được Mị Nương?",
+      "choices": [
+        "Không ai cả",
+        "Vua Hùng",
+        "Thủy Tinh",
+        "Sơn Tinh"
+      ],
+      "answer_index": 3,
+      "evidence": [
+        "Sơn Tinh đến trước"
+      ],
+      "explanation": "“Sáng hôm sau, Sơn Tinh đến trước, rước được Mị Nương về núi.”"
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Tài năng của Thủy Tinh là gì?",
+      "choices": [
+        "Gọi gió, hô mưa",
+        "Đánh giặc giỏi",
+        "Bốc đồi, dời núi",
+        "Vẫy tay làm nổi cồn bãi"
+      ],
+      "answer_index": 0,
+      "evidence": [
+        "gọi gió, gió đến"
+      ],
+      "explanation": "Thủy Tinh “gọi gió, gió đến; hô mưa, mưa về”."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Chi tiết “nước dâng lên bao nhiêu, đồi núi cao lên bấy nhiêu” cho thấy điều gì?",
+      "choices": [
+        "Thủy Tinh mạnh hơn Sơn Tinh",
+        "Sơn Tinh kiên cường, không chịu thua thiên tai",
+        "Hai bên hòa nhau",
+        "Vua Hùng giúp Sơn Tinh"
+      ],
+      "answer_index": 1,
+      "evidence": [
+        "Nước dâng lên bao nhiêu"
+      ],
+      "explanation": "Sơn Tinh luôn chống trả ngang bằng, cuối cùng chiến thắng."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Câu chuyện giải thích hiện tượng tự nhiên nào?",
+      "rubric": [
+        {
+          "y": "Lũ lụt xảy ra hằng năm",
+          "tu_khoa": [
+            "lũ lụt",
+            "lũ",
+            "lụt",
+            "mùa mưa",
+            "nước dâng",
+            "mưa bão",
+            "ngập lụt"
+          ],
+          "goi_y": "Câu cuối truyện kể điều gì xảy ra “năm nào” cũng có?"
+        }
+      ],
+      "evidence": [
+        "năm nào Thủy Tinh cũng dâng nước"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Theo em, hình ảnh Sơn Tinh thể hiện mong ước gì của người Việt xưa? Viết 3–5 câu.",
+      "rubric": [
+        {
+          "y": "Chiến thắng, chế ngự thiên tai lũ lụt",
+          "tu_khoa": [
+            "chiến thắng",
+            "chế ngự",
+            "chống lũ",
+            "chống lại thiên tai",
+            "thắng thiên tai",
+            "đắp đê",
+            "vượt qua"
+          ],
+          "goi_y": "Sơn Tinh luôn thắng Thủy Tinh. Thủy Tinh tượng trưng cho điều gì trong đời sống?"
+        },
+        {
+          "y": "Sức mạnh, ý chí kiên cường của nhân dân",
+          "tu_khoa": [
+            "kiên cường",
+            "ý chí",
+            "sức mạnh",
+            "quyết tâm",
+            "bền bỉ",
+            "không nao núng",
+            "đoàn kết"
+          ],
+          "goi_y": "Sơn Tinh đã ứng xử thế nào khi nước dâng? Điều đó nói gì về con người?"
+        }
+      ],
+      "evidence": [
+        "Sơn Tinh không hề nao núng"
+      ]
+    }
+  ]
+}
