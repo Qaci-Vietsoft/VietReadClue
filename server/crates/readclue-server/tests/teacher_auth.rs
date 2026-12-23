@@ -303,8 +303,8 @@ async fn giao_vien_tao_lop_bang_tai_khoan_va_chi_thay_lop_cua_minh() {
     let others: uuid::Uuid = c8c["id"].as_str().unwrap().parse().unwrap();
     assert_eq!(owned_class(&state, teacher_a, own).await.unwrap().name, "9A");
     let err = owned_class(&state, teacher_a, others).await.unwrap_err();
-    assert_eq!(err.0, StatusCode::NOT_FOUND);
-    assert_eq!(owned_class(&state, teacher_a, uuid::Uuid::new_v4()).await.unwrap_err().1, err.1);
+    assert_eq!(err.status, StatusCode::NOT_FOUND);
+    assert_eq!(owned_class(&state, teacher_a, uuid::Uuid::new_v4()).await.unwrap_err().message, err.message);
 
     // Phiên hết hạn thì 401, và lần đăng nhập sau dọn phiên hết hạn.
     sqlx::query("UPDATE teacher_sessions SET expires_at = now() - interval '1 minute'").execute(&db.pool).await.unwrap();

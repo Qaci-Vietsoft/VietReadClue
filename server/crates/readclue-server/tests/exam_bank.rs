@@ -516,6 +516,7 @@ async fn de_t31_khong_co_khoi_nguon() {
     let (status, detail) = app.call("GET", &format!("/api/exams/{id}"), None, &[]).await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(detail["nguon"], Value::Null);
+    assert!(detail["cau"].as_array().unwrap().iter().all(|c| c.get("dang") == Some(&Value::Null)), "đề T31 cũ: dang = null");
     assert_no_answer_leak(&detail);
     let (_, r) = app.call("POST", &format!("/api/exams/{id}/submit"), Some(json!({"answers": []})), &[]).await;
     assert_eq!(r["thang"].as_f64(), Some(4.0));

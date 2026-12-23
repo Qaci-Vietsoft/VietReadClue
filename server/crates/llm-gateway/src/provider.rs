@@ -10,6 +10,16 @@ pub enum ProviderError {
     NotConfigured,
     /// Mô hình từ chối hoặc lỗi khi sinh câu trả lời.
     Failed(String),
+    /// Dịch vụ mô hình tạm quá tải hoặc hết hạn mức (HTTP 429, 503): lỗi tạm, thử lại sau được.
+    /// Tách khỏi [`ProviderError::Failed`] để nơi gọi báo "mô hình đang bận" thay vì "mô hình lỗi".
+    Overloaded { status: u16 },
+}
+
+impl ProviderError {
+    /// Lỗi tạm (quá tải, hết hạn mức theo phút) chứ không phải mô hình hỏng hay sai cấu hình.
+    pub fn is_temporary(&self) -> bool {
+        matches!(self, Self::Overloaded { .. })
+    }
 }
 
 impl fmt::Display for ProviderError {
@@ -17,6 +27,9 @@ impl fmt::Display for ProviderError {
         match self {
             Self::NotConfigured => write!(f, "chưa cấu hình nhà cung cấp mô hình ngôn ngữ"),
             Self::Failed(reason) => write!(f, "mô hình ngôn ngữ không trả lời được: {reason}"),
+            Self::Overloaded { status } => {
+                write!(f, "mô hình ngôn ngữ đang quá tải hoặc hết hạn mức (mã {status}), thử lại sau")
+            }
         }
     }
 }

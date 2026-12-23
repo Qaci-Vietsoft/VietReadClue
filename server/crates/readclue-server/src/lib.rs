@@ -17,8 +17,10 @@ pub mod export;
 pub mod exam;
 pub mod exam_bank;
 pub mod gate;
+pub mod grade_cache;
 pub mod grading;
 pub mod limits;
+pub mod model_budget;
 pub mod revision;
 pub mod text;
 
@@ -32,17 +34,21 @@ use std::time::Duration;
 use axum::Router;
 use llm_gateway::{Gateway, LocalModelProvider};
 use sqlx::PgPool;
-use tokio::sync::Semaphore;
 
 pub use error::ApiError;
+pub use grade_cache::GradeCache;
+pub use model_budget::{BudgetConfig, ModelBudget};
 
 #[derive(Clone)]
 pub struct AppState {
     pub pool: PgPool,
     /// `None` khi chưa cấu hình mô hình: chấm trả lời ngắn chỉ theo từ khoá rubric.
     pub gateway: Option<Arc<Gateway>>,
-    /// Giới hạn số lời gọi mô hình cùng lúc, để chấm bài ẩn danh không làm quá tải máy mô hình.
-    pub model_slots: Arc<Semaphore>,
+    /// Trần chi phí gọi mô hình: số lời gọi cùng lúc, giới hạn mỗi phút theo người gửi, trần
+    /// ngày (design D7). Mọi lời gọi đi qua [`model_budget::call`].
+    pub budget: Arc<ModelBudget>,
+    /// Kết quả chấm bằng mô hình lưu tạm trong bộ nhớ (design D6).
+    pub grade_cache: Arc<GradeCache>,
     /// Công tắc AI chấm cho học sinh (`READCLUE_AI_GRADING=on`, design D8). Tắt thì trả lời ngắn
     /// chỉ chấm theo từ khoá dù đã cấu hình mô hình; soạn nháp của người duyệt không phụ thuộc.
     pub ai_grading: bool,
@@ -66,12 +72,14 @@ pub struct AppState {
 }
 
 impl AppState {
-    /// AI chấm mặc định tắt; bật bằng [`AppState::with_ai_grading`].
+    /// AI chấm mặc định tắt; bật bằng [`AppState::with_ai_grading`]. Trần chi phí theo mặc định
+    /// của [`BudgetConfig`] (không đọc biến môi trường); đổi bằng [`AppState::with_budget`].
     pub fn new(pool: PgPool, gateway: Option<Arc<Gateway>>) -> Self {
         Self {
             pool,
             gateway,
-            model_slots: Arc::new(Semaphore::new(4)),
+            budget: Arc::new(ModelBudget::new(BudgetConfig::default())),
+            grade_cache: Arc::new(GradeCache::new("")),
             ai_grading: false,
             auth: None,
             demo: false,
@@ -110,6 +118,17 @@ impl AppState {
     /// Dùng khoá ký mã lần làm cho trước (xem [`attempt::AttemptKey::from_env`]).
     pub fn with_attempt_key(mut self, key: attempt::AttemptKey) -> Self {
         self.attempt_key = Arc::new(key);
+        self
+    }
+
+    pub fn with_budget(mut self, cfg: BudgetConfig) -> Self {
+        self.budget = Arc::new(ModelBudget::new(cfg));
+        self
+    }
+
+    /// Tên mô hình đang chạy, đưa vào khoá bộ nhớ tạm để đổi mô hình thì chấm lại.
+    pub fn with_model_name(mut self, model: &str) -> Self {
+        self.grade_cache = Arc::new(GradeCache::new(model));
         self
     }
 

@@ -236,7 +236,14 @@ pub(super) struct BankGradeIn {
 
 /// Chấm một câu luyện theo dạng bằng hàm chấm T23; điểm = tỉ lệ đạt × điểm của câu trong đề gốc.
 /// Không ghi bài làm. Trả hướng dẫn chấm có nhãn và câu căn cứ đúng.
-pub(super) async fn bank_grade(State(state): State<AppState>, Path(id): Path<Uuid>, Json(input): Json<BankGradeIn>) -> ApiResult<Value> {
+pub(super) async fn bank_grade(
+    State(state): State<AppState>,
+    Path(id): Path<Uuid>,
+    connect: Option<axum::extract::ConnectInfo<std::net::SocketAddr>>,
+    headers: HeaderMap,
+    Json(input): Json<BankGradeIn>,
+) -> ApiResult<Value> {
+    let sender = request_sender(&state, &headers, false, connect.map(|c| c.0));
     let not_found = || ApiError::not_found("Không tìm thấy câu hỏi.");
     let q = sqlx::query_as::<_, QuestionRow>(&format!(
         "SELECT {QUESTION_COLS} FROM questions WHERE id = $1 AND exam_id IS NOT NULL AND status = 'approved' AND question_type IS NOT NULL"
@@ -250,7 +257,7 @@ pub(super) async fn bank_grade(State(state): State<AppState>, Path(id): Path<Uui
     let p = load_passage(&state, q.passage_id).await?;
     let answer = AnswerIn { question_id: id, choice: input.choice, text: input.text, evidence: input.evidence, highlights: input.highlights };
     match_answers(std::slice::from_ref(&q), std::slice::from_ref(&answer))?;
-    let mut r = grade_answer(&state, &p, &p.sentences(), &q, &answer).await?;
+    let mut r = grade_answer(&state, &sender, &p, &p.sentences(), &q, &answer).await?;
     let first = r.score;
     r.finish(TrangThai::Chot, first, None);
     let toi_da = e.template.part(part).and_then(|c| to_hundredths(c.diem)).unwrap_or(0);

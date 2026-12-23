@@ -2,91 +2,91 @@
   {
     "ma": "the_loai_the_tho",
     "ten": "Thể loại, thể thơ, đặc điểm hình thức",
-    "mo_ta": "Xác định thể loại văn bản, thể thơ, vần, nhịp, số chữ, cách gieo vần hay đặc điểm hình thức khác.",
+    "mo_ta": "Xác định thể loại hoặc thể thơ và dấu hiệu nhận biết: số chữ mỗi dòng, số dòng mỗi khổ, vần, nhịp; đặc điểm hình thức của kiểu văn bản.",
     "muc_thuong_gap": ["nhan_biet"],
     "the_loai": ["tho", "truyen", "nghi_luan", "thong_tin"]
   },
   {
     "ma": "phuong_thuc_bieu_dat",
     "ten": "Phương thức biểu đạt",
-    "mo_ta": "Xác định phương thức biểu đạt chính hoặc các phương thức được kết hợp trong văn bản.",
-    "muc_thuong_gap": ["nhan_biet"],
+    "mo_ta": "Nhận ra phương thức biểu đạt chính hoặc các phương thức kết hợp (tự sự, miêu tả, biểu cảm, nghị luận, thuyết minh) và tác dụng của yếu tố tự sự, miêu tả, biểu cảm trong văn bản.",
+    "muc_thuong_gap": ["nhan_biet", "thong_hieu"],
     "the_loai": ["tho", "truyen", "nghi_luan", "thong_tin"]
   },
   {
     "ma": "ngoi_ke_diem_nhin",
     "ten": "Ngôi kể, điểm nhìn, người kể chuyện",
-    "mo_ta": "Xác định ngôi kể, điểm nhìn, người kể chuyện và tác dụng của cách kể.",
+    "mo_ta": "Xác định ngôi kể, điểm nhìn, người kể chuyện; phân biệt lời người kể chuyện với lời nhân vật; tác dụng của ngôi kể. Với thơ: xác định nhân vật trữ tình (chủ thể trữ tình).",
     "muc_thuong_gap": ["nhan_biet", "thong_hieu"],
-    "the_loai": ["truyen"]
+    "the_loai": ["truyen", "tho"]
   },
   {
     "ma": "chi_tiet_hinh_anh",
     "ten": "Chi tiết, hình ảnh, từ ngữ được nhắc trong văn bản",
-    "mo_ta": "Tìm chi tiết, hình ảnh, từ ngữ có trong văn bản theo yêu cầu của đề.",
+    "mo_ta": "Tìm, chỉ ra, ghi lại chi tiết, hình ảnh, từ ngữ, sự việc, thông tin có trực tiếp trong văn bản (\"Theo văn bản…\", \"Chỉ ra…\", \"Ghi lại…\").",
     "muc_thuong_gap": ["nhan_biet"],
     "the_loai": ["tho", "truyen", "nghi_luan", "thong_tin"]
   },
   {
     "ma": "nghia_tu_cau",
     "ten": "Nghĩa của từ, câu, hình ảnh trong ngữ cảnh",
-    "mo_ta": "Giải thích nghĩa của một từ, câu, hình ảnh trong ngữ cảnh văn bản.",
+    "mo_ta": "Giải thích cách hiểu một từ, câu, dòng thơ, hình ảnh hoặc chi tiết trong ngữ cảnh; ý nghĩa, vai trò của một chi tiết hay hình ảnh.",
     "muc_thuong_gap": ["thong_hieu"],
     "the_loai": ["tho", "truyen", "nghi_luan", "thong_tin"]
   },
   {
     "ma": "bien_phap_tu_tu",
     "ten": "Biện pháp tu từ và tác dụng",
-    "mo_ta": "Chỉ ra biện pháp tu từ (so sánh, nhân hoá, ẩn dụ, hoán dụ, điệp, liệt kê…) và nêu tác dụng.",
-    "muc_thuong_gap": ["thong_hieu"],
+    "mo_ta": "Nhận ra và nêu tác dụng của biện pháp tu từ: so sánh, nhân hoá, ẩn dụ, hoán dụ, điệp ngữ/điệp cấu trúc, liệt kê, câu hỏi tu từ, đảo ngữ, nói giảm nói tránh, nói quá.",
+    "muc_thuong_gap": ["thong_hieu", "nhan_biet"],
     "the_loai": ["tho", "truyen", "nghi_luan"]
   },
   {
     "ma": "noi_dung_chu_de",
     "ten": "Nội dung chính, chủ đề, nhan đề",
-    "mo_ta": "Nêu nội dung chính, chủ đề của văn bản hay ý nghĩa nhan đề.",
-    "muc_thuong_gap": ["thong_hieu"],
+    "mo_ta": "Xác định đề tài, chủ đề, nội dung chính, cảm hứng chủ đạo của văn bản; ý nghĩa và cách đặt nhan đề; nội dung của một đoạn trong văn bản thông tin.",
+    "muc_thuong_gap": ["thong_hieu", "nhan_biet"],
     "the_loai": ["tho", "truyen", "nghi_luan", "thong_tin"]
   },
   {
     "ma": "cam_xuc_thai_do",
     "ten": "Cảm xúc, tâm trạng, thái độ của nhân vật hoặc tác giả",
-    "mo_ta": "Nhận xét cảm xúc, tâm trạng, thái độ của nhân vật trữ tình, nhân vật hoặc tác giả.",
+    "mo_ta": "Nhận xét cảm xúc, tâm trạng, tình cảm, thái độ của nhân vật, nhân vật trữ tình hoặc tác giả; mạch cảm xúc; đặc điểm, phẩm chất nhân vật bộc lộ qua lời nói, hành động.",
     "muc_thuong_gap": ["thong_hieu"],
-    "the_loai": ["tho", "truyen"]
+    "the_loai": ["tho", "truyen", "nghi_luan"]
   },
   {
     "ma": "luan_de_luan_diem",
     "ten": "Luận đề, luận điểm, lí lẽ, bằng chứng (nghị luận)",
-    "mo_ta": "Xác định luận đề, luận điểm, lí lẽ, bằng chứng và mối quan hệ giữa chúng trong văn bản nghị luận.",
+    "mo_ta": "Xác định vấn đề bàn luận, luận đề, luận điểm; chỉ ra lí lẽ, bằng chứng và nêu vai trò, tác dụng của chúng đối với luận điểm; thái độ của người viết trong văn bản nghị luận.",
     "muc_thuong_gap": ["nhan_biet", "thong_hieu"],
     "the_loai": ["nghi_luan"]
   },
   {
     "ma": "thong_tin_trinh_bay",
     "ten": "Cách trình bày thông tin, phương tiện phi ngôn ngữ (thông tin)",
-    "mo_ta": "Nhận xét cách trình bày thông tin, tác dụng của phương tiện phi ngôn ngữ trong văn bản thông tin.",
+    "mo_ta": "Kiểu văn bản thông tin, sa pô, đề mục, cách triển khai và trình bày thông tin; phương tiện phi ngôn ngữ (ảnh, sơ đồ, số liệu, infographic) và tác dụng.",
     "muc_thuong_gap": ["nhan_biet", "thong_hieu"],
     "the_loai": ["thong_tin"]
   },
   {
     "ma": "tieng_viet",
     "ten": "Kiến thức tiếng Việt: từ loại, câu, liên kết, dẫn trực tiếp/gián tiếp",
-    "mo_ta": "Nhận biết và nêu tác dụng của từ loại, kiểu câu, phép liên kết, cách dẫn trực tiếp hay gián tiếp.",
+    "mo_ta": "Từ láy, từ tượng thanh/tượng hình, từ Hán Việt, số từ, sắc thái nghĩa; thành phần biệt lập, thành phần phụ; câu rút gọn, câu đặc biệt, cấu tạo ngữ pháp, kiểu câu; phép liên kết; lời dẫn trực tiếp/gián tiếp; tác dụng của cách dùng từ, câu.",
     "muc_thuong_gap": ["nhan_biet", "thong_hieu"],
     "the_loai": ["tho", "truyen", "nghi_luan", "thong_tin"]
   },
   {
     "ma": "thong_diep_bai_hoc",
     "ten": "Thông điệp, bài học rút ra",
-    "mo_ta": "Rút ra thông điệp hoặc bài học từ văn bản và lí giải.",
+    "mo_ta": "Rút ra thông điệp hoặc bài học có ý nghĩa từ văn bản và lí giải.",
     "muc_thuong_gap": ["van_dung"],
     "the_loai": ["tho", "truyen", "nghi_luan", "thong_tin"]
   },
   {
     "ma": "lien_he_ban_than",
     "ten": "Liên hệ bản thân, nêu ý kiến đồng tình/không đồng tình",
-    "mo_ta": "Liên hệ với bản thân hoặc đời sống, nêu ý kiến đồng tình hay không đồng tình và lí giải.",
+    "mo_ta": "Nêu suy nghĩ, ý kiến (đồng tình/không đồng tình) về một vấn đề gợi từ văn bản; liên hệ trải nghiệm, trách nhiệm, việc làm của bản thân; trình bày trong đoạn ngắn.",
     "muc_thuong_gap": ["van_dung"],
     "the_loai": ["tho", "truyen", "nghi_luan", "thong_tin"]
   }

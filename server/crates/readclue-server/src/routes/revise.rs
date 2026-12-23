@@ -90,11 +90,13 @@ async fn with_claim<T>(state: &AppState, attempt: &Attempt, ids: &[Uuid], work: 
 pub(super) async fn revise(
     State(state): State<AppState>,
     Path(id): Path<Uuid>,
+    connect: Option<axum::extract::ConnectInfo<std::net::SocketAddr>>,
     headers: HeaderMap,
     Json(input): Json<ReviseIn>,
 ) -> ApiResult<Value> {
     let p = load_passage(&state, id).await?;
     let member = request_member(&state, &headers).await?;
+    let sender = request_sender(&state, &headers, member.is_some(), connect.map(|c| c.0));
     let mut attempt = open_attempt(&state, input.lan_lam.as_deref(), p.id, member.as_ref()).await?;
     if input.answers.is_empty() {
         return Err(ApiError::bad("Chưa có câu nào để sửa."));
@@ -111,7 +113,7 @@ pub(super) async fn revise(
         let mut graded = Vec::new();
         for (a, q) in input.answers.iter().zip(&matched) {
             let first = pending(&attempt, q.id)?.d;
-            let mut r = grade_answer(&state, &p, &sentences, q, a).await?;
+            let mut r = grade_answer(&state, &sender, &p, &sentences, q, a).await?;
             let score = r.score;
             r.finish(TrangThai::DaSua, first, Some(score));
             graded.push((a, r));
