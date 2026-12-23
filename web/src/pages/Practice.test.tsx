@@ -202,3 +202,66 @@ describe("màn kết quả: báo chấm theo từ khoá (task 6.3, TC-015-3)", (
     expect(host.textContent).not.toContain("Chấm theo từ khoá");
   });
 });
+
+describe("chuyển câu: Câu trước, số câu, tự sang câu sau khi chọn đáp án", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    window.scrollTo = () => {};
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    root = createRoot(host);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  const activeIndex = () => Array.from(host.querySelectorAll("section.question")).findIndex((s) => s.classList.contains("active"));
+  const navButton = (label: string) => host.querySelector<HTMLButtonElement>(`.qnav button[aria-label="${label}"]`);
+
+  it("chon_dap_an_trac_nghiem_thi_tu_sang_cau_sau", async () => {
+    setNarrow(false);
+    await openPassage();
+    await finishReading();
+    vi.useFakeTimers();
+    expect(activeIndex()).toBe(0);
+    const choice = host.querySelector<HTMLButtonElement>('section.question [role="radio"]');
+    await act(async () => choice!.click());
+    expect(activeIndex()).toBe(0); // dừng một nhịp để em thấy mình đã chọn
+    await act(async () => vi.advanceTimersByTime(1000));
+    expect(activeIndex()).toBe(1);
+  });
+
+  it("nut_cau_truoc_cau_sau_va_so_cau", async () => {
+    setNarrow(false);
+    await openPassage();
+    await finishReading();
+    expect(navButton("Câu trước")!.disabled).toBe(true);
+    await act(async () => navButton("Câu sau")!.click());
+    expect(activeIndex()).toBe(1);
+    expect(navButton("Câu sau")!.disabled).toBe(true);
+    await act(async () => navButton("Câu trước")!.click());
+    expect(activeIndex()).toBe(0);
+    const dot2 = Array.from(host.querySelectorAll<HTMLButtonElement>(".qdot")).find((b) => b.textContent === "2");
+    await act(async () => dot2!.click());
+    expect(activeIndex()).toBe(1);
+    expect(dot2!.getAttribute("aria-current")).toBe("step");
+  });
+
+  it("cau_tra_loi_ngan_khong_tu_chuyen", async () => {
+    setNarrow(false);
+    await openPassage();
+    await finishReading();
+    await act(async () => navButton("Câu sau")!.click());
+    vi.useFakeTimers();
+    const box = host.querySelector<HTMLTextAreaElement>("section.question textarea")!;
+    await act(async () => {
+      const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!;
+      set.call(box, "Tình yêu của mẹ");
+      box.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await act(async () => vi.advanceTimersByTime(1000));
+    expect(activeIndex()).toBe(1);
+  });
+});

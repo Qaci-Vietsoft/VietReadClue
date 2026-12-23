@@ -11,6 +11,8 @@ export {
   BookOpenCheck,
   ChartColumn,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ChevronUp,
   Circle,
   CircleCheck,
