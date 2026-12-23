@@ -76,6 +76,17 @@ cd web && npm test                   # xếp mức, lên/xuống cấp, ôn 1-3-
 | `READCLUE_WEB_DIR` | Thư mục web đã build; bỏ trống khi chạy `npm run dev` |
 | `READCLUE_LLM_URL`, `READCLUE_LLM_MODEL`, `READCLUE_LLM_API_KEY` | Mô hình chuẩn OpenAI (llama.cpp, vLLM, Ollama, Gemini…) để chấm trả lời ngắn và soạn nháp câu hỏi. Bỏ trống: chỉ chấm theo từ khoá rubric |
 | `READCLUE_REVIEWER_KEY` | Khoá vào trang duyệt kho câu hỏi (≥ 12 ký tự). Bỏ trống: tắt trang duyệt |
+| `READCLUE_FIREBASE_PROJECT_ID` | Đăng nhập giáo viên bằng Google. Dự án ReadClue: `vietreadclue`. Đặt biến này thì chỉ nhận đăng nhập Google |
+| `READCLUE_DEV_AUTH` | `1`: đăng nhập thử theo tên, không kiểm Google. Chỉ dùng trên máy phát triển, bị bỏ qua khi đã có Firebase |
+
+### Đăng nhập Google cho giáo viên
+
+Dự án Firebase: `vietreadclue` (tổ chức vnu.edu.vn). Cấu hình web nằm ở `web/.env.production`, nên `npm run build`
+ra bản có nút đăng nhập Google. Chạy máy chủ với `READCLUE_FIREBASE_PROJECT_ID=vietreadclue`.
+
+Việc làm một lần trên Firebase Console (Authentication):
+1. Bấm **Get started**, vào **Sign-in method**, bật **Google**.
+2. Ở **Settings > Authorized domains**, thêm tên miền chạy ReadClue (`localhost` có sẵn; `127.0.0.1` phải thêm tay).
 
 ## Dữ liệu và quyền riêng tư
 

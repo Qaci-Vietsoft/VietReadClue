@@ -20,6 +20,8 @@ src-tauri/gen/
 .env
 .env.*
 !.env.example
+# Cấu hình web Firebase (không phải bí mật), cần lúc build bản phát hành.
+!web/.env.production
 *.pem
 *.key
 # Cặp khoá RSA tự ký chỉ dùng trong test đăng nhập Google (không bảo vệ gì, không phải bí mật).
