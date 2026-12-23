@@ -4,7 +4,8 @@ import { api, type AnswerIn, type GradeResult } from "../api";
 import { ErrorBox, GenreChip, LevelChip, Loading, useAsync } from "../components/common";
 import { BottomSheet, NARROW_QUERY, useMediaQuery } from "../components/BottomSheet";
 import { PassageView } from "../components/PassageView";
-import { ArrowLeft, BookOpenCheck, ChevronLeft, ChevronRight, Highlighter, Icon } from "../components/icons";
+import { ArrowLeft, BookOpenCheck, Highlighter, Icon } from "../components/icons";
+import { QuestionNav } from "../components/QuestionNav";
 import { QuestionCard, type Draft } from "../components/QuestionCard";
 import { scaleStyle, TextSizeControl, useTextScale } from "../components/TextSize";
 import { SplitHandle, splitStyle, useSplit } from "../components/SplitHandle";
@@ -150,26 +151,17 @@ export function Practice() {
   ));
 
   const nav = (
-    <div className="qnav" role="group" aria-label="Chuyển câu">
-      <button type="button" className="btn sm" onClick={() => goTo(active - 1)} disabled={active <= 0} aria-label="Câu trước">
-        <Icon as={ChevronLeft} size={16} /><span className="qnav-text">Câu trước</span>
-      </button>
-      <span className="qnav-dots">
-        {questions.map((q, i) => {
-          const r = result?.results.find((x) => x.question_id === q.id);
-          const state = r ? (r.correct || r.score >= 0.999 ? " good" : r.score > 0 ? " part" : " bad") : isAnswered(q.id) ? " done" : "";
-          const label = `Câu ${i + 1}${r ? `, ${pct(r.score)}` : isAnswered(q.id) ? ", đã làm" : ", chưa làm"}`;
-          return (
-            <button key={q.id} type="button" className={`qdot${state}`} aria-label={label} aria-current={i === active ? "step" : undefined} onClick={() => goTo(i)}>
-              {i + 1}
-            </button>
-          );
-        })}
-      </span>
-      <button type="button" className="btn sm" onClick={() => goTo(active + 1)} disabled={active >= questions.length - 1} aria-label="Câu sau">
-        <span className="qnav-text">Câu sau</span><Icon as={ChevronRight} size={16} />
-      </button>
-    </div>
+    <QuestionNav
+      count={questions.length}
+      active={active}
+      onGo={goTo}
+      dot={(i) => {
+        const q = questions[i];
+        const r = result?.results.find((x) => x.question_id === q.id);
+        const state = r ? (r.correct || r.score >= 0.999 ? "good" : r.score > 0 ? "part" : "bad") : isAnswered(q.id) ? "done" : "";
+        return { state, label: `Câu ${i + 1}${r ? `, ${pct(r.score)}` : isAnswered(q.id) ? ", đã làm" : ", chưa làm"}` };
+      }}
+    />
   );
 
   const actions = !result ? (
