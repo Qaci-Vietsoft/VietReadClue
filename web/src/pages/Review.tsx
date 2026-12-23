@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, type GradedAnswer } from "../api";
 import { ErrorBox, Loading, useAsync } from "../components/common";
 import { PassageView } from "../components/PassageView";
@@ -13,9 +13,17 @@ export function Review() {
   const { progress } = useProgress();
   const due = dueReviews(progress);
   const upcoming = progress.review.filter((r) => !due.includes(r)).sort((a, b) => a.due.localeCompare(b.due));
-  const [current, setCurrent] = useState<ReviewItem | null>(null);
+  // `?cau=` từ "Nhiệm vụ hôm nay": mở thẳng câu đó (câu đến hạn tối nay cũng mở được), xong thì về trang chủ.
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const fromMission = params.get("cau");
+  const [current, setCurrent] = useState<ReviewItem | null>(() => progress.review.find((r) => r.questionId === fromMission) ?? null);
 
-  if (current) return <ReviewOne item={current} onDone={() => setCurrent(null)} />;
+  if (current) {
+    return fromMission === current.questionId
+      ? <ReviewOne item={current} backLabel="Về nhiệm vụ hôm nay" onDone={() => navigate("/")} />
+      : <ReviewOne item={current} onDone={() => setCurrent(null)} />;
+  }
 
   return (
     <div className="stack" style={{ maxWidth: 760 }}>
@@ -53,7 +61,7 @@ export function Review() {
   );
 }
 
-function ReviewOne({ item, onDone }: { item: ReviewItem; onDone: () => void }) {
+function ReviewOne({ item, onDone, backLabel = "Về danh sách ôn" }: { item: ReviewItem; onDone: () => void; backLabel?: string }) {
   const { update } = useProgress();
   const { data: p, error, loading, reload } = useAsync(() => api.passage(item.passageId), [item.passageId]);
   const [draft, setDraft] = useState<Draft>({ evidence: [] });
@@ -111,7 +119,7 @@ function ReviewOne({ item, onDone }: { item: ReviewItem; onDone: () => void }) {
               <span className={`chip ${result.score >= 0.6 ? "good" : "warn"}`}>
                 {result.score >= 0.6 ? "Tốt! Câu này sẽ quay lại muộn hơn." : "Chưa sao, ngày mai mình ôn lại câu này."}
               </span>
-              <button className="btn" onClick={onDone}>Về danh sách ôn</button>
+              <button className="btn" onClick={onDone}>{backLabel}</button>
             </>
           )}
         </div>
