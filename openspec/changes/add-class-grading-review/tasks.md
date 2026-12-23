@@ -12,9 +12,9 @@
 
 ## 3. Thẻ "ai cần chú ý"
 
-- [ ] 3.1 Thẻ kỹ năng yếu nhất (design D4, ngưỡng ≥ 5 câu, ≥ 3 học sinh); kiểm: test API ô vận dụng × thơ 45% / 8 câu / 4 học sinh được chọn, ô 0% / 2 câu / 1 học sinh bị bỏ qua, lớp ít dữ liệu trả "chưa đủ bài để nhận xét"
-- [ ] 3.2 Thẻ học sinh chưa nộp (bài giao đang lọc hoặc mới nhất, đánh dấu quá hạn); kiểm: test API lớp 25 em, 23 bài nộp, hạn đã qua → đúng 2 biệt danh, cờ quá hạn
-- [ ] 3.3 Thẻ học sinh tụt điểm (bài nộp đầu tiên mỗi bài giao, ≥ 4 bài giao, tụt ≥ 20 điểm %); kiểm: test API 80/80/80 rồi 55/55 → tụt 25 điểm; học sinh 3 bài giao không được xét
+- [x] 3.1 Thẻ kỹ năng yếu nhất (design D4, ngưỡng ≥ 5 câu, ≥ 3 học sinh); kiểm: test API ô vận dụng × thơ 45% / 8 câu / 4 học sinh được chọn, ô 0% / 2 câu / 1 học sinh bị bỏ qua, lớp ít dữ liệu trả "chưa đủ bài để nhận xét"
+- [x] 3.2 Thẻ học sinh chưa nộp (bài giao đang lọc hoặc mới nhất, đánh dấu quá hạn); kiểm: test API lớp 25 em, 23 bài nộp, hạn đã qua → đúng 2 biệt danh, cờ quá hạn
+- [x] 3.3 Thẻ học sinh tụt điểm (bài nộp đầu tiên mỗi bài giao, ≥ 4 bài giao, tụt ≥ 20 điểm %); kiểm: test API 80/80/80 rồi 55/55 → tụt 25 điểm; học sinh 3 bài giao không được xét
 
 ## 4. Kiểm và sửa từng ý
 

@@ -131,7 +131,7 @@ function DecliningCard({ declining, filtered }: { declining: Attention["declinin
         </ul>
       ) : (
         <p className="muted" style={{ margin: 0 }}>
-          {filtered ? "Đang xem một bài giao nên chưa so được. Chọn “Tất cả bài nộp” để xem." : `Không em nào tụt từ ${Math.round(declining.min_drop * 100)} điểm trở lên.`}
+          {filtered ? "Đang xem một bài giao nên chưa so được. Chọn “Tất cả bài nộp của lớp” để xem." : `Không em nào tụt từ ${Math.round(declining.min_drop * 100)} điểm trở lên.`}
         </p>
       )}
       <p className="small muted attention-note">
