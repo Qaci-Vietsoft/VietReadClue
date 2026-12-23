@@ -377,6 +377,8 @@ td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
 
 /* ---------- Làm quen ---------- */
 .onboard { max-width: 600px; margin: 1.5rem auto; width: 100%; }
+/* Tiêu đề nhận con trỏ bằng mã (để trình đọc màn hình đọc câu hỏi), không phải ô bấm: không cần vòng focus. */
+.onboard h1:focus { outline: none; }
 .picks { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); border: 0; padding: 0; margin: 0; min-width: 0; }
 .picks.wide { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .picks legend { font-weight: 600; color: var(--vn-text); padding: 0; margin-bottom: 0.5rem; }
