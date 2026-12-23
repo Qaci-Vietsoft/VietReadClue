@@ -20,6 +20,12 @@
         "Thất ngôn tứ tuyệt"
       ],
       "answer_index": 3,
+      "choice_explanations": [
+        "Thất ngôn bát cú có tám câu. Bài này chỉ có bốn câu.",
+        "Thơ tự do không đặt số chữ cho mỗi câu. Bài này câu nào cũng đủ bảy chữ.",
+        "Lục bát có câu sáu chữ xen câu tám chữ. Bài này mỗi câu đều bảy chữ.",
+        null
+      ],
       "evidence": [
         "Thân em vừa trắng lại vừa tròn"
       ],
@@ -36,6 +42,12 @@
         "Bông hoa sen"
       ],
       "answer_index": 2,
+      "choice_explanations": [
+        "Trăng tròn và sáng, nhưng trăng không bị “nặn” và không chìm nổi trong nước.",
+        "Ngọc trai trắng và tròn, nhưng không ai lấy tay “nặn” ra ngọc trai.",
+        null,
+        "Hoa sen mọc trong nước, nhưng hoa không tròn, cũng không bị nặn rắn hay nát."
+      ],
       "evidence": [
         "Thân em vừa trắng lại vừa tròn"
       ],
@@ -52,6 +64,12 @@
         "Long đong, lênh đênh, không tự quyết được"
       ],
       "answer_index": 3,
+      "choice_explanations": [
+        "Nổi chìm giữa sóng nước là bị xô đẩy, không phải được ai che chở.",
+        "Cuộc đời lúc nổi lúc chìm là vất vả, không phải sung sướng.",
+        "“Với nước non” là bị dòng đời đẩy đưa, không phải tự mình muốn đi.",
+        null
+      ],
       "evidence": [
         "Bảy nổi ba chìm với nước non"
       ],

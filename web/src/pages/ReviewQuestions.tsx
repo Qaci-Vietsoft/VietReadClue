@@ -77,6 +77,7 @@ function Editor({ q, reviewer, onClose, onSaved }: { q: ReviewQuestion; reviewer
   const [prompt, setPrompt] = useState(q.prompt);
   const [choices, setChoices] = useState<string[]>(q.choices ?? []);
   const [answer, setAnswer] = useState(q.answer_index ?? 0);
+  const [whys, setWhys] = useState<string[]>((q.choices ?? []).map((_, i) => q.choice_explanations?.[i] ?? ""));
   const [rubric, setRubric] = useState<RubricPoint[]>(q.rubric ?? []);
   const [evidence, setEvidence] = useState<number[]>(q.evidence);
   const [explanation, setExplanation] = useState(q.explanation ?? "");
@@ -87,7 +88,7 @@ function Editor({ q, reviewer, onClose, onSaved }: { q: ReviewQuestion; reviewer
     try {
       await api.updateQuestion(reviewer, q.id, {
         prompt, evidence, explanation, status,
-        ...(q.kind === "mcq" ? { choices, answer_index: answer } : { rubric }),
+        ...(q.kind === "mcq" ? { choices, answer_index: answer, choice_explanations: choiceExplanations(choices, answer, whys) } : { rubric }),
       });
       onSaved();
     } catch (e) {
@@ -114,11 +115,25 @@ function Editor({ q, reviewer, onClose, onSaved }: { q: ReviewQuestion; reviewer
           <fieldset className="field" style={{ border: 0, padding: 0, margin: 0 }}>
             <legend style={{ fontWeight: 600, fontSize: "0.9rem", marginBottom: "0.3rem" }}>Lựa chọn (chấm tròn là đáp án đúng)</legend>
             {choices.map((c, i) => (
-              <div key={i} className="row" style={{ flexWrap: "nowrap" }}>
-                <input type="radio" name={`ans-${q.id}`} checked={answer === i} onChange={() => setAnswer(i)} aria-label={`Đáp án ${"ABCDEF"[i]}`} />
-                <input type="text" value={c} onChange={(e) => setChoices(choices.map((x, j) => (j === i ? e.target.value : x)))} />
+              <div key={i} className="stack" style={{ gap: "0.3rem" }}>
+                <div className="row" style={{ flexWrap: "nowrap" }}>
+                  <input type="radio" name={`ans-${q.id}`} checked={answer === i} onChange={() => setAnswer(i)} aria-label={`Đáp án ${"ABCDEF"[i]}`} />
+                  <input type="text" value={c} onChange={(e) => setChoices(choices.map((x, j) => (j === i ? e.target.value : x)))} aria-label={`Phương án ${"ABCDEF"[i]}`} />
+                </div>
+                {answer !== i && (
+                  <input
+                    type="text"
+                    className="small"
+                    style={{ marginLeft: "1.6rem", width: "calc(100% - 1.6rem)" }}
+                    value={whys[i] ?? ""}
+                    onChange={(e) => setWhys(choices.map((_, j) => (j === i ? e.target.value : whys[j] ?? "")))}
+                    aria-label={`Vì sao phương án ${"ABCDEF"[i]} sai`}
+                    placeholder={`Vì sao ${"ABCDEF"[i]} sai (không chép lại đáp án đúng)`}
+                  />
+                )}
               </div>
             ))}
+            <p className="small muted" style={{ margin: 0 }}>Giải thích phương án sai hiện cho học sinh chọn đúng phương án đó, sau khi nộp. Có thì cần đủ mọi phương án sai; để trống hết nếu chưa soạn.</p>
           </fieldset>
         ) : (
           <div className="stack" style={{ gap: "0.6rem" }}>
@@ -147,6 +162,12 @@ function Editor({ q, reviewer, onClose, onSaved }: { q: ReviewQuestion; reviewer
       </div>
     </div>
   );
+}
+
+/** Giải thích từng phương án để gửi lên: vị trí đáp án là `null`; trống hết thì `null` (xoá). */
+export function choiceExplanations(choices: string[], answer: number, whys: string[]): (string | null)[] | null {
+  const out = choices.map((_, i) => (i === answer ? null : whys[i]?.trim() || null));
+  return out.some((x) => x !== null) ? out : null;
 }
 
 function DraftWithAi({ reviewer, onDone }: { reviewer: string; onDone: () => void }) {

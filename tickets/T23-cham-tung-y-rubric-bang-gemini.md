@@ -2,11 +2,11 @@
 
 - **Mức** P0, đợt A (A1, A2, A4, A6), đợt feature 1
 - **Ai làm** Agent
-- **Trạng thái** Chưa làm
+- **Trạng thái** Đang làm: T23-1 xong (PR #4), T23-3 mở PR #17, T23-2 chưa làm
 - **Ước lượng** 3–4 ngày
 - **Phụ thuộc** T22. Mở khoá T24 (chạy đo), T26, T31, T33.
 - **Change OpenSpec** `openspec/changes/add-rubric-item-grading/`
-- **Người nhận / PR** (điền khi bắt đầu)
+- **Người nhận / PR** Agent · T23-1 PR #4 · T23-3 PR #17
 
 ## Mục tiêu
 
@@ -18,7 +18,7 @@ Học sinh nộp câu trả lời ngắn thì biết mình đã nêu ý nào, c�
 - [ ] Ý mô hình báo đạt với `trich` không có trong bài làm thì bị tính không đạt. Bài gõ không dấu vẫn đạt, và `trich` trả về đúng nguyên văn học sinh viết (test đơn vị `merge_model`).
 - [ ] Nộp lại cùng câu trả lời thì không gọi lại mô hình. Sửa rubric thì chấm lại. Luyện tự do không để lại bài làm trong cơ sở dữ liệu (test API với nhà cung cấp giả đếm lời gọi).
 - [ ] Hết `READCLUE_LLM_DAILY_CAP` hoặc vượt `READCLUE_LLM_PER_MIN` thì chấm theo từ khoá, kết quả ghi `du_phong`, giao diện báo rõ. Học sinh cùng lớp dùng chung IP không chung giới hạn. AI soạn nháp khi hết trần trả 429 `het_tran_ngay`, khác 502 `loi_mo_hinh` (test API).
-- [ ] Học sinh chọn sai phương án C thì thấy đúng giải thích của C. Giải thích chứa nguyên văn phương án đúng bị từ chối khi nạp và khi duyệt (test `content::check` và test API duyệt).
+- [x] Học sinh chọn sai phương án C thì thấy đúng giải thích của C. Giải thích chứa nguyên văn phương án đúng bị từ chối khi nạp và khi duyệt (test `content::check` và test API duyệt).
 - [ ] Với Gemini thật và `READCLUE_AI_GRADING=on`, câu trả lời có số điện thoại chỉ gửi đi chỗ giữ `[SDT_1]`, `tests/no_bypass.rs` vẫn xanh.
 
 ## Tệp liên quan
