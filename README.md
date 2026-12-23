@@ -82,6 +82,7 @@ cd web && npm test                   # xếp mức, lên/xuống cấp, ôn 1-3-
 | `READCLUE_REVIEWER_KEY` | Khoá vào trang duyệt kho câu hỏi (≥ 12 ký tự). Bỏ trống: tắt trang duyệt |
 | `READCLUE_FIREBASE_PROJECT_ID` | Đăng nhập giáo viên bằng Google. Dự án ReadClue: `vietreadclue`. Đặt biến này thì chỉ nhận đăng nhập Google |
 | `READCLUE_DEV_AUTH` | `1`: đăng nhập thử theo tên, không kiểm Google. Chỉ dùng trên máy phát triển, bị bỏ qua khi đã có Firebase |
+| `READCLUE_ATTEMPT_SECRET` | Khoá ký mã lần làm của vòng sửa (≥ 32 byte). Bỏ trống: khoá ngẫu nhiên, khởi động lại thì học sinh mất quyền sửa bài đang làm dở |
 
 ### Đăng nhập Google cho giáo viên
 

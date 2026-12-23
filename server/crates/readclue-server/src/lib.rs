@@ -7,6 +7,7 @@
 // Hàng đọc bằng `sqlx::query_as` là tuple nhiều cột; đặt tên kiểu cho từng truy vấn không rõ hơn.
 #![allow(clippy::type_complexity)]
 
+pub mod attempt;
 pub mod auth;
 pub mod content;
 pub mod eval;
@@ -17,6 +18,7 @@ pub mod exam;
 pub mod gate;
 pub mod grading;
 pub mod limits;
+pub mod revision;
 pub mod text;
 
 mod error;
@@ -53,6 +55,10 @@ pub struct AppState {
     pub proxy_secret: Option<gate::ProxySecret>,
     /// Giới hạn số lần thử (nhận lớp bằng khoá, tra mã lớp), đếm trong bộ nhớ.
     pub limits: Arc<limits::Limits>,
+    /// Khoá ký mã lần làm (T26). Mặc định ngẫu nhiên; máy chủ thật đọc `READCLUE_ATTEMPT_SECRET`.
+    pub attempt_key: Arc<attempt::AttemptKey>,
+    /// Câu đã dùng quyền sửa trong lần làm tự luyện (chỉ trong bộ nhớ).
+    pub spent: Arc<attempt::SpentQuestions>,
 }
 
 impl AppState {
@@ -68,6 +74,8 @@ impl AppState {
             version: Arc::from(format!("dev-{}", env!("CARGO_PKG_VERSION"))),
             proxy_secret: None,
             limits: Arc::default(),
+            attempt_key: Arc::new(attempt::AttemptKey::random()),
+            spent: Arc::default(),
         }
     }
 
@@ -85,6 +93,12 @@ impl AppState {
     /// Bật khoá cổng web (xem [`gate::proxy_secret_from_env`]).
     pub fn with_proxy_secret(mut self, secret: Option<gate::ProxySecret>) -> Self {
         self.proxy_secret = secret;
+        self
+    }
+
+    /// Dùng khoá ký mã lần làm cho trước (xem [`attempt::AttemptKey::from_env`]).
+    pub fn with_attempt_key(mut self, key: attempt::AttemptKey) -> Self {
+        self.attempt_key = Arc::new(key);
         self
     }
 
