@@ -540,3 +540,27 @@ td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
   /* Điện thoại: lời nhắc xuống dòng riêng dưới tên đề và đồng hồ. */
   .exam-live { order: 3; flex-basis: 100%; }
 }
+
+/* ---------- Cỡ chữ trên điện thoại ----------
+ * Thu cả thang chữ (rem) về gốc 15px, rồi chỉnh riêng tiêu đề, chữ bài đọc và lề thẻ để một dòng
+ * chứa đủ chữ ở màn 360–430px. Vùng bấm vẫn tối thiểu 44px (đặt bằng px ở trên). */
+@media (max-width: 760px) {
+  html { font-size: 15px; }
+  body { font-size: 0.9375rem; line-height: 1.5; }
+  h1 { font-size: 1.35rem; }
+  h2 { font-size: 1.1rem; }
+  h3 { font-size: 1rem; }
+  .hero h1 { font-size: 1.6rem; }
+  .hero .lead { font-size: 1rem; }
+  main { padding: 1rem 0.75rem 6.5rem; }
+  .card { padding: 0.875rem; }
+  .text { font-size: 1.0667rem; line-height: 1.7; }
+  .pick { padding: 0.55rem 0.75rem; min-height: 44px; }
+  .stat b { font-size: 1.4rem; }
+  .code-big { font-size: 1.6rem; }
+  .attention-big { font-size: 1.05rem; }
+  .exam-score b { font-size: 1.35rem; }
+  .nav a { font-size: 0.7rem; }
+  /* iOS phóng to trang khi ô nhập chữ nhỏ hơn 16px: giữ ô nhập ở 16px. */
+  input, textarea, select { font-size: 16px; }
+}
