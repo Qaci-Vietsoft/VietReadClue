@@ -12,6 +12,8 @@ export {
   ChartColumn,
   ChevronDown,
   ChevronUp,
+  Circle,
+  CircleCheck,
   ClipboardCheck,
   Eraser,
   ClockAlert,
