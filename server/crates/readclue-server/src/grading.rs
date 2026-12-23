@@ -52,7 +52,7 @@ pub fn rule_grade(answer: &str, rubric: &[RubricPoint]) -> RuleGrade {
     RuleGrade { score: grade.diem, matched: grade.items.iter().map(|v| v.dat).collect() }
 }
 
-fn contains_seq(hay: &[String], needle: &[String]) -> bool {
+pub(crate) fn contains_seq(hay: &[String], needle: &[String]) -> bool {
     !needle.is_empty() && hay.windows(needle.len()).any(|w| w == needle)
 }
 

@@ -16,6 +16,10 @@ path = "src/bin/seed.rs"
 name = "eval-grading"
 path = "src/bin/eval_grading.rs"
 
+[[bin]]
+name = "draft-content"
+path = "src/bin/draft_content.rs"
+
 [dependencies]
 anyhow = "1"
 axum = "0.7"
