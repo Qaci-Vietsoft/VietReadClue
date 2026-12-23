@@ -1,19 +1,62 @@
-import type { KeyboardEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import type { Sentence } from "../api";
+import { addSpans, coverage, MAX_SPANS, partsToSpans, removeSpan, segments, toggleSentence, type RawPart, type Span } from "../highlight";
+import { Eraser, Highlighter, Icon } from "./icons";
 
 interface Props {
   sentences: Sentence[];
   isPoem: boolean;
-  /// Câu học sinh đã tô cho câu hỏi đang chọn.
+  /// Câu học sinh đã tô cả câu (cách cũ, dùng ở màn giáo viên, ôn tập, duyệt câu hỏi).
   picked?: number[];
   /// Câu căn cứ đúng (hiện sau khi nộp bài).
   expected?: number[];
-  /// Có cho bấm vào câu để tô không.
+  /// Cách cũ: bấm vào câu để tô cả câu.
   onToggle?: (index: number) => void;
+  /// Cụm học sinh đã tô (hiển thị bằng `<mark>`).
+  highlights?: Span[];
+  /// Có thì bật tô theo cụm từ: chọn chữ rồi bấm "Tô căn cứ"; bấm vào câu (hoặc Enter, phím
+  /// cách) để tô cả câu; bấm vào cụm đã tô rồi "Bỏ tô" để bỏ.
+  onHighlightsChange?: (spans: Span[]) => void;
 }
 
-/// Văn bản chia theo câu (văn xuôi) hoặc dòng (thơ). Học sinh bấm vào câu để tô làm căn cứ.
-export function PassageView({ sentences, isPoem, picked = [], expected = [], onToggle }: Props) {
+/// Nút nổi: "Tô căn cứ" cho vùng đang chọn, hoặc "Bỏ tô" cho cụm vừa bấm vào.
+type Tool = { kind: "add"; spans: Span[]; x: number; y: number } | { kind: "remove"; span: Span; x: number; y: number };
+
+const shortQuote = (q: string) => {
+  const chars = Array.from(q);
+  return chars.length > 24 ? `${chars.slice(0, 24).join("")}…` : q;
+};
+
+/// Vị trí UTF-16 của điểm (node, offset) tính từ đầu phần chữ của câu `host`.
+function offsetIn(host: Element, node: Node, offset: number): number {
+  const r = document.createRange();
+  r.selectNodeContents(host);
+  r.setEnd(node, offset);
+  return r.toString().length;
+}
+
+/// Tách vùng chọn theo câu: mỗi câu giao với vùng chọn cho một phần (vị trí UTF-16).
+export function rangeToParts(container: Element, range: Range): RawPart[] {
+  const parts: RawPart[] = [];
+  container.querySelectorAll<HTMLElement>("[data-sentence]").forEach((host) => {
+    if (!range.intersectsNode(host)) return;
+    const len = host.textContent?.length ?? 0;
+    const start = host.contains(range.startContainer) ? offsetIn(host, range.startContainer, range.startOffset) : 0;
+    const end = host.contains(range.endContainer) ? offsetIn(host, range.endContainer, range.endOffset) : len;
+    if (end > start) parts.push({ i: Number(host.dataset.sentence), start, end });
+  });
+  return parts;
+}
+
+/// Văn bản chia theo câu (văn xuôi) hoặc dòng (thơ). Học sinh tô căn cứ theo cụm từ hoặc cả câu.
+export function PassageView({ sentences, isPoem, picked = [], expected = [], onToggle, highlights = [], onHighlightsChange }: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  const [tool, setTool] = useState<Tool | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  /// Lúc nhấn xuống đang có vùng chọn thì cú bấm đó chỉ để bỏ chọn, không tô cả câu.
+  const hadSelection = useRef(false);
+  const editable = !!onHighlightsChange;
+
   const paras: { para: number; items: { s: Sentence; i: number }[] }[] = [];
   sentences.forEach((s, i) => {
     const last = paras[paras.length - 1];
@@ -21,38 +64,171 @@ export function PassageView({ sentences, isPoem, picked = [], expected = [], onT
     else paras.push({ para: s.para, items: [{ s, i }] });
   });
 
+  /// Vị trí nút nổi: ngay dưới vùng chọn (trên điện thoại, menu Sao chép của hệ điều hành nằm phía trên).
+  const placeBelow = useCallback((rect: DOMRect | null) => {
+    const outer = box.current?.getBoundingClientRect();
+    if (!rect || !outer) return { x: 0, y: 0 };
+    const x = Math.min(Math.max(rect.left + rect.width / 2 - outer.left, 60), Math.max(outer.width - 60, 60));
+    return { x, y: rect.bottom - outer.top + 8 };
+  }, []);
+
+  const readSelection = useCallback(() => {
+    const container = box.current;
+    const sel = document.getSelection();
+    if (!container || !sel || sel.rangeCount === 0 || sel.isCollapsed) {
+      setTool((t) => (t?.kind === "add" ? null : t));
+      return;
+    }
+    const range = sel.getRangeAt(0);
+    if (!container.contains(range.commonAncestorContainer)) {
+      setTool((t) => (t?.kind === "add" ? null : t));
+      return;
+    }
+    const spans = partsToSpans(sentences, rangeToParts(container, range));
+    if (spans.length === 0) {
+      setTool(null);
+      return;
+    }
+    const rect = typeof range.getBoundingClientRect === "function" ? range.getBoundingClientRect() : null;
+    setTool({ kind: "add", spans, ...placeBelow(rect) });
+  }, [sentences, placeBelow]);
+
+  useEffect(() => {
+    if (!editable) return;
+    let frame = 0;
+    const onChange = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(readSelection);
+    };
+    document.addEventListener("selectionchange", onChange);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("selectionchange", onChange);
+    };
+  }, [editable, readSelection]);
+
+  // Nút "Bỏ tô" chỉ hiện khi cụm đó còn trong danh sách (đổi câu hỏi thì danh sách đổi).
+  const shown =
+    tool && (tool.kind === "add" || highlights.some((s) => s.i === tool.span.i && s.start === tool.span.start && s.end === tool.span.end))
+      ? tool
+      : null;
+
+  const commit = (next: Span[]) => {
+    if (next.length > MAX_SPANS) {
+      setNotice(`Mỗi câu hỏi tô tối đa ${MAX_SPANS} cụm. Bỏ bớt cụm cũ rồi tô tiếp nhé.`);
+      return;
+    }
+    setNotice(null);
+    onHighlightsChange?.(next);
+  };
+
+  const addSelected = () => {
+    if (tool?.kind !== "add") return;
+    commit(addSpans(sentences, highlights, tool.spans));
+    document.getSelection()?.removeAllRanges();
+    setTool(null);
+  };
+
+  const removeTool = () => {
+    if (tool?.kind !== "remove") return;
+    commit(removeSpan(highlights, tool.span));
+    setTool(null);
+  };
+
+  const clickSentence = (i: number) => (e: MouseEvent) => {
+    if (!editable) return onToggle?.(i);
+    const sel = document.getSelection();
+    if (hadSelection.current || (sel && !sel.isCollapsed)) return;
+    const mark = (e.target as Element).closest<HTMLElement>("mark[data-start]");
+    if (mark) {
+      const span = highlights.find((s) => s.i === i && s.start === Number(mark.dataset.start));
+      if (span) setTool({ kind: "remove", span, ...placeBelow(mark.getBoundingClientRect()) });
+      return;
+    }
+    setTool(null);
+    commit(toggleSentence(sentences, highlights, i));
+  };
+
   const key = (i: number) => (e: KeyboardEvent) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      onToggle?.(i);
+      if (editable) {
+        setTool(null);
+        commit(toggleSentence(sentences, highlights, i));
+      } else {
+        onToggle?.(i);
+      }
     }
   };
 
+  const interactive = editable || !!onToggle;
+  // Giữ vùng chọn khi nhấn nút nổi (không để trình duyệt bỏ chọn trước khi bấm xong).
+  const keepSelection = (e: { preventDefault: () => void }) => e.preventDefault();
+
   return (
-    <div className={`text ${isPoem ? "poem" : ""} ${onToggle ? "selectable" : ""}`}>
+    <div
+      ref={box}
+      className={`text ${isPoem ? "poem" : ""} ${interactive ? "selectable" : ""} ${editable ? "phrase" : ""}`}
+      onPointerDown={() => {
+        const sel = document.getSelection();
+        hadSelection.current = !!sel && !sel.isCollapsed;
+      }}
+      onMouseUp={editable ? readSelection : undefined}
+      onTouchEnd={editable ? () => setTimeout(readSelection, 0) : undefined}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && shown) setTool(null);
+      }}
+    >
       {paras.map(({ para, items }) => (
         <p key={para}>
           {items.map(({ s, i }) => {
-            const cls = ["sentence", picked.includes(i) && "picked", expected.includes(i) && "expected"].filter(Boolean).join(" ");
-            return onToggle ? (
+            const mine = highlights.filter((h) => h.i === i);
+            const cov = editable ? coverage(sentences, highlights, i) : picked.includes(i) ? "full" : "none";
+            const cls = ["sentence", !editable && picked.includes(i) && "picked", expected.includes(i) && "expected"].filter(Boolean).join(" ");
+            const body = (
+              <span data-sentence={i}>
+                {segments(s.text, mine).map((seg, k) =>
+                  seg.span ? (
+                    <mark key={k} className="hl" data-start={seg.span.start}>{seg.text}</mark>
+                  ) : (
+                    <span key={k}>{seg.text}</span>
+                  ),
+                )}
+              </span>
+            );
+            return interactive ? (
               <span
                 key={i}
                 className={cls}
                 role="checkbox"
-                aria-checked={picked.includes(i)}
-                aria-label={`Câu ${i + 1}: ${s.text}`}
+                aria-checked={cov === "full" ? true : cov === "partial" ? "mixed" : false}
+                aria-label={`Câu ${i + 1}: ${s.text}${cov === "partial" ? ` (đã tô: ${mine.map((m) => m.quote).join("; ")})` : ""}`}
                 tabIndex={0}
-                onClick={() => onToggle(i)}
+                onClick={clickSentence(i)}
                 onKeyDown={key(i)}
               >
-                {s.text}{" "}
+                {body}{" "}
               </span>
             ) : (
-              <span key={i} className={cls}>{s.text} </span>
+              <span key={i} className={cls}>{body} </span>
             );
           })}
         </p>
       ))}
+      {shown && (
+        <div className="passage-tool" style={{ left: shown.x, top: shown.y }} role="toolbar" aria-label="Tô căn cứ">
+          {shown.kind === "add" ? (
+            <button type="button" className="btn primary sm" onPointerDown={keepSelection} onMouseDown={keepSelection} onClick={addSelected}>
+              <Icon as={Highlighter} /> Tô căn cứ
+            </button>
+          ) : (
+            <button type="button" className="btn sm" onPointerDown={keepSelection} onMouseDown={keepSelection} onClick={removeTool} autoFocus>
+              <Icon as={Eraser} /> Bỏ tô “{shortQuote(shown.span.quote)}”
+            </button>
+          )}
+        </div>
+      )}
+      {notice && <div className="notice warn small" role="status">{notice}</div>}
     </div>
   );
 }

@@ -13,6 +13,7 @@ export {
   ChevronDown,
   ChevronUp,
   ClipboardCheck,
+  Eraser,
   GraduationCap,
   Highlighter,
   LogOut,

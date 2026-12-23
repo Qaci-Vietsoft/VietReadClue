@@ -43,8 +43,12 @@ pub(super) struct AnswerIn {
     question_id: Uuid,
     choice: Option<i32>,
     text: Option<String>,
+    /// Cách gửi cũ: số câu tô cả câu. Vẫn nhận, gộp với các cụm bên dưới.
     #[serde(default)]
     evidence: Vec<usize>,
+    /// Cụm tô theo cụm từ (design D5). Máy chủ quy từng cụm về câu trước khi kiểm căn cứ.
+    #[serde(default)]
+    highlights: Vec<SpanAnchor>,
 }
 
 #[derive(Deserialize)]
@@ -63,6 +67,11 @@ pub(super) struct GradedAnswer {
     /// Lời nhận xét và gợi mở (không chứa đáp án mẫu cho câu trả lời ngắn).
     feedback: Vec<String>,
     evidence_ok: Option<bool>,
+    /// Câu căn cứ máy chủ đã hiểu: hợp của `evidence` cũ và các câu quy từ cụm tô.
+    evidence: Vec<usize>,
+    /// Các cụm tô đã quy về câu (mỗi cụm trọn trong một câu, trích dẫn lấy lại từ văn bản).
+    /// Cụm có trích dẫn không có trong bài bị bỏ khỏi danh sách này.
+    highlights: Vec<SpanAnchor>,
     expected_evidence: Vec<usize>,
     explanation: Option<String>,
     /// Đáp án đúng của câu trắc nghiệm, chỉ trả về sau khi đã nộp.
@@ -75,6 +84,24 @@ pub(super) struct GradedAnswer {
 }
 
 const MAX_ANSWER_CHARS: usize = 2_000;
+/// Tối đa số cụm tô cho một câu hỏi và độ dài một trích dẫn (design D5).
+const MAX_HIGHLIGHTS: usize = 10;
+const MAX_QUOTE_CHARS: usize = 300;
+
+/// Kiểm giới hạn cụm tô, rồi quy cụm về câu. Trả về (câu căn cứ đã gộp, cụm đã chuẩn hoá).
+fn resolve_evidence(sentences: &[Sentence], a: &AnswerIn) -> Result<(Vec<usize>, Vec<SpanAnchor>), ApiError> {
+    if a.highlights.len() > MAX_HIGHLIGHTS {
+        return Err(ApiError::bad("Mỗi câu hỏi chỉ tô tối đa 10 cụm."));
+    }
+    if a.highlights.iter().any(|h| !(1..=MAX_QUOTE_CHARS).contains(&h.quote.chars().count())) {
+        return Err(ApiError::bad("Mỗi cụm tô dài từ 1 đến 300 ký tự."));
+    }
+    let spans: Vec<SpanAnchor> = a.highlights.iter().flat_map(|h| text::resolve_span(sentences, h)).collect();
+    let mut evidence: Vec<usize> = a.evidence.iter().copied().chain(spans.iter().map(|s| s.i)).collect();
+    evidence.sort_unstable();
+    evidence.dedup();
+    Ok((evidence, spans))
+}
 
 /// Thời hạn riêng cho một lời chấm bằng mô hình (design D5), ngắn hơn thời hạn chung của gateway
 /// để học sinh không phải chờ lâu.
@@ -102,8 +129,9 @@ pub(super) async fn grade(
         if a.text.as_ref().is_some_and(|t| t.chars().count() > MAX_ANSWER_CHARS) {
             return Err(ApiError::bad("Câu trả lời quá dài."));
         }
+        let (evidence, highlights) = resolve_evidence(&sentences, a)?;
         let expected = q.evidence_indices(&sentences);
-        let evidence_ok = grading::evidence_ok(&a.evidence, &expected);
+        let evidence_ok = grading::evidence_ok(&evidence, &expected);
         let mut r = GradedAnswer {
             question_id: q.id,
             kind: q.kind.clone(),
@@ -112,6 +140,8 @@ pub(super) async fn grade(
             correct: false,
             feedback: Vec::new(),
             evidence_ok,
+            evidence,
+            highlights,
             expected_evidence: expected,
             explanation: q.explanation.clone(),
             correct_index: None,
@@ -271,7 +301,8 @@ pub(super) async fn record_submission(
         .bind(&r.skill)
         .bind(a.choice)
         .bind(&a.text)
-        .bind(json!(a.evidence))
+        // Lưu câu căn cứ đã quy từ cụm. Lưu bản thân các cụm (cột `highlights`) thuộc T26-2.
+        .bind(json!(r.evidence))
         .bind(r.score)
         .bind(r.evidence_ok)
         .bind(r.feedback.join("\n"))

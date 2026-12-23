@@ -30,7 +30,7 @@ use sqlx::FromRow;
 use uuid::Uuid;
 
 use crate::grading::{self, ChamY, Fallback, ItemGrade, RubricPoint, PASS};
-use crate::text::{split_sentences, Anchor, Sentence};
+use crate::text::{self, split_sentences, Anchor, Sentence, SpanAnchor};
 use crate::{ApiError, AppState};
 
 type ApiResult<T> = Result<Json<T>, ApiError>;

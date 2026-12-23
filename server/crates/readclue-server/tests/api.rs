@@ -541,6 +541,132 @@ async fn the_can_chu_y_tren_lop_mau() {
     db.drop().await;
 }
 
+/// Gửi một câu trả lời ngắn cho câu "tấm lòng son" của bài Bánh trôi nước, kèm `highlights`.
+/// Trả về (mã trạng thái, kết quả của câu đó). Câu căn cứ của câu hỏi này là chỉ số 2 và 3.
+async fn grade_banh_troi(app: &App, highlights: Value, evidence: Value) -> (StatusCode, Value) {
+    let id = passage_id(app, "banh-troi-nuoc").await;
+    let (_, p) = app.call("GET", &format!("/api/passages/{id}"), None, &[]).await;
+    let q = p["questions"].as_array().unwrap().iter().find(|q| q["prompt"].as_str().unwrap().contains("tấm lòng son")).unwrap().clone();
+    let (status, r) = app
+        .call("POST", &format!("/api/passages/{id}/grade"), Some(json!({"answers": [
+            {"question_id": q["id"], "text": "Người phụ nữ thủy chung, son sắt dù số phận do người khác định đoạt.",
+             "evidence": evidence, "highlights": highlights}
+        ]})), &[])
+        .await;
+    (status, r["results"][0].clone())
+}
+
+// Ghi chú: số câu trong API đếm từ 0, nên "câu 4" của test case là chỉ số 3, "câu 2 và câu 3" là 1 và 2.
+
+#[tokio::test]
+async fn tc_062_1_to_cum_giua_cau_quy_ve_cau_4() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let (status, r) = grade_banh_troi(&app, json!([{"i": 3, "start": 14, "end": 26, "quote": "tấm lòng son"}]), json!([])).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(r["evidence"], json!([3]));
+    assert_eq!(r["highlights"], json!([{"i": 3, "start": 14, "end": 26, "quote": "tấm lòng son"}]));
+    assert_eq!(r["evidence_ok"], true, "tô một cụm trong câu căn cứ là đủ");
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn tc_062_2_cum_vat_hai_cau_quy_ve_cau_2_va_3() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    // Gọi thẳng API (hoặc trình duyệt chưa tách cụm) gửi nguyên một cụm vắt hai dòng thơ.
+    let (status, r) = grade_banh_troi(&app, json!([{"i": 1, "start": 20, "end": 39, "quote": "nước non.\nRắn nát"}]), json!([])).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(r["evidence"], json!([1, 2]));
+    assert_eq!(r["highlights"], json!([
+        {"i": 1, "start": 20, "end": 28, "quote": "nước non"},
+        {"i": 2, "start": 0, "end": 7, "quote": "Rắn nát"}
+    ]));
+    // Trình duyệt đã tách cụm theo ranh giới câu: cùng kết quả.
+    let (_, r) = grade_banh_troi(&app, json!([
+        {"i": 1, "start": 20, "end": 28, "quote": "nước non"},
+        {"i": 2, "start": 0, "end": 7, "quote": "Rắn nát"}
+    ]), json!([])).await;
+    assert_eq!(r["evidence"], json!([1, 2]));
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn tc_062_3_trich_dan_khong_dau_van_khop_cau_4() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    // Vị trí ghi sai câu (0), trích dẫn gõ không dấu: máy chủ tin trích dẫn.
+    let (status, r) = grade_banh_troi(&app, json!([{"i": 0, "start": 0, "end": 12, "quote": "tam long son"}]), json!([])).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(r["evidence"], json!([3]));
+    assert_eq!(r["highlights"][0]["quote"], "tấm lòng son");
+    assert_eq!(r["evidence_ok"], true);
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn tc_062_4_trich_dan_khong_co_trong_bai_bi_bo_qua() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let (status, r) = grade_banh_troi(&app, json!([{"i": 3, "start": 14, "end": 23, "quote": "lòng vàng"}]), json!([])).await;
+    assert_eq!(status, StatusCode::OK, "cụm lạ bị bỏ qua mà bài vẫn được chấm");
+    assert_eq!(r["evidence"], json!([]));
+    assert_eq!(r["highlights"], json!([]));
+    assert_eq!(r["evidence_ok"], Value::Null, "không tính là căn cứ");
+    assert!(r["score"].as_f64().unwrap() > 0.0);
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn cum_to_gop_voi_so_cau_cu_va_gioi_han_dau_vao() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    // Cách gửi cũ (số câu) vẫn dùng được và được gộp với cụm tô.
+    let (status, r) = grade_banh_troi(&app, json!([{"i": 3, "start": 14, "end": 26, "quote": "tấm lòng son"}]), json!([0])).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(r["evidence"], json!([0, 3]));
+
+    let eleven: Vec<Value> = (0..11).map(|_| json!({"i": 3, "start": 14, "end": 26, "quote": "tấm lòng son"})).collect();
+    let (status, _) = grade_banh_troi(&app, json!(eleven), json!([])).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "11 cụm phải bị từ chối");
+
+    let long = "a".repeat(301);
+    let (status, _) = grade_banh_troi(&app, json!([{"i": 3, "start": 0, "end": 1, "quote": long}]), json!([])).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "trích dẫn quá 300 ký tự phải bị từ chối");
+    let (status, _) = grade_banh_troi(&app, json!([{"i": 3, "start": 0, "end": 0, "quote": ""}]), json!([])).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "trích dẫn rỗng phải bị từ chối");
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn bai_giao_luu_cau_can_cu_da_quy_tu_cum() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let (_, class) = app.call("POST", "/api/classes", Some(json!({"name": "7A"})), &[]).await;
+    let key = class["teacher_key"].as_str().unwrap().to_string();
+    let code = class["code"].as_str().unwrap().to_string();
+    let teacher = [("x-teacher-key", key.as_str())];
+    let (_, joined) = app.call("POST", "/api/join", Some(json!({"code": code, "nickname": "Sẻ", "parent_consent": true})), &[]).await;
+    let token = joined["member_token"].as_str().unwrap().to_string();
+    let pid = passage_id(&app, "banh-troi-nuoc").await;
+    let (_, a) = app.call("POST", "/api/teacher/assignments", Some(json!({"passage_id": pid})), &teacher).await;
+    let (_, p) = app.call("GET", &format!("/api/passages/{pid}"), None, &[]).await;
+    let q = &p["questions"][0];
+    let (status, _) = app
+        .call("POST", &format!("/api/passages/{pid}/grade"), Some(json!({"assignment_id": a["id"], "answers": [
+            {"question_id": q["id"], "choice": 3, "highlights": [{"i": 0, "start": 0, "end": 7, "quote": "than em"}]}
+        ]})), &[("x-member-token", token.as_str())])
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    let (_, book) = app.call("GET", "/api/teacher/gradebook", None, &teacher).await;
+    let sid = book["submissions"][0]["id"].as_str().unwrap();
+    let (_, detail) = app.call("GET", &format!("/api/teacher/submissions/{sid}"), None, &teacher).await;
+    // Cột `evidence` sẵn có lưu số câu đã quy từ cụm (lưu bản thân cụm là việc của T26-2).
+    assert_eq!(detail["answers"][0]["evidence"], json!([0]));
+    assert_eq!(detail["answers"][0]["evidence_ok"], true);
+    db.drop().await;
+}
+
 // ---------- Bổ sung cho add-baseline-specs ----------
 
 const REVIEWER_KEY: &str = "khoa-duyet-chi-dung-trong-test";

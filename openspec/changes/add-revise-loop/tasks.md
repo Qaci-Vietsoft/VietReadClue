@@ -17,9 +17,9 @@ Bắt đầu sau khi T23 (`add-rubric-item-grading`) đã merge: cần `cham_y`,
 
 ## 3. Tô theo cụm từ
 
-- [ ] 3.1 Thêm `SpanAnchor` và `resolve_span` trong `text.rs` (design D5); kiểm bằng test đơn vị: trích dẫn "ao thu lanh leo" quy về câu 0 của "Áo thu lạnh lẽo."; vị trí ghi câu 3 nhưng trích dẫn ở câu 4 thì về câu 4; trích dẫn không có thì `None`
-- [ ] 3.2 Nhận `answers[].highlights` ở `grade` và `revise`, giới hạn 10 cụm và 300 ký tự, gộp với `evidence` cũ trước khi gọi `evidence_ok`; kiểm bằng test API: tô một cụm trong câu căn cứ cho `evidence_ok = true`; 11 cụm thì 400; cụm có trích dẫn lạ bị bỏ qua mà bài vẫn được chấm
-- [ ] 3.3 Web `PassageView.tsx`: hiển thị `<mark>` theo cụm, nút nổi "Tô căn cứ" khi chọn chữ, tách cụm theo câu, bấm cụm để bỏ, Enter/phím cách tô cả câu; đổi vị trí UTF-16 sang code point; kiểm bằng test thành phần (`npm test`) cho tách cụm vắt hai câu và chuỗi NFD, và thử bàn phím bằng tay
+- [x] 3.1 Thêm `SpanAnchor` và `resolve_span` trong `text.rs` (design D5); kiểm bằng test đơn vị: trích dẫn "ao thu lanh leo" quy về câu 0 của "Áo thu lạnh lẽo."; vị trí ghi câu 3 nhưng trích dẫn ở câu 4 thì về câu 4; trích dẫn không có thì `None` (T26-3: `resolve_span` trả danh sách cụm, rỗng thay cho `None`, để quy được cụm vắt nhiều câu)
+- [x] 3.2 Nhận `answers[].highlights` ở `grade` và `revise`, giới hạn 10 cụm và 300 ký tự, gộp với `evidence` cũ trước khi gọi `evidence_ok`; kiểm bằng test API: tô một cụm trong câu căn cứ cho `evidence_ok = true`; 11 cụm thì 400; cụm có trích dẫn lạ bị bỏ qua mà bài vẫn được chấm (T26-3 làm ở `grade`; `revise` chưa có, task 2.3 dùng lại `resolve_evidence`)
+- [x] 3.3 Web `PassageView.tsx`: hiển thị `<mark>` theo cụm, nút nổi "Tô căn cứ" khi chọn chữ, tách cụm theo câu, bấm cụm để bỏ, Enter/phím cách tô cả câu; đổi vị trí UTF-16 sang code point; kiểm bằng test thành phần (`npm test`) cho tách cụm vắt hai câu và chuỗi NFD, và thử bàn phím bằng tay
 
 ## 4. Gợi ý ba bậc
 
