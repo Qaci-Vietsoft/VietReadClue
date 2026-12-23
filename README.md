@@ -20,6 +20,10 @@ web/                    React + Vite (PWA cài được như app)
 content/seed/           Ngữ liệu mẫu: 9 văn bản, 45 câu hỏi (JSON)
 ```
 
+## Bản chạy thử trên mạng
+
+https://readclue-qaci.pages.dev (cách triển khai: `deploy/README.md`).
+
 ## Chạy ở máy cá nhân
 
 Cần: Rust, Docker. Node không bắt buộc (có thể build web bằng Docker như dưới).
@@ -86,7 +90,7 @@ ra bản có nút đăng nhập Google. Chạy máy chủ với `READCLUE_FIREBA
 
 Việc làm một lần trên Firebase Console (Authentication):
 1. Bấm **Get started**, vào **Sign-in method**, bật **Google**.
-2. Ở **Settings > Authorized domains**, thêm tên miền chạy ReadClue (`localhost` có sẵn; `127.0.0.1` phải thêm tay).
+2. Ở **Settings > Authorized domains**, thêm `readclue-qaci.pages.dev` và tên miền khác nếu có (`localhost` có sẵn; `127.0.0.1` phải thêm tay).
 
 ## Dữ liệu và quyền riêng tư
 
