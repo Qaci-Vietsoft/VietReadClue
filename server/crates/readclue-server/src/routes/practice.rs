@@ -78,6 +78,8 @@ pub(super) struct GradedAnswer {
     correct_index: Option<i32>,
     /// Giữ cho web cũ; với câu trả lời ngắn luôn bằng `cham_y.cach_cham`.
     graded_by: &'static str,
+    /// Chỉ trắc nghiệm: giải thích của phương án học sinh đã chọn khi chọn sai (design D9).
+    choice_explanation: Option<String>,
     /// Kết quả theo từng ý (design D1), chỉ có ở câu trả lời ngắn. Không chứa nội dung ý, từ
     /// khoá hay trọng số.
     cham_y: Option<ChamY>,
@@ -146,6 +148,7 @@ pub(super) async fn grade(
             explanation: q.explanation.clone(),
             correct_index: None,
             graded_by: "rule",
+            choice_explanation: None,
             cham_y: None,
         };
         if q.kind == "mcq" {
@@ -153,6 +156,7 @@ pub(super) async fn grade(
             r.score = if r.correct { 1.0 } else { 0.0 };
             r.correct_index = q.answer_index;
             if !r.correct {
+                r.choice_explanation = q.choice_explanation(a.choice);
                 r.feedback.push("Chưa đúng. Đọc lại câu được tô vàng trong văn bản rồi thử nghĩ vì sao đáp án đúng lại hợp hơn.".into());
             }
         } else {

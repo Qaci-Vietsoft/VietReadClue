@@ -4,7 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { Passage } from "../api";
+import type { GradeResult, GradedAnswer, Passage } from "../api";
 import { ProgressProvider } from "../store";
 import { Practice } from "./Practice";
 
@@ -28,9 +28,25 @@ const BAI: Passage = {
   ],
 };
 
+/** Kết quả chấm giả theo mẫu `cham_y` (design D1); `du_phong` đổi theo từng test. */
+let duPhong: "het_tran_ngay" | null = null;
+function gradeResult(): GradeResult {
+  const base = { evidence_ok: null, evidence: [], highlights: [], expected_evidence: [], explanation: null, graded_by: "rule" as const };
+  const mcq: GradedAnswer = {
+    ...base, question_id: "q1", kind: "mcq", skill: "nhan_biet", score: 0, correct: false, correct_index: 0,
+    feedback: ["Chưa đúng."], choice_explanation: "Bài không nhắc tới bà.", cham_y: null,
+  };
+  const short: GradedAnswer = {
+    ...base, question_id: "q2", kind: "short", skill: "thong_hieu", score: 0, correct: false, correct_index: null,
+    feedback: ["Em chưa viết câu trả lời.", "Chiếc áo do ai đan?"], choice_explanation: null,
+    cham_y: { y: [{ i: 0, goi_y: "Chiếc áo do ai đan?", dat: false, trich: "" }], diem: 0, nhan_xet: "Em chưa viết câu trả lời.", goi_y: "Chiếc áo do ai đan?", cach_cham: "rule", du_phong: duPhong },
+  };
+  return { score: 0, results: [mcq, short] };
+}
+
 vi.mock("../api", async (orig) => {
   const mod = await orig<typeof import("../api")>();
-  return { ...mod, api: { ...mod.api, passage: vi.fn(async () => BAI) } };
+  return { ...mod, api: { ...mod.api, passage: vi.fn(async () => BAI), grade: vi.fn(async () => gradeResult()) } };
 });
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -140,5 +156,49 @@ describe("màn đọc: đọc trước rồi mới hiện câu hỏi (TC-064)", 
 
     await act(async () => head.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true })));
     expect(head.getAttribute("aria-expanded")).toBe("true");
+  });
+});
+
+describe("màn kết quả: báo chấm theo từ khoá (task 6.3, TC-015-3)", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    window.scrollTo = () => {};
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    root = createRoot(host);
+    setNarrow(false);
+  });
+  afterEach(() => {
+    act(() => root.unmount());
+    host.remove();
+    duPhong = null;
+  });
+
+  async function submitBai() {
+    await openPassage();
+    await finishReading();
+    await act(async () => button("Bà")!.click());
+    await act(async () => button("Nộp bài")!.click());
+    await act(async () => {});
+  }
+
+  it("het_tran_ngay_thi_dau_ket_qua_co_nhan_cham_theo_tu_khoa", async () => {
+    duPhong = "het_tran_ngay";
+    await submitBai();
+    const summary = host.querySelector(".card[aria-live]")!;
+    expect(summary.textContent).toContain("Kết quả");
+    expect(summary.querySelector('[role="status"]')?.textContent).toContain("Chấm theo từ khoá.");
+    expect(summary.textContent).toContain("AI chấm đang tạm nghỉ");
+    // Câu trả lời ngắn có thông báo riêng; câu trắc nghiệm hiện giải thích phương án đã chọn.
+    expect(host.textContent).toContain("AI chấm đang tạm nghỉ, câu này được chấm theo từ khoá.");
+    expect(host.querySelector(".choice-why")?.textContent).toContain("Bài không nhắc tới bà.");
+    expect(host.querySelector(".item.missing")?.textContent).toBe("Chiếc áo do ai đan?");
+  });
+
+  it("khong_du_phong_thi_khong_co_thong_bao", async () => {
+    await submitBai();
+    expect(host.textContent).toContain("Kết quả");
+    expect(host.textContent).not.toContain("AI chấm đang tạm nghỉ");
+    expect(host.textContent).not.toContain("Chấm theo từ khoá");
   });
 });

@@ -1,6 +1,7 @@
-import type { GradedAnswer, Question } from "../api";
+import type { ChamY, GradedAnswer, Question } from "../api";
 import type { Span } from "../highlight";
 import { SkillChip } from "./common";
+import { CircleCheck, CircleDashed, Icon } from "./icons";
 
 export interface Draft {
   choice?: number;
@@ -23,6 +24,9 @@ interface Props {
 
 const KEYS = ["A", "B", "C", "D", "E", "F"];
 
+/** Thông báo khi AI chấm đang bật mà câu này phải chấm theo từ khoá (`cham_y.du_phong`). */
+export const FALLBACK_NOTICE = "AI chấm đang tạm nghỉ, câu này được chấm theo từ khoá.";
+
 export function QuestionCard({ index, question: q, draft, active, result, onActivate, onChange }: Props) {
   const done = !!result;
   return (
@@ -37,6 +41,7 @@ export function QuestionCard({ index, question: q, draft, active, result, onActi
         <SkillChip skill={q.skill} />
         <span className="chip">{q.kind === "mcq" ? "Trắc nghiệm" : "Trả lời ngắn"}</span>
         {result && <ResultChip r={result} />}
+        {result?.cham_y?.du_phong && <span className="chip warn">Chấm theo từ khoá</span>}
       </div>
       <div className="prompt">{q.prompt}</div>
 
@@ -44,19 +49,28 @@ export function QuestionCard({ index, question: q, draft, active, result, onActi
         <div className="choices" role="radiogroup" aria-label={`Lựa chọn câu ${index + 1}`}>
           {q.choices.map((c, i) => {
             const mark = done ? (i === result.correct_index ? "right" : i === draft.choice ? "wrong" : "") : "";
+            const why = mark === "wrong" ? result?.choice_explanation : null;
+            const whyId = `why-${q.id}`;
             return (
-              <button
-                type="button"
-                key={i}
-                className={`choice ${mark}`}
-                role="radio"
-                aria-checked={draft.choice === i}
-                disabled={done}
-                onClick={() => onChange({ ...draft, choice: i })}
-              >
-                <span className="key">{KEYS[i]}</span>
-                <span>{c}</span>
-              </button>
+              <div key={i} className="choice-wrap">
+                <button
+                  type="button"
+                  className={`choice ${mark}`}
+                  role="radio"
+                  aria-checked={draft.choice === i}
+                  aria-describedby={why ? whyId : undefined}
+                  disabled={done}
+                  onClick={() => onChange({ ...draft, choice: i })}
+                >
+                  <span className="key">{KEYS[i]}</span>
+                  <span>{c}</span>
+                </button>
+                {why && (
+                  <p className="choice-why" id={whyId}>
+                    <b>Vì sao chưa đúng:</b> {why}
+                  </p>
+                )}
+              </div>
             );
           })}
         </div>
@@ -86,9 +100,14 @@ export function QuestionCard({ index, question: q, draft, active, result, onActi
 
       {result && (
         <div className={`feedback ${result.score >= 0.9 ? "good" : result.score >= 0.6 ? "part" : "bad"}`} aria-live="polite">
-          <ul>
-            {result.feedback.map((f, i) => <li key={i}>{f}</li>)}
-          </ul>
+          {result.cham_y?.du_phong && <p className="notice warn small fallback" role="status">{FALLBACK_NOTICE}</p>}
+          {result.cham_y ? (
+            <ItemsResult cy={result.cham_y} feedback={result.feedback} />
+          ) : (
+            <ul>
+              {result.feedback.map((f, i) => <li key={i}>{f}</li>)}
+            </ul>
+          )}
           {result.explanation && (result.kind === "mcq" || result.score >= 0.6) && (
             <p className="small" style={{ marginTop: "0.5rem", marginBottom: 0 }}><b>Giải thích:</b> {result.explanation}</p>
           )}
@@ -104,4 +123,58 @@ function ResultChip({ r }: { r: GradedAnswer }) {
   if (r.score >= 0.9) return <span className="chip good">Đạt</span>;
   if (r.score >= 0.6) return <span className="chip warn">Đạt một phần</span>;
   return <span className="chip bad">Cần sửa</span>;
+}
+
+/**
+ * Kết quả câu trả lời ngắn theo từng ý (FR-015): ý "đã nêu" kèm cụm từ em viết, ý "còn thiếu"
+ * chỉ có câu gợi ý. Không bao giờ hiện nội dung ý hay từ khoá (máy chủ cũng không gửi).
+ */
+function ItemsResult({ cy, feedback }: { cy: ChamY; feedback: string[] }) {
+  const got = cy.y.filter((it) => it.dat);
+  const missing = cy.y.filter((it) => !it.dat);
+  const hints = new Set(cy.y.map((it) => it.goi_y));
+  // Gợi ý chung của mô hình (đường từ khoá đã ghép từ gợi ý từng ý nên không nhắc lại).
+  const overall = cy.cach_cham === "model" && cy.goi_y && !hints.has(cy.goi_y) ? cy.goi_y : null;
+  // Các dòng góp ý còn lại (căn cứ, …): bỏ dòng đã hiện ở trên.
+  const rest = feedback.filter((f) => f !== cy.nhan_xet && f !== cy.goi_y && !hints.has(f));
+  return (
+    <div className="items-result">
+      {cy.nhan_xet && <p className="items-note">{cy.nhan_xet}</p>}
+      {got.length > 0 && (
+        <div>
+          <h4 className="items-head">Đã nêu · {got.length}/{cy.y.length} ý</h4>
+          <ul className="items">
+            {got.map((it) => (
+              <li key={it.i} className="item got">
+                <Icon as={CircleCheck} size={18} className="item-icon" />
+                <span>
+                  {it.goi_y}
+                  {it.trich && <span className="item-quote">Em viết: «{it.trich}»</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {missing.length > 0 && (
+        <div>
+          <h4 className="items-head">Còn thiếu · {missing.length} ý</h4>
+          <ul className="items">
+            {missing.map((it) => (
+              <li key={it.i} className="item missing">
+                <Icon as={CircleDashed} size={18} className="item-icon" />
+                <span>{it.goi_y}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {(overall || rest.length > 0) && (
+        <ul>
+          {overall && <li>{overall}</li>}
+          {rest.map((f, i) => <li key={i}>{f}</li>)}
+        </ul>
+      )}
+    </div>
+  );
 }

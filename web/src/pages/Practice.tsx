@@ -130,7 +130,9 @@ export function Practice() {
 
   return (
     <div className="stack">
-      {result && <ResultSummary score={result.score} change={change} inClass={!!member} />}
+      {result && (
+        <ResultSummary score={result.score} change={change} inClass={!!member} fallback={result.results.some((r) => r.cham_y?.du_phong)} />
+      )}
       <div className={`practice${phase === "doc" ? " reading" : ""}${narrow ? " narrow" : ""}`}>
         <article className="card reader" aria-label="Văn bản">
           <div className="meta">
@@ -195,7 +197,7 @@ export function Practice() {
   );
 }
 
-function ResultSummary({ score, change, inClass }: { score: number; change: LevelChange; inClass: boolean }) {
+function ResultSummary({ score, change, inClass, fallback }: { score: number; change: LevelChange; inClass: boolean; fallback: boolean }) {
   return (
     <div className="card stack" aria-live="polite">
       <div className="row">
@@ -204,6 +206,11 @@ function ResultSummary({ score, change, inClass }: { score: number; change: Leve
         {inClass && <span className="chip good">Đã gửi cho giáo viên</span>}
       </div>
       <div className="scorebar" aria-hidden><span style={{ width: pct(score) }} /></div>
+      {fallback && (
+        <div className="notice warn" role="status">
+          <b>Chấm theo từ khoá.</b> AI chấm đang tạm nghỉ, các câu trả lời ngắn lần này được chấm theo từ khoá.
+        </div>
+      )}
       {change && change.to > change.from && <div className="notice">Lên mức {change.to}! Bài tiếp theo sẽ khó hơn một chút.</div>}
       {change && change.to < change.from && (
         <div className="notice warn">

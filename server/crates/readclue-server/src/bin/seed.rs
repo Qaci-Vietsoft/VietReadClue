@@ -140,8 +140,7 @@ async fn export_all(pool: &PgPool, passages: &[(PathBuf, SeedPassage)], to: &Pat
             None => println!("{:<28} bỏ qua: kho chưa có văn bản này", p.slug),
             Some(e) if e.approved == 0 => println!("{:<28} bỏ qua: chưa có câu đã duyệt ({} nháp, {} bị loại)", p.slug, e.drafts, e.rejected),
             Some(e) => {
-                println!("{:<28} {} câu đã duyệt (bỏ {} nháp, {} bị loại){}", p.slug, e.approved, e.drafts, e.rejected,
-                    if e.explanations_lost > 0 { format!("; {} câu trắc nghiệm mất giải thích phương án vì người duyệt đã đổi lựa chọn (kho chưa lưu cột này)", e.explanations_lost) } else { String::new() });
+                println!("{:<28} {} câu đã duyệt (bỏ {} nháp, {} bị loại)", p.slug, e.approved, e.drafts, e.rejected);
                 ready.push((to.join(name), e.passage));
             }
         }

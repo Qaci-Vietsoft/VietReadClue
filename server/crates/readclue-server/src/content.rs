@@ -63,8 +63,8 @@ pub struct SeedQuestion {
     pub choices: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub answer_index: Option<i32>,
-    /// Giải thích từng phương án, cùng độ dài `choices`, `null` ở vị trí đáp án (định dạng T23 D9).
-    /// Kho chưa có cột này (migration `0002` của T23), nên hiện chỉ giữ trong tệp.
+    /// Giải thích từng phương án, cùng độ dài `choices`, `null` ở vị trí đáp án (T23 design D9).
+    /// Có thì mỗi phương án sai cần một giải thích; ghi vào cột `questions.choice_explanations`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub choice_explanations: Option<Vec<Option<String>>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -98,6 +98,35 @@ fn is_false(b: &bool) -> bool {
 /// Chữ cái của phương án thứ `i` (A, B, C, D…).
 pub fn letter(i: usize) -> char {
     (b'A' + i as u8) as char
+}
+
+/// Kiểm giải thích từng phương án của một câu trắc nghiệm (design D9): cùng độ dài `choices`,
+/// mỗi phương án sai có giải thích khác rỗng, và không giải thích nào chứa trọn dãy âm tiết (bỏ
+/// dấu) của phương án đúng. Phần tử ở vị trí đáp án bị bỏ qua. Lỗi nêu chữ cái phương án, không
+/// kèm tên tệp, để nạp tệp (`check`) và người duyệt lưu (`/api/review`) dùng chung.
+pub fn check_choice_explanations(choices: &[String], answer: usize, ex: &[Option<String>]) -> Result<(), String> {
+    if ex.len() != choices.len() {
+        return Err(format!("giải thích phương án có {} phần tử, lựa chọn có {}", ex.len(), choices.len()));
+    }
+    let Some(correct) = choices.get(answer) else {
+        return Err("đáp án ngoài khoảng".into());
+    };
+    for (j, e) in ex.iter().enumerate().filter(|(j, _)| *j != answer) {
+        match e.as_deref().map(str::trim) {
+            None | Some("") => return Err(format!("thiếu giải thích phương án {}", letter(j))),
+            Some(e) if leaks_answer(e, correct) => return Err(format!("giải thích phương án {} chứa nguyên văn đáp án", letter(j))),
+            Some(_) => {}
+        }
+    }
+    Ok(())
+}
+
+/// Bản lưu vào kho: vị trí đáp án để `null` (giải thích của đáp án đúng nằm ở `explanation`).
+pub fn stored_choice_explanations(answer: usize, ex: &[Option<String>]) -> Vec<Option<String>> {
+    ex.iter()
+        .enumerate()
+        .map(|(j, e)| if j == answer { None } else { e.as_deref().map(str::trim).map(String::from) })
+        .collect()
 }
 
 /// Kiểm một văn bản mẫu và neo căn cứ. Lỗi nêu rõ tệp nào, câu hỏi nào.
@@ -138,15 +167,7 @@ pub fn check(p: &SeedPassage) -> Result<Vec<Vec<Anchor>>> {
                         bail!("{} câu {}: đáp án ngoài khoảng", p.slug, n + 1);
                     }
                     if let Some(ex) = &q.choice_explanations {
-                        if ex.len() != choices.len() {
-                            bail!("{} câu {}: giải thích phương án có {} phần tử, lựa chọn có {}", p.slug, n + 1, ex.len(), choices.len());
-                        }
-                        let correct = &choices[idx as usize];
-                        for (j, e) in ex.iter().enumerate() {
-                            if j != idx as usize && e.as_deref().is_some_and(|e| leaks_answer(e, correct)) {
-                                bail!("{} câu {}: giải thích phương án {} chứa nguyên văn đáp án", p.slug, n + 1, letter(j));
-                            }
-                        }
+                        check_choice_explanations(choices, idx as usize, ex).map_err(|e| anyhow!("{} câu {}: {e}", p.slug, n + 1))?;
                     }
                 }
                 "short" => {
@@ -209,10 +230,11 @@ pub async fn upsert(pool: &PgPool, p: &SeedPassage, approve: bool) -> Result<Uui
         // Sửa trên /duyet đặt `reviewed_at = now()` và nhãn người duyệt, nên tệp nháp cũ (không có
         // `review`) không bao giờ ghi đè được bản đã sửa.
         sqlx::query(
-            "INSERT INTO questions (id, passage_id, position, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin, reviewed_by, reviewed_at)
-             VALUES (coalesce($1, gen_random_uuid()),$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+            "INSERT INTO questions (id, passage_id, position, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin, reviewed_by, reviewed_at, choice_explanations)
+             VALUES (coalesce($1, gen_random_uuid()),$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
              ON CONFLICT (id) DO UPDATE SET position=EXCLUDED.position, kind=EXCLUDED.kind, skill=EXCLUDED.skill,
                prompt=EXCLUDED.prompt, choices=EXCLUDED.choices, answer_index=EXCLUDED.answer_index, rubric=EXCLUDED.rubric,
+               choice_explanations=EXCLUDED.choice_explanations,
                evidence=EXCLUDED.evidence, explanation=EXCLUDED.explanation, status=EXCLUDED.status, origin=EXCLUDED.origin,
                reviewed_by=EXCLUDED.reviewed_by, reviewed_at=EXCLUDED.reviewed_at
              WHERE questions.reviewed_at IS NULL OR questions.reviewed_by = 'demo-seed'
@@ -233,6 +255,10 @@ pub async fn upsert(pool: &PgPool, p: &SeedPassage, approve: bool) -> Result<Uui
         .bind(q.origin())
         .bind(by)
         .bind(at)
+        .bind(match (&q.choice_explanations, q.answer_index) {
+            (Some(ex), Some(a)) if q.kind == "mcq" => Some(json!(stored_choice_explanations(a as usize, ex))),
+            _ => None,
+        })
         .execute(&mut *tx)
         .await
         .with_context(|| format!("ghi câu hỏi {} của {}", n + 1, p.slug))?;
@@ -406,6 +432,9 @@ mod tests {
         assert!(with(json!({"origin": "teacher"})).contains("nguồn soạn"));
         assert!(with(json!({"choice_explanations": [null, "a"]})).contains("phần tử"));
         assert!(with(json!({"choice_explanations": [null, "Phải là mua thu mới đúng", "c", "d"]})).contains("phương án B"));
+        // TC-014-3: thiếu giải thích một phương án sai thì báo đúng chữ cái phương án.
+        assert!(with(json!({"choice_explanations": [null, "b", null, "d"]})).contains("thiếu giải thích phương án C"));
+        assert!(with(json!({"choice_explanations": [null, "b", "  ", "d"]})).contains("thiếu giải thích phương án C"));
         assert!(with(json!({"review": {"by": "demo-seed", "at": "2026-12-20T08:00:00Z"}})).contains("người duyệt thật"));
         let mut dup = base.clone();
         let id = json!("0b7f0c2e-8a1d-4c55-9d6e-2a6f3c1b9e10");
@@ -414,5 +443,48 @@ mod tests {
         dup["questions"].as_array_mut().unwrap().push(q);
         let err = check(&serde_json::from_value::<SeedPassage>(dup).unwrap()).unwrap_err().to_string();
         assert!(err.contains("bị trùng"), "{err}");
+    }
+
+    fn banh_troi() -> SeedPassage {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../content/seed/banh-troi-nuoc.json");
+        serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
+    }
+
+    #[test]
+    fn tc_014_1_seed_co_giai_thich_cho_ba_phuong_an_sai() {
+        let p = banh_troi();
+        let ex = p.questions[0].choice_explanations.as_ref().expect("câu 1 Bánh trôi nước có giải thích phương án");
+        assert_eq!(p.questions[0].answer_index, Some(3));
+        assert_eq!(ex.iter().filter(|e| e.is_some()).count(), 3);
+        assert!(ex[2].as_deref().unwrap().starts_with("Lục bát"));
+        check(&p).unwrap();
+    }
+
+    #[test]
+    fn tc_014_2_giai_thich_chep_dap_an_dung_bi_bao_dung_cau() {
+        let mut p = banh_troi();
+        p.questions[0].choice_explanations.as_mut().unwrap()[2] = Some("Đáp án đúng là Thất ngôn tứ tuyệt".into());
+        let e = err(&p);
+        assert!(e.contains("banh-troi-nuoc câu 1") && e.contains("phương án C chứa nguyên văn đáp án"), "{e}");
+        // Gõ không dấu vẫn bị bắt.
+        p.questions[0].choice_explanations.as_mut().unwrap()[2] = Some("Phai la that ngon tu tuyet".into());
+        assert!(err(&p).contains("phương án C"));
+    }
+
+    #[test]
+    fn tc_014_3_thieu_giai_thich_bao_dung_cau_dung_phuong_an() {
+        let mut p = banh_troi();
+        p.questions[1].choice_explanations.as_mut().unwrap()[3] = None;
+        let e = err(&p);
+        assert!(e.contains("banh-troi-nuoc câu 2: thiếu giải thích phương án D"), "{e}");
+    }
+
+    #[test]
+    fn giai_thich_o_vi_tri_dap_an_duoc_bo_qua_va_luu_null() {
+        let choices: Vec<String> = ["Mùa thu", "Mùa hạ"].map(String::from).to_vec();
+        let ex = vec![Some("Mùa thu là đáp án".into()), Some(" Bài không nói tới nắng. ".into())];
+        check_choice_explanations(&choices, 0, &ex).unwrap();
+        assert_eq!(stored_choice_explanations(0, &ex), vec![None, Some("Bài không nói tới nắng.".into())]);
+        assert!(check_choice_explanations(&choices, 0, &ex[..1]).unwrap_err().contains("1 phần tử"));
     }
 }

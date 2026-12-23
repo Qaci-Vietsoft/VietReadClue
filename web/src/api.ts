@@ -68,6 +68,8 @@ export interface GradedAnswer {
   explanation: string | null;
   correct_index: number | null;
   graded_by: "rule" | "model";
+  /** Chỉ trắc nghiệm: giải thích của phương án đã chọn khi chọn sai (design D9). */
+  choice_explanation?: string | null;
   /** Kết quả theo từng ý (chỉ câu trả lời ngắn), hình dạng ở design D1 của add-rubric-item-grading. */
   cham_y?: ChamY | null;
 }
@@ -80,13 +82,16 @@ export interface ItemResult {
   trich: string;
 }
 
+/** Lý do phải chấm theo từ khoá dù AI chấm đang bật. `null` khi chấm đúng đường đã định. */
+export type Fallback = "het_tran_ngay" | "qua_nhanh" | "ban" | "loi_mo_hinh";
+
 export interface ChamY {
   y: ItemResult[];
   diem: number;
   nhan_xet: string;
   goi_y: string;
   cach_cham: "rule" | "model";
-  du_phong: null | "het_tran_ngay" | "qua_nhanh" | "ban" | "loi_mo_hinh";
+  du_phong: Fallback | null;
 }
 
 export interface GradeResult {
@@ -320,6 +325,8 @@ export interface ReviewQuestion {
   prompt: string;
   choices: string[] | null;
   answer_index: number | null;
+  /** Giải thích từng phương án, `null` ở vị trí đáp án (design D9). */
+  choice_explanations: (string | null)[] | null;
   rubric: RubricPoint[] | null;
   evidence: number[];
   explanation: string | null;
@@ -332,6 +339,8 @@ export interface ReviewPatch {
   prompt: string;
   choices: string[];
   answer_index: number;
+  /** `null` thì xoá giải thích từng phương án. */
+  choice_explanations: (string | null)[] | null;
   rubric: RubricPoint[];
   evidence: number[];
   explanation: string;
