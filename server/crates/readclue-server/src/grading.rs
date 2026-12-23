@@ -192,8 +192,9 @@ impl ItemGrade {
 
 /// Tổng trọng số ý đạt chia tổng trọng số.
 fn weighted(rubric: &[RubricPoint], items: &[ItemVerdict]) -> f32 {
-    let total: f32 = rubric.iter().map(|p| p.trong_so).sum();
-    let got: f32 = items.iter().filter(|v| v.dat).filter_map(|v| rubric.get(v.i)).map(|p| p.trong_so).sum();
+    // Cộng từ 0.0 thay vì `sum()`: tổng rỗng của `f32` là -0.0, sẽ hiện thành `"diem": -0.0`.
+    let total: f32 = rubric.iter().map(|p| p.trong_so).fold(0.0, |a, w| a + w);
+    let got: f32 = items.iter().filter(|v| v.dat).filter_map(|v| rubric.get(v.i)).map(|p| p.trong_so).fold(0.0, |a, w| a + w);
     if total > 0.0 {
         got / total
     } else {
@@ -327,11 +328,18 @@ pub fn merge_model(answer: &str, rubric: &[RubricPoint], reply: &str) -> Option<
     Some(ItemGrade { diem: weighted(rubric, &items), items, nhan_xet, goi_y, cach_cham: GradedBy::Model, du_phong: None })
 }
 
-/// Góp ý có chứa trọn dãy âm tiết của nội dung ý hay của một từ khoá thuộc ý còn thiếu không.
+/// Số âm tiết liền nhau lấy từ nội dung một ý còn thiếu đủ để coi góp ý là lộ ý ("bị người
+/// khác" trong "Trong hoàn cảnh bị người khác định đoạt"). Ý ngắn hơn thì phải chứa trọn ý.
+const LEAK_RUN: usize = 3;
+
+/// Góp ý có lộ ý còn thiếu không: chứa trọn dãy âm tiết của một từ khoá thuộc ý đó, hoặc
+/// [`LEAK_RUN`] âm tiết liền nhau của nội dung ý (so bỏ dấu, nên mô hình viết không dấu cũng bị bắt).
 fn leaks_missing(text: &str, missing: &[&RubricPoint]) -> bool {
     let words = syllables(text);
     missing.iter().any(|p| {
-        contains_seq(&words, &syllables(&p.y)) || p.tu_khoa.iter().any(|k| contains_seq(&words, &syllables(k)))
+        let y = syllables(&p.y);
+        let run = y.len().clamp(1, LEAK_RUN);
+        y.windows(run).any(|w| contains_seq(&words, w)) || p.tu_khoa.iter().any(|k| contains_seq(&words, &syllables(k)))
     })
 }
 
@@ -454,6 +462,8 @@ mod tests {
     #[test]
     fn cham_tu_khoa_cau_trong_va_du_y() {
         let g = rule_items("   ", &rubric());
+        assert!(g.diem == 0.0 && g.diem.is_sign_positive(), "không đạt ý nào là 0, không phải -0");
+        assert_eq!(serde_json::to_value(g.for_student(&rubric())).unwrap()["diem"].to_string(), "0.0");
         assert!(g.items.iter().all(|v| !v.dat && v.trich.is_empty()));
         assert_eq!(g.nhan_xet, "Em chưa viết câu trả lời.");
         let g = rule_items("Mùa thu yên tĩnh", &rubric());
@@ -547,6 +557,37 @@ mod tests {
         let g = merge_model("Người mẹ hy sinh tất cả", &r, reply).unwrap();
         assert_eq!(g.goi_y, "Câu cuối nói về tình cảm nào?", "gợi ý lộ từ khoá của ý thiếu bị thay");
         assert_eq!(g.nhan_xet, "Em đã thấy mẹ hy sinh.", "nhắc từ khoá của ý đã đạt vẫn giữ");
+    }
+
+    // TC-012-1: nhận xét của mô hình nói thẳng ý còn thiếu thì học sinh chỉ thấy gợi ý soạn sẵn.
+    #[test]
+    fn tc_012_1_nhan_xet_lo_y_thieu_bi_thay() {
+        let r = banh_troi();
+        let reply = r#"{"y": [{"dat": true, "trich": "thủy chung"}, {"dat": false, "trich": ""}],
+                        "nhan_xet": "Em cần nói thêm số phận bị người khác định đoạt", "goi_y": "Em thử đọc lại câu thơ thứ ba."}"#;
+        let g = merge_model(BAI_B, &r, reply).unwrap();
+        assert_eq!(g.nhan_xet, r[1].goi_y, "thay bằng gợi ý soạn sẵn của ý 2");
+        assert_eq!(g.goi_y, "Em thử đọc lại câu thơ thứ ba.");
+        for text in [&g.nhan_xet, &g.goi_y] {
+            assert!(!text.contains("người khác") && !text.contains("số phận bị"), "lộ ý: {text}");
+        }
+    }
+
+    #[test]
+    fn loc_ba_am_tiet_lien_cua_noi_dung_y_thieu() {
+        let mut r = banh_troi();
+        r.iter_mut().for_each(|p| p.tu_khoa.clear());
+        let reply = |goi_y: &str| format!(r#"{{"y": [{{"dat": true, "trich": "thủy chung"}}, {{"dat": false, "trich": ""}}], "nhan_xet": "", "goi_y": "{goi_y}"}}"#);
+        // Không từ khoá nào, nhưng chép "bị người khác" (bỏ dấu cũng bắt) của nội dung ý 2.
+        for leak in ["Người phụ nữ bị người khác làm gì?", "Nguoi phu nu bi nguoi khac lam gi?"] {
+            assert_eq!(merge_model(BAI_B, &r, &reply(leak)).unwrap().goi_y, r[1].goi_y, "{leak}");
+        }
+        // Hai âm tiết rời ("người", "khác") hay một từ chung chung thì giữ lời mô hình.
+        let ok = "Em đọc lại câu thơ thứ ba: ai nặn chiếc bánh?";
+        assert_eq!(merge_model(BAI_B, &r, &reply(ok)).unwrap().goi_y, ok);
+        // Nội dung ý đã đạt được nhắc lại vẫn giữ.
+        let g = merge_model(BAI_A, &r, r#"{"y": [{"dat": true, "trich": "thủy chung"}, {"dat": true, "trich": "số phận do người khác định đoạt"}], "nhan_xet": "Em thấy người phụ nữ bị người khác định đoạt.", "goi_y": ""}"#).unwrap();
+        assert_eq!(g.nhan_xet, "Em thấy người phụ nữ bị người khác định đoạt.");
     }
 
     #[test]

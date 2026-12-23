@@ -222,8 +222,16 @@ pub(super) struct ExamSubmitIn {
 /// Nộp đề: chấm từng câu bằng hàm chấm của T23, quy đổi theo thang của mẫu (`exam::score`).
 /// Không ghi gì lên máy chủ (tự luyện). Lần đầu không trả giải thích, đáp án hay căn cứ đúng; đề
 /// thật kèm `huong_dan` có nhãn (điểm đã khoá ngay khi nộp).
-pub(super) async fn submit_exam(State(state): State<AppState>, Path(id): Path<Uuid>, Json(input): Json<ExamSubmitIn>) -> ApiResult<Value> {
+pub(super) async fn submit_exam(
+    State(state): State<AppState>,
+    Path(id): Path<Uuid>,
+    connect: Option<axum::extract::ConnectInfo<std::net::SocketAddr>>,
+    headers: HeaderMap,
+    Json(input): Json<ExamSubmitIn>,
+) -> ApiResult<Value> {
     let e = playable_exam(&state, id).await?;
+    // Chưa ghi bài làm đề qua lớp: mọi lần nộp tính trần lượt gọi mô hình theo người gửi tự luyện.
+    let sender = request_sender(&state, &headers, false, connect.map(|c| c.0));
     let (passages, questions) = exam_content(&state, id).await?;
     let rows: Vec<QuestionRow> = questions.iter().map(|(_, q)| q.clone()).collect();
     match_answers(&rows, &input.answers)?;
@@ -236,7 +244,7 @@ pub(super) async fn submit_exam(State(state): State<AppState>, Path(id): Path<Uu
         let Some((_, p)) = passages.iter().find(|(so, _)| *so == part.van_ban) else { continue };
         let (ty_le, evidence_ok, cham_y, feedback) = match input.answers.iter().find(|a| a.question_id == q.id) {
             Some(a) => {
-                let r = grade_answer(&state, p, &p.sentences(), q, a).await?;
+                let r = grade_answer(&state, &sender, p, &p.sentences(), q, a).await?;
                 (r.score, r.evidence_ok, r.cham_y, r.feedback)
             }
             None => (0.0, None, None, Vec::new()),
