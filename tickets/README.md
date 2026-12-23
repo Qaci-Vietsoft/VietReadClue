@@ -162,10 +162,10 @@ Hướng mới: ngữ liệu đề Ngữ văn ngoài SGK từ 2025, nên gom đ�
 
 | Ticket | Việc | Phụ thuộc | Ai làm | Trạng thái |
 |---|---|---|---|---|
-| [T38-1](T38-kho-de-that-co-nguon.md) | Danh mục 2025–2026, bảng dạng câu hỏi, chuẩn hoá toàn văn | — | Agent | Đang làm (danh mục xong) |
-| [T38-2](T38-kho-de-that-co-nguon.md) | Lược đồ, nạp đề thật, cổng quyền sử dụng, API kho đề | T31, T23 | Agent | Chưa làm |
-| [T38-3](T38-kho-de-that-co-nguon.md) | Web: kho đề, làm đề thật, nhãn đáp án | T38-2 | Agent | Chưa làm |
-| [T38-4](T38-kho-de-that-co-nguon.md) | Web: luyện theo dạng, dạng hay mất điểm | T38-2 | Agent | Chưa làm |
+| [T38-1](T38-kho-de-that-co-nguon.md) | Danh mục 2025–2026, bảng dạng câu hỏi, chuẩn hoá toàn văn | — | Agent | Xong (101 đề JSON, 510 câu; mức/dạng chờ GV xác nhận) |
+| [T38-2](T38-kho-de-that-co-nguon.md) | Lược đồ, nạp đề thật, cổng quyền sử dụng, API kho đề | T31, T23 | Agent | Xong · PR #23 |
+| [T38-3](T38-kho-de-that-co-nguon.md) | Web: kho đề, làm đề thật, nhãn đáp án | T38-2 | Agent | Xong · PR #22 |
+| [T38-4](T38-kho-de-that-co-nguon.md) | Web: luyện theo dạng, dạng hay mất điểm | T38-2 | Agent | Xong · PR #22 |
 | [T38-5](T38-kho-de-that-co-nguon.md) | Xác nhận quyền sử dụng ngữ liệu, duyệt dạng và barem | T38-1 | Người | Chưa làm |
 
 Bắt đầu một ticket bằng `/openspec-apply-change <tên change>` và chỉ làm các nhóm task ghi ở ticket đó.
