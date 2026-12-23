@@ -55,6 +55,9 @@ export function ExamBank() {
   };
 
   const de = bank.data?.de ?? [];
+  // Đề làm được lên trên, đề chỉ có thẻ thông tin xuống dưới; trong mỗi nhóm giữ thứ tự máy chủ trả.
+  const ready = de.filter(isDoable);
+  const waiting = de.filter((e) => !isDoable(e));
   return (
     <div className="stack">
       <div className="row bank-head">
@@ -90,7 +93,7 @@ export function ExamBank() {
 
       <div className="row bank-count">
         <span role="status" aria-live="polite" className="muted small">
-          {bank.loading && !bank.data ? "Đang tải kho đề…" : `${de.length} đề`}
+          {bank.loading && !bank.data ? "Đang tải kho đề…" : `${de.length} đề · ${ready.length} làm được`}
         </span>
         <span className="spacer" />
         {filtering && <button type="button" className="btn sm ghost" onClick={clear}>Xoá lọc</button>}
@@ -101,9 +104,27 @@ export function ExamBank() {
       {bank.data && de.length === 0 && (
         <p className="muted">Không có đề nào khớp bộ lọc. Em thử bỏ bớt điều kiện nhé.</p>
       )}
-      <div className="grid bank-grid">
-        {de.map((e) => <BankCard key={e.ma} exam={e} />)}
-      </div>
+      {ready.length > 0 && (
+        <section className="stack bank-group" aria-labelledby="kho-lam-duoc">
+          <h2 id="kho-lam-duoc" className="bank-group-title">Làm được ngay <span className="chip good">{ready.length}</span></h2>
+          <div className="grid bank-grid">
+            {ready.map((e) => <BankCard key={e.ma} exam={e} />)}
+          </div>
+        </section>
+      )}
+      {waiting.length > 0 && (
+        <section className="stack bank-group" aria-labelledby="kho-cho-duyet">
+          <h2 id="kho-cho-duyet" className="bank-group-title">
+            Chưa làm được <span className="chip">{waiting.length}</span>
+          </h2>
+          <p className="muted small" style={{ margin: 0 }}>
+            Đề đang chờ giáo viên duyệt hướng dẫn chấm hoặc chưa xác nhận quyền dùng văn bản. Em vẫn xem được đề gốc.
+          </p>
+          <div className="grid bank-grid">
+            {waiting.map((e) => <BankCard key={e.ma} exam={e} />)}
+          </div>
+        </section>
+      )}
 
       {!filtering && <MockExams hide={new Set(de.map((e) => e.exam_id).filter((x): x is string => !!x))} />}
     </div>
@@ -154,9 +175,11 @@ function Filters({ filters, query, onChange }: { filters: ExamBankFilters | null
 }
 
 /** Thẻ một đề thật: nguồn, tác phẩm, tác giả, nhãn đáp án, link đề gốc; làm được thì có nút làm. */
+const isDoable = (e: BankExam) => e.co_the_lam && !!e.exam_id;
+
 export function BankCard({ exam: e }: { exam: BankExam }) {
   const { progress } = useProgress();
-  const doable = e.co_the_lam && !!e.exam_id;
+  const doable = isDoable(e);
   const last = lastBankExam(progress, e.ma);
   const authors = [...new Set(e.van_ban.map((v) => v.tac_gia).filter(Boolean))];
   return (

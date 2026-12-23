@@ -86,6 +86,21 @@ describe("trang Kho đề", () => {
     expect(host.textContent).toContain("Đề giả Hà Nội (40 phút)");
   });
 
+  it("de_lam_duoc_xep_tren_de_chua_lam_duoc_xep_duoi", async () => {
+    await open();
+    const groups = [...host.querySelectorAll<HTMLElement>(".bank-group")];
+    expect(groups.map((g) => g.querySelector("h2")!.textContent)).toEqual([
+      expect.stringMatching(/^Làm được ngay/),
+      expect.stringMatching(/^Chưa làm được/),
+    ]);
+    const [ready, waiting] = groups.map((g) => [...g.querySelectorAll<HTMLElement>(".bank-card")]);
+    expect(ready.length).toBeGreaterThan(0);
+    expect(waiting.length).toBeGreaterThan(0);
+    expect(ready.every((c) => !c.classList.contains("info-only"))).toBe(true);
+    expect(waiting.every((c) => c.classList.contains("info-only"))).toBe(true);
+    expect(host.querySelector(".bank-count")!.textContent).toContain(`${ready.length} làm được`);
+  });
+
   it("de_chua_lam_duoc_chi_co_the_thong_tin_va_ly_do", async () => {
     await open();
     const hn = card("Hà Nội 2026");
@@ -124,7 +139,7 @@ describe("trang Kho đề", () => {
       expect([...c.querySelectorAll(".chip")].some((x) => x.textContent === "Thơ")).toBe(true);
     }
     const official = cards().filter((c) => c.querySelector(".bank-source")!.textContent!.startsWith("Đề chính thức"));
-    expect(official.map((c) => c.querySelector(".bank-source")!.textContent!.split(" · Sở")[0])).toEqual([
+    expect(official.map((c) => c.querySelector(".bank-source")!.textContent!.split(" · Sở")[0]).sort((x, y) => x.localeCompare(y, "vi"))).toEqual([
       "Đề chính thức · Vào 10 · Hà Nội 2026",
       "Đề chính thức · Vào 10 · Huế 2026",
       "Đề chính thức · Vào 10 · Tỉnh mẫu A 2026",

@@ -732,6 +732,8 @@ body.rc-resizing * { user-select: none !important; }
 .bank-search-icon { position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--vn-muted); pointer-events: none; }
 .bank-selects { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 .bank-count { min-height: 36px; }
+.bank-group + .bank-group { margin-top: 1.25rem; }
+.bank-group-title { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 1.15rem; }
 .bank-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: stretch; }
 .bank-card { display: flex; flex-direction: column; gap: 0.6rem; }
 .bank-card h3 { margin: 0; overflow-wrap: anywhere; }
