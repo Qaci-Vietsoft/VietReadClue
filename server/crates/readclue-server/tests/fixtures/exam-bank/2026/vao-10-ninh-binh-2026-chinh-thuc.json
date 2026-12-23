@@ -1,0 +1,164 @@
+{
+  "ma": "vao-10-ninh-binh-2026-chinh-thuc",
+  "ky_thi": "vao_10",
+  "loai": "chinh_thuc",
+  "nam": 2026,
+  "dia_phuong": "Ninh Bình",
+  "don_vi": "Sở GD&ĐT Ninh Bình",
+  "khoi": 9,
+  "nguon_url": "https://example.invalid/de-gia/vao-10-ninh-binh-2026-chinh-thuc",
+  "doi_chieu_url": "https://example.invalid/doi-chieu/vao-10-ninh-binh-2026-chinh-thuc",
+  "dap_an": {
+    "loai": "chinh_thuc",
+    "url": "https://example.invalid/hdc-gia",
+    "ghi_chu": "Hướng dẫn chấm của Sở (giả)"
+  },
+  "mau": "ninh-binh-2026",
+  "ghi_chu": "DỮ LIỆU GIẢ cho test: văn bản và câu hỏi do nhóm ReadClue tự viết, không phải đề thật.",
+  "van_ban": [
+    {
+      "so": 1,
+      "ten": "Mùa gặt trên đồng",
+      "tac_gia": "Nhóm ReadClue",
+      "xuat_xu": "(Văn bản giả do nhóm ReadClue tự viết cho test)",
+      "the_loai": "tho",
+      "chu_de": [
+        "lao động",
+        "gia đình"
+      ],
+      "quyen": "original",
+      "xac_nhan_quyen": {
+        "nguoi": "Nhóm ReadClue",
+        "ngay": "2026-12-23"
+      },
+      "noi_dung": "Lúa chín vàng như nắng\nGió đưa hương khắp đồng\nBố cười như mùa hạ\nMẹ vui như dòng sông\n\nLiềm reo trong tay bố\nGánh nặng trên vai mẹ\nHạt vàng về sân nhỏ\nNghe ấm cả tiếng ve"
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "diem": 0.5,
+      "muc": "nhan_biet",
+      "dang": "phuong_thuc_bieu_dat",
+      "de_bai": "Xác định phương thức biểu đạt chính của văn bản.",
+      "huong_dan_cham": [
+        {
+          "y": "Biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Văn bản chủ yếu bày tỏ điều gì?"
+        }
+      ]
+    },
+    {
+      "so": 2,
+      "diem": 0.5,
+      "muc": "nhan_biet",
+      "dang": "chi_tiet_hinh_anh",
+      "de_bai": "Tìm hình ảnh người bố trong văn bản.",
+      "huong_dan_cham": [
+        {
+          "y": "Bố cười",
+          "tu_khoa": [
+            "cười"
+          ],
+          "goi_y": "Khổ đầu tả bố thế nào?"
+        },
+        {
+          "y": "Liềm reo trong tay bố",
+          "tu_khoa": [
+            "liềm"
+          ],
+          "goi_y": "Bố cầm gì khi gặt?"
+        }
+      ],
+      "can_cu": [
+        "Bố cười như mùa hạ",
+        "Liềm reo trong tay bố"
+      ]
+    },
+    {
+      "so": 3,
+      "diem": 1,
+      "muc": "thong_hieu",
+      "dang": "bien_phap_tu_tu",
+      "de_bai": "Chỉ ra và nêu tác dụng của phép so sánh trong hai dòng thơ \"Bố cười như mùa hạ / Mẹ vui như dòng sông\".",
+      "huong_dan_cham": [
+        {
+          "y": "Chỉ ra phép so sánh",
+          "tu_khoa": [
+            "so sánh",
+            "như"
+          ],
+          "goi_y": "Từ nào nối hai sự vật?"
+        },
+        {
+          "y": "Niềm vui rạng rỡ của bố mẹ",
+          "tu_khoa": [
+            "niềm vui",
+            "vui"
+          ],
+          "goi_y": "Bố mẹ đang cảm thấy thế nào?"
+        }
+      ],
+      "can_cu": [
+        "Bố cười như mùa hạ"
+      ]
+    },
+    {
+      "so": 4,
+      "diem": 1,
+      "muc": "thong_hieu",
+      "dang": "bien_phap_tu_tu",
+      "de_bai": "Nêu tác dụng của biện pháp nhân hoá trong dòng thơ \"Liềm reo trong tay bố\".",
+      "huong_dan_cham": [
+        {
+          "y": "Chỉ ra phép nhân hoá",
+          "tu_khoa": [
+            "nhân hoá",
+            "nhân hóa",
+            "reo"
+          ],
+          "goi_y": "Chiếc liềm được tả bằng từ của ai?"
+        },
+        {
+          "y": "Không khí lao động vui tươi",
+          "tu_khoa": [
+            "vui tươi",
+            "lao động"
+          ],
+          "goi_y": "Buổi gặt diễn ra ra sao?"
+        }
+      ],
+      "can_cu": [
+        "Liềm reo trong tay bố"
+      ]
+    },
+    {
+      "so": 5,
+      "diem": 1,
+      "muc": "van_dung",
+      "dang": "thong_diep_bai_hoc",
+      "de_bai": "Em rút ra thông điệp gì từ văn bản?",
+      "huong_dan_cham": [
+        {
+          "y": "Trân trọng lao động",
+          "tu_khoa": [
+            "trân trọng",
+            "quý trọng"
+          ],
+          "goi_y": "Hạt lúa có được từ đâu?"
+        },
+        {
+          "y": "Biết ơn cha mẹ",
+          "tu_khoa": [
+            "biết ơn"
+          ],
+          "goi_y": "Em nghĩ gì về công sức của bố mẹ?"
+        }
+      ]
+    }
+  ],
+  "phan_viet": "Phần Viết (giả): viết đoạn văn khoảng 200 chữ."
+}
