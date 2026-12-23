@@ -97,7 +97,7 @@ async fn main() -> anyhow::Result<()> {
     for f in &files {
         let raw: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(f)?).with_context(|| format!("đọc {}", f.display()))?;
         if raw.get("ma").is_some() {
-            bank.push((f.clone(), serde_json::from_value(raw).with_context(|| format!("đọc tệp đề {}", f.display()))?));
+            bank.push((f.clone(), BankFile::parse(&raw.to_string()).with_context(|| format!("đọc tệp đề {}", f.display()))?));
             continue;
         }
         if raw.get("mau").is_some() {

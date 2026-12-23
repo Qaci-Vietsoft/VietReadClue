@@ -168,8 +168,11 @@ export function BankCard({ exam: e }: { exam: BankExam }) {
       </div>
       <div className="row bank-chips">
         {[...new Set(e.van_ban.map((v) => v.the_loai))].map((g) => <span key={g} className="chip">{genreName[g] ?? g}</span>)}
-        <span className="chip">{e.so_cau} câu · {formatPoints(e.tong_diem)} điểm</span>
-        <AnswerChip loai={e.dap_an_loai} nguon={e.dap_an_nguon} />
+        <span className="chip">{e.so_cau} câu · {e.tong_diem > 0 ? `${formatPoints(e.tong_diem)} điểm` : "chưa rõ điểm"}</span>
+        {/* Barem AI chỉ mang nhãn "GV đã duyệt" khi đề đã mở; trước đó đề chưa có hướng dẫn chấm. */}
+        {e.dap_an_loai === "ai_soan_da_duyet" && !doable
+          ? <span className="chip">Chưa có hướng dẫn chấm</span>
+          : <AnswerChip loai={e.dap_an_loai} nguon={e.dap_an_nguon} />}
         {last && <span className="chip good">Đã làm {formatPoints(last.diem)}/{formatPoints(last.tong)}</span>}
       </div>
       {!doable && <p className="bank-reason small">{e.ly_do ?? "Đề này chưa làm được trên ReadClue."}</p>}

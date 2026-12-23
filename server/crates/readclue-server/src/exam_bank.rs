@@ -242,9 +242,15 @@ pub struct BankFile {
     pub cau: Vec<BankQuestion>,
 }
 
+fn null_as_empty<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::Error> {
+    Ok(Option::<String>::deserialize(d)?.unwrap_or_default())
+}
+
 #[derive(Debug, Clone, Deserialize)]
 pub struct BankAnswer {
-    /// `chinh_thuc` | `tham_khao` | `ai_soan_da_duyet`.
+    /// `chinh_thuc` | `tham_khao` | `ai_soan_da_duyet`. Tệp ghi `null` (chưa có đáp án) thì
+    /// [`BankFile::parse`] bỏ cả khối `dap_an`: câu chờ barem AI soạn và giáo viên duyệt.
+    #[serde(default, deserialize_with = "null_as_empty")]
     pub loai: String,
     #[serde(default)]
     pub url: Option<String>,
@@ -411,7 +417,11 @@ impl BankCheck {
 
 impl BankFile {
     pub fn parse(json: &str) -> Result<Self> {
-        serde_json::from_str(json).context("đọc tệp đề")
+        let mut f: Self = serde_json::from_str(json).context("đọc tệp đề")?;
+        if f.dap_an.as_ref().is_some_and(|d| d.loai.trim().is_empty()) {
+            f.dap_an = None;
+        }
+        Ok(f)
     }
 
     /// Tệp ghi đề chưa tìm thấy toàn văn: không nạp.

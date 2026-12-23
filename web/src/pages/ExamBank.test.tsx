@@ -97,6 +97,20 @@ describe("trang Kho đề", () => {
     expect([...hn.querySelectorAll("a")].some((x) => x.textContent?.includes("Xem đề gốc"))).toBe(true);
   });
 
+  it("de_chua_co_huong_dan_cham_khong_mang_nhan_gv_da_duyet_va_thieu_diem_ghi_chua_ro", async () => {
+    list.mockImplementation(async (q) => {
+      const r = await fakeExamBank(q);
+      const hn = r.de.find((d) => d.dia_phuong.includes("Hà Nội"))!;
+      return { ...r, de: [{ ...hn, ma: "khong-dap-an", dia_phuong: "Đắk Lắk", dap_an_loai: "ai_soan_da_duyet", dap_an_nguon: null, tong_diem: 0, co_the_lam: false, exam_id: null }] };
+    });
+    await open();
+    const c = card("Đắk Lắk");
+    expect(c.textContent).toContain("Chưa có hướng dẫn chấm");
+    expect(c.textContent).not.toContain("đã duyệt");
+    expect(c.textContent).toContain("chưa rõ điểm");
+    expect(c.textContent).not.toContain("0 điểm");
+  });
+
   it("loc_tho_2026_tu_link_chia_se", async () => {
     // Scenario "Lọc thơ năm 2026".
     await open("/de-thi?nam=2026&the_loai=tho");
