@@ -221,11 +221,22 @@ function ExamDoing(props: DoingProps) {
   };
 
   return (
-    <div className="stack">
+    <div className="stack exam-page">
+      {/* Thanh dính trên đầu: đồng hồ và lời nhắc luôn trong tầm mắt dù em cuộn tới đâu. */}
       <div className="exam-bar card">
         <div className="exam-bar-title">
           <strong>{exam.ten}</strong>
           <span className="muted small">Đã làm {answered}/{exam.cau.length}</span>
+        </div>
+        {/* Vùng thông báo luôn có trong trang để trình đọc màn hình đọc ngay khi nhắc xuất hiện. */}
+        <div role="status" aria-live="polite" className="exam-live">
+          {warn && (
+            <div className="notice warn exam-warn">
+              <Icon as={ClockAlert} size={18} />
+              <span><b>Còn 5 phút.</b> Em đọc lại các câu và nộp bài nhé.</span>
+            </div>
+          )}
+          {timeUp && <div className="notice warn exam-warn">Hết giờ. {submitting ? "Đang nộp bài của em…" : "Bài sẽ được nộp với những câu em đã viết."}</div>}
         </div>
         <div
           className={`exam-clock${left <= 300 ? " low" : ""}`}
@@ -235,17 +246,6 @@ function ExamDoing(props: DoingProps) {
           <Icon as={Timer} size={18} />
           <span aria-hidden="true">{formatClock(left)}</span>
         </div>
-      </div>
-
-      {/* Vùng thông báo luôn có trong trang để trình đọc màn hình đọc ngay khi nhắc xuất hiện. */}
-      <div role="status" aria-live="polite" className="exam-live">
-        {warn && (
-          <div className="notice warn exam-warn">
-            <Icon as={ClockAlert} size={18} />
-            <span><b>Còn 5 phút.</b> Em đọc lại các câu và nộp bài nhé.</span>
-          </div>
-        )}
-        {timeUp && <div className="notice warn">Hết giờ. {submitting ? "Đang nộp bài của em…" : "Bài sẽ được nộp với những câu em đã viết."}</div>}
       </div>
 
       <div className="practice">
