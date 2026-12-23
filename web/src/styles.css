@@ -614,3 +614,39 @@ td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
   /* iOS phóng to trang khi ô nhập chữ nhỏ hơn 16px: giữ ô nhập ở 16px. */
   input, textarea, select { font-size: 16px; }
 }
+
+/* ---------- Màn luyện và màn làm đề: cỡ chữ chỉnh được, trải hết bề ngang ----------
+ * `--rc-scale` do nút Cỡ chữ đặt trên phần tử gốc của trang (components/TextSize.tsx). Chỉ văn bản
+ * và câu hỏi đổi cỡ; thanh công cụ, tiêu đề và nút điều hướng giữ nguyên. */
+.practice .text { font-size: calc(1.08rem * var(--rc-scale, 1)); }
+.practice .question { font-size: calc(1rem * var(--rc-scale, 1)); }
+.practice .question .small,
+.practice .question .choice-why { font-size: 0.875em; }
+.practice .question .chip { font-size: 0.8em; }
+.practice .question .choice .key { min-width: 1.2em; }
+.practice.reading { max-width: min(100%, calc(760px * var(--rc-scale, 1))); }
+
+.practice-tools { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+.text-size { display: inline-flex; align-items: center; gap: 0.25rem; }
+.text-size .btn { min-width: 2.5rem; padding-left: 0.5rem; padding-right: 0.5rem; }
+.text-size-value { font-variant-numeric: tabular-nums; min-width: 3.4rem; color: var(--vn-text); }
+.exam-bar .text-size { margin-left: auto; }
+
+@media (min-width: 761px) {
+  /* Bỏ khung giữa 1120px: dùng hết bề ngang như phòng thi trên máy tính. */
+  main:has(.practice-page),
+  main:has(.exam-page) { max-width: none; padding: 1rem 1.5rem 1.5rem; }
+}
+@media (min-width: 1061px) {
+  /* Hai cột cao đúng một màn hình, mỗi cột tự cuộn: đọc bên trái, làm câu hỏi bên phải. */
+  .practice-page { display: flex; flex-direction: column; height: calc(100dvh - 2.5rem); }
+  .practice-page > .practice:not(.reading) { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .practice-page > .practice:not(.reading) > .reader { position: static; max-height: none; height: 100%; overflow-y: auto; }
+  .practice-page > .practice:not(.reading) > .qpanel { height: 100%; overflow-y: auto; padding: 0 0.35rem 0.25rem 0; align-content: start; }
+  .practice-page > .practice.reading { overflow-y: auto; }
+}
+@media (max-width: 760px) {
+  .practice .text { font-size: calc(1.0667rem * var(--rc-scale, 1)); }
+  .practice-tools { margin-bottom: 0.5rem; }
+  .text-size-label { display: none; }
+}
