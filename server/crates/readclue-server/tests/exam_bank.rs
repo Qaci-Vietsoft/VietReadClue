@@ -292,6 +292,8 @@ fn toan_van_de_that_khong_nam_trong_repo() {
             }
         }
     }
+    // Dòng xuất xứ "(Tác giả, tác phẩm, NXB…, năm)" là thông tin nguồn công khai, danh mục cố ý ghi.
+    lines.retain(|l| !l.starts_with('('));
     lines.sort();
     lines.dedup();
     for f in &files {
