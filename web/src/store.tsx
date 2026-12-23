@@ -31,6 +31,8 @@ export function useProgress(): Ctx {
 const MEMBER = "readclue.member.v1";
 const TEACHER = "readclue.teacher.v1";
 const REVIEWER = "readclue.reviewer.v1";
+// Mã phiên giáo viên đăng nhập Google (máy chủ chỉ giữ băm, hạn 30 ngày).
+const TEACHER_SESSION = "readclue.teacher-session.v1";
 
 export interface MemberCard {
   token: string;
@@ -58,3 +60,4 @@ function write(key: string, value: unknown) {
 export const memberCard = { get: () => read<MemberCard>(MEMBER), set: (c: MemberCard | null) => write(MEMBER, c) };
 export const teacherKey = { get: () => read<string>(TEACHER), set: (k: string | null) => write(TEACHER, k) };
 export const reviewerKey = { get: () => read<string>(REVIEWER), set: (k: string | null) => write(REVIEWER, k) };
+export const teacherSession = { get: () => read<string>(TEACHER_SESSION), set: (t: string | null) => write(TEACHER_SESSION, t) };

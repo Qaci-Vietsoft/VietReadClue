@@ -4,19 +4,19 @@ Bắt đầu khi T23 (`add-rubric-item-grading`) và T25 (`add-content-pipeline`
 
 ## 1. Lược đồ và mẫu đề
 
-- [ ] 1.1 Viết `server/migrations/0005_mock_exam.sql` theo design mục 8. Kiểm: `cargo test --test api` chạy migrate trên Postgres trống không lỗi; test cũ xanh.
-- [ ] 1.2 Tạo `src/exam.rs`: kiểu `ExamTemplate` (đọc JSON mẫu), kiểm tổng điểm = tổng câu (tính bằng phần trăm điểm nguyên), mỗi câu trỏ văn bản có trong mẫu, mức/loại hợp lệ; `score(template, graded)` trả điểm từng câu, tổng, theo mức. Kiểm: `cargo test -p readclue-server exam::` có ca Hà Nội 0,5+0,5+1+1+1 = 4, ca khai tổng 4 mà cộng 3,5 bị từ chối, ca 2 văn bản 3+1, ca tổng 3 đạt một nửa = 1,5/3, ca 2/3 ý trên câu 1 điểm = 0,67, ca bảng theo mức NB 1/1, TH 1,5/2, VD 0/1.
-- [ ] 1.3 Tạo `content/exams/templates/ha-noi-2026.json` (nguồn ghi URL đề đã đối chiếu). Kiểm: `cargo run --bin seed -- ../content/exams --check` đọc được mẫu và in "Hà Nội · tuyển sinh 10 năm 2026 · 5 câu · /4".
+- [x] 1.1 Viết `server/migrations/0005_mock_exam.sql` theo design mục 8. Kiểm: `cargo test --test api` chạy migrate trên Postgres trống không lỗi; test cũ xanh.
+- [x] 1.2 Tạo `src/exam.rs`: kiểu `ExamTemplate` (đọc JSON mẫu), kiểm tổng điểm = tổng câu (tính bằng phần trăm điểm nguyên), mỗi câu trỏ văn bản có trong mẫu, mức/loại hợp lệ; `score(template, graded)` trả điểm từng câu, tổng, theo mức. Kiểm: `cargo test -p readclue-server exam::` có ca Hà Nội 0,5+0,5+1+1+1 = 4, ca khai tổng 4 mà cộng 3,5 bị từ chối, ca 2 văn bản 3+1, ca tổng 3 đạt một nửa = 1,5/3, ca 2/3 ý trên câu 1 điểm = 0,67, ca bảng theo mức NB 1/1, TH 1,5/2, VD 0/1.
+- [x] 1.3 Tạo `content/exams/templates/ha-noi-2026.json` (nguồn ghi URL đề đã đối chiếu). Kiểm: `cargo run --bin seed -- ../content/exams --check` đọc được mẫu và in "Hà Nội · tuyển sinh 10 năm 2026 · 5 câu · /4".
 
 ## 2. Nạp và soạn đề
 
-- [ ] 2.1 Mở rộng `content.rs`/`bin/seed.rs` nạp mẫu (`exam_templates`) và tệp đề (`exams`, `exam_passages`, câu có `exam_id`/`exam_part`) theo quy tắc nạp theo mã của T25; `--check` báo đề thiếu câu, thừa câu đã duyệt cùng vị trí, lệch mức/loại, văn bản thuộc hai đề. Kiểm: test đơn vị cho từng lỗi (có ca "lệch mức ở câu 5"); test API nạp một đề rồi đọc lại đúng 5 câu ở trạng thái nháp.
+- [x] 2.1 Mở rộng `content.rs`/`bin/seed.rs` nạp mẫu (`exam_templates`) và tệp đề (`exams`, `exam_passages`, câu có `exam_id`/`exam_part`) theo quy tắc nạp theo mã của T25; `--check` báo đề thiếu câu, thừa câu đã duyệt cùng vị trí, lệch mức/loại, văn bản thuộc hai đề. Kiểm: test đơn vị cho từng lỗi (có ca "lệch mức ở câu 5"); test API nạp một đề rồi đọc lại đúng 5 câu ở trạng thái nháp.
 - [ ] 2.2 `draft-content --exam <code>`: lời nhắc có khối cấu trúc đề, kiểm theo `cau` của mẫu, ghi `content/exams/<slug>.json`. Kiểm: test với `FakeProvider` sinh đúng 5 câu theo mẫu; ca thiếu câu vận dụng thì không ghi tệp và báo ô thiếu.
 - [ ] 2.3 (Agent soạn, Người duyệt) Soạn và duyệt 2 đề Hà Nội tương đương (văn bản riêng, cùng thể loại, chênh mức ≤ 1), xuất về `content/exams/`. Kiểm: `seed --check` báo 2 đề mở; giáo viên ghi xác nhận thời gian 40 phút và phân mức trong PR.
 
 ## 3. Tách đề khỏi bài luyện
 
-- [ ] 3.1 Lọc câu `exam_id IS NOT NULL` khỏi `approved_questions`, văn bản trong `exam_passages` khỏi `list_passages` và `placement_items`. Kiểm: test API: văn bản của đề không có trong `GET /api/passages` và `GET /api/placement/items`; `POST /api/passages/:id/grade` với mã câu đề trả 400.
+- [x] 3.1 Lọc câu `exam_id IS NOT NULL` khỏi `approved_questions`, văn bản trong `exam_passages` khỏi `list_passages` và `placement_items`. Kiểm: test API: văn bản của đề không có trong `GET /api/passages` và `GET /api/placement/items`; `POST /api/passages/:id/grade` với mã câu đề trả 400.
 
 ## 4. Làm đề, chấm theo thang, khoá điểm lần đầu (máy chủ)
 

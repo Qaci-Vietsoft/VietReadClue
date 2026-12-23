@@ -1,0 +1,42 @@
+{
+  "slug": "cho-que",
+  "title": "Phiên chợ quê (bài giả lập để kiểm công cụ đo)",
+  "author": "Nhóm ReadClue",
+  "source": "Bài viết riêng cho bộ đo mẫu trong test, không dùng cho học sinh",
+  "license": "original",
+  "license_note": "Nhóm ReadClue tự viết, chỉ dùng trong tests/fixtures.",
+  "genre": "truyen",
+  "grade": 6,
+  "body": "Sáng sớm, bà dắt Mai ra chợ quê bên bờ sông. Chợ họp dưới gốc đa cổ thụ, người bán ngồi thành hai dãy dài. Mai thích nhất hàng bánh đúc của cô Tư vì bánh còn nóng và thơm mùi lá chuối.\nTrên đường về, bà mua cho Mai một con diều giấy màu đỏ. Mai ôm con diều suốt quãng đường, hẹn chiều sẽ thả cùng các bạn ngoài đê.",
+  "questions": [
+    {
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Chợ quê trong văn bản họp ở đâu?",
+      "rubric": [
+        { "y": "Dưới gốc đa", "tu_khoa": ["gốc đa", "cây đa"], "goi_y": "Đọc lại câu thứ hai: chợ họp dưới cái gì?" },
+        { "y": "Bên bờ sông", "tu_khoa": ["bờ sông", "bên sông"], "goi_y": "Chợ nằm gần nơi nào?" }
+      ],
+      "evidence": ["Chợ họp dưới gốc đa cổ thụ"]
+    },
+    {
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Vì sao Mai thích hàng bánh đúc của cô Tư?",
+      "rubric": [
+        { "y": "Bánh còn nóng", "tu_khoa": ["còn nóng", "nóng hổi"], "goi_y": "Bánh lúc ấy thế nào?" },
+        { "y": "Thơm mùi lá chuối", "tu_khoa": ["lá chuối", "thơm"], "goi_y": "Bánh có mùi gì?" }
+      ],
+      "evidence": ["Mai thích nhất hàng bánh đúc của cô Tư"]
+    },
+    {
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Trên đường về, bà mua cho Mai món quà gì?",
+      "rubric": [
+        { "y": "Con diều giấy màu đỏ", "tu_khoa": ["diều", "con diều"], "goi_y": "Đó là đồ chơi gì?" }
+      ],
+      "evidence": ["bà mua cho Mai một con diều giấy màu đỏ"]
+    }
+  ]
+}
