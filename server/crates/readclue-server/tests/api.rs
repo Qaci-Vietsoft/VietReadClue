@@ -7,6 +7,10 @@
 use axum::body::Body;
 use axum::http::{Request, StatusCode};
 use http_body_util::BodyExt;
+use std::sync::{Arc, Once};
+use std::time::Duration;
+
+use llm_gateway::{DeterministicFakeProvider, Gateway};
 use readclue_server::content::{upsert, SeedPassage};
 use readclue_server::{router, AppState};
 use serde_json::{json, Value};
@@ -58,6 +62,12 @@ struct App(axum::Router);
 impl App {
     fn new(pool: PgPool) -> Self {
         Self(router(AppState::new(pool, None)))
+    }
+
+    /// Ứng dụng có mô hình giả tiền định (chấm luôn trả `diem` 0,5).
+    fn with_fake_model(pool: PgPool) -> Self {
+        let gateway = Gateway::new(Arc::new(DeterministicFakeProvider), Duration::from_secs(5));
+        Self(router(AppState::new(pool, Some(Arc::new(gateway)))))
     }
 
     async fn call(&self, method: &str, path: &str, body: Option<Value>, headers: &[(&str, &str)]) -> (StatusCode, Value) {
@@ -180,5 +190,217 @@ async fn khoa_lop_khong_sua_duoc_kho_cau_hoi() {
     let key = class["teacher_key"].as_str().unwrap();
     let (status, _) = app.call("GET", "/api/review/questions", None, &[("x-reviewer-key", key)]).await;
     assert!(status == StatusCode::FORBIDDEN || status == StatusCode::UNAUTHORIZED, "{status}");
+    db.drop().await;
+}
+
+// ---------- Bổ sung cho add-baseline-specs ----------
+
+const REVIEWER_KEY: &str = "khoa-duyet-chi-dung-trong-test";
+
+/// Bật quyền duyệt cho cả tiến trình test. Mọi test dùng cùng một giá trị nên đặt song song vẫn an toàn.
+fn reviewer() -> [(&'static str, &'static str); 1] {
+    static ONCE: Once = Once::new();
+    ONCE.call_once(|| std::env::set_var("READCLUE_REVIEWER_KEY", REVIEWER_KEY));
+    [("x-reviewer-key", REVIEWER_KEY)]
+}
+
+fn seed_file(slug: &str) -> SeedPassage {
+    let path = format!("{}/../../../content/seed/{slug}.json", env!("CARGO_MANIFEST_DIR"));
+    serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
+}
+
+fn assert_no_secret(v: &Value, where_: &str) {
+    let text = v.to_string();
+    for secret in ["answer_index", "rubric", "tu_khoa", "evidence"] {
+        assert!(!text.contains(secret), "{where_} lộ trường {secret}");
+    }
+}
+
+async fn count(pool: &PgPool, sql: &str) -> i64 {
+    sqlx::query_scalar(sql).fetch_one(pool).await.unwrap()
+}
+
+#[tokio::test]
+async fn nap_lai_thay_cau_seed_nhung_giu_cau_ai() {
+    let Some(db) = TestDb::new().await else { return };
+    let seed = seed_file("thu-dieu");
+    let pid: uuid::Uuid = sqlx::query_scalar("SELECT id FROM passages WHERE slug = 'thu-dieu'").fetch_one(&db.pool).await.unwrap();
+    sqlx::query(
+        "INSERT INTO questions (passage_id, position, kind, skill, prompt, choices, answer_index, evidence, status, origin)
+         VALUES ($1, 99, 'mcq', 'nhan_biet', 'Câu AI soạn', '[\"A\",\"B\"]', 0, '[]', 'draft', 'ai')",
+    )
+    .bind(pid)
+    .execute(&db.pool)
+    .await
+    .unwrap();
+
+    upsert(&db.pool, &seed, true).await.unwrap();
+
+    let n_seed = count(&db.pool, &format!("SELECT count(*) FROM questions WHERE passage_id = '{pid}' AND origin = 'seed'")).await;
+    let n_ai = count(&db.pool, &format!("SELECT count(*) FROM questions WHERE passage_id = '{pid}' AND origin = 'ai'")).await;
+    assert_eq!(n_seed, seed.questions.len() as i64, "câu seed được thay, không nhân đôi");
+    assert_eq!(n_ai, 1, "câu AI soạn phải được giữ");
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn duyet_cau_hoi_kiem_hop_le() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let key = reviewer();
+
+    let (status, list) = app.call("GET", "/api/review/questions?status=approved", None, &key).await;
+    assert_eq!(status, StatusCode::OK);
+    let list = list.as_array().unwrap().clone();
+    let mcq = list.iter().find(|q| q["kind"] == "mcq").unwrap();
+    let short = list.iter().find(|q| q["kind"] == "short").unwrap();
+    let mcq_id = mcq["id"].as_str().unwrap();
+    let short_id = short["id"].as_str().unwrap();
+
+    let (status, _) = app.call("PATCH", &format!("/api/review/questions/{mcq_id}"), Some(json!({"choices": ["Chỉ một"], "answer_index": 0})), &key).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "trắc nghiệm dưới 2 lựa chọn");
+
+    let (status, _) = app
+        .call("PATCH", &format!("/api/review/questions/{short_id}"), Some(json!({"rubric": [{"y": "Ý", "tu_khoa": [], "goi_y": "Gợi ý"}]})), &key)
+        .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "ý rubric không có từ khoá");
+
+    let (status, _) = app.call("PATCH", &format!("/api/review/questions/{mcq_id}"), Some(json!({"evidence": [999]})), &key).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "căn cứ ngoài văn bản");
+
+    // Chuyển về nháp thì biến mất khỏi bài luyện.
+    let pid = mcq["passage_id"].as_str().unwrap();
+    let (status, _) = app.call("PATCH", &format!("/api/review/questions/{mcq_id}"), Some(json!({"status": "draft"})), &key).await;
+    assert_eq!(status, StatusCode::OK);
+    let (_, p) = app.call("GET", &format!("/api/passages/{pid}"), None, &[]).await;
+    assert!(p["questions"].as_array().unwrap().iter().all(|q| q["id"] != mcq["id"]), "câu nháp vẫn hiện cho học sinh");
+
+    // Chưa có mô hình thì AI soạn nháp trả 503.
+    let (status, _) = app.call("POST", &format!("/api/review/passages/{pid}/draft-questions"), None, &key).await;
+    assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE);
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn luyen_tu_do_khong_luu_va_chan_bai_qua_dai() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let id = passage_id(&app, "thu-dieu").await;
+    let (_, p) = app.call("GET", &format!("/api/passages/{id}"), None, &[]).await;
+    let short = p["questions"].as_array().unwrap().iter().find(|q| q["kind"] == "short").unwrap().clone();
+
+    let (status, _) = app
+        .call("POST", &format!("/api/passages/{id}/grade"), Some(json!({"answers": [{"question_id": short["id"], "text": "Cảnh thu yên tĩnh"}]})), &[])
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(count(&db.pool, "SELECT count(*) FROM submissions").await, 0, "luyện tự do không được lưu bài");
+
+    let long = "a".repeat(2_001);
+    let (status, _) = app.call("POST", &format!("/api/passages/{id}/grade"), Some(json!({"answers": [{"question_id": short["id"], "text": long}]})), &[]).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn cham_bang_mo_hinh_gia() {
+    let Some(db) = TestDb::new().await else { return };
+    let plain = App::new(db.pool.clone());
+    let model = App::with_fake_model(db.pool.clone());
+    let id = passage_id(&plain, "thu-dieu").await;
+    let (_, p) = plain.call("GET", &format!("/api/passages/{id}"), None, &[]).await;
+    let short = p["questions"].as_array().unwrap().iter().find(|q| q["kind"] == "short").unwrap().clone();
+    let body = json!({"answers": [{"question_id": short["id"], "text": "Canh thu rat yen tinh, vang ve"}]});
+
+    let (_, by_rule) = plain.call("POST", &format!("/api/passages/{id}/grade"), Some(body.clone()), &[]).await;
+    let (status, by_model) = model.call("POST", &format!("/api/passages/{id}/grade"), Some(body), &[]).await;
+    assert_eq!(status, StatusCode::OK);
+    let r = &by_model["results"][0];
+    assert_eq!(r["graded_by"], "model");
+    assert!(r["score"].as_f64().unwrap() >= by_rule["results"][0]["score"].as_f64().unwrap(), "điểm mô hình không được thấp hơn điểm từ khoá");
+
+    // Câu trống không gọi mô hình.
+    let (_, blank) = model
+        .call("POST", &format!("/api/passages/{id}/grade"), Some(json!({"answers": [{"question_id": short["id"], "text": "   "}]})), &[])
+        .await;
+    assert_eq!(blank["results"][0]["graded_by"], "rule");
+    assert_eq!(blank["results"][0]["score"], 0.0);
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn de_xep_muc_khong_lo_dap_an() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let (status, items) = app.call("GET", "/api/placement/items", None, &[]).await;
+    assert_eq!(status, StatusCode::OK);
+    let items = items.as_array().unwrap();
+    assert!(!items.is_empty());
+    assert_no_secret(&json!(items), "đề xếp mức");
+    let mut seen = std::collections::HashSet::new();
+    for it in items {
+        assert!(seen.insert(it["id"].as_str().unwrap().to_string()), "một văn bản xuất hiện hai lần");
+        assert_eq!(it["question"]["kind"], "mcq");
+        assert_ne!(it["question"]["skill"], "van_dung");
+    }
+    let qid = items[0]["question"]["id"].as_str().unwrap();
+    let (status, r) = app.call("POST", &format!("/api/questions/{qid}/check"), Some(json!({"choice": 0})), &[]).await;
+    assert_eq!(status, StatusCode::OK);
+    let keys: Vec<&String> = r.as_object().unwrap().keys().collect();
+    assert_eq!(keys, vec!["correct"], "kiểm lựa chọn chỉ được trả `correct`");
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn lop_hoc_quy_tac_ma_lop_biet_danh_va_bai_giao() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+
+    for _ in 0..50 {
+        let (_, c) = app.call("POST", "/api/classes", Some(json!({"name": "Lớp thử"})), &[]).await;
+        let code = c["code"].as_str().unwrap();
+        assert_eq!(code.len(), 6);
+        assert!(!code.chars().any(|ch| "0O1IL".contains(ch)), "mã lớp {code} có ký tự dễ nhầm");
+    }
+
+    let (_, a) = app.call("POST", "/api/classes", Some(json!({"name": "9A"})), &[]).await;
+    let (_, b) = app.call("POST", "/api/classes", Some(json!({"name": "9B"})), &[]).await;
+    let key_a = a["teacher_key"].as_str().unwrap();
+    let key_b = b["teacher_key"].as_str().unwrap();
+    let code_a = a["code"].as_str().unwrap();
+
+    let join = json!({"code": code_a, "nickname": "Mèo", "parent_consent": true});
+    let (_, joined) = app.call("POST", "/api/join", Some(join.clone()), &[]).await;
+    let (status, _) = app.call("POST", "/api/join", Some(join), &[]).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "biệt danh trùng trong lớp");
+
+    // Giao lại cùng văn bản: cập nhật hạn nộp, không tạo bài giao thứ hai.
+    let pid = passage_id(&app, "doc-sach-moi-ngay").await;
+    let (_, first) = app.call("POST", "/api/teacher/assignments", Some(json!({"passage_id": pid})), &[("x-teacher-key", key_a)]).await;
+    let (_, second) = app
+        .call("POST", "/api/teacher/assignments", Some(json!({"passage_id": pid, "due_at": "2027-01-15T10:00:00Z"})), &[("x-teacher-key", key_a)])
+        .await;
+    assert_eq!(first["id"], second["id"]);
+    let (n, due): (i64, Option<chrono::DateTime<chrono::Utc>>) =
+        sqlx::query_as("SELECT count(*), max(due_at) FROM assignments WHERE passage_id = $1").bind(uuid::Uuid::parse_str(&pid).unwrap()).fetch_one(&db.pool).await.unwrap();
+    assert_eq!(n, 1);
+    assert_eq!(due.unwrap().to_rfc3339(), "2027-01-15T10:00:00+00:00");
+
+    // Nộp kèm mã bài giao của lớp khác: bài vẫn lưu nhưng không tính cho bài giao đó.
+    let (_, other) = app.call("POST", "/api/teacher/assignments", Some(json!({"passage_id": pid})), &[("x-teacher-key", key_b)]).await;
+    let token = joined["member_token"].as_str().unwrap();
+    let (_, p) = app.call("GET", &format!("/api/passages/{pid}"), None, &[]).await;
+    let answers: Vec<Value> = p["questions"].as_array().unwrap().iter().map(|q| json!({"question_id": q["id"], "choice": 0, "text": "đọc sách"})).collect();
+    let (status, _) = app
+        .call("POST", &format!("/api/passages/{pid}/grade"), Some(json!({"answers": answers, "assignment_id": other["id"]})), &[("x-member-token", token)])
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    let linked = count(&db.pool, "SELECT count(*) FROM submissions WHERE assignment_id IS NOT NULL").await;
+    let total = count(&db.pool, "SELECT count(*) FROM submissions").await;
+    assert_eq!((total, linked), (1, 0));
+
+    // Dữ liệu bài giao của học sinh không lộ đáp án.
+    let (_, me) = app.call("GET", "/api/me", None, &[("x-member-token", token)]).await;
+    assert_eq!(me["assignments"].as_array().unwrap().len(), 1);
+    assert_no_secret(&me, "/api/me");
     db.drop().await;
 }

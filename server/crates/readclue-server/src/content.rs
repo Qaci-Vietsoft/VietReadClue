@@ -134,3 +134,86 @@ pub async fn upsert(pool: &PgPool, p: &SeedPassage, approve: bool) -> Result<Uui
     tx.commit().await?;
     Ok(id)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn passage(license: &str, questions: Vec<SeedQuestion>) -> SeedPassage {
+        SeedPassage {
+            slug: "thu".into(),
+            title: "Thử".into(),
+            author: None,
+            source: None,
+            license: license.into(),
+            license_note: None,
+            genre: "truyen".into(),
+            grade: 7,
+            body: "Mẹ đi chợ từ sáng sớm. Em ở nhà quét sân và tưới cây.".into(),
+            questions,
+        }
+    }
+
+    fn mcq(answer: i32, evidence: &[&str]) -> SeedQuestion {
+        SeedQuestion {
+            kind: "mcq".into(),
+            skill: "nhan_biet".into(),
+            prompt: "Mẹ đi đâu?".into(),
+            choices: Some(vec!["Đi chợ".into(), "Đi làm".into()]),
+            answer_index: Some(answer),
+            rubric: None,
+            evidence: evidence.iter().map(|s| s.to_string()).collect(),
+            explanation: None,
+        }
+    }
+
+    fn short(rubric: Vec<RubricPoint>) -> SeedQuestion {
+        SeedQuestion {
+            kind: "short".into(),
+            skill: "thong_hieu".into(),
+            prompt: "Em làm gì ở nhà?".into(),
+            choices: None,
+            answer_index: None,
+            rubric: Some(rubric),
+            evidence: vec![],
+            explanation: None,
+        }
+    }
+
+    fn point(tu_khoa: &[&str]) -> RubricPoint {
+        serde_json::from_value(json!({"y": "Quét sân", "tu_khoa": tu_khoa, "goi_y": "Em làm việc gì ngoài sân?"})).unwrap()
+    }
+
+    fn err(p: &SeedPassage) -> String {
+        check(p).unwrap_err().to_string()
+    }
+
+    #[test]
+    fn hop_le_thi_neo_duoc_can_cu() {
+        let anchors = check(&passage("public-domain", vec![mcq(0, &["Mẹ đi chợ từ sáng sớm"])])).unwrap();
+        assert_eq!(anchors[0][0].i, 0);
+    }
+
+    #[test]
+    fn giay_phep_la_bi_tu_choi() {
+        assert!(err(&passage("cc-by-nc", vec![mcq(0, &[])])).contains("giấy phép"));
+    }
+
+    #[test]
+    fn dap_an_ngoai_khoang_bi_tu_choi() {
+        assert!(err(&passage("original", vec![mcq(2, &[])])).contains("ngoài khoảng"));
+        assert!(err(&passage("original", vec![mcq(-1, &[])])).contains("ngoài khoảng"));
+    }
+
+    #[test]
+    fn y_rubric_khong_co_tu_khoa_bi_tu_choi() {
+        assert!(err(&passage("original", vec![short(vec![point(&[])])])).contains("từ khoá"));
+        assert!(err(&passage("original", vec![short(vec![])])).contains("từ khoá"));
+        assert!(check(&passage("original", vec![short(vec![point(&["quét sân"])])])).is_ok());
+    }
+
+    #[test]
+    fn can_cu_khong_co_trong_van_ban_bi_tu_choi() {
+        assert!(err(&passage("original", vec![mcq(0, &["Bố đi làm ruộng"])])).contains("không tìm thấy căn cứ"));
+    }
+}
