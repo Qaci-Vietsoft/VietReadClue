@@ -10,6 +10,8 @@ export {
   BookOpen,
   ChartColumn,
   ClipboardCheck,
+  ClockAlert,
+  FileClock,
   GraduationCap,
   Highlighter,
   LogOut,
@@ -22,6 +24,7 @@ export {
   Sparkles,
   Sun,
   Target,
+  Timer,
   Users,
 } from "lucide-react";
 

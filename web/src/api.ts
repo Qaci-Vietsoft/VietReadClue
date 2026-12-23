@@ -119,7 +119,75 @@ export const api = {
   reviewQuestions: (key: string, status: string) => request<ReviewQuestion[]>("GET", `/api/review/questions?status=${status}`, undefined, reviewer(key)),
   updateQuestion: (key: string, id: string, patch: Partial<ReviewPatch>) => request<{ ok: boolean }>("PATCH", `/api/review/questions/${id}`, patch, reviewer(key)),
   draftQuestions: (key: string, passageId: string) => request<{ drafted: number }>("POST", `/api/review/passages/${passageId}/draft-questions`, undefined, reviewer(key)),
+
+  // Đề thi thử (add-mock-exam, design mục 4). Máy chủ do T31-1/T31-4 làm; khi chưa có, trang đề
+  // dùng đề giả trong `exam.fake.ts` (chỉ bật bằng VITE_FAKE_EXAMS=1, xem `exam.ts`).
+  exams: () => request<ExamSummary[]>("GET", "/api/exams"),
+  exam: (id: string) => request<ExamDetail>("GET", `/api/exams/${id}`),
+  submitExam: (id: string, body: ExamSubmitIn, opts: { memberToken?: string | null } = {}) =>
+    request<ExamResult>("POST", `/api/exams/${id}/submit`, body, member(opts.memberToken)),
 };
+
+/** Mẫu đề kèm theo đề: tên, tỉnh, năm, thời gian phần Đọc hiểu, thang điểm. */
+export interface ExamTemplateInfo {
+  code: string;
+  ten: string;
+  tinh: string;
+  nam_thi: number;
+  nam_hoc?: string;
+  thoi_gian_phut: number;
+  /** Tổng điểm phần Đọc hiểu theo thang của mẫu (ví dụ 4). */
+  tong: number;
+  so_cau: number;
+  /** Dòng nhắc đề thật còn phần Viết. */
+  phan_viet?: string | null;
+}
+
+export interface ExamSummary {
+  id: string;
+  slug: string;
+  ten: string;
+  mau: ExamTemplateInfo;
+}
+
+export interface ExamPassage {
+  so: number;
+  passage: { id: string; title: string; author: string | null; source: string | null; genre: Genre; sentences: Sentence[] };
+}
+
+/** Câu công khai của đề: không có rubric, đáp án hay căn cứ. */
+export interface ExamQuestion {
+  so: number;
+  van_ban: number;
+  question_id: string;
+  kind: "mcq" | "short";
+  muc: Skill;
+  diem: number;
+  prompt: string;
+  choices: string[] | null;
+}
+
+export interface ExamDetail extends ExamSummary {
+  van_ban: ExamPassage[];
+  cau: ExamQuestion[];
+}
+
+export interface ExamSubmitIn {
+  answers: AnswerIn[];
+  elapsed_seconds: number;
+  timed_out: boolean;
+  assignment_id?: string | null;
+}
+
+/** Kết quả nộp đề. Phần chấm theo thang thuộc T31-4; trang làm đề chỉ cần tổng và theo mức. */
+export interface ExamResult {
+  lan: "dau" | "lam_lai";
+  tong: number;
+  thang: number;
+  theo_muc: { muc: Skill; diem: number; toi_da: number }[];
+  cau: { so: number; question_id: string; muc: Skill; diem_toi_da: number; diem: number; evidence_ok: boolean | null; cham_y?: unknown }[];
+  submission_id?: string | null;
+}
 
 export interface StudentHome {
   nickname: string;

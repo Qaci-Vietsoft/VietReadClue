@@ -4,6 +4,7 @@ import { SkillGenreTable } from "../components/SkillGenreTable";
 import { clearAll, empty, mastery, streak, weakestGenre } from "../progress";
 import { GENRES, genreName } from "../labels";
 import { useProgress } from "../store";
+import { clearAll as clearExams } from "../exam";
 
 export function ProgressPage() {
   const { progress, update } = useProgress();
@@ -59,6 +60,7 @@ export function ProgressPage() {
           onClick={() => {
             if (confirm("Xoá toàn bộ tiến độ trên máy này?")) {
               clearAll();
+              clearExams(); // bài đề thi thử dở dang và lịch sử điểm đề (khoá riêng readclue.exam.v1)
               update(() => empty());
             }
           }}
