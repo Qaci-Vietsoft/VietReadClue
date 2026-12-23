@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
 import { GenreChip, ScoreChip } from "../components/common";
 import { SkillGenreTable } from "../components/SkillGenreTable";
-import { clearAll, empty, mastery, streak, weakestGenre } from "../progress";
-import { GENRES, genreName } from "../labels";
+import {
+  clearAll, defaultProfile, empty, GRADES, mastery, MINUTES, streak, weakestGenre,
+  type DailyMinutes, type Goal, type Grade, type Profile,
+} from "../progress";
+import { GENRES, GOAL_NAME, genreName } from "../labels";
 import { useProgress } from "../store";
 
 export function ProgressPage() {
@@ -19,6 +22,8 @@ export function ProgressPage() {
         <div className="card stat"><span className="muted small">Bài đã làm</span><b>{progress.attempts.length}</b></div>
         <div className="card stat"><span className="muted small">Câu đang ôn</span><b>{progress.review.length}</b></div>
       </div>
+
+      <ProfileCard />
 
       <div className="card">
         <h2>Kỹ năng × thể loại</h2>
@@ -65,6 +70,52 @@ export function ProgressPage() {
         >
           Xoá tiến độ
         </button>
+      </div>
+    </div>
+  );
+}
+
+/// "Hồ sơ của em": sửa lớp, mục tiêu, số phút mỗi ngày và số ngày mục tiêu tuần. Lưu ngay trên máy.
+function ProfileCard() {
+  const { progress, update } = useProgress();
+  const profile = progress.profile ?? defaultProfile(null);
+  const set = (patch: Partial<Profile>) =>
+    update((p) => ({ ...p, profile: { ...(p.profile ?? defaultProfile(null)), ...patch, status: "done", at: new Date().toISOString() } }));
+
+  return (
+    <div className="card stack">
+      <div className="row">
+        <h2 style={{ margin: 0 }}>Hồ sơ của em</h2>
+        <span className="spacer" />
+        <Link className="btn sm" to="/lam-quen">Làm lại các bước làm quen</Link>
+      </div>
+      <p className="muted small" style={{ margin: 0 }}>Chỉ lưu trên máy này. ReadClue dùng để chọn bài gợi ý vừa sức em.</p>
+      <div className="grid grid-4">
+        <div className="field">
+          <label htmlFor="hs-lop">Lớp</label>
+          <select id="hs-lop" value={profile.grade ?? ""} onChange={(e) => set({ grade: e.target.value ? (Number(e.target.value) as Grade) : null })}>
+            <option value="">Chưa chọn</option>
+            {GRADES.map((g) => <option key={g} value={g}>Lớp {g}</option>)}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="hs-muc-tieu">Mục tiêu</label>
+          <select id="hs-muc-tieu" value={profile.goal} onChange={(e) => set({ goal: e.target.value as Goal })}>
+            {(Object.keys(GOAL_NAME) as Goal[]).map((g) => <option key={g} value={g}>{GOAL_NAME[g]}</option>)}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="hs-phut">Mỗi ngày</label>
+          <select id="hs-phut" value={profile.minutesPerDay} onChange={(e) => set({ minutesPerDay: Number(e.target.value) as DailyMinutes })}>
+            {MINUTES.map((m) => <option key={m} value={m}>{m} phút</option>)}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="hs-ngay">Mục tiêu mỗi tuần</label>
+          <select id="hs-ngay" value={profile.weeklyDays} onChange={(e) => set({ weeklyDays: Number(e.target.value) })}>
+            {[3, 4, 5, 6, 7].map((d) => <option key={d} value={d}>{d} ngày</option>)}
+          </select>
+        </div>
       </div>
     </div>
   );

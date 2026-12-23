@@ -375,6 +375,17 @@ td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
 .title-icon { display: inline-flex; align-items: center; gap: 0.5rem; }
 .title-icon svg { color: var(--vn-accent); flex: none; }
 
+/* ---------- Làm quen ---------- */
+.onboard { max-width: 600px; margin: 1.5rem auto; width: 100%; }
+.picks { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); border: 0; padding: 0; margin: 0; min-width: 0; }
+.picks.wide { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.picks legend { font-weight: 600; color: var(--vn-text); padding: 0; margin-bottom: 0.5rem; }
+.pick { display: flex; align-items: center; gap: 0.6rem; border: 1px solid var(--vn-border); border-radius: var(--vn-radius-sm); padding: 0.7rem 0.9rem; min-height: 48px; cursor: pointer; background: var(--vn-surface); color: var(--vn-text); font-weight: 600; }
+.pick:hover { background: var(--vn-hover); }
+.pick:has(input:checked) { border-color: var(--vn-accent); background: var(--vn-tint-blue); box-shadow: inset 0 0 0 1px var(--vn-accent); }
+.pick small { display: block; font-weight: 400; color: var(--vn-muted); font-size: 0.85rem; margin-top: 0.15rem; }
+.invite { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+
 /* Màn hẹp vừa (máy tính bảng dọc, cửa sổ nhỏ): một cột cho bài đọc. */
 @media (max-width: 1060px) {
   .hero { grid-template-columns: 1fr; }

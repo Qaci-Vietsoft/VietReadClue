@@ -1,20 +1,38 @@
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { api } from "../api";
 import { useAsync } from "../components/common";
 import type { LucideIcon } from "lucide-react";
 import { Highlighter, Icon, Route, ShieldCheck, Target } from "../components/icons";
-import { dueReviews, recommend, streak } from "../progress";
+import { currentLevel, defaultProfile, dueReviews, recommend, streak } from "../progress";
 import { useProgress } from "../store";
 
 export function Home() {
-  const { progress } = useProgress();
+  const { progress, update } = useProgress();
   const passages = useAsync(() => api.passages(), []);
   const next = passages.data ? recommend(passages.data, progress) : null;
   const due = dueReviews(progress).length;
   const days = streak(progress);
+  const grade = progress.profile?.grade ?? null;
+  // Có gợi ý đáng tin khi đã xếp mức, hoặc đã chọn lớp (gợi ý quanh mức mặc định của lớp).
+  const showNext = next && (progress.level !== null || grade !== null);
+
+  // Máy trống (chưa hồ sơ, chưa bài, chưa mức): đưa vào làm quen 3 bước trước mọi nội dung khác.
+  if (!progress.profile && progress.attempts.length === 0 && progress.level === null) {
+    return <Navigate to="/lam-quen" replace />;
+  }
 
   return (
     <div className="stack">
+      {!progress.profile && (
+        // Tiến độ từ bản cũ, chưa có hồ sơ: mời chọn lớp và mục tiêu, không bắt buộc.
+        <div className="notice invite" role="region" aria-label="Lời mời chọn lớp và mục tiêu">
+          <span style={{ flex: 1, minWidth: "14rem" }}>Chọn lớp và mục tiêu để ReadClue gợi ý bài vừa sức em hơn.</span>
+          <Link className="btn sm primary" to="/lam-quen">Chọn lớp và mục tiêu</Link>
+          <button type="button" className="btn sm" onClick={() => update((p) => ({ ...p, profile: defaultProfile(null) }))}>
+            Để sau
+          </button>
+        </div>
+      )}
       <section className="hero">
         <div>
           <h1>Luyện đọc hiểu đúng dạng đề thi vào lớp 10</h1>
@@ -23,11 +41,10 @@ export function Home() {
             từng câu trả lời. ReadClue gợi ý để em tự sửa, không làm hộ.
           </p>
           <div className="row">
-            {progress.level === null ? (
-              <Link className="btn primary" to="/xep-muc">Làm bài xếp mức (8 câu)</Link>
-            ) : next ? (
-              <Link className="btn primary" to={`/luyen/${next.id}`}>Luyện bài tiếp theo</Link>
-            ) : null}
+            {progress.level === null && <Link className="btn primary" to="/xep-muc">Làm bài xếp mức (8 câu)</Link>}
+            {showNext && (
+              <Link className={progress.level === null ? "btn" : "btn primary"} to={`/luyen/${next.id}`}>Luyện bài tiếp theo</Link>
+            )}
             <Link className="btn" to="/thu-vien">Xem thư viện bài đọc</Link>
           </div>
           <p className="small muted" style={{ marginTop: "0.75rem" }}>
@@ -45,9 +62,12 @@ export function Home() {
           ) : (
             <p className="small muted" style={{ margin: 0 }}>Câu làm sai sẽ quay lại sau 1, 3 và 7 ngày để em ôn.</p>
           )}
-          {next && progress.level !== null && (
+          {showNext && (
             <p className="small" style={{ margin: 0 }}>
               Gợi ý: <b>{next.title}</b> (mức {next.level})
+              {progress.level === null && grade !== null && (
+                <span className="muted"> · theo lớp {grade}, quanh mức {currentLevel(progress)}</span>
+              )}
             </p>
           )}
         </div>
