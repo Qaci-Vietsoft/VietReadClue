@@ -5,7 +5,8 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
 import { api, type ExamDetail } from "../api";
 import { clearAll } from "../exam";
-import { FAKE_EXAM, fakeSubmit } from "../exam.fake";
+import { FAKE_EXAM, fakeExam, fakeSubmit } from "../exam.fake";
+import { ProgressProvider } from "../store";
 import { Exam } from "./Exam";
 
 // Test dùng đề giả (exam.fake.ts) thay cho API máy chủ chưa có (T31-1/T31-4).
@@ -16,15 +17,17 @@ const withMinutes = (m: number): ExamDetail => ({ ...FAKE_EXAM, mau: { ...FAKE_E
 
 let mounted: { el: HTMLElement; unmount: () => void }[] = [];
 
-async function mount() {
+async function mount(id = FAKE_EXAM.id) {
   const el = document.createElement("div");
   document.body.appendChild(el);
   const root = createRoot(el);
   await act(async () => {
     root.render(
-      <MemoryRouter initialEntries={[`/de-thi/${FAKE_EXAM.id}`]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <Routes><Route path="/de-thi/:id" element={<Exam />} /></Routes>
-      </MemoryRouter>,
+      <ProgressProvider>
+        <MemoryRouter initialEntries={[`/de-thi/${id}`]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <Routes><Route path="/de-thi/:id" element={<Exam />} /></Routes>
+        </MemoryRouter>
+      </ProgressProvider>,
     );
   });
   await act(async () => {}); // chờ tải đề
@@ -97,6 +100,9 @@ describe("trang làm đề", () => {
     expect(text).toContain("Đề thật còn phần Viết, ReadClue chưa chấm phần này");
     expect(el.querySelector('[role="timer"]')).toBeNull(); // chưa bấm bắt đầu thì chưa đếm
     expect(button(el, "Bắt đầu")).toBeTruthy();
+    // Đề thi thử tự soạn: luôn có giờ, không có khối nguồn hay link đề gốc.
+    expect(text).not.toContain("Không tính giờ");
+    expect(text).not.toContain("Xem đề gốc");
   });
 
   it("TC_073_1_het_gio_tu_nop_cau_da_go", async () => {
@@ -215,5 +221,98 @@ describe("trang làm đề", () => {
     expect(answerBox(el, 4).value).toBe("Câu 4");
     await click(button(el, "Nộp lại"));
     expect(el.textContent).toContain("Đã nộp bài");
+  });
+});
+
+// Đề thật trong kho đề (add-exam-bank, spec practice/exam-bank-practice). Dữ liệu giả: examBank.fake.ts.
+describe("làm đề thật trong kho đề", () => {
+  const A = "kho-gia-a-2026"; // Tỉnh mẫu A 2026, đáp án tham khảo
+  const B = "kho-gia-b-2025"; // Tỉnh mẫu B 2025, hướng dẫn chấm chính thức
+
+  beforeEach(() => {
+    vi.spyOn(api, "exam").mockImplementation((id) => fakeExam(id));
+  });
+
+  const guide = (el: HTMLElement) => el.querySelector<HTMLElement>(".exam-guide");
+  const pickUntimed = (el: HTMLElement) => click(el.querySelector<HTMLInputElement>('input[name="che-do"][value="khong_gio"]')!);
+
+  async function answerAll(el: HTMLElement, text = "Một câu trả lời đủ dài để chấm giả cho đủ các ý của câu.") {
+    for (const so of [1, 2, 3, 4, 5]) await type(answerBox(el, so), text);
+  }
+
+  it("trang_de_co_khoi_nguon_nhan_dap_an_va_link_de_goc", async () => {
+    const { el } = await mount(A);
+    const text = el.textContent!;
+    expect(text).toContain("Đề chính thức · Vào 10 · Tỉnh mẫu A 2026 · Sở GD&ĐT Tỉnh mẫu A");
+    expect(text).toContain("Đáp án tham khảo · Trang tổng hợp đề (giả)");
+    const link = [...el.querySelectorAll("a")].find((a) => a.textContent?.includes("Xem đề gốc"))!;
+    expect(link.getAttribute("href")).toBe("https://example.com/de-gia/a-2026");
+    expect(link.getAttribute("target")).toBe("_blank");
+    expect(link.getAttribute("rel")).toContain("noopener");
+    expect(text).toContain("Có giờ");
+    expect(text).toContain("Không tính giờ");
+  });
+
+  it("lam_khong_gio_khong_co_dong_ho_va_diem_theo_thang_de", async () => {
+    const { el } = await mount(A);
+    await pickUntimed(el);
+    await click(button(el, "Bắt đầu"));
+    expect(el.querySelector('[role="timer"]')).toBeNull();
+    expect(el.querySelector(".exam-bar")!.textContent).toContain("Không tính giờ");
+    expect(JSON.parse(localStorage.getItem("readclue.exam.v1")!).inProgress.untimed).toBe(true);
+    // Quá thời gian của mẫu (30 phút) vẫn không tự nộp, không nhắc.
+    await wait(45 * 60);
+    expect(submit).not.toHaveBeenCalled();
+    expect(live(el)).not.toContain("Còn 5 phút");
+    await answerAll(el);
+    await click(button(el, "Nộp bài"));
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(submit.mock.calls[0][1].timed_out).toBe(false);
+    expect(el.textContent).toMatch(/Điểm lần đầu: 4\/4/); // thang của đề
+    expect(el.textContent).not.toContain("Nộp do hết giờ");
+  });
+
+  it("co_gio_thi_dong_ho_theo_mau_cua_de", async () => {
+    const { el } = await mount(A);
+    await click(button(el, "Bắt đầu"));
+    expect(clock(el)).toContain("30:00");
+  });
+
+  it("dap_an_tham_khao_phan_chua_ghi_nguon_khong_ghi_chinh_thuc", async () => {
+    const { el } = await mount(A);
+    await click(button(el, "Bắt đầu"));
+    await answerAll(el, "Ngắn");
+    await click(button(el, "Nộp bài"));
+    const g = guide(el)!;
+    expect(g).toBeTruthy();
+    expect(g.querySelector(".guide-label")!.textContent).toBe("Đáp án tham khảo (nguồn: Trang tổng hợp đề (giả))");
+    expect(g.textContent).not.toMatch(/chính thức/i);
+    expect(g.textContent).toContain("Thể thơ lục bát");
+    expect(g.querySelectorAll(".guide-q")).toHaveLength(5);
+    // Trang chữa vẫn có link đề gốc.
+    expect([...el.querySelectorAll("a")].some((a) => a.textContent?.includes("Xem đề gốc"))).toBe(true);
+  });
+
+  it("huong_dan_cham_chinh_thuc_ghi_nhan_chinh_thuc", async () => {
+    const { el } = await mount(B);
+    await click(button(el, "Bắt đầu"));
+    await answerAll(el);
+    await click(button(el, "Nộp bài"));
+    expect(guide(el)!.querySelector(".guide-label")!.textContent).toBe("Hướng dẫn chấm chính thức");
+  });
+
+  it("tu_luyen_ghi_lich_su_tren_may_khong_gui_ma_hoc_sinh", async () => {
+    const { el } = await mount(A);
+    await click(button(el, "Bắt đầu"));
+    await answerAll(el, "Ngắn");
+    await click(button(el, "Nộp bài"));
+    // Không ở trong lớp: không kèm mã học sinh, máy chủ không ghi bài làm.
+    expect(submit.mock.calls[0][2]?.memberToken).toBeUndefined();
+    const p = JSON.parse(localStorage.getItem("readclue.progress.v1")!);
+    expect(p.bankExams).toEqual([{ ma: "vao-10-tinh-mau-a-2026-chinh-thuc", diem: 2.75, tong: 4, ngay: t0.toISOString() }]); // chấm giả: câu ngắn được nửa số ý
+    expect(p.bankQuestions).toHaveLength(5);
+    expect(p.bankQuestions[2]).toEqual({
+      id: "kho-gia-a-2026-q3", dang: "bien_phap_tu_tu", diem: 0.75, toi_da: 1, ngay: t0.toISOString(), ma_de: "vao-10-tinh-mau-a-2026-chinh-thuc",
+    });
   });
 });

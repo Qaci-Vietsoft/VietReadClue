@@ -21,10 +21,10 @@ Phase 1 của kho đề. MVP: Đọc hiểu lớp 9, đề vào 10 năm 2025–2
 
 ## 4. Web (T38-3, T38-4)
 
-- [ ] 4.1 Trang "Kho đề" (thay danh sách đề thi thử): bộ lọc, ô tìm, thẻ đề có nhãn, thẻ thông tin cho đề chưa làm được. Kiểm: vitest các nhãn; thử tay 1280px và 390px.
-- [ ] 4.2 Làm đề thật có giờ hoặc không giờ (dùng `Exam.tsx`), phần chữa hiện nhãn hướng dẫn chấm và link "Xem đề gốc". Kiểm: vitest scenario đáp án tham khảo, làm không giờ.
-- [ ] 4.3 Trang luyện theo dạng: chọn dạng, thể loại, số câu; mỗi câu kèm văn bản và nguồn; báo hết câu thật. Kiểm: vitest; thử tay.
-- [ ] 4.4 Lịch sử trên máy và bảng "Dạng hay mất điểm" ở Tiến độ (≥ 3 câu, nút luyện tiếp). Kiểm: vitest scenario dạng hay mất điểm.
+- [x] 4.1 Trang "Kho đề" (thay danh sách đề thi thử): bộ lọc, ô tìm, thẻ đề có nhãn, thẻ thông tin cho đề chưa làm được. Kiểm: vitest các nhãn; thử tay 1280px và 390px.
+- [x] 4.2 Làm đề thật có giờ hoặc không giờ (dùng `Exam.tsx`), phần chữa hiện nhãn hướng dẫn chấm và link "Xem đề gốc". Kiểm: vitest scenario đáp án tham khảo, làm không giờ.
+- [x] 4.3 Trang luyện theo dạng: chọn dạng, thể loại, số câu; mỗi câu kèm văn bản và nguồn; báo hết câu thật. Kiểm: vitest; thử tay.
+- [x] 4.4 Lịch sử trên máy và bảng "Dạng hay mất điểm" ở Tiến độ (≥ 3 câu, nút luyện tiếp). Kiểm: vitest scenario dạng hay mất điểm.
 
 ## 5. Nội dung và kiểm duyệt (T38-5, Người)
 
