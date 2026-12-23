@@ -4,6 +4,7 @@
 //! máy học sinh. Khi học sinh vào lớp bằng mã (có xác nhận phụ huynh đồng ý), bài làm được ghi
 //! lại để giáo viên xem.
 
+pub mod attempt;
 pub mod auth;
 pub mod content;
 pub mod eval;
@@ -12,6 +13,7 @@ pub mod drafting;
 pub mod export;
 pub mod exam;
 pub mod grading;
+pub mod revision;
 pub mod text;
 
 mod error;
@@ -40,12 +42,30 @@ pub struct AppState {
     pub ai_grading: bool,
     /// Đăng nhập giáo viên; `None` khi chưa cấu hình: mọi đường cần phiên giáo viên trả 503.
     pub auth: Option<Arc<auth::TeacherAuth>>,
+    /// Khoá ký mã lần làm (T26). Mặc định ngẫu nhiên; máy chủ thật đọc `READCLUE_ATTEMPT_SECRET`.
+    pub attempt_key: Arc<attempt::AttemptKey>,
+    /// Câu đã dùng quyền sửa trong lần làm tự luyện (chỉ trong bộ nhớ).
+    pub spent: Arc<attempt::SpentQuestions>,
 }
 
 impl AppState {
     /// AI chấm mặc định tắt; bật bằng [`AppState::with_ai_grading`].
     pub fn new(pool: PgPool, gateway: Option<Arc<Gateway>>) -> Self {
-        Self { pool, gateway, model_slots: Arc::new(Semaphore::new(4)), ai_grading: false, auth: None }
+        Self {
+            pool,
+            gateway,
+            model_slots: Arc::new(Semaphore::new(4)),
+            ai_grading: false,
+            auth: None,
+            attempt_key: Arc::new(attempt::AttemptKey::random()),
+            spent: Arc::default(),
+        }
+    }
+
+    /// Dùng khoá ký mã lần làm cho trước (xem [`attempt::AttemptKey::from_env`]).
+    pub fn with_attempt_key(mut self, key: attempt::AttemptKey) -> Self {
+        self.attempt_key = Arc::new(key);
+        self
     }
 
     /// Bật đăng nhập giáo viên (xem [`auth::auth_from_env`]).

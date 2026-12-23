@@ -238,18 +238,25 @@ pub(super) async fn gradebook(State(state): State<AppState>, headers: HeaderMap,
 
 pub(super) async fn submission_detail(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>) -> ApiResult<Value> {
     let class_id = teacher_class_id(&state, &headers).await?;
-    let head: Option<(Uuid, String, f32)> = sqlx::query_as(
-        "SELECT s.passage_id, m.nickname, s.score FROM submissions s JOIN class_members m ON m.id = s.member_id WHERE s.id = $1 AND m.class_id = $2",
+    let head: Option<(Uuid, String, f32, Option<f32>)> = sqlx::query_as(
+        "SELECT s.passage_id, m.nickname, s.score, s.revised_score FROM submissions s JOIN class_members m ON m.id = s.member_id WHERE s.id = $1 AND m.class_id = $2",
     )
     .bind(id)
     .bind(class_id)
     .fetch_optional(&state.pool)
     .await?;
-    let (passage_id, nickname, score) = head.ok_or_else(|| ApiError::not_found("Không tìm thấy bài làm."))?;
+    let (passage_id, nickname, score, revised_score) = head.ok_or_else(|| ApiError::not_found("Không tìm thấy bài làm."))?;
     let p = load_passage(&state, passage_id).await?;
     let sentences = p.sentences();
-    let rows: Vec<(Uuid, String, String, String, Option<i32>, Option<String>, Value, f32, Option<bool>, Option<String>, String, Value)> = sqlx::query_as(
-        "SELECT q.id, q.kind, q.skill, q.prompt, sa.choice, sa.text, sa.evidence, sa.score, sa.evidence_ok, sa.feedback, sa.graded_by, q.evidence
+    // `lan_sua`: lần sửa hoặc bỏ sửa (T26), `null` khi câu chưa qua vòng sửa.
+    let rows: Vec<(Uuid, String, String, String, Option<i32>, Option<String>, Value, f32, Option<bool>, Option<String>, String, Value, Value, Option<Value>)> = sqlx::query_as(
+        "SELECT q.id, q.kind, q.skill, q.prompt, sa.choice, sa.text, sa.evidence, sa.score, sa.evidence_ok, sa.feedback, sa.graded_by, q.evidence,
+                sa.highlights,
+                CASE WHEN sa.revised_at IS NOT NULL OR sa.revision_skipped_at IS NOT NULL THEN jsonb_build_object(
+                    'choice', sa.revised_choice, 'text', sa.revised_text, 'evidence', sa.revised_evidence,
+                    'highlights', sa.revised_highlights, 'score', sa.revised_score, 'evidence_ok', sa.revised_evidence_ok,
+                    'feedback', sa.revised_feedback, 'graded_by', sa.revised_graded_by,
+                    'revised_at', sa.revised_at, 'skipped_at', sa.revision_skipped_at) END
          FROM submission_answers sa JOIN questions q ON q.id = sa.question_id
          WHERE sa.submission_id = $1 ORDER BY q.position",
     )
@@ -258,16 +265,18 @@ pub(super) async fn submission_detail(State(state): State<AppState>, headers: He
     .await?;
     let answers: Vec<Value> = rows
         .into_iter()
-        .map(|(qid, kind, skill, prompt, choice, text, evidence, s, ok, feedback, by, expected)| {
+        .map(|(qid, kind, skill, prompt, choice, text, evidence, s, ok, feedback, by, expected, highlights, lan_sua)| {
             let anchors: Vec<Anchor> = serde_json::from_value(expected).unwrap_or_default();
             let expected: Vec<usize> = anchors.iter().filter_map(|a| crate::text::reanchor(&sentences, a)).collect();
             json!({"question_id": qid, "kind": kind, "skill": skill, "prompt": prompt, "choice": choice, "text": text,
-                   "evidence": evidence, "expected_evidence": expected, "score": s, "evidence_ok": ok, "feedback": feedback, "graded_by": by})
+                   "evidence": evidence, "highlights": highlights, "expected_evidence": expected, "score": s, "evidence_ok": ok,
+                   "feedback": feedback, "graded_by": by, "lan_sua": lan_sua})
         })
         .collect();
     let mut out = passage_json(&p);
     out["nickname"] = json!(nickname);
     out["score"] = json!(score);
+    out["revised_score"] = json!(revised_score);
     out["answers"] = json!(answers);
     Ok(Json(out))
 }

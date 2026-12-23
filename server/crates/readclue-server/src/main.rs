@@ -2,6 +2,7 @@ use std::net::SocketAddr;
 
 use anyhow::Context;
 use axum::http::{header, HeaderValue, Method};
+use readclue_server::attempt::AttemptKey;
 use readclue_server::auth::auth_from_env;
 use readclue_server::{ai_grading_from_env, gateway_from_env, router, AppState};
 use sqlx::postgres::PgPoolOptions;
@@ -30,7 +31,8 @@ async fn main() -> anyhow::Result<()> {
     if auth.is_none() {
         tracing::info!("chưa cấu hình đăng nhập giáo viên (READCLUE_FIREBASE_PROJECT_ID): đường giáo viên theo tài khoản trả 503");
     }
-    let mut app = router(AppState::new(pool, gateway).with_ai_grading(ai_grading).with_auth(auth));
+    let attempt_key = AttemptKey::from_env().context("đọc READCLUE_ATTEMPT_SECRET")?;
+    let mut app = router(AppState::new(pool, gateway).with_ai_grading(ai_grading).with_auth(auth).with_attempt_key(attempt_key));
 
     if let Ok(dir) = std::env::var("READCLUE_WEB_DIR") {
         if !dir.trim().is_empty() {

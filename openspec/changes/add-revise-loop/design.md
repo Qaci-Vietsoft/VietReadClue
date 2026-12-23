@@ -29,11 +29,14 @@ Lần nộp đầu trả `lan_lam`: chuỗi `base64url(payload).base64url(HMAC-S
 
 ```json
 {"v": 1, "p": "<passage_id>", "s": "<submission_id hoặc null>", "iat": 1766400000, "exp": 1766486400,
+ "jti": "<12 byte ngẫu nhiên, base64url>",
  "q": [{"id": "<question_id>", "t": "cho_sua", "d": 0.5, "y": [true, false]},
+       {"id": "<question_id>", "t": "da_sua",  "d": 0.0, "y": null, "r": 1.0},
        {"id": "<question_id>", "t": "chot",    "d": 1.0, "y": null}]}
 ```
 
-- `t`: `chot` | `cho_sua` | `da_sua` | `bo_sua`. `d`: điểm lần đầu (khoá). `y`: phán định từng ý lần đầu (cho gợi ý bậc 2 nhắm đúng ý thiếu).
+- `t`: `chot` | `cho_sua` | `da_sua` | `bo_sua`. `d`: điểm lần đầu (khoá). `y`: phán định từng ý lần đầu (cho gợi ý bậc 2 nhắm đúng ý thiếu). `r` (T26-2 thêm): điểm lần sửa, chỉ có khi `da_sua`, để tính điểm sau sửa của cả bài khi học sinh sửa từng câu bằng nhiều yêu cầu. `jti` (T26-2 thêm): mã ngẫu nhiên của lần làm.
+- Mã mới sau sửa hoặc bỏ sửa giữ nguyên `iat`, `exp`, `jti`: hạn 24 giờ tính từ lần nộp đầu.
 - `secret` = `READCLUE_ATTEMPT_SECRET` (≥ 32 byte). Chưa đặt thì sinh ngẫu nhiên lúc khởi động và ghi cảnh báo. Khởi động lại làm mất hiệu lực các mã đang dùng, học sinh chỉ mất quyền sửa của bài đang làm dở.
 - Sửa hoặc bỏ sửa trả mã mới, trong đó câu tương ứng đã chuyển sang `da_sua`/`bo_sua`.
 - Kiểm: chữ ký (so sánh hằng thời gian), `exp`, `p` khớp đường dẫn, câu đang `cho_sua`. Sai thì trả 400, không chấm, không trả đáp án.
@@ -41,7 +44,7 @@ Lần nộp đầu trả `lan_lam`: chuỗi `base64url(payload).base64url(HMAC-S
 
 Phương án đã cân nhắc: (a) lưu lần làm của mọi học sinh trong Postgres. Cách này trái quy định học sinh tự luyện không để lại dữ liệu trên máy chủ. (b) Trả đáp án đã mã hoá cho trình duyệt rồi giải mã sau. Cách này vẫn là gửi đáp án trước khi nộp, và khoá giải mã phải nằm ở đâu đó. (c) Tin giao diện. Cách này để bất kỳ ai gọi `reveal` lấy đáp án mà không cần nộp. Chọn HMAC không trạng thái.
 
-Giới hạn đã chấp nhận: người tự luyện có thể gửi lại mã cũ để sửa lần hai. Việc này chỉ ảnh hưởng tiến độ trên máy của chính học sinh, vì điểm lần đầu đã khoá trong mã và trong `progress.ts`. Với bài giao, cơ sở dữ liệu chặn (D4).
+Chặn sửa lần hai (T26-2 chốt, để đạt TC-061-2 "gửi lần 2 cùng mã lần làm thì bị từ chối" cả khi tự luyện): bài giao do cơ sở dữ liệu chặn (D4). Tự luyện: máy chủ nhớ trong bộ nhớ (`attempt::SpentQuestions`) cặp (`jti`, câu) đã sửa hoặc bỏ sửa cho tới khi mã hết hạn, nên gửi lại mã cũ trả 409. Bộ nhớ này chỉ có mã ngẫu nhiên và mã câu hỏi, không có bài làm hay định danh học sinh, không ghi đĩa, có trần 200.000 mục. Giới hạn còn lại: khởi động lại máy chủ, hoặc chạy nhiều máy chủ không chung bộ nhớ, thì mã cũ của người tự luyện lại sửa được. Việc này chỉ ảnh hưởng tiến độ trên máy của chính học sinh, vì điểm lần đầu đã khoá trong mã và trong `progress.ts`.
 
 ### D2. API
 
@@ -55,6 +58,7 @@ Giới hạn đã chấp nhận: người tự luyện có thể gửi lại mã
 - `trang_thai` ∈ `chot` | `cho_sua` | `da_sua` | `bo_sua` (trùng `t` trong mã).
 - Học sinh trong lớp gửi thêm header `x-member-token` như hiện nay. `s` trong mã phải thuộc đúng học sinh đó.
 - `cham_y_day_du` (khi bỏ sửa câu trả lời ngắn) vẫn theo hình dạng `cham_y` dành cho học sinh: có `goi_y` của mọi ý, không có `y`/`tu_khoa`.
+- T26-2 thêm: `reveal` trả thêm `score_lan_dau`, `score_sau_sua` như `revise`. Câu đã chốt ngay thì `revise`/`reveal` trả 400; câu đã sửa hoặc bỏ sửa thì 409. `GET /api/teacher/submissions/:id` thêm `revised_score` của bài, và mỗi câu thêm `highlights` cùng `lan_sua` (`null` khi câu chưa qua vòng sửa; có `score`, `choice`, `text`, `evidence`, `highlights`, `evidence_ok`, `feedback`, `graded_by`, `revised_at`, `skipped_at`).
 - `AnswerIn.highlights: [{i, start, end, quote}]` (D5). `evidence: number[]` cũ vẫn nhận, được gộp vào như cụm cả câu.
 
 ### D3. Quy tắc trạng thái và hiện đáp án (một hàm thuần `revision::finalize`)
@@ -144,7 +148,7 @@ CREATE VIEW answer_attempts AS
 
 ## Risks / Trade-offs
 
-- [Mã lần làm bị dùng lại để sửa nhiều lần khi tự luyện] → chỉ ảnh hưởng máy của chính học sinh. Bài giao do cơ sở dữ liệu chặn. Có thể bổ sung `jti` ngắn hạn trong bộ nhớ nếu đo thấy lạm dụng.
+- [Mã lần làm bị dùng lại để sửa nhiều lần khi tự luyện] → bộ nhớ `jti` ngắn hạn chặn trong một tiến trình máy chủ (D1). Sau khi khởi động lại thì chỉ ảnh hưởng máy của chính học sinh. Bài giao do cơ sở dữ liệu chặn.
 - [Khởi động lại làm mất hiệu lực mã khi chưa đặt `READCLUE_ATTEMPT_SECRET`] → bắt buộc đặt biến này khi triển khai (T28). Khởi động thiếu biến thì ghi cảnh báo.
 - [Bậc 3 gần như lộ đáp án ở câu nhận biết] → đúng như roadmap A3 cho phép. Câu vẫn ở trạng thái chờ sửa và T33/T30 thấy `hint_level`, nên không tính "tự sửa" như khi không dùng gợi ý.
 - [Tô cụm từ trên điện thoại khó chọn chính xác] → nút nổi "Tô căn cứ" và chạm vào câu để tô cả câu. Kiểm tay ở 390px trước khi merge.

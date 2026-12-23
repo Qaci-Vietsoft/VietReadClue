@@ -1,17 +1,24 @@
 //! Các đường API. Kiểu dữ liệu và hàm dùng chung nằm ở đây; mỗi nhóm đường một module con:
 //! `practice` (luyện tập ẩn danh, xếp mức), `classroom` (học sinh trong lớp, giáo viên),
-//! `review` (duyệt kho câu hỏi), `exam` (đề thi thử), `attention` (thẻ "ai cần chú ý" đầu bảng điểm).
+//! `review` (duyệt kho câu hỏi), `exam` (đề thi thử), `attention` (thẻ "ai cần chú ý" đầu bảng điểm),
+//! `revise` (sửa một lần và bỏ sửa sau lần nộp đầu).
+
+// Hàng SQL được đọc thẳng thành tuple ngay tại chỗ truy vấn; đặt tên kiểu cho từng truy vấn chỉ
+// làm mã khó đọc hơn.
+#![allow(clippy::type_complexity)]
 
 mod attention;
 mod classroom;
 mod exam;
 mod practice;
 mod review;
+mod revise;
 
 use classroom::*;
 use exam::*;
 use practice::*;
 use review::*;
+use revise::*;
 
 use std::collections::BTreeMap;
 
@@ -29,7 +36,9 @@ use sha2::{Digest, Sha256};
 use sqlx::FromRow;
 use uuid::Uuid;
 
+use crate::attempt::{self, QuestionState};
 use crate::grading::{self, ChamY, Fallback, ItemGrade, RubricPoint, PASS};
+use crate::revision::{self, TrangThai};
 use crate::text::{self, split_sentences, Anchor, Sentence, SpanAnchor};
 use crate::{ApiError, AppState};
 
@@ -41,6 +50,8 @@ pub fn routes() -> Router<AppState> {
         .route("/api/passages", get(list_passages))
         .route("/api/passages/:id", get(get_passage))
         .route("/api/passages/:id/grade", post(grade))
+        .route("/api/passages/:id/revise", post(revise))
+        .route("/api/passages/:id/reveal", post(reveal))
         .route("/api/placement/items", get(placement_items))
         .route("/api/questions/:id/check", post(check_choice))
         .route("/api/join", post(join_class))

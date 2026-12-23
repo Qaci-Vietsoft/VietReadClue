@@ -17,6 +17,10 @@ impl ApiError {
     pub fn unauthorized() -> Self {
         Self(StatusCode::UNAUTHORIZED, "Mã truy cập không đúng hoặc đã hết hiệu lực.".into())
     }
+    /// Yêu cầu xung đột với trạng thái hiện có, ví dụ sửa một câu lần thứ hai (409).
+    pub fn conflict(msg: impl Into<String>) -> Self {
+        Self(StatusCode::CONFLICT, msg.into())
+    }
     /// Chức năng chưa bật hoặc dịch vụ phụ thuộc tạm không dùng được (503).
     pub fn unavailable(msg: impl Into<String>) -> Self {
         Self(StatusCode::SERVICE_UNAVAILABLE, msg.into())
