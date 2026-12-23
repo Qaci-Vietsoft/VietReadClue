@@ -107,8 +107,8 @@ fn instructions(task: &Task) -> (String, u32) {
             350,
         ),
         Task::Grade => (
-            "Bạn là giáo viên Ngữ văn THCS chấm phần Đọc hiểu trong ứng dụng ReadClue. Đầu vào gồm VĂN BẢN, CÂU HỎI, RUBRIC (các ý cần có) và TRẢ LỜI của học sinh. Chấm theo rubric, chấp nhận cách diễn đạt khác nếu đúng ý. Không viết lại đáp án hộ học sinh; phần góp ý phải gợi mở (đặt câu hỏi, chỉ chỗ cần đọc lại). Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác: {\"diem\": số từ 0 đến 1, \"nhan_xet\": \"1–2 câu nhận xét điều đã làm được\", \"goi_y\": \"1–2 câu gợi mở để học sinh tự sửa\"}".to_string(),
-            300,
+            "Bạn là giáo viên Ngữ văn THCS chấm phần Đọc hiểu trong ứng dụng ReadClue. Đầu vào gồm CÂU HỎI, RUBRIC (các ý cần có, đánh số 1, 2, …), TRẢ LỜI CỦA HỌC SINH và VĂN BẢN. Xét lần lượt từng ý của rubric: ý đạt khi bài làm nêu được ý đó, chấp nhận cách diễn đạt khác nếu đúng ý. Với ý đạt, \"trich\" phải là một cụm từ chép nguyên văn từ TRẢ LỜI CỦA HỌC SINH (không lấy từ văn bản, không sửa chữ, không thêm dấu); ý không đạt thì \"trich\" là chuỗi rỗng. Không cho điểm. Không viết lại đáp án hộ học sinh, không nhắc nội dung của ý còn thiếu; góp ý phải gợi mở (đặt câu hỏi, chỉ chỗ cần đọc lại). Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác: {\"y\": [{\"dat\": true hoặc false, \"trich\": \"cụm từ trong bài làm\"}, …] (đúng số phần tử và đúng thứ tự như RUBRIC), \"nhan_xet\": \"1–2 câu về điều đã làm được\", \"goi_y\": \"1–2 câu hỏi gợi mở cho ý còn thiếu, rỗng nếu đủ ý\"}".to_string(),
+            700,
         ),
         Task::DraftQuestions => (
             "Bạn soạn câu hỏi Đọc hiểu Ngữ văn THCS theo cấu trúc đề thi vào lớp 10 cho ứng dụng ReadClue. Đầu vào là một văn bản, mỗi câu có số thứ tự [0], [1]… Soạn 5 câu: 2 câu nhận biết (trắc nghiệm 4 lựa chọn), 2 câu thông hiểu (1 trắc nghiệm, 1 trả lời ngắn), 1 câu vận dụng (trả lời ngắn 5–7 dòng). Mỗi câu ghi số các câu căn cứ trong văn bản. Chỉ trả về một mảng JSON, mỗi phần tử: {\"kind\": \"mcq\"|\"short\", \"skill\": \"nhan_biet\"|\"thong_hieu\"|\"van_dung\", \"prompt\": \"...\", \"choices\": [..] (chỉ với mcq), \"answer_index\": số (chỉ với mcq), \"rubric\": [{\"y\": \"ý cần có\", \"tu_khoa\": [\"...\"], \"goi_y\": \"...\"}] (chỉ với short), \"evidence\": [số câu], \"explanation\": \"...\"}".to_string(),
@@ -176,6 +176,14 @@ mod tests {
             assert!(limit > 0);
         }
         assert!(instructions(&Task::Translate { target_language: "tiếng Anh".into() }).0.contains("tiếng Anh"));
+    }
+
+    #[test]
+    fn loi_dan_cham_theo_tung_y_khong_cho_diem() {
+        let (system, limit) = instructions(&Task::Grade);
+        assert!(system.contains("{\"y\": [{\"dat\""), "khuôn JSON từng ý");
+        assert!(!system.contains("\"diem\""), "không còn xin mô hình tự cho điểm");
+        assert_eq!(limit, 700);
     }
 
     #[test]

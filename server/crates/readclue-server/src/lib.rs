@@ -28,12 +28,26 @@ pub struct AppState {
     pub gateway: Option<Arc<Gateway>>,
     /// Giới hạn số lời gọi mô hình cùng lúc, để chấm bài ẩn danh không làm quá tải máy mô hình.
     pub model_slots: Arc<Semaphore>,
+    /// Công tắc AI chấm cho học sinh (`READCLUE_AI_GRADING=on`, design D8). Tắt thì trả lời ngắn
+    /// chỉ chấm theo từ khoá dù đã cấu hình mô hình; soạn nháp của người duyệt không phụ thuộc.
+    pub ai_grading: bool,
 }
 
 impl AppState {
+    /// AI chấm mặc định tắt; bật bằng [`AppState::with_ai_grading`].
     pub fn new(pool: PgPool, gateway: Option<Arc<Gateway>>) -> Self {
-        Self { pool, gateway, model_slots: Arc::new(Semaphore::new(4)) }
+        Self { pool, gateway, model_slots: Arc::new(Semaphore::new(4)), ai_grading: false }
     }
+
+    pub fn with_ai_grading(mut self, on: bool) -> Self {
+        self.ai_grading = on;
+        self
+    }
+}
+
+/// Đọc công tắc `READCLUE_AI_GRADING`: chỉ `on` mới bật AI chấm cho học sinh.
+pub fn ai_grading_from_env() -> bool {
+    std::env::var("READCLUE_AI_GRADING").is_ok_and(|v| v.trim().eq_ignore_ascii_case("on"))
 }
 
 /// Dựng gateway mô hình từ biến môi trường `READCLUE_LLM_URL`, `READCLUE_LLM_MODEL`,

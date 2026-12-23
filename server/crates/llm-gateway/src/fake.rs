@@ -42,8 +42,7 @@ fn answer(masked: &str, task: &Task) -> String {
             .collect::<Vec<_>>()
             .join("\n"),
         Task::Answer => answer_from_sources(masked),
-        // Giả lập chấm: không hiểu ngôn ngữ, chỉ trả JSON đúng khuôn để kiểm luồng phân tích.
-        Task::Grade => r#"{"diem": 0.5, "nhan_xet": "Đã trả lời đúng hướng.", "goi_y": "Đọc lại câu căn cứ và nêu thêm một ý."}"#.to_string(),
+        Task::Grade => grade_items(&lines),
         Task::DraftQuestions => "[]".to_string(),
         Task::Write => {
             let seed = lines
@@ -53,6 +52,46 @@ fn answer(masked: &str, task: &Task) -> String {
             format!("Viết tiếp: {seed}")
         }
     }
+}
+
+/// Giả lập chấm theo từng ý: không hiểu ngôn ngữ, chỉ trả JSON đúng khuôn của `Task::Grade`.
+///
+/// Lời nhắc chấm có dạng `CÂU HỎI: …`, `RUBRIC …` với các dòng `1. …`, `2. …`, `TRẢ LỜI CỦA HỌC
+/// SINH:` rồi bài làm, cuối cùng `VĂN BẢN:`. Kết quả có đúng số ý như rubric: ý 1 đạt với trích
+/// dẫn là hai âm tiết đầu của bài làm, các ý sau không đạt.
+fn grade_items(lines: &[&str]) -> String {
+    let section = |start: &str, stop: &str| -> Vec<&str> {
+        lines
+            .iter()
+            .skip_while(|line| !line.starts_with(start))
+            .skip(1)
+            .take_while(|line| !line.starts_with(stop))
+            .copied()
+            .collect()
+    };
+    let points = section("RUBRIC", "TRẢ LỜI")
+        .iter()
+        .filter(|line| ordered_marker(line).is_some())
+        .count();
+    let answer = section("TRẢ LỜI", "VĂN BẢN:").join(" ");
+    let quote: Vec<&str> = answer
+        .split_whitespace()
+        .map(|word| word.trim_matches(|c: char| !c.is_alphanumeric() && !matches!(c, '[' | ']' | '_')))
+        .filter(|word| !word.is_empty())
+        .take(2)
+        .collect();
+    let items: Vec<serde_json::Value> = (0..points)
+        .map(|n| match n {
+            0 if !quote.is_empty() => serde_json::json!({"dat": true, "trich": quote.join(" ")}),
+            _ => serde_json::json!({"dat": false, "trich": ""}),
+        })
+        .collect();
+    serde_json::json!({
+        "y": items,
+        "nhan_xet": "Em đã trả lời đúng hướng.",
+        "goi_y": "Em đọc lại câu căn cứ và thử nêu thêm một ý.",
+    })
+    .to_string()
 }
 
 /// Tách phần đánh dấu khối ở đầu dòng (tiêu đề, gạch đầu dòng, danh sách có số, trích
@@ -255,6 +294,19 @@ mod tests {
     fn summary_covers_exactly_the_selected_lines() {
         let out = answer("Đoạn một. Thêm.\nĐoạn hai. Thêm.", &Task::Summarize);
         assert_eq!(out, "Tóm tắt 2 đoạn: Đoạn một Đoạn hai");
+    }
+
+    #[test]
+    fn grade_returns_one_verdict_per_rubric_point() {
+        let prompt = "CÂU HỎI: Hình ảnh nói lên điều gì?\n\nRUBRIC (các ý cần có, theo thứ tự):\n1. Ý một\n2. Ý hai\n3. Ý ba\n\nTRẢ LỜI CỦA HỌC SINH:\n\"Người phụ, nữ rất thủy chung.\n\nVĂN BẢN:\n1. Dòng thơ có số";
+        let out: serde_json::Value = serde_json::from_str(&answer(prompt, &Task::Grade)).unwrap();
+        let items = out["y"].as_array().unwrap();
+        assert_eq!(items.len(), 3, "đúng số ý của rubric, không đếm dòng trong văn bản");
+        assert_eq!(items[0]["dat"], true);
+        assert_eq!(items[0]["trich"], "Người phụ");
+        assert_eq!(items[1]["dat"], false);
+        assert_eq!(items[2]["trich"], "");
+        assert!(out.get("diem").is_none(), "khuôn mới không có điểm tự cho");
     }
 
     #[test]
