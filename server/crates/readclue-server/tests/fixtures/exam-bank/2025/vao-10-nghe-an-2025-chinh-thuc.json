@@ -1,0 +1,124 @@
+{
+  "ma": "vao-10-nghe-an-2025-chinh-thuc",
+  "ky_thi": "vao_10",
+  "loai": "chinh_thuc",
+  "nam": 2025,
+  "dia_phuong": "Nghệ An",
+  "don_vi": "Sở GD&ĐT Nghệ An",
+  "khoi": 9,
+  "nguon_url": "https://example.invalid/de-gia/vao-10-nghe-an-2025-chinh-thuc",
+  "doi_chieu_url": "https://example.invalid/doi-chieu/vao-10-nghe-an-2025-chinh-thuc",
+  "dap_an": {
+    "loai": "chinh_thuc",
+    "ghi_chu": "Hướng dẫn chấm của Sở (giả)"
+  },
+  "mau": "nghe-an-2025",
+  "ghi_chu": "DỮ LIỆU GIẢ cho test: văn bản và câu hỏi do nhóm ReadClue tự viết, không phải đề thật.",
+  "van_ban": [
+    {
+      "so": 1,
+      "ten": "Cây bàng sân trường",
+      "tac_gia": "Nhóm ReadClue",
+      "xuat_xu": "(Văn bản giả do nhóm ReadClue tự viết cho test)",
+      "the_loai": "tho",
+      "chu_de": [
+        "tuổi học trò"
+      ],
+      "quyen": "original",
+      "xac_nhan_quyen": {
+        "nguoi": "Nhóm ReadClue",
+        "ngay": "2026-12-23"
+      },
+      "noi_dung": "Cây bàng đứng giữa sân\nChe mát cả tuổi thơ\nLá xanh như bàn tay\nVẫy chào chúng em mãi\n\nMùa đông bàng thay áo\nLá đỏ rụng đầy sân\nChúng em nhặt từng chiếc\nÉp vào trang vở gần"
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "diem": 0.5,
+      "muc": "nhan_biet",
+      "dang": "the_loai_the_tho",
+      "de_bai": "Văn bản được viết theo thể thơ nào?",
+      "lua_chon": [
+        "Lục bát",
+        "Năm chữ",
+        "Bảy chữ",
+        "Tự do"
+      ],
+      "dap_an_dung": 1,
+      "giai_thich": "Mỗi dòng thơ có năm chữ.",
+      "huong_dan_cham": [
+        "Đáp án B: thể thơ năm chữ."
+      ]
+    },
+    {
+      "so": 2,
+      "diem": 0.5,
+      "muc": "nhan_biet",
+      "dang": "chi_tiet_hinh_anh",
+      "de_bai": "Tìm hình ảnh cây bàng vào mùa đông.",
+      "huong_dan_cham": [
+        {
+          "y": "Bàng thay áo, lá đỏ rụng đầy sân",
+          "tu_khoa": [
+            "lá đỏ",
+            "thay áo",
+            "rụng"
+          ],
+          "goi_y": "Khổ thơ thứ hai tả lá bàng thế nào?"
+        }
+      ],
+      "can_cu": [
+        "Lá đỏ rụng đầy sân"
+      ]
+    },
+    {
+      "so": 3,
+      "diem": 1,
+      "muc": "thong_hieu",
+      "dang": "bien_phap_tu_tu",
+      "de_bai": "Nêu tác dụng của phép so sánh \"Lá xanh như bàn tay\".",
+      "huong_dan_cham": [
+        {
+          "y": "Chỉ ra phép so sánh lá với bàn tay",
+          "tu_khoa": [
+            "so sánh",
+            "bàn tay"
+          ],
+          "goi_y": "Lá bàng được ví với gì?"
+        },
+        {
+          "y": "Cây bàng gần gũi, thân thiết",
+          "tu_khoa": [
+            "gần gũi",
+            "thân thiết",
+            "thân thương"
+          ],
+          "goi_y": "Cây bàng giống như ai với các em?"
+        }
+      ],
+      "can_cu": [
+        "Lá xanh như bàn tay"
+      ]
+    },
+    {
+      "so": 4,
+      "diem": 1,
+      "muc": "van_dung",
+      "dang": "lien_he_ban_than",
+      "de_bai": "Em có kỉ niệm nào với sân trường? Viết 3–5 dòng.",
+      "huong_dan_cham": [
+        {
+          "y": "Kể một kỉ niệm cụ thể",
+          "tu_khoa": [
+            "kỉ niệm",
+            "kỷ niệm",
+            "nhớ"
+          ],
+          "goi_y": "Em nhớ nhất điều gì ở sân trường?"
+        }
+      ]
+    }
+  ],
+  "phan_viet": "Phần Viết (giả): viết đoạn văn khoảng 200 chữ."
+}

@@ -1,0 +1,136 @@
+{
+  "ma": "vao-10-hue-2026-minh-hoa",
+  "ky_thi": "vao_10",
+  "loai": "minh_hoa",
+  "nam": 2026,
+  "dia_phuong": "Huế",
+  "don_vi": "Sở GD&ĐT Huế",
+  "khoi": 9,
+  "nguon_url": "https://example.invalid/de-gia/vao-10-hue-2026-minh-hoa",
+  "doi_chieu_url": "https://example.invalid/doi-chieu/vao-10-hue-2026-minh-hoa",
+  "dap_an": {
+    "loai": "chinh_thuc",
+    "ghi_chu": "Hướng dẫn chấm đề minh họa của Sở (giả)"
+  },
+  "mau": null,
+  "ghi_chu": "DỮ LIỆU GIẢ cho test: văn bản và câu hỏi do nhóm ReadClue tự viết, không phải đề thật.",
+  "van_ban": [
+    {
+      "so": 1,
+      "ten": "Lắng nghe người khác",
+      "tac_gia": "Nhóm ReadClue",
+      "xuat_xu": "(Văn bản giả do nhóm ReadClue tự viết cho test)",
+      "the_loai": "nghi_luan",
+      "chu_de": [
+        "kĩ năng sống"
+      ],
+      "quyen": "original",
+      "xac_nhan_quyen": {
+        "nguoi": "Nhóm ReadClue",
+        "ngay": "2026-12-23"
+      },
+      "noi_dung": "Lắng nghe là một kĩ năng ít được dạy nhưng rất cần. Khi lắng nghe, ta hiểu điều người khác thật sự muốn nói. Nhiều cuộc cãi vã bắt đầu chỉ vì không ai chịu nghe ai.\nLắng nghe không có nghĩa là im lặng cho qua. Người biết lắng nghe sẽ hỏi lại, ghi nhớ và đáp lời đúng lúc. Vì thế, mỗi người nên tập lắng nghe từ những cuộc trò chuyện nhỏ trong gia đình."
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "diem": 0.5,
+      "muc": "nhan_biet",
+      "dang": "luan_de_luan_diem",
+      "de_bai": "Xác định luận đề của văn bản.",
+      "huong_dan_cham": [
+        {
+          "y": "Lắng nghe là kĩ năng cần thiết",
+          "tu_khoa": [
+            "lắng nghe"
+          ],
+          "goi_y": "Văn bản bàn về kĩ năng nào?"
+        }
+      ]
+    },
+    {
+      "so": 2,
+      "diem": 0.5,
+      "muc": "nhan_biet",
+      "dang": "chi_tiet_hinh_anh",
+      "de_bai": "Theo tác giả, người biết lắng nghe sẽ làm gì?",
+      "huong_dan_cham": [
+        {
+          "y": "Hỏi lại, ghi nhớ, đáp lời đúng lúc",
+          "tu_khoa": [
+            "hỏi lại",
+            "ghi nhớ",
+            "đáp lời"
+          ],
+          "goi_y": "Đọc lại đoạn thứ hai."
+        }
+      ],
+      "can_cu": [
+        "Người biết lắng nghe sẽ hỏi lại"
+      ]
+    },
+    {
+      "so": 3,
+      "diem": 1,
+      "muc": "thong_hieu",
+      "dang": "tieng_viet",
+      "de_bai": "Chỉ ra phép liên kết được dùng ở câu cuối văn bản.",
+      "huong_dan_cham": [
+        {
+          "y": "Phép nối",
+          "tu_khoa": [
+            "phép nối",
+            "vì thế"
+          ],
+          "goi_y": "Từ nào mở đầu câu cuối?"
+        }
+      ]
+    },
+    {
+      "so": 4,
+      "diem": 1,
+      "muc": "thong_hieu",
+      "dang": "noi_dung_chu_de",
+      "de_bai": "Nêu nội dung chính của đoạn thứ hai.",
+      "huong_dan_cham": [
+        {
+          "y": "Lắng nghe là chủ động, không phải im lặng",
+          "tu_khoa": [
+            "chủ động",
+            "không phải im lặng",
+            "không có nghĩa là im lặng"
+          ],
+          "goi_y": "Lắng nghe khác im lặng ở đâu?"
+        }
+      ]
+    },
+    {
+      "so": 5,
+      "diem": 1,
+      "muc": "van_dung",
+      "dang": "lien_he_ban_than",
+      "dap_an_loai": "ai_soan_da_duyet",
+      "de_bai": "Em có đồng tình với ý kiến \"mỗi người nên tập lắng nghe từ những cuộc trò chuyện nhỏ trong gia đình\" không? Vì sao?",
+      "huong_dan_cham": [
+        {
+          "y": "Nêu rõ đồng tình hay không",
+          "tu_khoa": [
+            "đồng tình",
+            "đồng ý"
+          ],
+          "goi_y": "Em chọn đồng tình hay không?"
+        },
+        {
+          "y": "Lí giải",
+          "tu_khoa": [
+            "vì"
+          ],
+          "goi_y": "Vì sao em nghĩ vậy?"
+        }
+      ]
+    }
+  ],
+  "phan_viet": "Phần Viết (giả): viết đoạn văn khoảng 200 chữ.",
+  "thoi_gian_phut": 45
+}

@@ -4,7 +4,7 @@ use anyhow::Context;
 use axum::http::{header, HeaderValue, Method};
 use readclue_server::attempt::AttemptKey;
 use readclue_server::auth::auth_from_env;
-use readclue_server::{ai_grading_from_env, gate, gateway_from_env, router, AppState, BudgetConfig};
+use readclue_server::{ai_grading_from_env, exam_bank_preview_from_env, gate, gateway_from_env, router, AppState, BudgetConfig};
 use sqlx::postgres::PgPoolOptions;
 use tower_http::cors::CorsLayer;
 use tower_http::services::{ServeDir, ServeFile};
@@ -49,6 +49,10 @@ async fn main() -> anyhow::Result<()> {
     if proxy_secret.is_some() {
         tracing::info!("đã bật khoá cổng web (READCLUE_PROXY_SECRET): /api/* chỉ nhận yêu cầu qua Cloudflare Pages");
     }
+    let exam_bank_preview = exam_bank_preview_from_env();
+    if exam_bank_preview {
+        tracing::warn!("READCLUE_EXAM_BANK_PREVIEW: xem trước kho đề, học sinh thấy cả văn bản chưa rõ quyền sử dụng (chỉ dùng ở máy nội bộ)");
+    }
     let version = gate::version_from_env();
     tracing::info!(%version, "phiên bản");
     let attempt_key = AttemptKey::from_env().context("đọc READCLUE_ATTEMPT_SECRET")?;
@@ -60,7 +64,8 @@ async fn main() -> anyhow::Result<()> {
         .with_demo(demo)
         .with_version(version)
         .with_proxy_secret(proxy_secret)
-        .with_attempt_key(attempt_key);
+        .with_attempt_key(attempt_key)
+        .with_exam_bank_preview(exam_bank_preview);
     let mut app = router(state);
 
     if let Ok(dir) = std::env::var("READCLUE_WEB_DIR") {

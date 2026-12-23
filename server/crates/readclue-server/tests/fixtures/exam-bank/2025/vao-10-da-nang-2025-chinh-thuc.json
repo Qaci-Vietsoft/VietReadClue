@@ -1,0 +1,146 @@
+{
+  "ma": "vao-10-da-nang-2025-chinh-thuc",
+  "ky_thi": "vao_10",
+  "loai": "chinh_thuc",
+  "nam": 2025,
+  "dia_phuong": "Đà Nẵng",
+  "don_vi": "Sở GD&ĐT Đà Nẵng",
+  "khoi": 9,
+  "nguon_url": "https://example.invalid/de-gia/vao-10-da-nang-2025-chinh-thuc",
+  "doi_chieu_url": "https://example.invalid/doi-chieu/vao-10-da-nang-2025-chinh-thuc",
+  "dap_an": {
+    "loai": "chinh_thuc",
+    "ghi_chu": "Hướng dẫn chấm của Sở (giả)"
+  },
+  "mau": "da-nang-2025",
+  "ghi_chu": "DỮ LIỆU GIẢ cho test: văn bản và câu hỏi do nhóm ReadClue tự viết, không phải đề thật.",
+  "van_ban": [
+    {
+      "so": 1,
+      "ten": "Chiếc diều của An",
+      "tac_gia": "Nhóm ReadClue",
+      "xuat_xu": "(Văn bản giả do nhóm ReadClue tự viết cho test)",
+      "the_loai": "truyen",
+      "chu_de": [
+        "gia đình",
+        "nghị lực"
+      ],
+      "quyen": "original",
+      "xac_nhan_quyen": {
+        "nguoi": "Nhóm ReadClue",
+        "ngay": "2026-12-23"
+      },
+      "noi_dung": "Chiều nào An cũng ra đê thả diều. Chiếc diều giấy do ông làm cho em từ năm lớp ba. Một hôm gió to, dây đứt, chiếc diều bay mất về phía bãi sông. An khóc suốt buổi tối.\nSáng hôm sau, ông dắt An ra hiên, đưa cho em một chiếc diều mới. Ông bảo: \"Diều mất thì mình làm lại, miễn là cháu còn muốn bay.\" An ôm chiếc diều, thấy lòng mình nhẹ như mây."
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "diem": 0.5,
+      "muc": "nhan_biet",
+      "dang": "ngoi_ke_diem_nhin",
+      "de_bai": "Xác định ngôi kể của văn bản.",
+      "huong_dan_cham": [
+        {
+          "y": "Ngôi thứ ba",
+          "tu_khoa": [
+            "thứ ba",
+            "ngôi ba"
+          ],
+          "goi_y": "Người kể có xưng \"tôi\" không?"
+        }
+      ]
+    },
+    {
+      "so": 2,
+      "diem": 0.5,
+      "muc": "nhan_biet",
+      "dang": "chi_tiet_hinh_anh",
+      "de_bai": "Ai đã làm chiếc diều giấy cho An?",
+      "huong_dan_cham": [
+        {
+          "y": "Ông",
+          "tu_khoa": [
+            "ông"
+          ],
+          "goi_y": "Đọc lại câu thứ hai."
+        }
+      ],
+      "can_cu": [
+        "Chiếc diều giấy do ông làm cho em"
+      ]
+    },
+    {
+      "so": 3,
+      "diem": 1,
+      "muc": "thong_hieu",
+      "dang": "bien_phap_tu_tu",
+      "de_bai": "Nêu tác dụng của phép so sánh trong câu \"An ôm chiếc diều, thấy lòng mình nhẹ như mây.\"",
+      "huong_dan_cham": [
+        {
+          "y": "Chỉ ra phép so sánh",
+          "tu_khoa": [
+            "so sánh",
+            "như mây"
+          ],
+          "goi_y": "Lòng An được ví với gì?"
+        },
+        {
+          "y": "An vui, nhẹ nhõm",
+          "tu_khoa": [
+            "nhẹ nhõm",
+            "vui"
+          ],
+          "goi_y": "An cảm thấy thế nào?"
+        }
+      ],
+      "can_cu": [
+        "thấy lòng mình nhẹ như mây"
+      ]
+    },
+    {
+      "so": 4,
+      "diem": 1,
+      "muc": "thong_hieu",
+      "dang": "cam_xuc_thai_do",
+      "de_bai": "Tâm trạng của An thay đổi thế nào từ tối hôm trước tới sáng hôm sau?",
+      "huong_dan_cham": [
+        {
+          "y": "Buồn khi mất diều",
+          "tu_khoa": [
+            "buồn",
+            "khóc"
+          ],
+          "goi_y": "Tối hôm đó An làm gì?"
+        },
+        {
+          "y": "Vui khi có diều mới",
+          "tu_khoa": [
+            "vui",
+            "nhẹ"
+          ],
+          "goi_y": "Sáng hôm sau An thấy lòng mình ra sao?"
+        }
+      ]
+    },
+    {
+      "so": 5,
+      "diem": 1,
+      "muc": "van_dung",
+      "dang": "thong_diep_bai_hoc",
+      "de_bai": "Câu nói của ông gợi cho em bài học gì?",
+      "huong_dan_cham": [
+        {
+          "y": "Không bỏ cuộc khi gặp thất bại",
+          "tu_khoa": [
+            "bỏ cuộc",
+            "làm lại",
+            "cố gắng"
+          ],
+          "goi_y": "Ông khuyên An làm gì khi mất diều?"
+        }
+      ]
+    }
+  ],
+  "phan_viet": "Phần Viết (giả): viết đoạn văn khoảng 200 chữ."
+}

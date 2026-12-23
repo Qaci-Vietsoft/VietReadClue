@@ -15,6 +15,7 @@ pub mod coverage;
 pub mod drafting;
 pub mod export;
 pub mod exam;
+pub mod exam_bank;
 pub mod gate;
 pub mod grade_cache;
 pub mod grading;
@@ -65,6 +66,9 @@ pub struct AppState {
     pub attempt_key: Arc<attempt::AttemptKey>,
     /// Câu đã dùng quyền sửa trong lần làm tự luyện (chỉ trong bộ nhớ).
     pub spent: Arc<attempt::SpentQuestions>,
+    /// Chế độ xem trước kho đề (`READCLUE_EXAM_BANK_PREVIEW=1`, T38): bật thì đường học sinh trả cả
+    /// văn bản chưa rõ quyền sử dụng. Chỉ dùng ở máy thử nghiệm nội bộ; bản trên mạng để tắt.
+    pub exam_bank_preview: bool,
 }
 
 impl AppState {
@@ -84,7 +88,14 @@ impl AppState {
             limits: Arc::default(),
             attempt_key: Arc::new(attempt::AttemptKey::random()),
             spent: Arc::default(),
+            exam_bank_preview: false,
         }
+    }
+
+    /// Bật xem trước kho đề (xem [`exam_bank_preview_from_env`]).
+    pub fn with_exam_bank_preview(mut self, on: bool) -> Self {
+        self.exam_bank_preview = on;
+        self
     }
 
     /// Bật chế độ dữ liệu giả lập (xem [`gate::demo_mode_from_env`]).
@@ -131,6 +142,12 @@ impl AppState {
         self.ai_grading = on;
         self
     }
+}
+
+/// Đọc công tắc `READCLUE_EXAM_BANK_PREVIEW`: chỉ `1` (hoặc `on`, `true`) mới bật xem trước văn
+/// bản chưa rõ quyền ở đường học sinh.
+pub fn exam_bank_preview_from_env() -> bool {
+    std::env::var("READCLUE_EXAM_BANK_PREVIEW").is_ok_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "1" | "on" | "true"))
 }
 
 /// Đọc công tắc `READCLUE_AI_GRADING`: chỉ `on` mới bật AI chấm cho học sinh.

@@ -12,6 +12,12 @@
 //! Đề thi thử: `cargo run --bin seed -- ../content/exams [--check]`. Mẫu đề nằm ở
 //! `<thư mục>/templates/*.json`; tệp có khoá `mau` là tệp đề. Câu đề nguồn `ai` chỉ được duyệt
 //! khi tệp có bản ghi `review` (bỏ qua `--approve-demo`).
+//!
+//! Kho đề thật (T38): `cargo run --bin seed -- ../corpus/private/exams [--check] [--approve-demo]
+//! [--taxonomy <tệp>]`. Tệp có khoá `ma` là tệp đề chuẩn hoá (`<ma>.json`, có thể nằm trong thư mục
+//! con theo năm). Bảng dạng câu hỏi mặc định `../content/taxonomy/question-types.json`. `--check`
+//! báo mọi lỗi của từng tệp (thiếu link gốc, dạng lạ, quyền thiếu người xác nhận, câu AI trong đề
+//! chính thức...) và câu sẽ nạp ở nháp; tệp ghi `xac_minh: chua_tim_thay` được bỏ qua.
 
 use std::path::{Path, PathBuf};
 
@@ -19,10 +25,24 @@ use anyhow::{bail, Context};
 use readclue_server::content::{check, upsert, SeedPassage};
 use readclue_server::coverage::Coverage;
 use readclue_server::exam::{self, ExamFile, ExamTemplate};
+use readclue_server::exam_bank::{self, BankFile, Taxonomy};
 use readclue_server::export::{approved_in_db, export_approved};
 use readclue_server::text::features;
 use sqlx::postgres::PgPoolOptions;
 use sqlx::PgPool;
+
+/// Bảng dạng câu hỏi: `--taxonomy` nếu có, không thì tìm ở `content/taxonomy` của repo.
+fn find_taxonomy(given: Option<PathBuf>) -> anyhow::Result<Option<Taxonomy>> {
+    if let Some(p) = given {
+        return Ok(Some(Taxonomy::read(&p)?));
+    }
+    let candidates = [
+        PathBuf::from("../content/taxonomy/question-types.json"),
+        PathBuf::from("content/taxonomy/question-types.json"),
+        PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../content/taxonomy/question-types.json")),
+    ];
+    candidates.iter().find(|p| p.is_file()).map(|p| Taxonomy::read(p)).transpose()
+}
 
 fn json_files(dir: &Path) -> anyhow::Result<Vec<std::path::PathBuf>> {
     let mut files: Vec<_> = std::fs::read_dir(dir)
@@ -39,6 +59,7 @@ async fn main() -> anyhow::Result<()> {
     dotenvy::dotenv().ok();
     let mut dir = None;
     let mut to = None;
+    let mut taxonomy_path = None;
     let (mut approve, mut only_check, mut with_db, mut export) = (false, false, false, false);
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
@@ -48,13 +69,14 @@ async fn main() -> anyhow::Result<()> {
             "--db" => with_db = true,
             "--export-approved" => export = true,
             "--to" => to = Some(PathBuf::from(args.next().context("--to cần một thư mục")?)),
+            "--taxonomy" => taxonomy_path = Some(PathBuf::from(args.next().context("--taxonomy cần một tệp")?)),
             flag if flag.starts_with("--") => bail!("không hiểu tuỳ chọn {flag}"),
             _ => dir = Some(PathBuf::from(a)),
         }
     }
     let dir = dir.unwrap_or_else(|| "../content/seed".into());
 
-    let files = json_files(&dir)?;
+    let files = exam_bank::json_files_recursive(&dir)?;
     let templates_dir = dir.join("templates");
     let template_files = if templates_dir.is_dir() { json_files(&templates_dir)? } else { Vec::new() };
     if files.is_empty() && template_files.is_empty() {
@@ -71,8 +93,13 @@ async fn main() -> anyhow::Result<()> {
     let mut passages = Vec::new();
     let mut coverage = Coverage::default();
     let mut exams: Vec<ExamFile> = Vec::new();
+    let mut bank: Vec<(PathBuf, BankFile)> = Vec::new();
     for f in &files {
         let raw: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(f)?).with_context(|| format!("đọc {}", f.display()))?;
+        if raw.get("ma").is_some() {
+            bank.push((f.clone(), serde_json::from_value(raw).with_context(|| format!("đọc tệp đề {}", f.display()))?));
+            continue;
+        }
         if raw.get("mau").is_some() {
             exams.push(serde_json::from_value(raw).with_context(|| format!("đọc tệp đề {}", f.display()))?);
             continue;
@@ -95,7 +122,15 @@ async fn main() -> anyhow::Result<()> {
         };
         println!("đề {:<24} {} · {} văn bản · {}/{} câu đã duyệt · {status}", e.slug, t.ten, e.van_ban.len(), c.approved, t.cau.len());
     }
+    let taxonomy = find_taxonomy(taxonomy_path)?;
+    if !bank.is_empty() {
+        let tax = taxonomy.as_ref().context("tệp đề thật cần bảng dạng câu hỏi: không tìm thấy content/taxonomy/question-types.json (dùng --taxonomy)")?;
+        check_bank(&mut bank, tax, approve)?;
+    }
     if only_check {
+        if passages.is_empty() && exams.is_empty() && templates.is_empty() {
+            return Ok(());
+        }
         print!("{}", coverage.render());
         if with_db {
             compare_with_db(&connect().await?, &passages).await?;
@@ -116,6 +151,15 @@ async fn main() -> anyhow::Result<()> {
     for e in &exams {
         exam::upsert_exam(&pool, e, approve).await?;
     }
+    if let Some(tax) = &taxonomy {
+        tax.upsert(&pool).await?;
+    }
+    for (_, f) in &bank {
+        exam_bank::upsert(&pool, f, taxonomy.as_ref().expect("đã kiểm bảng dạng"), approve).await?;
+    }
+    if !bank.is_empty() {
+        println!("Đã nạp {} đề thật (văn bản chưa ghi quyền mang quyền \"chưa rõ\", không hiện cho học sinh trên bản mạng).", bank.len());
+    }
     println!(
         "Đã nạp {} văn bản, {} mẫu đề, {} đề{}.",
         passages.len(),
@@ -123,6 +167,42 @@ async fn main() -> anyhow::Result<()> {
         exams.len(),
         if approve { " (câu hỏi mẫu đánh dấu đã duyệt để chạy thử; câu AI soạn và câu đề nguồn ai vẫn là nháp trừ khi tệp có bản ghi duyệt)" } else { "" }
     );
+    Ok(())
+}
+
+/// Kiểm mọi tệp đề thật, in báo cáo từng đề và tổng số theo loại đáp án; bỏ tệp `chua_tim_thay`.
+/// Có lỗi thì in hết rồi dừng, không nạp gì.
+fn check_bank(bank: &mut Vec<(PathBuf, BankFile)>, tax: &Taxonomy, approve: bool) -> anyhow::Result<()> {
+    bank.retain(|(_, f)| {
+        if f.not_found() {
+            println!("đề {} · bỏ qua: chưa tìm thấy toàn văn", f.ma);
+        }
+        !f.not_found()
+    });
+    let mut errors = Vec::new();
+    if let Err(e) = exam_bank::check_set(bank) {
+        errors.push(e.to_string());
+    }
+    let (mut official, mut reference, mut missing) = (0, 0, 0);
+    for (path, f) in bank.iter() {
+        match f.check(tax, approve) {
+            Ok(c) => {
+                println!("{}", f.report(&c));
+                let complete = f.cau.iter().all(|q| !q.huong_dan_cham.is_empty());
+                match (complete, c.answer_source.as_str()) {
+                    (true, "chinh_thuc") => official += 1,
+                    (true, "tham_khao") => reference += 1,
+                    _ => missing += 1,
+                }
+            }
+            Err(e) => errors.push(format!("{}:\n  {}", path.display(), e.to_string().replace('\n', "\n  "))),
+        }
+    }
+    println!("Đề thật: {} tệp · đủ hướng dẫn chấm chính thức {official}, tham khảo {reference}, thiếu {missing}.", bank.len());
+    if !errors.is_empty() {
+        eprintln!("\nLỗi tệp đề thật:\n{}", errors.join("\n"));
+        bail!("{} lỗi trong tệp đề thật", errors.len());
+    }
     Ok(())
 }
 
