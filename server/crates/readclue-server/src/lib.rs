@@ -4,6 +4,7 @@
 //! máy học sinh. Khi học sinh vào lớp bằng mã (có xác nhận phụ huynh đồng ý), bài làm được ghi
 //! lại để giáo viên xem.
 
+pub mod auth;
 pub mod content;
 pub mod eval;
 pub mod coverage;
@@ -12,8 +13,9 @@ pub mod export;
 pub mod grading;
 pub mod text;
 
-mod routes;
 mod error;
+mod google_keys;
+mod routes;
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -35,12 +37,20 @@ pub struct AppState {
     /// Công tắc AI chấm cho học sinh (`READCLUE_AI_GRADING=on`, design D8). Tắt thì trả lời ngắn
     /// chỉ chấm theo từ khoá dù đã cấu hình mô hình; soạn nháp của người duyệt không phụ thuộc.
     pub ai_grading: bool,
+    /// Đăng nhập giáo viên; `None` khi chưa cấu hình: mọi đường cần phiên giáo viên trả 503.
+    pub auth: Option<Arc<auth::TeacherAuth>>,
 }
 
 impl AppState {
     /// AI chấm mặc định tắt; bật bằng [`AppState::with_ai_grading`].
     pub fn new(pool: PgPool, gateway: Option<Arc<Gateway>>) -> Self {
-        Self { pool, gateway, model_slots: Arc::new(Semaphore::new(4)), ai_grading: false }
+        Self { pool, gateway, model_slots: Arc::new(Semaphore::new(4)), ai_grading: false, auth: None }
+    }
+
+    /// Bật đăng nhập giáo viên (xem [`auth::auth_from_env`]).
+    pub fn with_auth(mut self, auth: Option<Arc<auth::TeacherAuth>>) -> Self {
+        self.auth = auth;
+        self
     }
 
     pub fn with_ai_grading(mut self, on: bool) -> Self {

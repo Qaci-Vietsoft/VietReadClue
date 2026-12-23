@@ -42,6 +42,10 @@ pub fn routes() -> Router<AppState> {
         .route("/api/questions/:id/check", post(check_choice))
         .route("/api/join", post(join_class))
         .route("/api/me", get(me))
+        .route("/api/auth/login", post(crate::auth::login))
+        .route("/api/auth/me", get(crate::auth::me))
+        .route("/api/auth/logout", post(crate::auth::logout))
+        .route("/api/teacher/classes", get(list_owned_classes).post(create_owned_class))
         .route("/api/classes", post(create_class))
         .route("/api/teacher/class", get(teacher_class))
         .route("/api/teacher/assignments", post(create_assignment))
@@ -127,7 +131,8 @@ struct PassageSummary {
 
 async fn health(State(state): State<AppState>) -> Json<Value> {
     let ai_grading = state.ai_grading && state.gateway.is_some();
-    Json(json!({ "ok": true, "model": state.gateway.is_some(), "ai_grading": ai_grading }))
+    let auth = state.auth.as_deref().map(|a| a.kind());
+    Json(json!({ "ok": true, "model": state.gateway.is_some(), "ai_grading": ai_grading, "auth": auth }))
 }
 
 async fn load_passage(state: &AppState, id: Uuid) -> Result<PassageRow, ApiError> {
