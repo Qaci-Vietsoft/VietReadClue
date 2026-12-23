@@ -1319,8 +1319,7 @@ async fn proxy_khoa_cong_web() {
 async fn demo_mode_chan_vao_lop() {
     let Some(db) = TestDb::new().await else { return };
     let normal = App::new(db.pool.clone());
-    let (_, class) = normal.call("POST", "/api/classes", Some(json!({"name": "9A"})), &[]).await;
-    let code = class["code"].as_str().unwrap().to_string();
+    let code = teacher_class(&normal, "gv-demo", "9A").await.code;
 
     let demo = App(router(AppState::new(db.pool.clone(), None).with_demo(true)));
     let join = json!({"code": code, "nickname": "Mèo", "parent_consent": true});

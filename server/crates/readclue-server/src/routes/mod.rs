@@ -7,8 +7,6 @@
 // làm mã khó đọc hơn.
 #![allow(clippy::type_complexity)]
 
-// Dòng đọc bằng `sqlx::query_as` dạng bộ (tuple) là cách viết quen của các đường API ở đây.
-#![allow(clippy::type_complexity)]
 
 mod attention;
 mod classroom;

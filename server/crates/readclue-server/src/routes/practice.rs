@@ -84,7 +84,7 @@ pub(super) struct GradedAnswer {
     /// Giữ cho web cũ; với câu trả lời ngắn luôn bằng `cham_y.cach_cham`.
     pub(super) graded_by: &'static str,
     /// Chỉ trắc nghiệm: giải thích của phương án học sinh đã chọn khi chọn sai (design D9).
-    /// `null` khi câu đang chờ sửa.
+    /// Vẫn hiện khi câu đang chờ sửa: chỉ nói vì sao lựa chọn của em chưa đúng, không lộ đáp án.
     pub(super) choice_explanation: Option<String>,
     /// Kết quả theo từng ý (design D1), chỉ có ở câu trả lời ngắn. Không chứa nội dung ý, từ
     /// khoá hay trọng số.
@@ -107,7 +107,6 @@ impl GradedAnswer {
         }
         if !show.explanation {
             self.explanation = None;
-            self.choice_explanation = None;
         }
         let has_expected = !self.expected_evidence.is_empty();
         if !show.expected_evidence {

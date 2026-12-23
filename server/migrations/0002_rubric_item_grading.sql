@@ -11,7 +11,7 @@ ALTER TABLE questions ADD COLUMN choice_explanations jsonb;
 -- Phán định từng ý của câu trả lời ngắn (design D1), chỉ có ở bài làm của học sinh trong lớp.
 -- Bài làm cũ để NULL ("chưa có chấm từng ý"). Bị xoá theo khi xoá học sinh (ON DELETE CASCADE
 -- sẵn có từ class_members → submissions → submission_answers).
-ALTER TABLE submission_answers ADD COLUMN items jsonb;
+ALTER TABLE submission_answers ADD COLUMN IF NOT EXISTS items jsonb;
 
 -- Đếm lời gọi mô hình theo ngày (giờ Việt Nam) cho trần chi phí. Không tham chiếu học sinh hay
 -- bài làm.
