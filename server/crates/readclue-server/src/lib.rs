@@ -4,12 +4,19 @@
 //! máy học sinh. Khi học sinh vào lớp bằng mã (có xác nhận phụ huynh đồng ý), bài làm được ghi
 //! lại để giáo viên xem.
 
+pub mod auth;
 pub mod content;
+pub mod eval;
+pub mod coverage;
+pub mod drafting;
+pub mod export;
+pub mod exam;
 pub mod grading;
 pub mod text;
 
-mod routes;
 mod error;
+mod google_keys;
+mod routes;
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -28,17 +35,44 @@ pub struct AppState {
     pub gateway: Option<Arc<Gateway>>,
     /// Giới hạn số lời gọi mô hình cùng lúc, để chấm bài ẩn danh không làm quá tải máy mô hình.
     pub model_slots: Arc<Semaphore>,
+    /// Công tắc AI chấm cho học sinh (`READCLUE_AI_GRADING=on`, design D8). Tắt thì trả lời ngắn
+    /// chỉ chấm theo từ khoá dù đã cấu hình mô hình; soạn nháp của người duyệt không phụ thuộc.
+    pub ai_grading: bool,
+    /// Đăng nhập giáo viên; `None` khi chưa cấu hình: mọi đường cần phiên giáo viên trả 503.
+    pub auth: Option<Arc<auth::TeacherAuth>>,
 }
 
 impl AppState {
+    /// AI chấm mặc định tắt; bật bằng [`AppState::with_ai_grading`].
     pub fn new(pool: PgPool, gateway: Option<Arc<Gateway>>) -> Self {
-        Self { pool, gateway, model_slots: Arc::new(Semaphore::new(4)) }
+        Self { pool, gateway, model_slots: Arc::new(Semaphore::new(4)), ai_grading: false, auth: None }
     }
+
+    /// Bật đăng nhập giáo viên (xem [`auth::auth_from_env`]).
+    pub fn with_auth(mut self, auth: Option<Arc<auth::TeacherAuth>>) -> Self {
+        self.auth = auth;
+        self
+    }
+
+    pub fn with_ai_grading(mut self, on: bool) -> Self {
+        self.ai_grading = on;
+        self
+    }
+}
+
+/// Đọc công tắc `READCLUE_AI_GRADING`: chỉ `on` mới bật AI chấm cho học sinh.
+pub fn ai_grading_from_env() -> bool {
+    std::env::var("READCLUE_AI_GRADING").is_ok_and(|v| v.trim().eq_ignore_ascii_case("on"))
 }
 
 /// Dựng gateway mô hình từ biến môi trường `READCLUE_LLM_URL`, `READCLUE_LLM_MODEL`,
 /// `READCLUE_LLM_API_KEY`. Thiếu địa chỉ thì không dùng mô hình.
 pub fn gateway_from_env() -> anyhow::Result<Option<Arc<Gateway>>> {
+    gateway_from_env_with_timeout(Duration::from_secs(60))
+}
+
+/// Như [`gateway_from_env`] với thời gian chờ riêng (soạn 5 câu dài hơn chấm một câu).
+pub fn gateway_from_env_with_timeout(timeout: Duration) -> anyhow::Result<Option<Arc<Gateway>>> {
     let url = std::env::var("READCLUE_LLM_URL").unwrap_or_default();
     if url.trim().is_empty() {
         return Ok(None);
@@ -48,7 +82,7 @@ pub fn gateway_from_env() -> anyhow::Result<Option<Arc<Gateway>>> {
     if let Ok(key) = std::env::var("READCLUE_LLM_API_KEY") {
         provider = provider.with_api_key(&key);
     }
-    Ok(Some(Arc::new(Gateway::new(Arc::new(provider), Duration::from_secs(60)))))
+    Ok(Some(Arc::new(Gateway::new(Arc::new(provider), timeout))))
 }
 
 pub fn router(state: AppState) -> Router {

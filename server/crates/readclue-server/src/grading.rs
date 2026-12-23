@@ -1,17 +1,22 @@
 //! Chấm bài: trắc nghiệm, trả lời ngắn theo rubric, và kiểm câu căn cứ học sinh tô.
 //!
-//! Hai lớp chấm trả lời ngắn:
-//! 1. **Theo từ khoá rubric** (luôn chạy, không cần mạng): mỗi ý trong rubric có danh sách
+//! Trả lời ngắn được chấm **theo từng ý rubric** (change `add-rubric-item-grading`, design D1–D5):
+//! 1. **Theo từ khoá rubric** ([`rule_items`], luôn chạy, không cần mạng): mỗi ý có danh sách
 //!    từ khoá thay thế nhau; khớp sau khi bỏ dấu để học sinh gõ không dấu vẫn được nhận.
-//! 2. **Theo mô hình** (khi có cấu hình): mô hình chấm theo rubric, chấp nhận diễn đạt khác.
-//!    Lời gọi đi qua `llm-gateway`, nên câu trả lời của học sinh được che định danh trước.
+//! 2. **Theo mô hình** ([`merge_model`], khi bật AI chấm): mô hình báo đạt/không và trích dẫn cho
+//!    từng ý. Ý chỉ được tính đạt khi trích dẫn có thật trong bài làm; điểm tính từ trọng số ý đạt,
+//!    không lấy điểm mô hình tự cho. Lời gọi đi qua `llm-gateway`, nên bài làm được che định danh.
 //!
-//! Góp ý luôn **gợi mở** (lấy từ `goi_y` của ý còn thiếu), không đưa đáp án mẫu
-//! (ý tưởng phản hồi theo lỗi sai của Oppia).
+//! Hai đường trả cùng hình dạng [`ItemGrade`]. Góp ý luôn **gợi mở** (lấy từ `goi_y` của ý còn
+//! thiếu), không đưa đáp án mẫu (ý tưởng phản hồi theo lỗi sai của Oppia).
+
+use std::ops::Range;
 
 use serde::{Deserialize, Serialize};
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
 
-use crate::text::syllables;
+use crate::text::{syllable_spans, syllables};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RubricPoint {
@@ -41,20 +46,13 @@ pub struct RuleGrade {
 }
 
 /// Chấm theo từ khoá. Khớp theo dãy âm tiết đã bỏ dấu, nên "lanh leo" khớp "lạnh lẽo" và
-/// "thu" không khớp nhầm vào "thuyền".
+/// "thu" không khớp nhầm vào "thuyền". Dạng gọn của [`rule_items`].
 pub fn rule_grade(answer: &str, rubric: &[RubricPoint]) -> RuleGrade {
-    let words = syllables(answer);
-    let matched: Vec<bool> = rubric
-        .iter()
-        .map(|point| point.tu_khoa.iter().any(|k| contains_seq(&words, &syllables(k))))
-        .collect();
-    let total: f32 = rubric.iter().map(|p| p.trong_so).sum();
-    let got: f32 = rubric.iter().zip(&matched).filter(|(_, m)| **m).map(|(p, _)| p.trong_so).sum();
-    let score = if total > 0.0 { got / total } else { 0.0 };
-    RuleGrade { score, matched }
+    let grade = rule_items(answer, rubric);
+    RuleGrade { score: grade.diem, matched: grade.items.iter().map(|v| v.dat).collect() }
 }
 
-fn contains_seq(hay: &[String], needle: &[String]) -> bool {
+pub(crate) fn contains_seq(hay: &[String], needle: &[String]) -> bool {
     !needle.is_empty() && hay.windows(needle.len()).any(|w| w == needle)
 }
 
@@ -69,30 +67,322 @@ pub fn hints_for_missing(rubric: &[RubricPoint], matched: &[bool]) -> Vec<String
         .collect()
 }
 
-/// Kết quả chấm của mô hình, đọc từ JSON nó trả về.
-#[derive(Debug, Clone, PartialEq, Deserialize)]
-pub struct ModelGrade {
-    pub diem: f32,
-    #[serde(default)]
-    pub nhan_xet: String,
-    #[serde(default)]
-    pub goi_y: String,
+// ---------- Chấm theo từng ý ----------
+
+/// Phán định cho một ý rubric. `i` là vị trí ý trong rubric lúc chấm; `trich` là đoạn nguyên
+/// văn trong bài làm chứng minh ý, rỗng khi không đạt.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ItemVerdict {
+    pub i: usize,
+    pub dat: bool,
+    pub trich: String,
 }
 
-/// Lấy đối tượng JSON đầu tiên trong câu trả lời của mô hình (mô hình nhỏ hay thêm chữ thừa
-/// hoặc rào ```json). Điểm ngoài 0–1 bị coi là hỏng.
-pub fn parse_model_grade(reply: &str) -> Option<ModelGrade> {
+/// Cách chấm: theo từ khoá hay bằng mô hình.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum GradedBy {
+    Rule,
+    Model,
+}
+
+impl GradedBy {
+    pub fn label(self) -> &'static str {
+        match self {
+            GradedBy::Rule => "rule",
+            GradedBy::Model => "model",
+        }
+    }
+}
+
+/// Lý do phải chấm từ khoá dù AI chấm đang bật.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Fallback {
+    #[serde(rename = "het_tran_ngay")]
+    DailyCap,
+    #[serde(rename = "qua_nhanh")]
+    TooFast,
+    #[serde(rename = "ban")]
+    Busy,
+    #[serde(rename = "loi_mo_hinh")]
+    ModelError,
+}
+
+/// Kết quả chấm một câu trả lời ngắn theo từng ý. `diem` luôn tính từ trọng số các ý đạt (0–1),
+/// không bao giờ lấy điểm mô hình tự cho.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ItemGrade {
+    pub items: Vec<ItemVerdict>,
+    pub diem: f32,
+    pub nhan_xet: String,
+    pub goi_y: String,
+    pub cach_cham: GradedBy,
+    pub du_phong: Option<Fallback>,
+}
+
+/// Một ý trong dạng trả cho học sinh: chỉ có gợi ý của ý, không có nội dung ý, từ khoá hay
+/// trọng số.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct PublicItem {
+    pub i: usize,
+    pub goi_y: String,
+    pub dat: bool,
+    pub trich: String,
+}
+
+/// Đối tượng `cham_y` trả cho học sinh (design D1).
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct ChamY {
+    pub y: Vec<PublicItem>,
+    pub diem: f32,
+    pub nhan_xet: String,
+    pub goi_y: String,
+    pub cach_cham: GradedBy,
+    pub du_phong: Option<Fallback>,
+}
+
+impl ItemGrade {
+    /// Dạng trả cho học sinh.
+    pub fn for_student(&self, rubric: &[RubricPoint]) -> ChamY {
+        ChamY {
+            y: self
+                .items
+                .iter()
+                .map(|v| PublicItem {
+                    i: v.i,
+                    goi_y: rubric.get(v.i).map(|p| p.goi_y.clone()).unwrap_or_default(),
+                    dat: v.dat,
+                    trich: v.trich.clone(),
+                })
+                .collect(),
+            diem: self.diem,
+            nhan_xet: self.nhan_xet.clone(),
+            goi_y: self.goi_y.clone(),
+            cach_cham: self.cach_cham,
+            du_phong: self.du_phong,
+        }
+    }
+
+    /// Dạng lưu cho bài giao (`submission_answers.items`, design D1): mỗi ý chụp thêm nội dung
+    /// `y` và `trong_so` lúc chấm, kèm `rubric_sha`, để giáo viên xem đúng ý dù rubric bị sửa sau.
+    /// Chỉ dùng cho học sinh trong lớp; không bao giờ trả cho học sinh.
+    pub fn snapshot(&self, rubric: &[RubricPoint]) -> Value {
+        let items: Vec<Value> = self
+            .items
+            .iter()
+            .map(|v| {
+                let point = rubric.get(v.i);
+                json!({
+                    "i": v.i,
+                    "y": point.map(|p| p.y.as_str()).unwrap_or_default(),
+                    "trong_so": point.map(|p| p.trong_so).unwrap_or(0.0),
+                    "dat": v.dat,
+                    "trich": v.trich,
+                })
+            })
+            .collect();
+        json!({
+            "y": items, "diem": self.diem, "nhan_xet": self.nhan_xet, "goi_y": self.goi_y,
+            "cach_cham": self.cach_cham, "du_phong": self.du_phong, "rubric_sha": rubric_sha(rubric),
+        })
+    }
+}
+
+/// Tổng trọng số ý đạt chia tổng trọng số.
+fn weighted(rubric: &[RubricPoint], items: &[ItemVerdict]) -> f32 {
+    let total: f32 = rubric.iter().map(|p| p.trong_so).sum();
+    let got: f32 = items.iter().filter(|v| v.dat).filter_map(|v| rubric.get(v.i)).map(|p| p.trong_so).sum();
+    if total > 0.0 {
+        got / total
+    } else {
+        0.0
+    }
+}
+
+type Spans = [(String, Range<usize>)];
+
+/// Tìm dãy âm tiết của `quote` (bỏ dấu, không phân biệt hoa thường, bỏ dấu câu) liền nhau trong
+/// bài làm; trả về đoạn nguyên văn của bài làm từ âm tiết đầu tới âm tiết cuối (design D3).
+fn find_quote(answer: &str, spans: &Spans, quote: &str) -> Option<String> {
+    let needle = syllables(quote);
+    if needle.is_empty() || needle.len() > spans.len() {
+        return None;
+    }
+    spans
+        .windows(needle.len())
+        .find(|w| w.iter().zip(&needle).all(|((have, _), want)| have == want))
+        .map(|w| answer[w[0].1.start..w[w.len() - 1].1.end].to_string())
+}
+
+/// Trích dẫn có nằm trong bài làm không; có thì trả về đoạn nguyên văn trong bài làm (đã dựng
+/// NFC), kể cả khi trích dẫn có dấu mà học sinh gõ không dấu.
+pub fn quote_in_answer(answer: &str, quote: &str) -> Option<String> {
+    let answer = vn_text::to_nfc(answer);
+    find_quote(&answer, &syllable_spans(&answer), quote)
+}
+
+/// Đoạn nguyên văn khớp từ khoá đầu tiên (theo thứ tự từ khoá) của một ý.
+fn keyword_quote(answer: &str, spans: &Spans, point: &RubricPoint) -> Option<String> {
+    point.tu_khoa.iter().find_map(|k| find_quote(answer, spans, k))
+}
+
+/// Chấm theo từ khoá, trả đúng hình dạng [`ItemGrade`]: `trich` là đoạn nguyên văn khớp từ
+/// khoá. Góp ý: câu trống thì nhắc viết, đủ ý thì báo đủ, thiếu thì gợi ý của tối đa hai ý thiếu.
+pub fn rule_items(answer: &str, rubric: &[RubricPoint]) -> ItemGrade {
+    let answer = vn_text::to_nfc(answer);
+    let spans = syllable_spans(&answer);
+    let items: Vec<ItemVerdict> = rubric
+        .iter()
+        .enumerate()
+        .map(|(i, point)| {
+            let trich = keyword_quote(&answer, &spans, point);
+            ItemVerdict { i, dat: trich.is_some(), trich: trich.unwrap_or_default() }
+        })
+        .collect();
+    let matched: Vec<bool> = items.iter().map(|v| v.dat).collect();
+    let hints = hints_for_missing(rubric, &matched).join(" ");
+    let (nhan_xet, goi_y) = if answer.trim().is_empty() {
+        ("Em chưa viết câu trả lời.".to_string(), hints)
+    } else if !rubric.is_empty() && matched.iter().all(|m| *m) {
+        ("Em đã nêu đủ các ý chính.".to_string(), String::new())
+    } else {
+        (String::new(), hints)
+    };
+    ItemGrade { diem: weighted(rubric, &items), items, nhan_xet, goi_y, cach_cham: GradedBy::Rule, du_phong: None }
+}
+
+/// JSON mô hình trả cho `Task::Grade`. Trường thừa (kể cả `diem`) bị bỏ qua.
+#[derive(Deserialize)]
+struct ModelVerdicts {
+    y: Vec<ModelVerdict>,
+    #[serde(default)]
+    nhan_xet: Option<String>,
+    #[serde(default)]
+    goi_y: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct ModelVerdict {
+    dat: bool,
+    #[serde(default)]
+    trich: Option<String>,
+}
+
+/// Lấy đối tượng JSON đầu tiên trong câu trả lời của mô hình (mô hình hay thêm chữ thừa hoặc
+/// rào ```json).
+fn first_json_object<T: for<'de> Deserialize<'de>>(reply: &str) -> Option<T> {
     let start = reply.find('{')?;
     let end = reply.rfind('}')?;
-    let grade: ModelGrade = serde_json::from_str(reply.get(start..=end)?).ok()?;
-    (0.0..=1.0).contains(&grade.diem).then_some(grade)
+    serde_json::from_str(reply.get(start..=end)?).ok()
 }
 
-/// Lời nhắc gửi mô hình chấm. Không kèm đáp án mẫu: chỉ rubric.
+/// Gộp phán định của mô hình với từ khoá theo từng ý (design D2, D3, D4).
+///
+/// - Ý đạt khi mô hình báo đạt **và** `trich` nằm trong bài làm, hoặc khi khớp từ khoá. Mô
+///   hình báo đạt mà trích dẫn bịa thì ý không đạt (trừ khi khớp từ khoá).
+/// - `trich` trả về là đoạn nguyên văn trong bài làm, kể cả khi mô hình thêm dấu.
+/// - Điểm tính từ trọng số ý đạt; điểm mô hình tự cho bị bỏ qua.
+/// - Góp ý lộ nội dung hay từ khoá của ý còn thiếu bị thay bằng gợi ý soạn sẵn của ý thiếu đầu.
+///
+/// `None` khi câu trả lời không đọc được thành JSON hoặc số ý khác rubric: coi là lỗi định
+/// dạng, người gọi chấm theo từ khoá. Phải gọi sau bước khôi phục chỗ giữ của gateway.
+pub fn merge_model(answer: &str, rubric: &[RubricPoint], reply: &str) -> Option<ItemGrade> {
+    let verdicts: ModelVerdicts = first_json_object(reply)?;
+    if verdicts.y.len() != rubric.len() {
+        return None;
+    }
+    let answer = vn_text::to_nfc(answer);
+    let spans = syllable_spans(&answer);
+    let items: Vec<ItemVerdict> = rubric
+        .iter()
+        .zip(&verdicts.y)
+        .enumerate()
+        .map(|(i, (point, verdict))| {
+            let from_model = match (&verdict.trich, verdict.dat) {
+                (Some(trich), true) => find_quote(&answer, &spans, trich),
+                _ => None,
+            };
+            let trich = from_model.or_else(|| keyword_quote(&answer, &spans, point));
+            ItemVerdict { i, dat: trich.is_some(), trich: trich.unwrap_or_default() }
+        })
+        .collect();
+    let missing: Vec<&RubricPoint> = items.iter().filter(|v| !v.dat).map(|v| &rubric[v.i]).collect();
+    let fallback_hint = missing.first().map(|p| p.goi_y.clone()).unwrap_or_default();
+    let clean = |text: Option<String>| {
+        let text = text.unwrap_or_default().trim().to_string();
+        if leaks_missing(&text, &missing) {
+            fallback_hint.clone()
+        } else {
+            text
+        }
+    };
+    let nhan_xet = clean(verdicts.nhan_xet);
+    let goi_y = match clean(verdicts.goi_y) {
+        _ if missing.is_empty() => String::new(),
+        hint if hint.is_empty() => fallback_hint.clone(),
+        hint => hint,
+    };
+    Some(ItemGrade { diem: weighted(rubric, &items), items, nhan_xet, goi_y, cach_cham: GradedBy::Model, du_phong: None })
+}
+
+/// Góp ý có chứa trọn dãy âm tiết của nội dung ý hay của một từ khoá thuộc ý còn thiếu không.
+fn leaks_missing(text: &str, missing: &[&RubricPoint]) -> bool {
+    let words = syllables(text);
+    missing.iter().any(|p| {
+        contains_seq(&words, &syllables(&p.y)) || p.tu_khoa.iter().any(|k| contains_seq(&words, &syllables(k)))
+    })
+}
+
+/// Băm rubric: 8 ký tự hex đầu của SHA-256 trên JSON chuẩn (khoá xếp theo thứ tự chữ cái,
+/// không khoảng trắng). T24 dùng cùng hàm để chốt nhãn theo rubric.
+pub fn rubric_sha(rubric: &[RubricPoint]) -> String {
+    let value = serde_json::to_value(rubric).unwrap_or(Value::Null);
+    let mut canonical = String::new();
+    write_canonical(&value, &mut canonical);
+    hex::encode(Sha256::digest(canonical.as_bytes()))[..8].to_string()
+}
+
+fn write_canonical(value: &Value, out: &mut String) {
+    match value {
+        Value::Object(map) => {
+            let mut keys: Vec<&String> = map.keys().collect();
+            keys.sort();
+            out.push('{');
+            for (n, key) in keys.into_iter().enumerate() {
+                if n > 0 {
+                    out.push(',');
+                }
+                out.push_str(&Value::String(key.clone()).to_string());
+                out.push(':');
+                write_canonical(&map[key], out);
+            }
+            out.push('}');
+        }
+        Value::Array(items) => {
+            out.push('[');
+            for (n, item) in items.iter().enumerate() {
+                if n > 0 {
+                    out.push(',');
+                }
+                write_canonical(item, out);
+            }
+            out.push(']');
+        }
+        other => out.push_str(&other.to_string()),
+    }
+}
+
+/// Lời nhắc gửi mô hình chấm (design D5). Thứ tự CÂU HỎI → RUBRIC → TRẢ LỜI → VĂN BẢN, để khi
+/// gateway cắt lời nhắc dài thì chỉ mất đuôi văn bản, không mất bài làm. RUBRIC chỉ có nội dung
+/// ý, đánh số theo thứ tự; không kèm từ khoá, trọng số hay đáp án mẫu.
 pub fn grade_prompt(body: &str, question: &str, rubric: &[RubricPoint], answer: &str) -> String {
-    let points: Vec<String> = rubric.iter().map(|p| format!("- {}", p.y)).collect();
+    let points: Vec<String> = rubric
+        .iter()
+        .enumerate()
+        .map(|(n, p)| format!("{}. {}", n + 1, p.y.split_whitespace().collect::<Vec<_>>().join(" ")))
+        .collect();
     format!(
-        "VĂN BẢN:\n{body}\n\nCÂU HỎI: {question}\n\nRUBRIC (các ý cần có):\n{}\n\nTRẢ LỜI CỦA HỌC SINH:\n{answer}",
+        "CÂU HỎI: {question}\n\nRUBRIC (các ý cần có, theo thứ tự):\n{}\n\nTRẢ LỜI CỦA HỌC SINH:\n{answer}\n\nVĂN BẢN:\n{body}",
         points.join("\n")
     )
 }
@@ -117,6 +407,21 @@ mod tests {
         ]
     }
 
+    /// Rubric câu 4 bài "Bánh trôi nước" (content/seed/banh-troi-nuoc.json).
+    fn banh_troi() -> Vec<RubricPoint> {
+        let seed: Value = serde_json::from_str(include_str!("../../../../content/seed/banh-troi-nuoc.json")).unwrap();
+        serde_json::from_value(seed["questions"][3]["rubric"].clone()).unwrap()
+    }
+
+    const BAI_A: &str = "Tấm lòng son cho thấy người phụ nữ luôn giữ phẩm giá, thủy chung dù số phận do người khác định đoạt.";
+    const BAI_B: &str = "Người phụ nữ rất thủy chung và trong sạch.";
+    const BAI_C: &str = "Nguoi phu nu van giu tam long thuy chung du so phan do nguoi khac quyet dinh.";
+
+    fn reply(items: &[(bool, &str)], extra: &str) -> String {
+        let y: Vec<Value> = items.iter().map(|(dat, trich)| json!({"dat": dat, "trich": trich})).collect();
+        format!("```json\n{{\"y\": {}, \"nhan_xet\": \"Em đã nêu được phẩm chất.\", \"goi_y\": \"Em thử đọc lại câu thơ thứ ba.\"{extra}}}\n```", Value::Array(y))
+    }
+
     #[test]
     fn khop_khong_dau_va_khong_khop_nham_am_tiet() {
         let g = rule_grade("Canh mua thu rat yen tinh", &rubric());
@@ -134,11 +439,155 @@ mod tests {
     }
 
     #[test]
-    fn doc_json_cua_mo_hinh_ke_ca_khi_co_chu_thua() {
-        let g = parse_model_grade("```json\n{\"diem\": 0.75, \"nhan_xet\": \"Tốt\", \"goi_y\": \"Thêm dẫn chứng\"}\n```").unwrap();
-        assert_eq!(g.diem, 0.75);
-        assert!(parse_model_grade("{\"diem\": 7}").is_none());
-        assert!(parse_model_grade("không có json").is_none());
+    fn cham_tu_khoa_tra_trich_dan_nguyen_van() {
+        let g = rule_items("Cảnh thu rat yen tinh.", &rubric());
+        assert_eq!(g.cach_cham, GradedBy::Rule);
+        assert_eq!(g.du_phong, None);
+        assert_eq!(g.items[1], ItemVerdict { i: 1, dat: true, trich: "yen tinh".into() });
+        assert_eq!(g.items[0], ItemVerdict { i: 0, dat: false, trich: String::new() });
+        assert_eq!(g.diem, 0.5);
+        assert_eq!(g.goi_y, "Cảnh trong bài thuộc mùa nào?");
+    }
+
+    #[test]
+    fn cham_tu_khoa_cau_trong_va_du_y() {
+        let g = rule_items("   ", &rubric());
+        assert!(g.items.iter().all(|v| !v.dat && v.trich.is_empty()));
+        assert_eq!(g.nhan_xet, "Em chưa viết câu trả lời.");
+        let g = rule_items("Mùa thu yên tĩnh", &rubric());
+        assert_eq!(g.diem, 1.0);
+        assert_eq!(g.nhan_xet, "Em đã nêu đủ các ý chính.");
+        assert!(g.goi_y.is_empty());
+    }
+
+    #[test]
+    fn trong_so_khac_nhau() {
+        let mut r = rubric();
+        r[0].trong_so = 2.0;
+        let g = rule_items("Đó là mùa thu.", &r);
+        assert!((g.diem - 2.0 / 3.0).abs() < 1e-6, "{}", g.diem);
+    }
+
+    // TC-011-1: đủ ý được điểm tối đa, trích dẫn có dấu câu vẫn khớp.
+    #[test]
+    fn tc_011_1_bai_du_y() {
+        let g = merge_model(BAI_A, &banh_troi(), &reply(&[(true, "giữ phẩm giá, thủy chung"), (true, "số phận do người khác định đoạt")], "")).unwrap();
+        assert_eq!(g.cach_cham, GradedBy::Model);
+        assert_eq!(g.diem, 1.0);
+        assert_eq!(g.items[0].trich, "giữ phẩm giá, thủy chung");
+        assert_eq!(g.items[1].trich, "số phận do người khác định đoạt");
+        assert!(g.goi_y.is_empty(), "đủ ý thì không còn gợi ý");
+    }
+
+    // TC-011-2: thiếu ý 2 được nửa điểm.
+    #[test]
+    fn tc_011_2_bai_thieu_y() {
+        let g = merge_model(BAI_B, &banh_troi(), &reply(&[(true, "thủy chung"), (false, "")], "")).unwrap();
+        assert_eq!(g.diem, 0.5);
+        assert!(g.items[0].dat);
+        assert_eq!(g.items[1], ItemVerdict { i: 1, dat: false, trich: String::new() });
+    }
+
+    // TC-011-3: mô hình bịa trích dẫn thì ý không đạt.
+    #[test]
+    fn tc_011_3_chan_trich_dan_bia() {
+        let g = merge_model(BAI_B, &banh_troi(), &reply(&[(true, "thủy chung"), (true, "do người khác định đoạt")], "")).unwrap();
+        assert!(!g.items[1].dat);
+        assert!(g.items[1].trich.is_empty());
+        assert_eq!(g.diem, 0.5);
+    }
+
+    // TC-011-4: bài gõ không dấu vẫn khớp, trích trả về đúng nguyên văn học sinh viết.
+    #[test]
+    fn tc_011_4_go_khong_dau() {
+        let g = merge_model(BAI_C, &banh_troi(), &reply(&[(true, "thủy chung"), (false, "")], "")).unwrap();
+        assert!(g.items[0].dat);
+        assert_eq!(g.items[0].trich, "thuy chung");
+        // Không có từ khoá nào giúp: vẫn đạt nhờ trích dẫn của mô hình.
+        let mut khong_tu_khoa = banh_troi();
+        khong_tu_khoa.iter_mut().for_each(|p| p.tu_khoa.clear());
+        let g = merge_model("me hy sinh vi con", &khong_tu_khoa, &reply(&[(true, "mẹ hy sinh vì con"), (false, "")], "")).unwrap();
+        assert_eq!(g.items[0], ItemVerdict { i: 0, dat: true, trich: "me hy sinh vi con".into() });
+    }
+
+    // TC-011-5: bỏ qua điểm mô hình tự cho.
+    #[test]
+    fn tc_011_5_bo_qua_diem_mo_hinh() {
+        let g = merge_model(BAI_B, &banh_troi(), &reply(&[(true, "thủy chung"), (false, "")], ", \"diem\": 1.0")).unwrap();
+        assert_eq!(g.diem, 0.5);
+    }
+
+    #[test]
+    fn sai_dinh_dang_hoac_sai_so_y_thi_tra_none() {
+        let r = banh_troi();
+        assert!(merge_model(BAI_A, &r, "không có json").is_none());
+        assert!(merge_model(BAI_A, &r, "{\"diem\": 0.9}").is_none());
+        assert!(merge_model(BAI_A, &r, &reply(&[(true, "thủy chung")], "")).is_none(), "thiếu một ý");
+        assert!(merge_model(BAI_A, &r, &reply(&[(true, "a"), (true, "b"), (false, "")], "")).is_none(), "thừa một ý");
+    }
+
+    #[test]
+    fn tu_khoa_giu_y_mo_hinh_bo_sot() {
+        // Mô hình nói ý 1 không đạt nhưng bài có từ khoá: vẫn đạt, trích là đoạn khớp từ khoá.
+        let g = merge_model(BAI_B, &banh_troi(), &reply(&[(false, ""), (false, "")], "")).unwrap();
+        assert_eq!(g.items[0], ItemVerdict { i: 0, dat: true, trich: "thủy chung".into() });
+        assert!(g.diem >= rule_items(BAI_B, &banh_troi()).diem);
+    }
+
+    #[test]
+    fn loc_gop_y_lo_tu_khoa_cua_y_thieu() {
+        let r = vec![
+            RubricPoint { y: "Mẹ hy sinh".into(), tu_khoa: vec!["hy sinh".into()], goi_y: "Mẹ đã làm gì cho con?".into(), trong_so: 1.0 },
+            RubricPoint { y: "Tình mẫu tử".into(), tu_khoa: vec!["tình mẹ".into()], goi_y: "Câu cuối nói về tình cảm nào?".into(), trong_so: 1.0 },
+        ];
+        let reply = r#"{"y": [{"dat": true, "trich": "hy sinh"}, {"dat": false, "trich": ""}],
+                        "nhan_xet": "Em đã thấy mẹ hy sinh.", "goi_y": "Em hãy nói về tình mẹ"}"#;
+        let g = merge_model("Người mẹ hy sinh tất cả", &r, reply).unwrap();
+        assert_eq!(g.goi_y, "Câu cuối nói về tình cảm nào?", "gợi ý lộ từ khoá của ý thiếu bị thay");
+        assert_eq!(g.nhan_xet, "Em đã thấy mẹ hy sinh.", "nhắc từ khoá của ý đã đạt vẫn giữ");
+    }
+
+    #[test]
+    fn bam_rubric_on_dinh_khi_doi_thu_tu_khoa() {
+        let a: Vec<RubricPoint> = serde_json::from_str(r#"[{"y":"Mùa thu","tu_khoa":["mùa thu"],"goi_y":"Mùa nào?","trong_so":1}]"#).unwrap();
+        let b: Vec<RubricPoint> = serde_json::from_str(r#"[{"trong_so":1,"goi_y":"Mùa nào?","tu_khoa":["mùa thu"],"y":"Mùa thu"}]"#).unwrap();
+        assert_eq!(rubric_sha(&a), rubric_sha(&b));
+        assert_eq!(rubric_sha(&a).len(), 8);
+        assert!(rubric_sha(&a).chars().all(|c| c.is_ascii_hexdigit()));
+        let mut c = a.clone();
+        c[0].goi_y = "Khác".into();
+        assert_ne!(rubric_sha(&a), rubric_sha(&c));
+    }
+
+    #[test]
+    fn loi_nhac_dung_thu_tu_va_khong_co_tu_khoa() {
+        let r = banh_troi();
+        let prompt = grade_prompt("Thân em vừa trắng lại vừa tròn", "Câu hỏi?", &r, "Bài làm");
+        let at = |s: &str| prompt.find(s).unwrap_or_else(|| panic!("thiếu {s}"));
+        assert!(at("CÂU HỎI") < at("RUBRIC") && at("RUBRIC") < at("TRẢ LỜI") && at("TRẢ LỜI") < at("VĂN BẢN"));
+        assert!(prompt.contains("1. Thủy chung, son sắt, giữ phẩm giá\n2. Trong hoàn cảnh bị người khác định đoạt"));
+        assert!(!prompt.contains("tu_khoa"));
+        for k in ["chung thủy", "trong sạch", "kiên định", "phụ thuộc", "không tự quyết"] {
+            assert!(!prompt.contains(k), "lời nhắc lộ từ khoá {k}");
+        }
+    }
+
+    #[test]
+    fn dang_tra_hoc_sinh_khong_co_noi_dung_y() {
+        let r = banh_troi();
+        let g = rule_items(BAI_B, &r);
+        let student = serde_json::to_value(g.for_student(&r)).unwrap();
+        assert_eq!(student["y"][1]["goi_y"], r[1].goi_y);
+        assert_eq!(student["cach_cham"], "rule");
+        assert_eq!(student["du_phong"], Value::Null);
+        let text = student.to_string();
+        for secret in ["tu_khoa", "trong_so", "Thủy chung, son sắt", "Trong hoàn cảnh bị người khác định đoạt"] {
+            assert!(!text.contains(secret), "lộ {secret}");
+        }
+        let stored = g.snapshot(&r);
+        assert_eq!(stored["y"][0]["y"], r[0].y);
+        assert_eq!(stored["rubric_sha"], rubric_sha(&r));
+        assert_eq!(serde_json::to_value(Fallback::DailyCap).unwrap(), "het_tran_ngay");
     }
 
     #[test]

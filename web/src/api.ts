@@ -53,6 +53,25 @@ export interface GradedAnswer {
   explanation: string | null;
   correct_index: number | null;
   graded_by: "rule" | "model";
+  /** Kết quả theo từng ý (chỉ câu trả lời ngắn), hình dạng ở design D1 của add-rubric-item-grading. */
+  cham_y?: ChamY | null;
+}
+
+/** Một ý rubric trong kết quả trả cho học sinh: chỉ có gợi ý, không có nội dung ý hay từ khoá. */
+export interface ItemResult {
+  i: number;
+  goi_y: string;
+  dat: boolean;
+  trich: string;
+}
+
+export interface ChamY {
+  y: ItemResult[];
+  diem: number;
+  nhan_xet: string;
+  goi_y: string;
+  cach_cham: "rule" | "model";
+  du_phong: null | "het_tran_ngay" | "qua_nhanh" | "ban" | "loi_mo_hinh";
 }
 
 export interface GradeResult {
@@ -89,9 +108,10 @@ async function request<T>(method: string, path: string, body?: unknown, headers:
 const member = (token?: string | null): Record<string, string> => (token ? { "x-member-token": token } : {});
 const teacher = (key: string) => ({ "x-teacher-key": key });
 const reviewer = (key: string) => ({ "x-reviewer-key": key });
+const session = (token: string) => ({ authorization: `Bearer ${token}` });
 
 export const api = {
-  health: () => request<{ ok: boolean; model: boolean }>("GET", "/api/health"),
+  health: () => request<{ ok: boolean; model: boolean; ai_grading?: boolean; auth: "google" | "dev" | null }>("GET", "/api/health"),
   passages: (q: { genre?: Genre; grade?: number } = {}) => {
     const params = new URLSearchParams();
     if (q.genre) params.set("genre", q.genre);
@@ -116,10 +136,21 @@ export const api = {
   gradebook: (key: string) => request<Gradebook>("GET", "/api/teacher/gradebook", undefined, teacher(key)),
   submission: (key: string, id: string) => request<SubmissionDetail>("GET", `/api/teacher/submissions/${id}`, undefined, teacher(key)),
 
+  // Giáo viên đăng nhập: Google gửi `id_token`, đăng nhập thử (máy phát triển) gửi `subject`.
+  login: (cred: { id_token: string } | { subject: string }) => request<{ token: string; teacher: TeacherAccount }>("POST", "/api/auth/login", cred),
+  authMe: (token: string) => request<TeacherAccount>("GET", "/api/auth/me", undefined, session(token)),
+  logout: (token: string) => request<unknown>("POST", "/api/auth/logout", undefined, session(token)),
+
   reviewQuestions: (key: string, status: string) => request<ReviewQuestion[]>("GET", `/api/review/questions?status=${status}`, undefined, reviewer(key)),
   updateQuestion: (key: string, id: string, patch: Partial<ReviewPatch>) => request<{ ok: boolean }>("PATCH", `/api/review/questions/${id}`, patch, reviewer(key)),
   draftQuestions: (key: string, passageId: string) => request<{ drafted: number }>("POST", `/api/review/passages/${passageId}/draft-questions`, undefined, reviewer(key)),
 };
+
+export interface TeacherAccount {
+  id: string;
+  email: string;
+  display_name: string | null;
+}
 
 export interface StudentHome {
   nickname: string;
