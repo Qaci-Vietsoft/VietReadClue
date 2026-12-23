@@ -1,0 +1,4 @@
+# Tên nhân vật, địa danh trong văn bản bị lớp che nhận nhầm là họ tên (bộ đo mẫu của test).
+Thái Sơn
+Hùng Vương
+Mị Nương

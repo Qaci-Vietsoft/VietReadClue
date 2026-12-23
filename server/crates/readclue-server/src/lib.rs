@@ -5,6 +5,7 @@
 //! lại để giáo viên xem.
 
 pub mod content;
+pub mod eval;
 pub mod grading;
 pub mod text;
 

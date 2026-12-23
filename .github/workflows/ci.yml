@@ -31,6 +31,19 @@ jobs:
           workspaces: server
       - run: cargo test --workspace
       - run: cargo run --bin seed -- ../content/seed --check
+      # Kiểm bộ đo chấm (T24): không gọi mô hình, không cần mạng hay cơ sở dữ liệu.
+      # Bộ mẫu giả lập trong tests luôn được kiểm; bộ đo thật chỉ kiểm khi giáo viên đã gán nhãn.
+      - name: eval-grading --kiem
+        timeout-minutes: 5
+        env:
+          READCLUE_LLM_URL: ""
+        run: |
+          cargo run --bin eval-grading -- --kiem --tep crates/readclue-server/tests/fixtures/eval/grading-mau.jsonl --cau-hoi crates/readclue-server/tests/fixtures/eval/questions
+          if [ -s ../content/eval/grading.jsonl ]; then
+            cargo run --bin eval-grading -- --kiem
+          else
+            echo "content/eval/grading.jsonl chưa có bài gán nhãn: bỏ qua kiểm bộ đo thật."
+          fi
 
   web:
     runs-on: ubuntu-latest
