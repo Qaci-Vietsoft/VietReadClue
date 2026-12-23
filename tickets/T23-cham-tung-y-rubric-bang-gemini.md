@@ -16,10 +16,10 @@ Học sinh nộp câu trả lời ngắn thì biết mình đã nêu ý nào, c�
 
 - [ ] Kết quả chấm mỗi câu trả lời ngắn có `cham_y` đúng hình dạng trong design D1, ở cả đường từ khoá và đường mô hình. Dữ liệu trả cho học sinh không có nội dung ý, từ khoá hay trọng số (test API).
 - [ ] Ý mô hình báo đạt với `trich` không có trong bài làm thì bị tính không đạt. Bài gõ không dấu vẫn đạt, và `trich` trả về đúng nguyên văn học sinh viết (test đơn vị `merge_model`).
-- [ ] Nộp lại cùng câu trả lời thì không gọi lại mô hình. Sửa rubric thì chấm lại. Luyện tự do không để lại bài làm trong cơ sở dữ liệu (test API với nhà cung cấp giả đếm lời gọi).
-- [ ] Hết `READCLUE_LLM_DAILY_CAP` hoặc vượt `READCLUE_LLM_PER_MIN` thì chấm theo từ khoá, kết quả ghi `du_phong`, giao diện báo rõ. Học sinh cùng lớp dùng chung IP không chung giới hạn. AI soạn nháp khi hết trần trả 429 `het_tran_ngay`, khác 502 `loi_mo_hinh` (test API).
+- [x] Nộp lại cùng câu trả lời thì không gọi lại mô hình. Sửa rubric thì chấm lại. Luyện tự do không để lại bài làm trong cơ sở dữ liệu (test API với nhà cung cấp giả đếm lời gọi).
+- [x] Hết `READCLUE_LLM_DAILY_CAP` hoặc vượt `READCLUE_LLM_PER_MIN` thì chấm theo từ khoá, kết quả ghi `du_phong`, giao diện báo rõ. Học sinh cùng lớp dùng chung IP không chung giới hạn. AI soạn nháp khi hết trần trả 429 `het_tran_ngay`, khác 502 `loi_mo_hinh` (test API).
 - [x] Học sinh chọn sai phương án C thì thấy đúng giải thích của C. Giải thích chứa nguyên văn phương án đúng bị từ chối khi nạp và khi duyệt (test `content::check` và test API duyệt).
-- [ ] Với Gemini thật và `READCLUE_AI_GRADING=on`, câu trả lời có số điện thoại chỉ gửi đi chỗ giữ `[SDT_1]`, `tests/no_bypass.rs` vẫn xanh.
+- [x] Với Gemini thật và `READCLUE_AI_GRADING=on`, câu trả lời có số điện thoại chỉ gửi đi chỗ giữ `[SDT_1]`, `tests/no_bypass.rs` vẫn xanh.
 
 ## Tệp liên quan
 
@@ -36,6 +36,6 @@ Học sinh nộp câu trả lời ngắn thì biết mình đã nêu ý nào, c�
 |---|---|---|---|---|---|
 | T23-1 | Draft | Chấm từng ý bằng máy chấm giả | FR-011 | 2, 5 | — |
 | T23-3 | Draft | Màn kết quả theo ý, giải thích đáp án sai | FR-014, FR-015 | 1, 6 | — (dùng dữ liệu giả theo mẫu cham_y) |
-| T23-2 | MVP | Gemini thật, lọc lộ ý, trần lượt gọi | FR-010, FR-012, FR-013 | 3, 4, 7 | T23-1 |
+| T23-2 | MVP | Gemini thật, lọc lộ ý, trần lượt gọi (**xong**, PR #21) | FR-010, FR-012, FR-013 | 3, 4, 7 | T23-1 |
 
 Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.

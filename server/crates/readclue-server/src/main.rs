@@ -4,7 +4,7 @@ use anyhow::Context;
 use axum::http::{header, HeaderValue, Method};
 use readclue_server::attempt::AttemptKey;
 use readclue_server::auth::auth_from_env;
-use readclue_server::{ai_grading_from_env, gate, gateway_from_env, router, AppState};
+use readclue_server::{ai_grading_from_env, gate, gateway_from_env, router, AppState, BudgetConfig};
 use sqlx::postgres::PgPoolOptions;
 use tower_http::cors::CorsLayer;
 use tower_http::services::{ServeDir, ServeFile};
@@ -21,11 +21,21 @@ async fn main() -> anyhow::Result<()> {
 
     let gateway = gateway_from_env()?;
     let ai_grading = ai_grading_from_env();
+    let model = std::env::var("READCLUE_LLM_MODEL").unwrap_or_default();
+    let budget = BudgetConfig::from_env();
     if gateway.is_none() {
         tracing::info!("chưa cấu hình mô hình: trả lời ngắn chấm theo từ khoá rubric");
     } else {
-        let model = std::env::var("READCLUE_LLM_MODEL").unwrap_or_default();
-        tracing::info!(ai_grading, %model, "đã cấu hình mô hình; AI chấm cho học sinh {}", if ai_grading { "bật" } else { "tắt" });
+        tracing::info!(
+            ai_grading,
+            %model,
+            daily_cap = budget.daily_cap,
+            per_min = budget.per_min,
+            concurrency = budget.concurrency,
+            proxy_secret = budget.proxy_secret.is_some(),
+            "đã cấu hình mô hình; AI chấm cho học sinh {}",
+            if ai_grading { "bật" } else { "tắt" }
+        );
     }
     let auth = auth_from_env();
     if auth.is_none() {
@@ -44,6 +54,8 @@ async fn main() -> anyhow::Result<()> {
     let attempt_key = AttemptKey::from_env().context("đọc READCLUE_ATTEMPT_SECRET")?;
     let state = AppState::new(pool, gateway)
         .with_ai_grading(ai_grading)
+        .with_budget(budget)
+        .with_model_name(&model)
         .with_auth(auth)
         .with_demo(demo)
         .with_version(version)
@@ -67,7 +79,7 @@ async fn main() -> anyhow::Result<()> {
     let addr: SocketAddr = std::env::var("READCLUE_ADDR").unwrap_or_else(|_| "127.0.0.1:8090".into()).parse()?;
     tracing::info!(%addr, "ReadClue đang chạy");
     let listener = tokio::net::TcpListener::bind(addr).await?;
-    // Địa chỉ kết nối dùng cho giới hạn tra mã lớp theo IP (`limits::client_ip`).
+    // Địa chỉ kết nối dùng cho giới hạn theo IP (tra mã lớp, lời gọi mô hình của người tự luyện).
     axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>()).with_graceful_shutdown(async { let _ = tokio::signal::ctrl_c().await; }).await?;
     Ok(())
 }
