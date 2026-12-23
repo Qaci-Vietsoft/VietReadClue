@@ -23,8 +23,8 @@ pub(super) async fn review_questions(State(state): State<AppState>, headers: Hea
     let mut cache: BTreeMap<Uuid, PassageRow> = BTreeMap::new();
     let mut out = Vec::new();
     for q in rows {
-        if !cache.contains_key(&q.passage_id) {
-            cache.insert(q.passage_id, load_passage(&state, q.passage_id).await?);
+        if let std::collections::btree_map::Entry::Vacant(slot) = cache.entry(q.passage_id) {
+            slot.insert(load_passage(&state, q.passage_id).await?);
         }
         let p = &cache[&q.passage_id];
         let sentences = p.sentences();

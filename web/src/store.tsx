@@ -27,7 +27,8 @@ export function useProgress(): Ctx {
   return ctx;
 }
 
-// Thẻ học sinh trong lớp và khoá giáo viên: lưu trên máy này.
+// Thẻ học sinh trong lớp, khoá duyệt: lưu trên máy này. Khoá giáo viên cũ (trước T27) chỉ còn
+// để điền sẵn ô "Nhận lớp bằng khoá cũ", xoá đi sau khi nhận lớp.
 const MEMBER = "readclue.member.v1";
 const TEACHER = "readclue.teacher.v1";
 const REVIEWER = "readclue.reviewer.v1";
@@ -58,6 +59,6 @@ function write(key: string, value: unknown) {
 }
 
 export const memberCard = { get: () => read<MemberCard>(MEMBER), set: (c: MemberCard | null) => write(MEMBER, c) };
-export const teacherKey = { get: () => read<string>(TEACHER), set: (k: string | null) => write(TEACHER, k) };
+export const legacyTeacherKey = { get: () => read<string>(TEACHER), set: (k: string | null) => write(TEACHER, k) };
 export const reviewerKey = { get: () => read<string>(REVIEWER), set: (k: string | null) => write(REVIEWER, k) };
 export const teacherSession = { get: () => read<string>(TEACHER_SESSION), set: (t: string | null) => write(TEACHER_SESSION, t) };

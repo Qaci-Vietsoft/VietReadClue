@@ -4,6 +4,10 @@
 //! máy học sinh. Khi học sinh vào lớp bằng mã (có xác nhận phụ huynh đồng ý), bài làm được ghi
 //! lại để giáo viên xem.
 
+// Dòng đọc bằng `sqlx::query_as` là bộ (tuple) theo đúng thứ tự cột của câu SQL ngay bên cạnh;
+// đặt tên kiểu riêng cho từng bộ chỉ làm xa câu SQL.
+#![allow(clippy::type_complexity)]
+
 pub mod auth;
 pub mod content;
 pub mod eval;
@@ -12,6 +16,7 @@ pub mod drafting;
 pub mod export;
 pub mod exam;
 pub mod grading;
+pub mod limits;
 pub mod text;
 
 mod error;
@@ -40,12 +45,14 @@ pub struct AppState {
     pub ai_grading: bool,
     /// Đăng nhập giáo viên; `None` khi chưa cấu hình: mọi đường cần phiên giáo viên trả 503.
     pub auth: Option<Arc<auth::TeacherAuth>>,
+    /// Giới hạn số lần thử (nhận lớp bằng khoá, tra mã lớp), đếm trong bộ nhớ.
+    pub limits: Arc<limits::Limits>,
 }
 
 impl AppState {
     /// AI chấm mặc định tắt; bật bằng [`AppState::with_ai_grading`].
     pub fn new(pool: PgPool, gateway: Option<Arc<Gateway>>) -> Self {
-        Self { pool, gateway, model_slots: Arc::new(Semaphore::new(4)), ai_grading: false, auth: None }
+        Self { pool, gateway, model_slots: Arc::new(Semaphore::new(4)), ai_grading: false, auth: None, limits: Arc::default() }
     }
 
     /// Bật đăng nhập giáo viên (xem [`auth::auth_from_env`]).

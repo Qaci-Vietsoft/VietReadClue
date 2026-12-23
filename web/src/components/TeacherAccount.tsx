@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
 import { api, ApiError, type TeacherAccount as Account } from "../api";
 import { finishRedirectSignIn, firebaseEnabled, firebaseMessage, firebaseSignOut, prepareFirebase, signInWithGoogle, type FirebaseOutcome } from "../firebase";
-import { teacherSession } from "../store";
 import { ErrorBox } from "./common";
 
 /**
- * Khối đăng nhập giáo viên bằng Google (T27-1): nút “Đăng nhập bằng Google”, hoặc tên giáo viên
- * khi đã đăng nhập. Mã phiên lưu trên máy nên tải lại trang vẫn còn đăng nhập. Máy chủ chưa bật
- * đăng nhập thì không hiện gì, trang Giáo viên vẫn dùng khoá lớp như cũ.
+ * Khối đăng nhập giáo viên bằng Google: nút “Đăng nhập bằng Google”, hoặc tên giáo viên khi đã
+ * đăng nhập. Mã phiên do trang cha giữ (`token`, lưu trên máy nên tải lại trang vẫn còn đăng
+ * nhập); khối này báo lên bằng `onToken` khi đăng nhập, đăng xuất hay phiên hết hạn. Máy chủ
+ * chưa bật đăng nhập thì báo chức năng giáo viên chưa dùng được.
  */
-export function TeacherAccount() {
-  const [mode, setMode] = useState<"google" | "dev" | null>(null);
+export function TeacherAccount({ token, onToken }: { token: string | null; onToken: (token: string | null) => void }) {
+  // `undefined`: đang hỏi máy chủ; `null`: máy chủ chưa bật đăng nhập giáo viên.
+  const [mode, setMode] = useState<"google" | "dev" | null | undefined>(undefined);
   const [account, setAccount] = useState<Account | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -26,20 +27,27 @@ export function TeacherAccount() {
         prepareFirebase().catch(() => undefined);
         finishRedirectSignIn().then((o) => o && finish(o)).catch((e) => alive && setError(firebaseMessage(e)));
       }
-    }).catch(() => undefined);
-    const token = teacherSession.get();
-    if (token) {
-      api.authMe(token).then((a) => alive && setAccount(a)).catch((e) => {
-        if (e instanceof ApiError && e.status === 401) teacherSession.set(null);
-      });
-    }
+    }).catch(() => alive && setMode(null));
     return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    let alive = true;
+    if (!token) {
+      setAccount(null);
+      return;
+    }
+    api.authMe(token).then((a) => alive && setAccount(a)).catch((e) => {
+      if (alive && e instanceof ApiError && e.status === 401) onToken(null);
+    });
+    return () => { alive = false; };
+  }, [token, onToken]);
 
   async function exchange(cred: { id_token: string } | { subject: string }) {
     const out = await api.login(cred);
-    teacherSession.set(out.token);
     setAccount(out.teacher);
+    onToken(out.token);
   }
 
   async function finish(o: FirebaseOutcome) {
@@ -64,14 +72,13 @@ export function TeacherAccount() {
   }
 
   async function logout() {
-    const token = teacherSession.get();
-    teacherSession.set(null);
-    setAccount(null);
-    if (token) await api.logout(token).catch(() => undefined);
+    const old = token;
+    onToken(null);
+    if (old) await api.logout(old).catch(() => undefined);
     await firebaseSignOut().catch(() => undefined);
   }
 
-  if (account) {
+  if (token && account) {
     return (
       <div className="card row">
         <span>Đã đăng nhập: <b>{account.display_name ?? account.email}</b>{account.email.includes("@") && <span className="muted small"> {account.email}</span>}</span>
@@ -80,12 +87,15 @@ export function TeacherAccount() {
       </div>
     );
   }
-  if (mode === null) return null;
+  if (token || mode === undefined) return null;
+  if (mode === null) {
+    return <div className="notice warn">Máy chủ chưa bật đăng nhập giáo viên nên chưa tạo hay mở lớp được. Học sinh vẫn tự luyện bình thường.</div>;
+  }
 
   return (
     <div className="card stack">
       <div className="row">
-        <span className="muted">Giáo viên có tài khoản Google: đăng nhập để quản lý lớp.</span>
+        <span className="muted">Đăng nhập bằng tài khoản Google để tạo và quản lý các lớp của bạn.</span>
         <span className="spacer" />
         {mode === "google" && (
           <button className="btn primary" onClick={google} disabled={busy || !firebaseEnabled}>Đăng nhập bằng Google</button>
