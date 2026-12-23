@@ -697,3 +697,27 @@ body.rc-resizing * { user-select: none !important; }
 .side.collapsed .theme-button.with-label { justify-content: center; padding: 8px 0; gap: 0; }
 @media (pointer: coarse) { .side-toggle { width: 44px; height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .side { transition: none; } }
+
+/* ---------- Chuyển câu trên màn luyện: Câu trước · số câu · Câu sau ---------- */
+.qcard-anchor { scroll-margin-top: 0.5rem; }
+.qnav { display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+.qnav .btn { gap: 0.25rem; }
+.qnav-dots { display: inline-flex; gap: 0.25rem; }
+.qdot {
+  min-width: 2rem; height: 2rem; padding: 0 0.35rem; border-radius: var(--vn-radius-sm);
+  border: 1px solid var(--vn-border); background: var(--vn-surface); color: var(--vn-text);
+  font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.qdot:hover { background: var(--vn-hover); }
+.qdot.done { background: var(--vn-tint-blue); border-color: var(--vn-accent); color: var(--vn-accent); }
+.qdot.good { background: var(--vn-tint-green); border-color: var(--vn-ok-line); color: var(--vn-ok-fg); }
+.qdot.part { background: var(--vn-tint-yellow, var(--vn-hover)); border-color: var(--vn-warn-line, var(--vn-border-strong)); }
+.qdot.bad { background: var(--vn-tint-red); border-color: var(--vn-bad-line); color: var(--vn-bad-fg); }
+.qdot[aria-current="step"] { box-shadow: 0 0 0 2px var(--vn-surface), 0 0 0 4px var(--vn-accent); }
+.sticky-submit .spacer { flex: 1; }
+@media (max-width: 1280px) { .qnav-text { display: none; } }
+@media (max-width: 760px) {
+  .qnav-count { display: none; }
+  .qdot { min-width: 2.25rem; height: 2.25rem; }
+}
+@media (pointer: coarse) { .qdot { min-width: 44px; height: 44px; } }
