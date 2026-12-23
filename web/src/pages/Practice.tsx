@@ -7,6 +7,7 @@ import { PassageView } from "../components/PassageView";
 import { ArrowLeft, BookOpenCheck, Highlighter, Icon } from "../components/icons";
 import { QuestionCard, type Draft } from "../components/QuestionCard";
 import { scaleStyle, TextSizeControl, useTextScale } from "../components/TextSize";
+import { SplitHandle, splitStyle, useSplit } from "../components/SplitHandle";
 import { sentencesOf, toAnswerEvidence, type Span } from "../highlight";
 import { pct } from "../labels";
 import { recordAttempt, type LevelChange } from "../progress";
@@ -39,6 +40,8 @@ export function Practice() {
   const narrow = useMediaQuery(NARROW_QUERY);
   const panelHeading = useRef<HTMLHeadingElement>(null);
   const [scale, setScale] = useTextScale();
+  const [left, setLeft] = useSplit();
+  const splitBox = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setReadDone(false);
@@ -135,14 +138,14 @@ export function Practice() {
   );
 
   return (
-    <div className="practice-page" style={scaleStyle(scale)}>
+    <div className="practice-page" style={{ ...scaleStyle(scale), ...splitStyle(left) }}>
       <div className="practice-tools">
         <Link className="btn sm ghost" to="/thu-vien"><Icon as={ArrowLeft} size={16} /> Thư viện</Link>
         <span className="spacer" />
         <TextSizeControl scale={scale} onChange={setScale} />
       </div>
       {narrow && summaryCard}
-      <div className={`practice${phase === "doc" ? " reading" : ""}${narrow ? " narrow" : ""}`}>
+      <div ref={splitBox} className={`practice${phase === "doc" ? " reading" : ""}${narrow ? " narrow" : ""}`}>
         <article className="card reader" aria-label="Văn bản">
           <div className="meta">
             <GenreChip genre={p.genre} />
@@ -192,6 +195,8 @@ export function Practice() {
             </div>
           </BottomSheet>
         ) : (
+          <>
+          <SplitHandle container={splitBox} left={left} onChange={setLeft} />
           <section className="stack qpanel" aria-labelledby="cau-hoi">
             {summaryCard}
             <h2 className="panel-title" id="cau-hoi" ref={panelHeading} tabIndex={-1}>Câu hỏi</h2>
@@ -200,6 +205,7 @@ export function Practice() {
             {submitError && <ErrorBox message={submitError} />}
             {actions}
           </section>
+          </>
         ))}
 
       </div>

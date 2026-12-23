@@ -640,7 +640,10 @@ td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
 @media (min-width: 1061px) {
   /* Hai cột cao đúng một màn hình, mỗi cột tự cuộn: đọc bên trái, làm câu hỏi bên phải. */
   .practice-page { display: flex; flex-direction: column; height: calc(100dvh - 2.5rem); }
-  .practice-page > .practice:not(.reading) { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .practice-page > .practice:not(.reading) {
+    flex: 1; min-height: 0; align-items: stretch; gap: 0;
+    grid-template-columns: minmax(0, calc(var(--rc-left, 50) * 1%)) 1.25rem minmax(0, 1fr);
+  }
   .practice-page > .practice:not(.reading) > .reader { position: static; max-height: none; height: 100%; overflow-y: auto; }
   .practice-page > .practice:not(.reading) > .qpanel { height: 100%; overflow-y: auto; padding: 0 0.35rem 0.25rem 0; align-content: start; }
   .practice-page > .practice.reading { overflow-y: auto; }
@@ -650,3 +653,20 @@ td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
   .practice-tools { margin-bottom: 0.5rem; }
   .text-size-label { display: none; }
 }
+
+/* Thanh kéo giữa hai cột (components/SplitHandle.tsx): chỉ có ở màn rộng, màn hẹp một cột thì ẩn. */
+.split-handle { display: none; }
+@media (min-width: 1061px) {
+  .split-handle {
+    display: flex; align-items: center; justify-content: center; position: relative;
+    cursor: col-resize; touch-action: none; user-select: none; outline: none;
+  }
+  .split-handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: transparent; transition: background-color 0.12s ease; }
+  .split-handle:hover::before, .split-handle.dragging::before, .split-handle:focus-visible::before { background: var(--vn-accent); width: 2px; margin-left: -0.5px; }
+  .split-grip { position: relative; width: 6px; height: 44px; border-radius: 999px; background: var(--vn-border-strong); transition: background-color 0.12s ease; }
+  .split-handle:hover .split-grip, .split-handle.dragging .split-grip, .split-handle:focus-visible .split-grip { background: var(--vn-accent); }
+  .split-handle:focus-visible .split-grip { box-shadow: 0 0 0 3px var(--rc-pick-soft); }
+}
+/* Đang kéo: con trỏ giữ dạng kéo ngang và không bôi đen chữ trong văn bản. */
+body.rc-resizing { cursor: col-resize; user-select: none; }
+body.rc-resizing * { user-select: none !important; }
