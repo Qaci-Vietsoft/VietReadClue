@@ -24,6 +24,8 @@ export {
   LogOut,
   Moon,
   MonitorSmartphone,
+  PanelLeftClose,
+  PanelLeftOpen,
   RefreshCw,
   RotateCcw,
   Route,

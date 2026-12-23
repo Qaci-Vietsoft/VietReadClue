@@ -670,3 +670,30 @@ td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
 /* Đang kéo: con trỏ giữ dạng kéo ngang và không bôi đen chữ trong văn bản. */
 body.rc-resizing { cursor: col-resize; user-select: none; }
 body.rc-resizing * { user-select: none !important; }
+
+/* ---------- Thanh bên thu gọn (máy tính) ----------
+ * Nút ở cạnh logo thu thanh bên thành dải biểu tượng 64px như Orca; chữ vẫn còn cho trình đọc
+ * màn hình (ẩn bằng kỹ thuật sr-only) và hiện thành chú thích khi rê chuột. */
+.side { transition: width 0.16s ease, flex-basis 0.16s ease; }
+.side-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.side-toggle {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none;
+  border: 1px solid transparent; border-radius: var(--vn-radius-sm); background: transparent;
+  color: var(--vn-muted); cursor: pointer;
+}
+.side-toggle:hover { background: var(--vn-hover); color: var(--vn-text); }
+.side.collapsed { width: 64px; flex-basis: 64px; }
+.side.collapsed .side-text {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.side.collapsed .side-top { flex-direction: column; padding: 14px 8px 8px; gap: 8px; }
+.side.collapsed .brand { padding: 4px; gap: 0; }
+.side.collapsed .side-nav { padding: 4px 8px 8px; }
+.side.collapsed .side-item { justify-content: center; gap: 0; padding: 8px 0; position: relative; }
+.side.collapsed .badge-dot { position: absolute; top: 3px; right: 6px; margin: 0; min-width: 1.05rem; height: 1.05rem; padding: 0 0.25rem; font-size: 0.65rem; }
+.side.collapsed .side-group { margin: 10px 12px 6px; height: 1px; background: var(--vn-border); }
+.side.collapsed .side-foot { padding: 10px 8px; }
+.side.collapsed .theme-button.with-label { justify-content: center; padding: 8px 0; gap: 0; }
+@media (pointer: coarse) { .side-toggle { width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .side { transition: none; } }
