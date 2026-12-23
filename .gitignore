@@ -42,3 +42,6 @@ Thumbs.db
 .vscode/
 *.swp
 *.log
+
+# Cloudflare Wrangler
+.wrangler/
