@@ -105,12 +105,12 @@ Trong cùng giai đoạn, 5 luồng chạy song song. Trong một luồng, làm 
 | [T24-1](T24-bo-do-chat-luong-cham.md) | Công cụ đo chất lượng chấm | 1 · Chấm bài (máy chủ) | FR-020, FR-021 | `add-grading-eval` · 1, 2 | — (dùng hàm chấm hiện có, đổi sang T23-1 khi merge) | 3,5 | agent · PR #8 · v0.1 | Xong |
 | [T23-3](T23-cham-tung-y-rubric-bang-gemini.md) | Màn kết quả theo ý, giải thích đáp án sai | 2 · App học sinh | FR-014, FR-015 | `add-rubric-item-grading` · 1, 6 | — (dùng dữ liệu giả theo mẫu cham_y) | 3,5 |  | Chưa làm |
 | [T37-1](T37-giao-dien-theo-vietnotion.md) | Giao diện theo hệ thiết kế của VietNotion | 2 · App học sinh | FR-150 | `(không có change)` · — | — (các ticket web khác chờ ticket này merge) | 4 | agent · PR #6 · v0.1 | Xong |
-| [T26-1](T26-vong-sua-goi-y-ba-bac-to-cum-tu.md) | Màn đọc mới | 2 · App học sinh | FR-064 | `add-revise-loop` · 5 (phần màn đọc) | — | 2 | agent | Đang làm |
-| [T26-3](T26-vong-sua-goi-y-ba-bac-to-cum-tu.md) | Tô theo cụm từ | 2 · App học sinh | FR-062 | `add-revise-loop` · 3 | — | 3 | agent | Đang làm |
-| [T31-2](T31-de-thi-thu-doc-hieu-vao-10-theo-mau-tinh.md) | Làm đề có đồng hồ | 2 · App học sinh | FR-073 | `add-mock-exam` · 5 | — (dùng đề mẫu giả) | 2,5 | agent | Đang làm |
-| [T34-1](T34-lam-quen-3-buoc-va-nhiem-vu-hom-nay.md) | Làm quen 3 bước, tiến độ theo ô | 2 · App học sinh | FR-100, FR-101 | `add-daily-mission` · 1, 2 | — | 3 | agent | Đang làm |
+| [T26-1](T26-vong-sua-goi-y-ba-bac-to-cum-tu.md) | Màn đọc mới | 2 · App học sinh | FR-064 | `add-revise-loop` · 5 (phần màn đọc) | — | 2 | agent · PR #10 | Review |
+| [T26-3](T26-vong-sua-goi-y-ba-bac-to-cum-tu.md) | Tô theo cụm từ | 2 · App học sinh | FR-062 | `add-revise-loop` · 3 | — | 3 | agent · PR #13 | Review |
+| [T31-2](T31-de-thi-thu-doc-hieu-vao-10-theo-mau-tinh.md) | Làm đề có đồng hồ | 2 · App học sinh | FR-073 | `add-mock-exam` · 5 | — (dùng đề mẫu giả) | 2,5 | agent · PR #14 | Review |
+| [T34-1](T34-lam-quen-3-buoc-va-nhiem-vu-hom-nay.md) | Làm quen 3 bước, tiến độ theo ô | 2 · App học sinh | FR-100, FR-101 | `add-daily-mission` · 1, 2 | — | 3 | agent · PR #12 | Review |
 | [T27-1](T27-tai-khoan-giao-vien-dang-nhap-google-vao-lop-bang-link.md) | Đăng nhập Google cho GV | 3 · App giáo viên | FR-040 | `add-teacher-accounts` · 1, 2, 3 | — | 3 | agent · PR #5 · v0.1 | Xong |
-| [T33-2](T33-bang-diem-ai-can-chu-y-giao-vien-sua-tung-y-xuat-csv.md) | Thẻ “ai cần chú ý” | 3 · App giáo viên | FR-091 | `add-class-grading-review` · 3 | — (dùng bảng điểm hiện có) | 2,5 | agent | Đang làm |
+| [T33-2](T33-bang-diem-ai-can-chu-y-giao-vien-sua-tung-y-xuat-csv.md) | Thẻ “ai cần chú ý” | 3 · App giáo viên | FR-091 | `add-class-grading-review` · 3 | — (dùng bảng điểm hiện có) | 2,5 | agent · PR #11 | Review |
 | [T31-1](T31-de-thi-thu-doc-hieu-vao-10-theo-mau-tinh.md) | Mẫu đề thi thử, tách khỏi luyện tập | 4 · Nội dung | FR-070 | `add-mock-exam` · 1, 2, 3 | — | 2,5 | agent · PR #7 · v0.1 | Xong |
 | [T24-2](T24-bo-do-chat-luong-cham.md) | GV gán nhãn 80 bài mẫu | 4 · Nội dung | FR-022 | `add-grading-eval` · 4 | — (việc người, bắt đầu ngay vì lâu) | 4 |  | Chưa làm |
 | [T25-1](T25-day-chuyen-noi-dung-60-bai-300-cau-hieu-chinh-do-kho.md) | Danh sách nguồn được phép dùng | 4 · Nội dung | FR-030 | `add-content-pipeline` · 1 | — | 2 |  | Chưa làm |
