@@ -156,6 +156,18 @@ Trong cùng giai đoạn, 5 luồng chạy song song. Trong một luồng, làm 
 | [T29-3](T29-chuan-bi-thu-nghiem-dong-y-ph-chi-so-dat-truoc.md) | Ghi danh, sự kiện ẩn danh, thống kê | 5 · Hạ tầng, pháp lý | FR-133, FR-134 | `prepare-pilot` · 4, 5, 6 | T29-2, T31-3 | 5 |  | Chưa làm |
 | [T29-4](T29-chuan-bi-thu-nghiem-dong-y-ph-chi-so-dat-truoc.md) | Trang đặt trước, bản thử nghiệm | 5 · Hạ tầng, pháp lý | FR-135, FR-136 | `prepare-pilot` · 7, 8, 9 | T30-2, T28-1 | 3 |  | Chưa làm |
 
+### Kho đề thật (Phase 1, mở 23/12/2026)
+
+Hướng mới: ngữ liệu đề Ngữ văn ngoài SGK từ 2025, nên gom đề thật đã công bố thành kho có nguồn để luyện, rồi Phase 2 cho AI tạo đề tương đương. MVP 1 tháng: Đọc hiểu lớp 9, đề vào 10 năm 2025–2026. Chi tiết: [T38](T38-kho-de-that-co-nguon.md), change `add-exam-bank`.
+
+| Ticket | Việc | Phụ thuộc | Ai làm | Trạng thái |
+|---|---|---|---|---|
+| [T38-1](T38-kho-de-that-co-nguon.md) | Danh mục 2025–2026, bảng dạng câu hỏi, chuẩn hoá toàn văn | — | Agent | Đang làm (danh mục xong) |
+| [T38-2](T38-kho-de-that-co-nguon.md) | Lược đồ, nạp đề thật, cổng quyền sử dụng, API kho đề | T31, T23 | Agent | Chưa làm |
+| [T38-3](T38-kho-de-that-co-nguon.md) | Web: kho đề, làm đề thật, nhãn đáp án | T38-2 | Agent | Chưa làm |
+| [T38-4](T38-kho-de-that-co-nguon.md) | Web: luyện theo dạng, dạng hay mất điểm | T38-2 | Agent | Chưa làm |
+| [T38-5](T38-kho-de-that-co-nguon.md) | Xác nhận quyền sử dụng ngữ liệu, duyệt dạng và barem | T38-1 | Người | Chưa làm |
+
 Bắt đầu một ticket bằng `/openspec-apply-change <tên change>` và chỉ làm các nhóm task ghi ở ticket đó.
 
 T19 (trò chơi hoá) chỉ còn huy hiệu và chuỗi ngày; mục tiêu tuần đã chuyển vào T34. P1/P2 chưa mở change: học khi mất mạng, mã khôi phục, nhập đề từ ảnh (T16), trung tâm nhiều lớp, chấm phần Viết, AI trên máy.
