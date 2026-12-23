@@ -11,6 +11,7 @@ use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use base64::Engine;
 use http_body_util::BodyExt;
 use readclue_server::attempt::AttemptKey;
+use readclue_server::auth::TeacherAuth;
 use readclue_server::content::{upsert, SeedPassage};
 use readclue_server::{router, AppState};
 use serde_json::{json, Value};
@@ -67,7 +68,7 @@ struct App(axum::Router);
 impl App {
     /// Mỗi `App` là một máy chủ riêng (bộ nhớ câu đã sửa riêng) nhưng cùng khoá ký.
     fn new(pool: PgPool) -> Self {
-        Self(router(AppState::new(pool, None).with_attempt_key(AttemptKey::new(SECRET).unwrap())))
+        Self(router(AppState::new(pool, None).with_auth(Some(std::sync::Arc::new(TeacherAuth::Dev))).with_attempt_key(AttemptKey::new(SECRET).unwrap())))
     }
 
     async fn call(&self, method: &str, path: &str, body: Option<Value>, headers: &[(&str, &str)]) -> (StatusCode, Value) {
@@ -128,15 +129,25 @@ async fn count(pool: &PgPool, sql: &str) -> i64 {
     sqlx::query_scalar(sql).fetch_one(pool).await.unwrap()
 }
 
-/// Lớp có một học sinh và một bài giao "Bánh trôi nước". Trả về (khoá GV, mã truy cập HS, id bài giao).
-async fn lop_co_bai_giao(app: &App, pid: &str, nickname: &str) -> (String, String, String) {
-    let (_, class) = app.call("POST", "/api/classes", Some(json!({"name": "8A"})), &[]).await;
-    let key = class["teacher_key"].as_str().unwrap().to_string();
-    let code = class["code"].as_str().unwrap().to_string();
+/// Giáo viên đăng nhập (chế độ phát triển) rồi tạo lớp `name`. Trả về (header phiên, id lớp, mã lớp).
+async fn lop_moi(app: &App, teacher: &str, name: &str) -> (String, String, String) {
+    let (status, out) = app.call("POST", "/api/auth/login", Some(json!({"subject": teacher})), &[]).await;
+    assert_eq!(status, StatusCode::OK, "{out}");
+    let bearer = format!("Bearer {}", out["token"].as_str().unwrap());
+    let (status, c) = app.call("POST", "/api/teacher/classes", Some(json!({"name": name})), &[("authorization", bearer.as_str())]).await;
+    assert_eq!(status, StatusCode::OK, "{c}");
+    (bearer, c["id"].as_str().unwrap().to_string(), c["code"].as_str().unwrap().to_string())
+}
+
+/// Lớp có một học sinh và một bài giao "Bánh trôi nước". Trả về ((phiên GV, id lớp), mã truy cập HS, id bài giao).
+async fn lop_co_bai_giao(app: &App, pid: &str, nickname: &str) -> ((String, String), String, String) {
+    let (bearer, class_id, code) = lop_moi(app, "gv-8a", "8A").await;
     let (_, joined) = app.call("POST", "/api/join", Some(json!({"code": code, "nickname": nickname, "parent_consent": true})), &[]).await;
     let member = joined["member_token"].as_str().unwrap().to_string();
-    let (_, a) = app.call("POST", "/api/teacher/assignments", Some(json!({"passage_id": pid})), &[("x-teacher-key", key.as_str())]).await;
-    (key, member, a["id"].as_str().unwrap().to_string())
+    let (_, a) = app
+        .call("POST", &format!("/api/teacher/classes/{class_id}/assignments"), Some(json!({"passage_id": pid})), &[("authorization", bearer.as_str())])
+        .await;
+    ((bearer, class_id), member, a["id"].as_str().unwrap().to_string())
 }
 
 // ---------- FR-061: chưa sửa thì không lộ đáp án ----------
@@ -413,8 +424,8 @@ async fn tc_060_1_bai_giao_giu_diem_lan_dau() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
     let (pid, q) = banh_troi(&app).await;
-    let (key, member, assignment) = lop_co_bai_giao(&app, &pid, "Sóc").await;
-    let teacher = [("x-teacher-key", key.as_str())];
+    let ((bearer, class_id), member, assignment) = lop_co_bai_giao(&app, &pid, "Sóc").await;
+    let teacher = [("authorization", bearer.as_str())];
     let hs = [("x-member-token", member.as_str())];
 
     let (status, first) = app
@@ -433,8 +444,8 @@ async fn tc_060_1_bai_giao_giu_diem_lan_dau() {
     let (status, r) = app.call("POST", &revise, Some(body.clone()), &[]).await;
     assert_eq!(status, StatusCode::BAD_REQUEST, "thiếu mã truy cập");
     assert_no_answer(&r);
-    let (_, class) = app.call("POST", "/api/classes", Some(json!({"name": "8B"})), &[]).await;
-    let (_, other) = app.call("POST", "/api/join", Some(json!({"code": class["code"], "nickname": "Mèo", "parent_consent": true})), &[]).await;
+    let (_, _, other_code) = lop_moi(&app, "gv-8b", "8B").await;
+    let (_, other) = app.call("POST", "/api/join", Some(json!({"code": other_code, "nickname": "Mèo", "parent_consent": true})), &[]).await;
     let (status, _) = app.call("POST", &revise, Some(body.clone()), &[("x-member-token", other["member_token"].as_str().unwrap())]).await;
     assert_eq!(status, StatusCode::BAD_REQUEST, "mã truy cập của học sinh khác");
 
@@ -445,10 +456,10 @@ async fn tc_060_1_bai_giao_giu_diem_lan_dau() {
     assert_eq!(r["score_sau_sua"], 1.0);
 
     // Giáo viên mở bài nộp: lần đầu 0,5, lần sửa 1 cho câu này; điểm cả bài lần đầu không đổi.
-    let (_, book) = app.call("GET", "/api/teacher/gradebook", None, &teacher).await;
+    let (_, book) = app.call("GET", &format!("/api/teacher/classes/{class_id}/gradebook"), None, &teacher).await;
     assert_eq!(book["submissions"][0]["score"], 0.75, "bảng điểm dùng điểm lần đầu");
     let sid = book["submissions"][0]["id"].as_str().unwrap().to_string();
-    let (_, detail) = app.call("GET", &format!("/api/teacher/submissions/{sid}"), None, &teacher).await;
+    let (_, detail) = app.call("GET", &format!("/api/teacher/classes/{class_id}/submissions/{sid}"), None, &teacher).await;
     assert_eq!(detail["score"], 0.75);
     assert_eq!(detail["revised_score"], 1.0);
     let answer = detail["answers"].as_array().unwrap().iter().find(|a| a["question_id"] == q[3]).unwrap();
