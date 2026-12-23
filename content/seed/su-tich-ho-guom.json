@@ -1,0 +1,156 @@
+{
+  "slug": "su-tich-ho-guom",
+  "title": "Sự tích Hồ Gươm (kể lại)",
+  "author": "Nhóm ReadClue kể lại",
+  "source": "Truyền thuyết dân gian, nhóm ReadClue kể lại",
+  "license": "original",
+  "license_note": "Nhóm ReadClue kể lại bằng lời mới theo truyền thuyết dân gian. Truyền thuyết có trong SGK cũ: chỉ dùng để chạy thử.",
+  "genre": "truyen",
+  "grade": 6,
+  "in_textbook": true,
+  "body": "Ngày xưa, giặc Minh sang xâm lược nước ta, gây nhiều tội ác. Nghĩa quân Lam Sơn do Lê Lợi đứng đầu nổi dậy chống giặc, nhưng lúc đầu lực lượng còn yếu, nhiều lần bị thua. Đức Long Quân thấy vậy, quyết định cho nghĩa quân mượn thanh gươm thần.\nỞ Thanh Hóa có người đánh cá tên là Lê Thận. Một đêm, Thận thả lưới ở một bến vắng. Ba lần kéo lưới, ba lần anh chỉ thấy một thanh sắt. Đem lại gần đuốc soi, Thận mới biết đó là một lưỡi gươm. Về sau, Thận gia nhập nghĩa quân.\nMột lần, Lê Lợi cùng mấy người tùy tùng ghé nhà Thận. Lưỡi gươm dựng ở xó nhà bỗng sáng rực lên. Lê Lợi cầm lên xem, thấy có khắc hai chữ Thuận Thiên.\nÍt lâu sau, bị giặc đuổi, Lê Lợi chạy vào rừng. Ông chợt thấy ánh sáng lạ trên ngọn một cây đa. Trèo lên, ông lấy được một chuôi gươm nạm ngọc. Đem lưỡi gươm tra vào chuôi thì vừa như in.\nTừ khi có gươm thần, nghĩa quân đánh đâu thắng đó, cuối cùng quét sạch giặc ra khỏi bờ cõi.\nMột năm sau, Lê Lợi, khi ấy đã làm vua, cưỡi thuyền rồng dạo quanh hồ Tả Vọng. Bỗng một con Rùa Vàng nổi lên, xin nhà vua hoàn gươm cho Long Quân. Nhà vua hiểu ra, rút gươm trao cho rùa. Rùa ngậm lấy gươm rồi lặn xuống nước.\nTừ đó, hồ Tả Vọng được gọi là hồ Hoàn Kiếm, nghĩa là hồ trả gươm.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Ai là người tìm thấy lưỡi gươm?",
+      "choices": [
+        "Lê Thận, người đánh cá",
+        "Lê Lợi",
+        "Rùa Vàng",
+        "Một viên tướng giặc"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Lê Lợi tìm được chuôi gươm trên cây đa, còn lưỡi gươm là người khác tìm thấy.",
+        "Rùa Vàng chỉ xuất hiện ở cuối truyện để nhận lại gươm.",
+        "Giặc không hề có được thanh gươm thần."
+      ],
+      "evidence": [
+        "Ở Thanh Hóa có người đánh cá tên là Lê Thận"
+      ],
+      "explanation": "Lưỡi gươm mắc vào lưới của Lê Thận ba lần."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Trên lưỡi gươm có khắc chữ gì?",
+      "choices": [
+        "Thuận Thiên",
+        "Hoàn Kiếm",
+        "Lam Sơn",
+        "Long Quân"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "“Hoàn Kiếm” là tên hồ có sau khi trả gươm.",
+        "Lam Sơn là tên cuộc khởi nghĩa, không khắc trên gươm.",
+        "Long Quân là người cho mượn gươm, không phải chữ trên gươm."
+      ],
+      "evidence": [
+        "thấy có khắc hai chữ Thuận Thiên"
+      ],
+      "explanation": "Lưỡi gươm khắc hai chữ Thuận Thiên, nghĩa là thuận theo ý trời."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Lưỡi gươm ở dưới nước, chuôi gươm ở trên rừng, ghép lại “vừa như in”. Chi tiết này có ý nghĩa gì?",
+      "choices": [
+        "Nhân dân mọi miền đồng lòng đánh giặc",
+        "Gươm thần rất khó tìm",
+        "Lê Lợi rất giỏi rèn gươm",
+        "Long Quân muốn thử lòng Lê Thận"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Gươm khó tìm là bề ngoài; chi tiết ghép hai phần mới là điều quan trọng.",
+        "Lê Lợi không rèn gươm, ông nhặt được chuôi gươm.",
+        "Truyện không nói Long Quân thử lòng ai."
+      ],
+      "evidence": [
+        "Đem lưỡi gươm tra vào chuôi thì vừa như in"
+      ],
+      "explanation": "Miền xuôi (nước) và miền ngược (rừng) hợp lại: sức mạnh của cả dân tộc."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao Long Quân đòi lại gươm khi đất nước đã hết giặc?",
+      "rubric": [
+        {
+          "y": "Đất nước đã thanh bình, gươm đã xong nhiệm vụ",
+          "tu_khoa": [
+            "hết giặc",
+            "hòa bình",
+            "thanh bình",
+            "xong nhiệm vụ",
+            "đã thắng",
+            "đuổi giặc"
+          ],
+          "goi_y": "Gươm được cho mượn để làm gì? Việc ấy đã xong chưa?"
+        },
+        {
+          "y": "Thể hiện khát vọng hòa bình, lời răn đe kẻ thù",
+          "tu_khoa": [
+            "cảnh giác",
+            "răn đe",
+            "yêu hòa bình",
+            "khát vọng",
+            "trả lại",
+            "giữ nước",
+            "kẻ thù"
+          ],
+          "goi_y": "Trả gươm còn nhắc nhở điều gì với kẻ thù và với người dân?"
+        }
+      ],
+      "evidence": [
+        "xin nhà vua hoàn gươm cho Long Quân"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Truyện giải thích tên gọi hồ Hoàn Kiếm. Em biết địa danh nào khác gắn với một truyền thuyết? Kể ngắn gọn 3–5 câu.",
+      "rubric": [
+        {
+          "y": "Nêu một địa danh cụ thể",
+          "tu_khoa": [
+            "núi",
+            "hồ",
+            "đền",
+            "sông",
+            "làng",
+            "vọng phu",
+            "tản viên",
+            "ba vì",
+            "cổ loa",
+            "gióng",
+            "sóc sơn",
+            "đầm"
+          ],
+          "goi_y": "Nêu tên một địa danh cụ thể."
+        },
+        {
+          "y": "Kể truyền thuyết gắn với địa danh",
+          "tu_khoa": [
+            "truyền thuyết",
+            "sự tích",
+            "kể rằng",
+            "tương truyền",
+            "gắn với",
+            "ngày xưa",
+            "vì"
+          ],
+          "goi_y": "Địa danh ấy gắn với câu chuyện gì?"
+        }
+      ],
+      "evidence": [
+        "hồ Tả Vọng được gọi là hồ Hoàn Kiếm"
+      ]
+    }
+  ]
+}

@@ -154,18 +154,25 @@ mod tests {
         let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../content/seed");
         let mut c = Coverage::default();
         let mut expected: BTreeMap<(String, i16), usize> = BTreeMap::new();
-        let mut n = 0;
+        // Đếm theo tệp thật trong content/seed: bài trong SGK không tính vào bảng độ phủ.
+        let (mut counted, mut textbook, mut questions, mut tho) = (0, 0, 0, 0);
         for entry in std::fs::read_dir(dir).unwrap().flatten() {
             let p: SeedPassage = serde_json::from_str(&std::fs::read_to_string(entry.path()).unwrap()).unwrap();
-            *expected.entry((p.genre.clone(), p.grade)).or_default() += 1;
-            n += 1;
+            questions += p.questions.len();
+            if p.in_textbook {
+                textbook += 1;
+            } else {
+                *expected.entry((p.genre.clone(), p.grade)).or_default() += 1;
+                counted += 1;
+                tho += usize::from(p.genre == "tho");
+            }
             c.add(&p, features(&p.body, p.genre == "tho").level);
         }
-        assert_eq!(n, 9);
-        assert_eq!((c.passages, c.questions, c.approved), (9, 45, 0));
+        assert!(counted >= 9, "kho mẫu có ít nhất 9 văn bản ngoài SGK");
+        assert_eq!((c.passages, c.textbook, c.questions, c.approved), (counted, textbook, questions, 0));
         assert_eq!(c.cells, expected);
-        assert_eq!(c.genre_total("tho"), 3);
+        assert_eq!(c.genre_total("tho"), tho);
         let table = c.render();
-        assert!(table.lines().any(|l| l.starts_with("Tổng") && l.trim_end().ends_with(" 9")), "{table}");
+        assert!(table.lines().any(|l| l.starts_with("Tổng") && l.trim_end().ends_with(&format!(" {counted}"))), "{table}");
     }
 }

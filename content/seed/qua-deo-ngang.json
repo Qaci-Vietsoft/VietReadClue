@@ -1,0 +1,155 @@
+{
+  "slug": "qua-deo-ngang",
+  "title": "Qua Đèo Ngang",
+  "author": "Bà Huyện Thanh Quan",
+  "source": "Thơ Nôm Bà Huyện Thanh Quan",
+  "license": "public-domain",
+  "license_note": "Tác giả sống ở thế kỷ XIX, tác phẩm đã hết thời hạn bảo hộ. Có trong SGK cũ: chỉ dùng để chạy thử, không phải ngữ liệu ngoài SGK.",
+  "genre": "tho",
+  "grade": 9,
+  "in_textbook": true,
+  "body": "Bước tới Đèo Ngang, bóng xế tà,\nCỏ cây chen đá, lá chen hoa.\nLom khom dưới núi, tiều vài chú,\nLác đác bên sông, chợ mấy nhà.\nNhớ nước đau lòng, con quốc quốc,\nThương nhà mỏi miệng, cái gia gia.\nDừng chân đứng lại, trời, non, nước,\nMột mảnh tình riêng, ta với ta.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Nhà thơ đến Đèo Ngang vào lúc nào?",
+      "choices": [
+        "Lúc chiều tà",
+        "Lúc sáng sớm",
+        "Giữa trưa",
+        "Nửa đêm"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "“Bóng xế tà” là lúc mặt trời sắp lặn, không phải buổi sớm.",
+        "Giữa trưa mặt trời đứng bóng, còn đây là “xế tà”.",
+        "Nửa đêm thì không còn “bóng” mặt trời."
+      ],
+      "evidence": [
+        "Bước tới Đèo Ngang, bóng xế tà"
+      ],
+      "explanation": "“Bóng xế tà”: mặt trời sắp lặn, lúc chiều muộn."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Âm thanh nào vang lên trong bài thơ?",
+      "choices": [
+        "Tiếng chim quốc, chim đa đa",
+        "Tiếng chuông chùa",
+        "Tiếng sóng biển",
+        "Tiếng sáo diều"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Bài thơ không nhắc tới chùa chiền.",
+        "Có “sông” nhưng không có sóng biển.",
+        "Không có cánh diều nào trong bài."
+      ],
+      "evidence": [
+        "Nhớ nước đau lòng, con quốc quốc",
+        "Thương nhà mỏi miệng, cái gia gia"
+      ],
+      "explanation": "Câu 5, 6: tiếng “quốc quốc”, “gia gia” của chim."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Các từ “lom khom”, “lác đác” cùng cách đảo trật tự từ ở câu 3, 4 gợi cảnh như thế nào?",
+      "choices": [
+        "Thưa thớt, vắng vẻ, hoang sơ",
+        "Đông vui, nhộn nhịp",
+        "Giàu có, sầm uất",
+        "Mưa gió dữ dội"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "“Vài chú”, “mấy nhà” là rất ít người, không thể đông vui.",
+        "Chợ chỉ có “mấy nhà”, không phải nơi buôn bán lớn.",
+        "Bài thơ không tả mưa gió."
+      ],
+      "evidence": [
+        "Lom khom dưới núi, tiều vài chú",
+        "Lác đác bên sông, chợ mấy nhà"
+      ],
+      "explanation": "Người ít, nhà thưa, đặt từ láy lên đầu câu càng nhấn sự vắng vẻ."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Câu “Một mảnh tình riêng, ta với ta” thể hiện tâm trạng gì của nhà thơ?",
+      "rubric": [
+        {
+          "y": "Cô đơn, lẻ loi",
+          "tu_khoa": [
+            "cô đơn",
+            "lẻ loi",
+            "một mình",
+            "trống trải",
+            "cô độc"
+          ],
+          "goi_y": "“Ta với ta” là có mấy người?"
+        },
+        {
+          "y": "Nỗi nhớ nước, thương nhà, hoài cổ",
+          "tu_khoa": [
+            "nhớ nước",
+            "thương nhà",
+            "hoài cổ",
+            "nỗi nhớ",
+            "buồn",
+            "nhớ quê"
+          ],
+          "goi_y": "“Tình riêng” ấy là tình gì? Đọc lại câu 5, 6."
+        }
+      ],
+      "evidence": [
+        "Một mảnh tình riêng, ta với ta"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Trước cảnh trời, non, nước rộng lớn, nhà thơ thấy mình nhỏ bé, lẻ loi. Em đã bao giờ có cảm giác ấy chưa? Viết 3–5 câu.",
+      "rubric": [
+        {
+          "y": "Nêu cảnh cụ thể",
+          "tu_khoa": [
+            "biển",
+            "núi",
+            "đồi",
+            "cánh đồng",
+            "bầu trời",
+            "rừng",
+            "sông",
+            "thác",
+            "sân ga",
+            "thành phố"
+          ],
+          "goi_y": "Em đứng trước cảnh nào?"
+        },
+        {
+          "y": "Nêu cảm xúc",
+          "tu_khoa": [
+            "nhỏ bé",
+            "cô đơn",
+            "lẻ loi",
+            "choáng ngợp",
+            "bé nhỏ",
+            "trống trải",
+            "buồn",
+            "nhớ"
+          ],
+          "goi_y": "Lúc ấy em thấy mình thế nào?"
+        }
+      ],
+      "evidence": [
+        "Dừng chân đứng lại, trời, non, nước"
+      ]
+    }
+  ]
+}

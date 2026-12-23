@@ -1,0 +1,154 @@
+{
+  "slug": "ban-den-choi-nha",
+  "title": "Bạn đến chơi nhà",
+  "author": "Nguyễn Khuyến",
+  "source": "Thơ Nôm Nguyễn Khuyến",
+  "license": "public-domain",
+  "license_note": "Tác giả mất năm 1909, tác phẩm đã hết thời hạn bảo hộ. Có trong SGK cũ: chỉ dùng để chạy thử, không phải ngữ liệu ngoài SGK.",
+  "genre": "tho",
+  "grade": 7,
+  "in_textbook": true,
+  "body": "Đã bấy lâu nay bác tới nhà,\nTrẻ thời đi vắng, chợ thời xa.\nAo sâu nước cả, khôn chài cá,\nVườn rộng rào thưa, khó đuổi gà.\nCải chửa ra cây, cà mới nụ,\nBầu vừa rụng rốn, mướp đương hoa.\nĐầu trò tiếp khách, trầu không có,\nBác đến chơi đây, ta với ta.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ được viết theo thể thơ nào?",
+      "choices": [
+        "Thất ngôn bát cú Đường luật",
+        "Thất ngôn tứ tuyệt",
+        "Lục bát",
+        "Song thất lục bát"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Thể tứ tuyệt chỉ có bốn câu. Bài này có tám câu.",
+        "Lục bát có câu sáu chữ xen câu tám chữ. Mỗi câu ở đây đều bảy chữ.",
+        "Song thất lục bát có câu sáu, câu tám xen kẽ. Bài này câu nào cũng bảy chữ."
+      ],
+      "evidence": [
+        "Đã bấy lâu nay bác tới nhà"
+      ],
+      "explanation": "Tám câu, mỗi câu bảy chữ, có đối ở hai cặp câu giữa: thất ngôn bát cú."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Theo lời nhà thơ, vì sao không có cá để đãi bạn?",
+      "choices": [
+        "Ao sâu, nước lớn nên khó chài",
+        "Chợ hôm ấy không bán cá",
+        "Nhà thơ không thích ăn cá",
+        "Cá đã đem biếu hàng xóm"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Câu hai nói chợ ở xa, không nói chợ không bán cá.",
+        "Bài thơ không nói gì về sở thích ăn uống của nhà thơ.",
+        "Không có chi tiết nào về hàng xóm trong bài."
+      ],
+      "evidence": [
+        "Ao sâu nước cả, khôn chài cá"
+      ],
+      "explanation": "“Ao sâu nước cả, khôn chài cá”: ao sâu, nước nhiều nên không bắt được cá."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Câu kết “Bác đến chơi đây, ta với ta” cho thấy điều gì?",
+      "choices": [
+        "Tình bạn chân thành, không cần đến vật chất",
+        "Nhà thơ buồn vì phải ở một mình",
+        "Nhà thơ trách bạn đến mà không báo trước",
+        "Hai người bạn ngồi im, không nói gì"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Có bạn đến chơi, nhà thơ không hề ở một mình.",
+        "Giọng thơ vui, hóm hỉnh, không có lời trách nào.",
+        "“Ta với ta” nói sự gắn bó của hai người, không nói họ im lặng."
+      ],
+      "evidence": [
+        "Bác đến chơi đây, ta với ta"
+      ],
+      "explanation": "Không có gì đãi bạn, nhưng có tấm lòng của hai người bạn: thế là đủ."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Sáu câu thơ giữa kể những thứ nhà thơ “không có” để tiếp bạn. Đó là những gì, và giọng kể ấy thế nào?",
+      "rubric": [
+        {
+          "y": "Kể các thứ: cá, gà, cải, cà, bầu, mướp, trầu",
+          "tu_khoa": [
+            "cá",
+            "gà",
+            "cải",
+            "cà",
+            "bầu",
+            "mướp",
+            "trầu"
+          ],
+          "goi_y": "Liệt kê các món nhà thơ nói là chưa có hoặc khó lấy."
+        },
+        {
+          "y": "Giọng hóm hỉnh, đùa vui",
+          "tu_khoa": [
+            "hóm hỉnh",
+            "vui",
+            "đùa",
+            "dí dỏm",
+            "hài hước",
+            "tự trào",
+            "nói vui"
+          ],
+          "goi_y": "Nhà thơ than thở thật hay đang đùa với bạn?"
+        }
+      ],
+      "evidence": [
+        "Trẻ thời đi vắng, chợ thời xa",
+        "Cải chửa ra cây, cà mới nụ"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Theo em, một tình bạn đẹp cần điều gì nhất? Liên hệ với bài thơ, viết 3–5 câu.",
+      "rubric": [
+        {
+          "y": "Nêu điều quan trọng của tình bạn",
+          "tu_khoa": [
+            "chân thành",
+            "chân thật",
+            "tấm lòng",
+            "quý mến",
+            "thấu hiểu",
+            "tin tưởng",
+            "sẻ chia",
+            "chia sẻ"
+          ],
+          "goi_y": "Điều gì quan trọng hơn mâm cỗ khi bạn đến chơi?"
+        },
+        {
+          "y": "Liên hệ chi tiết trong bài",
+          "tu_khoa": [
+            "ta với ta",
+            "bài thơ",
+            "nguyễn khuyến",
+            "vật chất",
+            "mâm cỗ",
+            "trầu",
+            "không có gì"
+          ],
+          "goi_y": "Dẫn một chi tiết trong bài để làm rõ ý em."
+        }
+      ],
+      "evidence": [
+        "Bác đến chơi đây, ta với ta"
+      ]
+    }
+  ]
+}

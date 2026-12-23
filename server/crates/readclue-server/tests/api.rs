@@ -128,6 +128,17 @@ async fn teacher_class(app: &App, teacher: &str, name: &str) -> TeacherClass {
     TeacherClass { bearer, id: c["id"].as_str().unwrap().to_string(), code: c["code"].as_str().unwrap().to_string() }
 }
 
+/// Số tệp văn bản mẫu trong `content/seed` thỏa điều kiện: thêm bài mẫu thì test không phải sửa số.
+fn seed_files(keep: impl Fn(&Value) -> bool) -> usize {
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../content/seed");
+    std::fs::read_dir(dir)
+        .unwrap()
+        .flatten()
+        .map(|e| serde_json::from_str::<Value>(&std::fs::read_to_string(e.path()).unwrap()).unwrap())
+        .filter(|p| keep(p))
+        .count()
+}
+
 #[tokio::test]
 async fn luyen_tap_khong_lo_dap_an_va_cham_dung() {
     let Some(db) = TestDb::new().await else { return };
@@ -135,7 +146,7 @@ async fn luyen_tap_khong_lo_dap_an_va_cham_dung() {
 
     let (status, list) = app.call("GET", "/api/passages?genre=tho", None, &[]).await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(list.as_array().unwrap().len(), 3);
+    assert_eq!(list.as_array().unwrap().len(), seed_files(|p| p["genre"] == "tho"));
 
     let id = passage_id(&app, "thu-dieu").await;
     let (_, p) = app.call("GET", &format!("/api/passages/{id}"), None, &[]).await;
@@ -850,7 +861,13 @@ async fn giai_thich_lo_dap_an_bi_tu_choi_khi_duyet() {
     let app = App::new(db.pool.clone());
     let key = reviewer();
     let (_, list) = app.call("GET", "/api/review/questions?status=approved", None, &key).await;
-    let q = list.as_array().unwrap().iter().find(|q| q["prompt"] == "Bài thơ được viết theo thể thơ nào?").unwrap().clone();
+    let q = list
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|q| q["passage_title"] == "Bánh trôi nước" && q["prompt"] == "Bài thơ được viết theo thể thơ nào?")
+        .unwrap()
+        .clone();
     let qid = q["id"].as_str().unwrap();
     let path = format!("/api/review/questions/{qid}");
     // Người duyệt thấy giải thích đã nạp, vị trí đáp án (D) là null.
@@ -1101,9 +1118,9 @@ async fn tc_070_2_bai_trong_de_khong_hien_o_luyen_tap() {
         s.contains(&exam_pid) || s.contains("thu-de-ha-noi") || s.contains("Khói bay lên") || qids.iter().any(|q| s.contains(q.as_str()))
     };
 
-    // Thư viện: đủ 9 văn bản luyện tập, không có văn bản của đề.
+    // Thư viện: đủ mọi văn bản luyện tập trong content/seed, không có văn bản của đề.
     let (_, list) = app.call("GET", "/api/passages", None, &[]).await;
-    assert_eq!(list.as_array().unwrap().len(), 9);
+    assert_eq!(list.as_array().unwrap().len(), seed_files(|_| true));
     assert!(!leaked(&list), "thư viện lộ văn bản đề");
     let (_, poems) = app.call("GET", "/api/passages?genre=tho&grade=9", None, &[]).await;
     assert!(!leaked(&poems));

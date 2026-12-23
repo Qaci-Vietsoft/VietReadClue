@@ -1,0 +1,148 @@
+{
+  "slug": "chiec-binh-gom",
+  "title": "Chiếc bình gốm của ông",
+  "author": "Nhóm ReadClue",
+  "source": "Truyện ngắn do nhóm ReadClue viết",
+  "license": "original",
+  "license_note": "Nhóm ReadClue viết (có AI hỗ trợ). Cần giáo viên soát lại trước khi dùng với học sinh.",
+  "genre": "truyen",
+  "grade": 7,
+  "body": "Trên chiếc tủ gỗ ở phòng khách nhà ông có một chiếc bình gốm men xanh. Ông bảo bà mua chiếc bình ấy ở làng gốm Bát Tràng từ hồi ông bà mới cưới.\nChiều hôm ấy trời mưa, tôi mang quả bóng vào nhà đá chơi. Một cú sút lệch, quả bóng đập vào cạnh tủ. Chiếc bình rơi xuống, vỡ làm ba mảnh.\nTim tôi đập thình thịch. Tôi vội nhặt các mảnh vỡ, giấu vào gầm giường. Cả buổi tối, tôi không dám nhìn vào mắt ông.\nĐến bữa cơm, ông hỏi tôi có thấy chiếc bình trên tủ đâu không. Tôi cúi mặt, lắc đầu. Ông không nói gì thêm, chỉ gắp cho tôi một miếng cá.\nĐêm ấy tôi trằn trọc mãi. Miếng cá ông gắp cứ như nằm nghẹn trong cổ. Gần sáng, tôi lấy các mảnh vỡ ra, ôm sang phòng ông.\nTôi nói trong nước mắt: “Cháu làm vỡ bình rồi lại nói dối ông. Cháu xin lỗi ông.”\nÔng xoa đầu tôi, rồi lấy lọ keo trong ngăn kéo. Hai ông cháu ngồi ghép từng mảnh. Chiếc bình liền lại, nhưng vẫn còn những đường nứt mảnh như sợi chỉ.\nÔng bảo: “Bình vỡ thì gắn lại được, cháu ạ. Thứ khó gắn nhất là lòng tin. Cháu vừa tự gắn lại lòng tin ấy rồi đấy.”\nBây giờ chiếc bình vẫn đứng trên tủ. Mỗi lần nhìn những đường nứt, tôi lại nhớ buổi sáng hôm đó.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Truyện được kể theo ngôi nào?",
+      "choices": [
+        "Ngôi thứ nhất, người kể là cháu",
+        "Ngôi thứ ba",
+        "Ngôi thứ hai",
+        "Ngôi thứ nhất, người kể là ông"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Người kể xưng “tôi” và tham gia câu chuyện, không đứng ngoài.",
+        "Truyện không gọi người đọc là “bạn” để kể.",
+        "Người xưng “tôi” là người làm vỡ bình và được ông xoa đầu, không phải ông."
+      ],
+      "evidence": [
+        "tôi mang quả bóng vào nhà đá chơi"
+      ],
+      "explanation": "Người kể xưng “tôi”, chính là người cháu làm vỡ bình."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Vì sao chiếc bình bị vỡ?",
+      "choices": [
+        "Cháu đá bóng trong nhà",
+        "Con mèo làm đổ",
+        "Ông lỡ tay đánh rơi",
+        "Gió thổi mạnh làm đổ tủ"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Truyện không có con mèo nào.",
+        "Ông không chạm vào chiếc bình hôm ấy.",
+        "Trời mưa, nhưng gió không làm đổ tủ."
+      ],
+      "evidence": [
+        "Một cú sút lệch, quả bóng đập vào cạnh tủ"
+      ],
+      "explanation": "Quả bóng đập vào cạnh tủ làm chiếc bình rơi xuống."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Chi tiết “Miếng cá ông gắp cứ như nằm nghẹn trong cổ” cho thấy điều gì?",
+      "choices": [
+        "Cháu day dứt, ân hận vì đã nói dối",
+        "Cháu bị hóc xương cá",
+        "Cháu không thích ăn cá",
+        "Cháu giận ông vì bị hỏi"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "“Như nằm nghẹn” là cách nói so sánh, không phải hóc thật.",
+        "Truyện không nói gì về sở thích ăn cá.",
+        "Ông đối xử dịu dàng, cháu không có lí do để giận."
+      ],
+      "evidence": [
+        "Miếng cá ông gắp cứ như nằm nghẹn trong cổ"
+      ],
+      "explanation": "Ông vẫn thương, vẫn gắp cá cho; cháu càng thấy có lỗi."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu câu nói “Thứ khó gắn nhất là lòng tin” của ông như thế nào?",
+      "rubric": [
+        {
+          "y": "Nói dối làm mất lòng tin, khó lấy lại",
+          "tu_khoa": [
+            "nói dối",
+            "mất lòng tin",
+            "không tin",
+            "dối trá",
+            "khó lấy lại",
+            "khó hàn gắn"
+          ],
+          "goi_y": "Khi một người nói dối, người khác sẽ mất gì?"
+        },
+        {
+          "y": "Trung thực, nhận lỗi giúp gây dựng lại lòng tin",
+          "tu_khoa": [
+            "trung thực",
+            "nhận lỗi",
+            "thật thà",
+            "thú nhận",
+            "xin lỗi",
+            "nói thật"
+          ],
+          "goi_y": "Người cháu đã làm gì để “gắn lại” lòng tin?"
+        }
+      ],
+      "evidence": [
+        "Thứ khó gắn nhất là lòng tin"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Nếu là người cháu, em có nhận lỗi với ông không? Vì sao? Viết 3–5 câu.",
+      "rubric": [
+        {
+          "y": "Nêu rõ em sẽ làm gì",
+          "tu_khoa": [
+            "nhận lỗi",
+            "xin lỗi",
+            "nói thật",
+            "thú nhận",
+            "có"
+          ],
+          "goi_y": "Nêu rõ em sẽ làm gì."
+        },
+        {
+          "y": "Giải thích lí do",
+          "tu_khoa": [
+            "vì",
+            "trung thực",
+            "lòng tin",
+            "ân hận",
+            "nhẹ lòng",
+            "day dứt",
+            "tôn trọng",
+            "thương ông"
+          ],
+          "goi_y": "Giải thích lí do của em."
+        }
+      ],
+      "evidence": [
+        "Cháu làm vỡ bình rồi lại nói dối ông"
+      ]
+    }
+  ]
+}

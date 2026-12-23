@@ -1,0 +1,161 @@
+{
+  "slug": "nguoi-giu-den",
+  "title": "Người giữ đèn",
+  "author": "Nhóm ReadClue",
+  "source": "Truyện ngắn do nhóm ReadClue viết",
+  "license": "original",
+  "license_note": "Nhóm ReadClue viết (có AI hỗ trợ). Cần giáo viên soát lại trước khi dùng với học sinh.",
+  "genre": "truyen",
+  "grade": 9,
+  "body": "Ngọn hải đăng đứng trên mỏm đá cao nhất của hòn đảo. Đã hai mươi năm, ông Tư là người giữ đèn ở đây.\nMỗi chiều, khi mặt trời chạm mép biển, ông lại leo một trăm hai mươi bậc thang xoắn ốc lên đỉnh tháp. Ông lau mặt kính, kiểm tra bóng đèn, rồi ghi vào cuốn sổ đã ngả màu một dòng quen thuộc: đèn sáng lúc 18 giờ, trời quang, gió nhẹ.\nĐêm ấy có bão. Gió rít qua khe cửa, sóng đập vào chân đảo ầm ầm. Gần nửa đêm, cả trạm bỗng tối om vì mất điện.\nÔng Tư biết ngoài khơi còn mấy chiếc thuyền đánh cá chưa kịp vào bờ. Không có đèn, họ sẽ không nhận ra lối vào vịnh giữa vùng đá ngầm.\nÔng xách đèn pin, lao lên cầu thang. Gió quật vào người, bậc thang ướt trơn. Đến bậc thứ tám mươi, ông trượt chân, đầu gối đập vào thành sắt. Ông nghiến răng, bám tay vịn, leo tiếp.\nLên tới nơi, ông khởi động máy phát dự phòng. Ánh đèn lại quét từng vòng sáng ra mặt biển đen.\nRạng sáng, ba chiếc thuyền lần lượt cập bến. Một ngư dân trẻ mang lên trạm một xâu cá còn tươi. Anh kể đêm qua, thấy đèn sáng lại, cả thuyền reo lên như thấy nhà.\nÔng Tư chỉ cười. Ông mở sổ, chậm rãi viết: mất điện lúc 23 giờ 40, đèn sáng lại lúc 23 giờ 52, ba thuyền về an toàn.\nĐầu gối ông còn đau mấy hôm. Nhưng ông bảo, chẳng có việc gì nhẹ nhõm bằng nhìn thấy người khác về được đến nhà.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Truyện được kể theo ngôi nào?",
+      "choices": [
+        "Ngôi thứ ba",
+        "Ngôi thứ nhất, người kể là ông Tư",
+        "Ngôi thứ nhất, người kể là ngư dân trẻ",
+        "Ngôi thứ hai"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Người kể gọi nhân vật là “ông Tư”, không xưng “tôi”.",
+        "Ngư dân trẻ chỉ xuất hiện ở cuối truyện; không ai xưng “tôi”.",
+        "Truyện không gọi người đọc là “bạn” để kể."
+      ],
+      "evidence": [
+        "Đã hai mươi năm, ông Tư là người giữ đèn ở đây"
+      ],
+      "explanation": "Người kể giấu mình, gọi nhân vật bằng tên: ngôi thứ ba."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Vì sao trạm bỗng tối om?",
+      "choices": [
+        "Mất điện trong cơn bão",
+        "Bóng đèn bị vỡ",
+        "Ông Tư quên bật đèn",
+        "Hết dầu thắp"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Ông Tư vừa kiểm tra bóng đèn chiều hôm ấy, bóng không vỡ.",
+        "Đèn đã sáng từ 18 giờ, ông không hề quên.",
+        "Đèn chạy bằng điện, không dùng dầu."
+      ],
+      "evidence": [
+        "cả trạm bỗng tối om vì mất điện"
+      ],
+      "explanation": "Gần nửa đêm, bão làm mất điện cả trạm."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Ông Tư trượt chân, đau đầu gối nhưng vẫn leo tiếp. Chi tiết này cho thấy phẩm chất gì?",
+      "choices": [
+        "Tận tụy, có trách nhiệm, không quản nguy hiểm",
+        "Liều lĩnh, thích mạo hiểm",
+        "Vụng về, hay bất cẩn",
+        "Sợ bị cấp trên khiển trách"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Ông leo vì lo cho những chiếc thuyền ngoài khơi, không phải vì thích mạo hiểm.",
+        "Bậc thang ướt trơn trong bão; trượt chân không phải do vụng về.",
+        "Truyện không nhắc tới cấp trên nào."
+      ],
+      "evidence": [
+        "Ông nghiến răng, bám tay vịn, leo tiếp"
+      ],
+      "explanation": "Ông nghĩ tới người ngoài biển hơn nỗi đau của mình."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hai lần ông Tư ghi sổ có gì khác nhau? Cách ông ghi lần sau cho thấy điều gì về ông?",
+      "rubric": [
+        {
+          "y": "So sánh: lần đầu ghi việc bình thường, lần sau ghi sự cố và kết quả",
+          "tu_khoa": [
+            "lần đầu",
+            "bình thường",
+            "trời quang",
+            "lần sau",
+            "mất điện",
+            "ba thuyền",
+            "an toàn",
+            "giờ"
+          ],
+          "goi_y": "So sánh nội dung hai dòng ghi chép."
+        },
+        {
+          "y": "Ông cẩn thận, lặng lẽ, không kể công",
+          "tu_khoa": [
+            "cẩn thận",
+            "tỉ mỉ",
+            "bình thản",
+            "khiêm tốn",
+            "không kể công",
+            "lặng lẽ",
+            "trách nhiệm",
+            "không nhắc"
+          ],
+          "goi_y": "Ông có ghi chuyện mình bị đau hay vất vả không?"
+        }
+      ],
+      "evidence": [
+        "ba thuyền về an toàn",
+        "trời quang, gió nhẹ"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Quanh em có ai làm một công việc lặng lẽ như ông Tư không? Viết 3–5 câu về người ấy.",
+      "rubric": [
+        {
+          "y": "Nêu người và công việc cụ thể",
+          "tu_khoa": [
+            "lao công",
+            "bảo vệ",
+            "công nhân",
+            "bác sĩ",
+            "y tá",
+            "giáo viên",
+            "bộ đội",
+            "nông dân",
+            "chú",
+            "cô",
+            "bác",
+            "mẹ",
+            "bố"
+          ],
+          "goi_y": "Nêu người cụ thể và công việc của họ."
+        },
+        {
+          "y": "Ý nghĩa công việc và tình cảm của em",
+          "tu_khoa": [
+            "lặng lẽ",
+            "thầm lặng",
+            "trách nhiệm",
+            "biết ơn",
+            "trân trọng",
+            "cảm phục",
+            "giúp",
+            "kính trọng"
+          ],
+          "goi_y": "Công việc ấy giúp ích gì? Em nghĩ gì về họ?"
+        }
+      ],
+      "evidence": [
+        "chẳng có việc gì nhẹ nhõm bằng nhìn thấy người khác về được đến nhà"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "slug": "tieng-viet-tren-mang",
+  "title": "Giữ tiếng Việt trên mạng xã hội",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản nghị luận do nhóm ReadClue viết",
+  "license": "original",
+  "license_note": "Nhóm ReadClue viết (có AI hỗ trợ). Cần giáo viên soát lại trước khi dùng với học sinh.",
+  "genre": "nghi_luan",
+  "grade": 9,
+  "body": "Tin nhắn kiểu “ko bít j lun” hay “hôm nay mood hơi down” xuất hiện hằng ngày trên mạng xã hội. Có người cho rằng đó chỉ là cách nói vui, nhanh và tiện. Tôi cho rằng chúng ta cần tỉnh táo hơn với cách viết này.\nPhải thừa nhận, viết tắt giúp gõ nhanh, còn một vài từ mượn giúp diễn đạt điều tiếng Việt chưa có từ tương ứng. Ngôn ngữ vốn luôn vận động, không thể đứng yên.\nNhưng vấn đề nằm ở thói quen. Khi ngày nào cũng viết tắt, nhiều bạn mang luôn lối viết ấy vào bài kiểm tra, vào đơn từ. Có bạn viết bài văn nghị luận mà chêm cả câu “nói chung là nó khá ok”. Thói quen nhỏ đã làm hỏng một kĩ năng lớn: viết đúng, viết chuẩn.\nHơn nữa, lạm dụng tiếng nước ngoài khi tiếng Việt đã có từ đủ nghĩa là tự làm nghèo tiếng mẹ đẻ. Những từ buồn, chán, hụt hẫng, trống trải đều tinh tế hơn một chữ “down” chung chung.\nGiữ gìn tiếng Việt không có nghĩa là cấm viết tắt hay cấm từ mượn. Điều cần thiết là biết dùng đúng chỗ. Nhắn tin vui với bạn thân có thể thoải mái, nhưng bài làm, thư từ, bài đăng nơi công cộng thì nên viết đúng chính tả, rõ ràng.\nTiếng Việt là tài sản cha ông để lại qua hàng nghìn năm. Mỗi người dùng tiếng Việt cẩn thận hơn một chút, tài sản ấy sẽ còn giàu đẹp mãi.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Văn bản bàn về vấn đề gì?",
+      "choices": [
+        "Cách dùng tiếng Việt trên mạng xã hội",
+        "Tác hại của việc chơi game",
+        "Lợi ích của việc học ngoại ngữ",
+        "Cách gõ phím cho nhanh"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Văn bản không nhắc tới trò chơi điện tử.",
+        "Văn bản bàn chuyện chêm tiếng nước ngoài, không bàn chuyện học ngoại ngữ.",
+        "Gõ nhanh chỉ được nhắc như một mặt lợi của viết tắt."
+      ],
+      "evidence": [
+        "xuất hiện hằng ngày trên mạng xã hội"
+      ],
+      "explanation": "Cả bài xoay quanh lối viết tắt, chêm tiếng nước ngoài khi nhắn tin, đăng bài."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Đoạn thứ hai có vai trò gì trong lập luận?",
+      "choices": [
+        "Thừa nhận mặt tích cực trước khi phản bác",
+        "Kể một câu chuyện minh họa",
+        "Kêu gọi cấm hoàn toàn việc viết tắt",
+        "Giải thích nguồn gốc tiếng Việt"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Đoạn này không kể chuyện của ai.",
+        "Người viết nói rõ ở đoạn sau là không cấm viết tắt.",
+        "Đoạn này không nói về nguồn gốc tiếng Việt."
+      ],
+      "evidence": [
+        "Phải thừa nhận, viết tắt giúp gõ nhanh"
+      ],
+      "explanation": "“Phải thừa nhận…” rồi “Nhưng…”: nhượng bộ trước, phản bác sau, lập luận khách quan hơn."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Theo người viết, giữ gìn tiếng Việt có nghĩa là gì?",
+      "choices": [
+        "Biết dùng viết tắt, từ mượn đúng chỗ",
+        "Cấm mọi từ mượn tiếng nước ngoài",
+        "Không bao giờ được viết tắt",
+        "Chỉ dùng những từ cổ"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Người viết nói rõ giữ gìn tiếng Việt không có nghĩa là cấm từ mượn.",
+        "Người viết vẫn cho phép nhắn tin thoải mái với bạn thân.",
+        "Văn bản không nhắc tới từ cổ."
+      ],
+      "evidence": [
+        "Điều cần thiết là biết dùng đúng chỗ"
+      ],
+      "explanation": "Không cấm, mà dùng đúng hoàn cảnh: thân mật thì thoải mái, trang trọng thì viết chuẩn."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Người viết dùng những dẫn chứng nào để cho thấy thói quen viết tắt gây hại?",
+      "rubric": [
+        {
+          "y": "Viết tắt lọt vào bài kiểm tra, đơn từ, bài văn",
+          "tu_khoa": [
+            "bài kiểm tra",
+            "đơn từ",
+            "bài văn",
+            "nghị luận",
+            "khá ok"
+          ],
+          "goi_y": "Thói quen viết tắt đã “lọt” vào những loại bài viết nào?"
+        },
+        {
+          "y": "Làm hỏng kĩ năng viết đúng, viết chuẩn",
+          "tu_khoa": [
+            "viết đúng",
+            "viết chuẩn",
+            "chính tả",
+            "kĩ năng",
+            "kỹ năng"
+          ],
+          "goi_y": "Kĩ năng nào bị ảnh hưởng?"
+        }
+      ],
+      "evidence": [
+        "nhiều bạn mang luôn lối viết ấy vào bài kiểm tra, vào đơn từ"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Em đồng ý hay không đồng ý với người viết? Viết đoạn 4–6 câu nêu ý kiến và ít nhất một lí lẽ của em.",
+      "rubric": [
+        {
+          "y": "Nêu rõ ý kiến",
+          "tu_khoa": [
+            "đồng ý",
+            "không đồng ý",
+            "tán thành",
+            "phản đối",
+            "ý kiến",
+            "một phần"
+          ],
+          "goi_y": "Nói rõ em đồng ý hay không."
+        },
+        {
+          "y": "Đưa lí lẽ hoặc ví dụ",
+          "tu_khoa": [
+            "vì",
+            "bởi",
+            "lí do",
+            "lý do",
+            "ví dụ",
+            "chẳng hạn"
+          ],
+          "goi_y": "Đưa một lí lẽ hoặc ví dụ của riêng em."
+        }
+      ],
+      "evidence": [
+        "Tôi cho rằng chúng ta cần tỉnh táo hơn với cách viết này"
+      ]
+    }
+  ]
+}

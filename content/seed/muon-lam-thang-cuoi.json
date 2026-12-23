@@ -1,0 +1,157 @@
+{
+  "slug": "muon-lam-thang-cuoi",
+  "title": "Muốn làm thằng Cuội",
+  "author": "Tản Đà",
+  "source": "Thơ Tản Đà",
+  "license": "public-domain",
+  "license_note": "Tác giả mất năm 1939, tác phẩm đã hết thời hạn bảo hộ. Có trong SGK cũ: chỉ dùng để chạy thử, không phải ngữ liệu ngoài SGK.",
+  "genre": "tho",
+  "grade": 8,
+  "in_textbook": true,
+  "body": "Đêm thu buồn lắm chị Hằng ơi!\nTrần thế em nay chán nửa rồi.\nCung quế đã ai ngồi đó chửa?\nCành đa xin chị nhắc lên chơi.\nCó bầu có bạn can chi tủi,\nCùng gió cùng mây thế mới vui.\nRồi cứ mỗi năm rằm tháng tám\nTựa nhau trông xuống thế gian cười.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Nhà thơ đang trò chuyện với ai?",
+      "choices": [
+        "Chị Hằng",
+        "Chú Cuội",
+        "Một người bạn thân",
+        "Mẹ của nhà thơ"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Nhà thơ muốn làm Cuội, chứ không gọi Cuội để trò chuyện.",
+        "Bài thơ không nhắc tới người bạn nào ở trần gian.",
+        "Không có chi tiết nào về người mẹ trong bài."
+      ],
+      "evidence": [
+        "Đêm thu buồn lắm chị Hằng ơi!"
+      ],
+      "explanation": "Câu đầu gọi thẳng: “chị Hằng ơi!”."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Nhà thơ xin chị Hằng điều gì?",
+      "choices": [
+        "Cho lên cung trăng chơi",
+        "Cho một chiếc bánh trung thu",
+        "Soi sáng đường về nhà",
+        "Kể một câu chuyện cổ tích"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Bài thơ không nhắc tới bánh trung thu.",
+        "Nhà thơ không xin ánh sáng soi đường.",
+        "Nhà thơ không xin nghe kể chuyện."
+      ],
+      "evidence": [
+        "Cành đa xin chị nhắc lên chơi"
+      ],
+      "explanation": "“Cành đa xin chị nhắc lên chơi”: xin được lên cung trăng như chú Cuội."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao nhà thơ muốn rời trần thế?",
+      "choices": [
+        "Buồn chán cuộc sống nơi trần thế",
+        "Sợ bóng tối của đêm thu",
+        "Muốn trốn tránh việc nhà",
+        "Nghe nói trên trăng có nhiều vàng"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Đêm thu làm nhà thơ buồn, nhưng không nói là sợ bóng tối.",
+        "Không có chi tiết nào về việc nhà.",
+        "Bài thơ không nhắc tới vàng bạc."
+      ],
+      "evidence": [
+        "Trần thế em nay chán nửa rồi"
+      ],
+      "explanation": "“Trần thế em nay chán nửa rồi”: nhà thơ chán cảnh đời."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hai câu cuối cho thấy điều gì về con người nhà thơ?",
+      "rubric": [
+        {
+          "y": "Ngông, lãng mạn, muốn thoát khỏi cõi đời",
+          "tu_khoa": [
+            "ngông",
+            "lãng mạn",
+            "thoát li",
+            "thoát ly",
+            "mộng mơ",
+            "khác người",
+            "cao ngạo",
+            "phóng khoáng"
+          ],
+          "goi_y": "Ngồi trên trăng “trông xuống thế gian cười” là thái độ thế nào?"
+        },
+        {
+          "y": "Vẫn hướng về, gắn bó với cõi đời",
+          "tu_khoa": [
+            "thế gian",
+            "cõi đời",
+            "trần thế",
+            "gắn bó",
+            "vẫn nhìn",
+            "quan tâm",
+            "không quên"
+          ],
+          "goi_y": "Lên trăng rồi, nhà thơ vẫn hướng mắt về đâu?"
+        }
+      ],
+      "evidence": [
+        "Tựa nhau trông xuống thế gian cười"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Khi buồn chán, nhà thơ tìm đến trí tưởng tượng. Em thường làm gì để vượt qua lúc buồn chán? Viết 3–5 câu.",
+      "rubric": [
+        {
+          "y": "Nêu việc cụ thể",
+          "tu_khoa": [
+            "đọc sách",
+            "nghe nhạc",
+            "vẽ",
+            "thể thao",
+            "trò chuyện",
+            "tâm sự",
+            "đi dạo",
+            "viết",
+            "chạy bộ",
+            "chơi đàn"
+          ],
+          "goi_y": "Kể một việc cụ thể em làm."
+        },
+        {
+          "y": "Việc ấy giúp em thế nào",
+          "tu_khoa": [
+            "giúp",
+            "nhẹ nhõm",
+            "vui",
+            "bình tĩnh",
+            "cân bằng",
+            "lạc quan",
+            "thoải mái",
+            "quên đi"
+          ],
+          "goi_y": "Việc ấy giúp em thế nào?"
+        }
+      ],
+      "evidence": [
+        "Đêm thu buồn lắm chị Hằng ơi!"
+      ]
+    }
+  ]
+}

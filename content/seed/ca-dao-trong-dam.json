@@ -1,0 +1,155 @@
+{
+  "slug": "ca-dao-trong-dam",
+  "title": "Trong đầm gì đẹp bằng sen",
+  "author": null,
+  "source": "Ca dao Việt Nam",
+  "license": "public-domain",
+  "license_note": "Ca dao khuyết danh, đã hết thời hạn bảo hộ.",
+  "genre": "tho",
+  "grade": 6,
+  "body": "Trong đầm gì đẹp bằng sen,\nLá xanh bông trắng lại chen nhị vàng.\nNhị vàng bông trắng lá xanh,\nGần bùn mà chẳng hôi tanh mùi bùn.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Bài ca dao được viết theo thể thơ nào?",
+      "choices": [
+        "Lục bát",
+        "Song thất lục bát",
+        "Thơ bốn chữ",
+        "Thất ngôn tứ tuyệt"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Thể song thất có hai câu bảy chữ đi trước cặp câu sáu – tám. Ở đây không có câu bảy chữ nào.",
+        "Các câu ở đây dài sáu chữ và tám chữ, không phải bốn chữ.",
+        "Thất ngôn tứ tuyệt có bốn câu, mỗi câu bảy chữ. Ở đây câu sáu chữ xen câu tám chữ."
+      ],
+      "evidence": [
+        "Trong đầm gì đẹp bằng sen"
+      ],
+      "explanation": "Câu sáu chữ xen câu tám chữ, vần ở tiếng thứ sáu: thể lục bát."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Những bộ phận nào của cây sen được nhắc tới?",
+      "choices": [
+        "Lá, bông, nhị",
+        "Lá, thân, rễ",
+        "Hạt, gương, ngó",
+        "Bông, củ, hạt"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Bài ca dao không nhắc tới thân hay rễ sen.",
+        "Hạt, gương, ngó sen không xuất hiện trong bài.",
+        "Bài không nói tới củ hay hạt sen."
+      ],
+      "evidence": [
+        "Lá xanh bông trắng lại chen nhị vàng"
+      ],
+      "explanation": "Câu hai: “Lá xanh bông trắng lại chen nhị vàng”."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Câu thứ ba nhắc lại “nhị vàng, bông trắng, lá xanh” theo thứ tự ngược với câu thứ hai. Cách viết ấy có tác dụng gì?",
+      "choices": [
+        "Khắc sâu vẻ đẹp hài hòa của sen, nối liền mạch thơ",
+        "Cho biết sen đổi màu theo mùa",
+        "Sửa lại câu thơ trước bị viết sai",
+        "Kể lại các bước trồng sen"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Màu sắc trong hai câu giống hệt nhau, không có sự đổi màu nào.",
+        "Câu thứ hai không sai. Đảo thứ tự là cố ý, để nhấn mạnh.",
+        "Bài không nói gì tới việc trồng sen."
+      ],
+      "evidence": [
+        "Nhị vàng bông trắng lá xanh"
+      ],
+      "explanation": "Lặp lại và đảo thứ tự giúp hình ảnh sen hiện lên trọn vẹn, hài hòa, và nối câu hai với câu ba."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Câu “Gần bùn mà chẳng hôi tanh mùi bùn” ca ngợi phẩm chất gì của sen? Câu ấy còn nói tới con người thế nào?",
+      "rubric": [
+        {
+          "y": "Sen sống trong bùn vẫn giữ được sự trong sạch, thơm",
+          "tu_khoa": [
+            "trong sạch",
+            "thanh cao",
+            "tinh khiết",
+            "không bị ảnh hưởng",
+            "giữ được",
+            "hương thơm",
+            "thơm",
+            "không hôi"
+          ],
+          "goi_y": "Sen mọc ở đâu, mà vẫn giữ được điều gì?"
+        },
+        {
+          "y": "Ẩn dụ con người giữ được phẩm chất tốt trong môi trường xấu",
+          "tu_khoa": [
+            "con người",
+            "môi trường xấu",
+            "hoàn cảnh",
+            "cám dỗ",
+            "phẩm chất",
+            "nhân cách",
+            "người tốt"
+          ],
+          "goi_y": "Hình ảnh “bùn” có thể tượng trưng cho điều gì trong cuộc sống con người?"
+        }
+      ],
+      "evidence": [
+        "Gần bùn mà chẳng hôi tanh mùi bùn"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Kể một tình huống trong đời sống học sinh mà em cần “gần bùn mà chẳng hôi tanh mùi bùn”. Em sẽ làm gì? Viết 3–5 câu.",
+      "rubric": [
+        {
+          "y": "Nêu tình huống có thói xấu, cám dỗ",
+          "tu_khoa": [
+            "bạn bè",
+            "rủ",
+            "gian lận",
+            "quay cóp",
+            "chơi game",
+            "trốn học",
+            "nói tục",
+            "thói xấu",
+            "cám dỗ",
+            "bắt nạt"
+          ],
+          "goi_y": "Nghĩ tới lúc có người rủ em làm điều chưa đúng."
+        },
+        {
+          "y": "Cách em giữ mình",
+          "tu_khoa": [
+            "từ chối",
+            "không theo",
+            "giữ",
+            "khuyên",
+            "nói không",
+            "tránh",
+            "không làm"
+          ],
+          "goi_y": "Em sẽ nói gì hoặc làm gì để không bị cuốn theo?"
+        }
+      ],
+      "evidence": [
+        "Gần bùn mà chẳng hôi tanh mùi bùn"
+      ]
+    }
+  ]
+}

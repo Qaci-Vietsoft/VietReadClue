@@ -1,0 +1,151 @@
+{
+  "slug": "dung-ngai-hoi",
+  "title": "Đừng ngại hỏi",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản nghị luận do nhóm ReadClue viết",
+  "license": "original",
+  "license_note": "Nhóm ReadClue viết (có AI hỗ trợ). Cần giáo viên soát lại trước khi dùng với học sinh.",
+  "genre": "nghi_luan",
+  "grade": 6,
+  "body": "Trong lớp, có những bạn không hiểu bài nhưng vẫn ngồi im. Các bạn sợ hỏi thì bị cho là kém, sợ làm phiền thầy cô và các bạn. Theo em, chúng ta đừng ngại hỏi.\nTrước hết, hỏi là cách nhanh nhất để hiểu điều mình chưa biết. Một câu hỏi đúng lúc có thể giúp em gỡ ngay chỗ vướng, thay vì mang nó về nhà rồi loay hoay cả buổi tối.\nThứ hai, câu hỏi của em có thể giúp cả lớp. Rất có thể nhiều bạn khác cũng đang thắc mắc giống em mà chưa dám nói ra.\nThứ ba, đặt câu hỏi cho thấy em đang suy nghĩ. Nhà bác học An-be Anh-xtanh từng nói ông không có tài năng gì đặc biệt, ông chỉ rất tò mò. Người biết hỏi là người không chịu dừng lại ở chỗ chưa hiểu.\nTuy vậy, hỏi cũng cần đúng cách. Em nên tự suy nghĩ trước, đọc lại sách, rồi mới hỏi điều mình thật sự chưa rõ. Hỏi lễ phép, đúng lúc, không cắt ngang lời người khác.\nKhông ai sinh ra đã biết mọi điều. Một câu hỏi chỉ khiến em ngượng trong vài giây, còn không hỏi có thể khiến em không hiểu mãi mãi.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Ý kiến chính của văn bản là gì?",
+      "choices": [
+        "Chúng ta đừng ngại hỏi",
+        "Hỏi nhiều sẽ làm phiền thầy cô",
+        "Chỉ nên hỏi bạn, không nên hỏi thầy cô",
+        "Học sinh giỏi thì không cần hỏi"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Đó là nỗi sợ của một số bạn mà người viết muốn gỡ bỏ.",
+        "Văn bản không chia ra nên hỏi ai, không nên hỏi ai.",
+        "Văn bản nói ai cũng có điều chưa biết, kể cả người giỏi."
+      ],
+      "evidence": [
+        "Theo em, chúng ta đừng ngại hỏi"
+      ],
+      "explanation": "Câu cuối đoạn đầu nêu thẳng ý kiến của người viết."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Người viết đưa ra mấy lí lẽ để giải thích vì sao nên hỏi?",
+      "choices": [
+        "Ba lí lẽ",
+        "Một lí lẽ",
+        "Hai lí lẽ",
+        "Năm lí lẽ"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Có nhiều hơn một: các đoạn bắt đầu bằng “Trước hết”, “Thứ hai”, “Thứ ba”.",
+        "Đếm lại các từ “Trước hết”, “Thứ hai”, “Thứ ba”.",
+        "Đoạn “Tuy vậy” bàn cách hỏi, không phải lí do nên hỏi."
+      ],
+      "evidence": [
+        "Trước hết, hỏi là cách nhanh nhất để hiểu điều mình chưa biết",
+        "Thứ hai, câu hỏi của em có thể giúp cả lớp",
+        "Thứ ba, đặt câu hỏi cho thấy em đang suy nghĩ"
+      ],
+      "explanation": "Các từ “Trước hết”, “Thứ hai”, “Thứ ba” đánh dấu từng lí lẽ."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Người viết nhắc tới lời nhà bác học Anh-xtanh để làm gì?",
+      "choices": [
+        "Làm bằng chứng cho lí lẽ: biết hỏi là biết suy nghĩ",
+        "Giới thiệu tiểu sử nhà bác học",
+        "Khuyên học sinh học giỏi môn Vật lí",
+        "Cho thấy nhà bác học không có tài năng"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Văn bản không kể gì về cuộc đời nhà bác học.",
+        "Văn bản không nhắc tới môn học nào.",
+        "Đó là lời khiêm tốn của ông; người viết dùng nó để đề cao sự tò mò."
+      ],
+      "evidence": [
+        "ông chỉ rất tò mò"
+      ],
+      "explanation": "Lời của một người nổi tiếng làm lí lẽ “đặt câu hỏi là đang suy nghĩ” thêm thuyết phục."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Theo văn bản, hỏi thế nào là “đúng cách”?",
+      "rubric": [
+        {
+          "y": "Tự suy nghĩ, đọc lại sách trước khi hỏi",
+          "tu_khoa": [
+            "tự suy nghĩ",
+            "suy nghĩ trước",
+            "đọc lại sách",
+            "đọc lại",
+            "tự tìm"
+          ],
+          "goi_y": "Trước khi hỏi, em nên tự làm gì?"
+        },
+        {
+          "y": "Hỏi lễ phép, đúng lúc, không cắt ngang",
+          "tu_khoa": [
+            "lễ phép",
+            "đúng lúc",
+            "không cắt ngang",
+            "lịch sự",
+            "không ngắt lời"
+          ],
+          "goi_y": "Khi hỏi, thái độ và thời điểm cần thế nào?"
+        }
+      ],
+      "evidence": [
+        "Em nên tự suy nghĩ trước, đọc lại sách",
+        "Hỏi lễ phép, đúng lúc"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Kể một lần em đã hỏi (hoặc không dám hỏi) và điều xảy ra sau đó. Em rút ra bài học gì? Viết 3–5 câu.",
+      "rubric": [
+        {
+          "y": "Kể tình huống cụ thể",
+          "tu_khoa": [
+            "hỏi",
+            "không dám",
+            "thầy",
+            "cô",
+            "bạn",
+            "bài",
+            "lần",
+            "hôm"
+          ],
+          "goi_y": "Kể lại tình huống cụ thể."
+        },
+        {
+          "y": "Bài học rút ra",
+          "tu_khoa": [
+            "bài học",
+            "hiểu ra",
+            "nên",
+            "từ đó",
+            "rút ra",
+            "biết",
+            "sau này"
+          ],
+          "goi_y": "Sau chuyện đó em nghĩ gì?"
+        }
+      ],
+      "evidence": [
+        "chúng ta đừng ngại hỏi"
+      ]
+    }
+  ]
+}

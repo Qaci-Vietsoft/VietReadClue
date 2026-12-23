@@ -1,0 +1,150 @@
+{
+  "slug": "lang-nghe",
+  "title": "Lắng nghe cũng là một kĩ năng",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản nghị luận do nhóm ReadClue viết",
+  "license": "original",
+  "license_note": "Nhóm ReadClue viết (có AI hỗ trợ). Cần giáo viên soát lại trước khi dùng với học sinh.",
+  "genre": "nghi_luan",
+  "grade": 8,
+  "body": "Chúng ta được dạy cách nói từ khi còn bé: nói to, nói rõ, nói cho mạch lạc. Nhưng ít ai dạy ta cách nghe. Thực ra, lắng nghe cũng là một kĩ năng cần rèn luyện.\nNghe khác với lắng nghe. Nghe là tai tiếp nhận âm thanh. Lắng nghe là tập trung vào người đang nói, cố hiểu điều họ muốn nói và cả cảm xúc phía sau lời nói ấy.\nLắng nghe giúp ta hiểu người khác đúng hơn. Nhiều cuộc cãi vã nổ ra chỉ vì một người chưa nghe hết câu đã vội đáp trả. Khi ta chịu nghe trọn vẹn, hiểu lầm sẽ giảm đi rất nhiều.\nLắng nghe còn là cách thể hiện sự tôn trọng. Người đang buồn đôi khi không cần lời khuyên, họ chỉ cần có ai đó ngồi bên và nghe họ nói. Được lắng nghe, họ thấy mình có giá trị.\nThế nhưng, ngày nay nhiều người vừa nghe bạn nói vừa lướt điện thoại. Họ gật đầu, nhưng tâm trí ở nơi khác. Đó là thứ lắng nghe giả, và người nói luôn nhận ra.\nMuốn lắng nghe tốt, hãy bắt đầu từ những việc nhỏ: cất điện thoại đi, nhìn vào người nói, không ngắt lời, và hỏi lại khi chưa rõ. Tạo hóa cho ta hai tai và một miệng, có lẽ để ta nghe nhiều gấp đôi nói.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Theo văn bản, “lắng nghe” khác “nghe” ở điểm nào?",
+      "choices": [
+        "Tập trung hiểu lời nói và cảm xúc của người nói",
+        "Nghe bằng cả hai tai",
+        "Nghe được cả những âm thanh rất nhỏ",
+        "Vừa nghe vừa ghi chép"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Hai tai là chuyện của mọi người, văn bản nhắc tới ở câu cuối với ý khác.",
+        "Văn bản không bàn về âm thanh to hay nhỏ.",
+        "Văn bản không nói tới việc ghi chép."
+      ],
+      "evidence": [
+        "Lắng nghe là tập trung vào người đang nói"
+      ],
+      "explanation": "Đoạn hai định nghĩa: lắng nghe là tập trung, hiểu ý và cảm xúc của người nói."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Biểu hiện nào được gọi là “lắng nghe giả”?",
+      "choices": [
+        "Vừa nghe vừa lướt điện thoại",
+        "Hỏi lại khi chưa rõ",
+        "Nhìn vào người đang nói",
+        "Im lặng, không ngắt lời"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Hỏi lại khi chưa rõ là một cách lắng nghe tốt.",
+        "Nhìn vào người nói là việc văn bản khuyên nên làm.",
+        "Không ngắt lời là biểu hiện lắng nghe thật."
+      ],
+      "evidence": [
+        "nhiều người vừa nghe bạn nói vừa lướt điện thoại"
+      ],
+      "explanation": "Gật đầu mà tâm trí ở nơi khác: lắng nghe giả."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Câu cuối “Tạo hóa cho ta hai tai và một miệng…” có tác dụng gì?",
+      "choices": [
+        "Kết bài nhẹ nhàng, dễ nhớ, khuyên nghe nhiều hơn nói",
+        "Giải thích cấu tạo của tai",
+        "Phản bác ý kiến cần lắng nghe",
+        "Kể một câu chuyện cười"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Văn bản không bàn về giải phẫu cơ thể.",
+        "Câu này ủng hộ, không phản bác, ý cần lắng nghe.",
+        "Đó là một nhận xét dí dỏm, không phải một câu chuyện."
+      ],
+      "evidence": [
+        "có lẽ để ta nghe nhiều gấp đôi nói"
+      ],
+      "explanation": "Hình ảnh quen thuộc, dí dỏm giúp người đọc nhớ lời khuyên."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Văn bản nêu những lợi ích nào của việc lắng nghe?",
+      "rubric": [
+        {
+          "y": "Hiểu người khác đúng hơn, giảm hiểu lầm",
+          "tu_khoa": [
+            "hiểu người khác",
+            "hiểu đúng",
+            "hiểu lầm",
+            "cãi vã",
+            "hiểu nhau"
+          ],
+          "goi_y": "Đọc đoạn thứ ba: lắng nghe giúp tránh điều gì?"
+        },
+        {
+          "y": "Thể hiện tôn trọng, người được nghe thấy mình có giá trị",
+          "tu_khoa": [
+            "tôn trọng",
+            "có giá trị",
+            "an ủi",
+            "chia sẻ",
+            "được quan tâm"
+          ],
+          "goi_y": "Đọc đoạn thứ tư: người được lắng nghe cảm thấy thế nào?"
+        }
+      ],
+      "evidence": [
+        "Lắng nghe giúp ta hiểu người khác đúng hơn",
+        "Lắng nghe còn là cách thể hiện sự tôn trọng"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Em sẽ làm gì để trở thành người biết lắng nghe hơn trong gia đình? Nêu ít nhất hai việc cụ thể.",
+      "rubric": [
+        {
+          "y": "Nêu việc làm cụ thể",
+          "tu_khoa": [
+            "cất điện thoại",
+            "nhìn",
+            "không ngắt lời",
+            "hỏi lại",
+            "tập trung",
+            "tắt tivi",
+            "ngồi cạnh"
+          ],
+          "goi_y": "Nêu việc cụ thể em làm khi bố mẹ hoặc anh chị em nói chuyện."
+        },
+        {
+          "y": "Gắn với tình huống trong gia đình",
+          "tu_khoa": [
+            "bố",
+            "mẹ",
+            "ông",
+            "bà",
+            "anh",
+            "chị",
+            "em",
+            "gia đình",
+            "bữa cơm"
+          ],
+          "goi_y": "Đặt việc ấy vào một tình huống trong nhà em."
+        }
+      ],
+      "evidence": [
+        "cất điện thoại đi, nhìn vào người nói"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "slug": "rua-bien",
+  "title": "Hành trình trở về của rùa biển",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản thông tin do nhóm ReadClue viết",
+  "license": "original",
+  "license_note": "Nhóm ReadClue viết (có AI hỗ trợ). Cần giáo viên soát lại trước khi dùng với học sinh. Cần giáo viên Sinh học soát lại số liệu.",
+  "genre": "thong_tin",
+  "grade": 8,
+  "body": "Rùa biển là loài bò sát đã sống trên Trái Đất từ hàng trăm triệu năm trước. Chúng dành gần như cả đời dưới biển, nhưng con cái vẫn phải lên bờ để đẻ trứng.\nĐiều kì lạ là nhiều con rùa cái quay về đúng vùng bãi biển nơi chính nó đã nở ra, dù trước đó đã bơi xa hàng nghìn ki-lô-mét. Các nhà khoa học cho rằng rùa con ghi nhớ đặc điểm từ trường của Trái Đất ở bãi biển quê nhà, rồi dùng nó như một chiếc la bàn để tìm đường trở về.\nVào mùa sinh sản, rùa cái bò lên bãi cát vào ban đêm, đào hố sâu và đẻ khoảng một trăm quả trứng mỗi lần. Sau đó, nó lấp cát lại rồi trở về biển. Trứng được cát giữ ấm trong khoảng 45 đến 60 ngày.\nNhiệt độ của cát quyết định rùa con là đực hay cái. Cát càng ấm thì càng nhiều rùa cái nở ra.\nKhi nở, rùa con bò về phía biển, nơi sáng hơn dưới ánh trăng và ánh sao. Đây là chặng đường nguy hiểm, vì cua, chim và cá đều săn chúng. Người ta ước tính chỉ khoảng một trong một nghìn con rùa con sống sót tới khi trưởng thành.\nỞ Việt Nam, Côn Đảo là nơi rùa biển lên đẻ nhiều nhất. Mỗi mùa, nhân viên vườn quốc gia di dời trứng vào khu ấp an toàn và thả rùa con về biển.\nÁnh đèn từ nhà cửa, quán xá ven biển có thể khiến rùa con đi nhầm vào đất liền. Rác thải nhựa cũng là mối nguy, vì rùa dễ nuốt túi ni lông mà tưởng là sứa. Giữ cho bãi biển sạch và tối là cách giúp những chuyến trở về kì diệu này tiếp tục.",
+  "questions": [
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Rùa cái lên bờ để làm gì?",
+      "choices": [
+        "Đẻ trứng",
+        "Phơi nắng",
+        "Tìm thức ăn",
+        "Tránh bão"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Rùa cái lên bờ vào ban đêm, lúc không có nắng.",
+        "Thức ăn của rùa ở dưới biển, không phải trên bãi cát.",
+        "Văn bản không nói rùa lên bờ để tránh bão."
+      ],
+      "evidence": [
+        "con cái vẫn phải lên bờ để đẻ trứng"
+      ],
+      "explanation": "Đoạn đầu và đoạn ba: rùa cái lên bãi cát đào hố, đẻ trứng."
+    },
+    {
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Điều gì quyết định rùa con là đực hay cái?",
+      "choices": [
+        "Nhiệt độ của cát",
+        "Kích thước quả trứng",
+        "Độ sâu của hố",
+        "Số ngày ấp trứng"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Văn bản không nói kích thước trứng có liên quan.",
+        "Độ sâu của hố không được nhắc như một yếu tố quyết định.",
+        "Số ngày ấp (45–60 ngày) không quyết định giới tính."
+      ],
+      "evidence": [
+        "Nhiệt độ của cát quyết định rùa con là đực hay cái"
+      ],
+      "explanation": "Cát càng ấm, càng nhiều rùa cái."
+    },
+    {
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao ánh đèn ven biển gây hại cho rùa con?",
+      "choices": [
+        "Rùa con bò về phía sáng nên có thể đi nhầm vào đất liền",
+        "Ánh đèn làm trứng bị nóng quá",
+        "Ánh đèn thu hút cá đến ăn rùa",
+        "Rùa con sợ ánh sáng nên không dám nở"
+      ],
+      "answer_index": 0,
+      "choice_explanations": [
+        null,
+        "Văn bản không nói đèn làm nóng trứng.",
+        "Văn bản không nói đèn thu hút cá.",
+        "Rùa con không sợ ánh sáng; trái lại chúng bị ánh sáng dẫn đường."
+      ],
+      "evidence": [
+        "rùa con bò về phía biển, nơi sáng hơn dưới ánh trăng và ánh sao",
+        "có thể khiến rùa con đi nhầm vào đất liền"
+      ],
+      "explanation": "Rùa con tìm biển nhờ ánh sáng; đèn trên bờ sáng hơn sẽ dẫn chúng đi sai hướng."
+    },
+    {
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Theo văn bản, các nhà khoa học giải thích thế nào về việc rùa cái tìm được đường trở về?",
+      "rubric": [
+        {
+          "y": "Dùng từ trường Trái Đất như la bàn",
+          "tu_khoa": [
+            "từ trường",
+            "la bàn"
+          ],
+          "goi_y": "Rùa dùng thứ gì của Trái Đất để định hướng?"
+        },
+        {
+          "y": "Ghi nhớ đặc điểm của bãi biển nơi mình nở ra",
+          "tu_khoa": [
+            "ghi nhớ",
+            "nhớ",
+            "quê nhà",
+            "nơi nở ra",
+            "nơi sinh ra",
+            "bãi biển cũ"
+          ],
+          "goi_y": "Rùa con ghi nhớ điều đó ở đâu?"
+        }
+      ],
+      "evidence": [
+        "Các nhà khoa học cho rằng rùa con ghi nhớ đặc điểm từ trường của Trái Đất ở bãi biển quê nhà"
+      ]
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Đề xuất hai việc học sinh có thể làm để góp phần bảo vệ rùa biển. Giải thích ngắn gọn.",
+      "rubric": [
+        {
+          "y": "Giảm rác thải nhựa, giữ bãi biển sạch",
+          "tu_khoa": [
+            "không xả rác",
+            "nhặt rác",
+            "túi ni lông",
+            "nhựa",
+            "dọn bãi biển",
+            "giảm nhựa",
+            "rác"
+          ],
+          "goi_y": "Văn bản nêu mối nguy nào từ rác?"
+        },
+        {
+          "y": "Giảm ánh đèn ven biển, tuyên truyền, không mua bán trứng rùa",
+          "tu_khoa": [
+            "tắt đèn",
+            "ánh đèn",
+            "tuyên truyền",
+            "không mua",
+            "không bắt",
+            "không ăn trứng",
+            "chia sẻ",
+            "kể cho"
+          ],
+          "goi_y": "Còn mối nguy nào khác, hoặc em có thể nói với mọi người điều gì?"
+        }
+      ],
+      "evidence": [
+        "Giữ cho bãi biển sạch và tối"
+      ]
+    }
+  ]
+}
