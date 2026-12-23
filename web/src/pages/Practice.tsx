@@ -4,8 +4,9 @@ import { api, type AnswerIn, type GradeResult } from "../api";
 import { ErrorBox, GenreChip, LevelChip, Loading, useAsync } from "../components/common";
 import { BottomSheet, NARROW_QUERY, useMediaQuery } from "../components/BottomSheet";
 import { PassageView } from "../components/PassageView";
-import { BookOpenCheck, Highlighter, Icon } from "../components/icons";
+import { ArrowLeft, BookOpenCheck, Highlighter, Icon } from "../components/icons";
 import { QuestionCard, type Draft } from "../components/QuestionCard";
+import { scaleStyle, TextSizeControl, useTextScale } from "../components/TextSize";
 import { sentencesOf, toAnswerEvidence, type Span } from "../highlight";
 import { pct } from "../labels";
 import { recordAttempt, type LevelChange } from "../progress";
@@ -37,6 +38,7 @@ export function Practice() {
   const [readDone, setReadDone] = useState(false);
   const narrow = useMediaQuery(NARROW_QUERY);
   const panelHeading = useRef<HTMLHeadingElement>(null);
+  const [scale, setScale] = useTextScale();
 
   useEffect(() => {
     setReadDone(false);
@@ -128,11 +130,18 @@ export function Practice() {
 
   const summary = result ? `Kết quả ${pct(result.score)}` : `Đã làm ${answered}/${questions.length}`;
 
+  const summaryCard = result && (
+    <ResultSummary score={result.score} change={change} inClass={!!member} fallback={result.results.some((r) => r.cham_y?.du_phong)} />
+  );
+
   return (
-    <div className="stack">
-      {result && (
-        <ResultSummary score={result.score} change={change} inClass={!!member} fallback={result.results.some((r) => r.cham_y?.du_phong)} />
-      )}
+    <div className="practice-page" style={scaleStyle(scale)}>
+      <div className="practice-tools">
+        <Link className="btn sm ghost" to="/thu-vien"><Icon as={ArrowLeft} size={16} /> Thư viện</Link>
+        <span className="spacer" />
+        <TextSizeControl scale={scale} onChange={setScale} />
+      </div>
+      {narrow && summaryCard}
       <div className={`practice${phase === "doc" ? " reading" : ""}${narrow ? " narrow" : ""}`}>
         <article className="card reader" aria-label="Văn bản">
           <div className="meta">
@@ -183,7 +192,8 @@ export function Practice() {
             </div>
           </BottomSheet>
         ) : (
-          <section className="stack" aria-labelledby="cau-hoi">
+          <section className="stack qpanel" aria-labelledby="cau-hoi">
+            {summaryCard}
             <h2 className="panel-title" id="cau-hoi" ref={panelHeading} tabIndex={-1}>Câu hỏi</h2>
             {memberNotice}
             {cards}

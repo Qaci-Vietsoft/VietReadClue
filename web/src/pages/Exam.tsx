@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import type { ExamDetail, ExamQuestion, ExamResult } from "../api";
 import { ErrorBox, Loading, SkillChip, useAsync } from "../components/common";
 import { PassageView } from "../components/PassageView";
+import { scaleStyle, TextSizeControl, useTextScale } from "../components/TextSize";
 import { ClockAlert, Highlighter, Icon, Timer } from "../components/icons";
 import {
   buildSubmit, examSource, firstResult, formatClock, formatPoints, isAnswered, loadStore, recordResult,
@@ -206,6 +207,7 @@ interface DoingProps {
 function ExamDoing(props: DoingProps) {
   const { exam, answers, evidence, left, warn, locked, timeUp, submitting, submitError, answered, inClass, onAnswer, onEvidence, onSubmit } = props;
   const [active, setActive] = useState(0);
+  const [scale, setScale] = useTextScale();
   const current = exam.cau[active];
   const [viewSo, setViewSo] = useState(current?.van_ban ?? 1);
   useEffect(() => {
@@ -221,7 +223,7 @@ function ExamDoing(props: DoingProps) {
   };
 
   return (
-    <div className="stack exam-page">
+    <div className="stack exam-page" style={scaleStyle(scale)}>
       {/* Thanh dính trên đầu: đồng hồ và lời nhắc luôn trong tầm mắt dù em cuộn tới đâu. */}
       <div className="exam-bar card">
         <div className="exam-bar-title">
@@ -238,6 +240,7 @@ function ExamDoing(props: DoingProps) {
           )}
           {timeUp && <div className="notice warn exam-warn">Hết giờ. {submitting ? "Đang nộp bài của em…" : "Bài sẽ được nộp với những câu em đã viết."}</div>}
         </div>
+        <TextSizeControl scale={scale} onChange={setScale} />
         <div
           className={`exam-clock${left <= 300 ? " low" : ""}`}
           role="timer"
