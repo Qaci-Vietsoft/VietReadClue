@@ -14,6 +14,7 @@ use axum::http::{Request, StatusCode};
 use http_body_util::BodyExt;
 use llm_gateway::{DeterministicFakeProvider, Gateway, ModelProvider, ModelReply, ProviderError, SealedPrompt};
 use readclue_server::content::{upsert, SeedPassage};
+use readclue_server::auth::TeacherAuth;
 use readclue_server::{router, AppState};
 use serde_json::{json, Value};
 use sqlx::postgres::PgPoolOptions;
@@ -63,8 +64,9 @@ fn replace_db(url: &str, name: &str) -> String {
 struct App(axum::Router);
 
 impl App {
+    /// Ứng dụng không mô hình, đăng nhập giáo viên ở chế độ phát triển (đăng nhập theo tên).
     fn new(pool: PgPool) -> Self {
-        Self(router(AppState::new(pool, None)))
+        Self(router(AppState::new(pool, None).with_auth(Some(Arc::new(TeacherAuth::Dev)))))
     }
 
     /// Ứng dụng có mô hình giả tiền định (chấm luôn trả `diem` 0,5).
@@ -92,6 +94,38 @@ impl App {
 async fn passage_id(app: &App, slug: &str) -> String {
     let (_, list) = app.call("GET", "/api/passages", None, &[]).await;
     list.as_array().unwrap().iter().find(|p| p["slug"] == slug).unwrap()["id"].as_str().unwrap().to_string()
+}
+
+/// Lớp của một giáo viên đã đăng nhập (đăng nhập phát triển theo tên).
+struct TeacherClass {
+    /// Giá trị header `authorization`.
+    bearer: String,
+    id: String,
+    code: String,
+}
+
+impl TeacherClass {
+    fn auth(&self) -> [(&str, &str); 1] {
+        [("authorization", self.bearer.as_str())]
+    }
+    /// Đường giáo viên của lớp này, `rest` bắt đầu bằng `/` hoặc rỗng.
+    fn path(&self, rest: &str) -> String {
+        format!("/api/teacher/classes/{}{rest}", self.id)
+    }
+}
+
+async fn teacher_login(app: &App, teacher: &str) -> String {
+    let (status, out) = app.call("POST", "/api/auth/login", Some(json!({"subject": teacher})), &[]).await;
+    assert_eq!(status, StatusCode::OK, "{out}");
+    format!("Bearer {}", out["token"].as_str().unwrap())
+}
+
+/// Giáo viên `teacher` đăng nhập rồi tạo lớp `name`.
+async fn teacher_class(app: &App, teacher: &str, name: &str) -> TeacherClass {
+    let bearer = teacher_login(app, teacher).await;
+    let (status, c) = app.call("POST", "/api/teacher/classes", Some(json!({"name": name})), &[("authorization", bearer.as_str())]).await;
+    assert_eq!(status, StatusCode::OK, "{c}");
+    TeacherClass { bearer, id: c["id"].as_str().unwrap().to_string(), code: c["code"].as_str().unwrap().to_string() }
 }
 
 #[tokio::test]
@@ -332,10 +366,9 @@ async fn luong_lop_hoc_tu_dau_den_cuoi() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
 
-    let (_, class) = app.call("POST", "/api/classes", Some(json!({"name": "9A"})), &[]).await;
-    let key = class["teacher_key"].as_str().unwrap().to_string();
-    let code = class["code"].as_str().unwrap().to_lowercase();
-    let teacher = [("x-teacher-key", key.as_str())];
+    let class = teacher_class(&app, "Cô Lan", "9A").await;
+    let code = class.code.to_lowercase();
+    let teacher = class.auth();
 
     let (status, _) = app.call("POST", "/api/join", Some(json!({"code": code, "nickname": "Mèo", "parent_consent": false})), &[]).await;
     assert_eq!(status, StatusCode::BAD_REQUEST, "thiếu phụ huynh đồng ý phải bị từ chối");
@@ -346,7 +379,7 @@ async fn luong_lop_hoc_tu_dau_den_cuoi() {
     let member = [("x-member-token", token.as_str())];
 
     let pid = passage_id(&app, "doc-sach-moi-ngay").await;
-    let (_, a) = app.call("POST", "/api/teacher/assignments", Some(json!({"passage_id": pid})), &teacher).await;
+    let (_, a) = app.call("POST", &class.path("/assignments"), Some(json!({"passage_id": pid})), &teacher).await;
     let (_, me) = app.call("GET", "/api/me", None, &member).await;
     assert_eq!(me["assignments"].as_array().unwrap().len(), 1);
 
@@ -355,30 +388,33 @@ async fn luong_lop_hoc_tu_dau_den_cuoi() {
     let (status, _) = app.call("POST", &format!("/api/passages/{pid}/grade"), Some(json!({"answers": answers, "assignment_id": a["id"]})), &member).await;
     assert_eq!(status, StatusCode::OK);
 
-    let (status, _) = app.call("GET", "/api/teacher/gradebook", None, &[]).await;
+    let (status, _) = app.call("GET", &class.path("/gradebook"), None, &[]).await;
     assert_eq!(status, StatusCode::UNAUTHORIZED);
-    let (_, book) = app.call("GET", "/api/teacher/gradebook", None, &teacher).await;
+    let (_, book) = app.call("GET", &class.path("/gradebook"), None, &teacher).await;
     assert_eq!(book["members"][0]["nickname"], "Mèo");
     assert_eq!(book["submissions"].as_array().unwrap().len(), 1);
     let sid = book["submissions"][0]["id"].as_str().unwrap();
-    let (_, detail) = app.call("GET", &format!("/api/teacher/submissions/{sid}"), None, &teacher).await;
+    let (_, detail) = app.call("GET", &class.path(&format!("/submissions/{sid}")), None, &teacher).await;
     assert_eq!(detail["answers"].as_array().unwrap().len(), 5);
 
-    // Lớp khác không xem được bài làm của lớp này.
-    let (_, other) = app.call("POST", "/api/classes", Some(json!({"name": "9B"})), &[]).await;
-    let other_key = other["teacher_key"].as_str().unwrap();
-    let (status, _) = app.call("GET", &format!("/api/teacher/submissions/{sid}"), None, &[("x-teacher-key", other_key)]).await;
+    // Lớp khác (của giáo viên khác) không xem được bài làm của lớp này, kể cả qua đường lớp mình.
+    let other = teacher_class(&app, "Thầy Minh", "9B").await;
+    let (status, _) = app.call("GET", &other.path(&format!("/submissions/{sid}")), None, &other.auth()).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (status, _) = app.call("GET", &class.path(&format!("/submissions/{sid}")), None, &other.auth()).await;
     assert_eq!(status, StatusCode::NOT_FOUND);
     db.drop().await;
 }
 
 #[tokio::test]
-async fn khoa_lop_khong_sua_duoc_kho_cau_hoi() {
+async fn phien_giao_vien_khong_sua_duoc_kho_cau_hoi() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
-    let (_, class) = app.call("POST", "/api/classes", Some(json!({"name": "9A"})), &[]).await;
-    let key = class["teacher_key"].as_str().unwrap();
-    let (status, _) = app.call("GET", "/api/review/questions", None, &[("x-reviewer-key", key)]).await;
+    let class = teacher_class(&app, "Cô Lan", "9A").await;
+    let session = class.bearer.trim_start_matches("Bearer ").to_string();
+    let (status, _) = app.call("GET", "/api/review/questions", None, &[("x-reviewer-key", session.as_str())]).await;
+    assert!(status == StatusCode::FORBIDDEN || status == StatusCode::UNAUTHORIZED, "{status}");
+    let (status, _) = app.call("GET", "/api/review/questions", None, &class.auth()).await;
     assert!(status == StatusCode::FORBIDDEN || status == StatusCode::UNAUTHORIZED, "{status}");
     db.drop().await;
 }
@@ -423,10 +459,9 @@ async fn the_can_chu_y_tren_lop_mau() {
     let app = App::new(db.pool.clone());
     let pool = &db.pool;
 
-    let (_, class) = app.call("POST", "/api/classes", Some(json!({"name": "7A"})), &[]).await;
-    let key = class["teacher_key"].as_str().unwrap().to_string();
-    let code = class["code"].as_str().unwrap().to_string();
-    let teacher = [("x-teacher-key", key.as_str())];
+    let class = teacher_class(&app, "Cô Lan", "7A").await;
+    let code = class.code.clone();
+    let teacher = class.auth();
 
     // Lớp mẫu 5 học sinh.
     let mut ids = std::collections::HashMap::new();
@@ -441,7 +476,7 @@ async fn the_can_chu_y_tren_lop_mau() {
     let mut a = Vec::new();
     for (i, slug) in ["doc-sach-moi-ngay", "that-bai-la-nguoi-thay", "thu-dieu", "chiec-ao-len"].iter().enumerate() {
         let pid = passage_id(&app, slug).await;
-        let (_, r) = app.call("POST", "/api/teacher/assignments", Some(json!({"passage_id": pid})), &teacher).await;
+        let (_, r) = app.call("POST", &class.path("/assignments"), Some(json!({"passage_id": pid})), &teacher).await;
         let id: Uuid = r["id"].as_str().unwrap().parse().unwrap();
         sqlx::query("UPDATE assignments SET created_at = now() - make_interval(days => $2) WHERE id = $1")
             .bind(id)
@@ -479,7 +514,7 @@ async fn the_can_chu_y_tren_lop_mau() {
     insert_submission(pool, chi, a[3], 1, 0.3, &[(1, 0.8)]).await;
 
     // TC-091-1: mở trang tổng quan.
-    let (status, book) = app.call("GET", "/api/teacher/gradebook", None, &teacher).await;
+    let (status, book) = app.call("GET", &class.path("/gradebook"), None, &teacher).await;
     assert_eq!(status, StatusCode::OK);
     let att = &book["attention"];
     let weakest = &att["weakest"]["cell"];
@@ -507,7 +542,7 @@ async fn the_can_chu_y_tren_lop_mau() {
     assert_ne!(weakest["skill"], "van_dung");
 
     // TC-091-3: lọc bài giao 1 → cả 3 thẻ, bảng điểm và danh sách bài làm chỉ tính bài giao 1.
-    let (status, f) = app.call("GET", &format!("/api/teacher/gradebook?assignment={}", a[0]), None, &teacher).await;
+    let (status, f) = app.call("GET", &class.path(&format!("/gradebook?assignment={}", a[0])), None, &teacher).await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(f["assignment"], a[0].to_string());
     let att = &f["attention"];
@@ -526,16 +561,15 @@ async fn the_can_chu_y_tren_lop_mau() {
     assert!(subs.iter().all(|s| s["title"] == subs[0]["title"]));
     assert!(f["members"].as_array().unwrap().iter().all(|m| m["cells"].as_object().unwrap().keys().all(|k| k.ends_with("|nghi_luan"))));
 
-    // Bài giao của lớp khác không lọc được; thiếu khoá thì chưa xác thực.
-    let (_, other) = app.call("POST", "/api/classes", Some(json!({"name": "7B"})), &[]).await;
-    let other_key = other["teacher_key"].as_str().unwrap();
-    let (status, _) = app.call("GET", &format!("/api/teacher/gradebook?assignment={}", a[0]), None, &[("x-teacher-key", other_key)]).await;
+    // Bài giao của lớp khác không lọc được; thiếu phiên thì chưa xác thực.
+    let other = teacher_class(&app, "Cô Lan", "7B").await;
+    let (status, _) = app.call("GET", &other.path(&format!("/gradebook?assignment={}", a[0])), None, &other.auth()).await;
     assert_eq!(status, StatusCode::NOT_FOUND);
-    let (status, _) = app.call("GET", &format!("/api/teacher/gradebook?assignment={}", a[0]), None, &[]).await;
+    let (status, _) = app.call("GET", &class.path(&format!("/gradebook?assignment={}", a[0])), None, &[]).await;
     assert_eq!(status, StatusCode::UNAUTHORIZED);
 
     // Lớp chưa có dữ liệu: thẻ yếu nhất trống (giao diện ghi "chưa đủ bài để nhận xét"), chưa giao bài thì không có thẻ chưa nộp.
-    let (_, empty) = app.call("GET", "/api/teacher/gradebook", None, &[("x-teacher-key", other_key)]).await;
+    let (_, empty) = app.call("GET", &other.path("/gradebook"), None, &other.auth()).await;
     assert!(empty["attention"]["weakest"]["cell"].is_null());
     assert!(empty["attention"]["unsubmitted"].is_null());
     db.drop().await;
@@ -642,14 +676,12 @@ async fn cum_to_gop_voi_so_cau_cu_va_gioi_han_dau_vao() {
 async fn bai_giao_luu_cau_can_cu_da_quy_tu_cum() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
-    let (_, class) = app.call("POST", "/api/classes", Some(json!({"name": "7A"})), &[]).await;
-    let key = class["teacher_key"].as_str().unwrap().to_string();
-    let code = class["code"].as_str().unwrap().to_string();
-    let teacher = [("x-teacher-key", key.as_str())];
-    let (_, joined) = app.call("POST", "/api/join", Some(json!({"code": code, "nickname": "Sẻ", "parent_consent": true})), &[]).await;
+    let class = teacher_class(&app, "Cô Lan", "7A").await;
+    let teacher = class.auth();
+    let (_, joined) = app.call("POST", "/api/join", Some(json!({"code": class.code, "nickname": "Sẻ", "parent_consent": true})), &[]).await;
     let token = joined["member_token"].as_str().unwrap().to_string();
     let pid = passage_id(&app, "banh-troi-nuoc").await;
-    let (_, a) = app.call("POST", "/api/teacher/assignments", Some(json!({"passage_id": pid})), &teacher).await;
+    let (_, a) = app.call("POST", &class.path("/assignments"), Some(json!({"passage_id": pid})), &teacher).await;
     let (_, p) = app.call("GET", &format!("/api/passages/{pid}"), None, &[]).await;
     let q = &p["questions"][0];
     let (status, _) = app
@@ -658,9 +690,9 @@ async fn bai_giao_luu_cau_can_cu_da_quy_tu_cum() {
         ]})), &[("x-member-token", token.as_str())])
         .await;
     assert_eq!(status, StatusCode::OK);
-    let (_, book) = app.call("GET", "/api/teacher/gradebook", None, &teacher).await;
+    let (_, book) = app.call("GET", &class.path("/gradebook"), None, &teacher).await;
     let sid = book["submissions"][0]["id"].as_str().unwrap();
-    let (_, detail) = app.call("GET", &format!("/api/teacher/submissions/{sid}"), None, &teacher).await;
+    let (_, detail) = app.call("GET", &class.path(&format!("/submissions/{sid}")), None, &teacher).await;
     // Cột `evidence` sẵn có lưu số câu đã quy từ cụm (lưu bản thân cụm là việc của T26-2).
     assert_eq!(detail["answers"][0]["evidence"], json!([0]));
     assert_eq!(detail["answers"][0]["evidence_ok"], true);
@@ -972,9 +1004,8 @@ async fn tc_070_2_bai_trong_de_khong_hien_o_luyen_tap() {
     assert_eq!(status, StatusCode::NOT_FOUND);
 
     // Giáo viên không giao được văn bản của đề như bài luyện.
-    let (_, class) = app.call("POST", "/api/classes", Some(json!({"name": "9A"})), &[]).await;
-    let key = class["teacher_key"].as_str().unwrap();
-    let (status, _) = app.call("POST", "/api/teacher/assignments", Some(json!({"passage_id": exam_pid})), &[("x-teacher-key", key)]).await;
+    let class = teacher_class(&app, "Cô Lan", "9A").await;
+    let (status, _) = app.call("POST", &class.path("/assignments"), Some(json!({"passage_id": exam_pid})), &class.auth()).await;
     assert_eq!(status, StatusCode::NOT_FOUND);
 
     // Đề vẫn có trong danh sách đề thi thử.
@@ -1014,30 +1045,26 @@ async fn lop_hoc_quy_tac_ma_lop_biet_danh_va_bai_giao() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
 
+    let lan = teacher_login(&app, "Cô Lan").await;
     for _ in 0..50 {
-        let (_, c) = app.call("POST", "/api/classes", Some(json!({"name": "Lớp thử"})), &[]).await;
+        let (_, c) = app.call("POST", "/api/teacher/classes", Some(json!({"name": "Lớp thử"})), &[("authorization", lan.as_str())]).await;
         let code = c["code"].as_str().unwrap();
         assert_eq!(code.len(), 6);
         assert!(!code.chars().any(|ch| "0O1IL".contains(ch)), "mã lớp {code} có ký tự dễ nhầm");
     }
 
-    let (_, a) = app.call("POST", "/api/classes", Some(json!({"name": "9A"})), &[]).await;
-    let (_, b) = app.call("POST", "/api/classes", Some(json!({"name": "9B"})), &[]).await;
-    let key_a = a["teacher_key"].as_str().unwrap();
-    let key_b = b["teacher_key"].as_str().unwrap();
-    let code_a = a["code"].as_str().unwrap();
+    let a = teacher_class(&app, "Cô Lan", "9A").await;
+    let b = teacher_class(&app, "Thầy Minh", "9B").await;
 
-    let join = json!({"code": code_a, "nickname": "Mèo", "parent_consent": true});
+    let join = json!({"code": a.code, "nickname": "Mèo", "parent_consent": true});
     let (_, joined) = app.call("POST", "/api/join", Some(join.clone()), &[]).await;
     let (status, _) = app.call("POST", "/api/join", Some(join), &[]).await;
     assert_eq!(status, StatusCode::BAD_REQUEST, "biệt danh trùng trong lớp");
 
     // Giao lại cùng văn bản: cập nhật hạn nộp, không tạo bài giao thứ hai.
     let pid = passage_id(&app, "doc-sach-moi-ngay").await;
-    let (_, first) = app.call("POST", "/api/teacher/assignments", Some(json!({"passage_id": pid})), &[("x-teacher-key", key_a)]).await;
-    let (_, second) = app
-        .call("POST", "/api/teacher/assignments", Some(json!({"passage_id": pid, "due_at": "2027-01-15T10:00:00Z"})), &[("x-teacher-key", key_a)])
-        .await;
+    let (_, first) = app.call("POST", &a.path("/assignments"), Some(json!({"passage_id": pid})), &a.auth()).await;
+    let (_, second) = app.call("POST", &a.path("/assignments"), Some(json!({"passage_id": pid, "due_at": "2027-01-15T10:00:00Z"})), &a.auth()).await;
     assert_eq!(first["id"], second["id"]);
     let (n, due): (i64, Option<chrono::DateTime<chrono::Utc>>) =
         sqlx::query_as("SELECT count(*), max(due_at) FROM assignments WHERE passage_id = $1").bind(uuid::Uuid::parse_str(&pid).unwrap()).fetch_one(&db.pool).await.unwrap();
@@ -1045,7 +1072,7 @@ async fn lop_hoc_quy_tac_ma_lop_biet_danh_va_bai_giao() {
     assert_eq!(due.unwrap().to_rfc3339(), "2027-01-15T10:00:00+00:00");
 
     // Nộp kèm mã bài giao của lớp khác: bài vẫn lưu nhưng không tính cho bài giao đó.
-    let (_, other) = app.call("POST", "/api/teacher/assignments", Some(json!({"passage_id": pid})), &[("x-teacher-key", key_b)]).await;
+    let (_, other) = app.call("POST", &b.path("/assignments"), Some(json!({"passage_id": pid})), &b.auth()).await;
     let token = joined["member_token"].as_str().unwrap();
     let (_, p) = app.call("GET", &format!("/api/passages/{pid}"), None, &[]).await;
     let answers: Vec<Value> = p["questions"].as_array().unwrap().iter().map(|q| json!({"question_id": q["id"], "choice": 0, "text": "đọc sách"})).collect();

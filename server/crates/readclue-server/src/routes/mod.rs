@@ -17,7 +17,7 @@ use std::collections::BTreeMap;
 
 use axum::extract::{Path, Query, State};
 use axum::http::HeaderMap;
-use axum::routing::{get, patch, post};
+use axum::routing::{delete, get, patch, post};
 use axum::{Json, Router};
 use chrono::{DateTime, Utc};
 use llm_gateway::Task;
@@ -48,12 +48,22 @@ pub fn routes() -> Router<AppState> {
         .route("/api/auth/login", post(crate::auth::login))
         .route("/api/auth/me", get(crate::auth::me))
         .route("/api/auth/logout", post(crate::auth::logout))
+        .route("/api/classes/lookup", get(lookup_class))
+        // Giáo viên: mọi đường qua phiên tài khoản (`current_teacher`) và lớp phải thuộc giáo viên (`owned_class`).
         .route("/api/teacher/classes", get(list_owned_classes).post(create_owned_class))
-        .route("/api/classes", post(create_class))
-        .route("/api/teacher/class", get(teacher_class))
-        .route("/api/teacher/assignments", post(create_assignment))
-        .route("/api/teacher/gradebook", get(gradebook))
-        .route("/api/teacher/submissions/:id", get(submission_detail))
+        .route("/api/teacher/classes/:id", get(class_detail))
+        .route("/api/teacher/classes/:id/assignments", post(create_assignment))
+        .route("/api/teacher/classes/:id/gradebook", get(gradebook))
+        .route("/api/teacher/classes/:id/submissions/:sid", get(submission_detail))
+        .route("/api/teacher/classes/:id/members/:mid", delete(delete_member))
+        .route("/api/teacher/classes/:id/rotate-code", post(rotate_code))
+        .route("/api/teacher/claim", post(claim_class))
+        // Đường theo khoá giáo viên cũ đã bỏ (T27-2): trả 401 khi không có phiên để trang cũ về màn đăng nhập.
+        .route("/api/classes", post(retired_teacher_route))
+        .route("/api/teacher/class", get(retired_teacher_route))
+        .route("/api/teacher/assignments", post(retired_teacher_route))
+        .route("/api/teacher/gradebook", get(retired_teacher_route))
+        .route("/api/teacher/submissions/:id", get(retired_teacher_route))
         .route("/api/review/questions", get(review_questions))
         .route("/api/review/questions/:id", patch(update_question))
         .route("/api/review/passages/:id/draft-questions", post(draft_questions))
@@ -208,15 +218,6 @@ struct Member {
 async fn member_by_token(state: &AppState, token: &str) -> Result<Member, ApiError> {
     sqlx::query_as::<_, Member>("SELECT id, class_id, nickname FROM class_members WHERE token_hash = $1")
         .bind(hash_token(token))
-        .fetch_optional(&state.pool)
-        .await?
-        .ok_or_else(ApiError::unauthorized)
-}
-
-async fn teacher_class_id(state: &AppState, headers: &HeaderMap) -> Result<Uuid, ApiError> {
-    let key = headers.get("x-teacher-key").and_then(|v| v.to_str().ok()).ok_or_else(ApiError::unauthorized)?;
-    sqlx::query_scalar("SELECT id FROM classes WHERE teacher_key_hash = $1")
-        .bind(hash_token(key))
         .fetch_optional(&state.pool)
         .await?
         .ok_or_else(ApiError::unauthorized)

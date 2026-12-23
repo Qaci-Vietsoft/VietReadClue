@@ -253,6 +253,9 @@ main { max-width: 1120px; margin: 0 auto; padding: 2rem 2rem 4rem; }
 .btn.primary:hover:not(:disabled) { background: var(--vn-primary); filter: brightness(1.1); }
 .btn.ghost { background: transparent; border-color: transparent; color: var(--vn-muted); }
 .btn.ghost:hover:not(:disabled) { color: var(--vn-text); }
+/* Việc không hoàn tác được (xoá học sinh): chữ đỏ, nền đỏ nhạt khi rê. */
+.btn.danger { color: var(--vn-bad-fg); border-color: var(--vn-bad-line); }
+.btn.danger:hover:not(:disabled) { background: var(--vn-tint-red); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn.sm { min-height: 36px; padding: 0.3rem 0.75rem; font-size: 0.875rem; }
 
