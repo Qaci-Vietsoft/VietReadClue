@@ -10,14 +10,14 @@ Phase 1 của kho đề. MVP: Đọc hiểu lớp 9, đề vào 10 năm 2025–2
 
 ## 2. Lược đồ và nạp (T38-2)
 
-- [ ] 2.1 `server/migrations/0006_exam_bank.sql` theo design mục "Migration Plan". Kiểm: migrate trên DB trống và trên DB đã có 0001–0005; test cũ xanh.
-- [ ] 2.2 `content.rs`/`bin/seed.rs`: đọc tệp đề chuẩn hoá, tạo mẫu theo cấu trúc đề (dùng chung mẫu cùng tỉnh/năm), nạp đề, văn bản (quyền mặc định `unverified`), câu (`origin = exam`, `question_type`, `answer_source`, rubric từ `huong_dan_cham`). Câu thiếu hướng dẫn chấm nạp ở `draft`. Kiểm: test cho từng scenario của `content/exam-bank` (thiếu link gốc, dạng lạ, trích dẫn giảng dạy thiếu người xác nhận, câu AI trong đề chính thức).
-- [ ] 2.3 Cổng quyền sử dụng: mọi đường trả toàn văn bỏ văn bản `unverified` trừ khi `READCLUE_EXAM_BANK_PREVIEW=1`. Kiểm: test API scenario "Đề chưa rõ quyền trên bản mạng"; test quét `git ls-files` không có toàn văn đề thật.
+- [x] 2.1 `server/migrations/0006_exam_bank.sql` theo design mục "Migration Plan". Kiểm: migrate trên DB trống và trên DB đã có 0001–0005; test cũ xanh.
+- [x] 2.2 `content.rs`/`bin/seed.rs`: đọc tệp đề chuẩn hoá, tạo mẫu theo cấu trúc đề (dùng chung mẫu cùng tỉnh/năm), nạp đề, văn bản (quyền mặc định `unverified`), câu (`origin = exam`, `question_type`, `answer_source`, rubric từ `huong_dan_cham`). Câu thiếu hướng dẫn chấm nạp ở `draft`. Kiểm: test cho từng scenario của `content/exam-bank` (thiếu link gốc, dạng lạ, trích dẫn giảng dạy thiếu người xác nhận, câu AI trong đề chính thức).
+- [x] 2.3 Cổng quyền sử dụng: mọi đường trả toàn văn bỏ văn bản `unverified` trừ khi `READCLUE_EXAM_BANK_PREVIEW=1`. Kiểm: test API scenario "Đề chưa rõ quyền trên bản mạng"; test quét `git ls-files` không có toàn văn đề thật.
 
 ## 3. API kho đề (T38-2)
 
-- [ ] 3.1 `GET /api/exam-bank`: danh sách thẻ đề có lọc (năm, địa phương, kỳ thi, loại, thể loại, dạng) và tìm (tác phẩm, tác giả, không dấu), có `co_the_lam`, nhãn đáp án, link gốc. Kiểm: test API lọc thơ 2026, tìm "thanh thao".
-- [ ] 3.2 `GET /api/exam-bank/questions` và `POST /api/exam-bank/questions/:id/grade` theo design mục 6 (không ghi bài tự luyện, trả `het_cau_that`). Kiểm: test API mười câu biện pháp tu từ, hết câu thật, không rò rubric/đáp án trước khi chấm.
+- [x] 3.1 `GET /api/exam-bank`: danh sách thẻ đề có lọc (năm, địa phương, kỳ thi, loại, thể loại, dạng) và tìm (tác phẩm, tác giả, không dấu), có `co_the_lam`, nhãn đáp án, link gốc. Kiểm: test API lọc thơ 2026, tìm "thanh thao".
+- [x] 3.2 `GET /api/exam-bank/questions` và `POST /api/exam-bank/questions/:id/grade` theo design mục 6 (không ghi bài tự luyện, trả `het_cau_that`). Kiểm: test API mười câu biện pháp tu từ, hết câu thật, không rò rubric/đáp án trước khi chấm.
 
 ## 4. Web (T38-3, T38-4)
 

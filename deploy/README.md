@@ -25,6 +25,7 @@ trả `index.html` cho đường không có tệp (chế độ SPA). Đừng th�
 | Pages (secret) | `PROXY_SECRET` | Cùng giá trị với trên; hàm Pages gắn vào header `x-readclue-proxy`, kèm `x-readclue-client-ip` lấy từ `CF-Connecting-IP`. |
 | Ảnh Docker / container app | `READCLUE_VERSION` | Mã phiên bản `/api/health` trả về. `cd.yml` đã đặt sẵn mã commit ngắn trong ảnh; đặt trên container app thì đè lên. |
 | Container app | `READCLUE_DEMO_MODE` | `true` chỉ cho bản demo dữ liệu giả lập trên cơ sở dữ liệu riêng (T28-2): học sinh không vào lớp được, giao diện hiện "Dữ liệu giả lập". Không đặt cho bản có học sinh thật. |
+| Container app | `READCLUE_EXAM_BANK_PREVIEW` | **Không đặt** trên bản mạng. `1` chỉ ở máy thử nghiệm nội bộ: học sinh thấy cả đề có văn bản chưa rõ quyền sử dụng (T38). Không đặt thì đề chưa xác nhận quyền chỉ hiện thẻ thông tin và link đề gốc. |
 
 `GET /api/health` trả `{ok, db, model, ai_grading, auth, demo, version}`, mã 503 khi cơ sở dữ liệu không trả
 lời trong 2 giây; không bao giờ chứa khoá hay chuỗi kết nối. Giao diện hỏi đường này khi tải: quá 2 giây

@@ -32,6 +32,8 @@ jobs:
       - run: cargo test --workspace
       - run: cargo run --bin seed -- ../content/seed --check
       - run: cargo run --bin seed -- ../content/exams --check
+      # Kho đề thật (T38): kiểm bằng bộ đề giả; toàn văn đề thật ở corpus/private không có trên CI.
+      - run: cargo run --bin seed -- crates/readclue-server/tests/fixtures/exam-bank --check
       # Kiểm bộ đo chấm (T24): không gọi mô hình, không cần mạng hay cơ sở dữ liệu.
       # Bộ mẫu giả lập trong tests luôn được kiểm; bộ đo thật chỉ kiểm khi giáo viên đã gán nhãn.
       - name: eval-grading --kiem
