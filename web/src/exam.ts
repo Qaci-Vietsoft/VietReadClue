@@ -27,6 +27,8 @@ export interface InProgress {
   answers: Record<string, ExamAnswer>;
   evidence: Record<string, number[]>;
   assignmentId?: string | null;
+  /** Luyện không tính giờ (đề thật trong kho đề): không đồng hồ, không tự nộp; điểm vẫn theo thang của đề. */
+  untimed?: boolean;
 }
 
 export interface ExamHistoryEntry {
@@ -40,6 +42,7 @@ export interface ExamHistoryEntry {
   cau: { so: number; diem: number; diemSauSua?: number }[];
   tongSauSua?: number;
   timedOut: boolean;
+  untimed?: boolean;
 }
 
 export interface ExamStore {
@@ -129,10 +132,14 @@ export function startExam(
   exam: { id: string; ten: string; minutes: number },
   now: Date = new Date(),
   assignmentId: string | null = null,
+  untimed = false,
 ): ExamStore {
   return {
     ...s,
-    inProgress: { examId: exam.id, ten: exam.ten, startedAt: now.toISOString(), minutes: exam.minutes, answers: {}, evidence: {}, assignmentId },
+    inProgress: {
+      examId: exam.id, ten: exam.ten, startedAt: now.toISOString(), minutes: exam.minutes, answers: {}, evidence: {}, assignmentId,
+      ...(untimed ? { untimed: true } : {}),
+    },
   };
 }
 
@@ -190,6 +197,7 @@ export function recordResult(s: ExamStore, exam: ExamSummary, r: ExamResult, tim
     theoMuc: r.theo_muc.map((m) => ({ muc: m.muc, diem: m.diem, toiDa: m.toi_da })),
     cau: r.cau.map((c) => ({ so: c.so, diem: c.diem })),
     timedOut,
+    ...(s.inProgress?.examId === exam.id && s.inProgress.untimed ? { untimed: true } : {}),
   };
   return { inProgress: null, history: [...s.history, entry] };
 }
@@ -201,8 +209,9 @@ export function formatPoints(x: number): string {
 
 // ---------- Nguồn dữ liệu đề ----------
 // Khi máy chủ chưa có API đề (T31-1/T31-4 chưa merge), build với VITE_FAKE_EXAMS=1 để dùng đề giả
-// trong `exam.fake.ts`. Bản phát hành không bật cờ này nên không bao giờ thấy đề giả.
-const FAKE = import.meta.env.VITE_FAKE_EXAMS === "1";
+// trong `exam.fake.ts`. VITE_FAKE_EXAM_BANK=1 (kho đề giả) cũng bật cờ này để mở được đề thật giả.
+// Bản phát hành không bật cờ nào nên không bao giờ thấy đề giả.
+const FAKE = import.meta.env.VITE_FAKE_EXAMS === "1" || import.meta.env.VITE_FAKE_EXAM_BANK === "1";
 
 export const examSource = {
   list: (): Promise<ExamSummary[]> => (FAKE ? import("./exam.fake").then((m) => m.fakeExamList()) : api.exams()),

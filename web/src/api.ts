@@ -207,7 +207,27 @@ export const api = {
   exam: (id: string) => request<ExamDetail>("GET", `/api/exams/${id}`),
   submitExam: (id: string, body: ExamSubmitIn, opts: { memberToken?: string | null } = {}) =>
     request<ExamResult>("POST", `/api/exams/${id}/submit`, body, member(opts.memberToken)),
+
+  // Kho đề thật (add-exam-bank, design mục 6). Khi máy chủ chưa có các đường này, build với
+  // VITE_FAKE_EXAM_BANK=1 để dùng dữ liệu giả `examBank.fake.ts` (xem `bankSource` trong `examBank.ts`).
+  examBank: (q: ExamBankQuery = {}) => request<ExamBankList>("GET", `/api/exam-bank${queryString(q)}`),
+  questionTypes: () => request<QuestionType[]>("GET", "/api/exam-bank/question-types"),
+  bankQuestions: (q: BankQuestionQuery) =>
+    request<BankQuestions>(
+      "GET",
+      `/api/exam-bank/questions${queryString({ dang: q.dang, the_loai: q.the_loai, limit: q.limit, bo_qua: q.bo_qua?.length ? q.bo_qua.join(",") : undefined })}`,
+    ),
+  /** Chấm một câu luyện theo dạng. Tự luyện: máy chủ không ghi bài làm. */
+  gradeBankQuestion: (id: string, body: BankGradeIn) => request<BankGradeResult>("POST", `/api/exam-bank/questions/${encodeURIComponent(id)}/grade`, body),
 };
+
+/** `?a=1&b=x` từ các trường có giá trị (bỏ trường rỗng), giữ thứ tự khai báo. */
+function queryString(q: { [k: string]: string | number | undefined | null } | ExamBankQuery): string {
+  const params = new URLSearchParams();
+  for (const [k, v] of Object.entries(q)) if (v !== undefined && v !== null && v !== "") params.set(k, String(v));
+  const s = params.toString();
+  return s ? `?${s}` : "";
+}
 
 /** Mẫu đề kèm theo đề: tên, tỉnh, năm, thời gian phần Đọc hiểu, thang điểm. */
 export interface ExamTemplateInfo {
@@ -247,11 +267,15 @@ export interface ExamQuestion {
   diem: number;
   prompt: string;
   choices: string[] | null;
+  /** Mã dạng câu hỏi (đề thật trong kho đề). Có thì lịch sử trên máy tính được dạng hay mất điểm. */
+  dang?: string;
 }
 
 export interface ExamDetail extends ExamSummary {
   van_ban: ExamPassage[];
   cau: ExamQuestion[];
+  /** Nguồn của đề thật trong kho đề; `null` (hoặc không có) với đề thi thử tự soạn. */
+  nguon?: ExamSourceInfo | null;
 }
 
 export interface ExamSubmitIn {
@@ -267,8 +291,127 @@ export interface ExamResult {
   tong: number;
   thang: number;
   theo_muc: { muc: Skill; diem: number; toi_da: number }[];
-  cau: { so: number; question_id: string; muc: Skill; diem_toi_da: number; diem: number; evidence_ok: boolean | null; cham_y?: unknown }[];
+  cau: { so: number; question_id: string; muc: Skill; diem_toi_da: number; diem: number; evidence_ok: boolean | null; cham_y?: unknown; dang?: string }[];
   submission_id?: string | null;
+  /** Hướng dẫn chấm từng câu của đề thật, kèm nhãn nguồn đáp án. */
+  huong_dan?: ExamGuide[];
+}
+
+export interface ExamGuide {
+  question_id: string;
+  loai: AnswerSource;
+  nguon: string | null;
+  y: string[];
+}
+
+// ---------- Kho đề thật (add-exam-bank) ----------
+
+/** Nguồn của đáp án: hướng dẫn chấm chính thức, đáp án tham khảo, barem AI soạn đã duyệt. */
+export type AnswerSource = "chinh_thuc" | "tham_khao" | "ai_soan_da_duyet";
+/** Loại đề (design mục 1). `ai_tao` dành cho Phase 2. */
+export type ExamKind = "chinh_thuc" | "minh_hoa" | "tham_khao" | "thi_thu" | "ai_tao";
+
+/** Thông tin nguồn của một đề thật (`GET /api/exams/:id` → `nguon`). */
+export interface ExamSourceInfo {
+  ma: string;
+  ky_thi: string;
+  loai: ExamKind;
+  nam: number;
+  dia_phuong: string;
+  don_vi: string | null;
+  nguon_url: string | null;
+  dap_an_loai: AnswerSource;
+  dap_an_nguon: string | null;
+}
+
+/** Một thẻ đề trong kho. `co_the_lam = false`: chỉ có thông tin, kèm `ly_do`. */
+export interface BankExam extends ExamSourceInfo {
+  exam_id: string | null;
+  van_ban: { ten: string; tac_gia: string | null; the_loai: Genre }[];
+  so_cau: number;
+  tong_diem: number;
+  dang: string[];
+  co_the_lam: boolean;
+  ly_do: string | null;
+}
+
+export interface ExamBankFilters {
+  nam: number[];
+  dia_phuong: string[];
+  ky_thi: string[];
+  loai: string[];
+  the_loai: string[];
+  dang: { ma: string; ten: string }[];
+}
+
+export interface ExamBankList {
+  de: BankExam[];
+  bo_loc: ExamBankFilters;
+}
+
+/** Bộ lọc kho đề, cùng tên với tham số URL của trang và của API. */
+export interface ExamBankQuery {
+  nam?: string;
+  dia_phuong?: string;
+  ky_thi?: string;
+  loai?: string;
+  the_loai?: string;
+  dang?: string;
+  q?: string;
+}
+
+export interface QuestionType {
+  ma: string;
+  ten: string;
+  mo_ta?: string | null;
+}
+
+export interface BankQuestionQuery {
+  dang: string;
+  the_loai?: string;
+  limit?: number;
+  /** Id câu đã làm trên máy, để máy chủ không đưa lại. */
+  bo_qua?: string[];
+}
+
+/** Một câu thật để luyện theo dạng: kèm văn bản và nguồn đề, không có rubric hay đáp án. */
+export interface BankQuestion {
+  id: string;
+  so: number;
+  de_bai: string;
+  dang: string;
+  muc: Skill;
+  diem: number;
+  nguon: { ma: string; dia_phuong: string; nam: number; loai: ExamKind; nguon_url: string | null };
+  van_ban: {
+    ten: string;
+    tac_gia: string | null;
+    xuat_xu: string | null;
+    the_loai: Genre;
+    is_poem: boolean;
+    sentences: { i: number; text: string; para: number }[];
+  };
+}
+
+export interface BankQuestions {
+  cau: BankQuestion[];
+  /** Không còn câu thật nào khác cho lựa chọn này (Phase 2 nối AI tạo câu tương đương ở đây). */
+  het_cau_that: boolean;
+}
+
+export interface BankGradeIn {
+  text: string;
+  evidence: number[];
+  highlights: HighlightIn[];
+}
+
+export interface BankGradeResult {
+  diem: number;
+  toi_da: number;
+  cham_y: ChamY | null;
+  huong_dan: { loai: AnswerSource; nguon: string | null; y: string[] };
+  expected_evidence: number[];
+  feedback: string[];
 }
 
 export interface TeacherAccount {

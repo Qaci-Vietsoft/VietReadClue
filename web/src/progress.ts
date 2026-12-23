@@ -21,6 +21,9 @@ export const MIN_OBS = 3;
 /// Giữ nhiệm vụ 14 ngày gần nhất và 200 lần ôn gần nhất để dữ liệu trên máy không phình.
 export const KEEP_MISSION_DAYS = 14;
 export const KEEP_REVIEW_LOG = 200;
+/// Kho đề thật: giữ 1000 câu và 200 đề gần nhất.
+export const KEEP_BANK_QUESTIONS = 1000;
+export const KEEP_BANK_EXAMS = 200;
 
 export interface AttemptResult {
   questionId: string;
@@ -78,6 +81,25 @@ export interface WeakCell {
   reason: "chua_thu" | "o_yeu" | "chua_du";
 }
 
+/// Một câu đề thật đã làm (luyện theo dạng, hoặc trong một đề thật): điểm theo thang của câu.
+export interface BankQuestionRecord {
+  id: string;
+  dang: string;
+  diem: number;
+  toi_da: number;
+  /// ISO.
+  ngay: string;
+  ma_de: string;
+}
+
+/// Một đề thật đã làm: điểm theo thang của đề.
+export interface BankExamRecord {
+  ma: string;
+  diem: number;
+  tong: number;
+  ngay: string;
+}
+
 /// Nhiệm vụ của một ngày (T34-2 điền).
 export interface MissionDay {
   day: string;
@@ -106,6 +128,9 @@ export interface Progress {
   reviewLog?: ReviewLog[];
   /// Tuần (ngày thứ Hai) mà học sinh đã đóng thẻ tổng kết.
   summarySeen?: string;
+  /// Kho đề thật (T38-4): câu đã làm theo dạng và đề thật đã làm. Chỉ lưu trên máy.
+  bankQuestions?: BankQuestionRecord[];
+  bankExams?: BankExamRecord[];
 }
 
 export type LevelChange = { from: number; to: number } | null;
@@ -141,11 +166,13 @@ export function clearAll(): void {
   }
 }
 
-/// Cắt phần lịch sử phụ trước khi ghi: 14 ngày nhiệm vụ, 200 lần ôn gần nhất.
+/// Cắt phần lịch sử phụ trước khi ghi: 14 ngày nhiệm vụ, 200 lần ôn, 1000 câu và 200 đề thật gần nhất.
 export function trim(p: Progress): Progress {
   const out = { ...p };
   if (p.missions && p.missions.length > KEEP_MISSION_DAYS) out.missions = p.missions.slice(-KEEP_MISSION_DAYS);
   if (p.reviewLog && p.reviewLog.length > KEEP_REVIEW_LOG) out.reviewLog = p.reviewLog.slice(-KEEP_REVIEW_LOG);
+  if (p.bankQuestions && p.bankQuestions.length > KEEP_BANK_QUESTIONS) out.bankQuestions = p.bankQuestions.slice(-KEEP_BANK_QUESTIONS);
+  if (p.bankExams && p.bankExams.length > KEEP_BANK_EXAMS) out.bankExams = p.bankExams.slice(-KEEP_BANK_EXAMS);
   return out;
 }
 
