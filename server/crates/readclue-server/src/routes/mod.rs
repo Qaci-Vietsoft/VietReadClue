@@ -1,7 +1,8 @@
 //! Các đường API. Kiểu dữ liệu và hàm dùng chung nằm ở đây; mỗi nhóm đường một module con:
 //! `practice` (luyện tập ẩn danh, xếp mức), `classroom` (học sinh trong lớp, giáo viên),
-//! `review` (duyệt kho câu hỏi).
+//! `review` (duyệt kho câu hỏi), `attention` (thẻ "ai cần chú ý" đầu bảng điểm).
 
+mod attention;
 mod classroom;
 mod practice;
 mod review;

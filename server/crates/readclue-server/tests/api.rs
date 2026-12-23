@@ -13,6 +13,7 @@ use serde_json::{json, Value};
 use sqlx::postgres::PgPoolOptions;
 use sqlx::{Connection, PgConnection, PgPool};
 use tower::ServiceExt;
+use uuid::Uuid;
 
 struct TestDb {
     admin_url: String,
@@ -180,5 +181,163 @@ async fn khoa_lop_khong_sua_duoc_kho_cau_hoi() {
     let key = class["teacher_key"].as_str().unwrap();
     let (status, _) = app.call("GET", "/api/review/questions", None, &[("x-reviewer-key", key)]).await;
     assert!(status == StatusCode::FORBIDDEN || status == StatusCode::UNAUTHORIZED, "{status}");
+    db.drop().await;
+}
+
+// ---------- Thẻ "ai cần chú ý" (T33-2, TC-091-1 → 3) ----------
+
+/// Bài nộp dựng thẳng trong cơ sở dữ liệu để đặt đúng điểm và thời điểm nộp.
+/// `answers`: (thứ tự câu trong văn bản, đếm từ 1; điểm); kỹ năng lấy theo câu hỏi.
+async fn insert_submission(pool: &PgPool, member: Uuid, assignment: Uuid, days_ago: i32, score: f32, answers: &[(i32, f32)]) {
+    let passage: Uuid = sqlx::query_scalar("SELECT passage_id FROM assignments WHERE id = $1").bind(assignment).fetch_one(pool).await.unwrap();
+    let sid: Uuid = sqlx::query_scalar(
+        "INSERT INTO submissions (member_id, assignment_id, passage_id, score, created_at)
+         VALUES ($1, $2, $3, $4, now() - make_interval(days => $5)) RETURNING id",
+    )
+    .bind(member)
+    .bind(assignment)
+    .bind(passage)
+    .bind(score)
+    .bind(days_ago)
+    .fetch_one(pool)
+    .await
+    .unwrap();
+    for (position, s) in answers {
+        let done = sqlx::query(
+            "INSERT INTO submission_answers (submission_id, question_id, skill, score, graded_by)
+             SELECT $1, q.id, q.skill, $2, 'rule' FROM questions q WHERE q.passage_id = $3 AND q.position = $4 - 1",
+        )
+        .bind(sid)
+        .bind(s)
+        .bind(passage)
+        .bind(position)
+        .execute(pool)
+        .await
+        .unwrap();
+        assert_eq!(done.rows_affected(), 1, "không có câu ở vị trí {position}");
+    }
+}
+
+#[tokio::test]
+async fn the_can_chu_y_tren_lop_mau() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let pool = &db.pool;
+
+    let (_, class) = app.call("POST", "/api/classes", Some(json!({"name": "7A"})), &[]).await;
+    let key = class["teacher_key"].as_str().unwrap().to_string();
+    let code = class["code"].as_str().unwrap().to_string();
+    let teacher = [("x-teacher-key", key.as_str())];
+
+    // Lớp mẫu 5 học sinh.
+    let mut ids = std::collections::HashMap::new();
+    for nick in ["Lan", "Minh", "An", "Bình", "Chi"] {
+        let (status, _) = app.call("POST", "/api/join", Some(json!({"code": code, "nickname": nick, "parent_consent": true})), &[]).await;
+        assert_eq!(status, StatusCode::OK);
+        let id: Uuid = sqlx::query_scalar("SELECT id FROM class_members WHERE nickname = $1").bind(nick).fetch_one(pool).await.unwrap();
+        ids.insert(nick, id);
+    }
+
+    // Bốn bài giao trong 2 tuần: bài 1–2 nghị luận (tuần trước), bài 3 thơ, bài 4 truyện (tuần này, đã quá hạn).
+    let mut a = Vec::new();
+    for (i, slug) in ["doc-sach-moi-ngay", "that-bai-la-nguoi-thay", "thu-dieu", "chiec-ao-len"].iter().enumerate() {
+        let pid = passage_id(&app, slug).await;
+        let (_, r) = app.call("POST", "/api/teacher/assignments", Some(json!({"passage_id": pid})), &teacher).await;
+        let id: Uuid = r["id"].as_str().unwrap().parse().unwrap();
+        sqlx::query("UPDATE assignments SET created_at = now() - make_interval(days => $2) WHERE id = $1")
+            .bind(id)
+            .bind(14 - 4 * i as i32)
+            .execute(pool)
+            .await
+            .unwrap();
+        a.push(id);
+    }
+    sqlx::query("UPDATE assignments SET due_at = now() - interval '1 hour' WHERE id = $1").bind(a[3]).execute(pool).await.unwrap();
+
+    // Câu theo vị trí (đếm từ 1): bài 1 [NB, NB, TH, TH, VD], bài 2 [NB, TH, TH, TH, VD], bài 3 và 4 [NB, NB, TH, TH, VD].
+    // Ô thông hiểu (suy luận) × nghị luận: 6 câu của Minh, An, Bình, trung bình 40%.
+    let (lan, minh, an, binh, chi) = (ids["Lan"], ids["Minh"], ids["An"], ids["Bình"], ids["Chi"]);
+    // Minh: 80% ở 2 bài đầu, 50% ở 2 bài gần nhất → tụt 30 điểm.
+    insert_submission(pool, minh, a[0], 13, 0.8, &[(1, 0.75), (2, 0.75), (3, 0.5)]).await;
+    insert_submission(pool, minh, a[1], 9, 0.8, &[(1, 0.9), (2, 0.25)]).await;
+    insert_submission(pool, minh, a[2], 5, 0.5, &[(1, 0.9)]).await;
+    insert_submission(pool, minh, a[3], 1, 0.5, &[(1, 0.8)]).await;
+    // Minh làm lại bài 4 được 100%: thẻ tụt điểm chỉ lấy bài nộp đầu tiên của mỗi bài giao.
+    insert_submission(pool, minh, a[3], 0, 1.0, &[]).await;
+    for (m, th1, th2) in [(an, 0.25, 0.5), (binh, 0.5, 0.4)] {
+        insert_submission(pool, m, a[0], 13, 0.7, &[(1, 0.75), (2, 0.75), (3, th1)]).await;
+        insert_submission(pool, m, a[1], 9, 0.7, &[(1, 0.9), (2, th2)]).await;
+        insert_submission(pool, m, a[2], 5, 0.7, &[(1, 0.9)]).await;
+        insert_submission(pool, m, a[3], 1, 0.7, &[(1, 0.8)]).await;
+    }
+    // Lan chưa nộp bài 2 và bài 4 (mới nhất); chỉ có 2 bài nên không xét tụt dù điểm giảm.
+    insert_submission(pool, lan, a[0], 12, 0.9, &[(1, 0.75), (2, 0.75)]).await;
+    // Ô vận dụng × thơ: 2 câu 0% của 2 học sinh, dưới ngưỡng (TC-091-2).
+    insert_submission(pool, lan, a[2], 4, 0.3, &[(1, 0.9), (5, 0.0)]).await;
+    // Chi chưa nộp bài 1; 3 bài giao (90 → 30) vẫn chưa đủ để xét tụt.
+    insert_submission(pool, chi, a[1], 8, 0.9, &[(1, 0.9)]).await;
+    insert_submission(pool, chi, a[2], 4, 0.9, &[(1, 0.9), (5, 0.0)]).await;
+    insert_submission(pool, chi, a[3], 1, 0.3, &[(1, 0.8)]).await;
+
+    // TC-091-1: mở trang tổng quan.
+    let (status, book) = app.call("GET", "/api/teacher/gradebook", None, &teacher).await;
+    assert_eq!(status, StatusCode::OK);
+    let att = &book["attention"];
+    let weakest = &att["weakest"]["cell"];
+    assert_eq!((weakest["skill"].as_str(), weakest["genre"].as_str()), (Some("thong_hieu"), Some("nghi_luan")), "{att}");
+    assert_eq!(weakest["n"], 6);
+    assert_eq!(weakest["students"], 3);
+    assert!((weakest["avg"].as_f64().unwrap() - 0.4).abs() < 1e-6);
+
+    let un = &att["unsubmitted"];
+    assert_eq!(un["assignment"]["id"], a[3].to_string(), "không lọc thì xét bài giao mới nhất");
+    assert_eq!(un["assignment"]["overdue"], true);
+    let names: Vec<&str> = un["students"].as_array().unwrap().iter().map(|s| s["nickname"].as_str().unwrap()).collect();
+    assert_eq!(names, ["Lan"]);
+    let lan_missing: Vec<String> = un["students"][0]["missing"].as_array().unwrap().iter().map(|m| m["id"].as_str().unwrap().to_string()).collect();
+    assert_eq!(lan_missing, [a[3].to_string(), a[1].to_string()], "tên Lan mở được cả bài giao 2 em chưa nộp");
+
+    let declining = att["declining"]["students"].as_array().unwrap();
+    assert_eq!(declining.len(), 1, "{declining:?}");
+    assert_eq!(declining[0]["nickname"], "Minh");
+    assert!((declining[0]["drop"].as_f64().unwrap() - 0.3).abs() < 1e-6);
+
+    // TC-091-2: ô vận dụng × thơ 0% trên 2 câu có trong bảng điểm nhưng không được chọn.
+    let lan_row = book["members"].as_array().unwrap().iter().find(|m| m["nickname"] == "Lan").unwrap();
+    assert_eq!(lan_row["cells"]["van_dung|tho"]["avg"], 0.0);
+    assert_ne!(weakest["skill"], "van_dung");
+
+    // TC-091-3: lọc bài giao 1 → cả 3 thẻ, bảng điểm và danh sách bài làm chỉ tính bài giao 1.
+    let (status, f) = app.call("GET", &format!("/api/teacher/gradebook?assignment={}", a[0]), None, &teacher).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(f["assignment"], a[0].to_string());
+    let att = &f["attention"];
+    // Trong bài 1, ô thông hiểu × nghị luận chỉ còn 3 câu (dưới ngưỡng); ô nhận biết × nghị luận 8 câu, 4 em.
+    let weakest = &att["weakest"]["cell"];
+    assert_eq!((weakest["skill"].as_str(), weakest["genre"].as_str()), (Some("nhan_biet"), Some("nghi_luan")), "{att}");
+    assert_eq!(weakest["n"], 8);
+    assert_eq!(weakest["students"], 4);
+    assert_eq!(att["unsubmitted"]["assignment"]["id"], a[0].to_string());
+    assert_eq!(att["unsubmitted"]["assignment"]["overdue"], false, "bài 1 không đặt hạn");
+    let names: Vec<&str> = att["unsubmitted"]["students"].as_array().unwrap().iter().map(|s| s["nickname"].as_str().unwrap()).collect();
+    assert_eq!(names, ["Chi"]);
+    assert_eq!(att["declining"]["students"].as_array().unwrap().len(), 0, "một bài giao thì không ai đủ bài để so");
+    let subs = f["submissions"].as_array().unwrap();
+    assert_eq!(subs.len(), 4);
+    assert!(subs.iter().all(|s| s["title"] == subs[0]["title"]));
+    assert!(f["members"].as_array().unwrap().iter().all(|m| m["cells"].as_object().unwrap().keys().all(|k| k.ends_with("|nghi_luan"))));
+
+    // Bài giao của lớp khác không lọc được; thiếu khoá thì chưa xác thực.
+    let (_, other) = app.call("POST", "/api/classes", Some(json!({"name": "7B"})), &[]).await;
+    let other_key = other["teacher_key"].as_str().unwrap();
+    let (status, _) = app.call("GET", &format!("/api/teacher/gradebook?assignment={}", a[0]), None, &[("x-teacher-key", other_key)]).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (status, _) = app.call("GET", &format!("/api/teacher/gradebook?assignment={}", a[0]), None, &[]).await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+
+    // Lớp chưa có dữ liệu: thẻ yếu nhất trống (giao diện ghi "chưa đủ bài để nhận xét"), chưa giao bài thì không có thẻ chưa nộp.
+    let (_, empty) = app.call("GET", "/api/teacher/gradebook", None, &[("x-teacher-key", other_key)]).await;
+    assert!(empty["attention"]["weakest"]["cell"].is_null());
+    assert!(empty["attention"]["unsubmitted"].is_null());
     db.drop().await;
 }

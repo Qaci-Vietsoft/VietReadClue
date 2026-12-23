@@ -375,6 +375,28 @@ td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
 .title-icon { display: inline-flex; align-items: center; gap: 0.5rem; }
 .title-icon svg { color: var(--vn-accent); flex: none; }
 
+/* ---------- Thẻ "ai cần chú ý" đầu bảng điểm giáo viên ---------- */
+.assignment-filter { max-width: 360px; }
+.attention-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; }
+.attention-card { display: flex; flex-direction: column; gap: 0.6rem; }
+.attention-head { display: flex; align-items: center; gap: 0.6rem; margin: 0; }
+.attention-icon { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--vn-radius-sm); background: var(--vn-tint-blue); color: var(--vn-info-fg); flex: none; }
+.attention-big { font-size: 1.15rem; font-weight: 700; color: var(--vn-text); margin: 0; }
+.attention-big.muted { color: var(--vn-muted); font-weight: 600; }
+.attention-note { margin: 0; }
+.attention-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.attention-list > li { border-top: 1px solid var(--vn-border); }
+.attention-list > li:first-child { border-top: none; }
+.attention-name { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 44px; padding: 0.35rem 0.25rem; border: none; background: none; cursor: pointer; text-align: left; font-weight: 600; color: var(--vn-text); border-radius: var(--vn-radius-sm); }
+.attention-name:hover { background: var(--vn-hover); }
+.attention-name > span:first-child { flex: 1; }
+.attention-chevron { color: var(--vn-muted); transition: transform 0.15s ease; }
+.attention-name[aria-expanded="true"] .attention-chevron { transform: rotate(180deg); }
+.attention-missing { list-style: none; margin: 0 0 0.5rem; padding: 0 0.25rem 0 0.75rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.attention-row { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.35rem 0.25rem; }
+.attention-row-name { flex: 1; font-weight: 600; color: var(--vn-text); }
+.link-button { border: none; background: none; padding: 0.25rem 0; min-height: 32px; color: var(--vn-accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font-weight: 500; text-align: left; }
+
 /* Màn hẹp vừa (máy tính bảng dọc, cửa sổ nhỏ): một cột cho bài đọc. */
 @media (max-width: 1060px) {
   .hero { grid-template-columns: 1fr; }

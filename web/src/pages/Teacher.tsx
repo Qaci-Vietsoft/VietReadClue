@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api, type Gradebook, type TeacherClass } from "../api";
 import { ErrorBox, GenreChip, LevelChip, Loading, ScoreChip, SkillChip, useAsync } from "../components/common";
+import { AssignmentFilter, AttentionCards } from "../components/AttentionCards";
 import { PassageView } from "../components/PassageView";
 import { HeatCell } from "../components/SkillGenreTable";
 import { ArrowLeft, Highlighter, Icon, LogOut, RefreshCw } from "../components/icons";
@@ -76,7 +77,9 @@ type Tab = "bang-diem" | "giao-bai" | "bai-lam" | "hoc-sinh";
 
 function Dashboard({ teacherKey: key, onLogout }: { teacherKey: string; onLogout: () => void }) {
   const cls = useAsync(() => api.teacherClass(key), [key]);
-  const book = useAsync(() => api.gradebook(key), [key]);
+  // Bài giao đang lọc: áp cho bảng điểm, ba thẻ "ai cần chú ý" và danh sách bài làm.
+  const [assignment, setAssignment] = useState<string | null>(null);
+  const book = useAsync(() => api.gradebook(key, assignment), [key, assignment]);
   const [tab, setTab] = useState<Tab>("bang-diem");
   const [openSubmission, setOpenSubmission] = useState<string | null>(null);
 
@@ -108,6 +111,12 @@ function Dashboard({ teacherKey: key, onLogout }: { teacherKey: string; onLogout
           <button key={t} role="tab" aria-selected={tab === t} onClick={() => { setTab(t); setOpenSubmission(null); }}>{label}</button>
         ))}
       </div>
+      {(tab === "bang-diem" || (tab === "bai-lam" && !openSubmission)) && (
+        <AssignmentFilter assignments={c.assignments} value={assignment} onChange={setAssignment} />
+      )}
+      {tab === "bang-diem" && book.data && !book.loading && (
+        <AttentionCards attention={book.data.attention} filtered={assignment !== null} onFilter={setAssignment} />
+      )}
       {tab === "bang-diem" && <GradebookView book={book.data} loading={book.loading} error={book.error} />}
       {tab === "giao-bai" && <Assign teacherKey={key} cls={c} onAssigned={refresh} />}
       {tab === "bai-lam" && (openSubmission
