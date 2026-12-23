@@ -1,6 +1,7 @@
 import { Link, Navigate } from "react-router-dom";
 import { api } from "../api";
 import { useAsync } from "../components/common";
+import { MissionCard } from "../components/MissionCard";
 import type { LucideIcon } from "lucide-react";
 import { Highlighter, Icon, Route, ShieldCheck, Target } from "../components/icons";
 import { currentLevel, defaultProfile, dueReviews, recommend, streak } from "../progress";
@@ -33,6 +34,7 @@ export function Home() {
           </button>
         </div>
       )}
+      <MissionCard passages={passages.data} error={passages.error} onRetry={passages.reload} />
       <section className="hero">
         <div>
           <h1>Luyện đọc hiểu đúng dạng đề thi vào lớp 10</h1>
@@ -43,7 +45,7 @@ export function Home() {
           <div className="row">
             {progress.level === null && <Link className="btn primary" to="/xep-muc">Làm bài xếp mức (8 câu)</Link>}
             {showNext && (
-              <Link className={progress.level === null ? "btn" : "btn primary"} to={`/luyen/${next.id}`}>Luyện bài tiếp theo</Link>
+              <Link className="btn" to={`/luyen/${next.id}`}>Luyện bài tiếp theo</Link>
             )}
             <Link className="btn" to="/thu-vien">Xem thư viện bài đọc</Link>
           </div>
