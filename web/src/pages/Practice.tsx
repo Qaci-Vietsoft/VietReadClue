@@ -5,6 +5,7 @@ import { ErrorBox, GenreChip, LevelChip, Loading, useAsync } from "../components
 import { BottomSheet, NARROW_QUERY, useMediaQuery } from "../components/BottomSheet";
 import { PassageView } from "../components/PassageView";
 import { ArrowLeft, BookOpenCheck, Highlighter, Icon } from "../components/icons";
+import { QuestionNav } from "../components/QuestionNav";
 import { QuestionCard, type Draft } from "../components/QuestionCard";
 import { scaleStyle, TextSizeControl, useTextScale } from "../components/TextSize";
 import { SplitHandle, splitStyle, useSplit } from "../components/SplitHandle";
@@ -21,6 +22,9 @@ import { memberCard, useProgress } from "../store";
  * - `ket_qua`: đã nộp, xem kết quả từng câu.
  */
 type Phase = "doc" | "lam" | "ket_qua";
+
+/** Chờ bao lâu sau khi chọn đáp án trắc nghiệm rồi mới tự sang câu sau. */
+export const AUTO_NEXT_MS = 400;
 
 export function Practice() {
   const { id = "" } = useParams();
@@ -104,28 +108,75 @@ export function Practice() {
 
   const memberNotice = member && <div className="notice small">Bài giao của lớp <b>{member.className}</b>. Kết quả sẽ gửi cho giáo viên.</div>;
 
+  /** Chuyển tới câu `i` và cuộn câu đó lên đầu cột câu hỏi (hoặc ngăn kéo trên điện thoại). */
+  const goTo = (i: number) => {
+    if (i < 0 || i >= questions.length) return;
+    setActive(i);
+    const smooth = !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() =>
+      document.getElementById(`cau-${questions[i].id}`)?.scrollIntoView?.({ behavior: smooth ? "smooth" : "auto", block: "start" }),
+    );
+  };
+
+  const isAnswered = (qid: string) => {
+    const q = questions.find((x) => x.id === qid);
+    const d = draftOf(qid);
+    return q?.kind === "mcq" ? d.choice !== undefined : (d.text ?? "").trim().length > 0;
+  };
+
+  const onDraftChange = (i: number, d: Draft) => {
+    const q = questions[i];
+    const before = draftOf(q.id).choice;
+    setDrafts({ ...drafts, [q.id]: d });
+    // Chọn xong một đáp án trắc nghiệm thì tự sang câu sau (dừng một nhịp để em thấy mình đã chọn).
+    // Câu trả lời ngắn không tự chuyển vì em còn đang gõ. Muốn tô căn cứ cho câu vừa chọn thì bấm
+    // "Câu trước" hoặc số câu.
+    if (phase === "lam" && q.kind === "mcq" && d.choice !== undefined && d.choice !== before && i < questions.length - 1) {
+      window.setTimeout(() => goTo(i + 1), AUTO_NEXT_MS);
+    }
+  };
+
   const cards = questions.map((q, i) => (
-    <QuestionCard
-      key={q.id}
-      index={i}
-      question={q}
-      draft={draftOf(q.id)}
-      active={i === active}
-      result={result?.results.find((r) => r.question_id === q.id)}
-      onActivate={() => setActive(i)}
-      onChange={(d) => setDrafts({ ...drafts, [q.id]: d })}
-    />
+    <div key={q.id} id={`cau-${q.id}`} className="qcard-anchor">
+      <QuestionCard
+        index={i}
+        question={q}
+        draft={draftOf(q.id)}
+        active={i === active}
+        result={result?.results.find((r) => r.question_id === q.id)}
+        onActivate={() => setActive(i)}
+        onChange={(d) => onDraftChange(i, d)}
+      />
+    </div>
   ));
+
+  const nav = (
+    <QuestionNav
+      count={questions.length}
+      active={active}
+      onGo={goTo}
+      dot={(i) => {
+        const q = questions[i];
+        const r = result?.results.find((x) => x.question_id === q.id);
+        const state = r ? (r.correct || r.score >= 0.999 ? "good" : r.score > 0 ? "part" : "bad") : isAnswered(q.id) ? "done" : "";
+        return { state, label: `Câu ${i + 1}${r ? `, ${pct(r.score)}` : isAnswered(q.id) ? ", đã làm" : ", chưa làm"}` };
+      }}
+    />
+  );
 
   const actions = !result ? (
     <div className="sticky-submit">
-      <span className="muted small" style={{ alignSelf: "center" }}>Đã làm {answered}/{questions.length}</span>
+      {nav}
+      <span className="spacer" />
+      <span className="muted small qnav-count" style={{ alignSelf: "center" }}>Đã làm {answered}/{questions.length}</span>
       <button className="btn primary" disabled={submitting || answered === 0} onClick={submit}>
         {submitting ? "Đang chấm…" : "Nộp bài"}
       </button>
     </div>
   ) : (
-    <div className="row">
+    <div className="sticky-submit">
+      {nav}
+      <span className="spacer" />
       <Link className="btn primary" to="/thu-vien">Chọn bài tiếp theo</Link>
       <button className="btn" onClick={() => { setResult(null); setDrafts({}); setActive(0); setChange(null); }}>Làm lại bài này</button>
     </div>
