@@ -5,6 +5,7 @@ import { ErrorBox, GenreChip, LevelChip, Loading, useAsync } from "../components
 import { PassageView } from "../components/PassageView";
 import { Highlighter, Icon } from "../components/icons";
 import { QuestionCard, type Draft } from "../components/QuestionCard";
+import { sentencesOf, toAnswerEvidence, type Span } from "../highlight";
 import { pct } from "../labels";
 import { recordAttempt, type LevelChange } from "../progress";
 import { memberCard, useProgress } from "../store";
@@ -35,7 +36,7 @@ export function Practice() {
   if (error || !p) return <ErrorBox message={error ?? "Không tải được bài."} onRetry={reload} />;
 
   const questions = p.questions;
-  const draftOf = (qid: string): Draft => drafts[qid] ?? { evidence: [] };
+  const draftOf = (qid: string): Draft => drafts[qid] ?? { evidence: [], highlights: [] };
   const current = questions[active];
   const currentResult = result?.results.find((r) => r.question_id === current?.id);
   const answered = questions.filter((q) => {
@@ -43,11 +44,9 @@ export function Practice() {
     return q.kind === "mcq" ? d.choice !== undefined : (d.text ?? "").trim().length > 0;
   }).length;
 
-  const toggle = (i: number) => {
+  const setHighlights = (highlights: Span[]) => {
     if (!current || result) return;
-    const d = draftOf(current.id);
-    const evidence = d.evidence.includes(i) ? d.evidence.filter((x) => x !== i) : [...d.evidence, i].sort((a, b) => a - b);
-    setDrafts({ ...drafts, [current.id]: { ...d, evidence } });
+    setDrafts({ ...drafts, [current.id]: { ...draftOf(current.id), highlights, evidence: sentencesOf(highlights) } });
   };
 
   const submit = async () => {
@@ -56,7 +55,7 @@ export function Practice() {
     try {
       const answers: AnswerIn[] = questions.map((q) => {
         const d = draftOf(q.id);
-        return { question_id: q.id, choice: d.choice, text: d.text, evidence: d.evidence };
+        return { question_id: q.id, choice: d.choice, text: d.text, ...toAnswerEvidence(d.highlights ?? []) };
       });
       const r = await api.grade(p.id, answers, { memberToken: member?.token, assignmentId });
       setResult(r);
@@ -87,23 +86,23 @@ export function Practice() {
           <h1>{p.title}</h1>
           <p className="muted small">{p.author}{p.source && p.source !== p.author ? ` · ${p.source}` : ""}</p>
           {!result && current && (
-            <div className="hint-bar"><Icon as={Highlighter} /><span>Đang tô căn cứ cho <b>câu {active + 1}</b>. Bấm lại vào câu đã tô để bỏ.</span></div>
+            <div className="hint-bar"><Icon as={Highlighter} /><span>Đang tô căn cứ cho <b>câu {active + 1}</b>. Chọn cụm từ rồi bấm “Tô căn cứ”, hoặc bấm vào câu để tô cả câu. Bấm vào phần đã tô để bỏ.</span></div>
           )}
           {result && currentResult && (
             <div className="hint-bar">
               <Icon as={Highlighter} />
               <span>
                 Câu {active + 1}: <span className="mark-evidence">tô vàng</span> là căn cứ đúng,{" "}
-                <span className="mark-pick">gạch xanh</span> là câu em đã tô.
+                <span className="mark-pick">gạch xanh</span> là phần em đã tô.
               </span>
             </div>
           )}
           <PassageView
             sentences={p.sentences}
             isPoem={p.genre === "tho"}
-            picked={current ? draftOf(current.id).evidence : []}
+            highlights={current ? draftOf(current.id).highlights : []}
             expected={currentResult?.expected_evidence ?? []}
-            onToggle={result ? undefined : toggle}
+            onHighlightsChange={result ? undefined : setHighlights}
           />
         </article>
 

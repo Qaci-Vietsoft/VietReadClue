@@ -1,10 +1,14 @@
 import type { GradedAnswer, Question } from "../api";
+import type { Span } from "../highlight";
 import { SkillChip } from "./common";
 
 export interface Draft {
   choice?: number;
   text?: string;
+  /// Số câu căn cứ đã tô (với tô theo cụm: các câu có cụm tô).
   evidence: number[];
+  /// Cụm đã tô (màn luyện tập). Không có thì tô cả câu như cũ.
+  highlights?: Span[];
 }
 
 interface Props {
@@ -69,7 +73,11 @@ export function QuestionCard({ index, question: q, draft, active, result, onActi
 
       <div className="evidence-line">
         {active && !done ? (
-          <span>Bấm vào câu trong văn bản để tô <b>câu căn cứ</b> cho câu trả lời này.</span>
+          draft.highlights ? (
+            <span>Chọn cụm từ trong văn bản rồi bấm <b>Tô căn cứ</b>, hoặc bấm vào câu để tô cả câu.</span>
+          ) : (
+            <span>Bấm vào câu trong văn bản để tô <b>câu căn cứ</b> cho câu trả lời này.</span>
+          )
         ) : (
           <span>Câu căn cứ đã tô: {draft.evidence.length ? draft.evidence.map((i) => i + 1).join(", ") : "chưa có"}</span>
         )}

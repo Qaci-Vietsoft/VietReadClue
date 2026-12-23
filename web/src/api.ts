@@ -34,11 +34,22 @@ export interface Passage extends Omit<PassageSummary, "question_count"> {
   questions: Question[];
 }
 
+/// Cụm tô căn cứ: số câu, vị trí code point `[start, end)` trong câu và trích dẫn.
+export interface HighlightIn {
+  i: number;
+  start: number;
+  end: number;
+  quote: string;
+}
+
 export interface AnswerIn {
   question_id: string;
   choice?: number;
   text?: string;
-  evidence: number[];
+  /// Cách cũ: số câu tô cả câu.
+  evidence?: number[];
+  /// Tô theo cụm từ. Máy chủ quy về câu, gộp với `evidence`.
+  highlights?: HighlightIn[];
 }
 
 export interface GradedAnswer {
@@ -49,6 +60,10 @@ export interface GradedAnswer {
   correct: boolean;
   feedback: string[];
   evidence_ok: boolean | null;
+  /// Câu căn cứ máy chủ đã hiểu (gộp số câu cũ và câu quy từ cụm tô).
+  evidence: number[];
+  /// Cụm tô máy chủ đã nhận (cụm có trích dẫn không có trong bài bị bỏ).
+  highlights: HighlightIn[];
   expected_evidence: number[];
   explanation: string | null;
   correct_index: number | null;

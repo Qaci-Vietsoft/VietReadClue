@@ -119,6 +119,117 @@ pub fn reanchor(sentences: &[Sentence], anchor: &Anchor) -> Option<usize> {
     anchor_quote(sentences, &anchor.quote).map(|a| a.i)
 }
 
+/// Một cụm học sinh tô: số câu, vị trí ký tự `[start, end)` trong câu đó và trích dẫn.
+///
+/// `start`/`end` đếm theo ký tự Unicode (code point) của `sentences[i].text` (NFC, đúng như
+/// API trả). Vị trí chỉ là gợi ý; máy chủ luôn kiểm lại bằng trích dẫn (xem [`resolve_span`]).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SpanAnchor {
+    pub i: usize,
+    pub start: usize,
+    pub end: usize,
+    pub quote: String,
+}
+
+/// Quy một cụm tô về (các) câu chứa nó. Trả về các cụm đã chuẩn hoá: mỗi cụm nằm trọn trong
+/// một câu, có vị trí đúng và trích dẫn lấy lại từ văn bản (có dấu). Danh sách rỗng nghĩa là
+/// trích dẫn không có trong bài: cụm bị bỏ qua, không tính là căn cứ.
+///
+/// Thứ tự thử:
+/// 1. `i` hợp lệ và đoạn `[start, end)` của câu `i` khớp trích dẫn (đã bỏ dấu, chữ thường,
+///    bỏ dấu câu) thì giữ nguyên.
+/// 2. Không thì tìm trích dẫn trong cả bài (cũng so sánh đã bỏ dấu), chọn chỗ xuất hiện có
+///    câu đầu gần `i` nhất. Trích dẫn vắt qua nhiều câu được tách theo ranh giới câu.
+pub fn resolve_span(sentences: &[Sentence], span: &SpanAnchor) -> Vec<SpanAnchor> {
+    let needle: Vec<char> = squash(&span.quote).chars().collect();
+    if needle.is_empty() {
+        return Vec::new();
+    }
+    if let Some(s) = sentences.get(span.i) {
+        let chars: Vec<char> = s.text.chars().collect();
+        if span.start < span.end && span.end <= chars.len() {
+            let piece: String = chars[span.start..span.end].iter().collect();
+            if squash(&piece).chars().eq(needle.iter().copied()) {
+                return vec![SpanAnchor { i: span.i, start: span.start, end: span.end, quote: piece }];
+            }
+        }
+    }
+
+    let index = FoldIndex::new(sentences);
+    let best = index
+        .find_all(&needle)
+        .into_iter()
+        .map(|range| index.split_by_sentence(sentences, range))
+        .filter(|parts| !parts.is_empty())
+        .min_by_key(|parts| parts[0].i.abs_diff(span.i));
+    best.unwrap_or_default()
+}
+
+/// Dạng đối chiếu của cả bài (như [`squash`], các câu nối bằng một khoảng trắng), kèm vị trí
+/// gốc của từng ký tự: `(câu, ký tự bắt đầu, ký tự kết thúc)` trong câu; khoảng trắng nối là
+/// `None`. Nhờ đó một chỗ khớp trên dạng đối chiếu quy ngược được về vị trí trong từng câu.
+struct FoldIndex {
+    text: Vec<char>,
+    origin: Vec<Option<(usize, usize, usize)>>,
+}
+
+impl FoldIndex {
+    fn new(sentences: &[Sentence]) -> Self {
+        let mut text = Vec::new();
+        let mut origin: Vec<Option<(usize, usize, usize)>> = Vec::new();
+        for (si, s) in sentences.iter().enumerate() {
+            let mut gap = true;
+            for (ci, c) in s.text.chars().enumerate() {
+                let folded = vn_text::fold_diacritics(c.encode_utf8(&mut [0; 4]));
+                match folded.chars().next() {
+                    // Dấu kết hợp đứng riêng (văn bản chưa dựng NFC): thuộc về chữ đứng trước.
+                    None => {
+                        if let Some(Some(last)) = origin.last_mut().filter(|_| !gap) {
+                            last.2 = ci + 1;
+                        }
+                    }
+                    Some(f) if f.is_alphanumeric() => {
+                        if gap && !text.is_empty() {
+                            text.push(' ');
+                            origin.push(None);
+                        }
+                        gap = false;
+                        text.push(f);
+                        origin.push(Some((si, ci, ci + 1)));
+                    }
+                    Some(_) => gap = true,
+                }
+            }
+        }
+        Self { text, origin }
+    }
+
+    /// Mọi chỗ xuất hiện của `needle` (khoảng chỉ số trong `text`).
+    fn find_all(&self, needle: &[char]) -> Vec<std::ops::Range<usize>> {
+        if needle.len() > self.text.len() {
+            return Vec::new();
+        }
+        (0..=self.text.len() - needle.len())
+            .filter(|&k| self.text[k..k + needle.len()] == *needle)
+            .map(|k| k..k + needle.len())
+            .collect()
+    }
+
+    fn split_by_sentence(&self, sentences: &[Sentence], range: std::ops::Range<usize>) -> Vec<SpanAnchor> {
+        let mut parts: Vec<SpanAnchor> = Vec::new();
+        for &(si, start, end) in self.origin[range].iter().flatten() {
+            match parts.last_mut() {
+                Some(last) if last.i == si => last.end = end,
+                _ => parts.push(SpanAnchor { i: si, start, end, quote: String::new() }),
+            }
+        }
+        for part in &mut parts {
+            part.quote = sentences[part.i].text.chars().skip(part.start).take(part.end - part.start).collect();
+        }
+        parts
+    }
+}
+
 fn squash(text: &str) -> String {
     syllables(text).join(" ")
 }
@@ -211,6 +322,64 @@ mod tests {
         let anchor = Anchor { i: 0, quote: "ao thu lanh leo".into() };
         assert_eq!(reanchor(&s, &anchor), Some(1));
         assert!(anchor_quote(&s, "không có").is_none());
+    }
+
+    fn span(i: usize, start: usize, end: usize, quote: &str) -> SpanAnchor {
+        SpanAnchor { i, start, end, quote: quote.into() }
+    }
+
+    const BANH_TROI: &str = "Thân em vừa trắng lại vừa tròn,\nBảy nổi ba chìm với nước non.\nRắn nát mặc dầu tay kẻ nặn,\nMà em vẫn giữ tấm lòng son.";
+
+    #[test]
+    fn cum_khong_dau_quy_ve_cau_chua_no() {
+        let s = split_sentences("Áo thu lạnh lẽo.", false);
+        let got = resolve_span(&s, &span(0, 0, 0, "ao thu lanh leo"));
+        assert_eq!(got, [span(0, 0, 15, "Áo thu lạnh lẽo")]);
+    }
+
+    #[test]
+    fn vi_tri_dung_thi_giu_nguyen() {
+        let s = split_sentences(BANH_TROI, true);
+        // "tấm lòng son" ở ký tự 14..26 của "Mà em vẫn giữ tấm lòng son."
+        let got = resolve_span(&s, &span(3, 14, 26, "tấm lòng son"));
+        assert_eq!(got, [span(3, 14, 26, "tấm lòng son")]);
+    }
+
+    #[test]
+    fn vi_tri_lech_thi_tin_trich_dan() {
+        let s = split_sentences(BANH_TROI, true);
+        // Ghi câu 2 (chỉ số 2) nhưng trích dẫn nằm ở câu chỉ số 3.
+        let got = resolve_span(&s, &span(2, 0, 5, "tam long son"));
+        assert_eq!(got, [span(3, 14, 26, "tấm lòng son")]);
+    }
+
+    #[test]
+    fn cum_vat_hai_cau_tach_theo_ranh_gioi_cau() {
+        let s = split_sentences(BANH_TROI, true);
+        let got = resolve_span(&s, &span(1, 21, 21, "nước non. Rắn nát"));
+        assert_eq!(got, [span(1, 20, 28, "nước non"), span(2, 0, 7, "Rắn nát")]);
+    }
+
+    #[test]
+    fn trich_dan_khong_co_trong_bai_thi_bo() {
+        let s = split_sentences(BANH_TROI, true);
+        assert!(resolve_span(&s, &span(3, 0, 5, "lòng vàng")).is_empty());
+        assert!(resolve_span(&s, &span(3, 0, 5, " ,. ")).is_empty());
+    }
+
+    #[test]
+    fn chon_cho_xuat_hien_gan_vi_tri_nhat() {
+        let s = split_sentences("Em đi học. Mẹ đi chợ. Em đi chơi.", false);
+        assert_eq!(resolve_span(&s, &span(2, 0, 0, "em di"))[0].i, 2);
+        assert_eq!(resolve_span(&s, &span(0, 0, 0, "em di"))[0].i, 0);
+    }
+
+    #[test]
+    fn cau_nfd_van_khop_va_giu_dau_ket_hop() {
+        // Câu chưa dựng NFC: "lòng" viết thành "lo" + dấu huyền rời + "ng".
+        let s = vec![Sentence { text: "tấm lo\u{300}ng son".into(), para: 0 }];
+        let got = resolve_span(&s, &span(0, 0, 0, "long"));
+        assert_eq!(got, [span(0, 4, 9, "lo\u{300}ng")]);
     }
 
     #[test]

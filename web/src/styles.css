@@ -316,6 +316,14 @@ textarea:disabled { background: var(--vn-hover); color: var(--vn-body); }
 .sentence.expected { background: var(--rc-evidence); color: var(--rc-evidence-fg); }
 .sentence.expected.picked { box-shadow: inset 0 -3px 0 var(--rc-pick); }
 .text.poem .sentence { display: block; width: fit-content; }
+/* Tô theo cụm từ: cụm em tô cùng kiểu với câu em tô (nền xanh nhạt + gạch xanh). */
+.text.phrase { position: relative; -webkit-user-select: text; user-select: text; }
+.text mark.hl { background: var(--rc-pick-soft); color: inherit; box-shadow: inset 0 -2px 0 var(--rc-pick); border-radius: 3px; }
+.sentence.expected mark.hl { background: transparent; box-shadow: inset 0 -3px 0 var(--rc-pick); }
+.phrase mark.hl { cursor: pointer; }
+.passage-tool { position: absolute; z-index: 20; transform: translateX(-50%); font-style: normal; }
+.passage-tool .btn { box-shadow: var(--vn-shadow); white-space: nowrap; }
+.text.phrase > .notice { margin-top: 0.5rem; }
 .hint-bar { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.875rem; color: var(--vn-body); background: var(--vn-hover); border-radius: var(--vn-radius-sm); padding: 0.55rem 0.8rem; margin-bottom: 0.8rem; }
 .hint-bar svg { flex: none; margin-top: 0.2rem; color: var(--vn-muted); }
 /* Mẫu màu trong chú thích (vàng = căn cứ đúng, gạch xanh = câu em tô). */

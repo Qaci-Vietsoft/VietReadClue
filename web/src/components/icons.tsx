@@ -10,6 +10,7 @@ export {
   BookOpen,
   ChartColumn,
   ClipboardCheck,
+  Eraser,
   GraduationCap,
   Highlighter,
   LogOut,
