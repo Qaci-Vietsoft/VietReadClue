@@ -36,6 +36,6 @@ Học sinh nộp câu trả lời ngắn thì biết mình đã nêu ý nào, c�
 |---|---|---|---|---|---|
 | T23-1 | Draft | Chấm từng ý bằng máy chấm giả | FR-011 | 2, 5 | — |
 | T23-3 | Draft | Màn kết quả theo ý, giải thích đáp án sai | FR-014, FR-015 | 1, 6 | — (dùng dữ liệu giả theo mẫu cham_y) |
-| T23-2 | MVP | Gemini thật, lọc lộ ý, trần lượt gọi (**xong**, nhánh `feat/t23-2-gemini-that`) | FR-010, FR-012, FR-013 | 3, 4, 7 | T23-1 |
+| T23-2 | MVP | Gemini thật, lọc lộ ý, trần lượt gọi (**xong**, PR #21) | FR-010, FR-012, FR-013 | 3, 4, 7 | T23-1 |
 
 Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.
