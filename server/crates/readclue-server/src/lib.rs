@@ -10,6 +10,7 @@ pub mod eval;
 pub mod coverage;
 pub mod drafting;
 pub mod export;
+pub mod exam;
 pub mod grading;
 pub mod text;
 

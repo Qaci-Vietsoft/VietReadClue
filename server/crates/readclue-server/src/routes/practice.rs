@@ -9,13 +9,13 @@ pub(super) struct PassageFilter {
 }
 
 pub(super) async fn list_passages(State(state): State<AppState>, Query(f): Query<PassageFilter>) -> ApiResult<Vec<PassageSummary>> {
-    let rows: Vec<(Uuid, String, String, Option<String>, String, i16, i16, String, i64)> = sqlx::query_as(
+    let rows: Vec<(Uuid, String, String, Option<String>, String, i16, i16, String, i64)> = sqlx::query_as(&format!(
         "SELECT p.id, p.slug, p.title, p.author, p.genre, p.grade, p.level, p.license,
-                count(q.id) FILTER (WHERE q.status = 'approved')
+                count(q.id) FILTER (WHERE q.status = 'approved' AND q.exam_id IS NULL)
          FROM passages p LEFT JOIN questions q ON q.passage_id = p.id
-         WHERE ($1::text IS NULL OR p.genre = $1) AND ($2::smallint IS NULL OR p.grade = $2)
+         WHERE ($1::text IS NULL OR p.genre = $1) AND ($2::smallint IS NULL OR p.grade = $2) AND {NOT_EXAM_PASSAGE}
          GROUP BY p.id ORDER BY p.level, p.grade, p.title",
-    )
+    ))
     .bind(&f.genre)
     .bind(f.grade)
     .fetch_all(&state.pool)
@@ -31,7 +31,7 @@ pub(super) async fn list_passages(State(state): State<AppState>, Query(f): Query
 }
 
 pub(super) async fn get_passage(State(state): State<AppState>, Path(id): Path<Uuid>) -> ApiResult<Value> {
-    let p = load_passage(&state, id).await?;
+    let p = load_practice_passage(&state, id).await?;
     let questions = approved_questions(&state, id).await?;
     let mut out = passage_json(&p);
     out["questions"] = questions.iter().map(QuestionRow::public).collect();
@@ -205,7 +205,7 @@ pub(super) async fn model_grade(state: &AppState, p: &PassageRow, q: &QuestionRo
 
 /// Đề xếp mức: mỗi văn bản một câu trắc nghiệm nhận biết/thông hiểu, xếp theo độ khó.
 pub(super) async fn placement_items(State(state): State<AppState>) -> ApiResult<Vec<Value>> {
-    let passages = sqlx::query_as::<_, PassageRow>(&format!("SELECT {PASSAGE_COLS} FROM passages ORDER BY level, grade"))
+    let passages = sqlx::query_as::<_, PassageRow>(&format!("SELECT {PASSAGE_COLS} FROM passages p WHERE {NOT_EXAM_PASSAGE} ORDER BY level, grade"))
         .fetch_all(&state.pool)
         .await?;
     let mut items = Vec::new();
@@ -226,7 +226,7 @@ pub(super) struct ChoiceIn {
 }
 
 pub(super) async fn check_choice(State(state): State<AppState>, Path(id): Path<Uuid>, Json(c): Json<ChoiceIn>) -> ApiResult<Value> {
-    let answer: Option<Option<i32>> = sqlx::query_scalar("SELECT answer_index FROM questions WHERE id = $1 AND status = 'approved' AND kind = 'mcq'")
+    let answer: Option<Option<i32>> = sqlx::query_scalar("SELECT answer_index FROM questions WHERE id = $1 AND status = 'approved' AND kind = 'mcq' AND exam_id IS NULL")
         .bind(id)
         .fetch_optional(&state.pool)
         .await?;

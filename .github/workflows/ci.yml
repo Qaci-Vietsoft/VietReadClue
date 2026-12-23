@@ -31,6 +31,7 @@ jobs:
           workspaces: server
       - run: cargo test --workspace
       - run: cargo run --bin seed -- ../content/seed --check
+      - run: cargo run --bin seed -- ../content/exams --check
       # Kiểm bộ đo chấm (T24): không gọi mô hình, không cần mạng hay cơ sở dữ liệu.
       # Bộ mẫu giả lập trong tests luôn được kiểm; bộ đo thật chỉ kiểm khi giáo viên đã gán nhãn.
       - name: eval-grading --kiem

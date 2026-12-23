@@ -42,6 +42,8 @@ pub struct SeedPassage {
     #[serde(default, skip_serializing_if = "is_false")]
     pub in_textbook: bool,
     pub body: String,
+    /// Văn bản trong tệp đề thi thử (`content/exams`) không kèm câu luyện: câu nằm ở khoá `cau` của đề.
+    #[serde(default)]
     pub questions: Vec<SeedQuestion>,
 }
 
@@ -179,30 +181,8 @@ pub fn check(p: &SeedPassage) -> Result<Vec<Vec<Anchor>>> {
 ///   phải duyệt lại trước khi dùng với học sinh). Câu `ai` không bao giờ được duyệt sẵn.
 pub async fn upsert(pool: &PgPool, p: &SeedPassage, approve: bool) -> Result<Uuid> {
     let anchors = check(p)?;
-    let f = features(&p.body, p.genre == "tho");
     let mut tx = pool.begin().await?;
-    let id: Uuid = sqlx::query_scalar(
-        "INSERT INTO passages (slug, title, author, source, license, license_note, genre, grade, level, body, features)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
-         ON CONFLICT (slug) DO UPDATE SET title=EXCLUDED.title, author=EXCLUDED.author, source=EXCLUDED.source,
-           license=EXCLUDED.license, license_note=EXCLUDED.license_note, genre=EXCLUDED.genre, grade=EXCLUDED.grade,
-           level=EXCLUDED.level, body=EXCLUDED.body, features=EXCLUDED.features
-         RETURNING id",
-    )
-    .bind(&p.slug)
-    .bind(&p.title)
-    .bind(&p.author)
-    .bind(&p.source)
-    .bind(&p.license)
-    .bind(&p.license_note)
-    .bind(&p.genre)
-    .bind(p.grade)
-    .bind(f.level as i16)
-    .bind(&p.body)
-    .bind(serde_json::to_value(&f)?)
-    .fetch_one(&mut *tx)
-    .await
-    .with_context(|| format!("ghi văn bản {}", p.slug))?;
+    let id = write_passage(&mut tx, p).await?;
 
     let file_ids: Vec<Uuid> = p.questions.iter().filter_map(|q| q.id).collect();
     let foreign: Option<Uuid> = sqlx::query_scalar("SELECT id FROM questions WHERE id = ANY($1) AND passage_id <> $2 LIMIT 1")
@@ -258,6 +238,35 @@ pub async fn upsert(pool: &PgPool, p: &SeedPassage, approve: bool) -> Result<Uui
         .with_context(|| format!("ghi câu hỏi {} của {}", n + 1, p.slug))?;
     }
     tx.commit().await?;
+    Ok(id)
+}
+
+/// Ghi (hoặc cập nhật theo `slug`) dòng văn bản, tính lại độ khó; không đụng tới câu hỏi.
+/// Dùng chung cho văn bản luyện tập và văn bản của đề thi thử (`exam::upsert_exam`).
+pub(crate) async fn write_passage(conn: &mut sqlx::PgConnection, p: &SeedPassage) -> Result<Uuid> {
+    let f = features(&p.body, p.genre == "tho");
+    let id: Uuid = sqlx::query_scalar(
+        "INSERT INTO passages (slug, title, author, source, license, license_note, genre, grade, level, body, features)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+         ON CONFLICT (slug) DO UPDATE SET title=EXCLUDED.title, author=EXCLUDED.author, source=EXCLUDED.source,
+           license=EXCLUDED.license, license_note=EXCLUDED.license_note, genre=EXCLUDED.genre, grade=EXCLUDED.grade,
+           level=EXCLUDED.level, body=EXCLUDED.body, features=EXCLUDED.features
+         RETURNING id",
+    )
+    .bind(&p.slug)
+    .bind(&p.title)
+    .bind(&p.author)
+    .bind(&p.source)
+    .bind(&p.license)
+    .bind(&p.license_note)
+    .bind(&p.genre)
+    .bind(p.grade)
+    .bind(f.level as i16)
+    .bind(&p.body)
+    .bind(serde_json::to_value(&f)?)
+    .fetch_one(&mut *conn)
+    .await
+    .with_context(|| format!("ghi văn bản {}", p.slug))?;
     Ok(id)
 }
 

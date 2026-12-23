@@ -164,7 +164,8 @@ pub(super) struct AssignIn {
 
 pub(super) async fn create_assignment(State(state): State<AppState>, headers: HeaderMap, Json(a): Json<AssignIn>) -> ApiResult<Value> {
     let class_id = teacher_class_id(&state, &headers).await?;
-    load_passage(&state, a.passage_id).await?;
+    // Văn bản của đề thi thử không giao như bài luyện (giao đề qua lớp là việc riêng của đề).
+    load_practice_passage(&state, a.passage_id).await?;
     let id: Uuid = sqlx::query_scalar(
         "INSERT INTO assignments (class_id, passage_id, due_at) VALUES ($1,$2,$3)
          ON CONFLICT (class_id, passage_id) DO UPDATE SET due_at = EXCLUDED.due_at RETURNING id",
