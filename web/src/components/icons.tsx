@@ -8,7 +8,10 @@ import type { LucideIcon } from "lucide-react";
 export {
   ArrowLeft,
   BookOpen,
+  BookOpenCheck,
   ChartColumn,
+  ChevronDown,
+  ChevronUp,
   ClipboardCheck,
   GraduationCap,
   Highlighter,
