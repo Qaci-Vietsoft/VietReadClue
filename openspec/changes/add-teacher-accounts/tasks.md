@@ -17,12 +17,12 @@
 
 ## 4. Lớp theo tài khoản (classroom/classes, platform/access-control)
 
-- [ ] 4.1 Chuyển các đường giáo viên sang `/api/teacher/classes[/:id/...]` theo design D5, mọi đường qua `current_teacher` + `owned_class`; bỏ đường theo `x-teacher-key`; cập nhật CORS ở `main.rs` (thêm `Authorization`, `DELETE`); kiểm: test API hai giáo viên, giáo viên A mở bảng điểm, bài làm, giao bài của lớp giáo viên B đều 404, không phiên thì 401
-- [ ] 4.2 Tạo lớp và danh sách lớp: kiểm bằng test API giáo viên A có 9A, 9B, giáo viên B có 8C, 8D, danh sách của A đúng 2 lớp kèm sĩ số và số bài giao; tạo lớp không phiên trả 401; 50 mã lớp không chứa 0, O, 1, I, L
-- [ ] 4.3 Nhận lớp cũ `POST /api/teacher/claim` bằng câu lệnh nguyên tử (design D6) và giới hạn 10 lần/phút; kiểm: test API lớp tạo bằng khoá (chèn trực tiếp) được nhận đủ học sinh và bài làm, khoá dùng lại trả 400 cùng lời báo như khoá sai, header `x-teacher-key` không còn mở được bảng điểm
-- [ ] 4.4 Đổi mã lớp và tra mã: `POST /api/teacher/classes/:id/rotate-code`, `GET /api/classes/lookup?code=` chỉ trả `{name}`, giới hạn 30 lần/phút mỗi IP cho `lookup` và `join`; kiểm: test API sau khi đổi mã thì `lookup` và `join` bằng mã cũ trả 404, học sinh cũ vẫn gọi `/api/me` được
-- [ ] 4.5 Xoá học sinh `DELETE /api/teacher/classes/:id/members/:mid` trả số bài đã xoá; kiểm: test API học sinh có 3 bài, sau khi xoá `submissions` và `submission_answers` của em bằng 0, `/api/me` bằng thẻ cũ trả 401, xoá học sinh lớp khác trả 404 và không xoá gì
-- [ ] 4.6 Thêm test API học sinh vào lớp và làm bài giao không cần phiên giáo viên hay đăng nhập nào; kiểm: `cargo test -p readclue-server` xanh
+- [x] 4.1 Chuyển các đường giáo viên sang `/api/teacher/classes[/:id/...]` theo design D5, mọi đường qua `current_teacher` + `owned_class`; bỏ đường theo `x-teacher-key`; cập nhật CORS ở `main.rs` (thêm `Authorization`, `DELETE`); kiểm: test API hai giáo viên, giáo viên A mở bảng điểm, bài làm, giao bài của lớp giáo viên B đều 404, không phiên thì 401
+- [x] 4.2 Tạo lớp và danh sách lớp: kiểm bằng test API giáo viên A có 9A, 9B, giáo viên B có 8C, 8D, danh sách của A đúng 2 lớp kèm sĩ số và số bài giao; tạo lớp không phiên trả 401; 50 mã lớp không chứa 0, O, 1, I, L
+- [x] 4.3 Nhận lớp cũ `POST /api/teacher/claim` bằng câu lệnh nguyên tử (design D6) và giới hạn 10 lần/phút; kiểm: test API lớp tạo bằng khoá (chèn trực tiếp) được nhận đủ học sinh và bài làm, khoá dùng lại trả 400 cùng lời báo như khoá sai, header `x-teacher-key` không còn mở được bảng điểm
+- [x] 4.4 Đổi mã lớp và tra mã: `POST /api/teacher/classes/:id/rotate-code`, `GET /api/classes/lookup?code=` chỉ trả `{name}`, giới hạn 30 lần/phút mỗi IP cho `lookup` và `join`; kiểm: test API sau khi đổi mã thì `lookup` và `join` bằng mã cũ trả 404, học sinh cũ vẫn gọi `/api/me` được
+- [x] 4.5 Xoá học sinh `DELETE /api/teacher/classes/:id/members/:mid` trả số bài đã xoá; kiểm: test API học sinh có 3 bài, sau khi xoá `submissions` và `submission_answers` của em bằng 0, `/api/me` bằng thẻ cũ trả 401, xoá học sinh lớp khác trả 404 và không xoá gì
+- [x] 4.6 Thêm test API học sinh vào lớp và làm bài giao không cần phiên giáo viên hay đăng nhập nào; kiểm: `cargo test -p readclue-server` xanh
 
 ## 5. Giao diện web
 
@@ -30,7 +30,7 @@
 - [ ] 5.2 Viết lại `web/src/pages/Teacher.tsx`: màn đăng nhập Google (nhận diện trình duyệt nhúng Zalo/Facebook và hướng dẫn mở bằng Chrome/Safari), danh sách lớp, tạo lớp, "Nhận lớp bằng khoá cũ", mở lớp; `api.ts` gửi `Authorization: Bearer`, 401 thì về màn đăng nhập; kiểm: thủ công ở 1280px và 390px, ảnh chụp trong PR
 - [ ] 5.3 Thêm khối link + QR (gói npm `qrcode`, sinh tại chỗ) và nút "Đổi mã lớp" trong trang lớp; kiểm: quét QR bằng điện thoại mở đúng `/vao-lop/<MÃ>`, tab Mạng của trình duyệt không có yêu cầu nào tới dịch vụ QR ngoài
 - [ ] 5.4 Thêm route `/vao-lop/:code` (hiện tên lớp, mã điền sẵn, chỉ hỏi biệt danh + phụ huynh đồng ý) và xử lý 401 ở `ClassPage.tsx` (xoá thẻ lớp, báo "Em không còn trong lớp này", giữ tiến độ tự luyện); kiểm: test vitest cho xử lý 401 không đụng `progress.ts`, thủ công mở link cũ sau khi đổi mã thấy báo hết hiệu lực
-- [ ] 5.5 Thêm nút xoá học sinh ở tab "Học sinh" với hộp xác nhận nêu biệt danh và số bài làm sẽ mất; kiểm: thủ công xoá một học sinh mẫu, bảng điểm cập nhật ngay
+- [x] 5.5 Thêm nút xoá học sinh ở tab "Học sinh" với hộp xác nhận nêu biệt danh và số bài làm sẽ mất; kiểm: thủ công xoá một học sinh mẫu, bảng điểm cập nhật ngay
 
 ## 6. Kiểm tổng
 

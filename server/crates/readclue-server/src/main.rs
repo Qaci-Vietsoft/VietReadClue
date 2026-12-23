@@ -57,13 +57,14 @@ async fn main() -> anyhow::Result<()> {
     // Chỉ cho phép trang web chạy bằng Vite ở máy cá nhân gọi chéo nguồn.
     let cors = CorsLayer::new()
         .allow_origin(HeaderValue::from_static("http://localhost:5173"))
-        .allow_methods([Method::GET, Method::POST, Method::PATCH])
-        .allow_headers([header::CONTENT_TYPE, header::AUTHORIZATION, "x-teacher-key".parse()?, "x-member-token".parse()?, "x-reviewer-key".parse()?]);
+        .allow_methods([Method::GET, Method::POST, Method::PATCH, Method::DELETE])
+        .allow_headers([header::CONTENT_TYPE, header::AUTHORIZATION, "x-member-token".parse()?, "x-reviewer-key".parse()?]);
     app = app.layer(cors);
 
     let addr: SocketAddr = std::env::var("READCLUE_ADDR").unwrap_or_else(|_| "127.0.0.1:8090".into()).parse()?;
     tracing::info!(%addr, "ReadClue đang chạy");
     let listener = tokio::net::TcpListener::bind(addr).await?;
-    axum::serve(listener, app).with_graceful_shutdown(async { let _ = tokio::signal::ctrl_c().await; }).await?;
+    // Địa chỉ kết nối dùng cho giới hạn tra mã lớp theo IP (`limits::client_ip`).
+    axum::serve(listener, app.into_make_service_with_connect_info::<SocketAddr>()).with_graceful_shutdown(async { let _ = tokio::signal::ctrl_c().await; }).await?;
     Ok(())
 }

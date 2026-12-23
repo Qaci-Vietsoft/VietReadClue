@@ -16,6 +16,7 @@ pub mod export;
 pub mod exam;
 pub mod gate;
 pub mod grading;
+pub mod limits;
 pub mod text;
 
 mod error;
@@ -50,6 +51,8 @@ pub struct AppState {
     pub version: Arc<str>,
     /// Khoá cổng web (`READCLUE_PROXY_SECRET`); `None` thì không kiểm (xem [`gate`]).
     pub proxy_secret: Option<gate::ProxySecret>,
+    /// Giới hạn số lần thử (nhận lớp bằng khoá, tra mã lớp), đếm trong bộ nhớ.
+    pub limits: Arc<limits::Limits>,
 }
 
 impl AppState {
@@ -64,6 +67,7 @@ impl AppState {
             demo: false,
             version: Arc::from(format!("dev-{}", env!("CARGO_PKG_VERSION"))),
             proxy_secret: None,
+            limits: Arc::default(),
         }
     }
 
