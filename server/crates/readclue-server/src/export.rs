@@ -23,9 +23,6 @@ pub struct Exported {
     pub approved: usize,
     pub drafts: usize,
     pub rejected: usize,
-    /// Câu trắc nghiệm có giải thích từng phương án trong tệp cũ nhưng không giữ được vì người
-    /// duyệt đã đổi lựa chọn hoặc đáp án. Kho chưa có cột `choice_explanations` (T23, `0002`).
-    pub explanations_lost: usize,
 }
 
 #[derive(FromRow)]
@@ -43,6 +40,7 @@ struct Row {
     origin: String,
     reviewed_by: Option<String>,
     reviewed_at: Option<DateTime<Utc>>,
+    choice_explanations: Option<Value>,
 }
 
 /// Dựng lại tệp của một văn bản từ các câu đã duyệt trong kho. `None` khi kho chưa có văn bản
@@ -56,7 +54,7 @@ pub async fn export_approved(pool: &PgPool, file: &SeedPassage) -> Result<Option
         return Ok(None);
     };
     let rows = sqlx::query_as::<_, Row>(
-        "SELECT id, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin, reviewed_by, reviewed_at
+        "SELECT id, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin, reviewed_by, reviewed_at, choice_explanations
          FROM questions WHERE passage_id = $1 AND origin <> 'teacher' ORDER BY origin = 'ai', position, created_at",
     )
     .bind(passage_id)
@@ -65,7 +63,7 @@ pub async fn export_approved(pool: &PgPool, file: &SeedPassage) -> Result<Option
 
     // Câu mẫu trước, câu AI sau (mỗi nhóm theo thứ tự trong kho): tệp nháp nạp chồng lên văn bản
     // có sẵn câu mẫu dùng trùng số thứ tự 0–4, ghi theo nhóm để nạp lại có thứ tự liền mạch.
-    let mut out = Exported { passage: file.clone(), approved: 0, drafts: 0, rejected: 0, explanations_lost: 0 };
+    let mut out = Exported { passage: file.clone(), approved: 0, drafts: 0, rejected: 0 };
     out.passage.questions.clear();
     for r in rows {
         match r.status.as_str() {
@@ -80,13 +78,7 @@ pub async fn export_approved(pool: &PgPool, file: &SeedPassage) -> Result<Option
             }
         }
         let choices: Option<Vec<String>> = r.choices.map(serde_json::from_value).transpose().context("đọc lựa chọn")?;
-        // Kho chưa có cột giải thích phương án (T23, migration 0002): giữ bản trong tệp cũ khi
-        // lựa chọn không đổi.
-        let old = file.questions.iter().find(|q| q.id == Some(r.id));
-        let choice_explanations = old.filter(|q| q.choices == choices && q.answer_index == r.answer_index).and_then(|q| q.choice_explanations.clone());
-        if choice_explanations.is_none() && old.is_some_and(|q| q.choice_explanations.is_some()) {
-            out.explanations_lost += 1;
-        }
+        let choice_explanations = r.choice_explanations.map(serde_json::from_value).transpose().context("đọc giải thích phương án")?;
         let anchors: Vec<Anchor> = serde_json::from_value(r.evidence).context("đọc căn cứ")?;
         let review = match (r.reviewed_by, r.reviewed_at) {
             (Some(by), Some(at)) if by != DEMO_REVIEWER => Some(SeedReview { by, at }),

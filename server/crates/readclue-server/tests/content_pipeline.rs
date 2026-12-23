@@ -4,6 +4,9 @@
 //! Cần `READCLUE_TEST_DATABASE_URL` như `tests/api.rs`; không đặt thì bỏ qua. Mỗi test tạo cơ sở
 //! dữ liệu tạm riêng.
 
+mod support;
+
+use std::borrow::Cow;
 use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
@@ -193,9 +196,9 @@ async fn tc_033_2_xuat_roi_nap_vao_may_moi() {
         assert_eq!(q.origin(), "ai");
         assert!(!q.evidence.is_empty());
     }
-    // Kho chưa có cột giải thích phương án: giữ bản trong tệp khi lựa chọn không đổi.
+    // Giải thích phương án được nạp vào cột `choice_explanations` rồi xuất lại nguyên vẹn.
     assert_eq!(exported.questions[0].choice_explanations, draft.questions[0].choice_explanations);
-    assert_eq!(e.explanations_lost, 0);
+    assert!(exported.questions[0].choice_explanations.is_some());
     // Siêu dữ liệu văn bản giữ nguyên.
     assert_eq!((exported.slug.as_str(), exported.title.as_str(), exported.body.as_str()), (draft.slug.as_str(), draft.title.as_str(), draft.body.as_str()));
 
@@ -242,5 +245,45 @@ async fn xuat_khong_ghi_duyet_san_demo_va_bo_qua_van_ban_chua_co() {
     let mut missing = file.clone();
     missing.slug = "chua-co-trong-kho".into();
     assert!(export_approved(&db.pool, &missing).await.unwrap().is_none());
+    db.drop().await;
+}
+
+/// Migration 0002 (T23) giữ số hiệu nhỏ hơn 0003/0005 đã chạy ở bản triển khai: nó vẫn chạy được
+/// trên kho đã có 0003/0005 và dữ liệu cũ, chỉ thêm cột cho phép NULL và bảng `llm_usage`.
+#[tokio::test]
+async fn migration_0002_chay_sau_0003_0005_tren_kho_cu() {
+    let Some(db) = support::TestDb::empty().await else { return };
+    let mut old = support::migrator();
+    old.migrations = Cow::Owned(old.migrations.iter().filter(|m| m.version != 2).cloned().collect());
+    old.run(&db.pool).await.unwrap();
+    let p: SeedPassage = serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../content/seed/thu-dieu.json")).unwrap()).unwrap();
+    let cols: i64 = sqlx::query_scalar("SELECT count(*) FROM information_schema.columns WHERE table_name = 'questions' AND column_name = 'choice_explanations'")
+        .fetch_one(&db.pool)
+        .await
+        .unwrap();
+    assert_eq!(cols, 0);
+    sqlx::query("INSERT INTO passages (slug, title, license, genre, grade, level, body) VALUES ('cu', 'Cũ', 'original', 'tho', 6, 1, 'Một câu.')")
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    let before: i64 = sqlx::query_scalar("SELECT count(*) FROM passages").fetch_one(&db.pool).await.unwrap();
+
+    support::migrator().run(&db.pool).await.unwrap();
+
+    for (table, column) in [("questions", "choice_explanations"), ("submission_answers", "items"), ("llm_usage", "calls")] {
+        let n: i64 = sqlx::query_scalar("SELECT count(*) FROM information_schema.columns WHERE table_name = $1 AND column_name = $2")
+            .bind(table)
+            .bind(column)
+            .fetch_one(&db.pool)
+            .await
+            .unwrap();
+        assert_eq!(n, 1, "thiếu cột {table}.{column}");
+    }
+    assert_eq!(sqlx::query_scalar::<_, i64>("SELECT count(*) FROM passages").fetch_one(&db.pool).await.unwrap(), before);
+    upsert(&db.pool, &p, true).await.unwrap();
+    let banh: SeedPassage = serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../content/seed/banh-troi-nuoc.json")).unwrap()).unwrap();
+    upsert(&db.pool, &banh, true).await.unwrap();
+    let with_ex: i64 = sqlx::query_scalar("SELECT count(*) FROM questions WHERE choice_explanations IS NOT NULL").fetch_one(&db.pool).await.unwrap();
+    assert_eq!(with_ex, 3, "ba câu trắc nghiệm Bánh trôi nước có giải thích phương án");
     db.drop().await;
 }

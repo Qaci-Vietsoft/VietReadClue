@@ -787,6 +787,130 @@ async fn duyet_cau_hoi_kiem_hop_le() {
     db.drop().await;
 }
 
+// ---------- Giải thích phương án sai (FR-014) và kết quả theo ý (FR-015) ----------
+
+/// Câu 1 "Bánh trôi nước": đáp án D "Thất ngôn tứ tuyệt", có giải thích cho A, B, C.
+async fn cau_the_tho(app: &App) -> (String, Value) {
+    let id = passage_id(app, "banh-troi-nuoc").await;
+    let (_, p) = app.call("GET", &format!("/api/passages/{id}"), None, &[]).await;
+    let q = p["questions"].as_array().unwrap().iter().find(|q| q["prompt"].as_str().unwrap().contains("thể thơ")).unwrap().clone();
+    (id, q)
+}
+
+async fn chon(app: &App, id: &str, q: &Value, choice: i64) -> Value {
+    let (status, r) = app
+        .call("POST", &format!("/api/passages/{id}/grade"), Some(json!({"answers": [{"question_id": q["id"], "choice": choice}]})), &[])
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    r["results"][0].clone()
+}
+
+#[tokio::test]
+async fn tc_014_1_chon_sai_c_nhan_dung_giai_thich_cua_c() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let (id, q) = cau_the_tho(&app).await;
+
+    // Trước khi nộp, học sinh không nhận giải thích phương án nào.
+    let (_, p) = app.call("GET", &format!("/api/passages/{id}"), None, &[]).await;
+    assert!(!p.to_string().contains("choice_explanations"), "lộ giải thích phương án trước khi nộp");
+    assert!(!p.to_string().contains("Lục bát có câu sáu chữ"));
+    let (_, items) = app.call("GET", "/api/placement/items", None, &[]).await;
+    assert!(!items.to_string().contains("choice_explanations"));
+
+    let res = chon(&app, &id, &q, 2).await;
+    assert_eq!(res["correct"], false);
+    let ex = res["choice_explanation"].as_str().expect("chọn C sai thì có giải thích của C");
+    assert!(ex.starts_with("Lục bát"), "{ex}");
+    let text = res.to_string();
+    assert!(!text.contains("Thất ngôn bát cú có tám câu") && !text.contains("Thơ tự do không"), "không kèm giải thích của A hay B");
+
+    let res = chon(&app, &id, &q, 1).await;
+    assert!(res["choice_explanation"].as_str().unwrap().starts_with("Thơ tự do"));
+
+    // Chọn đúng hoặc bỏ trống: không có giải thích phương án.
+    assert_eq!(chon(&app, &id, &q, 3).await["choice_explanation"], Value::Null);
+    let (_, r) = app.call("POST", &format!("/api/passages/{id}/grade"), Some(json!({"answers": [{"question_id": q["id"]}]})), &[]).await;
+    assert_eq!(r["results"][0]["choice_explanation"], Value::Null);
+
+    // Câu trắc nghiệm không có giải thích phương án: chỉ góp ý chung.
+    let tid = passage_id(&app, "thu-dieu").await;
+    let (_, tp) = app.call("GET", &format!("/api/passages/{tid}"), None, &[]).await;
+    let mcq = tp["questions"].as_array().unwrap().iter().find(|q| q["kind"] == "mcq").unwrap().clone();
+    let res = chon(&app, &tid, &mcq, 0).await;
+    let res = if res["correct"] == true { chon(&app, &tid, &mcq, 1).await } else { res };
+    assert_eq!(res["choice_explanation"], Value::Null);
+    assert!(!res["feedback"].as_array().unwrap().is_empty());
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn giai_thich_lo_dap_an_bi_tu_choi_khi_duyet() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let key = reviewer();
+    let (_, list) = app.call("GET", "/api/review/questions?status=approved", None, &key).await;
+    let q = list.as_array().unwrap().iter().find(|q| q["prompt"] == "Bài thơ được viết theo thể thơ nào?").unwrap().clone();
+    let qid = q["id"].as_str().unwrap();
+    let path = format!("/api/review/questions/{qid}");
+    // Người duyệt thấy giải thích đã nạp, vị trí đáp án (D) là null.
+    assert_eq!(q["choice_explanations"].as_array().unwrap().len(), 4);
+    assert_eq!(q["choice_explanations"][3], Value::Null);
+
+    // Giải thích phương án B chép nguyên văn đáp án đúng (kể cả gõ không dấu): 400 nêu phương án B.
+    for leak in ["Đáp án đúng là Thất ngôn tứ tuyệt.", "phai la that ngon tu tuyet"] {
+        let (status, body) = app.call("PATCH", &path, Some(json!({"choice_explanations": ["a", leak, "c", null]})), &key).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST);
+        assert!(body["error"].as_str().unwrap().contains("phương án B"), "{body}");
+    }
+    // Thiếu giải thích một phương án sai, hoặc sai số phần tử.
+    let (status, body) = app.call("PATCH", &path, Some(json!({"choice_explanations": ["a", "b", null, null]})), &key).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert!(body["error"].as_str().unwrap().contains("thiếu giải thích phương án C"), "{body}");
+    let (status, _) = app.call("PATCH", &path, Some(json!({"choice_explanations": ["a", "b"]})), &key).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+
+    // Đổi đáp án mà không sửa giải thích: giải thích cũ của phương án mới đúng không còn hợp.
+    let (status, body) = app.call("PATCH", &path, Some(json!({"choices": ["Thất ngôn bát cú", "Thơ tự do", "Lục bát", "Bảy chữ"], "answer_index": 2})), &key).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert!(body["error"].as_str().unwrap().contains("Đổi lựa chọn hoặc đáp án"), "{body}");
+
+    // Lưu hợp lệ: chữ ở vị trí đáp án bị bỏ, học sinh chọn A nhận đúng bản mới.
+    let (status, _) = app.call("PATCH", &path, Some(json!({"choice_explanations": [" Bài chỉ có bốn câu. ", "Câu nào cũng bảy chữ.", "Không có câu sáu chữ.", "bỏ qua"]})), &key).await;
+    assert_eq!(status, StatusCode::OK);
+    let stored: Value = sqlx::query_scalar("SELECT choice_explanations FROM questions WHERE id = $1::uuid").bind(qid).fetch_one(&db.pool).await.unwrap();
+    assert_eq!(stored, json!(["Bài chỉ có bốn câu.", "Câu nào cũng bảy chữ.", "Không có câu sáu chữ.", null]));
+    let (id, sq) = cau_the_tho(&app).await;
+    assert_eq!(chon(&app, &id, &sq, 0).await["choice_explanation"], "Bài chỉ có bốn câu.");
+
+    // Gửi null thì xoá giải thích; câu trả lời ngắn không nhận giải thích phương án.
+    let (status, _) = app.call("PATCH", &path, Some(json!({"choice_explanations": null})), &key).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(chon(&app, &id, &sq, 0).await["choice_explanation"], Value::Null);
+    let short = list.as_array().unwrap().iter().find(|q| q["kind"] == "short").unwrap();
+    let (status, _) = app.call("PATCH", &format!("/api/review/questions/{}", short["id"].as_str().unwrap()), Some(json!({"choice_explanations": ["a"]})), &key).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn tc_015_2_ket_qua_theo_y_khong_lo_tu_khoa_hay_noi_dung_y() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let res = nop_cau_4(&app, BAI_B).await; // đã kiểm không có khoá tu_khoa, trong_so, nội dung ý
+    assert_eq!(dat(&res), [true, false]);
+    let items = res["cham_y"]["y"].as_array().unwrap();
+    assert_eq!(items[0]["trich"], "thủy chung", "ý đã nêu kèm đúng chữ học sinh viết");
+    assert!(items[1]["goi_y"].as_str().unwrap().starts_with("Câu thơ thứ ba"), "ý còn thiếu chỉ có gợi ý");
+    // Từ khoá của ý còn thiếu không xuất hiện ở bất kỳ đâu trong kết quả. ("số phận" không xét:
+    // chính gợi ý soạn sẵn của ý 2 có cụm này; sửa gợi ý thì đổi băm rubric mà bộ đo T24 đã gán nhãn.)
+    let text = res.to_string().to_lowercase();
+    for kw in ["hoàn cảnh", "kẻ nặn", "phụ thuộc", "người khác", "không tự quyết"] {
+        assert!(!text.contains(kw), "lộ từ khoá \"{kw}\" của ý còn thiếu");
+    }
+    db.drop().await;
+}
+
 #[tokio::test]
 async fn luyen_tu_do_khong_luu_va_chan_bai_qua_dai() {
     let Some(db) = TestDb::new().await else { return };

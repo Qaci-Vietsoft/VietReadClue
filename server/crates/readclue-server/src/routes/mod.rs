@@ -2,6 +2,9 @@
 //! `practice` (luyện tập ẩn danh, xếp mức), `classroom` (học sinh trong lớp, giáo viên),
 //! `review` (duyệt kho câu hỏi), `exam` (đề thi thử), `attention` (thẻ "ai cần chú ý" đầu bảng điểm).
 
+// Dòng đọc bằng `sqlx::query_as` dạng bộ (tuple) là cách viết quen của các đường API ở đây.
+#![allow(clippy::type_complexity)]
+
 mod attention;
 mod classroom;
 mod exam;
@@ -109,9 +112,11 @@ struct QuestionRow {
     explanation: Option<String>,
     status: String,
     origin: String,
+    /// Giải thích từng phương án (design D9). Không bao giờ có trong [`QuestionRow::public`].
+    choice_explanations: Option<Value>,
 }
 
-const QUESTION_COLS: &str = "id, passage_id, position, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin";
+const QUESTION_COLS: &str = "id, passage_id, position, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin, choice_explanations";
 
 impl QuestionRow {
     fn rubric(&self) -> Vec<RubricPoint> {
@@ -122,7 +127,13 @@ impl QuestionRow {
         let anchors: Vec<Anchor> = serde_json::from_value(self.evidence.clone()).unwrap_or_default();
         anchors.iter().filter_map(|a| crate::text::reanchor(sentences, a)).collect()
     }
-    /// Dạng gửi cho học sinh: không có đáp án, rubric hay căn cứ.
+    /// Giải thích riêng của phương án `choice` khi đó là phương án sai và có giải thích.
+    fn choice_explanation(&self, choice: Option<i32>) -> Option<String> {
+        let choice = choice.filter(|c| *c >= 0 && Some(*c) != self.answer_index)? as usize;
+        let ex: Vec<Option<String>> = serde_json::from_value(self.choice_explanations.clone()?).ok()?;
+        ex.into_iter().nth(choice).flatten().filter(|e| !e.trim().is_empty())
+    }
+    /// Dạng gửi cho học sinh: không có đáp án, rubric, căn cứ hay giải thích phương án.
     fn public(&self) -> Value {
         json!({ "id": self.id, "kind": self.kind, "skill": self.skill, "prompt": self.prompt, "choices": self.choices })
     }

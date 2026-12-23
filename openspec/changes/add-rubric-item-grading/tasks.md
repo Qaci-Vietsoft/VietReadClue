@@ -2,10 +2,10 @@
 
 ## 1. Lược đồ và nội dung
 
-- [ ] 1.1 Viết `server/migrations/0002_rubric_item_grading.sql` theo design D10; kiểm bằng `cargo test --test api` (máy chủ test chạy migration trên Postgres sạch) và `\d questions` có cột `choice_explanations`
-- [ ] 1.2 Thêm `choice_explanations: Option<Vec<Option<String>>>` vào `SeedQuestion`, ghi vào cột mới khi nạp; `content::check` từ chối độ dài khác `choices` và giải thích chứa phương án đúng (so âm tiết bỏ dấu); kiểm bằng test đơn vị trong `content.rs` và `cargo run --bin seed -- --check` vẫn xanh với `content/seed/`
-- [ ] 1.3 Thêm `choice_explanations` cho ít nhất một câu trắc nghiệm trong `content/seed/` để có dữ liệu demo; kiểm bằng `seed --check`
-- [ ] 1.4 `routes/review.rs`: trả và nhận `choice_explanations`, dùng cùng hàm kiểm, trả 400 nêu chữ cái phương án; kiểm bằng test API "giải thích lộ đáp án bị từ chối"; `QuestionRow::public()` không có trường này (test API đọc `/api/passages/:id` không thấy khoá `choice_explanations`)
+- [x] 1.1 Viết `server/migrations/0002_rubric_item_grading.sql` theo design D10; kiểm bằng `cargo test --test api` (máy chủ test chạy migration trên Postgres sạch) và `\d questions` có cột `choice_explanations`
+- [x] 1.2 Thêm `choice_explanations: Option<Vec<Option<String>>>` vào `SeedQuestion`, ghi vào cột mới khi nạp; `content::check` từ chối độ dài khác `choices` và giải thích chứa phương án đúng (so âm tiết bỏ dấu); kiểm bằng test đơn vị trong `content.rs` và `cargo run --bin seed -- --check` vẫn xanh với `content/seed/`
+- [x] 1.3 Thêm `choice_explanations` cho ít nhất một câu trắc nghiệm trong `content/seed/` để có dữ liệu demo; kiểm bằng `seed --check`
+- [x] 1.4 `routes/review.rs`: trả và nhận `choice_explanations`, dùng cùng hàm kiểm, trả 400 nêu chữ cái phương án; kiểm bằng test API "giải thích lộ đáp án bị từ chối"; `QuestionRow::public()` không có trường này (test API đọc `/api/passages/:id` không thấy khoá `choice_explanations`)
 
 ## 2. Chấm từng ý trong `grading.rs`
 
@@ -30,15 +30,15 @@
 ## 5. API chấm và lưu bài giao
 
 - [ ] 5.1 `routes/practice.rs`: thay `grade_short`/`model_grade` bằng luồng D7 (công tắc → bộ nhớ tạm → giới hạn → semaphore → trần → gọi, hạn 20 giây); điền `cham_y` theo D1, `graded_by = cach_cham`, `feedback` từ `nhan_xet`/`goi_y` đã lọc; câu trống không gọi mô hình; kiểm bằng test API với nhà cung cấp giả: `cach_cham = "model"`, `diem` không thấp hơn điểm từ khoá, JSON trả về không có khoá `y` (nội dung ý), `tu_khoa`, `trong_so`
-- [ ] 5.2 Điền `choice_explanation` cho câu trắc nghiệm chọn sai; kiểm bằng test API: chọn C sai thì nhận đúng giải thích của C
+- [x] 5.2 Điền `choice_explanation` cho câu trắc nghiệm chọn sai; kiểm bằng test API: chọn C sai thì nhận đúng giải thích của C
 - [ ] 5.3 `record_submission` ghi `submission_answers.items` (có `y`, `trong_so`, `rubric_sha`); kiểm bằng test API: học sinh trong lớp nộp xong thì `items` có số phần tử bằng số ý rubric; luyện tự do không ghi
 - [ ] 5.4 `AppState` thêm công tắc AI, ngân sách, bộ nhớ tạm; `/api/health` trả thêm `ai_grading: bool`; cập nhật `server/.env.example` với các biến mới và giải thích; kiểm bằng `cargo test` và đọc lại `.env.example`
 
 ## 6. Web
 
-- [ ] 6.1 `web/src/api.ts`: thêm kiểu `ChamY`, `ItemResult`, `choice_explanation`; kiểm bằng `npm run build` (tsc không lỗi)
-- [ ] 6.2 `components/QuestionCard.tsx`: hiện danh sách "Đã nêu" (gợi ý + «trích») và "Còn thiếu" (gợi ý) từ `cham_y.y`; hiện `choice_explanation` dưới phương án sai; kiểm bằng test thành phần trong `npm test` và xem tay ở 1280px và 390px
-- [ ] 6.3 Hiện thông báo "AI chấm đang tạm nghỉ, câu này được chấm theo từ khoá" khi `du_phong` khác `null` (Practice và Review); kiểm bằng test thành phần với dữ liệu giả có `du_phong = "het_tran_ngay"`, và không có thông báo khi `du_phong = null`
+- [x] 6.1 `web/src/api.ts`: thêm kiểu `ChamY`, `ItemResult`, `choice_explanation`; kiểm bằng `npm run build` (tsc không lỗi)
+- [x] 6.2 `components/QuestionCard.tsx`: hiện danh sách "Đã nêu" (gợi ý + «trích») và "Còn thiếu" (gợi ý) từ `cham_y.y`; hiện `choice_explanation` dưới phương án sai; kiểm bằng test thành phần trong `npm test` và xem tay ở 1280px và 390px
+- [x] 6.3 Hiện thông báo "AI chấm đang tạm nghỉ, câu này được chấm theo từ khoá" khi `du_phong` khác `null` (Practice và Review); kiểm bằng test thành phần với dữ liệu giả có `du_phong = "het_tran_ngay"`, và không có thông báo khi `du_phong = null`
 
 ## 7. Kiểm tích hợp
 

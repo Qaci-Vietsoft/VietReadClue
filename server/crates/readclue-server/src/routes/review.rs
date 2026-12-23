@@ -1,6 +1,7 @@
 //! Duyệt kho câu hỏi dùng chung và nhờ AI soạn nháp.
 
 use super::*;
+use crate::content::{check_choice_explanations, stored_choice_explanations};
 use crate::drafting::parse_drafts;
 
 // ---------- Duyệt câu hỏi ----------
@@ -31,6 +32,7 @@ pub(super) async fn review_questions(State(state): State<AppState>, headers: Hea
         out.push(json!({
             "id": q.id, "passage_id": p.id, "passage_title": p.title, "position": q.position,
             "kind": q.kind, "skill": q.skill, "prompt": q.prompt, "choices": q.choices, "answer_index": q.answer_index,
+            "choice_explanations": q.choice_explanations,
             "rubric": q.rubric, "evidence": q.evidence_indices(&sentences), "explanation": q.explanation,
             "status": q.status, "origin": q.origin, "sentences": sentences,
         }));
@@ -47,7 +49,15 @@ pub(super) struct QuestionPatch {
     /// Số thứ tự câu căn cứ; máy chủ tự ghi kèm trích dẫn để neo lại.
     evidence: Option<Vec<usize>>,
     explanation: Option<String>,
+    /// Giải thích từng phương án (design D9). Không gửi khoá này thì giữ bản cũ; gửi `null` thì xoá.
+    #[serde(default, deserialize_with = "present")]
+    choice_explanations: Option<Option<Vec<Option<String>>>>,
     status: Option<String>,
+}
+
+/// Phân biệt "không gửi khoá" (`None`) với "gửi `null`" (`Some(None)`).
+fn present<'de, D: serde::Deserializer<'de>, T: Deserialize<'de>>(d: D) -> Result<Option<Option<T>>, D::Error> {
+    Ok(Some(Option::deserialize(d)?))
 }
 
 pub(super) async fn update_question(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>, Json(patch): Json<QuestionPatch>) -> ApiResult<Value> {
@@ -73,6 +83,30 @@ pub(super) async fn update_question(State(state): State<AppState>, headers: Head
             return Err(ApiError::bad("Câu trắc nghiệm cần ít nhất 2 lựa chọn và một đáp án hợp lệ."));
         }
     }
+    let choice_explanations = match (q.kind.as_str(), patch.choice_explanations) {
+        ("mcq", given) => {
+            let from_patch = given.is_some();
+            let ex = match given {
+                Some(ex) => ex,
+                None => q.choice_explanations.clone().and_then(|v| serde_json::from_value(v).ok()),
+            };
+            match ex {
+                // Đã kiểm ở trên: câu trắc nghiệm có `answer_index` hợp lệ và `choices` là mảng chuỗi.
+                Some(ex) => {
+                    let list: Vec<String> = choices.clone().and_then(|c| serde_json::from_value(c).ok()).unwrap_or_default();
+                    let answer = answer_index.unwrap_or_default() as usize;
+                    if let Err(e) = check_choice_explanations(&list, answer, &ex) {
+                        let hint = if from_patch { "" } else { " Đổi lựa chọn hoặc đáp án thì cần sửa lại giải thích các phương án." };
+                        return Err(ApiError::bad(format!("Giải thích chưa hợp lệ: {e}.{hint}")));
+                    }
+                    Some(json!(stored_choice_explanations(answer, &ex)))
+                }
+                None => None,
+            }
+        }
+        (_, Some(Some(_))) => return Err(ApiError::bad("Chỉ câu trắc nghiệm mới có giải thích từng phương án.")),
+        _ => None,
+    };
     let rubric = match patch.rubric {
         Some(r) if q.kind == "short" && (r.is_empty() || r.iter().any(|p| p.tu_khoa.is_empty())) => {
             return Err(ApiError::bad("Mỗi ý trong rubric cần ít nhất một từ khoá."));
@@ -89,7 +123,7 @@ pub(super) async fn update_question(State(state): State<AppState>, headers: Head
     };
     sqlx::query(
         "UPDATE questions SET prompt = $2, choices = $3, answer_index = $4, rubric = $5, evidence = $6, explanation = $7,
-           status = $8, reviewed_by = $9, reviewed_at = now() WHERE id = $1",
+           status = $8, reviewed_by = $9, choice_explanations = $10, reviewed_at = now() WHERE id = $1",
     )
     .bind(id)
     .bind(patch.prompt.unwrap_or(q.prompt))
@@ -100,6 +134,7 @@ pub(super) async fn update_question(State(state): State<AppState>, headers: Head
     .bind(patch.explanation.or(q.explanation))
     .bind(patch.status.unwrap_or(q.status))
     .bind(reviewer)
+    .bind(choice_explanations)
     .execute(&state.pool)
     .await?;
     Ok(Json(json!({ "ok": true })))

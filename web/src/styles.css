@@ -368,6 +368,11 @@ textarea:disabled { background: var(--vn-hover); color: var(--vn-body); }
 .choice[aria-checked="true"] .key { color: var(--vn-accent); }
 .choice.right .key { color: var(--vn-ok-fg); }
 .choice.wrong .key { color: var(--vn-bad-fg); }
+.choice-wrap { display: flex; flex-direction: column; gap: 0.3rem; }
+.choice-wrap > .choice { width: 100%; }
+/* Giải thích riêng của phương án sai đã chọn (FR-014): ngay dưới phương án, thụt theo chữ cái. */
+.choice-why { margin: 0 0 0.15rem; padding: 0.45rem 0.8rem 0.5rem calc(0.8rem + 1.8rem); border-left: 3px solid var(--vn-bad-line); border-radius: 0 var(--vn-radius-sm) var(--vn-radius-sm) 0; background: var(--vn-hover); color: var(--vn-text); font-size: 0.9rem; }
+.choice-why b { color: var(--vn-bad-fg); }
 .evidence-line { display: flex; gap: 0.5rem; align-items: center; font-size: 0.875rem; color: var(--vn-body); margin-top: 0.7rem; flex-wrap: wrap; }
 .feedback { margin-top: 0.8rem; border-radius: var(--vn-radius-sm); padding: 0.75rem 0.9rem; background: var(--vn-hover); color: var(--vn-text); }
 .feedback ul { margin: 0.1rem 0 0; padding-left: 1.1rem; }
@@ -375,6 +380,18 @@ textarea:disabled { background: var(--vn-hover); color: var(--vn-body); }
 .feedback.part { background: var(--vn-tint-yellow); }
 .feedback.bad { background: var(--vn-tint-red); }
 .feedback .muted { color: var(--vn-body); }
+/* Kết quả câu trả lời ngắn theo từng ý (FR-015). */
+.feedback .fallback { margin: 0 0 0.6rem; padding: 0.5rem 0.75rem; }
+.items-result { display: flex; flex-direction: column; gap: 0.6rem; }
+.items-result > ul { margin: 0; }
+.items-note { margin: 0; font-weight: 600; color: var(--vn-text); }
+.items-head { margin: 0 0 0.3rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: var(--vn-body); }
+.feedback .items, .items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.item { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.5rem 0.65rem; border-radius: var(--vn-radius-sm); background: var(--vn-surface); color: var(--vn-text); overflow-wrap: anywhere; }
+.item-icon { flex: none; margin-top: 0.15rem; }
+.item.got .item-icon { color: var(--vn-ok-line); }
+.item.missing .item-icon { color: var(--vn-muted); }
+.item-quote { display: block; margin-top: 0.2rem; font-size: 0.875rem; color: var(--vn-body); }
 .scorebar { height: 10px; background: var(--vn-hover); border-radius: 999px; overflow: hidden; }
 .scorebar > span { display: block; height: 100%; background: var(--vn-primary); border-radius: 999px; }
 .sticky-submit { position: sticky; bottom: 0.75rem; display: flex; gap: 0.75rem; justify-content: flex-end; align-items: center; padding: 0.6rem 0.6rem 0.6rem 1rem; border-radius: var(--vn-radius); background: var(--vn-surface); border: 1px solid var(--vn-border); box-shadow: var(--vn-shadow); }
