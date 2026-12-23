@@ -26,8 +26,8 @@ Bắt đầu khi T23 (`add-rubric-item-grading`) và T25 (`add-content-pipeline`
 
 ## 5. Giao diện làm đề
 
-- [ ] 5.1 `web/src/exam.ts`: lưu bài dở dang và lịch sử trên máy (khoá `readclue.exam.v1`), thời gian còn lại theo `startedAt`, xác định lần đầu/làm lại, `clearAll`. Kiểm: `npm test` có ca tải lại ở phút 12 còn đúng thời gian, ca trình duyệt chặn lưu vẫn làm được, ca làm lại không đổi điểm lần đầu trong lịch sử.
-- [ ] 5.2 `pages/ExamList.tsx` + mục "Đề thi thử" trên thanh điều hướng; `pages/Exam.tsx` giới thiệu (tên mẫu, thời gian, thang Đọc hiểu, dòng "Đề thật còn phần Viết, ReadClue chưa chấm phần này") → làm bài (văn bản + câu, đồng hồ luôn hiện, nhắc 5 phút qua `aria-live`, không gợi ý) → xác nhận khi còn câu trống → tự nộp khi hết giờ. Kiểm: test vitest dựng trang ở 3 trạng thái; thử tay trên 390px và 1280px: hết giờ tự nộp, tải lại trang giữ chữ.
+- [x] 5.1 `web/src/exam.ts`: lưu bài dở dang và lịch sử trên máy (khoá `readclue.exam.v1`), thời gian còn lại theo `startedAt`, xác định lần đầu/làm lại, `clearAll`. Kiểm: `npm test` có ca tải lại ở phút 12 còn đúng thời gian, ca trình duyệt chặn lưu vẫn làm được, ca làm lại không đổi điểm lần đầu trong lịch sử.
+- [x] 5.2 `pages/ExamList.tsx` + mục "Đề thi thử" trên thanh điều hướng; `pages/Exam.tsx` giới thiệu (tên mẫu, thời gian, thang Đọc hiểu, dòng "Đề thật còn phần Viết, ReadClue chưa chấm phần này") → làm bài (văn bản + câu, đồng hồ luôn hiện, nhắc 5 phút qua `aria-live`, không gợi ý) → xác nhận khi còn câu trống → tự nộp khi hết giờ. Kiểm: test vitest dựng trang ở 3 trạng thái; thử tay trên 390px và 1280px: hết giờ tự nộp, tải lại trang giữ chữ.
 - [ ] 5.3 Trang kết quả: tổng lần đầu "x/thang" kèm câu "điểm ước tính…", bảng theo mức, từng câu với điểm, ý đã nêu/còn thiếu bằng gợi ý, nhận xét, nhãn "chấm bằng từ khoá" khi dự phòng; không lộ đáp án. Kiểm: test vitest với kết quả giả lập (câu thiếu một ý, câu chấm từ khoá); thử tay đọc bằng trình đọc màn hình thấy điểm và mức.
 - [ ] 5.4 "Xoá tiến độ" ở `pages/ProgressPage.tsx` gọi thêm `exam.clearAll()` (báo T34 vì cùng trang). Kiểm: thử tay xoá tiến độ thì lịch sử đề cũng mất.
 

@@ -8,6 +8,7 @@ import {
   BookOpen,
   ChartColumn,
   ClipboardCheck,
+  FileClock,
   GraduationCap,
   Icon,
   MonitorSmartphone,
@@ -26,6 +27,8 @@ import { ProgressPage } from "./pages/ProgressPage";
 import { ClassPage } from "./pages/ClassPage";
 import { Teacher } from "./pages/Teacher";
 import { ReviewQuestions } from "./pages/ReviewQuestions";
+import { ExamList } from "./pages/ExamList";
+import { Exam } from "./pages/Exam";
 
 /**
  * Khung trang theo VietNotion (design system VietSoft): máy tính có thanh bên trái và vùng nội
@@ -48,6 +51,8 @@ export function App() {
               <Route path="/luyen/:id" element={<Practice />} />
               <Route path="/xep-muc" element={<Placement />} />
               <Route path="/lam-quen" element={<Onboarding />} />
+              <Route path="/de-thi" element={<ExamList />} />
+              <Route path="/de-thi/:id" element={<Exam />} />
               <Route path="/on-tap" element={<Review />} />
               <Route path="/tien-do" element={<ProgressPage />} />
               <Route path="/lop" element={<ClassPage />} />
@@ -102,6 +107,7 @@ function Sidebar() {
           <span className="side-label">Ôn tập</span>
           <DueBadge />
         </SideItem>
+        <SideItem to="/de-thi" icon={FileClock}>Đề thi thử</SideItem>
         <SideItem to="/tien-do" icon={ChartColumn}>Tiến độ</SideItem>
         <SideItem to="/lop" icon={Users}>Lớp của em</SideItem>
       </nav>
@@ -128,7 +134,7 @@ function TopBar() {
   );
 }
 
-/** Thanh mục dưới đáy cho điện thoại: năm mục hay dùng như trước, thêm biểu tượng. */
+/** Thanh mục dưới đáy cho điện thoại: sáu mục hay dùng, có biểu tượng. */
 function BottomNav() {
   const item = (to: string, icon: LucideIcon, label: ReactNode) => (
     <NavLink to={to}>
@@ -140,6 +146,7 @@ function BottomNav() {
     <nav className="nav" aria-label="Điều hướng chính">
       {item("/thu-vien", BookOpen, "Luyện đọc")}
       {item("/on-tap", RotateCcw, <>Ôn tập<DueBadge /></>)}
+      {item("/de-thi", FileClock, <><span className="long">Đề thi thử</span><span className="short">Đề thi</span></>)}
       {item("/tien-do", ChartColumn, "Tiến độ")}
       {item("/lop", Users, <><span className="long">Lớp của em</span><span className="short">Lớp</span></>)}
       {item("/giao-vien", GraduationCap, "Giáo viên")}

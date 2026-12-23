@@ -514,3 +514,29 @@ td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   .passage-card:hover { transform: none; }
 }
+
+/* ---------- Đề thi thử ---------- */
+.exam-intro { max-width: 760px; }
+.exam-rules { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; color: var(--vn-body); }
+/* Thanh đồng hồ luôn hiện: dính trên đầu vùng nội dung (điện thoại: dưới thanh trên). */
+.exam-bar { position: sticky; top: 0.75rem; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding: 0.7rem 1rem; }
+.exam-bar-title { display: flex; flex-direction: column; min-width: 10rem; flex: 1; }
+/* Bài đọc dính ngay dưới thanh đồng hồ, không bị thanh che mất đầu văn bản. */
+.exam-page .reader { top: 6rem; max-height: calc(100dvh - 7rem); }
+@media (max-width: 1060px) { .exam-page .reader { max-height: none; } }
+.exam-bar-title strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exam-clock { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--vn-tint-blue); color: var(--vn-info-fg); font-weight: 800; font-size: 1.25rem; font-variant-numeric: tabular-nums; flex: none; }
+.exam-clock.low { background: var(--vn-tint-yellow); color: var(--vn-wait-fg); }
+.exam-live:empty { display: none; }
+.exam-live { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.exam-warn { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; font-size: 0.9375rem; }
+.exam-warn svg { flex: none; }
+.exam-sticky-clock { display: inline-flex; align-items: center; gap: 0.3rem; font-variant-numeric: tabular-nums; }
+.exam-score { font-size: 1.25rem; }
+.exam-score b { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .exam-bar { top: calc(3.25rem + env(safe-area-inset-top)); }
+  .exam-clock { font-size: 1.1rem; }
+  /* Điện thoại: lời nhắc xuống dòng riêng dưới tên đề và đồng hồ. */
+  .exam-live { order: 3; flex-basis: 100%; }
+}

@@ -14,6 +14,8 @@ export {
   ChevronUp,
   ClipboardCheck,
   Eraser,
+  ClockAlert,
+  FileClock,
   GraduationCap,
   Highlighter,
   LogOut,
@@ -26,6 +28,7 @@ export {
   Sparkles,
   Sun,
   Target,
+  Timer,
   Users,
 } from "lucide-react";
 
