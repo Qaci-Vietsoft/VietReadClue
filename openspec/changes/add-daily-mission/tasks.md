@@ -4,15 +4,15 @@ Chỉ sửa web; lệnh chạy trong `web/`. Không cần change nào khác merg
 
 ## 1. Dữ liệu tiến độ
 
-- [ ] 1.1 Thêm vào `progress.ts` các kiểu và trường tuỳ chọn `profile`, `missions`, `reviewLog`, `summarySeen`, `AttemptResult.revisedScore`/`kind` (giữ `version: 1`); cắt `missions` còn 14 ngày, `reviewLog` còn 200 mục khi ghi. Kiểm: `npm test` có ca nạp tiến độ v1 cũ (không có trường mới) giữ nguyên bài và hàng ôn; `clearAll` xoá cả hồ sơ.
-- [ ] 1.2 `recordReview` ghi thêm `reviewLog` (đúng/sai, đã thuộc); thêm `recordRevision` lưu `revisedScore` mà không đổi `score`, mức hay hàng ôn. Kiểm: test "Sai lần đầu, sửa đạt" (30% → 80%: vào hàng ôn sau 1 ngày, ô kỹ năng × thể loại tính 30%, đếm 1 câu sửa được) và "Bài có sửa không làm lên mức".
-- [ ] 1.3 `weakestCell` (chưa thử trước, rồi ô ≥ 3 câu thấp nhất, hoà theo số câu rồi VD → TH → NB), `defaultLevelForGrade` (2 × (lớp − 5)), `recommend` dùng ô yếu nhất và điểm phụ theo mục tiêu; `weakestGenre` thành hàm bọc. Kiểm: test "Gợi ý tránh bài vừa làm" (giữ nguyên), "Ô yếu nhất cần đủ 3 câu", "Chưa xếp mức nhưng đã chọn lớp" (lớp 7 → mức 4); `ProgressPage.tsx` vẫn chạy.
+- [x] 1.1 Thêm vào `progress.ts` các kiểu và trường tuỳ chọn `profile`, `missions`, `reviewLog`, `summarySeen`, `AttemptResult.revisedScore`/`kind` (giữ `version: 1`); cắt `missions` còn 14 ngày, `reviewLog` còn 200 mục khi ghi. Kiểm: `npm test` có ca nạp tiến độ v1 cũ (không có trường mới) giữ nguyên bài và hàng ôn; `clearAll` xoá cả hồ sơ.
+- [x] 1.2 `recordReview` ghi thêm `reviewLog` (đúng/sai, đã thuộc); thêm `recordRevision` lưu `revisedScore` mà không đổi `score`, mức hay hàng ôn. Kiểm: test "Sai lần đầu, sửa đạt" (30% → 80%: vào hàng ôn sau 1 ngày, ô kỹ năng × thể loại tính 30%, đếm 1 câu sửa được) và "Bài có sửa không làm lên mức".
+- [x] 1.3 `weakestCell` (chưa thử trước, rồi ô ≥ 3 câu thấp nhất, hoà theo số câu rồi VD → TH → NB), `defaultLevelForGrade` (2 × (lớp − 5)), `recommend` dùng ô yếu nhất và điểm phụ theo mục tiêu; `weakestGenre` thành hàm bọc. Kiểm: test "Gợi ý tránh bài vừa làm" (giữ nguyên), "Ô yếu nhất cần đủ 3 câu", "Chưa xếp mức nhưng đã chọn lớp" (lớp 7 → mức 4); `ProgressPage.tsx` vẫn chạy.
 
 ## 2. Làm quen 3 bước
 
-- [ ] 2.1 `pages/Onboarding.tsx` tại `/lam-quen` (thêm route trong `App.tsx`): bước lớp → mục tiêu + phút (mặc định theo lớp, 15 phút) → xếp mức hoặc "Để sau"; mọi bước có "Để sau"; không ô nhập tên/tuổi/trường. Kiểm: test vitest chọn lớp 9 thấy sẵn "ôn thi vào 10" và 15 phút; bấm "Để sau" ở bước 1 lưu `status: "skipped"`; thử tay đi hết bằng bàn phím.
-- [ ] 2.2 `Home.tsx` chuyển tới `/lam-quen` khi chưa có hồ sơ, chưa có bài và chưa có mức; có tiến độ cũ thì hiện thẻ mời đóng được. `Placement.tsx` nhận `?tu=lam-quen` để xong thì về trang chủ (chỉ đổi đích quay về). Kiểm: test vitest ba trường hợp (máy trống, đã có tiến độ cũ, đã làm quen); mở DevTools Network khi làm quen: không yêu cầu nào chứa lớp/mục tiêu/phút.
-- [ ] 2.3 Mục "Hồ sơ của em" ở `ProgressPage.tsx`: sửa lớp, mục tiêu, phút, số ngày mục tiêu tuần (3–7), nút mở lại làm quen. Kiểm: test vitest đổi phút từ 15 sang 30 thì nhiệm vụ ngày mới dùng 30; xoá tiến độ rồi về trang chủ thấy bước 1.
+- [x] 2.1 `pages/Onboarding.tsx` tại `/lam-quen` (thêm route trong `App.tsx`): bước lớp → mục tiêu + phút (mặc định theo lớp, 15 phút) → xếp mức hoặc "Để sau"; mọi bước có "Để sau"; không ô nhập tên/tuổi/trường. Kiểm: test vitest chọn lớp 9 thấy sẵn "ôn thi vào 10" và 15 phút; bấm "Để sau" ở bước 1 lưu `status: "skipped"`; thử tay đi hết bằng bàn phím.
+- [x] 2.2 `Home.tsx` chuyển tới `/lam-quen` khi chưa có hồ sơ, chưa có bài và chưa có mức; có tiến độ cũ thì hiện thẻ mời đóng được. `Placement.tsx` nhận `?tu=lam-quen` để xong thì về trang chủ (chỉ đổi đích quay về). Kiểm: test vitest ba trường hợp (máy trống, đã có tiến độ cũ, đã làm quen); mở DevTools Network khi làm quen: không yêu cầu nào chứa lớp/mục tiêu/phút.
+- [x] 2.3 Mục "Hồ sơ của em" ở `ProgressPage.tsx`: sửa lớp, mục tiêu, phút, số ngày mục tiêu tuần (3–7), nút mở lại làm quen. Kiểm: test vitest đổi phút từ 15 sang 30 thì nhiệm vụ ngày mới dùng 30; xoá tiến độ rồi về trang chủ thấy bước 1.
 
 ## 3. Nhiệm vụ hôm nay
 

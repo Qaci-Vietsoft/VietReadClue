@@ -1,0 +1,146 @@
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import {
+  currentLevel, defaultGoal, defaultLevelForGrade, GRADES, MINUTES,
+  type DailyMinutes, type Goal, type Grade, type Profile,
+} from "../progress";
+import { GOAL_NAME } from "../labels";
+import { useProgress } from "../store";
+
+const GOAL_HINT: Record<Goal, string> = {
+  on_thi_10: "Ưu tiên văn bản và câu hỏi giống đề đọc hiểu vào lớp 10.",
+  moi_ngay: "Đọc đều đặn mỗi ngày, bài vừa sức lớp em.",
+};
+
+/// Làm quen khi mở app lần đầu: chọn lớp → mục tiêu và số phút mỗi ngày → xếp mức.
+/// Bước nào cũng có "Để sau"; không hỏi tên, tuổi hay trường. Hồ sơ chỉ lưu trên máy (qua
+/// `useProgress`), không gửi lên máy chủ. Máy đã có mức đọc (bản cũ, hoặc mở lại từ trang tiến
+/// độ) thì bỏ bước xếp mức.
+export function Onboarding() {
+  const { progress, update } = useProgress();
+  const navigate = useNavigate();
+  const old = progress.profile;
+  const total = progress.level === null ? 3 : 2;
+
+  const [step, setStep] = useState(1);
+  const [grade, setGrade] = useState<Grade | null>(old?.grade ?? null);
+  const [goal, setGoal] = useState<Goal>(old?.goal ?? defaultGoal(null));
+  const [minutes, setMinutes] = useState<DailyMinutes>(old?.minutesPerDay ?? 15);
+  // Em đã tự chọn ít nhất một mục chưa: chưa thì hồ sơ ghi "skipped".
+  const [chose, setChose] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  // Mỗi bước mới đưa con trỏ về tiêu đề để trình đọc màn hình đọc câu hỏi.
+  useEffect(() => heading.current?.focus(), [step]);
+
+  const finish = (placement: boolean) => {
+    const profile: Profile = {
+      grade,
+      goal,
+      minutesPerDay: minutes,
+      weeklyDays: old?.weeklyDays ?? 5,
+      status: chose || old?.status === "done" ? "done" : "skipped",
+      at: new Date().toISOString(),
+    };
+    update((p) => ({ ...p, profile }));
+    navigate(placement ? "/xep-muc?tu=lam-quen" : "/", { replace: true });
+  };
+
+  const next = () => (step >= total ? finish(false) : setStep(step + 1));
+
+  const gradeNext = () => {
+    setChose(true);
+    // Lần đầu chọn lớp thì mục tiêu mặc định theo lớp; mở lại thì giữ mục tiêu em đã chọn.
+    if (!old) setGoal(defaultGoal(grade));
+    next();
+  };
+
+  return (
+    <div className="card stack onboard">
+      <div className="row">
+        <span className="muted small" aria-live="polite">Bước {step}/{total}</span>
+        <span className="spacer" />
+        <button type="button" className="btn ghost sm" onClick={() => finish(false)}>Bỏ qua làm quen</button>
+      </div>
+      <div className="scorebar" aria-hidden><span style={{ width: `${(step / total) * 100}%` }} /></div>
+
+      {step === 1 && (
+        <>
+          <h1 ref={heading} tabIndex={-1} id="lam-quen-lop">Em đang học lớp mấy?</h1>
+          <p className="muted" style={{ margin: 0 }}>ReadClue chọn bài đọc vừa sức theo lớp của em.</p>
+          <fieldset className="picks" aria-labelledby="lam-quen-lop">
+            {GRADES.map((g) => (
+              <label key={g} className="pick">
+                <input type="radio" name="grade" checked={grade === g} onChange={() => setGrade(g)} />
+                Lớp {g}
+              </label>
+            ))}
+          </fieldset>
+          <Actions onSkip={() => { setGrade(old?.grade ?? null); next(); }}>
+            <button type="button" className="btn primary" disabled={grade === null} onClick={gradeNext}>Tiếp</button>
+          </Actions>
+        </>
+      )}
+
+      {step === 2 && (
+        <>
+          <h1 ref={heading} tabIndex={-1}>Em luyện để làm gì?</h1>
+          <fieldset className="picks wide">
+            <legend>Mục tiêu</legend>
+            {(["on_thi_10", "moi_ngay"] as Goal[]).map((g) => (
+              <label key={g} className="pick">
+                <input type="radio" name="goal" checked={goal === g} onChange={() => setGoal(g)} />
+                <span>{GOAL_NAME[g]}<small>{GOAL_HINT[g]}</small></span>
+              </label>
+            ))}
+          </fieldset>
+          <fieldset className="picks">
+            <legend>Mỗi ngày em muốn luyện bao lâu?</legend>
+            {MINUTES.map((m) => (
+              <label key={m} className="pick">
+                <input type="radio" name="minutes" checked={minutes === m} onChange={() => setMinutes(m)} />
+                {m} phút
+              </label>
+            ))}
+          </fieldset>
+          <Actions onBack={() => setStep(1)} onSkip={next}>
+            <button type="button" className="btn primary" onClick={() => { setChose(true); next(); }}>
+              {step >= total ? "Xong" : "Tiếp"}
+            </button>
+          </Actions>
+        </>
+      )}
+
+      {step === 3 && (
+        <>
+          <h1 ref={heading} tabIndex={-1}>Làm bài xếp mức?</h1>
+          <p style={{ margin: 0 }}>
+            8 câu ngắn, khoảng 10 phút, không tính điểm. ReadClue dựa vào đó để chọn bài vừa sức em và tự điều chỉnh khi em tiến bộ.
+          </p>
+          <p className="muted small" style={{ margin: 0 }}>
+            Để sau thì ReadClue gợi ý bài quanh mức {grade ? `${defaultLevelForGrade(grade)}, mức thường gặp ở lớp ${grade}` : currentLevel(progress)}.{" "}
+            Em làm bài xếp mức lúc nào cũng được.
+          </p>
+          <Actions onBack={() => setStep(2)} onSkip={() => finish(false)}>
+            <button type="button" className="btn primary" onClick={() => { setChose(true); finish(true); }}>Làm bài xếp mức</button>
+          </Actions>
+        </>
+      )}
+
+      <p className="small muted" style={{ margin: 0 }}>
+        ReadClue không hỏi tên, tuổi hay trường. Lựa chọn của em chỉ lưu trên máy này, đổi lại được ở trang Tiến độ.
+      </p>
+    </div>
+  );
+}
+
+function Actions({ onBack, onSkip, children }: { onBack?: () => void; onSkip: () => void; children: React.ReactNode }) {
+  return (
+    <div className="row">
+      {onBack && <button type="button" className="btn ghost" onClick={onBack}>Quay lại</button>}
+      <span className="spacer" />
+      <button type="button" className="btn" onClick={onSkip}>Để sau</button>
+      {children}
+    </div>
+  );
+}

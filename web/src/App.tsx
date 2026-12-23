@@ -20,6 +20,7 @@ import { Home } from "./pages/Home";
 import { Library } from "./pages/Library";
 import { Practice } from "./pages/Practice";
 import { Placement } from "./pages/Placement";
+import { Onboarding } from "./pages/Onboarding";
 import { Review } from "./pages/Review";
 import { ProgressPage } from "./pages/ProgressPage";
 import { ClassPage } from "./pages/ClassPage";
@@ -46,6 +47,7 @@ export function App() {
               <Route path="/thu-vien" element={<Library />} />
               <Route path="/luyen/:id" element={<Practice />} />
               <Route path="/xep-muc" element={<Placement />} />
+              <Route path="/lam-quen" element={<Onboarding />} />
               <Route path="/on-tap" element={<Review />} />
               <Route path="/tien-do" element={<ProgressPage />} />
               <Route path="/lop" element={<ClassPage />} />

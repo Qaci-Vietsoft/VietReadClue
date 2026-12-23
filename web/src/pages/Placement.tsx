@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../api";
 import { ErrorBox, GenreChip, Loading, useAsync } from "../components/common";
 import { PassageView } from "../components/PassageView";
@@ -19,6 +19,8 @@ export function Placement() {
   const [checkError, setCheckError] = useState<string | null>(null);
   const [done, setDone] = useState<number | null>(null);
   const [previous] = useState<number | null>(progress.level);
+  // Đi từ bước 3 của làm quen (`?tu=lam-quen`) thì xong về trang chủ thay cho thư viện.
+  const fromOnboarding = useSearchParams()[0].get("tu") === "lam-quen";
 
   if (loading) return <Loading />;
   if (error || !items) return <ErrorBox message={error ?? "Không tải được bài xếp mức."} onRetry={reload} />;
@@ -36,7 +38,11 @@ export function Placement() {
           liên tiếp thì lên mức, gặp khó thì củng cố lại.
         </p>
         <div className="row">
-          <Link className="btn primary" to="/thu-vien">Bắt đầu luyện</Link>
+          {fromOnboarding ? (
+            <Link className="btn primary" to="/">Về trang chủ</Link>
+          ) : (
+            <Link className="btn primary" to="/thu-vien">Bắt đầu luyện</Link>
+          )}
           {previous !== null && previous !== done && <span className="muted small">Mức trước đây: {previous}</span>}
         </div>
       </div>
