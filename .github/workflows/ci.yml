@@ -61,3 +61,5 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      # Gói giao diện không được chứa khoá mô hình hay chuỗi kết nối (T28, chỉ cho phép khoá web Firebase).
+      - run: npm run check:secrets

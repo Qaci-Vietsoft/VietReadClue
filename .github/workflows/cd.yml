@@ -32,6 +32,8 @@ jobs:
           context: server
           platforms: linux/amd64
           push: true
+          build-args: |
+            READCLUE_VERSION=${{ steps.meta.outputs.sha }}
           tags: |
             ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.sha }}
             ${{ steps.meta.outputs.image }}:${{ github.ref_type == 'tag' && github.ref_name || 'main' }}

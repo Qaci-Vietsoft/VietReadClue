@@ -3,11 +3,27 @@ import { Link } from "react-router-dom";
 import { api } from "../api";
 import { ErrorBox, GenreChip, LevelChip, Loading, ScoreChip, useAsync } from "../components/common";
 import { memberCard, type MemberCard } from "../store";
+import { useServerStatus } from "../serverStatus";
 import { Icon, LogOut } from "../components/icons";
 
 export function ClassPage() {
   const [card, setCard] = useState<MemberCard | null>(memberCard.get());
+  const { demo } = useServerStatus();
+  if (demo && !card) return <DemoNotice />;
   return card ? <MyClass card={card} onLeave={() => { memberCard.set(null); setCard(null); }} /> : <Join onJoined={(c) => { memberCard.set(c); setCard(c); }} />;
+}
+
+/// Bản trình diễn (dữ liệu giả lập): không vào lớp được, máy chủ cũng từ chối (T28).
+function DemoNotice() {
+  return (
+    <div className="card stack" style={{ maxWidth: 520 }}>
+      <h1>Vào lớp</h1>
+      <p role="note">
+        <b>Đây là bản trình diễn với dữ liệu giả lập</b>, nên không vào lớp được bằng mã hay liên kết. Em vẫn tự luyện đọc bình
+        thường ở mục <Link to="/thu-vien">Luyện đọc</Link>.
+      </p>
+    </div>
+  );
 }
 
 /// Vào lớp: chỉ cần mã lớp và biệt danh. Phụ huynh phải xác nhận đồng ý vì bài làm sẽ lưu trên máy chủ.

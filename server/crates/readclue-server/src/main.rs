@@ -3,7 +3,7 @@ use std::net::SocketAddr;
 use anyhow::Context;
 use axum::http::{header, HeaderValue, Method};
 use readclue_server::auth::auth_from_env;
-use readclue_server::{ai_grading_from_env, gateway_from_env, router, AppState};
+use readclue_server::{ai_grading_from_env, gate, gateway_from_env, router, AppState};
 use sqlx::postgres::PgPoolOptions;
 use tower_http::cors::CorsLayer;
 use tower_http::services::{ServeDir, ServeFile};
@@ -30,7 +30,23 @@ async fn main() -> anyhow::Result<()> {
     if auth.is_none() {
         tracing::info!("chưa cấu hình đăng nhập giáo viên (READCLUE_FIREBASE_PROJECT_ID): đường giáo viên theo tài khoản trả 503");
     }
-    let mut app = router(AppState::new(pool, gateway).with_ai_grading(ai_grading).with_auth(auth));
+    let demo = gate::demo_mode_from_env();
+    if demo {
+        tracing::warn!("READCLUE_DEMO_MODE: chế độ dữ liệu giả lập, học sinh không vào lớp được");
+    }
+    let proxy_secret = gate::proxy_secret_from_env();
+    if proxy_secret.is_some() {
+        tracing::info!("đã bật khoá cổng web (READCLUE_PROXY_SECRET): /api/* chỉ nhận yêu cầu qua Cloudflare Pages");
+    }
+    let version = gate::version_from_env();
+    tracing::info!(%version, "phiên bản");
+    let state = AppState::new(pool, gateway)
+        .with_ai_grading(ai_grading)
+        .with_auth(auth)
+        .with_demo(demo)
+        .with_version(version)
+        .with_proxy_secret(proxy_secret);
+    let mut app = router(state);
 
     if let Ok(dir) = std::env::var("READCLUE_WEB_DIR") {
         if !dir.trim().is_empty() {

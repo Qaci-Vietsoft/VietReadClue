@@ -218,7 +218,7 @@ pub(super) async fn model_grade(state: &AppState, p: &PassageRow, q: &QuestionRo
     let reply = match tokio::time::timeout(GRADE_TIMEOUT, gateway.send(&mut session, Task::Grade, &prompt)).await {
         Ok(Ok(done)) => done.text,
         Ok(Err(error)) => {
-            tracing::warn!(%error, "mô hình chấm lỗi, chấm theo từ khoá");
+            crate::error::log_model_error("mô hình chấm lỗi, chấm theo từ khoá", &error);
             return Err(Fallback::ModelError);
         }
         Err(_) => {

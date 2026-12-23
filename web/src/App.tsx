@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { NavLink, Route, Routes } from "react-router-dom";
 import type { LucideIcon } from "lucide-react";
 import { ProgressProvider, useProgress } from "./store";
+import { ServerBanner } from "./serverStatus";
 import { dueReviews } from "./progress";
 import { nextTheme, setTheme, THEME_LABEL, useTheme } from "./theme";
 import {
@@ -44,6 +45,7 @@ export function App() {
         <Sidebar />
         <div className="app-main">
           <TopBar />
+          <ServerBanner />
           <main id="noi-dung" tabIndex={-1}>
             <Routes>
               <Route path="/" element={<Home />} />

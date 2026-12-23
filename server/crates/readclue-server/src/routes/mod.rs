@@ -16,7 +16,7 @@ use review::*;
 use std::collections::BTreeMap;
 
 use axum::extract::{Path, Query, State};
-use axum::http::HeaderMap;
+use axum::http::{HeaderMap, StatusCode};
 use axum::routing::{get, patch, post};
 use axum::{Json, Router};
 use chrono::{DateTime, Utc};
@@ -133,10 +133,29 @@ struct PassageSummary {
 
 // ---------- Luyện tập ----------
 
-async fn health(State(state): State<AppState>) -> Json<Value> {
+/// Kiểm tra sức khoẻ (readiness probe của Container Apps, giao diện đọc `demo` để hiện biểu ngữ).
+/// `SELECT 1` hạn 2 giây; cơ sở dữ liệu không trả lời thì 503. Chỉ trả cờ và mã phiên bản, không
+/// bao giờ trả khoá, chuỗi kết nối, địa chỉ mô hình hay tên máy.
+async fn health(State(state): State<AppState>) -> (StatusCode, Json<Value>) {
+    let db = match tokio::time::timeout(std::time::Duration::from_secs(2), sqlx::query("SELECT 1").execute(&state.pool)).await {
+        Ok(Ok(_)) => true,
+        Ok(Err(error)) => {
+            tracing::warn!(%error, "kiểm tra sức khoẻ: cơ sở dữ liệu lỗi");
+            false
+        }
+        Err(_) => {
+            tracing::warn!("kiểm tra sức khoẻ: cơ sở dữ liệu không trả lời trong 2 giây");
+            false
+        }
+    };
     let ai_grading = state.ai_grading && state.gateway.is_some();
     let auth = state.auth.as_deref().map(|a| a.kind());
-    Json(json!({ "ok": true, "model": state.gateway.is_some(), "ai_grading": ai_grading, "auth": auth }))
+    let status = if db { StatusCode::OK } else { StatusCode::SERVICE_UNAVAILABLE };
+    let body = json!({
+        "ok": db, "db": db, "model": state.gateway.is_some(), "ai_grading": ai_grading, "auth": auth,
+        "demo": state.demo, "version": &*state.version,
+    });
+    (status, Json(body))
 }
 
 async fn load_passage(state: &AppState, id: Uuid) -> Result<PassageRow, ApiError> {

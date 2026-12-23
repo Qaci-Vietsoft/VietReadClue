@@ -38,6 +38,9 @@ RUN apt-get update \
  && useradd --system --uid 10001 readclue
 COPY --from=build /out/server /usr/local/bin/readclue-server
 USER readclue
-ENV READCLUE_ADDR=0.0.0.0:8080
+# Mã phiên bản /api/health trả về (cd.yml truyền mã commit ngắn); đặt READCLUE_VERSION trên
+# container app thì đè lên.
+ARG READCLUE_VERSION=dev
+ENV READCLUE_ADDR=0.0.0.0:8080 READCLUE_VERSION=$READCLUE_VERSION
 EXPOSE 8080
 CMD ["readclue-server"]
