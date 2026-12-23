@@ -1,80 +1,137 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { api, type Gradebook, type TeacherClass } from "../api";
+import { useCallback, useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { api, onTeacherSessionExpired, type Gradebook, type TeacherClass } from "../api";
 import { ErrorBox, GenreChip, LevelChip, Loading, ScoreChip, SkillChip, useAsync } from "../components/common";
 import { AssignmentFilter, AttentionCards } from "../components/AttentionCards";
 import { PassageView } from "../components/PassageView";
 import { TeacherAccount } from "../components/TeacherAccount";
 import { HeatCell } from "../components/SkillGenreTable";
-import { ArrowLeft, Highlighter, Icon, LogOut, RefreshCw } from "../components/icons";
+import { ArrowLeft, Highlighter, Icon, RefreshCw } from "../components/icons";
 import { GENRES, SKILLS, genreName, skillName } from "../labels";
-import { teacherKey } from "../store";
+import { legacyTeacherKey, teacherSession } from "../store";
 
+/**
+ * Trang giáo viên (T27-2): đăng nhập Google → danh sách lớp của mình → mở một lớp. Lớp đang mở
+ * nằm trên đường dẫn (`?lop=<id>`) để tải lại trang vẫn ở đúng lớp. Phiên hết hạn (máy chủ trả
+ * 401) thì về màn đăng nhập.
+ */
 export function Teacher() {
-  const [key, setKey] = useState<string | null>(teacherKey.get());
+  const [token, setToken] = useState<string | null>(teacherSession.get());
+  const setSession = useCallback((t: string | null) => {
+    teacherSession.set(t);
+    setToken(t);
+  }, []);
+  useEffect(() => onTeacherSessionExpired(() => setSession(null)), [setSession]);
   return (
     <div className="stack">
-      <TeacherAccount />
-      {key
-        ? <Dashboard teacherKey={key} onLogout={() => { teacherKey.set(null); setKey(null); }} />
-        : <Start onKey={(k) => { teacherKey.set(k); setKey(k); }} />}
+      <TeacherAccount token={token} onToken={setSession} />
+      {token ? <Classes token={token} /> : (
+        <p className="small muted" style={{ margin: 0 }}>Người duyệt kho câu hỏi: <Link to="/duyet">vào trang duyệt</Link>.</p>
+      )}
     </div>
   );
 }
 
-function Start({ onKey }: { onKey: (k: string) => void }) {
-  const [name, setName] = useState("");
-  const [existing, setExisting] = useState("");
-  const [created, setCreated] = useState<{ code: string; teacher_key: string } | null>(null);
-  const [error, setError] = useState<string | null>(null);
+function Classes({ token }: { token: string }) {
+  const [params, setParams] = useSearchParams();
+  const open = params.get("lop");
+  const list = useAsync(() => api.teacherClasses(token), [token]);
+  const openClass = (id: string | null) => setParams(id ? { lop: id } : {});
 
-  if (created) {
-    return (
-      <div className="card stack" style={{ maxWidth: 600 }}>
-        <h1>Đã tạo lớp</h1>
-        <p>Mã lớp để học sinh vào:</p>
-        <div className="code-big">{created.code}</div>
-        <p><b>Khoá giáo viên</b> (giữ riêng, dùng để mở lại bảng điều khiển trên máy khác):</p>
-        <div className="keybox">{created.teacher_key}</div>
-        <p className="small muted">ReadClue không lưu khoá này ở dạng đọc được. Mất khoá thì không mở lại được lớp, hãy chép lại ngay.</p>
-        <button className="btn primary" onClick={() => onKey(created.teacher_key)}>Tôi đã lưu khoá, vào lớp</button>
-      </div>
-    );
-  }
+  if (open) return <Dashboard token={token} classId={open} onBack={() => { openClass(null); list.reload(); }} />;
 
   return (
-    <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
-      <form
-        className="card stack"
-        onSubmit={async (e) => {
-          e.preventDefault();
-          setError(null);
-          try {
-            setCreated(await api.createClass(name));
-          } catch (err) {
-            setError((err as Error).message);
-          }
-        }}
-      >
-        <h2>Tạo lớp mới</h2>
-        <p className="muted small">Không cần tài khoản. Bạn nhận một mã lớp cho học sinh và một khoá riêng cho giáo viên.</p>
-        <div className="field">
-          <label htmlFor="cname">Tên lớp</label>
-          <input id="cname" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="VD: 9A – Ôn thi vào 10" required maxLength={80} />
+    <div className="stack">
+      <h1 style={{ margin: 0 }}>Lớp của tôi</h1>
+      {list.loading && <Loading />}
+      {list.error && <ErrorBox message={list.error} onRetry={list.reload} />}
+      {list.data && list.data.length === 0 && (
+        <p className="muted" style={{ margin: 0 }}>Chưa có lớp nào. Tạo lớp mới, hoặc nhận lớp đã tạo trước đây bằng khoá giáo viên.</p>
+      )}
+      {list.data && list.data.length > 0 && (
+        <div className="grid">
+          {list.data.map((c) => (
+            <div key={c.id} className="card stack">
+              <h2 style={{ margin: 0 }}>{c.name}</h2>
+              <span className="muted small">Mã lớp <b style={{ letterSpacing: "0.15em" }}>{c.code}</b> · {c.member_count} học sinh · {c.assignment_count} bài giao</span>
+              <button className="btn primary" onClick={() => openClass(c.id)}>Mở lớp</button>
+            </div>
+          ))}
         </div>
-        {error && <ErrorBox message={error} />}
-        <button className="btn primary" disabled={!name.trim()}>Tạo lớp</button>
-      </form>
-      <form className="card stack" onSubmit={(e) => { e.preventDefault(); onKey(existing.trim()); }}>
-        <h2>Mở lớp đã có</h2>
-        <div className="field">
-          <label htmlFor="tkey">Khoá giáo viên</label>
-          <input id="tkey" type="password" value={existing} onChange={(e) => setExisting(e.target.value)} autoComplete="off" required />
-        </div>
-        <button className="btn" disabled={!existing.trim()}>Mở lớp</button>
-        <p className="small muted" style={{ margin: 0 }}>Người duyệt kho câu hỏi: <Link to="/duyet">vào trang duyệt</Link>.</p>
-      </form>
+      )}
+      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
+        <CreateClass token={token} onCreated={(id) => openClass(id)} />
+        <ClaimClass token={token} onClaimed={(id) => openClass(id)} />
+      </div>
+      <p className="small muted" style={{ margin: 0 }}>Người duyệt kho câu hỏi: <Link to="/duyet">vào trang duyệt</Link>.</p>
     </div>
+  );
+}
+
+function CreateClass({ token, onCreated }: { token: string; onCreated: (id: string) => void }) {
+  const [name, setName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <form
+      className="card stack"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setError(null);
+        setBusy(true);
+        try {
+          onCreated((await api.createClass(token, name)).id);
+        } catch (err) {
+          setError((err as Error).message);
+        } finally {
+          setBusy(false);
+        }
+      }}
+    >
+      <h2>Tạo lớp mới</h2>
+      <p className="muted small" style={{ margin: 0 }}>Lớp gắn với tài khoản của bạn. Học sinh vào lớp bằng mã lớp, không cần tài khoản.</p>
+      <div className="field">
+        <label htmlFor="cname">Tên lớp</label>
+        <input id="cname" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="VD: 9A – Ôn thi vào 10" required maxLength={80} />
+      </div>
+      {error && <ErrorBox message={error} />}
+      <button className="btn primary" disabled={busy || !name.trim()}>Tạo lớp</button>
+    </form>
+  );
+}
+
+/** Nhận lớp tạo trước đây bằng khoá giáo viên về tài khoản. Máy này còn khoá cũ thì điền sẵn. */
+function ClaimClass({ token, onClaimed }: { token: string; onClaimed: (id: string) => void }) {
+  const [key, setKey] = useState(legacyTeacherKey.get() ?? "");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <form
+      className="card stack"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setError(null);
+        setBusy(true);
+        try {
+          const c = await api.claimClass(token, key.trim());
+          if (legacyTeacherKey.get()?.trim() === key.trim()) legacyTeacherKey.set(null);
+          onClaimed(c.id);
+        } catch (err) {
+          setError((err as Error).message);
+        } finally {
+          setBusy(false);
+        }
+      }}
+    >
+      <h2>Nhận lớp bằng khoá cũ</h2>
+      <p className="muted small" style={{ margin: 0 }}>Lớp tạo trước đây bằng khoá giáo viên: nhập khoá để chuyển lớp, học sinh và bài làm về tài khoản này. Khoá chỉ dùng được một lần.</p>
+      <div className="field">
+        <label htmlFor="tkey">Khoá giáo viên</label>
+        <input id="tkey" type="password" value={key} onChange={(e) => setKey(e.target.value)} autoComplete="off" required />
+      </div>
+      {error && <ErrorBox message={error} />}
+      <button className="btn" disabled={busy || !key.trim()}>Nhận lớp</button>
+    </form>
   );
 }
 
@@ -82,20 +139,21 @@ const SHORT = { nhan_biet: "NB", thong_hieu: "TH", van_dung: "VD" } as const;
 
 type Tab = "bang-diem" | "giao-bai" | "bai-lam" | "hoc-sinh";
 
-function Dashboard({ teacherKey: key, onLogout }: { teacherKey: string; onLogout: () => void }) {
-  const cls = useAsync(() => api.teacherClass(key), [key]);
+function Dashboard({ token, classId, onBack }: { token: string; classId: string; onBack: () => void }) {
+  const cls = useAsync(() => api.teacherClass(token, classId), [token, classId]);
   // Bài giao đang lọc: áp cho bảng điểm, ba thẻ "ai cần chú ý" và danh sách bài làm.
   const [assignment, setAssignment] = useState<string | null>(null);
-  const book = useAsync(() => api.gradebook(key, assignment), [key, assignment]);
+  const book = useAsync(() => api.gradebook(token, classId, assignment), [token, classId, assignment]);
   const [tab, setTab] = useState<Tab>("bang-diem");
   const [openSubmission, setOpenSubmission] = useState<string | null>(null);
 
-  if (cls.loading) return <Loading />;
+  const back = <button className="btn sm" onClick={onBack}><Icon as={ArrowLeft} />Danh sách lớp</button>;
+  if (cls.loading && !cls.data) return <Loading />;
   if (cls.error || !cls.data) {
     return (
       <div className="stack">
         <ErrorBox message={cls.error ?? "Không mở được lớp."} onRetry={cls.reload} />
-        <button className="btn" onClick={onLogout}>Dùng khoá khác</button>
+        <div>{back}</div>
       </div>
     );
   }
@@ -105,13 +163,13 @@ function Dashboard({ teacherKey: key, onLogout }: { teacherKey: string; onLogout
   return (
     <div className="stack">
       <div className="row">
+        {back}
         <div>
           <h1 style={{ margin: 0 }}>{c.name}</h1>
           <span className="muted">Mã lớp: <b style={{ letterSpacing: "0.15em" }}>{c.code}</b> · {c.members.length} học sinh</span>
         </div>
         <span className="spacer" />
         <button className="btn sm" onClick={refresh}><Icon as={RefreshCw} />Làm mới</button>
-        <button className="btn sm ghost" onClick={onLogout}><Icon as={LogOut} />Đóng lớp trên máy này</button>
       </div>
       <div className="tabs" role="tablist">
         {([["bang-diem", "Bảng điểm"], ["giao-bai", "Giao bài"], ["bai-lam", "Bài làm"], ["hoc-sinh", "Học sinh"]] as [Tab, string][]).map(([t, label]) => (
@@ -125,18 +183,60 @@ function Dashboard({ teacherKey: key, onLogout }: { teacherKey: string; onLogout
         <AttentionCards attention={book.data.attention} filtered={assignment !== null} onFilter={setAssignment} />
       )}
       {tab === "bang-diem" && <GradebookView book={book.data} loading={book.loading} error={book.error} />}
-      {tab === "giao-bai" && <Assign teacherKey={key} cls={c} onAssigned={refresh} />}
+      {tab === "giao-bai" && <Assign token={token} cls={c} onAssigned={refresh} />}
       {tab === "bai-lam" && (openSubmission
-        ? <SubmissionView teacherKey={key} id={openSubmission} onBack={() => setOpenSubmission(null)} />
+        ? <SubmissionView token={token} classId={c.id} id={openSubmission} onBack={() => setOpenSubmission(null)} />
         : <Submissions book={book.data} onOpen={setOpenSubmission} />)}
-      {tab === "hoc-sinh" && (
-        <div className="card">
-          {c.members.length === 0 ? <p className="muted" style={{ margin: 0 }}>Chưa có học sinh. Đưa mã lớp <b>{c.code}</b> cho học sinh vào mục “Lớp của em”.</p> : (
-            <table>
-              <thead><tr><th>Biệt danh</th><th>Vào lớp</th></tr></thead>
-              <tbody>{c.members.map((m) => <tr key={m.id}><td>{m.nickname}</td><td>{new Date(m.joined_at).toLocaleDateString("vi-VN")}</td></tr>)}</tbody>
-            </table>
-          )}
+      {tab === "hoc-sinh" && <Members token={token} cls={c} onChanged={refresh} />}
+    </div>
+  );
+}
+
+/** Tab "Học sinh": danh sách và nút xoá học sinh (xoá luôn mọi bài làm, có hộp xác nhận). */
+function Members({ token, cls: c, onChanged }: { token: string; cls: TeacherClass; onChanged: () => void }) {
+  const [msg, setMsg] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+
+  const remove = async (m: TeacherClass["members"][number]) => {
+    const lost = m.submission_count > 0 ? `${m.submission_count} bài làm của em sẽ bị xoá vĩnh viễn khỏi máy chủ và bảng điểm.` : "Em chưa nộp bài nào.";
+    if (!window.confirm(`Xoá “${m.nickname}” khỏi lớp ${c.name}?\n\n${lost} Không hoàn tác được.`)) return;
+    setErr(null);
+    setMsg(null);
+    setBusy(m.id);
+    try {
+      const out = await api.deleteMember(token, c.id, m.id);
+      setMsg(`Đã xoá “${out.nickname}” cùng ${out.deleted_submissions} bài làm.`);
+      onChanged();
+    } catch (e) {
+      setErr((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  return (
+    <div className="card stack">
+      {msg && <div className="notice small" role="status">{msg}</div>}
+      {err && <ErrorBox message={err} />}
+      {c.members.length === 0 ? <p className="muted" style={{ margin: 0 }}>Chưa có học sinh. Đưa mã lớp <b>{c.code}</b> cho học sinh vào mục “Lớp của em”.</p> : (
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Biệt danh</th><th>Bài đã nộp</th><th /></tr></thead>
+            <tbody>
+              {c.members.map((m) => (
+                <tr key={m.id}>
+                  <td>{m.nickname}<div className="small muted">Vào lớp {new Date(m.joined_at).toLocaleDateString("vi-VN")}</div></td>
+                  <td>{m.submission_count}</td>
+                  <td style={{ textAlign: "right" }}>
+                    <button className="btn sm danger" onClick={() => remove(m)} disabled={busy !== null} aria-label={`Xoá ${m.nickname} khỏi lớp`}>
+                      {busy === m.id ? "Đang xoá…" : "Xoá"}
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </div>
@@ -175,7 +275,7 @@ function GradebookView({ book, loading, error }: { book: Gradebook | null; loadi
   );
 }
 
-function Assign({ teacherKey: key, cls, onAssigned }: { teacherKey: string; cls: TeacherClass; onAssigned: () => void }) {
+function Assign({ token, cls, onAssigned }: { token: string; cls: TeacherClass; onAssigned: () => void }) {
   const passages = useAsync(() => api.passages(), []);
   const [due, setDue] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
@@ -185,7 +285,7 @@ function Assign({ teacherKey: key, cls, onAssigned }: { teacherKey: string; cls:
   const assign = async (id: string) => {
     setErr(null);
     try {
-      await api.assign(key, id, due ? new Date(due).toISOString() : null);
+      await api.assign(token, cls.id, id, due ? new Date(due).toISOString() : null);
       setMsg("Đã giao bài.");
       onAssigned();
     } catch (e) {
@@ -261,8 +361,8 @@ function Submissions({ book, onOpen }: { book: Gradebook | null; onOpen: (id: st
   );
 }
 
-function SubmissionView({ teacherKey: key, id, onBack }: { teacherKey: string; id: string; onBack: () => void }) {
-  const { data: s, error, loading } = useAsync(() => api.submission(key, id), [id]);
+function SubmissionView({ token, classId, id, onBack }: { token: string; classId: string; id: string; onBack: () => void }) {
+  const { data: s, error, loading } = useAsync(() => api.submission(token, classId, id), [token, classId, id]);
   const [active, setActive] = useState(0);
   if (loading) return <Loading />;
   if (error || !s) return <ErrorBox message={error ?? "Không tải được bài làm."} />;

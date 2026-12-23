@@ -128,14 +128,28 @@ async function request<T>(method: string, path: string, body?: unknown, headers:
     throw new ApiError(0, "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.");
   }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ApiError(res.status, data.error ?? `Lỗi ${res.status}`);
+  if (!res.ok) {
+    // Phiên giáo viên hết hạn hoặc đã đăng xuất ở máy khác: báo trang Giáo viên về màn đăng nhập.
+    if (res.status === 401 && "authorization" in headers) sessionExpired?.();
+    throw new ApiError(res.status, data.error ?? `Lỗi ${res.status}`);
+  }
   return data as T;
 }
 
+let sessionExpired: (() => void) | null = null;
+
+/** Gọi `fn` khi một yêu cầu kèm phiên giáo viên bị trả 401. Trả hàm huỷ đăng ký. */
+export function onTeacherSessionExpired(fn: () => void): () => void {
+  sessionExpired = fn;
+  return () => {
+    if (sessionExpired === fn) sessionExpired = null;
+  };
+}
+
 const member = (token?: string | null): Record<string, string> => (token ? { "x-member-token": token } : {});
-const teacher = (key: string) => ({ "x-teacher-key": key });
 const reviewer = (key: string) => ({ "x-reviewer-key": key });
 const session = (token: string) => ({ authorization: `Bearer ${token}` });
+const cls = (id: string, rest = "") => `/api/teacher/classes/${encodeURIComponent(id)}${rest}`;
 
 export const api = {
   health: () => request<Health>("GET", "/api/health"),
@@ -156,14 +170,22 @@ export const api = {
     request<{ member_token: string; class_name: string; nickname: string }>("POST", "/api/join", { code, nickname, parent_consent: parentConsent }),
   me: (token: string) => request<StudentHome>("GET", "/api/me", undefined, member(token)),
 
-  createClass: (name: string) => request<{ id: string; name: string; code: string; teacher_key: string }>("POST", "/api/classes", { name }),
-  teacherClass: (key: string) => request<TeacherClass>("GET", "/api/teacher/class", undefined, teacher(key)),
-  assign: (key: string, passageId: string, dueAt: string | null) =>
-    request<{ id: string }>("POST", "/api/teacher/assignments", { passage_id: passageId, due_at: dueAt }, teacher(key)),
+  // Giáo viên: mọi đường kèm mã phiên (`Authorization: Bearer`) và theo lớp.
+  teacherClasses: (token: string) => request<ClassSummary[]>("GET", "/api/teacher/classes", undefined, session(token)),
+  createClass: (token: string, name: string) => request<ClassRef>("POST", "/api/teacher/classes", { name }, session(token)),
+  /** Nhận lớp tạo bằng khoá giáo viên cũ về tài khoản; khoá hết hiệu lực sau đó. */
+  claimClass: (token: string, teacherKey: string) => request<ClassRef>("POST", "/api/teacher/claim", { teacher_key: teacherKey }, session(token)),
+  teacherClass: (token: string, classId: string) => request<TeacherClass>("GET", cls(classId), undefined, session(token)),
+  assign: (token: string, classId: string, passageId: string, dueAt: string | null) =>
+    request<{ id: string }>("POST", cls(classId, "/assignments"), { passage_id: passageId, due_at: dueAt }, session(token)),
   /** Bảng điểm, danh sách bài làm và thẻ "ai cần chú ý"; `assignment` lọc theo một bài giao. */
-  gradebook: (key: string, assignment: string | null = null) =>
-    request<Gradebook>("GET", `/api/teacher/gradebook${assignment ? `?assignment=${encodeURIComponent(assignment)}` : ""}`, undefined, teacher(key)),
-  submission: (key: string, id: string) => request<SubmissionDetail>("GET", `/api/teacher/submissions/${id}`, undefined, teacher(key)),
+  gradebook: (token: string, classId: string, assignment: string | null = null) =>
+    request<Gradebook>("GET", cls(classId, `/gradebook${assignment ? `?assignment=${encodeURIComponent(assignment)}` : ""}`), undefined, session(token)),
+  submission: (token: string, classId: string, id: string) =>
+    request<SubmissionDetail>("GET", cls(classId, `/submissions/${encodeURIComponent(id)}`), undefined, session(token)),
+  /** Xoá học sinh cùng mọi bài làm của em đó; trả số bài đã xoá. */
+  deleteMember: (token: string, classId: string, memberId: string) =>
+    request<{ nickname: string; deleted_submissions: number }>("DELETE", cls(classId, `/members/${encodeURIComponent(memberId)}`), undefined, session(token)),
 
   // Giáo viên đăng nhập: Google gửi `id_token`, đăng nhập thử (máy phát triển) gửi `subject`.
   login: (cred: { id_token: string } | { subject: string }) => request<{ token: string; teacher: TeacherAccount }>("POST", "/api/auth/login", cred),
@@ -256,11 +278,24 @@ export interface StudentHome {
   assignments: { id: string; passage_id: string; title: string; genre: Genre; level: number; due_at: string | null; best_score: number | null }[];
 }
 
+export interface ClassRef {
+  id: string;
+  name: string;
+  code: string;
+}
+
+/** Một lớp trong danh sách lớp của giáo viên. */
+export interface ClassSummary extends ClassRef {
+  member_count: number;
+  assignment_count: number;
+}
+
 export interface TeacherClass {
   id: string;
   name: string;
   code: string;
-  members: { id: string; nickname: string; joined_at: string }[];
+  /** `submission_count`: số bài đã nộp, sẽ mất khi xoá học sinh. */
+  members: { id: string; nickname: string; joined_at: string; submission_count: number }[];
   assignments: { id: string; passage_id: string; title: string; genre: Genre; level: number; due_at: string | null; submitted: number }[];
 }
 
