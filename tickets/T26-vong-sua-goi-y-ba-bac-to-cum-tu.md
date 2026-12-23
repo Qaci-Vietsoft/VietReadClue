@@ -6,7 +6,7 @@
 - **Ước lượng** 1–1,5 tuần
 - **Phụ thuộc** T23 (`cham_y`, bộ lọc từ khoá, `model_budget::call`). Phối hợp với T31 (mã lần làm, hàm lưu lần sửa, móc chặn gợi ý), T33 (view `answer_attempts` / `effective_answer_scores`), T34 (`recordRevision`), T30 (phán định từng ý lần sửa). C5 học khi mất mạng **không** thuộc ticket này (P1).
 - **Change OpenSpec** `openspec/changes/add-revise-loop/`
-- **Người nhận / PR** T26-2: agent, nhánh `feat/t26-2-lan-lam-khoa-diem`
+- **Người nhận / PR** T26-2: agent, nhánh `feat/t26-2-lan-lam-khoa-diem`, PR #19
 
 ## Mục tiêu
 
