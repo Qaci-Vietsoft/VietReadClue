@@ -68,6 +68,14 @@ pub struct TemplatePart {
     pub muc: String,
     pub loai: String,
     pub diem: f64,
+    /// Điểm đặt tạm vì tệp đề thật thiếu điểm của câu này (kho đề, T38): đề không mở tới khi
+    /// tệp ghi đủ điểm.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub diem_tam: bool,
+}
+
+fn is_false(b: &bool) -> bool {
+    !*b
 }
 
 /// Đổi điểm ra phần trăm điểm; `None` nếu điểm lẻ hơn 0,01.
@@ -258,6 +266,8 @@ pub enum Problem {
     LechLoai { so: i16, can: String, co: String },
     SaiVanBan { so: i16, can: i16, co: Option<i16> },
     NgoaiMau(i16),
+    /// Tệp đề thật không ghi điểm của câu này (mẫu đang đặt điểm tạm).
+    ThieuDiem(i16),
 }
 
 fn ten_muc(m: &str) -> &str {
@@ -282,6 +292,7 @@ impl fmt::Display for Problem {
             Problem::SaiVanBan { so, can, co: Some(co) } => write!(f, "câu {so} phải hỏi văn bản {can}, đang gắn văn bản {co}"),
             Problem::SaiVanBan { so, can, co: None } => write!(f, "câu {so} phải hỏi văn bản {can}, đang gắn văn bản ngoài đề"),
             Problem::NgoaiMau(so) => write!(f, "câu hỏi ở vị trí {so} không có trong mẫu"),
+            Problem::ThieuDiem(so) => write!(f, "câu {so} chưa có điểm trong tệp đề"),
         }
     }
 }
@@ -309,6 +320,7 @@ fn slot_problems(t: &ExamTemplate, slots: &[i16]) -> Vec<Problem> {
 /// một câu đã duyệt cùng mức, loại và văn bản; đủ văn bản của mẫu.
 pub fn open_problems(t: &ExamTemplate, slots: &[i16], questions: &[PlacedQuestion]) -> Vec<Problem> {
     let mut out = slot_problems(t, slots);
+    out.extend(t.cau.iter().filter(|c| c.diem_tam).map(|c| Problem::ThieuDiem(c.so)));
     let approved: Vec<_> = questions.iter().filter(|q| q.approved).collect();
     for part in &t.cau {
         let here: Vec<_> = approved.iter().filter(|q| q.exam_part == part.so).collect();
@@ -697,7 +709,7 @@ mod tests {
             cau: cau
                 .iter()
                 .enumerate()
-                .map(|(i, (v, m, d))| TemplatePart { so: i as i16 + 1, van_ban: *v, muc: m.to_string(), loai: "short".into(), diem: *d })
+                .map(|(i, (v, m, d))| TemplatePart { so: i as i16 + 1, van_ban: *v, muc: m.to_string(), loai: "short".into(), diem: *d, diem_tam: false })
                 .collect(),
             phan_viet: None,
             nguon: None,

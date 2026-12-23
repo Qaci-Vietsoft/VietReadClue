@@ -1,0 +1,179 @@
+{
+  "ma": "vao-10-ha-noi-2026-chinh-thuc",
+  "ky_thi": "vao_10",
+  "loai": "chinh_thuc",
+  "nam": 2026,
+  "dia_phuong": "Hà Nội",
+  "don_vi": "Sở GD&ĐT Hà Nội",
+  "khoi": 9,
+  "nguon_url": "https://example.invalid/de-gia/vao-10-ha-noi-2026-chinh-thuc",
+  "doi_chieu_url": "https://example.invalid/doi-chieu/vao-10-ha-noi-2026-chinh-thuc",
+  "dap_an": {
+    "loai": "tham_khao",
+    "url": "https://example.invalid/dap-an-gia",
+    "nguon": "Trang tổng hợp giả"
+  },
+  "mau": "ha-noi-2026",
+  "ghi_chu": "DỮ LIỆU GIẢ cho test: văn bản và câu hỏi do nhóm ReadClue tự viết, không phải đề thật.",
+  "van_ban": [
+    {
+      "so": 1,
+      "ten": "Trăng non trên bến sông",
+      "tac_gia": "Lê Thanh Thảo",
+      "nam_sang_tac": null,
+      "xuat_xu": "(Văn bản giả do nhóm ReadClue tự viết cho test)",
+      "the_loai": "tho",
+      "chu_de": [
+        "gia đình",
+        "thiên nhiên"
+      ],
+      "noi_dung": "Trăng non treo đầu bến\nNước lặng như tờ thư\nMẹ ngồi khâu áo cũ\nKim chỉ cũng hiền như\n\nCon nghe sông thở nhẹ\nCon nghe gió đi qua\nCon nghe lòng mẹ ấm\nThương mãi một mái nhà"
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "van_ban": 1,
+      "diem": 0.5,
+      "muc": "nhan_biet",
+      "dang": "the_loai_the_tho",
+      "de_bai": "Xác định thể thơ của văn bản.",
+      "huong_dan_cham": [
+        {
+          "y": "Thể thơ năm chữ",
+          "tu_khoa": [
+            "năm chữ",
+            "5 chữ",
+            "ngũ ngôn"
+          ],
+          "goi_y": "Em đếm số chữ trong mỗi dòng thơ."
+        }
+      ],
+      "can_cu": [
+        "Trăng non treo đầu bến"
+      ]
+    },
+    {
+      "so": 2,
+      "van_ban": 1,
+      "diem": 0.5,
+      "muc": "nhan_biet",
+      "dang": "chi_tiet_hinh_anh",
+      "de_bai": "Tìm những hình ảnh thiên nhiên trong khổ thơ thứ nhất.",
+      "huong_dan_cham": [
+        {
+          "y": "Trăng non",
+          "tu_khoa": [
+            "trăng"
+          ],
+          "goi_y": "Em nhìn lên đầu bến."
+        },
+        {
+          "y": "Nước lặng",
+          "tu_khoa": [
+            "nước"
+          ],
+          "goi_y": "Mặt sông thế nào?"
+        }
+      ],
+      "can_cu": [
+        "Trăng non treo đầu bến",
+        "Nước lặng như tờ thư"
+      ]
+    },
+    {
+      "so": 3,
+      "van_ban": 1,
+      "diem": 1,
+      "muc": "thong_hieu",
+      "dang": "bien_phap_tu_tu",
+      "de_bai": "Nêu tác dụng của phép điệp \"Con nghe\" trong khổ thơ thứ hai.",
+      "huong_dan_cham": [
+        {
+          "y": "Chỉ ra phép điệp \"Con nghe\"",
+          "tu_khoa": [
+            "điệp",
+            "lặp"
+          ],
+          "goi_y": "Cụm từ nào được nhắc lại?",
+          "diem": 0.25
+        },
+        {
+          "y": "Nhấn mạnh sự lắng nghe, cảm nhận tinh tế của người con",
+          "tu_khoa": [
+            "lắng nghe",
+            "cảm nhận"
+          ],
+          "goi_y": "Người con đang làm gì?",
+          "diem": 0.5
+        },
+        {
+          "y": "Tạo nhịp điệu cho khổ thơ",
+          "tu_khoa": [
+            "nhịp"
+          ],
+          "goi_y": "Đọc to khổ thơ, em thấy âm điệu thế nào?",
+          "diem": 0.25
+        }
+      ],
+      "can_cu": [
+        "Con nghe sông thở nhẹ"
+      ]
+    },
+    {
+      "so": 4,
+      "van_ban": 1,
+      "diem": 1,
+      "muc": "thong_hieu",
+      "dang": "noi_dung_chu_de",
+      "de_bai": "Nêu nội dung chính của văn bản.",
+      "huong_dan_cham": [
+        {
+          "y": "Tình yêu thương của mẹ",
+          "tu_khoa": [
+            "yêu thương",
+            "thương mẹ",
+            "lòng mẹ"
+          ],
+          "goi_y": "Hình ảnh nào gắn với người mẹ?"
+        },
+        {
+          "y": "Khung cảnh bến sông yên bình",
+          "tu_khoa": [
+            "yên bình",
+            "bình yên",
+            "yên ả"
+          ],
+          "goi_y": "Không gian bến sông ra sao?"
+        }
+      ]
+    },
+    {
+      "so": 5,
+      "van_ban": 1,
+      "diem": 1,
+      "muc": "van_dung",
+      "dang": "lien_he_ban_than",
+      "de_bai": "Từ văn bản, em hãy nêu một việc em có thể làm để thể hiện tình yêu với gia đình.",
+      "huong_dan_cham": [
+        {
+          "y": "Nêu một việc làm cụ thể",
+          "tu_khoa": [
+            "giúp",
+            "phụ",
+            "chăm"
+          ],
+          "goi_y": "Em có thể làm gì mỗi ngày ở nhà?"
+        },
+        {
+          "y": "Lí giải ngắn gọn",
+          "tu_khoa": [
+            "vì"
+          ],
+          "goi_y": "Vì sao việc đó thể hiện tình yêu?"
+        }
+      ]
+    }
+  ],
+  "phan_viet": "Phần Viết (giả): viết đoạn văn khoảng 200 chữ."
+}

@@ -28,7 +28,9 @@ pub struct RubricPoint {
     /// Gợi ý cho học sinh khi thiếu ý này. Không được chứa đáp án.
     #[serde(default)]
     pub goi_y: String,
-    #[serde(default = "one")]
+    /// Trọng số của ý. Hướng dẫn chấm của đề thật (kho đề, T38) ghi điểm từng ý bằng khoá
+    /// `diem` (ví dụ 0,25): tỉ lệ giữa các ý giữ nguyên nên dùng thẳng làm trọng số.
+    #[serde(default = "one", alias = "diem")]
     pub trong_so: f32,
 }
 
