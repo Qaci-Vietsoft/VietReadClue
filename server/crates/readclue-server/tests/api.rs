@@ -4,9 +4,15 @@
 //! `postgres://readclue:change-me@127.0.0.1:5433/readclue`). Mỗi test tạo một cơ sở dữ liệu tạm,
 //! nạp ngữ liệu mẫu, rồi xoá khi xong. Không đặt biến này thì test bỏ qua (in ra lý do).
 
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Once};
+use std::time::Duration;
+
+use async_trait::async_trait;
 use axum::body::Body;
 use axum::http::{Request, StatusCode};
 use http_body_util::BodyExt;
+use llm_gateway::{DeterministicFakeProvider, Gateway, ModelProvider, ModelReply, ProviderError, SealedPrompt};
 use readclue_server::content::{upsert, SeedPassage};
 use readclue_server::{router, AppState};
 use serde_json::{json, Value};
@@ -61,6 +67,12 @@ impl App {
         Self(router(AppState::new(pool, None)))
     }
 
+    /// Ứng dụng có mô hình giả tiền định (chấm luôn trả `diem` 0,5).
+    fn with_fake_model(pool: PgPool) -> Self {
+        let gateway = Gateway::new(Arc::new(DeterministicFakeProvider), Duration::from_secs(5));
+        Self(router(AppState::new(pool, Some(Arc::new(gateway))).with_ai_grading(true)))
+    }
+
     async fn call(&self, method: &str, path: &str, body: Option<Value>, headers: &[(&str, &str)]) -> (StatusCode, Value) {
         let mut req = Request::builder().method(method).uri(path);
         for (k, v) in headers {
@@ -111,6 +123,193 @@ async fn luyen_tap_khong_lo_dap_an_va_cham_dung() {
     assert_eq!(res["graded_by"], "rule");
     assert!(res["score"].as_f64().unwrap() >= 0.5);
     assert_eq!(res["evidence_ok"], true);
+    // Chấm từ khoá cũng trả `cham_y` đúng mẫu, trích dẫn là đoạn học sinh viết.
+    assert_eq!(res["cham_y"]["cach_cham"], "rule");
+    assert_eq!(res["cham_y"]["du_phong"], Value::Null);
+    assert_eq!(res["cham_y"]["y"][0]["trich"], "yen tinh");
+    assert_eq!(res["cham_y"]["diem"], res["score"]);
+    assert_no_rubric_leak(&r);
+    db.drop().await;
+}
+
+// ---------- Chấm từng ý với máy chấm giả (TC-011-1 → TC-011-5) ----------
+
+/// Máy chấm giả: trả đúng câu trả lời viết sẵn và đếm số lần được gọi. Nó chỉ nhận
+/// `SealedPrompt`, nên vẫn đi qua gateway và lớp che như mô hình thật.
+struct ScriptedGrader {
+    reply: String,
+    calls: Arc<AtomicUsize>,
+}
+
+#[async_trait]
+impl ModelProvider for ScriptedGrader {
+    async fn complete(&self, _prompt: SealedPrompt) -> Result<ModelReply, ProviderError> {
+        self.calls.fetch_add(1, Ordering::SeqCst);
+        Ok(ModelReply::new(self.reply.clone()))
+    }
+}
+
+fn app_with_model(pool: PgPool, provider: Arc<dyn ModelProvider>, ai_grading: bool) -> App {
+    let gateway = Arc::new(Gateway::new(provider, Duration::from_secs(5)));
+    App(router(AppState::new(pool, Some(gateway)).with_ai_grading(ai_grading)))
+}
+
+fn scripted(pool: PgPool, reply: &str) -> (App, Arc<AtomicUsize>) {
+    let calls = Arc::new(AtomicUsize::new(0));
+    let provider = Arc::new(ScriptedGrader { reply: reply.to_string(), calls: calls.clone() });
+    (app_with_model(pool, provider, true), calls)
+}
+
+const BAI_A: &str = "Tấm lòng son cho thấy người phụ nữ luôn giữ phẩm giá, thủy chung dù số phận do người khác định đoạt.";
+const BAI_B: &str = "Người phụ nữ rất thủy chung và trong sạch.";
+const BAI_C: &str = "Nguoi phu nu van giu tam long thuy chung du so phan do nguoi khac quyet dinh.";
+
+/// Nộp một câu trả lời cho câu 4 bài "Bánh trôi nước", trả về kết quả của câu đó.
+async fn nop_cau_4(app: &App, text: &str) -> Value {
+    let id = passage_id(app, "banh-troi-nuoc").await;
+    let (_, p) = app.call("GET", &format!("/api/passages/{id}"), None, &[]).await;
+    let q = p["questions"].as_array().unwrap().iter().find(|q| q["prompt"].as_str().unwrap().contains("tấm lòng son")).unwrap().clone();
+    let (status, r) = app
+        .call("POST", &format!("/api/passages/{id}/grade"), Some(json!({"answers": [{"question_id": q["id"], "text": text}]})), &[])
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_no_rubric_leak(&r);
+    r["results"][0].clone()
+}
+
+/// Dữ liệu trả cho học sinh không có nội dung ý, từ khoá hay trọng số (design D1).
+fn assert_no_rubric_leak(r: &Value) {
+    let text = r.to_string();
+    for secret in ["tu_khoa", "trong_so", "Thủy chung, son sắt", "Trong hoàn cảnh bị người khác định đoạt", "Tĩnh lặng, vắng vẻ"] {
+        assert!(!text.contains(secret), "lộ {secret} cho học sinh");
+    }
+    for res in r["results"].as_array().unwrap() {
+        for item in res["cham_y"]["y"].as_array().into_iter().flatten() {
+            let mut keys: Vec<&str> = item.as_object().unwrap().keys().map(String::as_str).collect();
+            keys.sort();
+            assert_eq!(keys, ["dat", "goi_y", "i", "trich"], "mỗi ý chỉ có gợi ý, đạt hay không và trích dẫn");
+        }
+    }
+}
+
+fn verdicts(items: &[(bool, &str)], extra: &str) -> String {
+    let y: Vec<Value> = items.iter().map(|(dat, trich)| json!({"dat": dat, "trich": trich})).collect();
+    format!("{{\"y\": {}, \"nhan_xet\": \"Em đã nêu được phẩm chất.\", \"goi_y\": \"Em thử đọc lại câu thơ thứ ba.\"{extra}}}", Value::Array(y))
+}
+
+fn dat(res: &Value) -> Vec<bool> {
+    res["cham_y"]["y"].as_array().unwrap().iter().map(|v| v["dat"].as_bool().unwrap()).collect()
+}
+
+#[tokio::test]
+async fn tc_011_1_bai_du_y_duoc_diem_toi_da() {
+    let Some(db) = TestDb::new().await else { return };
+    let (app, calls) = scripted(db.pool.clone(), &verdicts(&[(true, "giữ phẩm giá, thủy chung"), (true, "số phận do người khác định đoạt")], ""));
+    let res = nop_cau_4(&app, BAI_A).await;
+    assert_eq!(calls.load(Ordering::SeqCst), 1);
+    assert_eq!(res["score"], 1.0);
+    assert_eq!(res["graded_by"], "model");
+    assert_eq!(res["cham_y"]["cach_cham"], "model");
+    assert_eq!(res["cham_y"]["du_phong"], Value::Null);
+    assert_eq!(dat(&res), [true, true], "cả 2 ý ở danh sách đã nêu");
+    assert_eq!(res["cham_y"]["y"][0]["trich"], "giữ phẩm giá, thủy chung");
+    assert_eq!(res["cham_y"]["y"][1]["trich"], "số phận do người khác định đoạt");
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn tc_011_2_bai_thieu_y_duoc_nua_diem() {
+    let Some(db) = TestDb::new().await else { return };
+    let (app, _) = scripted(db.pool.clone(), &verdicts(&[(true, "thủy chung"), (false, "")], ""));
+    let res = nop_cau_4(&app, BAI_B).await;
+    assert_eq!(res["score"], 0.5);
+    assert_eq!(dat(&res), [true, false]);
+    let missing = &res["cham_y"]["y"][1];
+    assert_eq!(missing["trich"], "");
+    assert!(missing["goi_y"].as_str().unwrap().starts_with("Câu thơ thứ ba"), "ý còn thiếu kèm gợi ý soạn sẵn");
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn tc_011_3_chan_may_cham_bia_cau_chu() {
+    let Some(db) = TestDb::new().await else { return };
+    let (app, _) = scripted(db.pool.clone(), &verdicts(&[(true, "thủy chung"), (true, "do người khác định đoạt")], ""));
+    let res = nop_cau_4(&app, BAI_B).await;
+    assert_eq!(dat(&res), [true, false], "ý 2 có trích dẫn không nằm trong bài B nên không đạt");
+    assert_eq!(res["cham_y"]["y"][1]["trich"], "");
+    assert_eq!(res["score"], 0.5);
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn tc_011_4_bai_go_khong_dau_van_khop() {
+    let Some(db) = TestDb::new().await else { return };
+    let (app, _) = scripted(db.pool.clone(), &verdicts(&[(true, "thủy chung"), (false, "")], ""));
+    let res = nop_cau_4(&app, BAI_C).await;
+    assert_eq!(res["cham_y"]["y"][0]["dat"], true);
+    assert_eq!(res["cham_y"]["y"][0]["trich"], "thuy chung", "trích trả về đúng nguyên văn học sinh gõ");
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn tc_011_5_bo_qua_diem_may_tu_cho() {
+    let Some(db) = TestDb::new().await else { return };
+    let (app, _) = scripted(db.pool.clone(), &verdicts(&[(true, "thủy chung"), (false, "")], ", \"diem\": 1.0"));
+    let res = nop_cau_4(&app, BAI_B).await;
+    assert_eq!(res["score"], 0.5);
+    assert_eq!(res["cham_y"]["diem"], 0.5);
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn may_cham_gia_tien_dinh_khong_thap_hon_tu_khoa() {
+    let Some(db) = TestDb::new().await else { return };
+    let fake = app_with_model(db.pool.clone(), Arc::new(DeterministicFakeProvider), true);
+    let rule = App::new(db.pool.clone());
+    for bai in [BAI_A, BAI_B, BAI_C] {
+        let by_model = nop_cau_4(&fake, bai).await;
+        let by_rule = nop_cau_4(&rule, bai).await;
+        assert_eq!(by_model["cham_y"]["cach_cham"], "model");
+        assert_eq!(by_model["cham_y"]["y"].as_array().unwrap().len(), 2);
+        assert!(by_model["score"].as_f64() >= by_rule["score"].as_f64(), "{bai}");
+    }
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn cham_tu_khoa_khi_tat_ai_cau_trong_hoac_mo_hinh_tra_sai() {
+    let Some(db) = TestDb::new().await else { return };
+    // AI chấm tắt: không gọi mô hình, không ghi lý do dự phòng.
+    let calls = Arc::new(AtomicUsize::new(0));
+    let provider = Arc::new(ScriptedGrader { reply: verdicts(&[(true, "thủy chung"), (true, "trong sạch")], ""), calls: calls.clone() });
+    let off = app_with_model(db.pool.clone(), provider, false);
+    let res = nop_cau_4(&off, BAI_B).await;
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
+    assert_eq!(res["cham_y"]["cach_cham"], "rule");
+    assert_eq!(res["cham_y"]["du_phong"], Value::Null);
+    let (_, health) = off.call("GET", "/api/health", None, &[]).await;
+    assert_eq!(health["ai_grading"], false);
+
+    // Câu trống: không gọi mô hình, mọi ý không đạt.
+    let (on, calls) = scripted(db.pool.clone(), &verdicts(&[(true, "x"), (true, "y")], ""));
+    let res = nop_cau_4(&on, "  ").await;
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
+    assert_eq!(dat(&res), [false, false]);
+    assert_eq!(res["cham_y"]["cach_cham"], "rule");
+    let (_, health) = on.call("GET", "/api/health", None, &[]).await;
+    assert_eq!(health["ai_grading"], true);
+
+    // Mô hình trả sai định dạng hoặc sai số ý: chấm từ khoá, ghi lý do mô hình lỗi.
+    let thieu_mot_y = verdicts(&[(true, "thủy chung")], "");
+    for reply in ["không phải JSON", thieu_mot_y.as_str()] {
+        let (bad, calls) = scripted(db.pool.clone(), reply);
+        let res = nop_cau_4(&bad, BAI_B).await;
+        assert_eq!(calls.load(Ordering::SeqCst), 1);
+        assert_eq!(res["graded_by"], "rule");
+        assert_eq!(res["cham_y"]["cach_cham"], "rule");
+        assert_eq!(res["cham_y"]["du_phong"], "loi_mo_hinh");
+        assert_eq!(res["score"], 0.5, "điểm từ khoá của bài B");
+    }
     db.drop().await;
 }
 
@@ -339,5 +538,423 @@ async fn the_can_chu_y_tren_lop_mau() {
     let (_, empty) = app.call("GET", "/api/teacher/gradebook", None, &[("x-teacher-key", other_key)]).await;
     assert!(empty["attention"]["weakest"]["cell"].is_null());
     assert!(empty["attention"]["unsubmitted"].is_null());
+    db.drop().await;
+}
+
+// ---------- Bổ sung cho add-baseline-specs ----------
+
+const REVIEWER_KEY: &str = "khoa-duyet-chi-dung-trong-test";
+
+/// Bật quyền duyệt cho cả tiến trình test. Mọi test dùng cùng một giá trị nên đặt song song vẫn an toàn.
+fn reviewer() -> [(&'static str, &'static str); 1] {
+    static ONCE: Once = Once::new();
+    ONCE.call_once(|| std::env::set_var("READCLUE_REVIEWER_KEY", REVIEWER_KEY));
+    [("x-reviewer-key", REVIEWER_KEY)]
+}
+
+fn seed_file(slug: &str) -> SeedPassage {
+    let path = format!("{}/../../../content/seed/{slug}.json", env!("CARGO_MANIFEST_DIR"));
+    serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
+}
+
+fn assert_no_secret(v: &Value, where_: &str) {
+    let text = v.to_string();
+    for secret in ["answer_index", "rubric", "tu_khoa", "evidence"] {
+        assert!(!text.contains(secret), "{where_} lộ trường {secret}");
+    }
+}
+
+async fn count(pool: &PgPool, sql: &str) -> i64 {
+    sqlx::query_scalar(sql).fetch_one(pool).await.unwrap()
+}
+
+#[tokio::test]
+async fn nap_lai_thay_cau_seed_nhung_giu_cau_ai() {
+    let Some(db) = TestDb::new().await else { return };
+    let seed = seed_file("thu-dieu");
+    let pid: uuid::Uuid = sqlx::query_scalar("SELECT id FROM passages WHERE slug = 'thu-dieu'").fetch_one(&db.pool).await.unwrap();
+    sqlx::query(
+        "INSERT INTO questions (passage_id, position, kind, skill, prompt, choices, answer_index, evidence, status, origin)
+         VALUES ($1, 99, 'mcq', 'nhan_biet', 'Câu AI soạn', '[\"A\",\"B\"]', 0, '[]', 'draft', 'ai')",
+    )
+    .bind(pid)
+    .execute(&db.pool)
+    .await
+    .unwrap();
+
+    upsert(&db.pool, &seed, true).await.unwrap();
+
+    let n_seed = count(&db.pool, &format!("SELECT count(*) FROM questions WHERE passage_id = '{pid}' AND origin = 'seed'")).await;
+    let n_ai = count(&db.pool, &format!("SELECT count(*) FROM questions WHERE passage_id = '{pid}' AND origin = 'ai'")).await;
+    assert_eq!(n_seed, seed.questions.len() as i64, "câu seed được thay, không nhân đôi");
+    assert_eq!(n_ai, 1, "câu AI soạn phải được giữ");
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn duyet_cau_hoi_kiem_hop_le() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let key = reviewer();
+
+    let (status, list) = app.call("GET", "/api/review/questions?status=approved", None, &key).await;
+    assert_eq!(status, StatusCode::OK);
+    let list = list.as_array().unwrap().clone();
+    let mcq = list.iter().find(|q| q["kind"] == "mcq").unwrap();
+    let short = list.iter().find(|q| q["kind"] == "short").unwrap();
+    let mcq_id = mcq["id"].as_str().unwrap();
+    let short_id = short["id"].as_str().unwrap();
+
+    let (status, _) = app.call("PATCH", &format!("/api/review/questions/{mcq_id}"), Some(json!({"choices": ["Chỉ một"], "answer_index": 0})), &key).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "trắc nghiệm dưới 2 lựa chọn");
+
+    let (status, _) = app
+        .call("PATCH", &format!("/api/review/questions/{short_id}"), Some(json!({"rubric": [{"y": "Ý", "tu_khoa": [], "goi_y": "Gợi ý"}]})), &key)
+        .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "ý rubric không có từ khoá");
+
+    let (status, _) = app.call("PATCH", &format!("/api/review/questions/{mcq_id}"), Some(json!({"evidence": [999]})), &key).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "căn cứ ngoài văn bản");
+
+    // Chuyển về nháp thì biến mất khỏi bài luyện.
+    let pid = mcq["passage_id"].as_str().unwrap();
+    let (status, _) = app.call("PATCH", &format!("/api/review/questions/{mcq_id}"), Some(json!({"status": "draft"})), &key).await;
+    assert_eq!(status, StatusCode::OK);
+    let (_, p) = app.call("GET", &format!("/api/passages/{pid}"), None, &[]).await;
+    assert!(p["questions"].as_array().unwrap().iter().all(|q| q["id"] != mcq["id"]), "câu nháp vẫn hiện cho học sinh");
+
+    // Chưa có mô hình thì AI soạn nháp trả 503.
+    let (status, _) = app.call("POST", &format!("/api/review/passages/{pid}/draft-questions"), None, &key).await;
+    assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE);
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn luyen_tu_do_khong_luu_va_chan_bai_qua_dai() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let id = passage_id(&app, "thu-dieu").await;
+    let (_, p) = app.call("GET", &format!("/api/passages/{id}"), None, &[]).await;
+    let short = p["questions"].as_array().unwrap().iter().find(|q| q["kind"] == "short").unwrap().clone();
+
+    let (status, _) = app
+        .call("POST", &format!("/api/passages/{id}/grade"), Some(json!({"answers": [{"question_id": short["id"], "text": "Cảnh thu yên tĩnh"}]})), &[])
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(count(&db.pool, "SELECT count(*) FROM submissions").await, 0, "luyện tự do không được lưu bài");
+
+    let long = "a".repeat(2_001);
+    let (status, _) = app.call("POST", &format!("/api/passages/{id}/grade"), Some(json!({"answers": [{"question_id": short["id"], "text": long}]})), &[]).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn cham_bang_mo_hinh_gia() {
+    let Some(db) = TestDb::new().await else { return };
+    let plain = App::new(db.pool.clone());
+    let model = App::with_fake_model(db.pool.clone());
+    let id = passage_id(&plain, "thu-dieu").await;
+    let (_, p) = plain.call("GET", &format!("/api/passages/{id}"), None, &[]).await;
+    let short = p["questions"].as_array().unwrap().iter().find(|q| q["kind"] == "short").unwrap().clone();
+    let body = json!({"answers": [{"question_id": short["id"], "text": "Canh thu rat yen tinh, vang ve"}]});
+
+    let (_, by_rule) = plain.call("POST", &format!("/api/passages/{id}/grade"), Some(body.clone()), &[]).await;
+    let (status, by_model) = model.call("POST", &format!("/api/passages/{id}/grade"), Some(body), &[]).await;
+    assert_eq!(status, StatusCode::OK);
+    let r = &by_model["results"][0];
+    assert_eq!(r["graded_by"], "model");
+    assert_eq!(r["cham_y"]["cach_cham"], "model");
+    // T23: điểm tính từ các ý đạt (0–1), không lấy max với điểm từ khoá nữa.
+    let score = r["score"].as_f64().unwrap();
+    assert!((0.0..=1.0).contains(&score), "điểm ngoài khoảng 0–1: {score}");
+    assert_eq!(by_rule["results"][0]["graded_by"], "rule");
+
+    // Câu trống không gọi mô hình.
+    let (_, blank) = model
+        .call("POST", &format!("/api/passages/{id}/grade"), Some(json!({"answers": [{"question_id": short["id"], "text": "   "}]})), &[])
+        .await;
+    assert_eq!(blank["results"][0]["graded_by"], "rule");
+    assert_eq!(blank["results"][0]["score"], 0.0);
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn de_xep_muc_khong_lo_dap_an() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let (status, items) = app.call("GET", "/api/placement/items", None, &[]).await;
+    assert_eq!(status, StatusCode::OK);
+    let items = items.as_array().unwrap();
+    assert!(!items.is_empty());
+    assert_no_secret(&json!(items), "đề xếp mức");
+    let mut seen = std::collections::HashSet::new();
+    for it in items {
+        assert!(seen.insert(it["id"].as_str().unwrap().to_string()), "một văn bản xuất hiện hai lần");
+        assert_eq!(it["question"]["kind"], "mcq");
+        assert_ne!(it["question"]["skill"], "van_dung");
+    }
+    let qid = items[0]["question"]["id"].as_str().unwrap();
+    let (status, r) = app.call("POST", &format!("/api/questions/{qid}/check"), Some(json!({"choice": 0})), &[]).await;
+    assert_eq!(status, StatusCode::OK);
+    let keys: Vec<&String> = r.as_object().unwrap().keys().collect();
+    assert_eq!(keys, vec!["correct"], "kiểm lựa chọn chỉ được trả `correct`");
+    db.drop().await;
+}
+
+// ---------- Đề thi thử (T31-1) ----------
+
+use readclue_server::exam::{upsert_exam, upsert_template, ExamFile, ExamTemplate, Review};
+
+/// Mẫu thật ở `content/exams/templates`, dữ liệu thử ở `tests/fixtures/exams` (nhóm tự viết).
+fn read(path: &str) -> String {
+    std::fs::read_to_string(path).unwrap_or_else(|e| panic!("đọc {path}: {e}"))
+}
+
+macro_rules! fixture {
+    ($name:literal) => {
+        read(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/exams/", $name))
+    };
+}
+
+async fn nap_mau_ha_noi(pool: &PgPool) {
+    let t = ExamTemplate::parse(&read(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../content/exams/templates/ha-noi-2026.json"))).unwrap();
+    upsert_template(pool, &t).await.unwrap();
+}
+
+/// Đề thử Hà Nội với `duyet` câu đầu đã có bản ghi duyệt.
+fn de_ha_noi(duyet: usize) -> ExamFile {
+    let mut f: ExamFile = serde_json::from_str(&fixture!("ha-noi-2026-de-thu.json")).unwrap();
+    for q in f.cau.iter_mut().take(duyet) {
+        q.review = Some(Review { by: "reviewer:test".into(), at: chrono::Utc::now() });
+    }
+    f
+}
+
+async fn exam_question_ids(pool: &PgPool, exam: uuid::Uuid) -> Vec<String> {
+    let ids: Vec<uuid::Uuid> = sqlx::query_scalar("SELECT id FROM questions WHERE exam_id = $1 ORDER BY exam_part").bind(exam).fetch_all(pool).await.unwrap();
+    ids.into_iter().map(|i| i.to_string()).collect()
+}
+
+#[tokio::test]
+async fn nap_de_doc_lai_5_cau_nhap_theo_ma() {
+    let Some(db) = TestDb::new().await else { return };
+    nap_mau_ha_noi(&db.pool).await;
+    let exam = upsert_exam(&db.pool, &de_ha_noi(0), true).await.unwrap();
+
+    let rows: Vec<(i16, String, String, String)> = sqlx::query_as("SELECT exam_part, status, origin, skill FROM questions WHERE exam_id = $1 ORDER BY exam_part")
+        .bind(exam)
+        .fetch_all(&db.pool)
+        .await
+        .unwrap();
+    assert_eq!(rows.iter().map(|r| r.0).collect::<Vec<_>>(), vec![1, 2, 3, 4, 5]);
+    assert!(rows.iter().all(|r| r.1 == "draft" && r.2 == "ai"), "câu đề nguồn ai luôn nháp dù có --approve-demo: {rows:?}");
+    assert_eq!(rows.iter().map(|r| r.3.as_str()).collect::<Vec<_>>(), vec!["nhan_biet", "nhan_biet", "thong_hieu", "thong_hieu", "van_dung"]);
+
+    // Người duyệt sửa câu 3 trong kho; nạp lại tệp (chưa có bản ghi duyệt) không ghi đè, không nhân đôi câu.
+    sqlx::query("UPDATE questions SET status = 'approved', prompt = 'Đã sửa', reviewed_by = 'reviewer:x', reviewed_at = now() WHERE exam_id = $1 AND exam_part = 3")
+        .bind(exam)
+        .execute(&db.pool)
+        .await
+        .unwrap();
+    assert_eq!(upsert_exam(&db.pool, &de_ha_noi(0), false).await.unwrap(), exam);
+    let (n, kept): (i64, String) = sqlx::query_as("SELECT count(*), max(prompt) FILTER (WHERE exam_part = 3) FROM questions WHERE exam_id = $1")
+        .bind(exam)
+        .fetch_one(&db.pool)
+        .await
+        .unwrap();
+    assert_eq!((n, kept.as_str()), (5, "Đã sửa"));
+    db.drop().await;
+}
+
+/// TC-070-1: thêm mẫu TP.HCM (2 văn bản, 3 + 1 điểm) chỉ bằng tệp dữ liệu.
+#[tokio::test]
+async fn tc_070_1_them_tinh_khac_bang_du_lieu() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let t = ExamTemplate::parse(&fixture!("templates/tp-hcm-2026.json")).unwrap();
+    upsert_template(&db.pool, &t).await.unwrap();
+    let (total, texts): (f64, i64) = sqlx::query_as("SELECT total_points::float8, jsonb_array_length(texts)::int8 FROM exam_templates WHERE code = 'tp-hcm-2026'")
+        .fetch_one(&db.pool)
+        .await
+        .unwrap();
+    assert_eq!((total, texts), (4.0, 2));
+
+    let mut f: ExamFile = serde_json::from_str(&fixture!("tp-hcm-2026-de-thu.json")).unwrap();
+    for q in &mut f.cau {
+        q.review = Some(Review { by: "reviewer:test".into(), at: chrono::Utc::now() });
+    }
+    let exam = upsert_exam(&db.pool, &f, false).await.unwrap();
+
+    // Mỗi câu gắn đúng văn bản của nó theo mẫu: câu 1–4 văn bản 1 (3 điểm), câu 5 văn bản 2 (1 điểm).
+    let slots: Vec<(i16, i16)> = sqlx::query_as(
+        "SELECT q.exam_part, ep.slot FROM questions q JOIN exam_passages ep ON ep.passage_id = q.passage_id WHERE q.exam_id = $1 ORDER BY q.exam_part",
+    )
+    .bind(exam)
+    .fetch_all(&db.pool)
+    .await
+    .unwrap();
+    assert_eq!(slots, vec![(1, 1), (2, 1), (3, 1), (4, 1), (5, 2)]);
+
+    let (status, list) = app.call("GET", "/api/exams", None, &[]).await;
+    assert_eq!(status, StatusCode::OK);
+    let e = &list.as_array().unwrap()[0];
+    assert_eq!(e["mau"]["ten"], "TP.HCM · tuyển sinh 10 năm 2026");
+    assert_eq!((e["mau"]["tong"].as_f64(), e["mau"]["so_van_ban"].as_i64()), (Some(4.0), Some(2)));
+    db.drop().await;
+}
+
+/// TC-070-2: văn bản và câu của đề không hiện ở thư viện, bài đọc, xếp mức, và không chấm qua bài luyện.
+#[tokio::test]
+async fn tc_070_2_bai_trong_de_khong_hien_o_luyen_tap() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    nap_mau_ha_noi(&db.pool).await;
+    let exam = upsert_exam(&db.pool, &de_ha_noi(5), false).await.unwrap();
+    let exam_pid: uuid::Uuid = sqlx::query_scalar("SELECT passage_id FROM exam_passages WHERE exam_id = $1").bind(exam).fetch_one(&db.pool).await.unwrap();
+    let exam_pid = exam_pid.to_string();
+    let qids = exam_question_ids(&db.pool, exam).await;
+    let leaked = |v: &Value| {
+        let s = v.to_string();
+        s.contains(&exam_pid) || s.contains("thu-de-ha-noi") || s.contains("Khói bay lên") || qids.iter().any(|q| s.contains(q.as_str()))
+    };
+
+    // Thư viện: đủ 9 văn bản luyện tập, không có văn bản của đề.
+    let (_, list) = app.call("GET", "/api/passages", None, &[]).await;
+    assert_eq!(list.as_array().unwrap().len(), 9);
+    assert!(!leaked(&list), "thư viện lộ văn bản đề");
+    let (_, poems) = app.call("GET", "/api/passages?genre=tho&grade=9", None, &[]).await;
+    assert!(!leaked(&poems));
+
+    // Bài đọc (dùng cho luyện tập và ôn tập): văn bản của đề coi như không có.
+    let (status, _) = app.call("GET", &format!("/api/passages/{exam_pid}"), None, &[]).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+
+    // Đề xếp mức.
+    let (_, items) = app.call("GET", "/api/placement/items", None, &[]).await;
+    assert!(!items.as_array().unwrap().is_empty());
+    assert!(!leaked(&items), "đề xếp mức lộ văn bản đề");
+
+    // Đường chấm bài luyện từ chối câu của đề, qua văn bản của đề lẫn văn bản luyện tập.
+    let answer = json!({"answers": [{"question_id": qids[0], "text": "mẹ nhóm bếp", "evidence": [1]}]});
+    let (status, _) = app.call("POST", &format!("/api/passages/{exam_pid}/grade"), Some(answer.clone()), &[]).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let practice = passage_id(&app, "thu-dieu").await;
+    let (status, _) = app.call("POST", &format!("/api/passages/{practice}/grade"), Some(answer), &[]).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let (status, _) = app.call("POST", &format!("/api/questions/{}/check", qids[0]), Some(json!({"choice": 0})), &[]).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+
+    // Giáo viên không giao được văn bản của đề như bài luyện.
+    let (_, class) = app.call("POST", "/api/classes", Some(json!({"name": "9A"})), &[]).await;
+    let key = class["teacher_key"].as_str().unwrap();
+    let (status, _) = app.call("POST", "/api/teacher/assignments", Some(json!({"passage_id": exam_pid})), &[("x-teacher-key", key)]).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+
+    // Đề vẫn có trong danh sách đề thi thử.
+    let (_, exams) = app.call("GET", "/api/exams", None, &[]).await;
+    assert_eq!(exams.as_array().unwrap().len(), 1);
+    assert_eq!(exams[0]["mau"]["ten"], "Hà Nội · tuyển sinh 10 năm 2026");
+    assert_eq!(exams[0]["mau"]["tong"].as_f64(), Some(4.0));
+    db.drop().await;
+}
+
+/// TC-070-3: đề có 4/5 câu đã duyệt (hoặc câu duyệt lệch mức) không hiện trong danh sách đề.
+#[tokio::test]
+async fn tc_070_3_de_thieu_cau_khong_hien() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    nap_mau_ha_noi(&db.pool).await;
+    let exam = upsert_exam(&db.pool, &de_ha_noi(4), false).await.unwrap();
+
+    let (status, list) = app.call("GET", "/api/exams", None, &[]).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(list, json!([]), "đề còn câu 5 nháp không được hiện");
+
+    // Duyệt câu 5 trong kho: đề tự mở, không cần nạp lại.
+    sqlx::query("UPDATE questions SET status = 'approved', reviewed_at = now() WHERE exam_id = $1 AND exam_part = 5").bind(exam).execute(&db.pool).await.unwrap();
+    let (_, list) = app.call("GET", "/api/exams", None, &[]).await;
+    assert_eq!(list.as_array().unwrap().len(), 1);
+
+    // Vị trí câu 5 (vận dụng) gắn câu đã duyệt mức thông hiểu: đề đóng lại.
+    sqlx::query("UPDATE questions SET skill = 'thong_hieu' WHERE exam_id = $1 AND exam_part = 5").bind(exam).execute(&db.pool).await.unwrap();
+    let (_, list) = app.call("GET", "/api/exams", None, &[]).await;
+    assert_eq!(list, json!([]));
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn lop_hoc_quy_tac_ma_lop_biet_danh_va_bai_giao() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+
+    for _ in 0..50 {
+        let (_, c) = app.call("POST", "/api/classes", Some(json!({"name": "Lớp thử"})), &[]).await;
+        let code = c["code"].as_str().unwrap();
+        assert_eq!(code.len(), 6);
+        assert!(!code.chars().any(|ch| "0O1IL".contains(ch)), "mã lớp {code} có ký tự dễ nhầm");
+    }
+
+    let (_, a) = app.call("POST", "/api/classes", Some(json!({"name": "9A"})), &[]).await;
+    let (_, b) = app.call("POST", "/api/classes", Some(json!({"name": "9B"})), &[]).await;
+    let key_a = a["teacher_key"].as_str().unwrap();
+    let key_b = b["teacher_key"].as_str().unwrap();
+    let code_a = a["code"].as_str().unwrap();
+
+    let join = json!({"code": code_a, "nickname": "Mèo", "parent_consent": true});
+    let (_, joined) = app.call("POST", "/api/join", Some(join.clone()), &[]).await;
+    let (status, _) = app.call("POST", "/api/join", Some(join), &[]).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "biệt danh trùng trong lớp");
+
+    // Giao lại cùng văn bản: cập nhật hạn nộp, không tạo bài giao thứ hai.
+    let pid = passage_id(&app, "doc-sach-moi-ngay").await;
+    let (_, first) = app.call("POST", "/api/teacher/assignments", Some(json!({"passage_id": pid})), &[("x-teacher-key", key_a)]).await;
+    let (_, second) = app
+        .call("POST", "/api/teacher/assignments", Some(json!({"passage_id": pid, "due_at": "2027-01-15T10:00:00Z"})), &[("x-teacher-key", key_a)])
+        .await;
+    assert_eq!(first["id"], second["id"]);
+    let (n, due): (i64, Option<chrono::DateTime<chrono::Utc>>) =
+        sqlx::query_as("SELECT count(*), max(due_at) FROM assignments WHERE passage_id = $1").bind(uuid::Uuid::parse_str(&pid).unwrap()).fetch_one(&db.pool).await.unwrap();
+    assert_eq!(n, 1);
+    assert_eq!(due.unwrap().to_rfc3339(), "2027-01-15T10:00:00+00:00");
+
+    // Nộp kèm mã bài giao của lớp khác: bài vẫn lưu nhưng không tính cho bài giao đó.
+    let (_, other) = app.call("POST", "/api/teacher/assignments", Some(json!({"passage_id": pid})), &[("x-teacher-key", key_b)]).await;
+    let token = joined["member_token"].as_str().unwrap();
+    let (_, p) = app.call("GET", &format!("/api/passages/{pid}"), None, &[]).await;
+    let answers: Vec<Value> = p["questions"].as_array().unwrap().iter().map(|q| json!({"question_id": q["id"], "choice": 0, "text": "đọc sách"})).collect();
+    let (status, _) = app
+        .call("POST", &format!("/api/passages/{pid}/grade"), Some(json!({"answers": answers, "assignment_id": other["id"]})), &[("x-member-token", token)])
+        .await;
+    assert_eq!(status, StatusCode::OK);
+    let linked = count(&db.pool, "SELECT count(*) FROM submissions WHERE assignment_id IS NOT NULL").await;
+    let total = count(&db.pool, "SELECT count(*) FROM submissions").await;
+    assert_eq!((total, linked), (1, 0));
+
+    // Dữ liệu bài giao của học sinh không lộ đáp án.
+    let (_, me) = app.call("GET", "/api/me", None, &[("x-member-token", token)]).await;
+    assert_eq!(me["assignments"].as_array().unwrap().len(), 1);
+    assert_no_secret(&me, "/api/me");
+    db.drop().await;
+}
+
+#[tokio::test]
+async fn van_ban_khong_thuoc_hai_de_hay_trung_bai_luyen() {
+    let Some(db) = TestDb::new().await else { return };
+    nap_mau_ha_noi(&db.pool).await;
+    upsert_exam(&db.pool, &de_ha_noi(0), false).await.unwrap();
+
+    let mut other = de_ha_noi(0);
+    other.slug = "ha-noi-2026-de-thu-khac".into();
+    for q in &mut other.cau {
+        q.id = Some(uuid::Uuid::new_v4());
+    }
+    let err = upsert_exam(&db.pool, &other, false).await.unwrap_err().to_string();
+    assert!(err.contains("thuộc hai đề"), "{err}");
+
+    // Dùng văn bản luyện tập làm văn bản đề bị từ chối.
+    other.van_ban[0].passage.slug = "thu-dieu".into();
+    let err = upsert_exam(&db.pool, &other, false).await.unwrap_err().to_string();
+    assert!(err.contains("luyện tập"), "{err}");
     db.drop().await;
 }

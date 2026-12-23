@@ -284,8 +284,17 @@ fn the_gateway_builds_its_own_shield_and_nobody_can_swap_it() {
     }
 }
 
-/// ReadClue không có đường ra nào khác: chỉ `llm-gateway` được dùng khách HTTP.
+/// Ngoài gateway, chỉ `llm-gateway` được dùng khách HTTP để gọi mô hình.
 const GATEWAY_CLIENT: &str = "reqwest";
+
+/// Ngoại lệ duy nhất, có chủ ý (T27, `platform/teacher-accounts`): máy chủ tải khoá công khai
+/// của Google để kiểm ID token khi giáo viên đăng nhập. Chỉ được làm đúng việc đó, ở đúng một
+/// tệp; [`key_fetch_stays_a_single_fixed_get`] canh điều kiện này.
+const KEY_FETCH_CRATE: &str = "readclue-server";
+const KEY_FETCH_CLIENT: &str = "reqwest";
+const KEY_FETCH_FILE: &str = "crates/readclue-server/src/google_keys.rs";
+const KEY_FETCH_URL_LINE: &str =
+    "\"https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com\";";
 
 #[test]
 fn no_crate_can_open_its_own_way_out() {
@@ -301,6 +310,10 @@ fn no_crate_can_open_its_own_way_out() {
             // Gateway là nơi duy nhất được nói chuyện với mô hình; khách HTTP của nó chỉ dùng
             // trong `local_model.rs` và chỉ gửi SealedPrompt (xem `local_model_only_sends_the_sealed_prompt`).
             if name == "llm-gateway" && *client == GATEWAY_CLIENT {
+                continue;
+            }
+            // Máy chủ chỉ được dùng khách HTTP để tải khoá Google (xem `key_fetch_stays_a_single_fixed_get`).
+            if name == KEY_FETCH_CRATE && *client == KEY_FETCH_CLIENT {
                 continue;
             }
             if source.lines().any(|line| {
@@ -455,4 +468,56 @@ fn local_model_only_sends_the_sealed_prompt() {
         assert!(call_arguments(&code, method).is_empty(), "local_model.rs không được gọi `.{method}(`");
     }
     assert!(code.contains(".no_proxy()"), "không đi qua proxy");
+}
+
+#[test]
+fn key_fetch_stays_a_single_fixed_get() {
+    let root = workspace_root();
+
+    // 1. Trong máy chủ, chỉ một tệp được nhắc tới khách HTTP (kể cả `src/bin`, `tests`).
+    let mentions: Vec<String> = rust_sources(&root.join("crates").join(KEY_FETCH_CRATE))
+        .into_iter()
+        .filter(|path| {
+            let source = std::fs::read_to_string(path).unwrap_or_default();
+            without_comments(&source).contains(KEY_FETCH_CLIENT)
+        })
+        .map(|path| path.strip_prefix(&root).unwrap().to_string_lossy().replace('\\', "/"))
+        .collect();
+    assert_eq!(
+        mentions,
+        vec![KEY_FETCH_FILE.to_string()],
+        "chỉ {KEY_FETCH_FILE} được dùng {KEY_FETCH_CLIENT}: mọi đường ra mạng khác của máy chủ phải qua llm-gateway"
+    );
+
+    // 2. Tệp đó chỉ GET đúng địa chỉ khoá cố định của Google, không gửi dữ liệu nào đi.
+    let source = std::fs::read_to_string(root.join(KEY_FETCH_FILE)).unwrap();
+    let code = without_comments(&source);
+    assert!(code.contains(KEY_FETCH_URL_LINE), "địa chỉ khoá phải là hằng số cố định của Google");
+    assert_eq!(
+        code.matches("https://").count(),
+        1,
+        "{KEY_FETCH_FILE} chỉ được có đúng một địa chỉ"
+    );
+    assert_eq!(
+        call_arguments(&code, "get")
+            .into_iter()
+            .filter(|argument| *argument != "kid")
+            .collect::<Vec<_>>(),
+        vec!["GOOGLE_JWKS"],
+        "chỉ được một yêu cầu GET tới GOOGLE_JWKS (`.get(kid)` là tra bảng khoá trong bộ nhớ)"
+    );
+    for method in [
+        "post", "put", "patch", "delete", "head", "request", "body", "query", "form", "header",
+        "headers", "bearer_auth", "basic_auth", "multipart",
+    ] {
+        assert!(
+            call_arguments(&code, method).is_empty(),
+            "{KEY_FETCH_FILE} không được gọi `.{method}(`: không gửi dữ liệu nào ra ngoài"
+        );
+    }
+    assert!(
+        call_arguments(&code, "json").iter().all(|argument| argument.is_empty()),
+        "chỉ được đọc JSON trả về (`.json()`), không gửi JSON đi"
+    );
+    assert!(!code.contains("reqwest::get("), "không dùng lối tắt reqwest::get");
 }

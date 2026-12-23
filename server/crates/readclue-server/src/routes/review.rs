@@ -1,6 +1,7 @@
 //! Duyệt kho câu hỏi dùng chung và nhờ AI soạn nháp.
 
 use super::*;
+use crate::drafting::parse_drafts;
 
 // ---------- Duyệt câu hỏi ----------
 
@@ -159,27 +160,4 @@ pub(super) async fn draft_questions(State(state): State<AppState>, headers: Head
         saved += 1;
     }
     Ok(Json(json!({ "drafted": saved })))
-}
-
-#[derive(Deserialize)]
-pub(super) struct Draft {
-    kind: String,
-    skill: String,
-    prompt: String,
-    choices: Option<Vec<String>>,
-    answer_index: Option<i32>,
-    rubric: Option<Vec<RubricPoint>>,
-    #[serde(default)]
-    evidence: Vec<usize>,
-    explanation: Option<String>,
-}
-
-pub(super) fn parse_drafts(reply: &str) -> Vec<Draft> {
-    let (Some(start), Some(end)) = (reply.find('['), reply.rfind(']')) else {
-        return Vec::new();
-    };
-    let Ok(items) = serde_json::from_str::<Vec<Value>>(&reply[start..=end]) else {
-        return Vec::new();
-    };
-    items.into_iter().filter_map(|v| serde_json::from_value(v).ok()).collect()
 }

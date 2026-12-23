@@ -24,8 +24,9 @@ pub enum Task {
     /// danh, nên nó nằm **trong** văn bản bị che (dòng đầu `Câu hỏi: …`), không đi vòng qua lớp
     /// che bằng một trường riêng.
     Answer,
-    /// Chấm câu trả lời ngắn của học sinh theo rubric (ReadClue). Văn bản gồm đoạn đọc, câu hỏi,
-    /// rubric và câu trả lời; mô hình trả JSON `{"diem": 0..1, "nhan_xet": "...", "goi_y": "..."}`.
+    /// Chấm câu trả lời ngắn của học sinh theo từng ý rubric (ReadClue). Văn bản gồm câu hỏi,
+    /// rubric, câu trả lời và đoạn đọc; mô hình trả JSON
+    /// `{"y": [{"dat": bool, "trich": "..."}], "nhan_xet": "...", "goi_y": "..."}`.
     Grade,
     /// Soạn nháp câu hỏi đọc hiểu theo khung 3 mức cho một văn bản (ReadClue). Kết quả luôn là
     /// bản nháp, giáo viên duyệt rồi mới vào kho.

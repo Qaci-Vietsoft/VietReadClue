@@ -1,0 +1,95 @@
+{
+  "slug": "tp-hcm-2026-de-thu",
+  "mau": "tp-hcm-2026",
+  "ten": "Đề thử TP.HCM (dữ liệu thử)",
+  "ghi_chu": "DỮ LIỆU THỬ do nhóm tự viết cho TC-070-1 (thêm tỉnh bằng dữ liệu, 2 văn bản 3 + 1 điểm). Không phải đề thật.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "thu-de-hcm-luong-rau",
+        "title": "Luống rau của ông (dữ liệu thử)",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue tự viết để chạy thử",
+        "license": "original",
+        "license_note": "Dữ liệu thử do nhóm tự viết, chỉ dùng trong test.",
+        "genre": "truyen",
+        "grade": 9,
+        "body": "Chiều nào ông cũng ra bờ sông tưới mấy luống rau. Thằng Tí đi theo, tay xách cái bình tưới nhỏ. Ông bảo rau cũng như người, phải chăm thì mới lớn.\nCó hôm mưa to, ông vẫn ra che cho luống cải non. Tí hỏi sao ông không nghỉ. Ông cười: “Cây nó chờ mình đấy.”"
+      }
+    },
+    {
+      "so": 2,
+      "passage": {
+        "slug": "thu-de-hcm-doc-sach",
+        "title": "Đi xa bằng trang sách (dữ liệu thử)",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue tự viết để chạy thử",
+        "license": "original",
+        "license_note": "Dữ liệu thử do nhóm tự viết, chỉ dùng trong test.",
+        "genre": "nghi_luan",
+        "grade": 9,
+        "body": "Đọc sách giúp ta đi xa mà không cần rời khỏi nhà. Mỗi cuốn sách mở ra một vùng đất mới. Vì thế, mỗi ngày nên dành ít phút để đọc."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "d0d3085a-8f33-4114-b466-bd713753c34d",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ông thường làm việc gì vào buổi chiều?",
+      "rubric": [
+        { "y": "Tưới rau", "tu_khoa": ["tưới rau", "tưới"], "goi_y": "Đọc câu mở đầu của văn bản." }
+      ],
+      "evidence": ["Chiều nào ông cũng ra bờ sông tưới mấy luống rau"]
+    },
+    {
+      "so": 2,
+      "id": "72728bdf-e772-4ecc-ae9f-e18478dec813",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tí mang theo vật gì khi đi cùng ông?",
+      "rubric": [
+        { "y": "Cái bình tưới nhỏ", "tu_khoa": ["bình tưới"], "goi_y": "Tay Tí cầm gì?" }
+      ],
+      "evidence": ["tay xách cái bình tưới nhỏ"]
+    },
+    {
+      "so": 3,
+      "id": "782df723-ddc4-4252-90f2-774cf229cd89",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Lời ông “rau cũng như người, phải chăm thì mới lớn” có ý nghĩa gì?",
+      "rubric": [
+        { "y": "Cần chăm sóc, kiên trì", "tu_khoa": ["chăm sóc", "kiên trì", "cần cù"], "goi_y": "Muốn rau lớn, người trồng phải làm gì mỗi ngày?" },
+        { "y": "Con người cũng cần được quan tâm", "tu_khoa": ["quan tâm", "yêu thương", "dạy dỗ"], "goi_y": "Ông so sánh rau với ai? Người ấy cần gì để lớn lên?" }
+      ],
+      "evidence": ["Ông bảo rau cũng như người"]
+    },
+    {
+      "so": 4,
+      "id": "ad0f8d4f-de7a-4067-8603-acaa0380736d",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Em học được gì từ cách ông chăm luống rau? (viết 5–7 dòng)",
+      "rubric": [
+        { "y": "Tinh thần trách nhiệm, tận tâm", "tu_khoa": ["trách nhiệm", "chu đáo", "tận tâm"], "goi_y": "Trời mưa to ông vẫn ra vườn: điều đó cho thấy ông là người thế nào?" },
+        { "y": "Sự bền bỉ", "tu_khoa": ["kiên trì", "bền bỉ", "không bỏ cuộc"], "goi_y": "Ông làm việc ấy một hôm hay mỗi ngày?" }
+      ],
+      "evidence": ["Có hôm mưa to, ông vẫn ra che cho luống cải non"]
+    },
+    {
+      "so": 5,
+      "id": "abf93744-031e-4ae1-8db6-c362b266fe67",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Theo tác giả, vì sao mỗi ngày nên dành thời gian đọc sách?",
+      "rubric": [
+        { "y": "Sách mở rộng hiểu biết, đưa ta đi xa", "tu_khoa": ["đi xa", "hiểu biết", "vùng đất mới", "mở rộng"], "goi_y": "Tác giả nói mỗi cuốn sách mở ra điều gì?" }
+      ],
+      "evidence": ["Mỗi cuốn sách mở ra một vùng đất mới"]
+    }
+  ]
+}

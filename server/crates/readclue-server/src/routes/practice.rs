@@ -9,13 +9,13 @@ pub(super) struct PassageFilter {
 }
 
 pub(super) async fn list_passages(State(state): State<AppState>, Query(f): Query<PassageFilter>) -> ApiResult<Vec<PassageSummary>> {
-    let rows: Vec<(Uuid, String, String, Option<String>, String, i16, i16, String, i64)> = sqlx::query_as(
+    let rows: Vec<(Uuid, String, String, Option<String>, String, i16, i16, String, i64)> = sqlx::query_as(&format!(
         "SELECT p.id, p.slug, p.title, p.author, p.genre, p.grade, p.level, p.license,
-                count(q.id) FILTER (WHERE q.status = 'approved')
+                count(q.id) FILTER (WHERE q.status = 'approved' AND q.exam_id IS NULL)
          FROM passages p LEFT JOIN questions q ON q.passage_id = p.id
-         WHERE ($1::text IS NULL OR p.genre = $1) AND ($2::smallint IS NULL OR p.grade = $2)
+         WHERE ($1::text IS NULL OR p.genre = $1) AND ($2::smallint IS NULL OR p.grade = $2) AND {NOT_EXAM_PASSAGE}
          GROUP BY p.id ORDER BY p.level, p.grade, p.title",
-    )
+    ))
     .bind(&f.genre)
     .bind(f.grade)
     .fetch_all(&state.pool)
@@ -31,7 +31,7 @@ pub(super) async fn list_passages(State(state): State<AppState>, Query(f): Query
 }
 
 pub(super) async fn get_passage(State(state): State<AppState>, Path(id): Path<Uuid>) -> ApiResult<Value> {
-    let p = load_passage(&state, id).await?;
+    let p = load_practice_passage(&state, id).await?;
     let questions = approved_questions(&state, id).await?;
     let mut out = passage_json(&p);
     out["questions"] = questions.iter().map(QuestionRow::public).collect();
@@ -67,10 +67,18 @@ pub(super) struct GradedAnswer {
     explanation: Option<String>,
     /// Đáp án đúng của câu trắc nghiệm, chỉ trả về sau khi đã nộp.
     correct_index: Option<i32>,
+    /// Giữ cho web cũ; với câu trả lời ngắn luôn bằng `cham_y.cach_cham`.
     graded_by: &'static str,
+    /// Kết quả theo từng ý (design D1), chỉ có ở câu trả lời ngắn. Không chứa nội dung ý, từ
+    /// khoá hay trọng số.
+    cham_y: Option<ChamY>,
 }
 
 const MAX_ANSWER_CHARS: usize = 2_000;
+
+/// Thời hạn riêng cho một lời chấm bằng mô hình (design D5), ngắn hơn thời hạn chung của gateway
+/// để học sinh không phải chờ lâu.
+const GRADE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(20);
 
 pub(super) async fn grade(
     State(state): State<AppState>,
@@ -108,6 +116,7 @@ pub(super) async fn grade(
             explanation: q.explanation.clone(),
             correct_index: None,
             graded_by: "rule",
+            cham_y: None,
         };
         if q.kind == "mcq" {
             r.correct = a.choice.is_some() && a.choice == q.answer_index;
@@ -137,50 +146,66 @@ pub(super) async fn grade(
 
 pub(super) async fn grade_short(state: &AppState, p: &PassageRow, q: &QuestionRow, text: &str, r: &mut GradedAnswer) {
     let rubric = q.rubric();
-    if text.trim().is_empty() {
-        r.feedback.push("Em chưa viết câu trả lời.".into());
-        r.feedback.extend(grading::hints_for_missing(&rubric, &vec![false; rubric.len()]));
-        return;
-    }
-    let rule = grading::rule_grade(text, &rubric);
-    r.score = rule.score;
-    let hints = grading::hints_for_missing(&rubric, &rule.matched);
-
-    if let Some(model) = model_grade(state, p, q, &rubric, text).await {
-        r.graded_by = "model";
-        // Mô hình nhận được diễn đạt khác; từ khoá không bao giờ kéo điểm xuống dưới mức đã khớp.
-        r.score = model.diem.max(rule.score);
-        if !model.nhan_xet.is_empty() {
-            r.feedback.push(model.nhan_xet);
+    // Câu trống, AI chấm tắt hoặc chưa cấu hình mô hình: chấm từ khoá, không ghi lý do dự phòng.
+    let use_model = state.ai_grading && state.gateway.is_some() && !text.trim().is_empty();
+    let grade = if use_model {
+        match model_grade(state, p, q, &rubric, text).await {
+            Ok(grade) => grade,
+            Err(reason) => ItemGrade { du_phong: Some(reason), ..grading::rule_items(text, &rubric) },
         }
-        if r.score < 1.0 && !model.goi_y.is_empty() {
-            r.feedback.push(model.goi_y);
-        }
-    } else if r.score >= 1.0 {
-        r.feedback.push("Em đã nêu đủ các ý chính.".into());
     } else {
-        r.feedback.extend(hints);
+        grading::rule_items(text, &rubric)
+    };
+
+    r.score = grade.diem;
+    r.correct = grade.diem >= PASS;
+    r.graded_by = grade.cach_cham.label();
+    if !grade.nhan_xet.is_empty() {
+        r.feedback.push(grade.nhan_xet.clone());
     }
-    r.correct = r.score >= PASS;
+    match grade.cach_cham {
+        // Chấm từ khoá: mỗi gợi ý của ý thiếu (tối đa hai) là một dòng góp ý, như web cũ.
+        grading::GradedBy::Rule => {
+            let matched: Vec<bool> = grade.items.iter().map(|v| v.dat).collect();
+            r.feedback.extend(grading::hints_for_missing(&rubric, &matched));
+        }
+        grading::GradedBy::Model => {
+            if !grade.goi_y.is_empty() && grade.goi_y != grade.nhan_xet {
+                r.feedback.push(grade.goi_y.clone());
+            }
+        }
+    }
+    r.cham_y = Some(grade.for_student(&rubric));
 }
 
-pub(super) async fn model_grade(state: &AppState, p: &PassageRow, q: &QuestionRow, rubric: &[RubricPoint], text: &str) -> Option<grading::ModelGrade> {
-    let gateway = state.gateway.as_ref()?;
-    let _slot = state.model_slots.try_acquire().ok()?; // máy mô hình bận: chấm theo từ khoá
+/// Chấm bằng mô hình theo từng ý. Lỗi trả về lý do để chấm từ khoá thay (design D7, phần
+/// semaphore và thời hạn; trần ngày, giới hạn người gửi và bộ nhớ tạm thuộc T23-2).
+pub(super) async fn model_grade(state: &AppState, p: &PassageRow, q: &QuestionRow, rubric: &[RubricPoint], text: &str) -> Result<ItemGrade, Fallback> {
+    let gateway = state.gateway.as_ref().ok_or(Fallback::ModelError)?;
+    let _slot = state.model_slots.try_acquire().map_err(|_| Fallback::Busy)?; // máy mô hình bận
     let prompt = grading::grade_prompt(&p.body, &q.prompt, rubric, text);
     let mut session = ShieldSession::new();
-    match gateway.send(&mut session, Task::Grade, &prompt).await {
-        Ok(done) => grading::parse_model_grade(&done.text),
-        Err(error) => {
-            tracing::warn!(%error, "mô hình chấm lỗi, dùng điểm theo từ khoá");
-            None
+    let reply = match tokio::time::timeout(GRADE_TIMEOUT, gateway.send(&mut session, Task::Grade, &prompt)).await {
+        Ok(Ok(done)) => done.text,
+        Ok(Err(error)) => {
+            tracing::warn!(%error, "mô hình chấm lỗi, chấm theo từ khoá");
+            return Err(Fallback::ModelError);
         }
-    }
+        Err(_) => {
+            tracing::warn!("mô hình chấm quá {} giây, chấm theo từ khoá", GRADE_TIMEOUT.as_secs());
+            return Err(Fallback::ModelError);
+        }
+    };
+    // Văn bản đã khôi phục chỗ giữ, nên trích dẫn so được với bài làm gốc.
+    grading::merge_model(text, rubric, &reply).ok_or_else(|| {
+        tracing::warn!("mô hình chấm trả sai định dạng hoặc sai số ý, chấm theo từ khoá");
+        Fallback::ModelError
+    })
 }
 
 /// Đề xếp mức: mỗi văn bản một câu trắc nghiệm nhận biết/thông hiểu, xếp theo độ khó.
 pub(super) async fn placement_items(State(state): State<AppState>) -> ApiResult<Vec<Value>> {
-    let passages = sqlx::query_as::<_, PassageRow>(&format!("SELECT {PASSAGE_COLS} FROM passages ORDER BY level, grade"))
+    let passages = sqlx::query_as::<_, PassageRow>(&format!("SELECT {PASSAGE_COLS} FROM passages p WHERE {NOT_EXAM_PASSAGE} ORDER BY level, grade"))
         .fetch_all(&state.pool)
         .await?;
     let mut items = Vec::new();
@@ -201,7 +226,7 @@ pub(super) struct ChoiceIn {
 }
 
 pub(super) async fn check_choice(State(state): State<AppState>, Path(id): Path<Uuid>, Json(c): Json<ChoiceIn>) -> ApiResult<Value> {
-    let answer: Option<Option<i32>> = sqlx::query_scalar("SELECT answer_index FROM questions WHERE id = $1 AND status = 'approved' AND kind = 'mcq'")
+    let answer: Option<Option<i32>> = sqlx::query_scalar("SELECT answer_index FROM questions WHERE id = $1 AND status = 'approved' AND kind = 'mcq' AND exam_id IS NULL")
         .bind(id)
         .fetch_optional(&state.pool)
         .await?;

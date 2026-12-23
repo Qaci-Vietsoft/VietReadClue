@@ -12,14 +12,27 @@ path = "src/main.rs"
 name = "seed"
 path = "src/bin/seed.rs"
 
+[[bin]]
+name = "eval-grading"
+path = "src/bin/eval_grading.rs"
+
+[[bin]]
+name = "draft-content"
+path = "src/bin/draft_content.rs"
+
 [dependencies]
 anyhow = "1"
 axum = "0.7"
 dotenvy = "0.15"
 hex = "0.4"
+# Kiểm chữ ký ID token Firebase (RS256) khi giáo viên đăng nhập Google.
+jsonwebtoken = "9"
 llm-gateway = { path = "../llm-gateway" }
 pii-shield = { path = "../pii-shield" }
 rand = "0.8"
+# Ngoại lệ duy nhất ngoài llm-gateway: chỉ `src/google_keys.rs` dùng, chỉ GET bộ khoá công khai
+# của Google ở một địa chỉ cố định. `llm-gateway/tests/no_bypass.rs` canh.
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
@@ -33,5 +46,6 @@ uuid = { version = "1", features = ["serde", "v4"] }
 vn-text = { path = "../vn-text" }
 
 [dev-dependencies]
+async-trait = "0.1"
 http-body-util = "0.1"
 tower = { version = "0.4", features = ["util"] }
