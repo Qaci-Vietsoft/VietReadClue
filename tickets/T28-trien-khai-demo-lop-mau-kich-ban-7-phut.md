@@ -6,7 +6,7 @@
 - **Ước lượng** 2 ngày
 - **Phụ thuộc** Mọi change đợt 1–2 (T23, T24, T25, T26, T27, T31, T32, T33, T34) và T30.
 - **Change OpenSpec** `openspec/changes/deploy-demo/`
-- **Người nhận / PR** T28-1: nhánh `feat/t28-1-ban-mang`
+- **Người nhận / PR** T28-1: PR #18 (nhánh `feat/t28-1-ban-mang`)
 
 ## Mục tiêu
 
