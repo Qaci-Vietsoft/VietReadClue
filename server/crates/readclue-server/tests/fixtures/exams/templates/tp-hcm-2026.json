@@ -1,0 +1,26 @@
+{
+  "code": "tp-hcm-2026",
+  "tinh": "TP.HCM",
+  "nam_thi": 2026,
+  "nam_hoc": "2026–2027",
+  "ten": "TP.HCM · tuyển sinh 10 năm 2026",
+  "thoi_gian_phut": 45,
+  "tong": 4,
+  "van_ban": [
+    { "so": 1, "goi_y_the_loai": ["truyen", "tho"] },
+    { "so": 2, "goi_y_the_loai": ["nghi_luan"] }
+  ],
+  "cau": [
+    { "so": 1, "van_ban": 1, "muc": "nhan_biet", "loai": "short", "diem": 0.5 },
+    { "so": 2, "van_ban": 1, "muc": "nhan_biet", "loai": "short", "diem": 0.5 },
+    { "so": 3, "van_ban": 1, "muc": "thong_hieu", "loai": "short", "diem": 1 },
+    { "so": 4, "van_ban": 1, "muc": "van_dung", "loai": "short", "diem": 1 },
+    { "so": 5, "van_ban": 2, "muc": "thong_hieu", "loai": "short", "diem": 1 }
+  ],
+  "phan_viet": "Đề thật còn phần Viết, ReadClue chưa chấm phần này.",
+  "nguon": "https://loigiaihay.com/de-thi-vao-10-mon-van-tp-ho-chi-minh-nam-2026-a194299.html",
+  "gia_dinh": [
+    "DỮ LIỆU THỬ cho TC-070-1: chỉ dùng trong test để chứng minh thêm tỉnh bằng dữ liệu, không nạp cho học sinh.",
+    "Đã biết từ đề thật: văn bản văn học 3 điểm, văn bản nghị luận 1 điểm (docs/use-cases.md phụ lục C). Số câu, mức từng câu và thời gian là đặt tạm, chưa đối chiếu."
+  ]
+}

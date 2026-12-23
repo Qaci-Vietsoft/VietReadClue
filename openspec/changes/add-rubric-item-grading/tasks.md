@@ -9,10 +9,10 @@
 
 ## 2. Chấm từng ý trong `grading.rs`
 
-- [ ] 2.1 Thêm tách âm tiết giữ vị trí byte (cạnh `text::syllables`) và `rule_items` trả `ItemGrade` với `trich` là đoạn nguyên văn khớp từ khoá; kiểm bằng test đơn vị: "Cảnh thu rat yen tinh." cho `trich = "yen tinh"`, trọng số 2/1 cho điểm 2/3, test cũ "thu" không khớp "thuyền" vẫn xanh
-- [ ] 2.2 Viết `merge_model`: đọc JSON `{"y":[{dat,trich}],nhan_xet,goi_y}`, từ chối khi sai số ý, bỏ qua `diem`, kiểm `trich` theo D3, gộp với từ khoá theo D2; kiểm bằng test đơn vị cho bốn kịch bản: sai định dạng, sai số ý, trích bịa, gõ không dấu trả nguyên văn
-- [ ] 2.3 Viết bộ lọc góp ý D4; kiểm bằng test đơn vị "Em hãy nói về tình mẹ" bị thay bằng gợi ý soạn sẵn, nhận xét nhắc từ khoá của ý đã đạt vẫn giữ
-- [ ] 2.4 Viết `rubric_sha` (SHA-256 JSON chuẩn, 8 hex) và lời nhắc mới theo D5; kiểm bằng test đơn vị: thứ tự CÂU HỎI → RUBRIC → TRẢ LỜI → VĂN BẢN, lời nhắc không chứa `tu_khoa`, băm ổn định khi đổi thứ tự khoá JSON
+- [x] 2.1 Thêm tách âm tiết giữ vị trí byte (cạnh `text::syllables`) và `rule_items` trả `ItemGrade` với `trich` là đoạn nguyên văn khớp từ khoá; kiểm bằng test đơn vị: "Cảnh thu rat yen tinh." cho `trich = "yen tinh"`, trọng số 2/1 cho điểm 2/3, test cũ "thu" không khớp "thuyền" vẫn xanh
+- [x] 2.2 Viết `merge_model`: đọc JSON `{"y":[{dat,trich}],nhan_xet,goi_y}`, từ chối khi sai số ý, bỏ qua `diem`, kiểm `trich` theo D3, gộp với từ khoá theo D2; kiểm bằng test đơn vị cho bốn kịch bản: sai định dạng, sai số ý, trích bịa, gõ không dấu trả nguyên văn
+- [x] 2.3 Viết bộ lọc góp ý D4; kiểm bằng test đơn vị "Em hãy nói về tình mẹ" bị thay bằng gợi ý soạn sẵn, nhận xét nhắc từ khoá của ý đã đạt vẫn giữ
+- [x] 2.4 Viết `rubric_sha` (SHA-256 JSON chuẩn, 8 hex) và lời nhắc mới theo D5; kiểm bằng test đơn vị: thứ tự CÂU HỎI → RUBRIC → TRẢ LỜI → VĂN BẢN, lời nhắc không chứa `tu_khoa`, băm ổn định khi đổi thứ tự khoá JSON
 
 ## 3. Gateway và Gemini
 

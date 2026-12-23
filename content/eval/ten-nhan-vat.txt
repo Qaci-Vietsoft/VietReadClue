@@ -1,0 +1,8 @@
+# Tên nhân vật, địa danh trong văn bản của kho mà lớp che định danh có thể nhận nhầm là họ tên.
+# Mỗi dòng một tên. Chỉ thêm tên có trong văn bản, không thêm tên học sinh thật.
+Lan
+Sơn Tinh
+Thủy Tinh
+Mị Nương
+Hùng Vương
+Thái Sơn

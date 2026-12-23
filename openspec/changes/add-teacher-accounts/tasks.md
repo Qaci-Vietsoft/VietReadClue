@@ -2,18 +2,18 @@
 
 ## 1. Dữ liệu
 
-- [ ] 1.1 Viết `server/migrations/0003_teacher_accounts.sql` theo design D10 (bảng `teachers`, `teacher_sessions`, cột `classes.teacher_id`, nới `teacher_key_hash`, ràng buộc `classes_owner`); kiểm: `cargo test -p readclue-server` với `READCLUE_TEST_DATABASE_URL` chạy migration sạch trên CSDL mới và trên CSDL đã có dữ liệu `0001`
+- [x] 1.1 Viết `server/migrations/0003_teacher_accounts.sql` theo design D10 (bảng `teachers`, `teacher_sessions`, cột `classes.teacher_id`, nới `teacher_key_hash`, ràng buộc `classes_owner`); kiểm: `cargo test -p readclue-server` với `READCLUE_TEST_DATABASE_URL` chạy migration sạch trên CSDL mới và trên CSDL đã có dữ liệu `0001`
 
 ## 2. Đăng nhập giáo viên (platform/teacher-accounts)
 
-- [ ] 2.1 Thêm `reqwest` (rustls, json) và `jsonwebtoken` vào `server/crates/readclue-server/Cargo.toml`; chép `google_keys.rs` và phần `FirebaseAuthProvider`/`SigningKeys` từ VietNotion sang `src/google_keys.rs`, `src/auth.rs`, thêm kiểm `firebase.sign_in_provider = "google.com"`; kiểm: `cargo build -p readclue-server`
-- [ ] 2.2 Thêm `AppState.auth` và cấu hình trong `lib.rs`: `READCLUE_FIREBASE_PROJECT_ID` ưu tiên, `READCLUE_DEV_AUTH=1` chỉ khi không có Firebase, không có gì thì `None`; kiểm: test đơn vị ba trường hợp cấu hình, có trường hợp đặt cả hai thì đăng nhập phát triển bị từ chối
-- [ ] 2.3 Thêm `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout`, phiên băm SHA-256 hạn 30 ngày, dọn phiên hết hạn khi đăng nhập; kiểm: test với `SigningKeys` giả (khoá RSA trong `tests/fixtures/`) cho token hợp lệ, hết hạn, sai `aud`, email chưa xác minh; đăng xuất xong mã phiên trả 401
-- [ ] 2.4 Viết `current_teacher` và `owned_class` (design D4) trong `auth.rs`, xoá `teacher_class_id`; kiểm: chưa cấu hình đăng nhập thì `POST /api/teacher/classes` trả 503 trong khi `POST /api/passages/:id/grade` vẫn 200
+- [x] 2.1 Thêm `reqwest` (rustls, json) và `jsonwebtoken` vào `server/crates/readclue-server/Cargo.toml`; chép `google_keys.rs` và phần `FirebaseAuthProvider`/`SigningKeys` từ VietNotion sang `src/google_keys.rs`, `src/auth.rs`, thêm kiểm `firebase.sign_in_provider = "google.com"`; kiểm: `cargo build -p readclue-server`
+- [x] 2.2 Thêm `AppState.auth` và cấu hình trong `lib.rs`: `READCLUE_FIREBASE_PROJECT_ID` ưu tiên, `READCLUE_DEV_AUTH=1` chỉ khi không có Firebase, không có gì thì `None`; kiểm: test đơn vị ba trường hợp cấu hình, có trường hợp đặt cả hai thì đăng nhập phát triển bị từ chối
+- [x] 2.3 Thêm `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout`, phiên băm SHA-256 hạn 30 ngày, dọn phiên hết hạn khi đăng nhập; kiểm: test với `SigningKeys` giả (khoá RSA trong `tests/fixtures/`) cho token hợp lệ, hết hạn, sai `aud`, email chưa xác minh; đăng xuất xong mã phiên trả 401
+- [x] 2.4 Viết `current_teacher` và `owned_class` (design D4) trong `auth.rs`, xoá `teacher_class_id` (T27-1 giữ lại để khoá cũ còn chạy; xoá cùng 4.1 ở T27-2); kiểm: chưa cấu hình đăng nhập thì `POST /api/teacher/classes` trả 503 trong khi `POST /api/passages/:id/grade` vẫn 200
 
 ## 3. Bất biến đường ra mạng
 
-- [ ] 3.1 Sửa `server/crates/llm-gateway/tests/no_bypass.rs`: miễn `readclue-server` + `reqwest` trong `no_crate_can_open_its_own_way_out`, thêm `key_fetch_stays_a_single_fixed_get` (design D9); kiểm: `cargo test -p llm-gateway` xanh, và thử thêm một `reqwest::get` vào tệp khác của máy chủ hoặc `.post(` vào `google_keys.rs` thì test đỏ (ghi lại trong PR rồi hoàn tác)
+- [x] 3.1 Sửa `server/crates/llm-gateway/tests/no_bypass.rs`: miễn `readclue-server` + `reqwest` trong `no_crate_can_open_its_own_way_out`, thêm `key_fetch_stays_a_single_fixed_get` (design D9); kiểm: `cargo test -p llm-gateway` xanh, và thử thêm một `reqwest::get` vào tệp khác của máy chủ hoặc `.post(` vào `google_keys.rs` thì test đỏ (ghi lại trong PR rồi hoàn tác)
 
 ## 4. Lớp theo tài khoản (classroom/classes, platform/access-control)
 

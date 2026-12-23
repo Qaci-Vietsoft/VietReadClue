@@ -17,6 +17,13 @@ describe("lên xuống mức", () => {
     expect(adjustLevel(at(4, 0.9, 1))).toBe(5);
     expect(adjustLevel(at(4, 1))).toBe(4); // một bài chưa đủ
   });
+  it("một bài kém rồi một bài khá không làm xuống mức (ghi lần lượt)", () => {
+    let p: Progress = { ...empty(), level: 4 };
+    p = recordAttempt(p, attempt(0.5), now).progress;
+    const { progress, change } = recordAttempt(p, attempt(0.8), now);
+    expect(progress.level).toBe(4);
+    expect(change).toBeNull();
+  });
   it("chỉ xuống mức khi hai bài liên tiếp dưới 70%", () => {
     expect(adjustLevel(at(4, 0.5))).toBe(4);
     expect(adjustLevel(at(4, 0.5, 0.8))).toBe(4);
@@ -52,6 +59,16 @@ describe("ôn câu sai 1 → 3 → 7 ngày", () => {
     expect(p.review[0].step).toBe(0);
     p = recordReview(recordReview(recordReview(p, "q1", true, now), "q1", true, now), "q1", true, now);
     expect(p.review).toHaveLength(0);
+  });
+  it("ôn đúng hai lần rồi sai thì quay về đầu, đến hạn sau 1 ngày", () => {
+    let p = recordAttempt(empty(), attempt(0), now).progress;
+    p = recordReview(recordReview(p, "q1", true, now), "q1", true, now);
+    expect(p.review[0].step).toBe(2);
+    const later = new Date(now.getTime() + 10 * 24 * 3600e3);
+    p = recordReview(p, "q1", false, later);
+    expect(p.review).toHaveLength(1);
+    expect(p.review[0].step).toBe(0);
+    expect(new Date(p.review[0].due).getTime() - later.getTime()).toBe(24 * 3600e3);
   });
 });
 

@@ -53,6 +53,25 @@ export interface GradedAnswer {
   explanation: string | null;
   correct_index: number | null;
   graded_by: "rule" | "model";
+  /** Kết quả theo từng ý (chỉ câu trả lời ngắn), hình dạng ở design D1 của add-rubric-item-grading. */
+  cham_y?: ChamY | null;
+}
+
+/** Một ý rubric trong kết quả trả cho học sinh: chỉ có gợi ý, không có nội dung ý hay từ khoá. */
+export interface ItemResult {
+  i: number;
+  goi_y: string;
+  dat: boolean;
+  trich: string;
+}
+
+export interface ChamY {
+  y: ItemResult[];
+  diem: number;
+  nhan_xet: string;
+  goi_y: string;
+  cach_cham: "rule" | "model";
+  du_phong: null | "het_tran_ngay" | "qua_nhanh" | "ban" | "loi_mo_hinh";
 }
 
 export interface GradeResult {
@@ -89,9 +108,10 @@ async function request<T>(method: string, path: string, body?: unknown, headers:
 const member = (token?: string | null): Record<string, string> => (token ? { "x-member-token": token } : {});
 const teacher = (key: string) => ({ "x-teacher-key": key });
 const reviewer = (key: string) => ({ "x-reviewer-key": key });
+const session = (token: string) => ({ authorization: `Bearer ${token}` });
 
 export const api = {
-  health: () => request<{ ok: boolean; model: boolean }>("GET", "/api/health"),
+  health: () => request<{ ok: boolean; model: boolean; ai_grading?: boolean; auth: "google" | "dev" | null }>("GET", "/api/health"),
   passages: (q: { genre?: Genre; grade?: number } = {}) => {
     const params = new URLSearchParams();
     if (q.genre) params.set("genre", q.genre);
@@ -116,12 +136,17 @@ export const api = {
   gradebook: (key: string) => request<Gradebook>("GET", "/api/teacher/gradebook", undefined, teacher(key)),
   submission: (key: string, id: string) => request<SubmissionDetail>("GET", `/api/teacher/submissions/${id}`, undefined, teacher(key)),
 
+  // Giáo viên đăng nhập: Google gửi `id_token`, đăng nhập thử (máy phát triển) gửi `subject`.
+  login: (cred: { id_token: string } | { subject: string }) => request<{ token: string; teacher: TeacherAccount }>("POST", "/api/auth/login", cred),
+  authMe: (token: string) => request<TeacherAccount>("GET", "/api/auth/me", undefined, session(token)),
+  logout: (token: string) => request<unknown>("POST", "/api/auth/logout", undefined, session(token)),
+
   reviewQuestions: (key: string, status: string) => request<ReviewQuestion[]>("GET", `/api/review/questions?status=${status}`, undefined, reviewer(key)),
   updateQuestion: (key: string, id: string, patch: Partial<ReviewPatch>) => request<{ ok: boolean }>("PATCH", `/api/review/questions/${id}`, patch, reviewer(key)),
   draftQuestions: (key: string, passageId: string) => request<{ drafted: number }>("POST", `/api/review/passages/${passageId}/draft-questions`, undefined, reviewer(key)),
 
-  // Đề thi thử (add-mock-exam, design mục 4). Máy chủ do T31-1/T31-4 làm; khi chưa có, trang đề
-  // dùng đề giả trong `exam.fake.ts` (chỉ bật bằng VITE_FAKE_EXAMS=1, xem `exam.ts`).
+  // Đề thi thử (add-mock-exam, design mục 4). `GET /api/exams` đã có (T31-1); xem đề và nộp bài
+  // thuộc T31-4. Khi chưa có, build với VITE_FAKE_EXAMS=1 để dùng đề giả `exam.fake.ts` (xem `exam.ts`).
   exams: () => request<ExamSummary[]>("GET", "/api/exams"),
   exam: (id: string) => request<ExamDetail>("GET", `/api/exams/${id}`),
   submitExam: (id: string, body: ExamSubmitIn, opts: { memberToken?: string | null } = {}) =>
@@ -139,6 +164,7 @@ export interface ExamTemplateInfo {
   /** Tổng điểm phần Đọc hiểu theo thang của mẫu (ví dụ 4). */
   tong: number;
   so_cau: number;
+  so_van_ban?: number;
   /** Dòng nhắc đề thật còn phần Viết. */
   phan_viet?: string | null;
 }
@@ -187,6 +213,12 @@ export interface ExamResult {
   theo_muc: { muc: Skill; diem: number; toi_da: number }[];
   cau: { so: number; question_id: string; muc: Skill; diem_toi_da: number; diem: number; evidence_ok: boolean | null; cham_y?: unknown }[];
   submission_id?: string | null;
+}
+
+export interface TeacherAccount {
+  id: string;
+  email: string;
+  display_name: string | null;
 }
 
 export interface StudentHome {
