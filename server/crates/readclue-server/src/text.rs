@@ -5,6 +5,7 @@
 //! tìm lại được câu đúng.
 
 use std::collections::HashSet;
+use std::ops::Range;
 use std::sync::OnceLock;
 
 use serde::{Deserialize, Serialize};
@@ -236,11 +237,37 @@ fn squash(text: &str) -> String {
 
 /// Âm tiết đã bỏ dấu, chữ thường.
 pub fn syllables(text: &str) -> Vec<String> {
-    vn_text::fold_diacritics(text)
-        .split(|c: char| !c.is_alphanumeric())
-        .filter(|w| !w.is_empty())
-        .map(str::to_string)
-        .collect()
+    syllable_spans(text).into_iter().map(|(word, _)| word).collect()
+}
+
+/// Như [`syllables`], kèm khoảng byte của từng âm tiết trong chính `text`, để sau khi khớp
+/// trên dạng bỏ dấu còn cắt lại được đúng đoạn nguyên văn (ví dụ "yen tinh" học sinh gõ không
+/// dấu). Dấu kết hợp rời (văn bản NFD) và ký tự vô hình thuộc về âm tiết đang dở.
+pub fn syllable_spans(text: &str) -> Vec<(String, Range<usize>)> {
+    let mut out = Vec::new();
+    let mut current: Option<(String, Range<usize>)> = None;
+    let mut buf = [0u8; 4];
+    for (at, c) in text.char_indices() {
+        let end = at + c.len_utf8();
+        let folded = vn_text::fold_diacritics(c.encode_utf8(&mut buf));
+        match folded.chars().next() {
+            None => {
+                if let Some((_, span)) = current.as_mut() {
+                    span.end = end;
+                }
+            }
+            Some(f) if f.is_alphanumeric() => match current.as_mut() {
+                Some((word, span)) => {
+                    word.push_str(&folded);
+                    span.end = end;
+                }
+                None => current = Some((folded, at..end)),
+            },
+            Some(_) => out.extend(current.take()),
+        }
+    }
+    out.extend(current);
+    out
 }
 
 /// Đặc trưng văn bản dùng tính độ khó.
@@ -380,6 +407,20 @@ mod tests {
         let s = vec![Sentence { text: "tấm lo\u{300}ng son".into(), para: 0 }];
         let got = resolve_span(&s, &span(0, 0, 0, "long"));
         assert_eq!(got, [span(0, 4, 9, "lo\u{300}ng")]);
+    }
+
+    #[test]
+    fn am_tiet_giu_vi_tri_trong_chuoi_goc() {
+        let text = "Cảnh thu rat yen tinh.";
+        let spans = syllable_spans(text);
+        let words: Vec<&str> = spans.iter().map(|(w, _)| w.as_str()).collect();
+        assert_eq!(words, ["canh", "thu", "rat", "yen", "tinh"]);
+        assert_eq!(&text[spans[0].1.clone()], "Cảnh");
+        assert_eq!(&text[spans[3].1.start..spans[4].1.end], "yen tinh");
+        // Văn bản NFD: dấu rời vẫn nằm trong âm tiết, và kết quả khớp `syllables`.
+        let nfd = "Ca\u{0309}nh thu";
+        assert_eq!(&nfd[syllable_spans(nfd)[0].1.clone()], "Ca\u{0309}nh");
+        assert_eq!(syllables(nfd), ["canh", "thu"]);
     }
 
     #[test]

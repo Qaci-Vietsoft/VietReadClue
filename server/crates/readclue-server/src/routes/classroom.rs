@@ -89,6 +89,51 @@ pub(super) async fn create_class(State(state): State<AppState>, Json(c): Json<Cl
     Err(ApiError::bad("Không tạo được mã lớp, thử lại."))
 }
 
+// ---------- Giáo viên đăng nhập bằng tài khoản ----------
+
+/// Danh sách lớp của giáo viên đang đăng nhập: tên, mã, sĩ số, số bài giao. Không có lớp của
+/// giáo viên khác, cũng không có lớp cũ còn mở bằng khoá (chưa được nhận về tài khoản).
+pub(super) async fn list_owned_classes(State(state): State<AppState>, headers: HeaderMap) -> ApiResult<Value> {
+    let teacher = crate::auth::current_teacher(&state, &headers).await?;
+    let rows: Vec<(Uuid, String, String, i64, i64)> = sqlx::query_as(
+        "SELECT c.id, c.name, c.code,
+                (SELECT count(*) FROM class_members m WHERE m.class_id = c.id),
+                (SELECT count(*) FROM assignments a WHERE a.class_id = c.id)
+         FROM classes c WHERE c.teacher_id = $1 ORDER BY c.created_at",
+    )
+    .bind(teacher.id)
+    .fetch_all(&state.pool)
+    .await?;
+    Ok(Json(json!(rows
+        .into_iter()
+        .map(|(id, name, code, members, assignments)| json!({"id": id, "name": name, "code": code, "member_count": members, "assignment_count": assignments}))
+        .collect::<Vec<_>>())))
+}
+
+/// Tạo lớp thuộc tài khoản giáo viên đang đăng nhập; lớp này không có khoá giáo viên.
+pub(super) async fn create_owned_class(State(state): State<AppState>, headers: HeaderMap, Json(c): Json<ClassIn>) -> ApiResult<Value> {
+    let teacher = crate::auth::current_teacher(&state, &headers).await?;
+    let name = c.name.trim();
+    if name.is_empty() || name.chars().count() > 80 {
+        return Err(ApiError::bad("Tên lớp cần từ 1 đến 80 ký tự."));
+    }
+    for _ in 0..5 {
+        let code = new_class_code();
+        let row: Option<Uuid> = sqlx::query_scalar("INSERT INTO classes (name, code, teacher_id) VALUES ($1,$2,$3) ON CONFLICT (code) DO NOTHING RETURNING id")
+            .bind(name)
+            .bind(&code)
+            .bind(teacher.id)
+            .fetch_optional(&state.pool)
+            .await?;
+        if let Some(id) = row {
+            return Ok(Json(json!({ "id": id, "name": name, "code": code })));
+        }
+    }
+    Err(ApiError::bad("Không tạo được mã lớp, thử lại."))
+}
+
+// ---------- Giáo viên mở lớp bằng khoá cũ (T27-2 chuyển sang tài khoản) ----------
+
 pub(super) async fn teacher_class(State(state): State<AppState>, headers: HeaderMap) -> ApiResult<Value> {
     let class_id = teacher_class_id(&state, &headers).await?;
     let (name, code): (String, String) = sqlx::query_as("SELECT name, code FROM classes WHERE id = $1").bind(class_id).fetch_one(&state.pool).await?;
@@ -119,7 +164,8 @@ pub(super) struct AssignIn {
 
 pub(super) async fn create_assignment(State(state): State<AppState>, headers: HeaderMap, Json(a): Json<AssignIn>) -> ApiResult<Value> {
     let class_id = teacher_class_id(&state, &headers).await?;
-    load_passage(&state, a.passage_id).await?;
+    // Văn bản của đề thi thử không giao như bài luyện (giao đề qua lớp là việc riêng của đề).
+    load_practice_passage(&state, a.passage_id).await?;
     let id: Uuid = sqlx::query_scalar(
         "INSERT INTO assignments (class_id, passage_id, due_at) VALUES ($1,$2,$3)
          ON CONFLICT (class_id, passage_id) DO UPDATE SET due_at = EXCLUDED.due_at RETURNING id",

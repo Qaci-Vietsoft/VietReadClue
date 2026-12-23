@@ -22,6 +22,6 @@ mod sealed;
 
 pub use fake::{DeterministicFakeProvider, NOT_FOUND};
 pub use gateway::{Completion, Gateway, GatewayError};
-pub use local_model::LocalModelProvider;
+pub use local_model::{LocalModelProvider, MAX_INPUT_CHARS};
 pub use provider::{ModelProvider, ProviderError, RealModelProvider};
 pub use sealed::{ModelReply, SealedPrompt, Task};

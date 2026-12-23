@@ -1,0 +1,82 @@
+{
+  "slug": "ha-noi-2026-de-thu",
+  "mau": "ha-noi-2026",
+  "ten": "Đề thử Hà Nội (dữ liệu thử)",
+  "ghi_chu": "DỮ LIỆU THỬ do nhóm tự viết để test nạp đề và tách đề khỏi bài luyện. Không phải đề thật, không dùng cho học sinh. Hai đề Hà Nội thật do T31-3 soạn và giáo viên duyệt.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "thu-de-ha-noi-bep-sang",
+        "title": "Bếp sáng (dữ liệu thử)",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue tự viết để chạy thử",
+        "license": "original",
+        "license_note": "Dữ liệu thử do nhóm tự viết, chỉ dùng trong test.",
+        "genre": "tho",
+        "grade": 9,
+        "body": "Sáng nay mẹ dậy thật sớm,\nNhóm bếp bên hiên nhà.\nKhói bay lên như sợi chỉ,\nBuộc mặt trời vào cây na.\n\nCon ngồi nhìn tay mẹ,\nVết chai sần như vỏ cau.\nBát cơm thơm mùi rạ mới,\nCon hiểu mẹ thức từ lâu."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "33a48a40-f131-430c-b613-98b34cdc0b38",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Trong khổ thơ đầu, người mẹ đang làm việc gì?",
+      "rubric": [
+        { "y": "Mẹ nhóm bếp", "tu_khoa": ["nhóm bếp", "đun bếp", "nấu"], "goi_y": "Đọc dòng thơ thứ hai: mẹ làm gì bên hiên nhà?" }
+      ],
+      "evidence": ["Nhóm bếp bên hiên nhà"]
+    },
+    {
+      "so": 2,
+      "id": "1d745915-8be5-4bd3-bc6f-b2a522f1cae0",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm hình ảnh so sánh dùng để tả bàn tay mẹ.",
+      "rubric": [
+        { "y": "Vết chai sần như vỏ cau", "tu_khoa": ["vỏ cau", "chai sần"], "goi_y": "Trong khổ hai, tìm câu thơ có từ “như”." }
+      ],
+      "evidence": ["Vết chai sần như vỏ cau"]
+    },
+    {
+      "so": 3,
+      "id": "25db27cb-2ad5-485d-9d07-c716adc43b3a",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Nêu tác dụng của hình ảnh so sánh “Khói bay lên như sợi chỉ”.",
+      "rubric": [
+        { "y": "Gợi làn khói mảnh, nhẹ", "tu_khoa": ["mảnh", "nhẹ", "mỏng", "mềm"], "goi_y": "Sợi chỉ có hình dáng thế nào? Làn khói giống nó ở điểm nào?" },
+        { "y": "Gợi buổi sáng bình yên, ấm áp", "tu_khoa": ["bình yên", "yên bình", "ấm áp", "yên ả"], "goi_y": "Cảnh bếp buổi sớm gợi cho em không khí ra sao?" }
+      ],
+      "evidence": ["Khói bay lên như sợi chỉ"]
+    },
+    {
+      "so": 4,
+      "id": "0ec058c8-ca13-4781-becd-0b74c0881bd2",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Dòng thơ “Con hiểu mẹ thức từ lâu” cho thấy tình cảm gì của người con?",
+      "rubric": [
+        { "y": "Thấu hiểu sự vất vả của mẹ", "tu_khoa": ["thấu hiểu", "hiểu", "vất vả"], "goi_y": "Người con nhận ra điều gì khi thấy bát cơm đã chín?" },
+        { "y": "Thương yêu, biết ơn mẹ", "tu_khoa": ["thương", "yêu", "biết ơn", "kính trọng"], "goi_y": "Hiểu điều ấy rồi, người con có cảm xúc gì với mẹ?" }
+      ],
+      "evidence": ["Con hiểu mẹ thức từ lâu"]
+    },
+    {
+      "so": 5,
+      "id": "507aa0e0-09e1-4a23-a725-dba3844030a8",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ đoạn thơ, em hãy nêu một việc em có thể làm để bày tỏ lòng biết ơn với cha mẹ và giải thích vì sao (viết 5–7 dòng).",
+      "rubric": [
+        { "y": "Nêu một việc làm cụ thể", "tu_khoa": ["giúp", "phụ", "dọn", "nấu", "rửa"], "goi_y": "Hằng ngày ở nhà, em có thể làm việc nhỏ nào cho cha mẹ?" },
+        { "y": "Giải thích lí do", "tu_khoa": ["vì", "bởi", "để"], "goi_y": "Việc làm ấy giúp gì cho cha mẹ? Hãy nói rõ lí do." }
+      ],
+      "evidence": ["Con hiểu mẹ thức từ lâu"]
+    }
+  ]
+}
