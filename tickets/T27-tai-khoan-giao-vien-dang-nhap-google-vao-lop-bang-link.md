@@ -6,7 +6,7 @@
 - **Ước lượng** 3–4 ngày
 - **Phụ thuộc** T22 (`add-baseline-specs`). Mở khoá T32, T33, T30, T28.
 - **Change OpenSpec** `openspec/changes/add-teacher-accounts/`
-- **Người nhận / PR** (điền khi bắt đầu)
+- **Người nhận / PR** Agent · T27-2: https://github.com/Qaci-Vietsoft/VietReadClue/pull/20
 
 ## Mục tiêu
 
