@@ -2,11 +2,11 @@
 
 - **Mức** P0, đợt A (A1, A2, A4, A6), đợt feature 1
 - **Ai làm** Agent
-- **Trạng thái** Đang làm: T23-1 xong (PR #4), T23-3 mở PR, T23-2 chưa làm
+- **Trạng thái** Đang làm: T23-1 xong (PR #4), T23-3 mở PR #17, T23-2 chưa làm
 - **Ước lượng** 3–4 ngày
 - **Phụ thuộc** T22. Mở khoá T24 (chạy đo), T26, T31, T33.
 - **Change OpenSpec** `openspec/changes/add-rubric-item-grading/`
-- **Người nhận / PR** Agent · T23-1 PR #4 · T23-3 nhánh `feat/t23-3-ket-qua-theo-y`
+- **Người nhận / PR** Agent · T23-1 PR #4 · T23-3 PR #17
 
 ## Mục tiêu
 
