@@ -2,6 +2,7 @@ use std::net::SocketAddr;
 
 use anyhow::Context;
 use axum::http::{header, HeaderValue, Method};
+use readclue_server::attempt::AttemptKey;
 use readclue_server::auth::auth_from_env;
 use readclue_server::{ai_grading_from_env, gate, gateway_from_env, router, AppState};
 use sqlx::postgres::PgPoolOptions;
@@ -40,12 +41,14 @@ async fn main() -> anyhow::Result<()> {
     }
     let version = gate::version_from_env();
     tracing::info!(%version, "phiên bản");
+    let attempt_key = AttemptKey::from_env().context("đọc READCLUE_ATTEMPT_SECRET")?;
     let state = AppState::new(pool, gateway)
         .with_ai_grading(ai_grading)
         .with_auth(auth)
         .with_demo(demo)
         .with_version(version)
-        .with_proxy_secret(proxy_secret);
+        .with_proxy_secret(proxy_secret)
+        .with_attempt_key(attempt_key);
     let mut app = router(state);
 
     if let Ok(dir) = std::env::var("READCLUE_WEB_DIR") {

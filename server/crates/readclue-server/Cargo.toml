@@ -23,8 +23,12 @@ path = "src/bin/draft_content.rs"
 [dependencies]
 anyhow = "1"
 axum = "0.7"
+# Mã lần làm (T26): base64url cho payload và chữ ký.
+base64 = "0.22"
 dotenvy = "0.15"
 hex = "0.4"
+# Chữ ký HMAC-SHA256 của mã lần làm (T26, `src/attempt.rs`).
+hmac = "0.12"
 # Kiểm chữ ký ID token Firebase (RS256) khi giáo viên đăng nhập Google.
 jsonwebtoken = "9"
 llm-gateway = { path = "../llm-gateway" }

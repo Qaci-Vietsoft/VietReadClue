@@ -2,11 +2,11 @@
 
 - **Mức** P0, đợt A3 + C2 + C3, đợt feature 2
 - **Ai làm** Agent
-- **Trạng thái** Chưa làm
+- **Trạng thái** Đang làm (T26-2: máy chủ xong nhóm task 1, 2, chờ duyệt PR)
 - **Ước lượng** 1–1,5 tuần
 - **Phụ thuộc** T23 (`cham_y`, bộ lọc từ khoá, `model_budget::call`). Phối hợp với T31 (mã lần làm, hàm lưu lần sửa, móc chặn gợi ý), T33 (view `answer_attempts` / `effective_answer_scores`), T34 (`recordRevision`), T30 (phán định từng ý lần sửa). C5 học khi mất mạng **không** thuộc ticket này (P1).
 - **Change OpenSpec** `openspec/changes/add-revise-loop/`
-- **Người nhận / PR** (điền khi bắt đầu)
+- **Người nhận / PR** T26-2: agent, nhánh `feat/t26-2-lan-lam-khoa-diem`, PR #19
 
 ## Mục tiêu
 
