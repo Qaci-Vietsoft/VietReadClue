@@ -44,9 +44,53 @@ function gradeResult(): GradeResult {
   return { score: 0, results: [mcq, short] };
 }
 
+/** Bật vòng sửa: máy chủ mới trả `trang_thai` và `lan_lam` (design D2 của add-revise-loop). */
+let withRevision = false;
+function gradeWithRevision(): GradeResult {
+  const r = gradeResult();
+  return {
+    score: 0,
+    lan_lam: "ma-lan-lam-1",
+    results: r.results.map((x) => ({ ...x, trang_thai: "cho_sua", correct_index: null, choice_explanation: x.kind === "mcq" ? "Bài không nhắc tới bà." : null })),
+  };
+}
+
+const calls = vi.hoisted(() => ({ revise: [] as unknown[][], reveal: [] as unknown[][], hint: [] as unknown[][] }));
+
 vi.mock("../api", async (orig) => {
   const mod = await orig<typeof import("../api")>();
-  return { ...mod, api: { ...mod.api, passage: vi.fn(async () => BAI), grade: vi.fn(async () => gradeResult()) } };
+  return {
+    ...mod,
+    api: {
+      ...mod.api,
+      passage: vi.fn(async () => BAI),
+      grade: vi.fn(async () => (withRevision ? gradeWithRevision() : gradeResult())),
+      revise: vi.fn(async (...args: unknown[]) => {
+        calls.revise.push(args);
+        const lanSua = {
+          question_id: "q1", kind: "mcq", skill: "nhan_biet", score: 1, correct: true, correct_index: 0, feedback: ["Đúng rồi."],
+          evidence_ok: null, evidence: [], highlights: [], expected_evidence: [1], explanation: "Câu 2: mẹ đan áo.", graded_by: "rule",
+          choice_explanation: null, cham_y: null, trang_thai: "da_sua",
+        };
+        return { results: [{ question_id: "q1", lan_dau: { score: 0, correct: false }, lan_sua: lanSua }], score_lan_dau: 0, score_sau_sua: 0.5, lan_lam: "ma-lan-lam-2" };
+      }),
+      reveal: vi.fn(async (...args: unknown[]) => {
+        calls.reveal.push(args);
+        return {
+          results: [{ question_id: "q2", trang_thai: "bo_sua", correct_index: null, explanation: null, expected_evidence: [1], cham_y_day_du: null }],
+          score_lan_dau: 0, score_sau_sua: 0, lan_lam: "ma-lan-lam-3",
+        };
+      }),
+      hint: vi.fn(async (...args: unknown[]) => {
+        calls.hint.push(args);
+        const level = (args[1] as { level: number }).level;
+        return {
+          level, doan: level === 1 ? 0 : null, cau_hoi: level === 2 ? "Ai là người ngồi đan suốt đêm?" : null,
+          can_cu: level === 3 ? [1] : null, cach_goi_y: "rule", du_phong: null,
+        };
+      }),
+    },
+  };
 });
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -263,5 +307,121 @@ describe("chuyển câu: Câu trước, số câu, tự sang câu sau khi chọn
     });
     await act(async () => vi.advanceTimersByTime(1000));
     expect(activeIndex()).toBe(1);
+  });
+});
+
+describe("vòng sửa: câu chưa đúng được sửa một lần, có gợi ý ba bậc (T26-4, T26-5)", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+    window.scrollTo = () => {};
+    host = document.createElement("div");
+    document.body.appendChild(host);
+    root = createRoot(host);
+    setNarrow(false);
+    withRevision = true;
+    calls.revise.length = 0;
+    calls.reveal.length = 0;
+    calls.hint.length = 0;
+  });
+  afterEach(() => {
+    act(() => root.unmount());
+    host.remove();
+    withRevision = false;
+  });
+
+  const card = (i: number) => host.querySelectorAll<HTMLElement>("section.question")[i];
+  const inCard = (i: number, label: string) => Array.from(card(i).querySelectorAll("button")).find((b) => b.textContent?.includes(label));
+
+  async function submitBai() {
+    await openPassage();
+    await finishReading();
+    await act(async () => button("Bà")!.click());
+    await act(async () => button("Nộp bài")!.click());
+    await act(async () => {});
+  }
+
+  it("cau_cho_sua_khong_lo_dap_an_va_van_sua_duoc", async () => {
+    await submitBai();
+    const mcq = card(0);
+    expect(mcq.querySelector(".choice.right")).toBeNull();
+    expect(mcq.querySelector<HTMLButtonElement>('[role="radio"]')!.disabled).toBe(false);
+    expect(mcq.textContent).toContain("Được sửa 1 lần");
+    expect(mcq.textContent).toContain("Bài không nhắc tới bà.");
+    expect(inCard(0, "Nộp lại câu này")).toBeTruthy();
+    expect(inCard(0, "Bỏ sửa, xem đáp án")).toBeTruthy();
+    expect(host.querySelector(".card[aria-live]")!.textContent).toContain("Còn 2 câu chưa đúng");
+    expect(button("Làm lại bài này")).toBeUndefined();
+  });
+
+  it("trac_nghiem_chi_co_bac_1_va_3_mo_theo_thu_tu", async () => {
+    await submitBai();
+    const steps = Array.from(card(0).querySelectorAll<HTMLButtonElement>(".hint-steps button"));
+    expect(steps.map((b) => b.textContent)).toEqual(["1. Đoạn cần đọc lại", "2. Câu căn cứ"]);
+    expect(steps[1].disabled).toBe(true);
+    await act(async () => steps[0].click());
+    expect(calls.hint[0]).toEqual(["q1", { lan_lam: "ma-lan-lam-1", level: 1 }, undefined]);
+    expect(card(0).textContent).toContain("Em đọc lại đoạn 1");
+    expect(host.querySelector(".text p.para-focus")).toBeTruthy();
+    const third = card(0).querySelectorAll<HTMLButtonElement>(".hint-steps button")[1];
+    expect(third.disabled).toBe(false);
+    await act(async () => third.click());
+    expect(host.querySelectorAll(".sentence.hinted").length).toBe(1);
+  });
+
+  it("tra_loi_ngan_bac_2_gui_ban_nhap_hien_tai", async () => {
+    await submitBai();
+    await act(async () => card(1).click());
+    const box = card(1).querySelector<HTMLTextAreaElement>("textarea")!;
+    expect(box.disabled).toBe(false);
+    await act(async () => {
+      const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!;
+      set.call(box, "Mẹ thương em");
+      box.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    const steps = () => Array.from(card(1).querySelectorAll<HTMLButtonElement>(".hint-steps button"));
+    expect(steps().map((b) => b.textContent)).toEqual(["1. Đoạn cần đọc lại", "2. Câu hỏi gợi mở", "3. Câu căn cứ"]);
+    expect(steps()[1].disabled).toBe(true);
+    await act(async () => steps()[0].click());
+    expect(steps()[2].disabled).toBe(true);
+    await act(async () => steps()[1].click());
+    expect(calls.hint[1]).toEqual(["q2", { lan_lam: "ma-lan-lam-1", level: 2, draft: "Mẹ thương em" }, undefined]);
+    expect(card(1).textContent).toContain("Ai là người ngồi đan suốt đêm?");
+    expect(steps()[2].disabled).toBe(false);
+  });
+
+  it("nop_lai_mot_lan_thi_so_hai_diem_va_het_nut_sua", async () => {
+    await submitBai();
+    await act(async () => button("Mẹ")!.click());
+    await act(async () => inCard(0, "Nộp lại câu này")!.click());
+    await act(async () => {});
+    expect(calls.revise[0][1]).toBe("ma-lan-lam-1");
+    expect(calls.revise[0][2]).toEqual([{ question_id: "q1", choice: 0, text: undefined, evidence: [], highlights: [] }]);
+    expect(card(0).textContent).toContain("Lần đầu 0% → sau sửa 100%");
+    expect(card(0).querySelector(".choice.right")).toBeTruthy();
+    expect(inCard(0, "Nộp lại câu này")).toBeUndefined();
+    expect(host.querySelector(".card[aria-live] h2")!.textContent).toBe("Lần đầu 0% → sau sửa 50%");
+    // Câu còn lại dùng mã lần làm mới.
+    await act(async () => inCard(1, "Bỏ sửa, xem đáp án")!.click());
+    await act(async () => {});
+    expect(calls.reveal[0][1]).toBe("ma-lan-lam-2");
+    expect(card(1).textContent).toContain("Đã xem đáp án");
+    expect(inCard(1, "Nộp lại câu này")).toBeUndefined();
+  });
+
+  it("tai_lai_trang_van_giu_quyen_sua_het_cau_cho_sua_thi_xoa", async () => {
+    await submitBai();
+    expect(sessionStorage.getItem("readclue.revise.p1")).toContain("ma-lan-lam-1");
+    act(() => root.unmount());
+    root = createRoot(host);
+    await openPassage();
+    expect(button("Đã đọc xong")).toBeUndefined();
+    expect(inCard(0, "Nộp lại câu này")).toBeTruthy();
+    await act(async () => button("Mẹ")!.click());
+    await act(async () => inCard(0, "Nộp lại câu này")!.click());
+    await act(async () => {});
+    await act(async () => inCard(1, "Bỏ sửa, xem đáp án")!.click());
+    await act(async () => {});
+    expect(sessionStorage.getItem("readclue.revise.p1")).toBeNull();
   });
 });

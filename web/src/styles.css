@@ -777,3 +777,15 @@ body.rc-resizing * { user-select: none !important; }
   .bank-grid { grid-template-columns: minmax(0, 1fr); }
   .bank-head > .btn { width: 100%; justify-content: center; }
 }
+
+/* ---------- Vòng sửa và gợi ý ba bậc (T26-4, T26-5) ---------- */
+.sentence.hinted { box-shadow: 0 0 0 2px var(--rc-hint, #e08a2e); border-radius: 4px; }
+.mark-hint { box-shadow: 0 0 0 2px var(--rc-hint, #e08a2e); padding: 0 0.3em; border-radius: 4px; }
+.text p.para-focus { outline: 2px dashed var(--rc-hint, #e08a2e); outline-offset: 6px; border-radius: 6px; }
+.revise-box { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--vn-border, #ddd); display: grid; gap: 0.6rem; }
+.revise-actions { flex-wrap: wrap; gap: 0.5rem; }
+.hint-panel { display: grid; gap: 0.35rem; }
+.hint-steps { flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.hint-out { margin: 0; padding: 0.4rem 0.6rem; border-left: 3px solid var(--rc-hint, #e08a2e); background: var(--vn-surface-2, rgba(224, 138, 46, 0.07)); border-radius: 4px; }
+.bad-text { color: var(--vn-danger, #c0392b); margin: 0; }
+.revise-compare { margin: 0; font-weight: 600; }

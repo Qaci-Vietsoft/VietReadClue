@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { ChamY, GradedAnswer, Question } from "../api";
 import type { Span } from "../highlight";
 import { SkillChip } from "./common";
@@ -20,6 +21,8 @@ interface Props {
   result?: GradedAnswer;
   onActivate: () => void;
   onChange: (d: Draft) => void;
+  /** Phần dưới thẻ (vòng sửa: gợi ý, nút nộp lại, so điểm). */
+  footer?: ReactNode;
 }
 
 const KEYS = ["A", "B", "C", "D", "E", "F"];
@@ -27,8 +30,10 @@ const KEYS = ["A", "B", "C", "D", "E", "F"];
 /** Thông báo khi AI chấm đang bật mà câu này phải chấm theo từ khoá (`cham_y.du_phong`). */
 export const FALLBACK_NOTICE = "AI chấm đang tạm nghỉ, câu này được chấm theo từ khoá.";
 
-export function QuestionCard({ index, question: q, draft, active, result, onActivate, onChange }: Props) {
-  const done = !!result;
+export function QuestionCard({ index, question: q, draft, active, result, onActivate, onChange, footer }: Props) {
+  // Câu chờ sửa (design D3) vẫn mở để em làm lại một lần; câu đã chốt thì khoá và hiện đáp án.
+  const pending = result?.trang_thai === "cho_sua";
+  const done = !!result && !pending;
   return (
     <section
       className={`question ${active ? "active" : ""}`}
@@ -41,6 +46,9 @@ export function QuestionCard({ index, question: q, draft, active, result, onActi
         <SkillChip skill={q.skill} />
         <span className="chip">{q.kind === "mcq" ? "Trắc nghiệm" : "Trả lời ngắn"}</span>
         {result && <ResultChip r={result} />}
+        {pending && <span className="chip">Được sửa 1 lần</span>}
+        {result?.trang_thai === "da_sua" && <span className="chip">Đã sửa</span>}
+        {result?.trang_thai === "bo_sua" && <span className="chip">Đã xem đáp án</span>}
         {result?.cham_y?.du_phong && <span className="chip warn">Chấm theo từ khoá</span>}
       </div>
       <div className="prompt">{q.prompt}</div>
@@ -108,12 +116,16 @@ export function QuestionCard({ index, question: q, draft, active, result, onActi
               {result.feedback.map((f, i) => <li key={i}>{f}</li>)}
             </ul>
           )}
+          {pending && result.choice_explanation && (
+            <p className="small" style={{ margin: "0 0 0.4rem" }}><b>Vì sao lựa chọn vừa rồi chưa đúng:</b> {result.choice_explanation}</p>
+          )}
           {result.explanation && (result.kind === "mcq" || result.score >= 0.6) && (
             <p className="small" style={{ marginTop: "0.5rem", marginBottom: 0 }}><b>Giải thích:</b> {result.explanation}</p>
           )}
           {result.graded_by === "model" && <p className="small muted" style={{ margin: "0.4rem 0 0" }}>Nhận xét do AI gợi ý theo rubric của giáo viên.</p>}
         </div>
       )}
+      {footer}
     </section>
   );
 }

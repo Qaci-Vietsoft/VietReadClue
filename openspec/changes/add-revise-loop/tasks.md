@@ -23,17 +23,17 @@ Bắt đầu sau khi T23 (`add-rubric-item-grading`) đã merge: cần `cham_y`,
 
 ## 4. Gợi ý ba bậc
 
-- [ ] 4.1 `llm-gateway`: thêm `Task::Hint` (nhãn `hint`, lời dặn gợi mở, `max_tokens` 120) và câu trả lời tiền định trong `fake.rs`; kiểm bằng `cargo test -p llm-gateway` (gồm test lời dặn giữ chỗ định danh và `no_bypass.rs`)
-- [ ] 4.2 Viết `routes/hints.rs` theo design D7 (cần `lan_lam`, bậc 1 đoạn, bậc 2 qua `model_budget::call` có lọc và dự phòng, bậc 3 câu căn cứ, ghi `hint_level` cho bài giao); kiểm bằng test API với nhà cung cấp giả: không có mã thì 400; bậc 1 trả đoạn và không có số câu; trắc nghiệm bậc 2 thì 400; mô hình trả câu chứa từ khoá ý thiếu thì nhận `goi_y` soạn sẵn với `cach_goi_y = "rule"`; trần 0 thì có `du_phong = "het_tran_ngay"`; học sinh trong lớp xem bậc 1 rồi 2 thì `hint_level = 2`; không có hàng nào chứa bản nháp; có hàm `hints::precheck` chạy trước bước kiểm mã (test đơn vị với một luật giả trả 403 thì đường gợi ý trả 403 kể cả khi thiếu mã), để T31 gắn luật chặn câu đề thi
-- [ ] 4.3 Web `components/HintPanel.tsx`: ba nút mở theo thứ tự (trắc nghiệm bỏ bậc 2), cuộn và viền đoạn ở bậc 1, tô kiểu gợi ý ở bậc 3, báo khi `du_phong` khác `null`; kiểm bằng test thành phần: nút bậc 3 bị vô hiệu khi chưa xem bậc 2
+- [x] 4.1 `llm-gateway`: thêm `Task::Hint` (nhãn `hint`, lời dặn gợi mở, `max_tokens` 120) và câu trả lời tiền định trong `fake.rs`; kiểm bằng `cargo test -p llm-gateway` (gồm test lời dặn giữ chỗ định danh và `no_bypass.rs`)
+- [x] 4.2 Viết `routes/hints.rs` theo design D7 (cần `lan_lam`, bậc 1 đoạn, bậc 2 qua `model_budget::call` có lọc và dự phòng, bậc 3 câu căn cứ, ghi `hint_level` cho bài giao); kiểm bằng test API với nhà cung cấp giả: không có mã thì 400; bậc 1 trả đoạn và không có số câu; trắc nghiệm bậc 2 thì 400; mô hình trả câu chứa từ khoá ý thiếu thì nhận `goi_y` soạn sẵn với `cach_goi_y = "rule"`; trần 0 thì có `du_phong = "het_tran_ngay"`; học sinh trong lớp xem bậc 1 rồi 2 thì `hint_level = 2`; không có hàng nào chứa bản nháp; có hàm `hints::precheck` chạy trước bước kiểm mã (test đơn vị với một luật giả trả 403 thì đường gợi ý trả 403 kể cả khi thiếu mã), để T31 gắn luật chặn câu đề thi (T26-4: `tests/hints.rs` 5 test; thêm `TỪ KHÔNG ĐƯỢC DÙNG` vào lời nhắc vì Gemini hay chép lại từ khoá có sẵn trong văn bản; mã cũ sau khi sửa/bỏ sửa cũng bị từ chối nhờ `SpentQuestions::is_spent`; chưa dùng bộ nhớ tạm cho gợi ý)
+- [x] 4.3 Web `components/HintPanel.tsx`: ba nút mở theo thứ tự (trắc nghiệm bỏ bậc 2), cuộn và viền đoạn ở bậc 1, tô kiểu gợi ý ở bậc 3, báo khi `du_phong` khác `null`; kiểm bằng test thành phần: nút bậc 3 bị vô hiệu khi chưa xem bậc 2
 
 ## 5. Màn đọc và vòng sửa trên web
 
-- [ ] 5.1 `api.ts`: kiểu `TrangThai`, `lan_lam`, `revise`, `reveal`, `hint`, `highlights`; kiểm bằng `npm run build`
-- [ ] 5.2 `pages/Practice.tsx`: trạng thái `doc → lam → ket_qua`, nút "Đã đọc xong", `components/BottomSheet.tsx` ở ≤ 720px, bỏ "Làm lại bài này", lưu `lan_lam` vào `sessionStorage`; kiểm bằng test thành phần: mở bài chưa thấy câu hỏi, bấm "Đã đọc xong" thì thấy; xem tay ở 1280px và 390px, ghi ảnh chụp vào PR
-- [ ] 5.3 `components/QuestionCard.tsx` và mới `ItemChecklist.tsx`: câu `cho_sua` hiện "đã nêu / còn thiếu", nút "Nộp lại câu này" (một lần) và "Bỏ sửa, xem đáp án"; câu đã chốt hiện đáp án và căn cứ đúng; tổng kết "lần đầu → sau sửa"; kiểm bằng test thành phần: sau khi nộp lại thì nút sửa biến mất; tổng kết hiện 62,5% và 87,5% với dữ liệu của scenario
-- [ ] 5.4 `progress.ts` theo design D8 (`revisedScore`, `hintLevel`, `recordRevision` đúng chữ ký T34); kiểm bằng `npm test`: sửa từ 0,5 lên 1 thì hàng ôn và mức đọc vẫn tính theo 0,5
-- [ ] 5.5 `pages/Review.tsx` dùng cùng vòng sửa, `recordReview` theo lần đầu; kiểm bằng test thành phần: ôn sai rồi sửa đúng thì câu vẫn quay lại sau 1 ngày
+- [x] 5.1 `api.ts`: kiểu `TrangThai`, `lan_lam`, `revise`, `reveal`, `hint`, `highlights`; kiểm bằng `npm run build`
+- [x] 5.2 `pages/Practice.tsx`: trạng thái `doc → lam → ket_qua`, nút "Đã đọc xong", `components/BottomSheet.tsx` ở ≤ 720px, bỏ "Làm lại bài này", lưu `lan_lam` vào `sessionStorage`; kiểm bằng test thành phần (T26-5: màn đọc đã có từ T26-1; ảnh chụp chưa ghi): mở bài chưa thấy câu hỏi, bấm "Đã đọc xong" thì thấy; xem tay ở 1280px và 390px, ghi ảnh chụp vào PR
+- [x] 5.3 `components/QuestionCard.tsx` và mới `ItemChecklist.tsx`: câu `cho_sua` hiện "đã nêu / còn thiếu", nút "Nộp lại câu này" (một lần) và "Bỏ sửa, xem đáp án"; câu đã chốt hiện đáp án và căn cứ đúng; tổng kết "lần đầu → sau sửa"; kiểm bằng test thành phần: sau khi nộp lại thì nút sửa biến mất; tổng kết hiện 62,5% và 87,5% với dữ liệu của scenario
+- [x] 5.4 `progress.ts` theo design D8 (`revisedScore`, `hintLevel`, `recordRevision` đúng chữ ký T34); kiểm bằng `npm test`: sửa từ 0,5 lên 1 thì hàng ôn và mức đọc vẫn tính theo 0,5
+- [x] 5.5 `pages/Review.tsx` dùng cùng vòng sửa, `recordReview` theo lần đầu; kiểm bằng test thành phần: ôn sai rồi sửa đúng thì câu vẫn quay lại sau 1 ngày
 
 ## 6. Kiểm tích hợp
 

@@ -209,6 +209,13 @@ impl SpentQuestions {
         true
     }
 
+    /// Câu `id` của lần làm này đã dùng quyền sửa (sửa hoặc bỏ sửa) chưa. Chỉ đọc, không giữ chỗ:
+    /// đường gợi ý dùng để mã cũ không xin được gợi ý cho câu đã chốt.
+    pub fn is_spent(&self, attempt: &Attempt, id: Uuid, now: i64) -> bool {
+        let map = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        map.get(&(attempt.jti.clone(), id)).is_some_and(|exp| *exp > now)
+    }
+
     /// Trả lại quyền sửa khi việc sửa không thành (lỗi máy chủ).
     pub fn release(&self, attempt: &Attempt, ids: &[Uuid]) {
         let mut map = self.inner.lock().unwrap_or_else(|e| e.into_inner());

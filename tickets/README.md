@@ -125,11 +125,11 @@ Trong cùng giai đoạn, 5 luồng chạy song song. Trong một luồng, làm 
 |---|---|---|---|---|---|---|---|---|
 | [T23-2](T23-cham-tung-y-rubric-bang-gemini.md) | Gemini thật, lọc lộ ý, trần lượt gọi | 1 · Chấm bài (máy chủ) | FR-010, FR-012, FR-013 | `add-rubric-item-grading` · 3, 4, 7 | T23-1 | 4,5 |  | Chưa làm |
 | [T24-3](T24-bo-do-chat-luong-cham.md) | Đo thật và quyết định bật máy chấm | 1 · Chấm bài (máy chủ) | FR-023 | `add-grading-eval` · 3, 5 | T23-2, T24-1, T24-2 | 1 |  | Chưa làm |
-| [T26-2](T26-vong-sua-goi-y-ba-bac-to-cum-tu.md) | Lần làm, khoá điểm, sửa một lần | 1 · Chấm bài (máy chủ) | FR-060, FR-061 | `add-revise-loop` · 1, 2 | T23-1 | 4 |  | Chưa làm |
-| [T26-4](T26-vong-sua-goi-y-ba-bac-to-cum-tu.md) | Gợi ý 3 bậc | 1 · Chấm bài (máy chủ) | FR-063 | `add-revise-loop` · 4 | T26-2, T23-2 | 3 |  | Chưa làm |
+| [T26-2](T26-vong-sua-goi-y-ba-bac-to-cum-tu.md) | Lần làm, khoá điểm, sửa một lần | 1 · Chấm bài (máy chủ) | FR-060, FR-061 | `add-revise-loop` · 1, 2 | T23-1 | 4 | agent · PR #19 | Xong |
+| [T26-4](T26-vong-sua-goi-y-ba-bac-to-cum-tu.md) | Gợi ý 3 bậc | 1 · Chấm bài (máy chủ) | FR-063 | `add-revise-loop` · 4 | T26-2, T23-2 | 3 | 24/12 | Xong |
 | [T31-4](T31-de-thi-thu-doc-hieu-vao-10-theo-mau-tinh.md) | Chấm theo thang điểm đề | 1 · Chấm bài (máy chủ) | FR-072 | `add-mock-exam` · 4 | T23-1, T26-2, T31-1 | 2 |  | Chưa làm |
 | [T36-1](T36-chiu-tai-khi-ca-lop-nop.md) | Đo tải khi cả lớp nộp cùng lúc | 1 · Chấm bài (máy chủ) | FR-140 | `(system design SD-06)` · — | T23-2, T28-1 | 1 |  | Chưa làm |
-| [T26-5](T26-vong-sua-goi-y-ba-bac-to-cum-tu.md) | Giao diện vòng sửa | 2 · App học sinh | FR-065 | `add-revise-loop` · 5, 6 | T23-3, T26-1, T26-2, T26-4 | 2,5 |  | Chưa làm |
+| [T26-5](T26-vong-sua-goi-y-ba-bac-to-cum-tu.md) | Giao diện vòng sửa | 2 · App học sinh | FR-065 | `add-revise-loop` · 5, 6 | T23-3, T26-1, T26-2, T26-4 | 2,5 | 24/12 | Xong (còn ảnh chụp 390px) |
 | [T34-2](T34-lam-quen-3-buoc-va-nhiem-vu-hom-nay.md) | Nhiệm vụ hôm nay | 2 · App học sinh | FR-102 | `add-daily-mission` · 3 | T34-1 | 2,5 |  | Chưa làm |
 | [T31-5](T31-de-thi-thu-doc-hieu-vao-10-theo-mau-tinh.md) | Chữa đề, GV giao đề cho lớp | 2 · App học sinh | FR-074, FR-075 | `add-mock-exam` · 6, 7, 8 | T26-5, T31-2, T31-4, T27-2 | 3 |  | Chưa làm |
 | [T27-2](T27-tai-khoan-giao-vien-dang-nhap-google-vao-lop-bang-link.md) | Nhiều lớp, phân quyền, xoá HS | 3 · App giáo viên | FR-041, FR-043 | `add-teacher-accounts` · 4, 6 | T27-1 | 3,5 |  | Chưa làm |

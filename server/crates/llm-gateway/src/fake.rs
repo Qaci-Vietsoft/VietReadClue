@@ -44,6 +44,7 @@ fn answer(masked: &str, task: &Task) -> String {
         Task::Answer => answer_from_sources(masked),
         Task::Grade => grade_items(&lines),
         Task::DraftQuestions => draft_questions(&lines),
+        Task::Hint => hint(&lines),
         Task::Write => {
             let seed = lines
                 .last()
@@ -52,6 +53,15 @@ fn answer(masked: &str, task: &Task) -> String {
             format!("Viết tiếp: {seed}")
         }
     }
+}
+
+/// Giả lập gợi ý bậc 2: một câu hỏi cố định, nhắc tới dòng đầu (câu hỏi) để test thấy nó dùng lời
+/// nhắc. Nếu lời nhắc có dòng `GIẢ_LỘ: <cụm>` thì chèn cụm đó vào câu, để test bộ lọc lộ ý.
+fn hint(lines: &[&str]) -> String {
+    if let Some(leak) = lines.iter().find_map(|l| l.strip_prefix("GIẢ_LỘ: ")) {
+        return format!("Em có thấy {leak} trong văn bản không?");
+    }
+    "Em thử đọc lại đoạn có căn cứ: tác giả muốn nhấn mạnh điều gì ở đó?".to_string()
 }
 
 /// Giả lập chấm theo từng ý: không hiểu ngôn ngữ, chỉ trả JSON đúng khuôn của `Task::Grade`.

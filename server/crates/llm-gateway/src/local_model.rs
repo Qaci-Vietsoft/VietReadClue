@@ -122,6 +122,11 @@ Mỗi câu ghi \"evidence\" là các số thứ tự câu căn cứ, chỉ dùng
 Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác: {\"cau\": [5 phần tử]}, mỗi phần tử: {\"kind\": \"mcq\"|\"short\", \"skill\": \"nhan_biet\"|\"thong_hieu\"|\"van_dung\", \"prompt\": \"...\", \"choices\": [4 chuỗi] (chỉ với mcq), \"answer_index\": 0–3 (chỉ với mcq), \"choice_explanations\": [chuỗi hoặc null] (chỉ với mcq), \"rubric\": [{\"y\": \"...\", \"tu_khoa\": [\"...\"], \"goi_y\": \"...\", \"trong_so\": 1}] (chỉ với short), \"evidence\": [số câu], \"explanation\": \"...\"}".to_string(),
             4000,
         ),
+        // T26-4: một câu hỏi gợi mở; máy chủ lọc lại (có `?`, ≤ 200 ký tự, không chứa từ khoá ý thiếu).
+        Task::Hint => (
+            "Bạn là giáo viên Ngữ văn THCS trong ứng dụng ReadClue, giúp học sinh tự sửa câu trả lời Đọc hiểu. Đầu vào gồm CÂU HỎI, Ý CẦN GỢI MỞ (điều bài làm còn thiếu), TỪ KHÔNG ĐƯỢC DÙNG, BẢN NHÁP của học sinh và VĂN BẢN. Viết đúng một câu hỏi gợi mở, ngắn (dưới 30 chữ), kết thúc bằng dấu chấm hỏi, hướng học sinh tới chỗ cần đọc lại hoặc điều cần nghĩ thêm. Không nêu đáp án, không dùng lại từ ngữ trong Ý CẦN GỢI MỞ, tuyệt đối không viết bất kỳ cụm nào trong TỪ KHÔNG ĐƯỢC DÙNG (kể cả khi chúng có trong văn bản; hãy chỉ vị trí, ví dụ \"câu thơ thứ ba\"), không khen chê, gọi học sinh là \"em\". Chỉ trả về câu hỏi đó.".to_string(),
+            120,
+        ),
     };
     (format!("{text}\n{KEEP_PLACEHOLDERS}"), limit)
 }
@@ -228,7 +233,7 @@ mod tests {
 
     #[test]
     fn moi_viec_deu_dan_giu_cho_giu_dinh_danh() {
-        for task in [Task::Write, Task::Summarize, Task::Translate { target_language: "tiếng Anh".into() }, Task::Answer, Task::Grade, Task::DraftQuestions] {
+        for task in [Task::Write, Task::Summarize, Task::Translate { target_language: "tiếng Anh".into() }, Task::Answer, Task::Grade, Task::DraftQuestions, Task::Hint] {
             let (system, limit) = instructions(&task);
             assert!(system.contains("[HO_TEN_1]"), "{task:?}");
             assert!(limit > 0);

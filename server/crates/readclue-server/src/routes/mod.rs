@@ -12,6 +12,7 @@ mod attention;
 mod classroom;
 mod exam;
 mod exam_bank;
+mod hints;
 mod practice;
 mod review;
 mod revise;
@@ -19,6 +20,7 @@ mod revise;
 use classroom::*;
 use exam::*;
 use exam_bank::*;
+use hints::*;
 use practice::*;
 use review::*;
 use revise::*;
@@ -56,6 +58,7 @@ pub fn routes() -> Router<AppState> {
         .route("/api/passages/:id/reveal", post(reveal))
         .route("/api/placement/items", get(placement_items))
         .route("/api/questions/:id/check", post(check_choice))
+        .route("/api/questions/:id/hint", post(hint))
         .route("/api/join", post(join_class))
         .route("/api/me", get(me))
         .route("/api/auth/login", post(crate::auth::login))

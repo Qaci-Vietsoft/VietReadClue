@@ -23,6 +23,7 @@ export {
   ExternalLink,
   FileStack,
   Layers,
+  Lightbulb,
   Search,
   FileClock,
   GraduationCap,

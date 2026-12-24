@@ -334,7 +334,7 @@ const LEAK_RUN: usize = 3;
 
 /// Góp ý có lộ ý còn thiếu không: chứa trọn dãy âm tiết của một từ khoá thuộc ý đó, hoặc
 /// [`LEAK_RUN`] âm tiết liền nhau của nội dung ý (so bỏ dấu, nên mô hình viết không dấu cũng bị bắt).
-fn leaks_missing(text: &str, missing: &[&RubricPoint]) -> bool {
+pub fn leaks_missing(text: &str, missing: &[&RubricPoint]) -> bool {
     let words = syllables(text);
     missing.iter().any(|p| {
         let y = syllables(&p.y);

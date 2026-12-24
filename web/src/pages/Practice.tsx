@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { api, type AnswerIn, type GradeResult } from "../api";
+import { api, type AnswerIn, type GradedAnswer, type GradeResult, type HintResult } from "../api";
 import { ErrorBox, GenreChip, LevelChip, Loading, useAsync } from "../components/common";
+import { NO_HINT, type HintState } from "../components/HintPanel";
+import { ReviseFooter } from "../components/ReviseFooter";
 import { BottomSheet, NARROW_QUERY, useMediaQuery } from "../components/BottomSheet";
 import { PassageView } from "../components/PassageView";
 import { ArrowLeft, BookOpenCheck, Highlighter, Icon } from "../components/icons";
@@ -10,8 +12,8 @@ import { QuestionCard, type Draft } from "../components/QuestionCard";
 import { scaleStyle, TextSizeControl, useTextScale } from "../components/TextSize";
 import { SplitHandle, splitStyle, useSplit } from "../components/SplitHandle";
 import { sentencesOf, toAnswerEvidence, type Span } from "../highlight";
-import { pct } from "../labels";
-import { recordAttempt, type LevelChange } from "../progress";
+import { pct, pctFine } from "../labels";
+import { recordAttempt, recordRevision, type LevelChange } from "../progress";
 import { memberCard, useProgress } from "../store";
 
 /**
@@ -19,12 +21,61 @@ import { memberCard, useProgress } from "../store";
  * - `doc`: chỉ có văn bản và nút "Đã đọc xong"; câu hỏi đã tải nhưng chưa render.
  * - `lam`: câu hỏi hiện ra, văn bản vẫn trên màn hình. Máy tính: hai cột như cũ. Điện thoại
  *   (≤ 720px): câu hỏi nằm trong ngăn kéo dưới, văn bản cuộn và tô được phía trên.
- * - `ket_qua`: đã nộp, xem kết quả từng câu.
+ * - `ket_qua`: đã nộp, xem kết quả từng câu. Câu chưa đúng ở trạng thái chờ sửa: không lộ đáp án,
+ *   có gợi ý ba bậc, được nộp lại một lần hoặc bỏ sửa để xem đáp án (design D3, D7). Điểm lần đầu
+ *   bị khoá; tổng kết so "lần đầu → sau sửa".
  */
 type Phase = "doc" | "lam" | "ket_qua";
 
 /** Chờ bao lâu sau khi chọn đáp án trắc nghiệm rồi mới tự sang câu sau. */
 export const AUTO_NEXT_MS = 400;
+
+/** Mã lần làm hết hạn sau 24 giờ (design D1): lưu tạm quá hạn này thì bỏ. */
+const SAVE_TTL_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Bài đang sửa, lưu trong `sessionStorage` theo văn bản (design D6): tải lại trang không mất quyền
+ * sửa. Chỉ ở trình duyệt của em, tự xoá khi mọi câu đã chốt hoặc mã hết hạn.
+ */
+interface Saved {
+  at: number;
+  lanLam: string;
+  result: GradeResult;
+  firstScore: number;
+  scoreAfter: number | null;
+  firstScores: Record<string, number>;
+  drafts: Record<string, Draft>;
+  firstDrafts: Record<string, Draft>;
+  hints: Record<string, HintState>;
+}
+
+const saveKey = (id: string) => `readclue.revise.${id}`;
+
+export function loadSaved(id: string, now = Date.now()): Saved | null {
+  try {
+    const raw = sessionStorage.getItem(saveKey(id));
+    if (!raw) return null;
+    const s = JSON.parse(raw) as Saved;
+    if (!s.lanLam || now - s.at > SAVE_TTL_MS) {
+      sessionStorage.removeItem(saveKey(id));
+      return null;
+    }
+    return s;
+  } catch {
+    return null;
+  }
+}
+
+function writeSaved(id: string, s: Saved | null) {
+  try {
+    if (s) sessionStorage.setItem(saveKey(id), JSON.stringify(s));
+    else sessionStorage.removeItem(saveKey(id));
+  } catch {
+    // Trình duyệt chặn lưu: vẫn sửa được, chỉ mất khi tải lại trang.
+  }
+}
+
+const pendingOf = (r: GradeResult | null) => (r?.results ?? []).filter((x) => x.trang_thai === "cho_sua");
 
 export function Practice() {
   const { id = "" } = useParams();
@@ -41,6 +92,15 @@ export function Practice() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [change, setChange] = useState<LevelChange>(null);
   const [readDone, setReadDone] = useState(false);
+  // Vòng sửa: mã lần làm, điểm lần đầu (khoá), điểm sau sửa, bài lần đầu (để hiện lại khi bỏ sửa).
+  const [lanLam, setLanLam] = useState<string | null>(null);
+  const [firstScore, setFirstScore] = useState(0);
+  const [scoreAfter, setScoreAfter] = useState<number | null>(null);
+  const [firstScores, setFirstScores] = useState<Record<string, number>>({});
+  const [firstDrafts, setFirstDrafts] = useState<Record<string, Draft>>({});
+  const [hints, setHints] = useState<Record<string, HintState>>({});
+  const [busy, setBusy] = useState<string | null>(null);
+  const [cardError, setCardError] = useState<Record<string, string | null>>({});
   const narrow = useMediaQuery(NARROW_QUERY);
   const panelHeading = useRef<HTMLHeadingElement>(null);
   const [scale, setScale] = useTextScale();
@@ -48,12 +108,29 @@ export function Practice() {
   const splitBox = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setReadDone(false);
-    setDrafts({});
-    setResult(null);
+    const saved = loadSaved(id);
+    setReadDone(!!saved);
+    setDrafts(saved?.drafts ?? {});
+    setResult(saved?.result ?? null);
+    setLanLam(saved?.lanLam ?? null);
+    setFirstScore(saved?.firstScore ?? 0);
+    setScoreAfter(saved?.scoreAfter ?? null);
+    setFirstScores(saved?.firstScores ?? {});
+    setFirstDrafts(saved?.firstDrafts ?? {});
+    setHints(saved?.hints ?? {});
+    setCardError({});
     setActive(0);
     setChange(null);
   }, [id]);
+
+  // Ghi lại bài đang sửa sau mỗi thay đổi; hết câu chờ sửa thì xoá.
+  useEffect(() => {
+    if (!result || !lanLam || pendingOf(result).length === 0) {
+      if (result) writeSaved(id, null);
+      return;
+    }
+    writeSaved(id, { at: Date.now(), lanLam, result, firstScore, scoreAfter, firstScores, drafts, firstDrafts, hints });
+  }, [id, result, lanLam, firstScore, scoreAfter, firstScores, drafts, firstDrafts, hints]);
 
   if (loading) return <Loading />;
   if (error || !p) return <ErrorBox message={error ?? "Không tải được bài."} onRetry={reload} />;
@@ -62,14 +139,18 @@ export function Practice() {
   const questions = p.questions;
   const draftOf = (qid: string): Draft => drafts[qid] ?? { evidence: [], highlights: [] };
   const current = questions[active];
-  const currentResult = result?.results.find((r) => r.question_id === current?.id);
+  const resultOf = (qid: string) => result?.results.find((r) => r.question_id === qid);
+  const currentResult = current ? resultOf(current.id) : undefined;
+  const currentPending = currentResult?.trang_thai === "cho_sua";
+  const pendingCount = pendingOf(result).length;
+  const canEdit = phase === "lam" || (phase === "ket_qua" && currentPending);
   const answered = questions.filter((q) => {
     const d = draftOf(q.id);
     return q.kind === "mcq" ? d.choice !== undefined : (d.text ?? "").trim().length > 0;
   }).length;
 
   const setHighlights = (highlights: Span[]) => {
-    if (!current || phase !== "lam") return;
+    if (!current || !canEdit) return;
     setDrafts({ ...drafts, [current.id]: { ...draftOf(current.id), highlights, evidence: sentencesOf(highlights) } });
   };
 
@@ -83,9 +164,15 @@ export function Practice() {
       });
       const r = await api.grade(p.id, answers, { memberToken: member?.token, assignmentId });
       setResult(r);
+      setLanLam(r.lan_lam ?? null);
+      setFirstScore(r.score);
+      setScoreAfter(null);
+      setFirstScores(Object.fromEntries(r.results.map((x) => [x.question_id, x.score])));
+      setFirstDrafts(drafts);
+      setHints({});
       const out = recordAttempt(progress, {
         passageId: p.id, title: p.title, genre: p.genre, level: p.level, at: new Date().toISOString(), score: r.score,
-        results: r.results.map((x) => ({ questionId: x.question_id, skill: x.skill, score: x.score })),
+        results: r.results.map((x) => ({ questionId: x.question_id, skill: x.skill, score: x.score, kind: x.kind })),
       });
       update(() => out.progress);
       setChange(out.change);
@@ -94,6 +181,80 @@ export function Practice() {
       setSubmitError((e as Error).message);
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const replaceResult = (qid: string, next: (old: GradedAnswer) => GradedAnswer) =>
+    setResult((r) => (r ? { ...r, results: r.results.map((x) => (x.question_id === qid ? next(x) : x)) } : r));
+
+  const failCard = (qid: string, e: unknown) => setCardError((m) => ({ ...m, [qid]: (e as Error).message }));
+
+  /** Nộp lại một câu chờ sửa (một lần). Điểm lần đầu không đổi; lần sửa có đủ đáp án. */
+  const revise = async (qid: string) => {
+    if (!lanLam) return;
+    setBusy(qid);
+    setCardError((m) => ({ ...m, [qid]: null }));
+    try {
+      const d = draftOf(qid);
+      const r = await api.revise(p.id, lanLam, [{ question_id: qid, choice: d.choice, text: d.text, ...toAnswerEvidence(d.highlights ?? []) }], member?.token);
+      const got = r.results.find((x) => x.question_id === qid);
+      if (got) {
+        replaceResult(qid, () => ({ ...got.lan_sua, trang_thai: "da_sua" }));
+        update((pr) => recordRevision(pr, p.id, qid, got.lan_sua.score));
+      }
+      setLanLam(r.lan_lam);
+      setScoreAfter(r.score_sau_sua);
+    } catch (e) {
+      failCard(qid, e);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  /** Bỏ sửa: xem đáp án ngay, câu giữ điểm lần đầu và bài làm lần đầu. */
+  const skip = async (qid: string) => {
+    if (!lanLam) return;
+    setBusy(qid);
+    setCardError((m) => ({ ...m, [qid]: null }));
+    try {
+      const r = await api.reveal(p.id, lanLam, [qid], member?.token);
+      const got = r.results.find((x) => x.question_id === qid);
+      if (got) {
+        replaceResult(qid, (old) => ({
+          ...old,
+          trang_thai: "bo_sua",
+          correct_index: got.correct_index,
+          explanation: got.explanation,
+          expected_evidence: got.expected_evidence,
+          cham_y: old.cham_y ?? got.cham_y_day_du,
+        }));
+        setDrafts((m) => ({ ...m, [qid]: firstDrafts[qid] ?? m[qid] }));
+      }
+      setLanLam(r.lan_lam);
+      setScoreAfter(r.score_sau_sua);
+    } catch (e) {
+      failCard(qid, e);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  /** Xin gợi ý bậc `level` cho câu chờ sửa. Bậc 2 gửi kèm bản nháp hiện tại (máy chủ không lưu). */
+  const askHint = async (qid: string, level: 1 | 2 | 3) => {
+    if (!lanLam) return;
+    setBusy(qid);
+    setCardError((m) => ({ ...m, [qid]: null }));
+    try {
+      const body = level === 2 ? { lan_lam: lanLam, level, draft: draftOf(qid).text ?? "" } : { lan_lam: lanLam, level };
+      const h: HintResult = await api.hint(qid, body, member?.token);
+      setHints((m) => {
+        const old = m[qid] ?? NO_HINT;
+        return { ...m, [qid]: { seen: Math.max(old.seen, level), byLevel: { ...old.byLevel, [level]: h } } };
+      });
+    } catch (e) {
+      failCard(qid, e);
+    } finally {
+      setBusy(null);
     }
   };
 
@@ -143,9 +304,23 @@ export function Practice() {
         question={q}
         draft={draftOf(q.id)}
         active={i === active}
-        result={result?.results.find((r) => r.question_id === q.id)}
+        result={resultOf(q.id)}
         onActivate={() => setActive(i)}
         onChange={(d) => onDraftChange(i, d)}
+        footer={<ReviseFooter
+          r={resultOf(q.id)}
+          first={firstScores[q.id]}
+          canRevise={!!lanLam}
+          isPoem={p.genre === "tho"}
+          hint={hints[q.id] ?? NO_HINT}
+          busy={busy === q.id}
+          anyBusy={busy !== null}
+          error={cardError[q.id] ?? null}
+          changed={isAnswered(q.id)}
+          onRevise={() => revise(q.id)}
+          onSkip={() => skip(q.id)}
+          onHint={(l) => { setActive(i); askHint(q.id, l); }}
+        />}
       />
     </div>
   ));
@@ -177,16 +352,24 @@ export function Practice() {
     <div className="sticky-submit">
       {nav}
       <span className="spacer" />
-      <Link className="btn primary" to="/thu-vien">Chọn bài tiếp theo</Link>
-      <button className="btn" onClick={() => { setResult(null); setDrafts({}); setActive(0); setChange(null); }}>Làm lại bài này</button>
+      {pendingCount > 0 && <span className="muted small qnav-count" style={{ alignSelf: "center" }}>Còn {pendingCount} câu được sửa</span>}
+      <Link className={`btn${pendingCount > 0 ? "" : " primary"}`} to="/thu-vien">Chọn bài tiếp theo</Link>
     </div>
   );
 
-  const summary = result ? `Kết quả ${pct(result.score)}` : `Đã làm ${answered}/${questions.length}`;
+  const summary = result ? `Kết quả ${pctFine(firstScore)}${scoreAfter !== null ? ` → ${pctFine(scoreAfter)}` : ""}` : `Đã làm ${answered}/${questions.length}`;
 
   const summaryCard = result && (
-    <ResultSummary score={result.score} change={change} inClass={!!member} fallback={result.results.some((r) => r.cham_y?.du_phong)} />
+    <ResultSummary
+      score={firstScore}
+      after={scoreAfter}
+      pending={pendingCount}
+      change={change}
+      inClass={!!member}
+      fallback={result.results.some((r) => r.cham_y?.du_phong)}
+    />
   );
+  const currentHint = current ? hints[current.id] : undefined;
 
   return (
     <div className="practice-page" style={{ ...scaleStyle(scale), ...splitStyle(left) }}>
@@ -208,7 +391,10 @@ export function Practice() {
           {phase === "lam" && current && (
             <div className="hint-bar"><Icon as={Highlighter} /><span>Đang tô căn cứ cho <b>câu {active + 1}</b>. Chọn cụm từ rồi bấm “Tô căn cứ”, hoặc bấm vào câu để tô cả câu. Bấm vào phần đã tô để bỏ.</span></div>
           )}
-          {result && currentResult && (
+          {result && currentPending && (
+            <div className="hint-bar"><Icon as={Highlighter} /><span>Câu {active + 1} được sửa một lần: em sửa câu trả lời, tô lại căn cứ nếu cần, rồi bấm “Nộp lại câu này”.</span></div>
+          )}
+          {result && currentResult && !currentPending && (
             <div className="hint-bar">
               <Icon as={Highlighter} />
               <span>
@@ -222,7 +408,9 @@ export function Practice() {
             isPoem={p.genre === "tho"}
             highlights={current ? draftOf(current.id).highlights : []}
             expected={currentResult?.expected_evidence ?? []}
-            onHighlightsChange={phase === "lam" ? setHighlights : undefined}
+            hinted={currentPending ? currentHint?.byLevel[3]?.can_cu ?? [] : []}
+            focusPara={currentPending ? currentHint?.byLevel[1]?.doan ?? null : null}
+            onHighlightsChange={canEdit ? setHighlights : undefined}
           />
           {phase === "doc" && (
             <div className="read-done">
@@ -264,11 +452,11 @@ export function Practice() {
   );
 }
 
-function ResultSummary({ score, change, inClass, fallback }: { score: number; change: LevelChange; inClass: boolean; fallback: boolean }) {
+function ResultSummary({ score, after, pending, change, inClass, fallback }: { score: number; after: number | null; pending: number; change: LevelChange; inClass: boolean; fallback: boolean }) {
   return (
     <div className="card stack" aria-live="polite">
       <div className="row">
-        <h2 style={{ margin: 0 }}>Kết quả: {pct(score)}</h2>
+        <h2 style={{ margin: 0 }}>{after !== null ? <>Lần đầu {pctFine(score)} → sau sửa {pctFine(after)}</> : <>Kết quả: {pct(score)}</>}</h2>
         <span className="spacer" />
         {inClass && <span className="chip good">Đã gửi cho giáo viên</span>}
       </div>
@@ -284,7 +472,13 @@ function ResultSummary({ score, change, inClass, fallback }: { score: number; ch
           Mình củng cố lại ở mức {change.to} vài bài nhé. Đọc chắc ở mức này sẽ giúp em lên lại nhanh hơn.
         </div>
       )}
-      <p className="small muted" style={{ margin: 0 }}>Bấm vào từng câu bên dưới để xem căn cứ đúng được tô vàng trong văn bản.</p>
+      {pending > 0 ? (
+        <p className="small" style={{ margin: 0 }}>
+          Còn <b>{pending} câu</b> chưa đúng. Mỗi câu được sửa một lần, có gợi ý từng bước. Điểm lần đầu được giữ nguyên.
+        </p>
+      ) : (
+        <p className="small muted" style={{ margin: 0 }}>Bấm vào từng câu bên dưới để xem căn cứ đúng được tô vàng trong văn bản.</p>
+      )}
     </div>
   );
 }

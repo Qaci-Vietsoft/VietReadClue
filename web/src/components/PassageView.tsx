@@ -10,6 +10,10 @@ interface Props {
   picked?: number[];
   /// Câu căn cứ đúng (hiện sau khi nộp bài).
   expected?: number[];
+  /// Câu căn cứ gợi ý bậc 3 (kiểu riêng, khác căn cứ đúng và phần em tô).
+  hinted?: number[];
+  /// Đoạn (khổ) gợi ý bậc 1: viền nhẹ và cuộn tới.
+  focusPara?: number | null;
   /// Cách cũ: bấm vào câu để tô cả câu.
   onToggle?: (index: number) => void;
   /// Cụm học sinh đã tô (hiển thị bằng `<mark>`).
@@ -49,8 +53,13 @@ export function rangeToParts(container: Element, range: Range): RawPart[] {
 }
 
 /// Văn bản chia theo câu (văn xuôi) hoặc dòng (thơ). Học sinh tô căn cứ theo cụm từ hoặc cả câu.
-export function PassageView({ sentences, isPoem, picked = [], expected = [], onToggle, highlights = [], onHighlightsChange }: Props) {
+export function PassageView({ sentences, isPoem, picked = [], expected = [], hinted = [], focusPara = null, onToggle, highlights = [], onHighlightsChange }: Props) {
   const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (focusPara === null) return;
+    const smooth = !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    box.current?.querySelector(`[data-para="${focusPara}"]`)?.scrollIntoView?.({ behavior: smooth ? "smooth" : "auto", block: "center" });
+  }, [focusPara]);
   const [tool, setTool] = useState<Tool | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   /// Lúc nhấn xuống đang có vùng chọn thì cú bấm đó chỉ để bỏ chọn, không tô cả câu.
@@ -180,11 +189,11 @@ export function PassageView({ sentences, isPoem, picked = [], expected = [], onT
       }}
     >
       {paras.map(({ para, items }) => (
-        <p key={para}>
+        <p key={para} data-para={para} className={para === focusPara ? "para-focus" : undefined}>
           {items.map(({ s, i }) => {
             const mine = highlights.filter((h) => h.i === i);
             const cov = editable ? coverage(sentences, highlights, i) : picked.includes(i) ? "full" : "none";
-            const cls = ["sentence", !editable && picked.includes(i) && "picked", expected.includes(i) && "expected"].filter(Boolean).join(" ");
+            const cls = ["sentence", !editable && picked.includes(i) && "picked", expected.includes(i) && "expected", hinted.includes(i) && "hinted"].filter(Boolean).join(" ");
             const body = (
               <span data-sentence={i}>
                 {segments(s.text, mine).map((seg, k) =>

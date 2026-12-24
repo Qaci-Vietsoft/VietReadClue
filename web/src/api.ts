@@ -72,6 +72,42 @@ export interface GradedAnswer {
   choice_explanation?: string | null;
   /** Kết quả theo từng ý (chỉ câu trả lời ngắn), hình dạng ở design D1 của add-rubric-item-grading. */
   cham_y?: ChamY | null;
+  /** Vòng sửa (design D3 của add-revise-loop). Câu `cho_sua` không kèm đáp án, giải thích, căn cứ đúng. */
+  trang_thai?: TrangThai;
+}
+
+/** `chot`: xong ngay lần đầu; `cho_sua`: được sửa một lần; `da_sua`: đã sửa; `bo_sua`: bỏ sửa, xem đáp án. */
+export type TrangThai = "chot" | "cho_sua" | "da_sua" | "bo_sua";
+
+export interface ReviseResult {
+  results: { question_id: string; lan_dau: { score: number; correct: boolean }; lan_sua: GradedAnswer }[];
+  score_lan_dau: number;
+  score_sau_sua: number;
+  lan_lam: string;
+}
+
+export interface RevealResult {
+  results: {
+    question_id: string;
+    trang_thai: "bo_sua";
+    correct_index: number | null;
+    explanation: string | null;
+    expected_evidence: number[];
+    cham_y_day_du: ChamY | null;
+  }[];
+  score_lan_dau: number;
+  score_sau_sua: number;
+  lan_lam: string;
+}
+
+/** Gợi ý một bậc (design D7). Bậc 1: `doan`; bậc 2: `cau_hoi`; bậc 3: `can_cu`. */
+export interface HintResult {
+  level: 1 | 2 | 3;
+  doan: number | null;
+  cau_hoi: string | null;
+  can_cu: number[] | null;
+  cach_goi_y: "rule" | "model";
+  du_phong: Fallback | null;
 }
 
 /** Một ý rubric trong kết quả trả cho học sinh: chỉ có gợi ý, không có nội dung ý hay từ khoá. */
@@ -97,6 +133,8 @@ export interface ChamY {
 export interface GradeResult {
   score: number;
   results: GradedAnswer[];
+  /** Mã lần làm: cần cho sửa, bỏ sửa và gợi ý. Bản máy chủ cũ không có. */
+  lan_lam?: string;
 }
 
 export interface PlacementItem extends Omit<Passage, "questions"> {
@@ -168,6 +206,12 @@ export const api = {
   passage: (id: string) => request<Passage>("GET", `/api/passages/${id}`),
   grade: (id: string, answers: AnswerIn[], opts: { memberToken?: string | null; assignmentId?: string | null } = {}) =>
     request<GradeResult>("POST", `/api/passages/${id}/grade`, { answers, assignment_id: opts.assignmentId ?? null }, member(opts.memberToken)),
+  revise: (id: string, lanLam: string, answers: AnswerIn[], memberToken?: string | null) =>
+    request<ReviseResult>("POST", `/api/passages/${id}/revise`, { lan_lam: lanLam, answers }, member(memberToken)),
+  reveal: (id: string, lanLam: string, questionIds: string[], memberToken?: string | null) =>
+    request<RevealResult>("POST", `/api/passages/${id}/reveal`, { lan_lam: lanLam, question_ids: questionIds }, member(memberToken)),
+  hint: (questionId: string, body: { lan_lam: string; level: number; draft?: string }, memberToken?: string | null) =>
+    request<HintResult>("POST", `/api/questions/${questionId}/hint`, body, member(memberToken)),
   placementItems: () => request<PlacementItem[]>("GET", "/api/placement/items"),
   check: (questionId: string, choice: number) => request<{ correct: boolean }>("POST", `/api/questions/${questionId}/check`, { choice }),
 

@@ -31,6 +31,9 @@ pub enum Task {
     /// Soạn nháp câu hỏi đọc hiểu theo khung 3 mức cho một văn bản (ReadClue). Kết quả luôn là
     /// bản nháp, giáo viên duyệt rồi mới vào kho.
     DraftQuestions,
+    /// Gợi ý bậc 2 cho câu trả lời ngắn còn thiếu ý (ReadClue). Văn bản gồm câu hỏi, ý cần gợi mở,
+    /// bản nháp của học sinh và văn bản; mô hình trả đúng một câu hỏi gợi mở, không nêu đáp án.
+    Hint,
 }
 
 impl Task {
@@ -43,6 +46,7 @@ impl Task {
             Task::Answer => "answer",
             Task::Grade => "grade",
             Task::DraftQuestions => "draft_questions",
+            Task::Hint => "hint",
         }
     }
 }

@@ -20,3 +20,5 @@ export const skillName: Record<Skill, string> = {
 export const GOAL_NAME: Record<Goal, string> = { on_thi_10: "Ôn thi vào 10", moi_ngay: "Luyện mỗi ngày" };
 
 export const pct = (x: number) => `${Math.round(x * 100)}%`;
+/** Phần trăm giữ một chữ số thập phân kiểu Việt Nam ("62,5%", "100%"), dùng khi so lần đầu và sau sửa. */
+export const pctFine = (x: number) => `${(Math.round(x * 1000) / 10).toString().replace(".", ",")}%`;

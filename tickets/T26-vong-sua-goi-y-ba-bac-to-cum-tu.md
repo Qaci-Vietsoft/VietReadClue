@@ -2,7 +2,7 @@
 
 - **Mức** P0, đợt A3 + C2 + C3, đợt feature 2
 - **Ai làm** Agent
-- **Trạng thái** Đang làm (T26-2: máy chủ xong nhóm task 1, 2, chờ duyệt PR)
+- **Trạng thái** Gần xong: T26-1 → T26-5 đã làm (nhóm task 1–5). Còn nhóm 6: chạy trọn UC-02 ở 390px và ghi ảnh chụp
 - **Ước lượng** 1–1,5 tuần
 - **Phụ thuộc** T23 (`cham_y`, bộ lọc từ khoá, `model_budget::call`). Phối hợp với T31 (mã lần làm, hàm lưu lần sửa, móc chặn gợi ý), T33 (view `answer_attempts` / `effective_answer_scores`), T34 (`recordRevision`), T30 (phán định từng ý lần sửa). C5 học khi mất mạng **không** thuộc ticket này (P1).
 - **Change OpenSpec** `openspec/changes/add-revise-loop/`
@@ -38,7 +38,7 @@ Làm UC-02 chạy trọn vẹn. Học sinh đọc trước rồi mới thấy c�
 | T26-1 | Draft | Màn đọc mới | FR-064 | 5 (phần màn đọc) | — |
 | T26-3 | Draft | Tô theo cụm từ | FR-062 | 3 | — |
 | T26-2 | MVP | Lần làm, khoá điểm, sửa một lần | FR-060, FR-061 | 1, 2 | T23-1 |
-| T26-4 | MVP | Gợi ý 3 bậc | FR-063 | 4 | T26-2, T23-2 |
-| T26-5 | MVP | Giao diện vòng sửa | FR-065 | 5, 6 | T23-3, T26-1, T26-2, T26-4 |
+| T26-4 | MVP | Gợi ý 3 bậc (xong 24/12) | FR-063 | 4 | T26-2, T23-2 |
+| T26-5 | MVP | Giao diện vòng sửa (xong 24/12, còn ảnh chụp 390px) | FR-065 | 5, 6 | T23-3, T26-1, T26-2, T26-4 |
 
 Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.
