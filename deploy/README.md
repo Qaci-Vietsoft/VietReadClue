@@ -62,12 +62,14 @@ unset PROXY_SECRET
 5. Lùi nếu lỗi: `az containerapp update -n readclue-server -g vietnotion-rg --remove-env-vars READCLUE_PROXY_SECRET`
    (máy chủ lại nhận mọi yêu cầu như cũ).
 
-## Bản đang chạy (2026-12-23)
+## Bản đang chạy (v0.4.0, 2026-12-24)
 
-- Giao diện: https://readclue-qaci.pages.dev
-- Máy chủ: https://readclue-server.nicedesert-9bd6a937.malaysiawest.azurecontainerapps.io (`/api/health`)
+- Giao diện: https://readclue-qaci.pages.dev (dựng từ `main`, commit `132a720`)
+- Máy chủ: ảnh `ghcr.io/qaci-vietsoft/readclue-server:v0.4.0`, https://readclue-server.nicedesert-9bd6a937.malaysiawest.azurecontainerapps.io (chỉ `/api/health` gọi thẳng được: đã bật khoá cổng web)
+- Secret của container app: `database-url`, `reviewer-key`, `attempt-secret` (`READCLUE_ATTEMPT_SECRET`), `proxy-secret` (`READCLUE_PROXY_SECRET`, cùng giá trị với secret `PROXY_SECRET` của Pages, cả production và preview).
 - `--min-replicas 0`: máy ngủ khi không ai dùng, lần mở đầu chờ khoảng 10–20 giây.
-- Chưa nối mô hình chấm (chấm theo từ khoá rubric). Khoá trang duyệt câu hỏi nằm trong secret `reviewer-key` của container app.
+- AI chấm cho học sinh đang tắt (`READCLUE_AI_GRADING` chưa đặt, chờ T24 đạt 85%): trả lời ngắn chấm theo từ khoá, gợi ý bậc 2 dùng gợi ý soạn sẵn.
+- Dữ liệu Neon: 21 bài thư viện (`seed ../content/seed --approve-demo`), 101 đề thật (`seed ../corpus/private/exams`, văn bản quyền "chưa rõ" nên chỉ hiện thẻ thông tin).
 
 ## Việc làm một lần còn lại
 
