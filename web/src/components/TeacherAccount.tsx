@@ -82,6 +82,7 @@ export function TeacherAccount({ token, onToken }: { token: string | null; onTok
     return (
       <div className="card row">
         <span>Đã đăng nhập: <b>{account.display_name ?? account.email}</b>{account.email.includes("@") && <span className="muted small"> {account.email}</span>}</span>
+        {account.is_admin && <span className="chip level">Quản trị</span>}
         <span className="spacer" />
         <button className="btn sm ghost" onClick={logout}>Đăng xuất</button>
       </div>

@@ -216,6 +216,29 @@ pub struct Teacher {
     pub id: Uuid,
     pub email: String,
     pub display_name: Option<String>,
+    /// Quản trị: email nằm trong `READCLUE_ADMIN_EMAILS`. Không lưu trong cơ sở dữ liệu, tính lại
+    /// mỗi lần đọc phiên, nên bỏ email khỏi biến môi trường là mất quyền ngay.
+    #[sqlx(skip)]
+    pub is_admin: bool,
+}
+
+impl Teacher {
+    fn with_role(mut self) -> Self {
+        self.is_admin = is_admin_email(&self.email);
+        self
+    }
+}
+
+/// Email quản trị lấy từ `READCLUE_ADMIN_EMAILS` (cách nhau bằng dấu phẩy, không phân biệt hoa
+/// thường). Đặt ở cấu hình máy chủ, không ghi vào mã nguồn. Đăng nhập Google chỉ nhận email đã
+/// xác minh, nên chỉ chủ hộp thư mới có quyền này.
+pub fn is_admin_email(email: &str) -> bool {
+    admin_listed(&std::env::var("READCLUE_ADMIN_EMAILS").unwrap_or_default(), email)
+}
+
+fn admin_listed(list: &str, email: &str) -> bool {
+    let email = email.trim().to_lowercase();
+    !email.is_empty() && list.split(',').any(|e| e.trim().to_lowercase() == email)
 }
 
 /// Lấy giáo viên từ `Authorization: Bearer <mã phiên>`. Chưa cấu hình đăng nhập → 503;
@@ -230,6 +253,7 @@ pub async fn current_teacher(state: &AppState, headers: &HeaderMap) -> Result<Te
     .bind(hash_session(token))
     .fetch_optional(&state.pool)
     .await?
+    .map(Teacher::with_role)
     .ok_or_else(ApiError::unauthorized)
 }
 
@@ -241,12 +265,13 @@ pub struct ClassRow {
     pub code: String,
 }
 
-/// Lớp `class_id` nếu thuộc giáo viên `teacher_id`; lớp của người khác hay không tồn tại đều
-/// trả 404 như nhau, để không lộ lớp nào có thật.
-pub async fn owned_class(state: &AppState, teacher_id: Uuid, class_id: Uuid) -> Result<ClassRow, ApiError> {
-    sqlx::query_as::<_, ClassRow>("SELECT id, name, code FROM classes WHERE id = $1 AND teacher_id = $2")
+/// Lớp `class_id` nếu thuộc giáo viên (quản trị mở được mọi lớp); lớp của người khác hay không
+/// tồn tại đều trả 404 như nhau, để không lộ lớp nào có thật.
+pub async fn owned_class(state: &AppState, teacher: &Teacher, class_id: Uuid) -> Result<ClassRow, ApiError> {
+    sqlx::query_as::<_, ClassRow>("SELECT id, name, code FROM classes WHERE id = $1 AND ($3 OR teacher_id = $2)")
         .bind(class_id)
-        .bind(teacher_id)
+        .bind(teacher.id)
+        .bind(teacher.is_admin)
         .fetch_optional(&state.pool)
         .await?
         .ok_or_else(|| ApiError::not_found("Không tìm thấy lớp."))
@@ -266,7 +291,8 @@ async fn start_session(state: &AppState, identity: &GoogleIdentity) -> Result<(S
     .bind(&identity.email)
     .bind(&identity.name)
     .fetch_one(&mut *tx)
-    .await?;
+    .await?
+    .with_role();
     let token = new_session_token();
     sqlx::query("INSERT INTO teacher_sessions (token_hash, teacher_id, expires_at) VALUES ($1, $2, now() + make_interval(days => $3))")
         .bind(hash_session(&token))
@@ -324,6 +350,17 @@ pub(crate) async fn logout(State(state): State<AppState>, headers: HeaderMap) ->
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn email_quan_tri_khop_khong_phan_biet_hoa_thuong_va_khoang_trang() {
+        let list = " a@x.vn, Quan.Tri@Truong.edu.vn ";
+        assert!(admin_listed(list, "quan.tri@truong.edu.vn"));
+        assert!(admin_listed(list, "A@X.VN"));
+        assert!(!admin_listed(list, "b@x.vn"));
+        assert!(!admin_listed(list, "x.vn"));
+        assert!(!admin_listed("", ""));
+        assert!(!admin_listed(" , ", ""));
+    }
 
     #[test]
     fn khong_cau_hinh_gi_thi_tat_dang_nhap() {

@@ -96,8 +96,8 @@ async fn tc_041_1_giao_vien_khong_vao_duoc_lop_nguoi_khac() {
     assert_eq!(
         list,
         json!([
-            { "id": c9a, "name": "9A", "code": code9a, "member_count": 2, "assignment_count": 1 },
-            { "id": c9b, "name": "9B", "code": list[1]["code"].clone(), "member_count": 0, "assignment_count": 0 },
+            { "id": c9a, "name": "9A", "code": code9a, "member_count": 2, "assignment_count": 1, "mine": true },
+            { "id": c9b, "name": "9B", "code": list[1]["code"].clone(), "member_count": 0, "assignment_count": 0, "mine": true },
         ])
     );
     let (_, list_b) = app.call("GET", "/api/teacher/classes", None, &[("authorization", &b)]).await;
@@ -177,7 +177,7 @@ async fn tc_041_2_nhan_lop_cu_bang_khoa_mot_lan() {
     assert_eq!(status, StatusCode::OK, "{claimed}");
     assert_eq!(claimed, json!({ "id": old, "name": "9A cũ", "code": "KHQ9AZ" }));
     let (_, list) = app.call("GET", "/api/teacher/classes", None, &[("authorization", &a)]).await;
-    assert_eq!(list, json!([{ "id": old, "name": "9A cũ", "code": "KHQ9AZ", "member_count": 2, "assignment_count": 1 }]));
+    assert_eq!(list, json!([{ "id": old, "name": "9A cũ", "code": "KHQ9AZ", "member_count": 2, "assignment_count": 1, "mine": true }]));
     let (_, book) = app.call("GET", &format!("/api/teacher/classes/{old}/gradebook"), None, &[("authorization", &a)]).await;
     assert_eq!(book["submissions"].as_array().unwrap().len(), 1);
     assert_eq!(book["submissions"][0]["nickname"], "Mèo");
@@ -450,5 +450,45 @@ async fn hoc_sinh_vao_lop_va_lam_bai_khong_can_dang_nhap() {
     let (_, me) = app.call("GET", "/api/me", None, &[("x-member-token", &member)]).await;
     assert!(me["assignments"][0]["best_score"].is_number(), "{me}");
     assert_eq!(scalar(&db.pool, "SELECT count(*) FROM submissions WHERE assignment_id = $1", assignment).await, 1);
+    db.drop().await;
+}
+
+/// Quản trị (`READCLUE_ADMIN_EMAILS`): thấy và mở được lớp của mọi giáo viên, duyệt câu hỏi bằng
+/// phiên đăng nhập không cần khoá duyệt. Giáo viên thường vẫn chỉ thấy lớp mình, không duyệt được.
+#[tokio::test]
+async fn quan_tri_thay_moi_lop_va_duyet_cau_hoi_bang_phien() {
+    let Some(db) = TestDb::new().await else { return };
+    std::env::set_var("READCLUE_ADMIN_EMAILS", "khac@truong.vn, Quan Tri Thu");
+    let app = dev_app(db.pool.clone());
+
+    let (status, out) = app.call("POST", "/api/auth/login", Some(json!({ "subject": "Quan Tri Thu" })), &[]).await;
+    assert_eq!(status, StatusCode::OK, "{out}");
+    assert_eq!(out["teacher"]["is_admin"], true);
+    let admin = format!("Bearer {}", out["token"].as_str().unwrap());
+    let lan = login(&app, "Cô Lan").await;
+    let (_, me) = app.call("GET", "/api/auth/me", None, &[("authorization", &lan)]).await;
+    assert_eq!(me["is_admin"], false);
+
+    let (lan_class, _) = create_class(&app, &lan, "6A").await;
+    let (admin_class, _) = create_class(&app, &admin, "Lớp thử").await;
+
+    let (_, list) = app.call("GET", "/api/teacher/classes", None, &[("authorization", &admin)]).await;
+    let list = list.as_array().unwrap();
+    assert_eq!(list[0]["id"], admin_class.as_str(), "lớp của mình đứng đầu");
+    assert_eq!(list[0]["mine"], true);
+    let other = list.iter().find(|c| c["id"] == lan_class.as_str()).expect("quản trị thấy lớp của cô Lan");
+    assert_eq!(other["mine"], false);
+    let (status, _) = app.call("GET", &format!("/api/teacher/classes/{lan_class}"), None, &[("authorization", &admin)]).await;
+    assert_eq!(status, StatusCode::OK);
+
+    let (_, list) = app.call("GET", "/api/teacher/classes", None, &[("authorization", &lan)]).await;
+    assert!(list.as_array().unwrap().iter().all(|c| c["id"] != admin_class.as_str()));
+    let (status, _) = app.call("GET", &format!("/api/teacher/classes/{admin_class}"), None, &[("authorization", &lan)]).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+
+    let (status, out) = app.call("GET", "/api/review/questions?status=approved", None, &[("authorization", &admin)]).await;
+    assert_eq!(status, StatusCode::OK, "{out}");
+    let (status, _) = app.call("GET", "/api/review/questions", None, &[("authorization", &lan)]).await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
     db.drop().await;
 }

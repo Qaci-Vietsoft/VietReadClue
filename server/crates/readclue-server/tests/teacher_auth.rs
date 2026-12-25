@@ -294,11 +294,12 @@ async fn giao_vien_tao_lop_bang_tai_khoan_va_chi_thay_lop_cua_minh() {
     assert_eq!(status, StatusCode::OK, "học sinh vào lớp không cần đăng nhập");
 
     let (_, list) = app.call("GET", "/api/teacher/classes", None, &[("authorization", &a)]).await;
-    assert_eq!(list, json!([{ "id": c9a["id"], "name": "9A", "code": code, "member_count": 1, "assignment_count": 0 }]));
+    assert_eq!(list, json!([{ "id": c9a["id"], "name": "9A", "code": code, "member_count": 1, "assignment_count": 0, "mine": true }]));
 
     // owned_class: lớp của người khác trả 404 như lớp không tồn tại.
     let state = AppState::new(db.pool.clone(), None).with_auth(Some(Arc::new(TeacherAuth::Dev)));
-    let teacher_a: uuid::Uuid = sqlx::query_scalar("SELECT id FROM teachers WHERE google_sub = 'dev:Cô Lan'").fetch_one(&db.pool).await.unwrap();
+    let id: uuid::Uuid = sqlx::query_scalar("SELECT id FROM teachers WHERE google_sub = 'dev:Cô Lan'").fetch_one(&db.pool).await.unwrap();
+    let teacher_a = &readclue_server::auth::Teacher { id, email: "cô lan".into(), display_name: None, is_admin: false };
     let own: uuid::Uuid = c9a["id"].as_str().unwrap().parse().unwrap();
     let others: uuid::Uuid = c8c["id"].as_str().unwrap().parse().unwrap();
     assert_eq!(owned_class(&state, teacher_a, own).await.unwrap().name, "9A");

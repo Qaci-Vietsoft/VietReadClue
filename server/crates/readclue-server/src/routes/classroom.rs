@@ -111,7 +111,7 @@ pub(super) async fn me(State(state): State<AppState>, headers: HeaderMap) -> Api
 /// Giáo viên đang đăng nhập và lớp `class_id` của giáo viên đó.
 async fn owned(state: &AppState, headers: &HeaderMap, class_id: Uuid) -> Result<(Teacher, ClassRow), ApiError> {
     let teacher = current_teacher(state, headers).await?;
-    let class = owned_class(state, teacher.id, class_id).await?;
+    let class = owned_class(state, &teacher, class_id).await?;
     Ok((teacher, class))
 }
 
@@ -122,20 +122,24 @@ pub(super) struct ClassIn {
 
 /// Danh sách lớp của giáo viên đang đăng nhập: tên, mã, sĩ số, số bài giao. Không có lớp của
 /// giáo viên khác, cũng không có lớp cũ còn mở bằng khoá (chưa được nhận về tài khoản).
+/// Quản trị thấy mọi lớp đã có chủ; `mine` cho biết lớp nào của chính mình.
 pub(super) async fn list_owned_classes(State(state): State<AppState>, headers: HeaderMap) -> ApiResult<Value> {
     let teacher = current_teacher(&state, &headers).await?;
-    let rows: Vec<(Uuid, String, String, i64, i64)> = sqlx::query_as(
+    let rows: Vec<(Uuid, String, String, i64, i64, bool)> = sqlx::query_as(
         "SELECT c.id, c.name, c.code,
                 (SELECT count(*) FROM class_members m WHERE m.class_id = c.id),
-                (SELECT count(*) FROM assignments a WHERE a.class_id = c.id)
-         FROM classes c WHERE c.teacher_id = $1 ORDER BY c.created_at, c.name",
+                (SELECT count(*) FROM assignments a WHERE a.class_id = c.id),
+                c.teacher_id = $1
+         FROM classes c WHERE c.teacher_id = $1 OR ($2 AND c.teacher_id IS NOT NULL)
+         ORDER BY c.teacher_id = $1 DESC, c.created_at, c.name",
     )
     .bind(teacher.id)
+    .bind(teacher.is_admin)
     .fetch_all(&state.pool)
     .await?;
     Ok(Json(json!(rows
         .into_iter()
-        .map(|(id, name, code, members, assignments)| json!({"id": id, "name": name, "code": code, "member_count": members, "assignment_count": assignments}))
+        .map(|(id, name, code, members, assignments, mine)| json!({"id": id, "name": name, "code": code, "member_count": members, "assignment_count": assignments, "mine": mine}))
         .collect::<Vec<_>>())))
 }
 

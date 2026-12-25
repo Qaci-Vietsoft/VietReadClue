@@ -190,7 +190,9 @@ export function onTeacherSessionExpired(fn: () => void): () => void {
 }
 
 const member = (token?: string | null): Record<string, string> => (token ? { "x-member-token": token } : {});
-const reviewer = (key: string) => ({ "x-reviewer-key": key });
+/** Người duyệt: khoá duyệt, hoặc phiên giáo viên quản trị. */
+export type ReviewerCred = { key: string } | { session: string };
+const reviewer = (c: ReviewerCred): Record<string, string> => ("key" in c ? { "x-reviewer-key": c.key } : { authorization: `Bearer ${c.session}` });
 const session = (token: string) => ({ authorization: `Bearer ${token}` });
 const cls = (id: string, rest = "") => `/api/teacher/classes/${encodeURIComponent(id)}${rest}`;
 
@@ -241,9 +243,9 @@ export const api = {
   authMe: (token: string) => request<TeacherAccount>("GET", "/api/auth/me", undefined, session(token)),
   logout: (token: string) => request<unknown>("POST", "/api/auth/logout", undefined, session(token)),
 
-  reviewQuestions: (key: string, status: string) => request<ReviewQuestion[]>("GET", `/api/review/questions?status=${status}`, undefined, reviewer(key)),
-  updateQuestion: (key: string, id: string, patch: Partial<ReviewPatch>) => request<{ ok: boolean }>("PATCH", `/api/review/questions/${id}`, patch, reviewer(key)),
-  draftQuestions: (key: string, passageId: string) => request<{ drafted: number }>("POST", `/api/review/passages/${passageId}/draft-questions`, undefined, reviewer(key)),
+  reviewQuestions: (key: ReviewerCred, status: string) => request<ReviewQuestion[]>("GET", `/api/review/questions?status=${status}`, undefined, reviewer(key)),
+  updateQuestion: (key: ReviewerCred, id: string, patch: Partial<ReviewPatch>) => request<{ ok: boolean }>("PATCH", `/api/review/questions/${id}`, patch, reviewer(key)),
+  draftQuestions: (key: ReviewerCred, passageId: string) => request<{ drafted: number }>("POST", `/api/review/passages/${passageId}/draft-questions`, undefined, reviewer(key)),
 
   // Đề thi thử (add-mock-exam, design mục 4). `GET /api/exams` đã có (T31-1); xem đề và nộp bài
   // thuộc T31-4. Khi chưa có, build với VITE_FAKE_EXAMS=1 để dùng đề giả `exam.fake.ts` (xem `exam.ts`).
@@ -462,6 +464,8 @@ export interface TeacherAccount {
   id: string;
   email: string;
   display_name: string | null;
+  /** Quản trị: thấy mọi lớp, duyệt câu hỏi không cần khoá duyệt. */
+  is_admin?: boolean;
 }
 
 export interface StudentHome {
@@ -480,6 +484,8 @@ export interface ClassRef {
 export interface ClassSummary extends ClassRef {
   member_count: number;
   assignment_count: number;
+  /** `false`: lớp của giáo viên khác (chỉ quản trị thấy). */
+  mine?: boolean;
 }
 
 export interface TeacherClass {

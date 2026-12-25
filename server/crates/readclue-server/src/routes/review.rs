@@ -13,7 +13,7 @@ pub(super) struct ReviewFilter {
 }
 
 pub(super) async fn review_questions(State(state): State<AppState>, headers: HeaderMap, Query(f): Query<ReviewFilter>) -> ApiResult<Vec<Value>> {
-    require_reviewer(&headers)?;
+    require_reviewer(&state, &headers).await?;
     let status = f.status.unwrap_or_else(|| "draft".into());
     let rows = sqlx::query_as::<_, QuestionRow>(&format!(
         "SELECT {} FROM questions q JOIN passages p ON p.id = q.passage_id WHERE q.status = $1 ORDER BY p.level, p.title, q.position",
@@ -62,7 +62,7 @@ fn present<'de, D: serde::Deserializer<'de>, T: Deserialize<'de>>(d: D) -> Resul
 }
 
 pub(super) async fn update_question(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>, Json(patch): Json<QuestionPatch>) -> ApiResult<Value> {
-    let reviewer = require_reviewer(&headers)?;
+    let reviewer = require_reviewer(&state, &headers).await?;
     let q = sqlx::query_as::<_, QuestionRow>(&format!("SELECT {QUESTION_COLS} FROM questions WHERE id = $1"))
         .bind(id)
         .fetch_optional(&state.pool)
@@ -143,7 +143,7 @@ pub(super) async fn update_question(State(state): State<AppState>, headers: Head
 
 /// Nhờ mô hình soạn nháp câu hỏi cho một văn bản. Kết quả luôn ở trạng thái nháp.
 pub(super) async fn draft_questions(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>) -> ApiResult<Value> {
-    require_reviewer(&headers)?;
+    require_reviewer(&state, &headers).await?;
     if state.gateway.is_none() {
         return Err(ModelCallError::NotConfigured.into_api_error());
     }

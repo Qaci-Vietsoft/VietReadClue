@@ -4,7 +4,7 @@ Làm giống VietNotion, dùng chung tài khoản và môi trường:
 
 | Mảnh | Dịch vụ | Cấu hình |
 |---|---|---|
-| Giao diện web (React) | Cloudflare Pages, project `readclue-qaci` | `deploy/pages/` (proxy `/api/*` và `/__/auth/*`, `_headers`), dựng bằng `deploy/build-pages.sh` |
+| Giao diện web (React) | Cloudflare Pages, project `readclue` (bản cũ `readclue-qaci` vẫn chạy song song, cùng secret) | `deploy/pages/` (proxy `/api/*` và `/__/auth/*`, `_headers`), dựng bằng `deploy/build-pages.sh` |
 | Máy chủ (Rust, axum) | Azure Container Apps `readclue-server`, nhóm `vietnotion-rg`, môi trường `vietnotion-env` (Malaysia West) | `server/Dockerfile`, ảnh `ghcr.io/qaci-vietsoft/readclue-server` do workflow `cd.yml` dựng |
 | Cơ sở dữ liệu | Neon Postgres (vùng Singapore), cơ sở dữ liệu `readclue` riêng trên cùng project với VietNotion | chỉ là `DATABASE_URL` |
 | Đăng nhập giáo viên | Firebase Auth, dự án `vietreadclue` | `READCLUE_FIREBASE_PROJECT_ID` ở máy chủ, `web/.env.production` ở giao diện |
@@ -25,6 +25,7 @@ trả `index.html` cho đường không có tệp (chế độ SPA). Đừng th�
 | Pages (secret) | `PROXY_SECRET` | Cùng giá trị với trên; hàm Pages gắn vào header `x-readclue-proxy`, kèm `x-readclue-client-ip` lấy từ `CF-Connecting-IP`. |
 | Ảnh Docker / container app | `READCLUE_VERSION` | Mã phiên bản `/api/health` trả về. `cd.yml` đã đặt sẵn mã commit ngắn trong ảnh; đặt trên container app thì đè lên. |
 | Container app | `READCLUE_DEMO_MODE` | `true` chỉ cho bản demo dữ liệu giả lập trên cơ sở dữ liệu riêng (T28-2): học sinh không vào lớp được, giao diện hiện "Dữ liệu giả lập". Không đặt cho bản có học sinh thật. |
+| Container app | `READCLUE_ADMIN_EMAILS` | Email quản trị, cách nhau bằng dấu phẩy. Quản trị đăng nhập Google thì thấy và mở được mọi lớp, vào trang Duyệt câu không cần khoá duyệt. Chỉ đặt ở container app, không ghi email vào repo (repo công khai). Bỏ email khỏi biến là mất quyền ngay ở lần gọi sau. |
 | Container app | `READCLUE_EXAM_BANK_PREVIEW` | **Không đặt** trên bản mạng. `1` chỉ ở máy thử nghiệm nội bộ: học sinh thấy cả đề có văn bản chưa rõ quyền sử dụng (T38). Không đặt thì đề chưa xác nhận quyền chỉ hiện thẻ thông tin và link đề gốc. |
 
 `GET /api/health` trả `{ok, db, model, ai_grading, auth, demo, version}`, mã 503 khi cơ sở dữ liệu không trả
@@ -41,8 +42,8 @@ az() { docker run --rm -v ~/.azure:/root/.azure mcr.microsoft.com/azure-cli az "
 export PROXY_SECRET="$(openssl rand -hex 32)"   # chỉ nằm trong biến, không in ra, không ghi vào tệp
 
 # 1. Pages: đặt secret rồi dựng và đẩy lại (secret chỉ áp cho bản đẩy sau đó).
-printf %s "$PROXY_SECRET" | wrangler pages secret put PROXY_SECRET --project-name readclue-qaci
-cd deploy/pages && ../build-pages.sh && wrangler pages deploy dist --project-name readclue-qaci --branch main && cd ../..
+printf %s "$PROXY_SECRET" | wrangler pages secret put PROXY_SECRET --project-name readclue
+cd deploy/pages && ../build-pages.sh && wrangler pages deploy dist --project-name readclue --branch main && cd ../..
 
 # 2. Máy chủ: chạy workflow cd.yml trên main, lấy tag commit ngắn <commit>, rồi
 az containerapp secret set -n readclue-server -g vietnotion-rg --secrets proxy-secret="$PROXY_SECRET"
@@ -55,16 +56,16 @@ unset PROXY_SECRET
 3. (Nên làm) Readiness probe của container: HTTP GET `/api/health`, cổng 8080 (Portal → Container App →
    Containers → Health probes), để revision mới chỉ nhận lưu lượng khi migration xong và cơ sở dữ liệu trả lời.
 4. Kiểm:
-   - `curl https://readclue-qaci.pages.dev/api/health` → `db: true`, `version` = `<commit>`, `demo: false`.
+   - `curl https://readclue.pages.dev/api/health` → `db: true`, `version` = `<commit>`, `demo: false`.
    - `curl -o /dev/null -w '%{http_code}\n' https://readclue-server.nicedesert-9bd6a937.malaysiawest.azurecontainerapps.io/api/passages` → `403`;
      cùng địa chỉ `/api/health` → `200`.
-   - Mở https://readclue-qaci.pages.dev/giao-vien rồi tải lại: không 404; thư viện vẫn có bài.
+   - Mở https://readclue.pages.dev/giao-vien rồi tải lại: không 404; thư viện vẫn có bài.
 5. Lùi nếu lỗi: `az containerapp update -n readclue-server -g vietnotion-rg --remove-env-vars READCLUE_PROXY_SECRET`
    (máy chủ lại nhận mọi yêu cầu như cũ).
 
 ## Bản đang chạy (v0.4.0, 2026-12-24)
 
-- Giao diện: https://readclue-qaci.pages.dev (dựng từ `main`, commit `132a720`)
+- Giao diện: https://readclue.pages.dev (dựng từ `main`, commit `132a720`; bản cũ https://readclue-qaci.pages.dev cùng bản dựng)
 - Máy chủ: ảnh `ghcr.io/qaci-vietsoft/readclue-server:v0.4.0`, https://readclue-server.nicedesert-9bd6a937.malaysiawest.azurecontainerapps.io (chỉ `/api/health` gọi thẳng được: đã bật khoá cổng web)
 - Secret của container app: `database-url`, `reviewer-key`, `attempt-secret` (`READCLUE_ATTEMPT_SECRET`), `proxy-secret` (`READCLUE_PROXY_SECRET`, cùng giá trị với secret `PROXY_SECRET` của Pages, cả production và preview).
 - `--min-replicas 0`: máy ngủ khi không ai dùng, lần mở đầu chờ khoảng 10–20 giây.
@@ -74,7 +75,7 @@ unset PROXY_SECRET
 ## Việc làm một lần còn lại
 
 Firebase Console, dự án `vietreadclue` → Authentication: bấm **Get started**, bật **Google**, rồi ở
-**Settings → Authorized domains** thêm `readclue-qaci.pages.dev`. Chưa làm bước này thì giáo viên
+**Settings → Authorized domains** thêm `readclue.pages.dev` (và `readclue-qaci.pages.dev` nếu còn dùng bản cũ). Chưa làm bước này thì giáo viên
 chưa đăng nhập được; phần học sinh vẫn dùng bình thường.
 
 ## Cập nhật về sau
@@ -83,7 +84,7 @@ Azure CLI chạy qua Docker: `az() { docker run --rm -v ~/.azure:/root/.azure mc
 
 - **Máy chủ:** đẩy lên `main` rồi chạy workflow `cd.yml` (hoặc đẩy tag `v*`), lấy tag commit ngắn rồi
   `az containerapp update -n readclue-server -g vietnotion-rg --image ghcr.io/qaci-vietsoft/readclue-server:<commit>`.
-- **Giao diện:** `cd deploy/pages && ../build-pages.sh && wrangler pages deploy dist --project-name readclue-qaci --branch main`.
+- **Giao diện:** `cd deploy/pages && ../build-pages.sh && wrangler pages deploy dist --project-name readclue --branch main`.
   `build-pages.sh` soát bí mật trong gói (`npm run check:secrets`: chỉ cho phép khoá web Firebase) và dừng nếu thấy.
   Bản Pages dùng dự án Firebase khác: chép `deploy/pages/.env.production.example` thành `deploy/pages/.env.production`.
 - **Thử proxy ở máy:** chạy máy chủ với `READCLUE_PROXY_SECRET=<khoá thử>` ở cổng khác 8090, rồi trong `deploy/pages`:

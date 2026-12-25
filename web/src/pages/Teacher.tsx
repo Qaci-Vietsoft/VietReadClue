@@ -52,7 +52,10 @@ function Classes({ token }: { token: string }) {
         <div className="grid">
           {list.data.map((c) => (
             <div key={c.id} className="card stack">
-              <h2 style={{ margin: 0 }}>{c.name}</h2>
+              <div className="row">
+                <h2 style={{ margin: 0 }}>{c.name}</h2>
+                {c.mine === false && <span className="chip">Lớp của giáo viên khác</span>}
+              </div>
               <span className="muted small">Mã lớp <b style={{ letterSpacing: "0.15em" }}>{c.code}</b> · {c.member_count} học sinh · {c.assignment_count} bài giao</span>
               <button className="btn primary" onClick={() => openClass(c.id)}>Mở lớp</button>
             </div>

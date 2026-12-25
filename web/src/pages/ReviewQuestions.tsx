@@ -1,18 +1,30 @@
-import { useState } from "react";
-import { api, type ReviewQuestion, type RubricPoint } from "../api";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { api, type ReviewerCred, type ReviewQuestion, type RubricPoint } from "../api";
 import { ErrorBox, Loading, SkillChip, useAsync } from "../components/common";
 import { PassageView } from "../components/PassageView";
 import { Highlighter, Icon, LogOut, Sparkles } from "../components/icons";
-import { reviewerKey } from "../store";
+import { reviewerKey, teacherSession } from "../store";
 
 type Status = "draft" | "approved" | "rejected";
 const STATUS_NAME: Record<Status, string> = { draft: "Chờ duyệt", approved: "Đã duyệt", rejected: "Đã loại" };
 const ORIGIN_NAME = { seed: "Mẫu", ai: "AI soạn", teacher: "Giáo viên" };
 
-/// Duyệt kho câu hỏi dùng chung. Chỉ người có khoá duyệt (READCLUE_REVIEWER_KEY) vào được.
+/// Duyệt kho câu hỏi dùng chung. Vào bằng khoá duyệt (READCLUE_REVIEWER_KEY), hoặc tài khoản
+/// quản trị đã đăng nhập ở trang Giáo viên thì vào thẳng.
 export function ReviewQuestions() {
   const [key, setKey] = useState<string | null>(reviewerKey.get());
   const [input, setInput] = useState("");
+  const [admin, setAdmin] = useState<string | null | undefined>(teacherSession.get() ? undefined : null);
+  useEffect(() => {
+    const token = teacherSession.get();
+    if (!token) return;
+    let alive = true;
+    api.authMe(token).then((a) => alive && setAdmin(a.is_admin ? token : null)).catch(() => alive && setAdmin(null));
+    return () => { alive = false; };
+  }, []);
+  if (admin === undefined) return <Loading />;
+  if (admin) return <Queue reviewer={{ session: admin }} />;
   if (!key) {
     return (
       <form className="card stack" style={{ maxWidth: 480 }} onSubmit={(e) => { e.preventDefault(); reviewerKey.set(input.trim()); setKey(input.trim()); }}>
@@ -20,13 +32,14 @@ export function ReviewQuestions() {
         <p className="muted">Câu hỏi do AI soạn chỉ đến tay học sinh sau khi giáo viên duyệt. Nhập khoá duyệt do quản trị cấp.</p>
         <div className="field"><label htmlFor="rk">Khoá duyệt</label><input id="rk" type="password" value={input} onChange={(e) => setInput(e.target.value)} required /></div>
         <button className="btn primary" disabled={!input.trim()}>Vào</button>
+        <p className="small muted" style={{ margin: 0 }}>Tài khoản quản trị: <Link to="/giao-vien">đăng nhập ở trang Giáo viên</Link> rồi quay lại đây, không cần khoá.</p>
       </form>
     );
   }
-  return <Queue reviewer={key} onLogout={() => { reviewerKey.set(null); setKey(null); }} />;
+  return <Queue reviewer={{ key }} onLogout={() => { reviewerKey.set(null); setKey(null); }} />;
 }
 
-function Queue({ reviewer, onLogout }: { reviewer: string; onLogout: () => void }) {
+function Queue({ reviewer, onLogout }: { reviewer: ReviewerCred; onLogout?: () => void }) {
   const [status, setStatus] = useState<Status>("draft");
   const { data, error, loading, reload } = useAsync(() => api.reviewQuestions(reviewer, status), [reviewer, status]);
   const [open, setOpen] = useState<string | null>(null);
@@ -36,7 +49,7 @@ function Queue({ reviewer, onLogout }: { reviewer: string; onLogout: () => void 
       <div className="row">
         <h1 style={{ margin: 0 }}>Duyệt câu hỏi</h1>
         <span className="spacer" />
-        <button className="btn sm ghost" onClick={onLogout}><Icon as={LogOut} />Thoát</button>
+        {onLogout ? <button className="btn sm ghost" onClick={onLogout}><Icon as={LogOut} />Thoát</button> : <span className="chip level">Quản trị</span>}
       </div>
       <div className="tabs" role="tablist">
         {(Object.keys(STATUS_NAME) as Status[]).map((s) => (
@@ -73,7 +86,7 @@ function Queue({ reviewer, onLogout }: { reviewer: string; onLogout: () => void 
   );
 }
 
-function Editor({ q, reviewer, onClose, onSaved }: { q: ReviewQuestion; reviewer: string; onClose: () => void; onSaved: () => void }) {
+function Editor({ q, reviewer, onClose, onSaved }: { q: ReviewQuestion; reviewer: ReviewerCred; onClose: () => void; onSaved: () => void }) {
   const [prompt, setPrompt] = useState(q.prompt);
   const [choices, setChoices] = useState<string[]>(q.choices ?? []);
   const [answer, setAnswer] = useState(q.answer_index ?? 0);
@@ -170,7 +183,7 @@ export function choiceExplanations(choices: string[], answer: number, whys: stri
   return out.some((x) => x !== null) ? out : null;
 }
 
-function DraftWithAi({ reviewer, onDone }: { reviewer: string; onDone: () => void }) {
+function DraftWithAi({ reviewer, onDone }: { reviewer: ReviewerCred; onDone: () => void }) {
   const passages = useAsync(() => api.passages(), []);
   const [pid, setPid] = useState("");
   const [busy, setBusy] = useState(false);

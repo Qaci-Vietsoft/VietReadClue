@@ -277,8 +277,21 @@ async fn member_by_token(state: &AppState, token: &str) -> Result<Member, ApiErr
 }
 
 /// Quyền duyệt kho câu hỏi dùng chung: tách khỏi khoá lớp, vì ai cũng tự tạo được lớp.
-/// Khoá đặt bằng `READCLUE_REVIEWER_KEY`; chưa đặt thì không ai duyệt được.
-fn require_reviewer(headers: &HeaderMap) -> Result<String, ApiError> {
+/// Hai cách vào: khoá `READCLUE_REVIEWER_KEY` (header `x-reviewer-key`), hoặc phiên giáo viên
+/// là quản trị (`READCLUE_ADMIN_EMAILS`) khi không gửi khoá.
+async fn require_reviewer(state: &AppState, headers: &HeaderMap) -> Result<String, ApiError> {
+    if !headers.contains_key("x-reviewer-key") && headers.contains_key(axum::http::header::AUTHORIZATION) {
+        let teacher = crate::auth::current_teacher(state, headers).await?;
+        if !teacher.is_admin {
+            return Err(ApiError(axum::http::StatusCode::FORBIDDEN, "Tài khoản này không có quyền duyệt câu hỏi.".into()));
+        }
+        return Ok(format!("admin:{}", &teacher.id.simple().to_string()[..8]));
+    }
+    reviewer_key(headers)
+}
+
+/// Khoá duyệt; chưa đặt `READCLUE_REVIEWER_KEY` thì không ai vào bằng khoá được.
+fn reviewer_key(headers: &HeaderMap) -> Result<String, ApiError> {
     let expected = std::env::var("READCLUE_REVIEWER_KEY").unwrap_or_default();
     let given = headers.get("x-reviewer-key").and_then(|v| v.to_str().ok()).unwrap_or_default();
     if expected.trim().len() < 12 {
