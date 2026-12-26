@@ -115,6 +115,87 @@
       "evidence": [
         "Sơn Tinh không hề nao núng"
       ]
+    },
+    {
+      "id": "08fe0fee-b355-528f-88aa-c9c1b1cd9e6b",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "“Sơn Tinh, Thủy Tinh” thuộc thể loại truyện dân gian nào?",
+      "rubric": [
+        {
+          "y": "Truyền thuyết",
+          "tu_khoa": [
+            "truyền thuyết"
+          ],
+          "goi_y": "Truyện gắn với thời vua Hùng: thể loại nào thường kể về thời các vua ấy?"
+        }
+      ],
+      "evidence": [
+        "Đời Hùng Vương thứ mười tám, nhà vua có người con gái tên là Mị Nương, người đẹp như hoa, tính nết hiền dịu"
+      ],
+      "explanation": "Truyện gắn với thời các vua Hùng, có yếu tố kì ảo: truyền thuyết."
+    },
+    {
+      "id": "0c9e17c3-3ef6-58f9-9a1f-22954c71ed67",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba lễ vật trong sính lễ vua Hùng yêu cầu.",
+      "rubric": [
+        {
+          "y": "Ghi đúng ba lễ vật",
+          "tu_khoa": [
+            "cơm nếp",
+            "bánh chưng",
+            "voi chín ngà",
+            "gà chín cựa",
+            "ngựa chín hồng mao"
+          ],
+          "goi_y": "Em tìm câu văn bắt đầu bằng “Sính lễ gồm”.",
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Sính lễ gồm một trăm ván cơm nếp, một trăm nệp bánh chưng, voi chín ngà, gà chín cựa, ngựa chín hồng mao"
+      ],
+      "explanation": "Ván cơm nếp, nệp bánh chưng, voi chín ngà, gà chín cựa, ngựa chín hồng mao."
+    },
+    {
+      "id": "cdda6b5b-06d1-5649-8471-c40d485ff62f",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Sính lễ vua Hùng đưa ra có “voi chín ngà, gà chín cựa, ngựa chín hồng mao”. Theo em, sính lễ ấy có lợi cho chàng trai nào hơn? Vì sao?",
+      "rubric": [
+        {
+          "y": "Có lợi cho Sơn Tinh",
+          "tu_khoa": [
+            "sơn tinh"
+          ],
+          "goi_y": "Em nhớ lại mỗi chàng trai sống ở đâu."
+        },
+        {
+          "y": "Vì đó là sản vật trên cạn, Thủy Tinh ở biển khó tìm",
+          "tu_khoa": [
+            "trên cạn",
+            "núi rừng",
+            "rừng núi",
+            "ở rừng",
+            "trên núi",
+            "đất liền",
+            "dễ tìm",
+            "dễ kiếm",
+            "khó tìm",
+            "khó kiếm"
+          ],
+          "goi_y": "Những con vật ấy sống ở vùng nào?"
+        }
+      ],
+      "evidence": [
+        "Sính lễ gồm một trăm ván cơm nếp, một trăm nệp bánh chưng, voi chín ngà, gà chín cựa, ngựa chín hồng mao"
+      ],
+      "explanation": "Voi, gà, ngựa đều ở trên cạn nên Sơn Tinh dễ tìm hơn, còn Thủy Tinh ở biển thì khó."
     }
   ]
 }

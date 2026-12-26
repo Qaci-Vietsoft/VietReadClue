@@ -140,6 +140,97 @@
       "evidence": [
         "Tôi cho rằng chúng ta cần tỉnh táo hơn với cách viết này"
       ]
+    },
+    {
+      "id": "cad11d6a-9126-5a96-83fb-19a7ed287b5d",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định vấn đề nghị luận của văn bản.",
+      "rubric": [
+        {
+          "y": "Cách dùng, việc giữ gìn tiếng Việt trên mạng xã hội",
+          "tu_khoa": [
+            "tiếng việt trên mạng",
+            "giữ gìn tiếng việt",
+            "giữ tiếng việt",
+            "dùng tiếng việt",
+            "sử dụng tiếng việt",
+            "viết tắt"
+          ],
+          "goi_y": "Em đọc nhan đề và xem người viết bàn về cách viết nào."
+        }
+      ],
+      "evidence": [
+        "Tôi cho rằng chúng ta cần tỉnh táo hơn với cách viết này"
+      ],
+      "explanation": "Văn bản bàn về việc giữ gìn tiếng Việt khi viết trên mạng xã hội."
+    },
+    {
+      "id": "e6826684-b91a-51cd-8b77-3e893bf23112",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba từ tiếng Việt mà người viết cho là tinh tế hơn chữ “down”.",
+      "rubric": [
+        {
+          "y": "Ghi đúng ba từ",
+          "tu_khoa": [
+            "buồn",
+            "chán",
+            "hụt hẫng",
+            "trống trải"
+          ],
+          "goi_y": "Em tìm câu văn liệt kê các từ chỉ tâm trạng.",
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Những từ buồn, chán, hụt hẫng, trống trải đều tinh tế hơn một chữ “down” chung chung"
+      ],
+      "explanation": "Buồn, chán, hụt hẫng, trống trải."
+    },
+    {
+      "id": "e99f789a-790d-5ad4-8f1f-937de5bca69a",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao người viết gọi tiếng Việt là “tài sản cha ông để lại qua hàng nghìn năm”? Cách gọi ấy nhắc nhở người đọc điều gì?",
+      "rubric": [
+        {
+          "y": "Vì tiếng Việt quý giá, được bao thế hệ vun đắp",
+          "tu_khoa": [
+            "quý giá",
+            "quý báu",
+            "vốn quý",
+            "giá trị",
+            "di sản",
+            "truyền thống",
+            "văn hóa",
+            "bao thế hệ",
+            "nhiều thế hệ"
+          ],
+          "goi_y": "Ta thường gọi thứ như thế nào là “tài sản”?"
+        },
+        {
+          "y": "Mỗi người cần có trách nhiệm trân trọng, gìn giữ",
+          "tu_khoa": [
+            "trách nhiệm",
+            "trân trọng",
+            "gìn giữ",
+            "bảo vệ",
+            "phát huy",
+            "yêu quý",
+            "nâng niu",
+            "có ý thức"
+          ],
+          "goi_y": "Được nhận một thứ như vậy, em nên cư xử với nó ra sao?"
+        }
+      ],
+      "evidence": [
+        "Tiếng Việt là tài sản cha ông để lại qua hàng nghìn năm"
+      ],
+      "explanation": "Gọi là “tài sản” để nói tiếng Việt quý giá, nhiều thế hệ vun đắp, nên mỗi người có trách nhiệm gìn giữ."
     }
   ]
 }

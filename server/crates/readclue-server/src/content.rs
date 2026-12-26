@@ -393,7 +393,17 @@ mod tests {
         for entry in std::fs::read_dir(dir).unwrap().flatten() {
             let p: SeedPassage = serde_json::from_str(&std::fs::read_to_string(entry.path()).unwrap()).unwrap();
             check(&p).unwrap();
-            assert!(p.questions.iter().all(|q| q.id.is_none() && q.origin() == "seed" && q.review.is_none()));
+            // Câu cũ nguồn `seed` không có mã. Câu tự luận thay trắc nghiệm (add-exam-style) là câu
+            // `ai` có mã cố định: chỉ mở khi giáo viên duyệt, và phải qua bộ kiểm quá dễ.
+            let (cu, moi): (Vec<_>, Vec<_>) = p.questions.iter().partition(|q| q.origin() == "seed");
+            assert!(cu.iter().all(|q| q.id.is_none() && q.review.is_none()), "{}", p.slug);
+            let muc: Vec<&str> = moi.iter().map(|q| q.skill.as_str()).collect();
+            assert_eq!(muc, ["nhan_biet", "nhan_biet", "thong_hieu"], "{}: đủ câu tự luận thay ba câu trắc nghiệm", p.slug);
+            for q in moi {
+                assert!(q.kind == "short" && q.id.is_some(), "{}", p.slug);
+                let loi = crate::exam_style::rubric_problems(&q.skill, &q.prompt, q.rubric.as_deref().unwrap(), &p.body);
+                assert!(loi.is_empty(), "{} · {}: {}", p.slug, q.prompt, loi.join("; "));
+            }
         }
         let p: SeedPassage = serde_json::from_value(json!({
             "slug": "x", "title": "X", "author": null, "source": "S", "license": "original", "license_note": "n",

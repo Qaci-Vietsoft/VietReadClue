@@ -146,6 +146,90 @@
       "evidence": [
         "chúng ta đừng ngại hỏi"
       ]
+    },
+    {
+      "id": "abfbec2d-e7fa-5fa4-846b-9fc8b23dbfbf",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của văn bản.",
+      "rubric": [
+        {
+          "y": "Nghị luận",
+          "tu_khoa": [
+            "nghị luận"
+          ],
+          "goi_y": "Người viết chủ yếu kể, tả, trình bày thông tin hay bàn bạc, thuyết phục?"
+        }
+      ],
+      "evidence": [
+        "Theo em, chúng ta đừng ngại hỏi"
+      ],
+      "explanation": "Văn bản nêu ý kiến “đừng ngại hỏi” và đưa lí lẽ: nghị luận."
+    },
+    {
+      "id": "e3b52ff8-422a-5828-9fdb-765fa63cecf1",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Theo đoạn đầu, vì sao có những bạn không hiểu bài mà vẫn ngồi im? Nêu hai lí do.",
+      "rubric": [
+        {
+          "y": "Nêu đúng hai lí do",
+          "tu_khoa": [
+            "kém",
+            "phiền"
+          ],
+          "goi_y": "Em tìm câu văn có từ “sợ”.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Các bạn sợ hỏi thì bị cho là kém, sợ làm phiền thầy cô và các bạn"
+      ],
+      "explanation": "Các bạn sợ bị cho là kém và sợ làm phiền thầy cô, bạn bè."
+    },
+    {
+      "id": "26c081ea-7e5c-52d3-b4c9-e6cb68fb1b86",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về câu: “Một câu hỏi chỉ khiến em ngượng trong vài giây, còn không hỏi có thể khiến em không hiểu mãi mãi”?",
+      "rubric": [
+        {
+          "y": "Sự ngại ngùng khi hỏi chỉ thoáng qua",
+          "tu_khoa": [
+            "nhất thời",
+            "thoáng qua",
+            "chốc lát",
+            "ngắn ngủi",
+            "qua nhanh",
+            "tạm thời",
+            "một lúc",
+            "không đáng kể"
+          ],
+          "goi_y": "Cảm giác ngượng ấy kéo dài bao lâu?"
+        },
+        {
+          "y": "Không hỏi thì thiệt thòi lâu dài về kiến thức",
+          "tu_khoa": [
+            "lâu dài",
+            "hổng kiến thức",
+            "lỗ hổng",
+            "thiếu kiến thức",
+            "mất kiến thức",
+            "thiệt thòi",
+            "không tiến bộ",
+            "tụt lại",
+            "hậu quả"
+          ],
+          "goi_y": "Nếu cứ giấu chỗ chưa rõ, việc học về sau sẽ ra sao?"
+        }
+      ],
+      "evidence": [
+        "Một câu hỏi chỉ khiến em ngượng trong vài giây, còn không hỏi có thể khiến em không hiểu mãi mãi"
+      ],
+      "explanation": "Ngượng khi hỏi chỉ thoáng qua, còn giấu điều chưa hiểu thì thiệt thòi lâu dài."
     }
   ]
 }

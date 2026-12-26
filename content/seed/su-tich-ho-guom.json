@@ -151,6 +151,92 @@
       "evidence": [
         "hồ Tả Vọng được gọi là hồ Hoàn Kiếm"
       ]
+    },
+    {
+      "id": "47ef850a-b3d5-5345-8b4a-d1dd589ef608",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "“Sự tích Hồ Gươm” thuộc thể loại truyện dân gian nào?",
+      "rubric": [
+        {
+          "y": "Truyền thuyết",
+          "tu_khoa": [
+            "truyền thuyết"
+          ],
+          "goi_y": "Truyện gắn với nhân vật lịch sử Lê Lợi và một địa danh có thật."
+        }
+      ],
+      "evidence": [
+        "Từ đó, hồ Tả Vọng được gọi là hồ Hoàn Kiếm, nghĩa là hồ trả gươm"
+      ],
+      "explanation": "Truyện gắn với nhân vật, sự kiện lịch sử, có yếu tố kì ảo: truyền thuyết."
+    },
+    {
+      "id": "423797c2-fdb3-5a14-ad08-d96c23da8f18",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Lê Lợi tìm thấy chuôi gươm ở đâu?",
+      "rubric": [
+        {
+          "y": "Trên ngọn cây đa trong rừng",
+          "tu_khoa": [
+            "cây đa",
+            "ngọn đa",
+            "trong rừng"
+          ],
+          "goi_y": "Em đọc lại đoạn Lê Lợi bị giặc đuổi."
+        }
+      ],
+      "evidence": [
+        "Ông chợt thấy ánh sáng lạ trên ngọn một cây đa",
+        "Trèo lên, ông lấy được một chuôi gươm nạm ngọc"
+      ],
+      "explanation": "Lê Lợi thấy chuôi gươm nạm ngọc trên ngọn một cây đa trong rừng."
+    },
+    {
+      "id": "fdbef91c-2d5b-51bb-b6c0-3217f6736186",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Trên lưỡi gươm có khắc hai chữ “Thuận Thiên” (thuận theo ý trời). Chi tiết ấy có ý nghĩa gì với cuộc khởi nghĩa và với Lê Lợi?",
+      "rubric": [
+        {
+          "y": "Khẳng định cuộc khởi nghĩa là chính nghĩa, hợp lòng người",
+          "tu_khoa": [
+            "chính nghĩa",
+            "hợp lòng trời",
+            "hợp lòng dân",
+            "hợp lòng người",
+            "đúng đắn",
+            "lẽ phải",
+            "trời ủng hộ",
+            "trời giúp",
+            "được ủng hộ"
+          ],
+          "goi_y": "Việc đánh giặc của nghĩa quân được nhìn nhận là việc đúng hay sai?"
+        },
+        {
+          "y": "Đề cao, trao trọng trách cho Lê Lợi",
+          "tu_khoa": [
+            "đề cao",
+            "tôn vinh",
+            "ca ngợi",
+            "xứng đáng",
+            "sứ mệnh",
+            "minh chủ",
+            "trọng trách",
+            "uy tín",
+            "người lãnh đạo"
+          ],
+          "goi_y": "Người cầm được thanh gươm ấy là người như thế nào trong mắt nhân dân?"
+        }
+      ],
+      "evidence": [
+        "Lê Lợi cầm lên xem, thấy có khắc hai chữ Thuận Thiên"
+      ],
+      "explanation": "Hai chữ ấy khẳng định khởi nghĩa Lam Sơn là chính nghĩa và đề cao vai trò của Lê Lợi."
     }
   ]
 }

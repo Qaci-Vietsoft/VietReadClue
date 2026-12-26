@@ -16,6 +16,7 @@ pub mod drafting;
 pub mod export;
 pub mod exam;
 pub mod exam_bank;
+pub mod exam_style;
 pub mod gate;
 pub mod grade_cache;
 pub mod grading;

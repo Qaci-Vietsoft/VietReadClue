@@ -1,0 +1,30 @@
+{
+  "code": "cuoi-ki-1-lop-6-2026",
+  "tinh": "Ma trận trường",
+  "nam_thi": 2026,
+  "nam_hoc": "2026–2027",
+  "ten": "Ma trận trường · cuối kì I lớp 6 năm 2026",
+  "thoi_gian_phut": 40,
+  "tong": 5,
+  "ky_thi": "cuoi_ky",
+  "khoi": 6,
+  "van_ban": [
+    { "so": 1, "goi_y_the_loai": ["tho"], "so_chu": [56, 112] }
+  ],
+  "cau": [
+    { "so": 1, "van_ban": 1, "muc": "nhan_biet", "loai": "short", "diem": 0.5, "dang": ["phuong_thuc_bieu_dat"] },
+    { "so": 2, "van_ban": 1, "muc": "nhan_biet", "loai": "short", "diem": 0.5, "dang": ["the_loai_the_tho"] },
+    { "so": 3, "van_ban": 1, "muc": "nhan_biet", "loai": "short", "diem": 0.5, "dang": ["tieng_viet"] },
+    { "so": 4, "van_ban": 1, "muc": "nhan_biet", "loai": "short", "diem": 0.5, "dang": ["tieng_viet"] },
+    { "so": 5, "van_ban": 1, "muc": "thong_hieu", "loai": "short", "diem": 1, "dang": ["bien_phap_tu_tu"] },
+    { "so": 6, "van_ban": 1, "muc": "thong_hieu", "loai": "short", "diem": 1, "dang": ["noi_dung_chu_de"] },
+    { "so": 7, "van_ban": 1, "muc": "van_dung", "loai": "short", "diem": 1, "dang": ["cam_xuc_thai_do"] }
+  ],
+  "phan_viet": "Đề thật còn phần Viết (5 điểm): kể lại một trải nghiệm của em. ReadClue chưa chấm phần này.",
+  "nguon": null,
+  "gia_dinh": [
+    "Khung theo ma trận và bản đặc tả cuối học kì I lớp 6 năm học 2026–2027 do giáo viên cung cấp: thơ lục bát ngoài SGK, 4 nhận biết, 2 thông hiểu, 1 vận dụng, 5 điểm, 40 phút.",
+    "Điểm từng câu nhận biết (0,5) chia đều từ 20% của mức; độ dài 56–112 chữ (4–8 cặp lục bát) là giả định, chờ giáo viên chốt.",
+    "Ma trận ghi tổng tỉ lệ 25/30/35/10 nhưng các ô cộng lại 30/30/30/10; khung theo các ô."
+  ]
+}

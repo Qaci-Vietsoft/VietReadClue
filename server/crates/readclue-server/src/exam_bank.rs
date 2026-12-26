@@ -368,7 +368,7 @@ impl BankQuestion {
         self.huong_dan_cham
             .iter()
             .map(|g| match g {
-                GuideItem::Text(s) => RubricPoint { y: s.trim().to_string(), tu_khoa: Vec::new(), goi_y: String::new(), trong_so: 1.0 },
+                GuideItem::Text(s) => RubricPoint { y: s.trim().to_string(), tu_khoa: Vec::new(), goi_y: String::new(), trong_so: 1.0, so_can: None },
                 GuideItem::Point(p) => p.clone(),
             })
             .filter(|p| !p.y.trim().is_empty())
@@ -655,6 +655,7 @@ impl BankFile {
                 loai: kind.to_string(),
                 diem: diem.unwrap_or(1.0),
                 diem_tam: diem.is_none(),
+                dang: Vec::new(),
             });
             plans.push(QuestionPlan { id, approved, nhap, answer_source, rubric, anchors });
         }
@@ -685,10 +686,12 @@ impl BankFile {
             nam_hoc: format!("{}–{}", self.nam, self.nam + 1),
             thoi_gian_phut: minutes,
             tong: exam::from_hundredths(total),
-            van_ban: self.van_ban.iter().map(|v| TemplateText { so: v.so, goi_y_the_loai: vec![v.the_loai.clone()] }).collect(),
+            van_ban: self.van_ban.iter().map(|v| TemplateText { so: v.so, goi_y_the_loai: vec![v.the_loai.clone()], so_chu: None }).collect(),
             cau: parts,
             phan_viet: Some("Đề thật còn phần Viết, ReadClue chưa chấm phần này.".into()),
             nguon: self.nguon_url.clone(),
+            ky_thi: None,
+            khoi: None,
             gia_dinh: ghi_chu.clone(),
         };
         template.validate().with_context(|| format!("đề {ma}: cấu trúc"))?;

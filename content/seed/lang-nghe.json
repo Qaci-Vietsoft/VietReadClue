@@ -145,6 +145,93 @@
       "evidence": [
         "cất điện thoại đi, nhìn vào người nói"
       ]
+    },
+    {
+      "id": "2acc47f8-ae31-58b8-946a-d2824edb1f4a",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định vấn đề nghị luận của văn bản.",
+      "rubric": [
+        {
+          "y": "Lắng nghe là một kĩ năng cần rèn luyện",
+          "tu_khoa": [
+            "lắng nghe"
+          ],
+          "goi_y": "Từ ngữ nào được nhắc lại ở hầu hết các đoạn?"
+        }
+      ],
+      "evidence": [
+        "Thực ra, lắng nghe cũng là một kĩ năng cần rèn luyện"
+      ],
+      "explanation": "Văn bản bàn về việc lắng nghe: một kĩ năng cần rèn luyện."
+    },
+    {
+      "id": "e6388985-7242-59be-870f-4f74393fa7b7",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba việc nhỏ người viết khuyên ta làm để lắng nghe tốt.",
+      "rubric": [
+        {
+          "y": "Ghi đúng ba việc",
+          "tu_khoa": [
+            "cất điện thoại",
+            "nhìn vào người nói",
+            "không ngắt lời",
+            "hỏi lại"
+          ],
+          "goi_y": "Em đọc lại đoạn cuối, phần đứng sau dấu hai chấm.",
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Muốn lắng nghe tốt, hãy bắt đầu từ những việc nhỏ: cất điện thoại đi, nhìn vào người nói, không ngắt lời, và hỏi lại khi chưa rõ"
+      ],
+      "explanation": "Cất điện thoại, nhìn vào người nói, không ngắt lời, hỏi lại khi chưa rõ."
+    },
+    {
+      "id": "f177ce9b-bfa7-55ce-bbf2-7aceba14fe50",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu “thứ lắng nghe giả” trong câu “Đó là thứ lắng nghe giả, và người nói luôn nhận ra” là gì? Cách nghe ấy khiến người nói cảm thấy thế nào?",
+      "rubric": [
+        {
+          "y": "Nghe cho có, không thật sự chú ý",
+          "tu_khoa": [
+            "nghe cho có",
+            "không chú ý",
+            "không tập trung",
+            "thiếu tập trung",
+            "không để tâm",
+            "hời hợt",
+            "lơ đãng",
+            "qua loa",
+            "giả vờ"
+          ],
+          "goi_y": "Người ấy gật đầu, nhưng đầu óc đang ở đâu?"
+        },
+        {
+          "y": "Người nói thấy không được tôn trọng, tổn thương",
+          "tu_khoa": [
+            "không được tôn trọng",
+            "thiếu tôn trọng",
+            "coi thường",
+            "tổn thương",
+            "tủi thân",
+            "thất vọng",
+            "hụt hẫng",
+            "xa cách",
+            "chạnh lòng"
+          ],
+          "goi_y": "Nếu em đang kể chuyện mà bạn cứ lướt điện thoại, em thấy sao?"
+        }
+      ],
+      "evidence": [
+        "Đó là thứ lắng nghe giả, và người nói luôn nhận ra"
+      ],
+      "explanation": "Lắng nghe giả là nghe cho có, không để tâm; người nói thấy mình không được tôn trọng."
     }
   ]
 }

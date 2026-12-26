@@ -127,6 +127,93 @@
       "evidence": [
         "Lần đầu tiên, cô bé thấy màu xanh rêu đẹp đến thế"
       ]
+    },
+    {
+      "id": "683b1b71-35ee-5d8b-8434-55ae5d0776fd",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Truyện được kể theo ngôi thứ mấy?",
+      "rubric": [
+        {
+          "y": "Ngôi thứ ba",
+          "tu_khoa": [
+            "ngôi thứ ba",
+            "ngôi thứ 3",
+            "ngôi ba",
+            "ngôi 3"
+          ],
+          "goi_y": "Người kể có xưng “tôi” không, hay gọi nhân vật bằng tên?"
+        }
+      ],
+      "evidence": [
+        "Mùa đông năm ấy, Lan được mẹ đan cho một chiếc áo len màu xanh rêu"
+      ],
+      "explanation": "Người kể giấu mình, gọi nhân vật là Lan, cô bé: ngôi thứ ba."
+    },
+    {
+      "id": "22295128-76bb-53a2-8929-f34efb160474",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Lúc đầu truyện, Lan làm gì với chiếc áo len mỗi khi đến đầu ngõ?",
+      "rubric": [
+        {
+          "y": "Cởi áo ra, nhét vào cặp",
+          "tu_khoa": [
+            "cởi ra",
+            "cởi áo",
+            "nhét vào cặp",
+            "bỏ vào cặp",
+            "cất vào cặp",
+            "giấu vào cặp"
+          ],
+          "goi_y": "Em tìm câu văn có cụm từ “đến đầu ngõ”."
+        }
+      ],
+      "evidence": [
+        "Sáng nào ra khỏi nhà, Lan cũng mặc áo len, nhưng vừa đến đầu ngõ là cởi ra nhét vào cặp"
+      ],
+      "explanation": "Vừa đến đầu ngõ, Lan cởi áo len ra và nhét vào cặp."
+    },
+    {
+      "id": "86b81648-e740-5b0d-8c9e-79b636c899dc",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chi tiết “Mẹ đã gỡ áo của mẹ, để mùa đông này mẹ chỉ còn chiếc áo bông mỏng” cho em hiểu gì về người mẹ?",
+      "rubric": [
+        {
+          "y": "Mẹ hi sinh, nhường phần ấm cho con",
+          "tu_khoa": [
+            "hi sinh",
+            "hy sinh",
+            "nhường",
+            "chịu rét",
+            "quên mình",
+            "dành cho con",
+            "chấp nhận lạnh"
+          ],
+          "goi_y": "Mẹ nhận phần nào về mình, phần nào về con?"
+        },
+        {
+          "y": "Mẹ yêu thương con một cách lặng lẽ",
+          "tu_khoa": [
+            "yêu thương",
+            "thương con",
+            "tình yêu",
+            "quan tâm",
+            "lo cho con",
+            "âm thầm",
+            "lặng lẽ"
+          ],
+          "goi_y": "Mẹ có kể việc ấy ra với Lan không? Điều đó nói lên tình cảm gì?"
+        }
+      ],
+      "evidence": [
+        "Mẹ đã gỡ áo của mẹ, để mùa đông này mẹ chỉ còn chiếc áo bông mỏng"
+      ],
+      "explanation": "Mẹ nhường hơi ấm cho con và không kể ra: tình thương lặng lẽ, giàu hi sinh."
     }
   ]
 }

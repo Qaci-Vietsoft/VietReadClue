@@ -131,6 +131,90 @@
       "evidence": [
         "bị thu hẹp do chặt phá"
       ]
+    },
+    {
+      "id": "8ec56dbf-8bb5-5a15-b69c-e8b6e8c1fbd1",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của văn bản.",
+      "rubric": [
+        {
+          "y": "Thuyết minh",
+          "tu_khoa": [
+            "thuyết minh"
+          ],
+          "goi_y": "Người viết chủ yếu kể, tả, trình bày thông tin hay bàn bạc, thuyết phục?"
+        }
+      ],
+      "evidence": [
+        "Rừng ngập mặn là kiểu rừng mọc ở vùng đất bùn ven biển và cửa sông, nơi nước triều lên xuống mỗi ngày"
+      ],
+      "explanation": "Văn bản cung cấp thông tin về rừng ngập mặn: thuyết minh."
+    },
+    {
+      "id": "1e4efcd2-e19b-5d14-b20a-bca76d7e95a2",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai nguyên nhân khiến rừng ngập mặn bị thu hẹp.",
+      "rubric": [
+        {
+          "y": "Ghi đúng hai nguyên nhân",
+          "tu_khoa": [
+            "nuôi tôm",
+            "lấy củi",
+            "xây dựng"
+          ],
+          "goi_y": "Em đọc lại đoạn cuối: con người chặt phá rừng để làm gì?",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Dù quý giá như vậy, rừng ngập mặn ở nhiều nơi đã bị thu hẹp do chặt phá để nuôi tôm, lấy củi hoặc xây dựng"
+      ],
+      "explanation": "Rừng bị chặt phá để nuôi tôm, lấy củi hoặc xây dựng."
+    },
+    {
+      "id": "1f66ef41-63df-5b40-856e-d05284079243",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Rễ đước được ví “như những chiếc chân chống”, rễ mắm “như những chiếc bút chì”. Nêu tác dụng của cách so sánh ấy.",
+      "rubric": [
+        {
+          "y": "Giúp người đọc dễ hình dung, bài viết sinh động",
+          "tu_khoa": [
+            "dễ hình dung",
+            "dễ hiểu",
+            "sinh động",
+            "cụ thể",
+            "gần gũi",
+            "quen thuộc",
+            "hấp dẫn"
+          ],
+          "goi_y": "Người chưa từng thấy rễ đước, rễ mắm sẽ hiểu bài ra sao nhờ hai hình ảnh này?"
+        },
+        {
+          "y": "Làm rõ hình dáng, công dụng, sự thích nghi của từng loại rễ",
+          "tu_khoa": [
+            "hình dáng",
+            "hình dạng",
+            "đặc điểm",
+            "công dụng",
+            "chức năng",
+            "thích nghi",
+            "vững chắc",
+            "nhọn"
+          ],
+          "goi_y": "Mỗi hình ảnh cho em biết điều gì về bộ rễ ấy?"
+        }
+      ],
+      "evidence": [
+        "Rễ đước tỏa ra như những chiếc chân chống, giữ cây đứng vững trên nền bùn mềm",
+        "Rễ mắm lại nhô lên khỏi mặt bùn như những chiếc bút chì, giúp cây hô hấp khi đất ngập nước"
+      ],
+      "explanation": "Hai hình ảnh quen thuộc giúp dễ hình dung hình dáng và công dụng của từng loại rễ."
     }
   ]
 }

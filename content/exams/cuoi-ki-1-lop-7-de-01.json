@@ -1,0 +1,305 @@
+{
+  "slug": "cuoi-ki-1-lop-7-de-01",
+  "mau": "cuoi-ki-1-lop-7-2026",
+  "ten": "Cuối kì I lớp 7 · Đề luyện 1",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản và câu hỏi do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-ao-mua-cua-me",
+        "title": "Áo mưa của mẹ",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue soạn cho đề luyện",
+        "license": "original",
+        "license_note": "Văn bản do nhóm soạn với trợ giúp của AI, không trích từ tác phẩm có sẵn.",
+        "genre": "tho",
+        "grade": 7,
+        "body": "Chiều tan trường mưa đổ\nMẹ đứng nép hàng cây\nChiếc áo mưa một mảnh\nMẹ trùm con thật dày.\n\nCon ngồi sau lưng mẹ\nNghe mưa gõ trên đầu\nCon khô từ vai áo\nMẹ ướt tự bao lâu.\n\nCon đường về lầy lội\nNgọn đèn phố ngủ quên\nChỉ lưng mẹ thức mãi\nChắn gió lùa hai bên.\n\nNay con cao hơn mẹ\nÁo mưa chật vai rồi\nCon giành phần phía trước\nMẹ cười: “Ướt đấy, thôi!”\n\nMưa vẫn rơi như cũ\nPhố vẫn phố ngày xưa\nChỉ lưng mẹ nhỏ lại\nNép sau con, tránh mưa."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "218ea010-92e5-5231-93a2-d3b5d34adf53",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Thể thơ năm chữ",
+          "tu_khoa": [
+            "năm chữ",
+            "5 chữ",
+            "ngũ ngôn",
+            "năm tiếng"
+          ],
+          "goi_y": "Em đếm số chữ trong mỗi dòng thơ.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chiều tan trường mưa đổ"
+      ],
+      "explanation": "Mỗi dòng có năm chữ."
+    },
+    {
+      "so": 2,
+      "id": "2987c1f5-50b1-5c0b-bb1b-d8ac3adf2446",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Bài thơ có kể chuyện, nhưng kể để làm gì: thuật lại việc hay bộc lộ tình cảm?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chỉ lưng mẹ nhỏ lại"
+      ],
+      "explanation": "Các sự việc được kể để bộc lộ tình cảm của con với mẹ."
+    },
+    {
+      "so": 3,
+      "id": "cce44853-a16d-5159-bdb0-8938cd2cce9c",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm một số từ ở khổ thơ thứ nhất và một phó từ ở khổ thơ thứ năm.",
+      "rubric": [
+        {
+          "y": "Số từ “một”",
+          "tu_khoa": [
+            "một"
+          ],
+          "goi_y": "Từ nào ở khổ 1 cho biết số lượng áo mưa?",
+          "trong_so": 1
+        },
+        {
+          "y": "Phó từ “vẫn”",
+          "tu_khoa": [
+            "vẫn"
+          ],
+          "goi_y": "Từ nào ở khổ 5 đứng trước động từ, cho biết sự việc tiếp diễn?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chiếc áo mưa một mảnh",
+        "Mưa vẫn rơi như cũ"
+      ],
+      "explanation": "“Một” chỉ số lượng; “vẫn” bổ sung ý tiếp diễn cho “rơi”."
+    },
+    {
+      "so": 4,
+      "id": "fd8c6ef2-8bc7-569f-a3e7-e84e5eb5906f",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba từ ngữ, hình ảnh thể hiện sự hi sinh của người mẹ trong ba khổ thơ đầu.",
+      "rubric": [
+        {
+          "y": "Ba trong các hình ảnh: mẹ đứng nép hàng cây, mẹ trùm con thật dày, mẹ ướt tự bao lâu, lưng mẹ thức mãi, chắn gió lùa hai bên",
+          "tu_khoa": [
+            "đứng nép",
+            "trùm con",
+            "mẹ ướt",
+            "thức mãi",
+            "chắn gió"
+          ],
+          "goi_y": "Ở mỗi khổ, em tìm việc mẹ làm để con không bị ướt, bị lạnh.",
+          "trong_so": 1,
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Mẹ trùm con thật dày",
+        "Mẹ ướt tự bao lâu",
+        "Chắn gió lùa hai bên"
+      ],
+      "explanation": "Các hình ảnh đều cho thấy mẹ nhận phần mưa gió về mình."
+    },
+    {
+      "so": 5,
+      "id": "bc2f89e4-bf29-50d2-b891-46f5685a7dc7",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ nhân hoá trong khổ thơ thứ ba.",
+      "rubric": [
+        {
+          "y": "Chỉ ra từ ngữ nhân hoá: đèn phố “ngủ quên”, lưng mẹ “thức mãi”",
+          "tu_khoa": [
+            "ngủ quên",
+            "thức mãi"
+          ],
+          "goi_y": "Những từ nào vốn chỉ hoạt động của người được dùng cho ngọn đèn và lưng mẹ?",
+          "trong_so": 1
+        },
+        {
+          "y": "Cảnh vật sinh động, gợi con đường vắng, khuya, lạnh",
+          "tu_khoa": [
+            "sinh động",
+            "có hồn",
+            "gần gũi",
+            "vắng",
+            "khuya",
+            "gợi hình"
+          ],
+          "goi_y": "Phố xá lúc ấy hiện lên thế nào trong em?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tương phản làm nổi bật sự tận tuỵ, chở che của mẹ",
+          "tu_khoa": [
+            "hi sinh",
+            "hy sinh",
+            "che chở",
+            "chở che",
+            "tận tuỵ",
+            "tận tụy",
+            "bền bỉ",
+            "vất vả"
+          ],
+          "goi_y": "Khi mọi thứ đều nghỉ, chỉ còn mẹ như vậy: điều đó nói gì về mẹ?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Ngọn đèn phố ngủ quên",
+        "Chỉ lưng mẹ thức mãi"
+      ],
+      "explanation": "Đèn “ngủ” còn lưng mẹ “thức”: hai hình ảnh trái ngược làm sáng lên sự tận tuỵ của mẹ."
+    },
+    {
+      "so": 6,
+      "id": "93499e15-31cb-51af-a551-d3ca0a49ea16",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hình ảnh “lưng mẹ” ở khổ thơ thứ ba và khổ thơ thứ năm khác nhau thế nào? Từ đó, nêu nội dung chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Khổ 3: lưng mẹ là chỗ dựa, che chở cho con",
+          "tu_khoa": [
+            "che chở",
+            "chở che",
+            "bảo vệ",
+            "chỗ dựa",
+            "điểm tựa",
+            "vững chãi",
+            "che mưa",
+            "che gió"
+          ],
+          "goi_y": "Ở khổ 3, ai ngồi sau và ai chắn gió?",
+          "trong_so": 1
+        },
+        {
+          "y": "Khổ 5: mẹ đã già yếu, bé nhỏ, được con che lại",
+          "tu_khoa": [
+            "già đi",
+            "già yếu",
+            "mẹ già",
+            "nhỏ bé",
+            "bé nhỏ",
+            "con che",
+            "con lớn",
+            "trưởng thành"
+          ],
+          "goi_y": "Vì sao ở khổ 5 lưng mẹ “nhỏ lại” và mẹ đổi chỗ ngồi?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nội dung chính: tình mẹ và lòng biết ơn, yêu thương của con",
+          "tu_khoa": [
+            "tình mẹ",
+            "tình mẫu tử",
+            "tình mẹ con",
+            "biết ơn",
+            "yêu thương",
+            "thương mẹ",
+            "hiếu thảo"
+          ],
+          "goi_y": "Sự đổi chỗ giữa hai mẹ con nói lên tình cảm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chỉ lưng mẹ thức mãi",
+        "Chỉ lưng mẹ nhỏ lại",
+        "Nép sau con, tránh mưa"
+      ],
+      "explanation": "So sánh hai hình ảnh giúp thấy thời gian trôi và sự đổi vai che chở."
+    },
+    {
+      "so": 7,
+      "id": "aeec229d-bf24-5de4-8699-4ea1cb31c79f",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn ngắn (5–7 câu) trình bày cảm xúc của em sau khi đọc bài thơ.",
+      "rubric": [
+        {
+          "y": "Nêu được cảm xúc của bản thân về bài thơ",
+          "tu_khoa": [
+            "xúc động",
+            "nghẹn ngào",
+            "bồi hồi",
+            "thấm thía",
+            "rất thích",
+            "ấm áp",
+            "thương mẹ"
+          ],
+          "goi_y": "Đọc xong khổ cuối, trong lòng em thấy thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Chỉ ra từ ngữ, hình ảnh gợi nên cảm xúc và lí giải",
+          "tu_khoa": [
+            "hình ảnh",
+            "câu thơ",
+            "dòng thơ",
+            "khổ thơ",
+            "chi tiết",
+            "nhân hoá"
+          ],
+          "goi_y": "Chỗ nào trong bài làm em dừng lại lâu nhất? Vì sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ với cha mẹ mình hoặc việc em sẽ làm",
+          "tu_khoa": [
+            "mẹ em",
+            "mẹ của em",
+            "bố mẹ",
+            "cha mẹ",
+            "em sẽ",
+            "giúp mẹ"
+          ],
+          "goi_y": "Bài thơ khiến em nghĩ tới ai, muốn làm gì cho người ấy?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chỉ lưng mẹ nhỏ lại"
+      ],
+      "explanation": "Đoạn văn cần cảm xúc riêng gắn với hình ảnh cụ thể, không kể lại bài thơ."
+    }
+  ]
+}

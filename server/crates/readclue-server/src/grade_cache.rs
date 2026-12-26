@@ -132,7 +132,7 @@ mod tests {
     use crate::grading::{merge_model, rule_items};
 
     fn rubric() -> Vec<RubricPoint> {
-        vec![RubricPoint { y: "Mùa thu".into(), tu_khoa: vec!["mùa thu".into()], goi_y: "Mùa nào?".into(), trong_so: 1.0 }]
+        vec![RubricPoint { y: "Mùa thu".into(), tu_khoa: vec!["mùa thu".into()], goi_y: "Mùa nào?".into(), trong_so: 1.0, so_can: None }]
     }
 
     fn model_grade(answer: &str) -> ItemGrade {

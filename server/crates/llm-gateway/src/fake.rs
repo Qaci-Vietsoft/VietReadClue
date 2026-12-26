@@ -44,6 +44,7 @@ fn answer(masked: &str, task: &Task) -> String {
         Task::Answer => answer_from_sources(masked),
         Task::Grade => grade_items(&lines),
         Task::DraftQuestions => draft_questions(&lines),
+        Task::DraftExam => draft_exam(&lines),
         Task::Hint => hint(&lines),
         Task::Write => {
             let seed = lines
@@ -102,6 +103,34 @@ fn grade_items(lines: &[&str]) -> String {
         "goi_y": "Em đọc lại câu căn cứ và thử nêu thêm một ý.",
     })
     .to_string()
+}
+
+/// Giả lập soạn đề theo khung (`draft-content --exam`): mỗi dòng `câu <số> | <mức> | … | <mã dạng> (…`
+/// của khung thành một câu tự luận đúng khuôn. Dòng `GIẢ_THIẾU_CÂU: <số>` trong văn bản làm câu đó bị
+/// bỏ, để test đường thử lại và báo thiếu.
+fn draft_exam(lines: &[&str]) -> String {
+    let skip = lines.iter().find_map(|l| l.split_once("GIẢ_THIẾU_CÂU: ")).map(|(_, n)| n.trim().to_string());
+    let cau: Vec<serde_json::Value> = lines
+        .iter()
+        .filter_map(|line| {
+            let cells: Vec<&str> = line.strip_prefix("câu ")?.split(" | ").collect();
+            let [so, muc, _, dang] = cells[..] else { return None };
+            if skip.as_deref() == Some(so) {
+                return None;
+            }
+            let prompt = match muc {
+                "nhận biết" => "Xác định đặc điểm nổi bật của văn bản.",
+                "thông hiểu" => "Hình ảnh ở khổ đầu gợi cho em hiểu điều gì?",
+                _ => "Từ văn bản, em rút ra điều gì cho bản thân? (Viết khoảng 5–7 dòng.)",
+            };
+            Some(serde_json::json!({
+                "so": so.parse::<i64>().ok()?, "dang": dang.split(' ').next()?, "prompt": prompt, "evidence": [0],
+                "rubric": [{ "y": "Nêu đúng ý chính", "tu_khoa": ["đáp án giả lập"], "goi_y": "Em đọc lại câu căn cứ xem sao?", "trong_so": 1 }],
+                "explanation": "Câu do nhà cung cấp giả soạn để chạy thử.",
+            }))
+        })
+        .collect();
+    serde_json::json!({ "cau": cau }).to_string()
 }
 
 /// Giả lập soạn đề (ReadClue `draft-content`): không hiểu văn bản, chỉ dựng đúng khuôn 5 câu của

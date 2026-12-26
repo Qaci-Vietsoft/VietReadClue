@@ -143,6 +143,105 @@
       "evidence": [
         "Cháu làm vỡ bình rồi lại nói dối ông"
       ]
+    },
+    {
+      "id": "2684a92d-90e8-542b-a1f4-fca888d47dec",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Truyện được kể theo ngôi thứ mấy? Ai là người kể chuyện?",
+      "rubric": [
+        {
+          "y": "Ngôi thứ nhất",
+          "tu_khoa": [
+            "ngôi thứ nhất",
+            "ngôi thứ 1",
+            "ngôi nhất",
+            "ngôi 1"
+          ],
+          "goi_y": "Người kể tự gọi mình là gì?"
+        },
+        {
+          "y": "Người cháu",
+          "tu_khoa": [
+            "người cháu",
+            "đứa cháu",
+            "cháu của ông",
+            "cháu trai",
+            "cháu gái",
+            "bạn nhỏ"
+          ],
+          "goi_y": "Người kể có quan hệ thế nào với ông?"
+        }
+      ],
+      "evidence": [
+        "Chiều hôm ấy trời mưa, tôi mang quả bóng vào nhà đá chơi"
+      ],
+      "explanation": "Người kể xưng “tôi”, chính là người cháu: ngôi thứ nhất."
+    },
+    {
+      "id": "eb3ea7d7-70a0-59a7-96ae-36fc30ff819d",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ngay sau khi làm vỡ chiếc bình, người cháu đã làm gì với các mảnh vỡ?",
+      "rubric": [
+        {
+          "y": "Nhặt lên, giấu vào gầm giường",
+          "tu_khoa": [
+            "giấu",
+            "gầm giường"
+          ],
+          "goi_y": "Em đọc lại đoạn bắt đầu bằng “Tim tôi đập thình thịch”."
+        }
+      ],
+      "evidence": [
+        "Tôi vội nhặt các mảnh vỡ, giấu vào gầm giường"
+      ],
+      "explanation": "Cháu vội nhặt các mảnh vỡ và giấu vào gầm giường."
+    },
+    {
+      "id": "6386ff52-5e9c-5a77-8cb0-b1694731a22b",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Khi cháu lắc đầu nói dối, ông “không nói gì thêm, chỉ gắp cho tôi một miếng cá”. Theo em, vì sao ông làm như vậy?",
+      "rubric": [
+        {
+          "y": "Ông đã biết hoặc đoán ra sự việc",
+          "tu_khoa": [
+            "đã biết",
+            "biết cháu",
+            "biết chuyện",
+            "biết sự thật",
+            "đoán ra",
+            "đoán được",
+            "nhận ra"
+          ],
+          "goi_y": "Chiếc bình biến mất, cháu lại cúi mặt: ông có thể nghĩ gì?"
+        },
+        {
+          "y": "Ông bao dung, để cháu tự nhận lỗi",
+          "tu_khoa": [
+            "bao dung",
+            "yêu thương",
+            "thương cháu",
+            "tự nhận",
+            "tự giác",
+            "cơ hội",
+            "chờ cháu",
+            "chờ đợi",
+            "không muốn trách",
+            "tha thứ",
+            "kiên nhẫn"
+          ],
+          "goi_y": "Ông không trách mắng mà vẫn chăm chút: ông mong điều gì ở cháu?"
+        }
+      ],
+      "evidence": [
+        "Ông không nói gì thêm, chỉ gắp cho tôi một miếng cá"
+      ],
+      "explanation": "Có lẽ ông đã đoán ra nhưng không trách, vẫn yêu thương và để cháu tự nhận lỗi."
     }
   ]
 }

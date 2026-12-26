@@ -108,7 +108,7 @@ fn instructions(task: &Task) -> (String, u32) {
             350,
         ),
         Task::Grade => (
-            "Bạn là giáo viên Ngữ văn THCS chấm phần Đọc hiểu trong ứng dụng ReadClue. Đầu vào gồm CÂU HỎI, RUBRIC (các ý cần có, đánh số 1, 2, …), TRẢ LỜI CỦA HỌC SINH và VĂN BẢN. Xét lần lượt từng ý của rubric: ý đạt khi bài làm nêu được ý đó, chấp nhận cách diễn đạt khác nếu đúng ý. Với ý đạt, \"trich\" phải là một cụm từ chép nguyên văn từ TRẢ LỜI CỦA HỌC SINH (không lấy từ văn bản, không sửa chữ, không thêm dấu); ý không đạt thì \"trich\" là chuỗi rỗng. Không cho điểm. Không viết lại đáp án hộ học sinh, không nhắc nội dung của ý còn thiếu; góp ý phải gợi mở (đặt câu hỏi, chỉ chỗ cần đọc lại). Nhận xét và gợi ý viết thẳng cho học sinh, gọi học sinh là \"em\", không nhắc lại tên hay các mã trong ngoặc vuông. Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác: {\"y\": [{\"dat\": true hoặc false, \"trich\": \"cụm từ trong bài làm\"}, …] (đúng số phần tử và đúng thứ tự như RUBRIC), \"nhan_xet\": \"1–2 câu về điều đã làm được\", \"goi_y\": \"1–2 câu hỏi gợi mở cho ý còn thiếu, rỗng nếu đủ ý\"}".to_string(),
+            "Bạn là giáo viên Ngữ văn THCS chấm phần Đọc hiểu trong ứng dụng ReadClue. Đầu vào gồm CÂU HỎI, RUBRIC (các ý cần có, đánh số 1, 2, …), TRẢ LỜI CỦA HỌC SINH và VĂN BẢN. Xét lần lượt từng ý của rubric: ý đạt khi bài làm nêu được ý đó, chấp nhận cách diễn đạt khác nếu đúng ý. Bài chỉ chép lại câu trong VĂN BẢN mà không trả lời điều câu hỏi yêu cầu thì ý không đạt, trừ khi câu hỏi yêu cầu tìm, ghi lại, chỉ ra từ ngữ. Bài phủ định hoặc nói ngược ý thì ý không đạt. Với ý đạt, \"trich\" phải là một cụm từ chép nguyên văn từ TRẢ LỜI CỦA HỌC SINH (không lấy từ văn bản, không sửa chữ, không thêm dấu); ý không đạt thì \"trich\" là chuỗi rỗng. Không cho điểm. Không viết lại đáp án hộ học sinh, không nhắc nội dung của ý còn thiếu; góp ý phải gợi mở (đặt câu hỏi, chỉ chỗ cần đọc lại). Nhận xét và gợi ý viết thẳng cho học sinh, gọi học sinh là \"em\", không nhắc lại tên hay các mã trong ngoặc vuông. Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác: {\"y\": [{\"dat\": true hoặc false, \"trich\": \"cụm từ trong bài làm\"}, …] (đúng số phần tử và đúng thứ tự như RUBRIC), \"nhan_xet\": \"1–2 câu về điều đã làm được\", \"goi_y\": \"1–2 câu hỏi gợi mở cho ý còn thiếu, rỗng nếu đủ ý\"}".to_string(),
             700,
         ),
         // T25 (`draft-content`): đúng 5 câu theo thứ tự đề vào 10; máy chủ kiểm lại từng điều ở
@@ -121,6 +121,17 @@ Câu trả lời ngắn: rubric 2–4 ý; mỗi ý có \"y\" (ý cần có), \"t
 Mỗi câu ghi \"evidence\" là các số thứ tự câu căn cứ, chỉ dùng số có trong văn bản. \
 Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác: {\"cau\": [5 phần tử]}, mỗi phần tử: {\"kind\": \"mcq\"|\"short\", \"skill\": \"nhan_biet\"|\"thong_hieu\"|\"van_dung\", \"prompt\": \"...\", \"choices\": [4 chuỗi] (chỉ với mcq), \"answer_index\": 0–3 (chỉ với mcq), \"choice_explanations\": [chuỗi hoặc null] (chỉ với mcq), \"rubric\": [{\"y\": \"...\", \"tu_khoa\": [\"...\"], \"goi_y\": \"...\", \"trong_so\": 1}] (chỉ với short), \"evidence\": [số câu], \"explanation\": \"...\"}".to_string(),
             4000,
+        ),
+        // add-exam-style (`draft-content --exam`): khung từng câu nằm trong lời nhắc vì mỗi kỳ thi một
+        // khác; máy chủ kiểm lại bằng `exam_style::problems` và thử lại một lần.
+        Task::DraftExam => (
+            "Bạn là giáo viên Ngữ văn THCS ra đề kiểm tra phần Đọc hiểu cho ứng dụng ReadClue. Đầu vào: KHUNG ĐỀ (mỗi dòng một câu: số câu, mức, điểm, mã dạng được phép kèm tên dạng), rồi VĂN BẢN, mỗi câu hoặc dòng thơ có số thứ tự [0], [1]…; cuối có thể có mục \"LẦN TRƯỚC CÒN SAI\": khi đó sửa đúng các chỗ được nêu. \
+Soạn đúng số câu và đúng thứ tự của khung. Tất cả là câu TỰ LUẬN: không trắc nghiệm, không cho lựa chọn A, B, C, D. Lời văn như đề thi thật: \"Xác định…\", \"Ghi lại…\", \"Chỉ ra và nêu tác dụng của…\", \"Em hiểu thế nào về…\", \"Nhận xét…\", \"Thông điệp nào… Vì sao?\". \
+Câu nhận biết: trả lời được ngay từ văn bản hoặc kiến thức thể loại. Câu thông hiểu: trích nguyên văn dòng thơ, câu văn, hình ảnh cần hỏi trong ngoặc kép “…”; học sinh phải suy ra ý nghĩa, tác dụng, tâm trạng, không chép lại văn bản mà đủ điểm. Câu vận dụng: ghi rõ độ dài \"viết khoảng 5–7 dòng\", yêu cầu nêu suy nghĩ hoặc cảm xúc riêng có lí giải. \
+Mỗi câu có rubric 1–4 ý; mỗi ý có \"y\" (ý cần có), \"tu_khoa\" (4–8 cách nói khác nhau của học sinh, khớp một là đạt ý), \"goi_y\" (câu hỏi gợi mở, không chứa từ khoá nào của ý đó, không nói ra đáp án), \"trong_so\" (số dương). Từ khoá của câu thông hiểu và vận dụng là lời diễn giải, không lấy nguyên văn trong văn bản, trừ ý yêu cầu chỉ ra từ ngữ. Khi đề hỏi hai, ba hay bốn từ ngữ, hình ảnh: dùng một ý có thêm \"so_can\" bằng số lượng đó và \"tu_khoa\" liệt kê hết các đáp án đúng, mỗi đáp án một phần tử ngắn. \
+Mỗi câu ghi \"evidence\" là các số thứ tự câu căn cứ có trong văn bản. \
+Chỉ trả về đúng một đối tượng JSON, không thêm chữ nào khác: {\"cau\": [{\"so\": 1, \"dang\": \"mã dạng\", \"prompt\": \"...\", \"rubric\": [{\"y\": \"...\", \"tu_khoa\": [\"...\"], \"goi_y\": \"...\", \"trong_so\": 1}], \"evidence\": [số câu], \"explanation\": \"...\"}]}".to_string(),
+            6000,
         ),
         // T26-4: một câu hỏi gợi mở; máy chủ lọc lại (có `?`, ≤ 200 ký tự, không chứa từ khoá ý thiếu).
         Task::Hint => (
@@ -142,7 +153,7 @@ fn clip(text: &str) -> &str {
 /// Việc cần mô hình trả đúng một đối tượng JSON: bật chế độ JSON của cổng chuẩn OpenAI
 /// (`response_format`), để Gemini không bọc JSON trong chữ thừa hay rào ```json.
 fn wants_json(task: &Task) -> bool {
-    matches!(task, Task::Grade | Task::DraftQuestions)
+    matches!(task, Task::Grade | Task::DraftQuestions | Task::DraftExam)
 }
 
 /// Thân yêu cầu `/chat/completions` cho một lời nhắc đã che.
@@ -233,7 +244,7 @@ mod tests {
 
     #[test]
     fn moi_viec_deu_dan_giu_cho_giu_dinh_danh() {
-        for task in [Task::Write, Task::Summarize, Task::Translate { target_language: "tiếng Anh".into() }, Task::Answer, Task::Grade, Task::DraftQuestions, Task::Hint] {
+        for task in [Task::Write, Task::Summarize, Task::Translate { target_language: "tiếng Anh".into() }, Task::Answer, Task::Grade, Task::DraftQuestions, Task::DraftExam, Task::Hint] {
             let (system, limit) = instructions(&task);
             assert!(system.contains("[HO_TEN_1]"), "{task:?}");
             assert!(limit > 0);
@@ -260,8 +271,17 @@ mod tests {
     }
 
     #[test]
+    fn loi_dan_soan_de_chi_tu_luan() {
+        let (system, limit) = instructions(&Task::DraftExam);
+        for must in ["KHUNG ĐỀ", "TỰ LUẬN: không trắc nghiệm", "5–7 dòng", "so_can", "không chứa từ khoá", "{\"cau\":"] {
+            assert!(system.contains(must), "lời dặn thiếu {must}");
+        }
+        assert!(limit >= 5000, "7 câu kèm rubric cần đủ chỗ sinh");
+    }
+
+    #[test]
     fn che_do_json_chi_cho_cham_va_soan_cau() {
-        for task in [Task::Grade, Task::DraftQuestions] {
+        for task in [Task::Grade, Task::DraftQuestions, Task::DraftExam] {
             let body = request_body("gemini-3.1-flash-lite", &task, "[SDT_1]", true);
             assert_eq!(body["response_format"], json!({"type": "json_object"}), "{task:?}");
             assert_eq!(body["messages"][1]["content"], "[SDT_1]");

@@ -149,6 +149,98 @@
       "evidence": [
         "Bác đến chơi đây, ta với ta"
       ]
+    },
+    {
+      "id": "1b282354-be62-53e3-af84-4c0a2b6d95ae",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ.",
+      "rubric": [
+        {
+          "y": "Thất ngôn bát cú Đường luật",
+          "tu_khoa": [
+            "thất ngôn bát cú",
+            "tám câu bảy chữ",
+            "bảy chữ tám câu"
+          ],
+          "goi_y": "Em đếm số chữ trong mỗi dòng và số dòng của bài."
+        }
+      ],
+      "evidence": [
+        "Đã bấy lâu nay bác tới nhà"
+      ],
+      "explanation": "Tám câu, mỗi câu bảy chữ, gieo vần ở cuối câu: thất ngôn bát cú Đường luật."
+    },
+    {
+      "id": "4e3bd63f-823f-565b-82b4-013e8db90d05",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba hình ảnh ngoài ao, trong vườn cho thấy nhà thơ chưa có gì để đãi bạn.",
+      "rubric": [
+        {
+          "y": "Ghi đúng ba hình ảnh",
+          "tu_khoa": [
+            "ao sâu",
+            "vườn rộng",
+            "cải chửa ra cây",
+            "cà mới nụ",
+            "bầu vừa rụng rốn",
+            "mướp đương hoa"
+          ],
+          "goi_y": "Em đọc lại bốn câu thơ ở giữa bài: mỗi thứ đang ở tình trạng nào?",
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Ao sâu nước cả, khôn chài cá",
+        "Cải chửa ra cây, cà mới nụ"
+      ],
+      "explanation": "Mọi thứ đều có nhưng chưa dùng được: ao sâu, vườn rộng, cải chửa ra cây, cà mới nụ, bầu vừa rụng rốn, mướp đương hoa."
+    },
+    {
+      "id": "7bc1250e-e70d-5a6c-ae7c-78f18f03b1ca",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Cụm từ “ta với ta” trong câu thơ cuối chỉ những ai? Cách dùng từ ấy cho em hiểu gì về tình cảm giữa họ?",
+      "rubric": [
+        {
+          "y": "Chỉ nhà thơ và người bạn",
+          "tu_khoa": [
+            "nhà thơ và bạn",
+            "nhà thơ và người bạn",
+            "tác giả và bạn",
+            "tác giả và người bạn",
+            "chủ và khách",
+            "chủ nhà và khách",
+            "hai người bạn",
+            "nguyễn khuyến và bạn",
+            "nguyễn khuyến và người bạn"
+          ],
+          "goi_y": "Trong ngôi nhà ấy lúc này có mặt những ai?"
+        },
+        {
+          "y": "Tình bạn gắn bó, thấu hiểu như một",
+          "tu_khoa": [
+            "gắn bó",
+            "thấu hiểu",
+            "hiểu nhau",
+            "thân thiết",
+            "tri kỉ",
+            "tri kỷ",
+            "chân thành",
+            "như một",
+            "hòa làm một"
+          ],
+          "goi_y": "Vì sao nhà thơ dùng cùng một từ “ta” cho cả hai người?"
+        }
+      ],
+      "evidence": [
+        "Bác đến chơi đây, ta với ta"
+      ],
+      "explanation": "Hai chữ “ta” chỉ chủ và khách. Dùng chung một từ cho thấy hai người gắn bó, hiểu nhau, không cần vật chất."
     }
   ]
 }

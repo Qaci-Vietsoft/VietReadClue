@@ -143,6 +143,86 @@
       "evidence": [
         "Thân em vừa trắng lại vừa tròn"
       ]
+    },
+    {
+      "id": "c150c58a-926d-509a-86c8-19593df27317",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ.",
+      "rubric": [
+        {
+          "y": "Thất ngôn tứ tuyệt",
+          "tu_khoa": [
+            "thất ngôn tứ tuyệt",
+            "bốn câu bảy chữ",
+            "bảy chữ bốn câu"
+          ],
+          "goi_y": "Em đếm số chữ trong mỗi dòng và số dòng của bài."
+        }
+      ],
+      "evidence": [
+        "Thân em vừa trắng lại vừa tròn"
+      ],
+      "explanation": "Bốn câu, mỗi câu bảy chữ: thất ngôn tứ tuyệt."
+    },
+    {
+      "id": "8f968f23-72ca-5a3e-9b61-7451c5733990",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai từ ngữ miêu tả màu sắc, hình dáng của chiếc bánh trôi trong câu thơ đầu.",
+      "rubric": [
+        {
+          "y": "Ghi đúng hai từ ngữ",
+          "tu_khoa": [
+            "trắng",
+            "tròn"
+          ],
+          "goi_y": "Câu đầu cho biết bánh có màu gì, hình gì?",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Thân em vừa trắng lại vừa tròn"
+      ],
+      "explanation": "Bánh trôi vừa trắng (màu sắc) vừa tròn (hình dáng)."
+    },
+    {
+      "id": "11ea764e-2eac-53c9-96d7-cb1fc2f17774",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra thành ngữ được dùng trong câu thơ thứ hai và nêu ý nghĩa của thành ngữ ấy khi nói về người phụ nữ xưa.",
+      "rubric": [
+        {
+          "y": "Chỉ ra thành ngữ “bảy nổi ba chìm”",
+          "tu_khoa": [
+            "bảy nổi ba chìm"
+          ],
+          "goi_y": "Cụm bốn chữ nào trong câu thứ hai thường được dùng trong lời ăn tiếng nói hằng ngày?"
+        },
+        {
+          "y": "Cuộc đời long đong, vất vả, không tự quyết được",
+          "tu_khoa": [
+            "long đong",
+            "lênh đênh",
+            "vất vả",
+            "trôi nổi",
+            "bấp bênh",
+            "lận đận",
+            "chìm nổi",
+            "gian truân",
+            "không tự quyết",
+            "không làm chủ"
+          ],
+          "goi_y": "Chiếc bánh lúc lên lúc xuống trong nước gợi em nghĩ tới cuộc đời như thế nào?"
+        }
+      ],
+      "evidence": [
+        "Bảy nổi ba chìm với nước non"
+      ],
+      "explanation": "“Bảy nổi ba chìm” vừa tả bánh trong nồi nước, vừa nói cuộc đời long đong, vất vả của người phụ nữ xưa."
     }
   ]
 }

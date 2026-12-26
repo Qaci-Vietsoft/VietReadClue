@@ -11,7 +11,7 @@ Bắt đầu khi T23 (`add-rubric-item-grading`) và T25 (`add-content-pipeline`
 ## 2. Nạp và soạn đề
 
 - [x] 2.1 Mở rộng `content.rs`/`bin/seed.rs` nạp mẫu (`exam_templates`) và tệp đề (`exams`, `exam_passages`, câu có `exam_id`/`exam_part`) theo quy tắc nạp theo mã của T25; `--check` báo đề thiếu câu, thừa câu đã duyệt cùng vị trí, lệch mức/loại, văn bản thuộc hai đề. Kiểm: test đơn vị cho từng lỗi (có ca "lệch mức ở câu 5"); test API nạp một đề rồi đọc lại đúng 5 câu ở trạng thái nháp.
-- [ ] 2.2 `draft-content --exam <code>`: lời nhắc có khối cấu trúc đề, kiểm theo `cau` của mẫu, ghi `content/exams/<slug>.json`. Kiểm: test với `FakeProvider` sinh đúng 5 câu theo mẫu; ca thiếu câu vận dụng thì không ghi tệp và báo ô thiếu.
+- [x] 2.2 `draft-content --exam <code>`: lời nhắc có khối cấu trúc đề, kiểm theo `cau` của mẫu, ghi `content/exams/<slug>.json`. Kiểm: test với `FakeProvider` sinh đúng 5 câu theo mẫu; ca thiếu câu vận dụng thì không ghi tệp và báo ô thiếu.
 - [ ] 2.3 (Agent soạn, Người duyệt) Soạn và duyệt 2 đề Hà Nội tương đương (văn bản riêng, cùng thể loại, chênh mức ≤ 1), xuất về `content/exams/`. Kiểm: `seed --check` báo 2 đề mở; giáo viên ghi xác nhận thời gian 40 phút và phân mức trong PR.
 
 ## 3. Tách đề khỏi bài luyện

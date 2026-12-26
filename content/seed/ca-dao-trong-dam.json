@@ -150,6 +150,101 @@
       "evidence": [
         "Gần bùn mà chẳng hôi tanh mùi bùn"
       ]
+    },
+    {
+      "id": "13315cae-1351-5f73-b052-04ddee47808e",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bài ca dao được viết theo thể thơ nào? Nêu dấu hiệu giúp em nhận ra.",
+      "rubric": [
+        {
+          "y": "Lục bát",
+          "tu_khoa": [
+            "lục bát"
+          ],
+          "goi_y": "Đây là thể thơ quen thuộc nhất của ca dao Việt Nam."
+        },
+        {
+          "y": "Dòng sáu tiếng xen dòng tám tiếng",
+          "tu_khoa": [
+            "sáu tiếng",
+            "sáu chữ",
+            "6 tiếng",
+            "6 chữ",
+            "dòng sáu",
+            "câu sáu",
+            "dòng 6",
+            "câu 6"
+          ],
+          "goi_y": "Em đếm số tiếng của dòng thứ nhất và dòng thứ hai."
+        }
+      ],
+      "evidence": [
+        "Trong đầm gì đẹp bằng sen"
+      ],
+      "explanation": "Dòng sáu tiếng xen dòng tám tiếng là dấu hiệu của thể lục bát."
+    },
+    {
+      "id": "3e5e6a6e-b03d-5fbe-947f-f16d3493200a",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba màu sắc của cây sen được nhắc tới trong bài.",
+      "rubric": [
+        {
+          "y": "Ghi đúng ba màu",
+          "tu_khoa": [
+            "xanh",
+            "trắng",
+            "vàng"
+          ],
+          "goi_y": "Em xem dòng thứ hai: lá, bông và nhị mang màu gì?",
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Lá xanh bông trắng lại chen nhị vàng"
+      ],
+      "explanation": "Lá xanh, bông trắng, nhị vàng."
+    },
+    {
+      "id": "9a4f35c9-a1e3-5463-ae8e-441d645f6935",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Câu “Trong đầm gì đẹp bằng sen” có hình thức một câu hỏi. Theo em, câu ấy được viết ra để làm gì?",
+      "rubric": [
+        {
+          "y": "Là câu hỏi tu từ, không cần lời đáp",
+          "tu_khoa": [
+            "câu hỏi tu từ",
+            "không để hỏi",
+            "không phải để hỏi",
+            "không cần trả lời",
+            "không cần lời đáp"
+          ],
+          "goi_y": "Người viết có chờ ai đáp lại không?"
+        },
+        {
+          "y": "Khẳng định, ca ngợi vẻ đẹp của sen",
+          "tu_khoa": [
+            "khẳng định",
+            "nhấn mạnh",
+            "ca ngợi",
+            "ngợi ca",
+            "tôn vinh",
+            "đẹp nhất",
+            "không gì sánh",
+            "không loài nào"
+          ],
+          "goi_y": "Đọc xong câu ấy, em thấy người viết đánh giá sen thế nào so với các loài khác?"
+        }
+      ],
+      "evidence": [
+        "Trong đầm gì đẹp bằng sen"
+      ],
+      "explanation": "Đây là câu hỏi tu từ: hỏi để khẳng định trong đầm không gì đẹp bằng sen."
     }
   ]
 }

@@ -127,6 +127,89 @@
       "evidence": [
         "mình đã học được gì"
       ]
+    },
+    {
+      "id": "ef03e735-52d5-5ea0-a5b3-be527298b3fb",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của văn bản.",
+      "rubric": [
+        {
+          "y": "Nghị luận",
+          "tu_khoa": [
+            "nghị luận"
+          ],
+          "goi_y": "Người viết chủ yếu kể, tả, trình bày thông tin hay bàn bạc, thuyết phục?"
+        }
+      ],
+      "evidence": [
+        "Thế nhưng, nếu biết nhìn lại, thất bại có thể là người thầy nghiêm khắc mà tận tâm nhất"
+      ],
+      "explanation": "Văn bản nêu luận điểm và dùng lí lẽ, dẫn chứng: nghị luận."
+    },
+    {
+      "id": "3a745a9f-269b-5cb0-adf9-864eb027749a",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại câu văn nêu luận điểm chính ở đoạn đầu.",
+      "rubric": [
+        {
+          "y": "Ghi đúng câu nêu luận điểm",
+          "tu_khoa": [
+            "người thầy nghiêm khắc",
+            "thất bại có thể là người thầy"
+          ],
+          "goi_y": "Em chú ý câu đứng sau từ “Thế nhưng” và so với nhan đề."
+        }
+      ],
+      "evidence": [
+        "Thế nhưng, nếu biết nhìn lại, thất bại có thể là người thầy nghiêm khắc mà tận tâm nhất"
+      ],
+      "explanation": "Luận điểm: nếu biết nhìn lại, thất bại có thể là người thầy nghiêm khắc mà tận tâm nhất."
+    },
+    {
+      "id": "c3f578de-1a30-590e-a68f-66454cdd1293",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về ý kiến: “Thất bại không đáng sợ. Đáng sợ là thất bại mà không rút ra được điều gì”?",
+      "rubric": [
+        {
+          "y": "Thất bại là chuyện bình thường, còn là cơ hội để học",
+          "tu_khoa": [
+            "bình thường",
+            "ai cũng",
+            "tất yếu",
+            "cơ hội",
+            "bài học",
+            "kinh nghiệm",
+            "khó tránh"
+          ],
+          "goi_y": "Có ai chưa từng thất bại không? Nó đem lại cho ta điều gì?"
+        },
+        {
+          "y": "Không học được gì thì không tiến bộ, thất bại trở nên vô ích",
+          "tu_khoa": [
+            "không tiến bộ",
+            "không trưởng thành",
+            "vô ích",
+            "uổng phí",
+            "vô nghĩa",
+            "mắc lại",
+            "sai tiếp",
+            "giậm chân tại chỗ",
+            "dậm chân tại chỗ"
+          ],
+          "goi_y": "Nếu bỏ qua mà không nhìn lại, lần sau sẽ ra sao?"
+        }
+      ],
+      "evidence": [
+        "Thất bại không đáng sợ",
+        "Đáng sợ là thất bại mà không rút ra được điều gì"
+      ],
+      "explanation": "Ai cũng có lúc thất bại; điều cần tránh là không học được gì nên không tiến bộ."
     }
   ]
 }

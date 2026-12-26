@@ -143,6 +143,96 @@
       "evidence": [
         "thành quả lao động bền bỉ của cha ông"
       ]
+    },
+    {
+      "id": "bd0a006b-f4eb-59ed-90f7-9740fed50179",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại tên ba nơi nổi tiếng có ruộng bậc thang đẹp.",
+      "rubric": [
+        {
+          "y": "Ghi đúng ba nơi",
+          "tu_khoa": [
+            "mù cang chải",
+            "hoàng su phì",
+            "y tý"
+          ],
+          "goi_y": "Em tìm các tên riêng ở cuối đoạn thứ nhất.",
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Những nơi nổi tiếng có ruộng bậc thang đẹp là Mù Cang Chải, Hoàng Su Phì, Y Tý"
+      ],
+      "explanation": "Mù Cang Chải, Hoàng Su Phì, Y Tý."
+    },
+    {
+      "id": "c28bdacc-fff8-596b-8b4d-bbb3ccc7a3c7",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Nước tưới cho ruộng bậc thang được lấy từ đâu? Có nơi, người dân dùng gì để dẫn nước về ruộng?",
+      "rubric": [
+        {
+          "y": "Từ khe suối trên cao",
+          "tu_khoa": [
+            "khe suối",
+            "con suối",
+            "suối trên cao"
+          ],
+          "goi_y": "Em tìm câu mở đầu đoạn thứ ba."
+        },
+        {
+          "y": "Ống tre, ống nứa nối dài",
+          "tu_khoa": [
+            "ống tre",
+            "ống nứa",
+            "tre nứa"
+          ],
+          "goi_y": "Vật dụng ấy làm từ loại cây quen thuộc ở vùng núi."
+        }
+      ],
+      "evidence": [
+        "Nước tưới được dẫn từ khe suối trên cao",
+        "Có nơi, người ta dùng những ống tre, ống nứa nối dài để dẫn nước về ruộng"
+      ],
+      "explanation": "Nước lấy từ khe suối trên cao, dẫn bằng ống tre, ống nứa nối dài."
+    },
+    {
+      "id": "4414b898-1b1c-57ea-8f67-355a8d625937",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ trong cụm từ: “các thửa ruộng vừa được đổ nước, lấp lánh như những tấm gương”.",
+      "rubric": [
+        {
+          "y": "Biện pháp so sánh",
+          "tu_khoa": [
+            "so sánh"
+          ],
+          "goi_y": "Từ “như” nối thửa ruộng với vật nào?"
+        },
+        {
+          "y": "Gợi vẻ đẹp sáng trong, làm câu văn sinh động",
+          "tu_khoa": [
+            "vẻ đẹp",
+            "sáng trong",
+            "long lanh",
+            "lung linh",
+            "sinh động",
+            "gợi hình",
+            "phản chiếu",
+            "thơ mộng",
+            "dễ hình dung"
+          ],
+          "goi_y": "Mặt ruộng đầy nước dưới nắng trông ra sao trong tưởng tượng của em?"
+        }
+      ],
+      "evidence": [
+        "Khoảng tháng Năm, tháng Sáu là mùa nước đổ, các thửa ruộng vừa được đổ nước, lấp lánh như những tấm gương"
+      ],
+      "explanation": "So sánh thửa ruộng với tấm gương gợi vẻ đẹp sáng trong của mùa nước đổ và làm câu văn sinh động."
     }
   ]
 }

@@ -47,6 +47,12 @@ pub struct ExamTemplate {
     pub phan_viet: Option<String>,
     /// URL đề thật đã đối chiếu.
     pub nguon: Option<String>,
+    /// Kỳ thi của khung (`vao_10`, `cuoi_ky`...). Đề theo khung phải khai cùng kỳ thi.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ky_thi: Option<String>,
+    /// Khối lớp của khung: văn bản của đề phải đúng lớp này.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub khoi: Option<i16>,
     /// Điều đặt tạm, chờ giáo viên chốt (thời gian, phân mức...). Chỉ để người soạn đọc.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub gia_dinh: Vec<String>,
@@ -58,6 +64,9 @@ pub struct TemplateText {
     /// Thể loại nên chọn cho văn bản này (gợi ý cho người soạn, không bắt buộc).
     #[serde(default)]
     pub goi_y_the_loai: Vec<String>,
+    /// Khoảng độ dài (số chữ) của văn bản, lấy theo đề thật cùng loại.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub so_chu: Option<[usize; 2]>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -72,6 +81,10 @@ pub struct TemplatePart {
     /// tệp ghi đủ điểm.
     #[serde(default, skip_serializing_if = "is_false")]
     pub diem_tam: bool,
+    /// Dạng câu được phép ở vị trí này (mã trong `content/taxonomy/question-types.json`). Có thì
+    /// tệp đề phải qua bộ kiểm phong cách ([`crate::exam_style`]).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub dang: Vec<String>,
 }
 
 fn is_false(b: &bool) -> bool {
@@ -137,6 +150,9 @@ impl ExamTemplate {
         if self.thoi_gian_phut <= 0 {
             bail!("mẫu {code}: thời gian phải lớn hơn 0 phút");
         }
+        if let Some(k) = self.ky_thi.as_deref().filter(|k| !crate::exam_bank::KY_THI.contains(k)) {
+            bail!("mẫu {code}: kỳ thi '{k}' không hợp lệ");
+        }
         if self.van_ban.is_empty() {
             bail!("mẫu {code}: cần ít nhất một văn bản");
         }
@@ -146,6 +162,9 @@ impl ExamTemplate {
             }
             if let Some(g) = v.goi_y_the_loai.iter().find(|g| !THE_LOAI.contains(&g.as_str())) {
                 bail!("mẫu {code} văn bản {}: thể loại '{g}' không hợp lệ", v.so);
+            }
+            if let Some([min, max]) = v.so_chu.filter(|[min, max]| *min == 0 || min > max) {
+                bail!("mẫu {code} văn bản {}: khoảng số chữ {min}–{max} không hợp lệ", v.so);
             }
         }
         if self.cau.is_empty() {
@@ -270,7 +289,7 @@ pub enum Problem {
     ThieuDiem(i16),
 }
 
-fn ten_muc(m: &str) -> &str {
+pub fn ten_muc(m: &str) -> &str {
     match m {
         "nhan_biet" => "nhận biết",
         "thong_hieu" => "thông hiểu",
@@ -368,34 +387,42 @@ pub fn file_problems(t: &ExamTemplate, slots: &[i16], questions: &[PlacedQuestio
 
 // ---------- Tệp đề ----------
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ExamFile {
     pub slug: String,
     /// Mã mẫu đề.
     pub mau: String,
     pub ten: String,
-    #[serde(default)]
+    /// Kỳ thi; không ghi thì `vao_10`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ky_thi: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ghi_chu: Option<String>,
     pub van_ban: Vec<ExamFileText>,
     pub cau: Vec<ExamFileQuestion>,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ExamFileText {
     pub so: i16,
     pub passage: SeedPassage,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ExamFileQuestion {
     /// Số câu trong mẫu.
     pub so: i16,
     /// Mã câu do `draft-content` cấp; nạp theo mã để không ghi đè bản người duyệt đã sửa.
     pub id: Option<Uuid>,
     /// `ai` (mặc định) hoặc `seed`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub origin: Option<String>,
     /// Có bản ghi duyệt thì câu được nạp ở trạng thái đã duyệt.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub review: Option<Review>,
+    /// Mã dạng câu hỏi (`content/taxonomy/question-types.json`), để luyện theo dạng.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dang: Option<String>,
     #[serde(flatten)]
     pub question: SeedQuestion,
 }
@@ -423,6 +450,10 @@ pub struct ExamCheck {
 }
 
 impl ExamFile {
+    pub fn ky_thi(&self) -> &str {
+        self.ky_thi.as_deref().unwrap_or("vao_10")
+    }
+
     fn placed(&self) -> Vec<PlacedQuestion> {
         self.cau
             .iter()
@@ -446,6 +477,9 @@ impl ExamFile {
         }
         if self.mau != t.code {
             bail!("đề {slug}: mẫu '{}' khác mẫu đang kiểm '{}'", self.mau, t.code);
+        }
+        if !crate::exam_bank::KY_THI.contains(&self.ky_thi()) {
+            bail!("đề {slug}: kỳ thi '{}' không hợp lệ", self.ky_thi());
         }
         let mut ids = BTreeSet::new();
         for q in &self.cau {
@@ -572,6 +606,9 @@ pub fn template_from_row(row: TemplateRow) -> Result<(Uuid, ExamTemplate)> {
         van_ban: serde_json::from_value(texts).with_context(|| format!("mẫu {code}: văn bản hỏng"))?,
         cau: serde_json::from_value(parts).with_context(|| format!("mẫu {code}: câu hỏng"))?,
         code, tinh, nam_thi, nam_hoc, ten, thoi_gian_phut, tong, phan_viet, nguon,
+        // Chỉ dùng khi kiểm tệp, không lưu trong kho.
+        ky_thi: None,
+        khoi: None,
         gia_dinh: Vec::new(),
     };
     Ok((id, t))
@@ -589,14 +626,20 @@ pub async fn upsert_exam(pool: &PgPool, file: &ExamFile, approve_demo: bool) -> 
     let (template_id, t) = template_from_row(row.ok_or_else(|| anyhow!("đề {}: chưa nạp mẫu '{}'", file.slug, file.mau))?)?;
     let checked = file.check(&t)?;
 
+    // Có câu AI soạn thì thẻ đề ghi rõ "Đề do AI tạo" (giáo viên duyệt rồi mới mở).
+    let source = if file.cau.iter().any(|q| q.origin() == "ai") { "ai_tao" } else { "tham_khao" };
     let mut tx = pool.begin().await?;
     let exam_id: Uuid = sqlx::query_scalar(
-        "INSERT INTO exams (slug, template_id, title) VALUES ($1,$2,$3)
-         ON CONFLICT (slug) DO UPDATE SET template_id=EXCLUDED.template_id, title=EXCLUDED.title RETURNING id",
+        "INSERT INTO exams (slug, template_id, title, exam_kind, exam_source, grade) VALUES ($1,$2,$3,$4,$5,$6)
+         ON CONFLICT (slug) DO UPDATE SET template_id=EXCLUDED.template_id, title=EXCLUDED.title, exam_kind=EXCLUDED.exam_kind,
+           exam_source=EXCLUDED.exam_source, grade=EXCLUDED.grade RETURNING id",
     )
     .bind(&file.slug)
     .bind(template_id)
     .bind(&file.ten)
+    .bind(file.ky_thi())
+    .bind(source)
+    .bind(file.van_ban.first().map(|v| v.passage.grade))
     .fetch_one(&mut *tx)
     .await
     .with_context(|| format!("ghi đề {}", file.slug))?;
@@ -653,13 +696,13 @@ pub async fn upsert_exam(pool: &PgPool, file: &ExamFile, approve_demo: bool) -> 
         };
         sqlx::query(
             "INSERT INTO questions (id, passage_id, position, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation,
-                                    status, origin, reviewed_by, reviewed_at, exam_id, exam_part)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$3)
+                                    status, origin, reviewed_by, reviewed_at, exam_id, exam_part, question_type)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$3,$17)
              ON CONFLICT (id) DO UPDATE SET passage_id=EXCLUDED.passage_id, position=EXCLUDED.position, kind=EXCLUDED.kind,
                skill=EXCLUDED.skill, prompt=EXCLUDED.prompt, choices=EXCLUDED.choices, answer_index=EXCLUDED.answer_index,
                rubric=EXCLUDED.rubric, evidence=EXCLUDED.evidence, explanation=EXCLUDED.explanation, status=EXCLUDED.status,
                origin=EXCLUDED.origin, reviewed_by=EXCLUDED.reviewed_by, reviewed_at=EXCLUDED.reviewed_at,
-               exam_id=EXCLUDED.exam_id, exam_part=EXCLUDED.exam_part
+               exam_id=EXCLUDED.exam_id, exam_part=EXCLUDED.exam_part, question_type=EXCLUDED.question_type
              WHERE questions.reviewed_at IS NULL OR (EXCLUDED.reviewed_at IS NOT NULL AND EXCLUDED.reviewed_at > questions.reviewed_at)",
         )
         .bind(q.id)
@@ -678,6 +721,7 @@ pub async fn upsert_exam(pool: &PgPool, file: &ExamFile, approve_demo: bool) -> 
         .bind(by)
         .bind(at)
         .bind(exam_id)
+        .bind(&q.dang)
         .execute(&mut *tx)
         .await
         .with_context(|| format!("ghi câu {} của đề {}", q.so, file.slug))?;
@@ -705,14 +749,16 @@ mod tests {
             ten: "Tỉnh Thử · tuyển sinh 10 năm 2026".into(),
             thoi_gian_phut: 40,
             tong,
-            van_ban: (1..=van_ban).map(|so| TemplateText { so, goi_y_the_loai: vec![] }).collect(),
+            van_ban: (1..=van_ban).map(|so| TemplateText { so, goi_y_the_loai: vec![], so_chu: None }).collect(),
             cau: cau
                 .iter()
                 .enumerate()
-                .map(|(i, (v, m, d))| TemplatePart { so: i as i16 + 1, van_ban: *v, muc: m.to_string(), loai: "short".into(), diem: *d, diem_tam: false })
+                .map(|(i, (v, m, d))| TemplatePart { so: i as i16 + 1, van_ban: *v, muc: m.to_string(), loai: "short".into(), diem: *d, diem_tam: false, dang: vec![] })
                 .collect(),
             phan_viet: None,
             nguon: None,
+            ky_thi: None,
+            khoi: None,
             gia_dinh: vec![],
         }
     }

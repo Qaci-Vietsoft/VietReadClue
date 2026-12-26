@@ -156,6 +156,102 @@
       "evidence": [
         "chẳng có việc gì nhẹ nhõm bằng nhìn thấy người khác về được đến nhà"
       ]
+    },
+    {
+      "id": "5f4df636-7df0-5849-9ee4-ed04d3abd401",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Truyện được kể theo ngôi thứ mấy?",
+      "rubric": [
+        {
+          "y": "Ngôi thứ ba",
+          "tu_khoa": [
+            "ngôi thứ ba",
+            "ngôi thứ 3",
+            "ngôi ba",
+            "ngôi 3"
+          ],
+          "goi_y": "Người kể có xưng “tôi” không, hay gọi nhân vật là “ông Tư”?"
+        }
+      ],
+      "evidence": [
+        "Đã hai mươi năm, ông Tư là người giữ đèn ở đây"
+      ],
+      "explanation": "Người kể giấu mình, gọi nhân vật là ông Tư: ngôi thứ ba."
+    },
+    {
+      "id": "a0abcc7c-5abc-5217-b9c4-9eada5547211",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai chi tiết miêu tả sự dữ dội của đêm bão.",
+      "rubric": [
+        {
+          "y": "Ghi đúng hai chi tiết",
+          "tu_khoa": [
+            "gió rít",
+            "sóng đập",
+            "gió quật"
+          ],
+          "goi_y": "Em tìm những câu tả gió và tả biển trong đêm ấy.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Gió rít qua khe cửa, sóng đập vào chân đảo ầm ầm",
+        "Gió quật vào người, bậc thang ướt trơn"
+      ],
+      "explanation": "Gió rít qua khe cửa, sóng đập vào chân đảo ầm ầm, gió quật vào người."
+    },
+    {
+      "id": "64fd735e-f127-54ad-8a0d-20f41ded8986",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ trong câu: “Anh kể đêm qua, thấy đèn sáng lại, cả thuyền reo lên như thấy nhà.”",
+      "rubric": [
+        {
+          "y": "Biện pháp so sánh",
+          "tu_khoa": [
+            "so sánh"
+          ],
+          "goi_y": "Từ “như” trong câu nối hai sự việc nào?"
+        },
+        {
+          "y": "Diễn tả niềm vui, sự yên lòng của người đi biển",
+          "tu_khoa": [
+            "vui mừng",
+            "mừng rỡ",
+            "vui sướng",
+            "hạnh phúc",
+            "yên tâm",
+            "an tâm",
+            "yên lòng",
+            "nhẹ lòng"
+          ],
+          "goi_y": "Giữa đêm bão mà thấy ánh đèn, những người trên thuyền có cảm xúc gì?"
+        },
+        {
+          "y": "Làm nổi bật ý nghĩa của ngọn đèn, công việc của ông Tư",
+          "tu_khoa": [
+            "hi vọng",
+            "hy vọng",
+            "bình yên",
+            "cứu",
+            "chỗ dựa",
+            "che chở",
+            "quan trọng",
+            "ý nghĩa",
+            "công việc của ông"
+          ],
+          "goi_y": "Ngọn đèn quý giá với họ như thế nào?"
+        }
+      ],
+      "evidence": [
+        "Anh kể đêm qua, thấy đèn sáng lại, cả thuyền reo lên như thấy nhà"
+      ],
+      "explanation": "So sánh thấy đèn như thấy nhà diễn tả niềm vui, sự yên lòng và làm nổi bật ý nghĩa việc ông Tư làm."
     }
   ]
 }

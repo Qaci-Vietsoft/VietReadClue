@@ -119,6 +119,91 @@
       "evidence": [
         "khi ngày ngắn lại và trời lạnh dần"
       ]
+    },
+    {
+      "id": "479f4494-d9c0-533f-80e2-20623f9ccf7d",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Văn bản giải thích hiện tượng tự nhiên nào?",
+      "rubric": [
+        {
+          "y": "Lá cây đổi màu vào mùa thu",
+          "tu_khoa": [
+            "đổi màu",
+            "chuyển màu",
+            "thay đổi màu"
+          ],
+          "goi_y": "Em đọc nhan đề và xem các đoạn cùng nói về điều gì ở lá cây."
+        }
+      ],
+      "evidence": [
+        "Ở các vùng có mùa thu rõ rệt, khi ngày ngắn lại và trời lạnh dần, cây chuẩn bị cho mùa đông"
+      ],
+      "explanation": "Văn bản giải thích vì sao lá cây đổi màu vào mùa thu."
+    },
+    {
+      "id": "5635ae50-7e9a-59e6-93d4-2c58c8bac469",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại tên ba chất tạo màu cho lá cây được nhắc tới trong văn bản.",
+      "rubric": [
+        {
+          "y": "Ghi đúng ba chất",
+          "tu_khoa": [
+            "diệp lục",
+            "carotenoid",
+            "anthocyanin"
+          ],
+          "goi_y": "Mỗi màu xanh, vàng cam, đỏ tím do một chất tạo nên: em tìm tên từng chất.",
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Màu xanh ấy đến từ chất diệp lục",
+        "Đó là các sắc tố nhóm carotenoid",
+        "Một số loài cây còn tạo ra sắc tố đỏ và tím gọi là anthocyanin"
+      ],
+      "explanation": "Diệp lục (xanh), carotenoid (vàng, cam), anthocyanin (đỏ, tím)."
+    },
+    {
+      "id": "07df8593-722d-56ff-9dd0-8c01acac11b3",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Khi nói về carotenoid, người viết thêm: “cũng là chất tạo màu cam cho củ cà rốt”. Cách viết ấy giúp gì cho người đọc?",
+      "rubric": [
+        {
+          "y": "Đưa ví dụ gần gũi, dễ hình dung",
+          "tu_khoa": [
+            "gần gũi",
+            "quen thuộc",
+            "dễ hiểu",
+            "dễ hình dung",
+            "cụ thể",
+            "đời thường",
+            "sinh động"
+          ],
+          "goi_y": "Củ cà rốt là thứ em có hay gặp không?"
+        },
+        {
+          "y": "Làm rõ một thuật ngữ khoa học khó",
+          "tu_khoa": [
+            "thuật ngữ",
+            "khoa học",
+            "khó hiểu",
+            "từ khó",
+            "tên lạ",
+            "khái niệm"
+          ],
+          "goi_y": "Nếu chỉ đọc chữ “carotenoid”, em có biết ngay đó là gì không?"
+        }
+      ],
+      "evidence": [
+        "Đó là các sắc tố nhóm carotenoid, cũng là chất tạo màu cam cho củ cà rốt"
+      ],
+      "explanation": "Ví dụ củ cà rốt quen thuộc giúp người đọc hiểu một thuật ngữ khoa học khó."
     }
   ]
 }

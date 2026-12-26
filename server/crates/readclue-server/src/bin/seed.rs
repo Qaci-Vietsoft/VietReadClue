@@ -26,6 +26,7 @@ use readclue_server::content::{check, upsert, SeedPassage};
 use readclue_server::coverage::Coverage;
 use readclue_server::exam::{self, ExamFile, ExamTemplate};
 use readclue_server::exam_bank::{self, BankFile, Taxonomy};
+use readclue_server::exam_style;
 use readclue_server::export::{approved_in_db, export_approved};
 use readclue_server::text::features;
 use sqlx::postgres::PgPoolOptions;
@@ -113,6 +114,8 @@ async fn main() -> anyhow::Result<()> {
         passages.push((f.clone(), p));
     }
 
+    let taxonomy = find_taxonomy(taxonomy_path)?;
+    check_style(&templates, &exams, taxonomy.as_ref())?;
     let practice_slugs: Vec<&str> = passages.iter().map(|(_, p)| p.slug.as_str()).collect();
     for (e, (t, c)) in exams.iter().zip(exam::check_set(&templates, &exams, &practice_slugs)?) {
         let status = if c.open_problems.is_empty() {
@@ -122,7 +125,6 @@ async fn main() -> anyhow::Result<()> {
         };
         println!("đề {:<24} {} · {} văn bản · {}/{} câu đã duyệt · {status}", e.slug, t.ten, e.van_ban.len(), c.approved, t.cau.len());
     }
-    let taxonomy = find_taxonomy(taxonomy_path)?;
     if !bank.is_empty() {
         let tax = taxonomy.as_ref().context("tệp đề thật cần bảng dạng câu hỏi: không tìm thấy content/taxonomy/question-types.json (dùng --taxonomy)")?;
         check_bank(&mut bank, tax, approve)?;
@@ -167,6 +169,29 @@ async fn main() -> anyhow::Result<()> {
         exams.len(),
         if approve { " (câu hỏi mẫu đánh dấu đã duyệt để chạy thử; câu AI soạn và câu đề nguồn ai vẫn là nháp trừ khi tệp có bản ghi duyệt)" } else { "" }
     );
+    Ok(())
+}
+
+/// Kiểm phong cách ra đề: dạng câu trong mẫu có thật, và mỗi đề theo đúng khung, không quá dễ.
+/// In hết lỗi của mọi đề rồi mới dừng.
+fn check_style(templates: &[ExamTemplate], exams: &[ExamFile], tax: Option<&Taxonomy>) -> anyhow::Result<()> {
+    let mut errors = Vec::new();
+    for t in templates {
+        for d in t.cau.iter().flat_map(|c| &c.dang) {
+            if !tax.context("mẫu đề có dạng câu nhưng không tìm thấy bảng dạng câu hỏi (dùng --taxonomy)")?.contains(d) {
+                errors.push(format!("mẫu {}: dạng '{d}' không có trong bảng dạng câu hỏi", t.code));
+            }
+        }
+    }
+    for e in exams {
+        if let Some(t) = templates.iter().find(|t| t.code == e.mau) {
+            errors.extend(exam_style::problems(t, e).into_iter().map(|p| format!("đề {}: {p}", e.slug)));
+        }
+    }
+    if !errors.is_empty() {
+        eprintln!("\nLỗi phong cách đề:\n{}", errors.join("\n"));
+        bail!("{} lỗi phong cách đề", errors.len());
+    }
     Ok(())
 }
 
