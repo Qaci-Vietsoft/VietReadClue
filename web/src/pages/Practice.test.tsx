@@ -354,6 +354,13 @@ describe("vòng sửa: câu chưa đúng được sửa một lần, có gợi �
     expect(button("Làm lại bài này")).toBeUndefined();
   });
 
+  it("nop_xong_mo_san_cau_dau_tien_can_sua_va_khong_to_do", async () => {
+    await submitBai();
+    expect(card(0).classList.contains("active")).toBe(true);
+    expect(card(0).querySelector(".chip.bad, .feedback.bad")).toBeNull();
+    expect(host.querySelector(".qdot.bad")).toBeNull();
+  });
+
   it("trac_nghiem_chi_co_bac_1_va_3_mo_theo_thu_tu", async () => {
     await submitBai();
     const steps = Array.from(card(0).querySelectorAll<HTMLButtonElement>(".hint-steps button"));

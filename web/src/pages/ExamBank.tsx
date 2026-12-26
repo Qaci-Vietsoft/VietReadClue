@@ -2,11 +2,12 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { BankExam, ExamBankFilters, ExamBankQuery, Genre } from "../api";
 import { ErrorBox, Loading, useAsync } from "../components/common";
-import { AnswerChip, OriginalLink } from "../components/ExamSource";
-import { Icon, Layers, Search } from "../components/icons";
+import { OriginalLink } from "../components/ExamSource";
+import { Icon, Layers, Search, SlidersHorizontal } from "../components/icons";
 import { examSource, firstResult, formatClock, formatPoints, loadStore, remainingSeconds } from "../exam";
-import { bankSource, examKindName, FILTER_KEYS, kyThiName, lastBankExam, queryFromSearch, sourceLine } from "../examBank";
+import { answerLabel, bankSource, examKindName, FILTER_KEYS, kyThiName, lastBankExam, queryFromSearch, sourceLine } from "../examBank";
 import { genreName } from "../labels";
+import { lowKeyExams } from "../progress";
 import { useProgress } from "../store";
 
 const SEARCH_DELAY = 300;
@@ -20,6 +21,7 @@ const SEARCH_DELAY = 300;
 export function ExamBank() {
   const [search, setSearch] = useSearchParams();
   const query = queryFromSearch(search);
+  const young = lowKeyExams(useProgress().progress);
   const key = FILTER_KEYS.map((k) => query[k] ?? "").join("|");
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const bank = useAsync(() => bankSource.list(query), [key]);
@@ -58,6 +60,10 @@ export function ExamBank() {
   // Đề làm được lên trên, đề chỉ có thẻ thông tin xuống dưới; trong mỗi nhóm giữ thứ tự máy chủ trả.
   const ready = de.filter(isDoable);
   const waiting = de.filter((e) => !isDoable(e));
+  // Lý do trùng nhau ở nhiều đề thì ghi một lần đầu nhóm, thẻ chỉ ghi khi khác.
+  const counts = new Map<string, number>();
+  for (const e of waiting) counts.set(reasonOf(e), (counts.get(reasonOf(e)) ?? 0) + 1);
+  const common = [...counts].sort((x, y) => y[1] - x[1]).find(([, n]) => n >= 3)?.[0] ?? null;
   return (
     <div className="stack">
       <div className="row bank-head">
@@ -71,6 +77,12 @@ export function ExamBank() {
         <Link className="btn" to="/luyen-dang"><Icon as={Layers} /> Luyện theo dạng</Link>
       </div>
 
+      {young && (
+        <div className="notice row">
+          <span>Đây là đề dành cho lớp 9. Em xem cho biết cũng được, còn hằng ngày cứ đọc bài vừa sức mình nhé.</span>
+          <Link className="btn sm" to="/thu-vien">Về Thư viện</Link>
+        </div>
+      )}
       <InProgressNotice />
 
       <form className="card bank-filters" role="search" aria-label="Lọc kho đề" onSubmit={submitSearch}>
@@ -113,16 +125,17 @@ export function ExamBank() {
         </section>
       )}
       {waiting.length > 0 && (
-        <section className="stack bank-group" aria-labelledby="kho-cho-duyet">
-          <h2 id="kho-cho-duyet" className="bank-group-title">
-            Chưa làm được <span className="chip">{waiting.length}</span>
-          </h2>
-          <p className="muted small" style={{ margin: 0 }}>
-            Đề đang chờ giáo viên duyệt hướng dẫn chấm hoặc chưa xác nhận quyền dùng văn bản. Em vẫn xem được đề gốc.
-          </p>
-          <div className="grid bank-grid">
-            {waiting.map((e) => <BankCard key={e.ma} exam={e} />)}
-          </div>
+        <section className="bank-group" aria-labelledby="kho-cho-duyet">
+          {/* Em chưa làm được các đề này nên gập lại; đang lọc hoặc chưa có đề nào làm được thì mở sẵn. */}
+          <details className="card bank-waiting" open={filtering || ready.length === 0}>
+            <summary>
+              <h2 id="kho-cho-duyet" className="bank-group-title">Chưa làm được, xem đề gốc <span className="chip">{waiting.length}</span></h2>
+            </summary>
+            {common && <p className="muted small bank-common">{common} Em vẫn xem được đề gốc.</p>}
+            <div className="bank-rows">
+              {waiting.map((e) => <BankCard key={e.ma} exam={e} hideReason={reasonOf(e) === common} />)}
+            </div>
+          </details>
         </section>
       )}
 
@@ -153,8 +166,15 @@ function optionsOf(f: ExamBankFilters | null, k: Exclude<keyof ExamBankQuery, "q
 }
 
 function Filters({ filters, query, onChange }: { filters: ExamBankFilters | null; query: ExamBankQuery; onChange: (k: keyof ExamBankQuery, v: string) => void }) {
+  // Điện thoại: sáu ô chọn gập lại để thấy đề ngay; máy tính luôn hiện (CSS ẩn nút này).
+  const used = SELECTS.filter(({ k }) => query[k]).length;
+  const [open, setOpen] = useState(used > 0);
   return (
-    <div className="bank-selects">
+    <>
+    <button type="button" className="btn bank-toggle" aria-expanded={open} aria-controls="kho-bo-loc" onClick={() => setOpen(!open)}>
+      <Icon as={SlidersHorizontal} />{open ? "Ẩn bộ lọc" : "Bộ lọc"}{used > 0 && ` (${used})`}
+    </button>
+    <div id="kho-bo-loc" className={`bank-selects${open ? " open" : ""}`}>
       {SELECTS.map(({ k, label }) => {
         const opts = optionsOf(filters, k);
         const cur = query[k] ?? "";
@@ -171,37 +191,41 @@ function Filters({ filters, query, onChange }: { filters: ExamBankFilters | null
         );
       })}
     </div>
+    </>
   );
 }
 
 /** Thẻ một đề thật: nguồn, tác phẩm, tác giả, nhãn đáp án, link đề gốc; làm được thì có nút làm. */
+const reasonOf = (e: BankExam) => e.ly_do ?? "Đề này chưa làm được trên ReadClue.";
 const isDoable = (e: BankExam) => e.co_the_lam && !!e.exam_id;
 
-export function BankCard({ exam: e }: { exam: BankExam }) {
+export function BankCard({ exam: e, hideReason = false }: { exam: BankExam; hideReason?: boolean }) {
   const { progress } = useProgress();
   const doable = isDoable(e);
   const last = lastBankExam(progress, e.ma);
   const authors = [...new Set(e.van_ban.map((v) => v.tac_gia).filter(Boolean))];
   return (
-    <article className={`card bank-card${doable ? "" : " info-only"}`} aria-label={`${sourceLine(e)}`}>
-      <p className="bank-source">{sourceLine(e)}</p>
-      <div>
-        <h3>{e.van_ban.map((v) => v.ten).join(" / ") || "Chưa rõ tác phẩm"}</h3>
-        {authors.length > 0 && <p className="muted small" style={{ margin: "0.15rem 0 0" }}>{authors.join(", ")}</p>}
-      </div>
+    <article className={`${doable ? "card " : ""}bank-card${doable ? "" : " info-only"}`} aria-label={`${sourceLine(e)}`}>
       <div className="row bank-chips">
-        {[...new Set(e.van_ban.map((v) => v.the_loai))].map((g) => <span key={g} className="chip">{genreName[g] ?? g}</span>)}
-        <span className="chip">{e.so_cau} câu · {e.tong_diem > 0 ? `${formatPoints(e.tong_diem)} điểm` : "chưa rõ điểm"}</span>
-        {/* Barem AI chỉ mang nhãn "GV đã duyệt" khi đề đã mở; trước đó đề chưa có hướng dẫn chấm. */}
-        {e.dap_an_loai === "ai_soan_da_duyet" && !doable
-          ? <span className="chip">Chưa có hướng dẫn chấm</span>
-          : <AnswerChip loai={e.dap_an_loai} nguon={e.dap_an_nguon} />}
+        {[...new Set(e.van_ban.map((v) => v.the_loai))].map((g) => <span key={g} className="chip genre" data-genre={g}>{genreName[g] ?? g}</span>)}
+        <span className="muted small">{e.so_cau} câu · {e.tong_diem > 0 ? `${formatPoints(e.tong_diem)} điểm` : "chưa rõ điểm"}</span>
         {last && <span className="chip good">Đã làm {formatPoints(last.diem)}/{formatPoints(last.tong)}</span>}
       </div>
-      {!doable && <p className="bank-reason small">{e.ly_do ?? "Đề này chưa làm được trên ReadClue."}</p>}
+      <div className="bank-main">
+        <h3>{e.van_ban.map((v) => v.ten).join(" / ") || "Chưa rõ tác phẩm"}</h3>
+        {authors.length > 0 && <p className="bank-author">{authors.join(", ")}</p>}
+        <p className="bank-source">{sourceLine(e)}</p>
+        {/* Barem AI chỉ mang nhãn "GV đã duyệt" khi đề đã mở; trước đó đề chưa có hướng dẫn chấm. */}
+        <p className="bank-answer">
+          {e.dap_an_loai === "ai_soan_da_duyet" && !doable
+            ? "Chưa có hướng dẫn chấm"
+            : <span className="answer-chip">{answerLabel(e.dap_an_loai, e.dap_an_nguon, "ngan")}</span>}
+        </p>
+        {!doable && !hideReason && <p className="bank-reason">{reasonOf(e)}</p>}
+      </div>
       <div className="row bank-actions">
-        {doable && <Link className="btn sm primary" to={`/de-thi/${e.exam_id}`}>{last ? "Làm lại đề" : "Làm đề"}</Link>}
-        <OriginalLink url={e.nguon_url} />
+        {doable && <Link className="btn primary" to={`/de-thi/${e.exam_id}`}>{last ? "Làm lại đề" : "Làm đề"}</Link>}
+        <OriginalLink url={e.nguon_url} className="btn sm ghost" />
       </div>
     </article>
   );

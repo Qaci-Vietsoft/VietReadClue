@@ -1,84 +1,161 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { GenreChip, ScoreChip } from "../components/common";
-import { SkillGenreTable } from "../components/SkillGenreTable";
+import type { Skill } from "../api";
+import { GenreTile } from "../components/common";
 import {
-  clearAll, defaultProfile, empty, GRADES, mastery, MIN_OBS, MINUTES, streak, weakestGenre,
+  clearAll, defaultProfile, dueReviews, empty, GRADES, lowKeyExams, mastery, MIN_OBS, MINUTES, PASS, streak, weakestGenre,
   type DailyMinutes, type Goal, type Grade, type Profile,
 } from "../progress";
-import { GENRES, GOAL_NAME, genreName } from "../labels";
+import { GENRES, GOAL_NAME, genreName, pct, skillName, SKILLS } from "../labels";
+import { genreInText } from "../mission";
 import { useProgress } from "../store";
 import { clearAll as clearExams, formatPoints } from "../exam";
 import { typeName, weakTypes } from "../examBank";
 import { Icon, Layers } from "../components/icons";
 
+/** Điểm trung bình thành chữ em hiểu ngay; màu đi kèm chữ, không dùng đỏ cho phần còn yếu. */
+function rating(avg: number) {
+  if (avg >= 0.8) return { tone: "good", text: "Tốt" };
+  if (avg >= PASS) return { tone: "mid", text: "Khá" };
+  return { tone: "low", text: "Cần luyện thêm" };
+}
+
+const SKILL_HINT: Record<Skill, string> = {
+  nhan_biet: "Tìm thông tin có sẵn trong bài",
+  thong_hieu: "Hiểu ý nghĩa, giải thích vì sao",
+  van_dung: "Nêu ý kiến, liên hệ với bản thân",
+};
+
+/** Gộp các ô kỹ năng × thể loại theo một chiều, tính theo số câu. */
+export function summarize(cells: Record<string, { avg: number; n: number }>, match: (skill: string, genre: string) => boolean) {
+  let sum = 0;
+  let n = 0;
+  for (const [k, c] of Object.entries(cells)) {
+    const [skill, genre] = k.split("|");
+    if (!match(skill, genre)) continue;
+    sum += c.avg * c.n;
+    n += c.n;
+  }
+  return n ? { avg: sum / n, n } : null;
+}
+
 export function ProgressPage() {
   const { progress, update } = useProgress();
   const cells = mastery(progress);
   const weak = progress.attempts.length ? weakestGenre(progress, GENRES) : null;
+  const due = dueReviews(progress).length;
+  const run = streak(progress);
 
   return (
-    <div className="stack">
+    <div className="stack progress-page">
       <h1>Tiến độ của em</h1>
-      <div className="grid grid-4">
-        <div className="card stat"><span className="muted small">Mức đọc</span><b>{progress.level ?? "Chưa xếp"}</b></div>
-        <div className="card stat"><span className="muted small">Chuỗi ngày học</span><b>{streak(progress)} ngày</b></div>
-        <div className="card stat"><span className="muted small">Bài đã làm</span><b>{progress.attempts.length}</b></div>
-        <div className="card stat"><span className="muted small">Câu đang ôn</span><b>{progress.review.length}</b></div>
-      </div>
+      <dl className="card stats">
+        <div className="stat"><dt>Bài đã làm</dt><dd>{progress.attempts.length}</dd></div>
+        <div className="stat"><dt>Số ngày học liền</dt><dd>{run}</dd></div>
+        <div className="stat"><dt>Mức đọc</dt><dd>{progress.level !== null ? <>{progress.level}<small> trên 10</small></> : <Link className="stat-link" to="/xep-muc">Xếp mức</Link>}</dd></div>
+        <div className="stat"><dt>Câu cần ôn hôm nay</dt><dd>{due}{due > 0 && <Link className="stat-link" to="/on-tap">Ôn ngay</Link>}</dd></div>
+      </dl>
 
-      <ProfileCard />
-
-      <div className="card">
-        <h2>Kỹ năng × thể loại</h2>
-        <p className="muted small">Điểm trung bình từng ô. Ô trống là em chưa làm câu nào thuộc ô đó.</p>
-        <SkillGenreTable cells={cells} />
-        {weak && <p style={{ marginTop: "0.75rem", marginBottom: 0 }}>Nên luyện thêm: <b>{genreName[weak]}</b>. <Link to="/thu-vien">Chọn bài</Link></p>}
-      </div>
-
-      <WeakTypesCard />
-
-      <div className="card">
-        <h2>Bài gần đây</h2>
-        {progress.attempts.length === 0 ? (
-          <p className="muted" style={{ margin: 0 }}>Chưa có bài nào.</p>
-        ) : (
-          <div className="table-wrap">
-            <table>
-              <thead><tr><th>Ngày</th><th>Bài</th><th>Thể loại</th><th>Mức</th><th>Điểm</th></tr></thead>
-              <tbody>
-                {[...progress.attempts].reverse().slice(0, 20).map((a, i) => (
-                  <tr key={i}>
-                    <td>{new Date(a.at).toLocaleDateString("vi-VN")}</td>
-                    <td><Link to={`/luyen/${a.passageId}`}>{a.title}</Link></td>
-                    <td><GenreChip genre={a.genre} /></td>
-                    <td>{a.level}</td>
-                    <td><ScoreChip score={a.score} /></td>
-                  </tr>
+      {progress.attempts.length === 0 ? (
+        <div className="card stack progress-empty">
+          <h2>Em chưa làm bài nào</h2>
+          <p>Làm xong bài đầu tiên, em sẽ thấy mình đọc tốt thể loại nào và nên luyện thêm gì.</p>
+          <Link className="btn primary" to="/thu-vien">Chọn bài đầu tiên</Link>
+        </div>
+      ) : (
+        <>
+          {weak && (
+            <div className="notice next-step">
+              <span>Tiếp theo, em nên đọc thêm <b>{genreInText[weak]}</b>.</span>
+              <Link className="btn primary" to={`/thu-vien?the-loai=${weak}`}>Chọn bài</Link>
+            </div>
+          )}
+          <div className="ratings-grid">
+            <section className="card" aria-labelledby="theo-the-loai">
+              <h2 id="theo-the-loai">Em đọc tốt thể loại nào?</h2>
+              <ul className="ratings">
+                {GENRES.map((g) => (
+                  <Rating key={g} lead={<GenreTile genre={g} />} name={genreName[g]} data={summarize(cells, (_, x) => x === g)}
+                    empty={<Link to={`/thu-vien?the-loai=${g}`} aria-label={`Đọc thử ${genreInText[g]}`}>Đọc thử</Link>} />
                 ))}
-              </tbody>
-            </table>
+              </ul>
+            </section>
+            <section className="card" aria-labelledby="theo-ky-nang">
+              <h2 id="theo-ky-nang">Em trả lời tốt loại câu nào?</h2>
+              <ul className="ratings">
+                {SKILLS.map((k) => (
+                  <Rating key={k} name={skillName[k]} hint={SKILL_HINT[k]} data={summarize(cells, (x) => x === k)} />
+                ))}
+              </ul>
+            </section>
           </div>
-        )}
-      </div>
 
-      <div className="card">
-        <h3>Dữ liệu trên máy này</h3>
-        <p className="small muted">Tiến độ chỉ lưu trong trình duyệt này, không gửi lên máy chủ. Xoá đi thì không khôi phục được.</p>
-        <button
-          className="btn sm"
-          onClick={() => {
-            if (confirm("Xoá toàn bộ tiến độ trên máy này?")) {
-              clearAll();
-              clearExams(); // bài đề thi thử dở dang và lịch sử điểm đề (khoá riêng readclue.exam.v1)
-              // Lịch sử kho đề (bankQuestions, bankExams) nằm trong tiến độ nên đã xoá cùng clearAll().
-              update(() => empty());
-            }
-          }}
-        >
-          Xoá tiến độ
-        </button>
-      </div>
+          <section className="card" aria-labelledby="bai-gan-day">
+            <h2 id="bai-gan-day">Bài gần đây</h2>
+            <ul className="recent">
+              {[...progress.attempts].reverse().slice(0, 8).map((a, i) => {
+                const m = rating(a.score);
+                return (
+                  <li key={i}>
+                    <GenreTile genre={a.genre} />
+                    <span className="recent-body">
+                      <b>{a.title}</b>
+                      <span className="muted small">{genreName[a.genre]} · {new Date(a.at).toLocaleDateString("vi-VN", { day: "numeric", month: "numeric" })}</span>
+                    </span>
+                    <span className={`tone ${m.tone}`}>Đạt {pct(a.score)}</span>
+                    <Link className="btn sm" to={`/luyen/${a.passageId}`} aria-label={`Làm lại bài ${a.title}`}>Làm lại</Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </>
+      )}
+
+      {/* Lớp 6–7 chưa ôn thi và chưa làm câu đề nào: không mời làm đề ở đây. */}
+      {!(lowKeyExams(progress) && !progress.bankQuestions?.length) && <WeakTypesCard />}
+
+      <details className="card settings">
+        <summary>Cài đặt: lớp, mục tiêu và dữ liệu</summary>
+        <ProfileCard />
+        <div className="settings-data">
+          <h3>Dữ liệu trên máy này</h3>
+          <p className="small muted">Tiến độ chỉ lưu trong trình duyệt này, không gửi lên máy chủ. Xoá đi thì không khôi phục được.</p>
+          <button
+            className="btn sm danger"
+            onClick={() => {
+              if (confirm("Xoá toàn bộ tiến độ trên máy này?")) {
+                clearAll();
+                clearExams(); // bài đề thi thử dở dang và lịch sử điểm đề (khoá riêng readclue.exam.v1)
+                // Lịch sử kho đề (bankQuestions, bankExams) nằm trong tiến độ nên đã xoá cùng clearAll().
+                update(() => empty());
+              }
+            }}
+          >
+            Xoá tiến độ
+          </button>
+        </div>
+      </details>
     </div>
+  );
+}
+
+/** Một dòng: tên, thanh và chữ đánh giá. Chưa có câu nào thì ghi "Chưa làm" kèm lối vào. */
+function Rating({ lead, name, hint, data, empty }: { lead?: ReactNode; name: string; hint?: string; data: { avg: number; n: number } | null; empty?: ReactNode }) {
+  const m = data && rating(data.avg);
+  return (
+    <li className="rating">
+      {lead}
+      <div className="rating-body">
+        <div className="rating-head">
+          <b>{name}</b>
+          {m ? <span className={`tone ${m.tone}`}>{m.text}</span> : <span className="muted">Chưa làm{empty && <> · {empty}</>}</span>}
+        </div>
+        {hint && <span className="muted small">{hint}</span>}
+        <div className="rating-bar" aria-hidden="true">{data && m && <span className={m.tone} style={{ width: `${Math.max(4, data.avg * 100)}%` }} />}</div>
+        {data && <span className="muted small">Đạt {pct(data.avg)} điểm · {data.n} câu</span>}
+      </div>
+    </li>
   );
 }
 
@@ -90,9 +167,9 @@ function ProfileCard() {
     update((p) => ({ ...p, profile: { ...(p.profile ?? defaultProfile(null)), ...patch, status: "done", at: new Date().toISOString() } }));
 
   return (
-    <div className="card stack">
+    <div className="stack settings-profile">
       <div className="row">
-        <h2 style={{ margin: 0 }}>Hồ sơ của em</h2>
+        <h3 style={{ margin: 0 }}>Hồ sơ của em</h3>
         <span className="spacer" />
         <Link className="btn sm" to="/lam-quen">Làm lại các bước làm quen</Link>
       </div>
@@ -140,25 +217,22 @@ function WeakTypesCard() {
   return (
     <div className="card stack" aria-labelledby="dang-hay-mat-diem">
       <div className="row">
-        <h2 id="dang-hay-mat-diem" style={{ margin: 0 }}>Dạng hay mất điểm</h2>
+        <h2 id="dang-hay-mat-diem" style={{ margin: 0 }}>Dạng câu hỏi em hay mất điểm</h2>
         <span className="spacer" />
         <Link className="btn sm" to="/luyen-dang"><Icon as={Layers} /> Luyện theo dạng</Link>
       </div>
-      <p className="muted small" style={{ margin: 0 }}>
-        Tỉ lệ điểm theo dạng câu hỏi trong đề thật em đã làm. Chỉ tính dạng em đã làm từ {MIN_OBS} câu trở lên, dạng thấp nhất ở trên.
-      </p>
       {stats.length === 0 ? (
         <p className="muted" style={{ margin: 0 }}>
-          {total === 0 ? "Em chưa làm câu đề thật nào." : `Chưa dạng nào đủ ${MIN_OBS} câu.`} Làm một đề trong <Link to="/de-thi">Kho đề</Link> hoặc luyện theo dạng để thấy dạng em hay mất điểm.
+          {total === 0 ? "Em chưa làm câu đề thật nào." : `Chưa dạng nào đủ ${MIN_OBS} câu.`} Làm một đề trong <Link to="/de-thi">Kho đề</Link>, ReadClue sẽ chỉ ra dạng em cần luyện.
         </p>
       ) : (
         <ul className="weak-types">
           {stats.map((t) => {
             const name = typeName(t.dang);
-            const heat = t.ti_le >= 0.8 ? 2 : t.ti_le >= 0.6 ? 1 : 0;
+            const m = rating(t.ti_le);
             return (
               <li key={t.dang} className="weak-type">
-                <span className={`weak-pct heat-${heat}`}>{Math.round(t.ti_le * 100)}%</span>
+                <span className={`weak-pct tone ${m.tone}`}>{Math.round(t.ti_le * 100)}%</span>
                 <span className="weak-body">
                   <b>{name}</b>
                   <span className="muted small">{t.n} câu · {formatPoints(t.diem)}/{formatPoints(t.toi_da)} điểm</span>

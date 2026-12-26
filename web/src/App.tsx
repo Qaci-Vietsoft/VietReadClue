@@ -3,7 +3,7 @@ import { NavLink, Route, Routes } from "react-router-dom";
 import type { LucideIcon } from "lucide-react";
 import { ProgressProvider, useProgress } from "./store";
 import { ServerBanner } from "./serverStatus";
-import { dueReviews } from "./progress";
+import { dueReviews, lowKeyExams } from "./progress";
 import { nextTheme, setTheme, THEME_LABEL, useTheme } from "./theme";
 import {
   BookOpen,
@@ -11,6 +11,7 @@ import {
   ClipboardCheck,
   FileStack,
   GraduationCap,
+  House,
   Icon,
   MonitorSmartphone,
   Moon,
@@ -130,6 +131,8 @@ function useSideCollapsed() {
  */
 function Sidebar() {
   const [collapsed, toggle] = useSideCollapsed();
+  const examsLast = lowKeyExams(useProgress().progress);
+  const exams = <SideItem to="/de-thi" icon={FileStack} label="Kho đề" />;
   return (
     <aside className={`side${collapsed ? " collapsed" : ""}`} aria-label="Thanh bên">
       <div className="side-top">
@@ -146,11 +149,13 @@ function Sidebar() {
         </button>
       </div>
       <nav className="side-nav" aria-label="Điều hướng chính">
+        <SideItem to="/" icon={House} label="Hôm nay" />
         <SideItem to="/thu-vien" icon={BookOpen} label="Luyện đọc" />
         <SideItem to="/on-tap" icon={RotateCcw} label="Ôn tập" extra={<DueBadge />} />
-        <SideItem to="/de-thi" icon={FileStack} label="Kho đề" />
+        {!examsLast && exams}
         <SideItem to="/tien-do" icon={ChartColumn} label="Tiến độ" />
         <SideItem to="/lop" icon={Users} label="Lớp của em" />
+        {examsLast && exams}
       </nav>
       <nav className="side-nav" aria-labelledby="nhom-giao-vien">
         <h2 id="nhom-giao-vien" className="side-group"><span className="side-text">Dành cho giáo viên</span></h2>
@@ -164,19 +169,24 @@ function Sidebar() {
   );
 }
 
-/** Thanh trên gọn cho điện thoại: logo và nút giao diện. */
+/** Thanh trên gọn cho điện thoại: logo, lối vào của giáo viên và nút giao diện. */
 function TopBar() {
   return (
     <header className="topbar">
       <Brand />
       <span className="spacer" />
+      <NavLink to="/giao-vien" className="topbar-link"><Icon as={GraduationCap} size={18} />Giáo viên</NavLink>
       <ThemeButton />
     </header>
   );
 }
 
-/** Thanh mục dưới đáy cho điện thoại: sáu mục hay dùng, có biểu tượng. */
+/**
+ * Thanh mục dưới đáy cho điện thoại: các mục của học sinh, có biểu tượng. Lớp 6–7 chưa ôn thi thì bỏ
+ * mục Kho đề cho đỡ chật; lối vào nằm cuối trang Thư viện.
+ */
 function BottomNav() {
+  const hideExams = lowKeyExams(useProgress().progress);
   const item = (to: string, icon: LucideIcon, label: ReactNode) => (
     <NavLink to={to}>
       <span className="nav-icon"><Icon as={icon} size={20} /></span>
@@ -185,12 +195,12 @@ function BottomNav() {
   );
   return (
     <nav className="nav" aria-label="Điều hướng chính">
+      {item("/", House, "Hôm nay")}
       {item("/thu-vien", BookOpen, "Luyện đọc")}
       {item("/on-tap", RotateCcw, <>Ôn tập<DueBadge /></>)}
-      {item("/de-thi", FileStack, "Kho đề")}
+      {!hideExams && item("/de-thi", FileStack, "Kho đề")}
       {item("/tien-do", ChartColumn, "Tiến độ")}
       {item("/lop", Users, <><span className="long">Lớp của em</span><span className="short">Lớp</span></>)}
-      {item("/giao-vien", GraduationCap, "Giáo viên")}
     </nav>
   );
 }

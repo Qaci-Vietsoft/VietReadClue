@@ -106,6 +106,7 @@ export function Practice() {
   const [scale, setScale] = useTextScale();
   const [left, setLeft] = useSplit();
   const splitBox = useRef<HTMLDivElement>(null);
+  const justGraded = useRef(false);
 
   useEffect(() => {
     const saved = loadSaved(id);
@@ -131,6 +132,16 @@ export function Practice() {
     }
     writeSaved(id, { at: Date.now(), lanLam, result, firstScore, scoreAfter, firstScores, drafts, firstDrafts, hints });
   }, [id, result, lanLam, firstScore, scoreAfter, firstScores, drafts, firstDrafts, hints]);
+
+  // Vừa nộp bài: đưa thẻ kết quả vào tầm mắt (cột câu hỏi, trang và ngăn kéo cuộn riêng nhau).
+  useEffect(() => {
+    if (!result || !justGraded.current) return;
+    justGraded.current = false;
+    window.scrollTo({ top: 0 });
+    document.querySelector(".sheet-scroll")?.scrollTo?.({ top: 0 });
+    // Điện thoại: thẻ kết quả đã nằm đầu trang.
+    if (!narrow) document.getElementById("ket-qua")?.scrollIntoView?.({ block: "start" });
+  }, [result, narrow]);
 
   if (loading) return <Loading />;
   if (error || !p) return <ErrorBox message={error ?? "Không tải được bài."} onRetry={reload} />;
@@ -163,7 +174,10 @@ export function Practice() {
         return { question_id: q.id, choice: d.choice, text: d.text, ...toAnswerEvidence(d.highlights ?? []) };
       });
       const r = await api.grade(p.id, answers, { memberToken: member?.token, assignmentId });
+      justGraded.current = true;
       setResult(r);
+      // Mở sẵn câu đầu tiên còn được sửa; đúng hết thì về câu 1.
+      setActive(Math.max(0, questions.findIndex((q) => r.results.some((x) => x.question_id === q.id && x.trang_thai === "cho_sua"))));
       setLanLam(r.lan_lam ?? null);
       setFirstScore(r.score);
       setScoreAfter(null);
@@ -176,7 +190,6 @@ export function Practice() {
       });
       update(() => out.progress);
       setChange(out.change);
-      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (e) {
       setSubmitError((e as Error).message);
     } finally {
@@ -333,7 +346,7 @@ export function Practice() {
       dot={(i) => {
         const q = questions[i];
         const r = result?.results.find((x) => x.question_id === q.id);
-        const state = r ? (r.correct || r.score >= 0.999 ? "good" : r.score > 0 ? "part" : "bad") : isAnswered(q.id) ? "done" : "";
+        const state = r ? (r.correct || r.score >= 0.999 ? "good" : r.score > 0 || r.trang_thai === "cho_sua" ? "part" : "bad") : isAnswered(q.id) ? "done" : "";
         return { state, label: `Câu ${i + 1}${r ? `, ${pct(r.score)}` : isAnswered(q.id) ? ", đã làm" : ", chưa làm"}` };
       }}
     />
@@ -353,7 +366,7 @@ export function Practice() {
       {nav}
       <span className="spacer" />
       {pendingCount > 0 && <span className="muted small qnav-count" style={{ alignSelf: "center" }}>Còn {pendingCount} câu được sửa</span>}
-      <Link className={`btn${pendingCount > 0 ? "" : " primary"}`} to="/thu-vien">Chọn bài tiếp theo</Link>
+      <Link className={`btn${pendingCount > 0 ? "" : " primary"}`} to="/thu-vien">{pendingCount > 0 ? "Bài khác" : "Chọn bài tiếp theo"}</Link>
     </div>
   );
 
@@ -452,15 +465,20 @@ export function Practice() {
   );
 }
 
+/** Lời nhắn theo điểm: khen khi tốt, chỉ việc tiếp theo khi chưa, không chê. */
+const cheer = (score: number) =>
+  score >= 0.9 ? "Tuyệt vời! Em đọc rất chắc bài này." : score >= 0.6 ? "Tốt lắm! Em đã nắm được phần lớn bài." : "Em đã làm xong bài. Mình xem lại từng câu nhé.";
+
 function ResultSummary({ score, after, pending, change, inClass, fallback }: { score: number; after: number | null; pending: number; change: LevelChange; inClass: boolean; fallback: boolean }) {
   return (
-    <div className="card stack" aria-live="polite">
+    <div className="card stack result-card" id="ket-qua" aria-live="polite">
       <div className="row">
         <h2 style={{ margin: 0 }}>{after !== null ? <>Lần đầu {pctFine(score)} → sau sửa {pctFine(after)}</> : <>Kết quả: {pct(score)}</>}</h2>
         <span className="spacer" />
         {inClass && <span className="chip good">Đã gửi cho giáo viên</span>}
       </div>
-      <div className="scorebar" aria-hidden><span style={{ width: pct(score) }} /></div>
+      <div className="scorebar" aria-hidden><span style={{ width: pct(after ?? score) }} /></div>
+      <p className={`result-cheer${(after ?? score) >= 0.6 ? " great" : ""}`}>{cheer(after ?? score)}</p>
       {fallback && (
         <div className="notice warn" role="status">
           <b>Chấm theo từ khoá.</b> AI chấm đang tạm nghỉ, các câu trả lời ngắn lần này được chấm theo từ khoá.
