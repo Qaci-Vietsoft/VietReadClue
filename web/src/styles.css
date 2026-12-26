@@ -14,6 +14,7 @@
   --vn-active: #e7e7ec;
   --vn-border: #e0e0e5; /* vs-border */
   --vn-border-strong: #cfcfd6;
+  --vn-field: #85858f; /* viền ô nhập và ô chọn: ≥ 3:1 trên nền trắng và nền trang */
   --vn-text: #1d1d1f; /* vs-heading */
   --vn-body: #3a3a3c; /* vs-fg: chữ thân */
   --vn-muted: #626267; /* vs-muted-fg */
@@ -47,7 +48,8 @@
   --g-nghi-luan-bg: #ffe8d4; --g-nghi-luan: #8f3310;
   --g-thong-tin-bg: #dceafd; --g-thong-tin: #1e4a86;
 
-  /* Màu riêng của việc đọc. */
+  /* Chữ và màu riêng của việc đọc. */
+  --rc-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --rc-evidence: #f7e27a; /* căn cứ đúng: nền vàng */
   --rc-evidence-fg: #1d1d1f;
   --rc-pick: #2563eb; /* câu em tô: gạch chân xanh */
@@ -68,6 +70,7 @@
   --vn-active: #38383a;
   --vn-border: #38383a;
   --vn-border-strong: #48484a;
+    --vn-field: #77777e;
   --vn-text: #f5f5f7;
   --vn-body: #d1d1d6;
   --vn-muted: #a1a1a6;
@@ -112,6 +115,7 @@
     --vn-active: #38383a;
     --vn-border: #38383a;
     --vn-border-strong: #48484a;
+    --vn-field: #77777e;
     --vn-text: #f5f5f7;
     --vn-body: #d1d1d6;
     --vn-muted: #a1a1a6;
@@ -282,6 +286,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 2rem 2rem 4rem; }
 .btn.ghost:hover:not(:disabled) { color: var(--vn-text); }
 /* Việc không hoàn tác được (xoá học sinh): chữ đỏ, nền đỏ nhạt khi rê. */
 .btn.danger { color: var(--vn-bad-fg); border-color: var(--vn-bad-line); }
+.btn.ghost.danger { border-color: transparent; }
 .btn.danger:hover:not(:disabled) { background: var(--vn-tint-red); }
 .btn.big { min-height: 48px; padding: 0.6rem 1.5rem; font-size: 1rem; }
 .btn:active:not(:disabled) { transform: translateY(1px); }
@@ -299,13 +304,14 @@ main { max-width: 1120px; margin: 0 auto; padding: 2rem 2rem 4rem; }
 .genre-tile { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--vn-radius-sm); flex: none; }
 .chip.level { background: var(--vn-tint-blue); color: var(--vn-info-fg); }
 .chip.good { background: var(--vn-tint-green); color: var(--vn-ok-fg); }
-.chip.warn { background: var(--vn-tint-yellow); color: var(--vn-wait-fg); }
+.chip.mid { background: var(--vn-tint-blue); color: var(--vn-info-fg); }
+.chip.warn, .chip.low { background: var(--vn-tint-yellow); color: var(--vn-wait-fg); }
 .chip.bad { background: var(--vn-tint-red); color: var(--vn-bad-fg); }
 
 .field { display: flex; flex-direction: column; gap: 0.35rem; }
 .field label { font-weight: 600; font-size: 0.875rem; color: var(--vn-text); }
 input[type="text"], input[type="search"], input[type="password"], input[type="datetime-local"], textarea, select {
-  border: 1px solid var(--vn-border-strong); background: var(--vn-surface); color: var(--vn-text);
+  border: 1px solid var(--vn-field); background: var(--vn-surface); color: var(--vn-text);
   border-radius: var(--vn-radius-sm); padding: 0.55rem 0.75rem; min-height: 42px; width: 100%;
 }
 input::placeholder, textarea::placeholder { color: var(--vn-muted); opacity: 1; }
@@ -412,7 +418,7 @@ textarea:disabled { background: var(--vn-hover); color: var(--vn-body); }
 .filters { align-items: center; }
 .filter-label { font-weight: 600; font-size: 0.9375rem; color: var(--vn-text); margin-right: 0.25rem; }
 .filters { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-.filters button { border: 1px solid var(--vn-border); background: var(--vn-surface); color: var(--vn-body); border-radius: 999px; padding: 0.3rem 0.95rem; min-width: 44px; min-height: 40px; cursor: pointer; font-size: 0.875rem; font-weight: 500; }
+.filters button { border: 1px solid var(--vn-field); background: var(--vn-surface); color: var(--vn-body); border-radius: 999px; padding: 0.3rem 0.95rem; min-width: 44px; min-height: 40px; cursor: pointer; font-size: 0.875rem; font-weight: 500; }
 .filters button:hover { background: var(--vn-hover); }
 .filters button[aria-pressed="true"] { background: var(--vn-primary); border-color: var(--vn-primary); color: var(--vn-primary-fg); font-weight: 700; }
 
@@ -420,11 +426,16 @@ textarea:disabled { background: var(--vn-hover); color: var(--vn-body); }
 .practice { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
 .reader { position: sticky; top: 1.25rem; max-height: calc(100dvh - 2.5rem); overflow: auto; }
 .reader .meta { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
-.text { font-size: 1.08rem; line-height: 1.85; color: var(--vn-text); }
-.text.poem { font-style: italic; }
+.text, .reader h1, .reader h2, .paper h2 { font-family: var(--rc-serif); }
+.text { font-size: 1.125rem; line-height: 1.8; color: var(--vn-text); }
 .text p { margin: 0 0 0.9rem; }
+/* Văn xuôi căn đều hai lề như trang sách; dòng cuối đoạn vẫn thẳng trái. */
+.text:not(.poem) p { text-align: justify; }
+/* Thơ đứng giữa khung, các dòng vẫn thẳng mép trái; tên tác giả dưới bài, lệch phải. */
+.text.poem { width: fit-content; max-width: 100%; margin-inline: auto; }
 .text.poem p { margin-bottom: 1.1rem; }
-.sentence { border-radius: 4px; padding: 0.05em 0.1em; transition: background 0.1s ease; }
+.poem-by { text-align: right; }
+.sentence { border-radius: 4px; padding: 0.05em 0; transition: background 0.1s ease; }
 .selectable .sentence { cursor: pointer; }
 .selectable .sentence:hover { background: var(--vn-hover); }
 /* Câu em tô: nền xanh nhạt + gạch chân xanh. Căn cứ đúng: nền vàng. Cả hai: nền vàng + gạch xanh. */
@@ -452,7 +463,7 @@ textarea:disabled { background: var(--vn-hover); color: var(--vn-body); }
 .question .qhead strong { margin-right: 0.15rem; }
 .question .prompt { font-weight: 600; color: var(--vn-text); margin-bottom: 0.7rem; }
 .choices { display: flex; flex-direction: column; gap: 0.45rem; }
-.choice { display: flex; gap: 0.6rem; align-items: flex-start; border: 1px solid var(--vn-border); border-radius: var(--vn-radius-sm); padding: 0.7rem 0.9rem; min-height: 48px; cursor: pointer; background: var(--vn-surface); color: var(--vn-text); text-align: left; }
+.choice { display: flex; gap: 0.6rem; align-items: flex-start; border: 1px solid var(--vn-field); border-radius: var(--vn-radius-sm); padding: 0.7rem 0.9rem; min-height: 48px; cursor: pointer; background: var(--vn-surface); color: var(--vn-text); text-align: left; }
 .choice:hover:not(:disabled) { background: var(--vn-hover); }
 .choice:disabled { cursor: default; }
 .choice[aria-checked="true"] { border-color: var(--vn-accent); background: var(--vn-tint-blue); box-shadow: inset 0 0 0 1px var(--vn-accent); }
@@ -472,7 +483,8 @@ textarea:disabled { background: var(--vn-hover); color: var(--vn-body); }
 .feedback { margin-top: 0.8rem; border-radius: var(--vn-radius-sm); padding: 0.75rem 0.9rem; background: var(--vn-hover); color: var(--vn-text); }
 .feedback ul { margin: 0.1rem 0 0; padding-left: 1.1rem; }
 .feedback.good { background: var(--vn-tint-green); }
-.feedback.part { background: var(--vn-tint-yellow); }
+.feedback.mid { background: var(--vn-tint-blue); }
+.feedback.low { background: var(--vn-tint-yellow); }
 .feedback.bad { background: var(--vn-tint-red); }
 .feedback .muted { color: var(--vn-body); }
 /* Kết quả câu trả lời ngắn theo từng ý (FR-015). */
@@ -536,7 +548,7 @@ textarea:disabled { background: var(--vn-hover); color: var(--vn-body); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* ---------- Bảng ---------- */
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; position: relative; }
 .table-wrap + p { margin-top: 0.75rem; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 th, td { border-bottom: 1px solid var(--vn-border); padding: 0.55rem 0.65rem; text-align: left; white-space: nowrap; }
@@ -545,10 +557,10 @@ th { font-weight: 600; color: var(--vn-muted); font-size: 0.8rem; }
 tbody th { color: var(--vn-text); font-size: 0.875rem; }
 tbody tr:last-child > * { border-bottom: none; }
 td.cell { text-align: center; font-weight: 700; border-radius: 6px; font-variant-numeric: tabular-nums; }
-.heat-0 { background: var(--vn-tint-red); color: var(--vn-bad-fg); }
-.heat-1 { background: var(--vn-tint-yellow); color: var(--vn-wait-fg); }
-.heat-2 { background: var(--vn-tint-green); color: var(--vn-ok-fg); }
-td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
+.heat-low { background: var(--vn-tint-yellow); color: var(--vn-wait-fg); }
+.heat-mid { background: var(--vn-tint-blue); color: var(--vn-info-fg); }
+.heat-good { background: var(--vn-tint-green); color: var(--vn-ok-fg); }
+td.heat-low, td.heat-mid, td.heat-good { border-bottom: 2px solid var(--vn-surface); }
 .code-big { font-size: 2rem; font-weight: 800; letter-spacing: 0.25em; color: var(--vn-text); font-variant-numeric: tabular-nums; }
 .keybox { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; word-break: break-all; background: var(--vn-hover); color: var(--vn-text); padding: 0.55rem 0.75rem; border-radius: var(--vn-radius-sm); }
 .tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--vn-border); overflow-x: auto; scrollbar-width: none; }
@@ -586,11 +598,11 @@ td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
 /* ---------- Làm quen ---------- */
 .onboard { max-width: 600px; margin: 1.5rem auto; width: 100%; }
 /* Tiêu đề nhận con trỏ bằng mã (để trình đọc màn hình đọc câu hỏi), không phải ô bấm: không cần vòng focus. */
-.onboard h1:focus { outline: none; }
+.onboard :is(h1, h2):focus { outline: none; }
 .picks { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); border: 0; padding: 0; margin: 0; min-width: 0; }
 .picks.wide { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .picks legend { font-weight: 600; color: var(--vn-text); padding: 0; margin-bottom: 0.5rem; }
-.pick { display: flex; align-items: center; gap: 0.6rem; border: 1px solid var(--vn-border); border-radius: var(--vn-radius-sm); padding: 0.8rem 1rem; min-height: 56px; cursor: pointer; background: var(--vn-surface); color: var(--vn-text); font-weight: 600; }
+.pick { display: flex; align-items: center; gap: 0.6rem; border: 1px solid var(--vn-field); border-radius: var(--vn-radius-sm); padding: 0.8rem 1rem; min-height: 56px; cursor: pointer; background: var(--vn-surface); color: var(--vn-text); font-weight: 600; }
 .pick:hover { background: var(--vn-hover); }
 .pick:has(input:checked) { border-color: var(--vn-accent); background: var(--vn-tint-blue); box-shadow: inset 0 0 0 1px var(--vn-accent); }
 .pick small { display: block; font-weight: 400; color: var(--vn-muted); font-size: 0.85rem; margin-top: 0.15rem; }
@@ -659,18 +671,16 @@ td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
 /* Bài đọc dính ngay dưới thanh đồng hồ, không bị thanh che mất đầu văn bản. */
 .exam-page .reader { top: 6rem; max-height: calc(100dvh - 7rem); }
 @media (max-width: 1060px) { .exam-page .reader { max-height: none; } }
-.exam-bar-title strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.exam-bar-title h1 { margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: 0;  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .exam-clock { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--vn-tint-blue); color: var(--vn-info-fg); font-weight: 800; font-size: 1.25rem; font-variant-numeric: tabular-nums; flex: none; }
 .exam-clock.low { background: var(--vn-tint-yellow); color: var(--vn-wait-fg); }
 .exam-live:empty { display: none; }
 .exam-live { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .exam-warn { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; font-size: 0.9375rem; }
 .exam-warn svg { flex: none; }
-.exam-sticky-clock { display: inline-flex; align-items: center; gap: 0.3rem; font-variant-numeric: tabular-nums; }
 .exam-score { font-size: 1.25rem; }
 .exam-score b { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) {
-  .exam-bar { top: calc(3.25rem + env(safe-area-inset-top)); }
   .exam-clock { font-size: 1.1rem; }
   /* Điện thoại: lời nhắc xuống dòng riêng dưới tên đề và đồng hồ. */
   .exam-live { order: 3; flex-basis: 100%; }
@@ -678,7 +688,7 @@ td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
 
 /* ---------- Cỡ chữ trên điện thoại ----------
  * Thu nhẹ tiêu đề, chữ bài đọc và lề thẻ để một dòng chứa đủ chữ ở màn 360–430px; chữ giao diện
- * không dưới 12px, chữ bài đọc 17px. Vùng bấm vẫn tối thiểu 44px (đặt bằng px ở trên). */
+ * không dưới 12px, chữ bài đọc khoảng 17px. Vùng bấm vẫn tối thiểu 44px (đặt bằng px ở trên). */
 @media (max-width: 760px) {
   body { font-size: 0.9375rem; line-height: 1.5; }
   h1 { font-size: 1.35rem; }
@@ -686,7 +696,7 @@ td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
   h3 { font-size: 1rem; }
   main { padding: 1rem 0.75rem 6.5rem; }
   .card { padding: 0.875rem; }
-  .text { font-size: 1.0625rem; line-height: 1.7; }
+  .text { font-size: 1.125rem; line-height: 1.7; }
   .pick { padding: 0.6rem 0.85rem; min-height: 52px; }
   .stat b { font-size: 1.4rem; }
   .code-big { font-size: 1.6rem; }
@@ -700,13 +710,17 @@ td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
 /* ---------- Màn luyện và màn làm đề: cỡ chữ chỉnh được, trải hết bề ngang ----------
  * `--rc-scale` do nút Cỡ chữ đặt trên phần tử gốc của trang (components/TextSize.tsx). Chỉ văn bản
  * và câu hỏi đổi cỡ; thanh công cụ, tiêu đề và nút điều hướng giữ nguyên. */
-.practice .text { font-size: calc(1.08rem * var(--rc-scale, 1)); }
+.practice .text { font-size: calc(1.125rem * var(--rc-scale, 1)); }
 .practice .question { font-size: calc(1rem * var(--rc-scale, 1)); }
 .practice .question .small,
 .practice .question .choice-why { font-size: 0.875em; }
 .practice .question .chip { font-size: 0.8em; }
 .practice .question .choice .key { min-width: 1.2em; }
-.practice.reading { max-width: min(100%, calc(760px * var(--rc-scale, 1))); }
+.practice.reading { max-width: min(100%, calc(700px * var(--rc-scale, 1))); }
+/* Cột rộng: dòng chữ dừng ở khoảng 42rem cho dễ đọc, phần dư chia đều hai bên khung giấy. */
+@media (min-width: 761px) {
+  .practice .reader { padding-inline: max(1.25rem, calc((100% - 42rem * var(--rc-scale, 1)) / 2)); }
+}
 
 .practice-tools { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
 .text-size { display: inline-flex; align-items: center; gap: 0.25rem; }
@@ -731,7 +745,7 @@ td.heat-0, td.heat-1, td.heat-2 { border-bottom: 2px solid var(--vn-surface); }
   .practice-page > .practice.reading { overflow-y: auto; }
 }
 @media (max-width: 760px) {
-  .practice .text { font-size: calc(1.0625rem * var(--rc-scale, 1)); }
+  .practice .text { font-size: calc(1.125rem * var(--rc-scale, 1)); }
   .practice-tools { margin-bottom: 0.5rem; }
   .text-size-label { display: none; }
 }
@@ -930,7 +944,7 @@ select {
 
 /* Thanh nộp bài: cột hẹp thì bỏ dòng "Đã làm" (số câu đã tô màu sẵn) để vừa một hàng. */
 .sticky-submit { container-type: inline-size; }
-@container (max-width: 560px) { .qnav-count { display: none; } }
+@container (max-width: 560px) { .qnav-count, .qnav .qnav-arrow { display: none; } }
 
 .bank-toggle { display: none; }
 @media (max-width: 760px) {
@@ -985,3 +999,77 @@ select {
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .marker { color: var(--rc-sun); background: none; } }
 .result-cheer.great { align-self: flex-start; padding: 0.35rem 0.8rem; border-radius: var(--vn-radius-sm); background: var(--rc-sun); color: var(--rc-sun-fg); }
 .library-exams { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--vn-border); color: var(--vn-muted); }
+
+/* ---------- Lần đầu mở app: giới thiệu và làm thử một câu ---------- */
+.first-visit { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: start; }
+.first-visit .onboard { margin: 0; max-width: none; }
+.first-visit .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.welcome .marker { white-space: nowrap; }
+.tabs button:focus-visible { outline-offset: -3px; }
+.welcome h1 { font-size: 2.1rem; line-height: 1.3; margin-bottom: 0.75rem; }
+.welcome-lead { font-size: 1.0625rem; max-width: 52ch; margin-bottom: 1.25rem; }
+.welcome-teacher { margin: 0; }
+.try p { margin: 0; }
+.try-q { color: var(--vn-text); }
+.try-lines { display: grid; justify-items: start; margin-block: 0.5rem 0.25rem; }
+.try-line { display: block; min-height: 40px; padding: 0.2rem 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.try-line span { border-radius: 4px; padding: 0.1em 0.15em; margin-left: -0.15em; }
+.try-line:hover span { background: var(--vn-hover); }
+.try-line.picked span { background: var(--rc-pick-soft); box-shadow: inset 0 -2px 0 var(--rc-pick); }
+.try-line.expected span { background: var(--rc-evidence); color: var(--rc-evidence-fg); }
+.try .poem-by { margin-bottom: 0.9rem; }
+/* Chừa sẵn hai dòng để thẻ không nhảy khi hiện nhận xét. */
+.try-out { display: flex; gap: 0.5rem; align-items: flex-start; min-height: 3.2em; padding-top: 0.75rem; border-top: 1px solid var(--rc-paper-line); }
+.try-out svg { flex: none; margin-top: 0.2rem; }
+
+/* Lối vào cho thầy cô trên máy học sinh. */
+.side-teacher { display: flex; align-items: center; min-height: 40px; padding: 0 10px; color: var(--vn-muted); font-size: 0.875rem; }
+
+/* ---------- Giáo viên: danh sách giao bài và nút xem căn cứ ---------- */
+.assign-list { list-style: none; margin: 0; padding: 0; }
+.assign-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.7rem 0; border-top: 1px solid var(--vn-border); }
+.assign-list li:first-child { border-top: 0; }
+.assign-main { flex: 1 1 14rem; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.assign-count { font-variant-numeric: tabular-nums; min-width: 7rem; text-align: right; }
+.assign-list .btn { min-width: 8rem; }
+td.wrap { white-space: normal; min-width: 10rem; }
+.see-evidence { margin-left: auto; }
+.see-evidence[aria-pressed="true"] { background: var(--vn-tint-blue); border-color: var(--vn-accent); color: var(--vn-info-fg); }
+
+/* ---------- Làm đề trên điện thoại: một thanh mỏng trên, một thanh dưới ---------- */
+.exam-exit, .exam-tools { display: none; }
+.nav .tiny { display: none; }
+@media (max-width: 1060px) {
+  .first-visit { grid-template-columns: minmax(0, 1fr); }
+  .exam-bar .text-size-label { display: none; }
+}
+@media (max-width: 760px) {
+  .welcome h1 { font-size: 1.5rem; }
+  .app:has(.exam-page) .nav, .app:has(.exam-page) .topbar { display: none; }
+  .app:has(.exam-page) main { padding: 0 0.75rem calc(1rem + env(safe-area-inset-bottom)); }
+  .exam-bar { top: 0; z-index: 10; flex-wrap: wrap; gap: 0 0.5rem; margin: 0 -0.75rem; padding: calc(0.2rem + env(safe-area-inset-top)) 0.75rem 0.2rem 0.25rem; border-width: 0 0 1px; border-radius: 0; box-shadow: none; }
+  .exam-exit { display: inline-flex; flex: none; }
+  .exam-bar-title { min-width: 0; flex: 1 1 0; }
+  .exam-bar-title h1 { font-size: 0.9375rem; line-height: 1.3; }
+  .exam-bar-source, .exam-bar .text-size { display: none; }
+  .exam-tools { display: flex; justify-content: flex-end; }
+  .exam-page { gap: 0.6rem; }
+  .exam-page .sticky-submit { bottom: calc(0.5rem + env(safe-area-inset-bottom)); padding: 0.4rem; gap: 0.4rem; }
+  /* Bảy câu vẫn vừa một hàng với nút Nộp bài: các số câu co đều, cao đủ 44px. */
+  .exam-page .sticky-submit { flex-wrap: nowrap; }
+  .exam-page .qnav, .exam-page .qnav-dots { flex: 1; min-width: 0; }
+  .exam-page .qdot { flex: 1 1 0; min-width: 0; max-width: 44px; height: 44px; padding: 0; }
+  .assign-count { min-width: 0; text-align: left; }
+  td.wrap { min-width: 6.5rem; }
+  /* Người mới chưa có gì để mở: nhường chỗ cho câu hỏi đầu tiên. */
+  .app:has(.first-visit) .nav { display: none; }
+  .first-visit { gap: 1rem; }
+  .app:has(.first-visit) main { padding-bottom: 1.5rem; }
+  .try-line { min-height: 36px; }
+}
+@media (max-width: 374px) {
+  .nav .wide { display: none; }
+  .nav .tiny { display: inline; }
+  .exam-page .sticky-submit { flex-wrap: wrap; }
+  .exam-page .qnav { flex-basis: 100%; }
+}

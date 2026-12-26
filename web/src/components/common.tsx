@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { genreName, skillName } from "../labels";
+import { genreName, scoreTone, skillName } from "../labels";
 import type { Genre, Skill } from "../api";
 import type { LucideIcon } from "lucide-react";
 import { BookOpen, Feather, Icon, MessagesSquare, Newspaper } from "./icons";
@@ -46,6 +46,5 @@ export const SkillChip = ({ skill }: { skill: Skill }) => <span className="chip"
 export const LevelChip = ({ level }: { level: number }) => <span className="chip level">Mức {level}</span>;
 
 export function ScoreChip({ score }: { score: number }) {
-  const cls = score >= 0.9 ? "good" : score >= 0.6 ? "warn" : "bad";
-  return <span className={`chip ${cls}`}>{Math.round(score * 100)}%</span>;
+  return <span className={`chip ${scoreTone(score)}`}>{Math.round(score * 100)}%</span>;
 }

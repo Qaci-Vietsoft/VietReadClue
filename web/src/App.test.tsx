@@ -4,6 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
+import { reviewerKey } from "./store";
 import { defaultProfile, empty, save, type Goal, type Grade } from "./progress";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -57,5 +58,36 @@ describe("Kho đề theo lớp", () => {
     root = createRoot(host);
     await open("/tien-do", 6);
     expect(host.querySelector("#dang-hay-mat-diem")).toBeNull();
+  });
+});
+
+describe("khung trang", () => {
+  const teacherLinks = () => labels(".side-item").filter((t) => t === "Giáo viên" || t === "Duyệt câu");
+
+  it("máy học sinh không thấy mục giáo viên, chỉ một lối vào nhỏ; máy đã có khoá thì thấy đủ", async () => {
+    await open("/", 8);
+    expect(teacherLinks()).toEqual([]);
+    expect(host.querySelector(".topbar-link")).toBeNull();
+    expect(host.querySelector('.side-foot a[href="/giao-vien"]')?.textContent).toBe("Dành cho thầy cô");
+    act(() => root.unmount());
+    root = createRoot(host);
+    reviewerKey.set("khoa-duyet-thu");
+    await open("/", 8);
+    expect(teacherLinks()).toEqual(["Giáo viên", "Duyệt câu"]);
+  });
+
+  it("đổi trang thì đổi tên trang và đưa tiêu điểm về nội dung", async () => {
+    window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
+    await open("/", 8);
+    expect(document.title).toBe("Hôm nay – ReadClue");
+    expect(document.activeElement).toBe(document.body);
+    await act(async () => host.querySelector<HTMLElement>('.side-item[href="/tien-do"]')!.click());
+    expect(document.title).toBe("Tiến độ – ReadClue");
+    expect(document.activeElement?.id).toBe("noi-dung");
+  });
+
+  it("đường dẫn lạ có tiêu đề và lối về", async () => {
+    await open("/khong-co", 8);
+    expect(host.querySelector("main h1")!.textContent).toBe("Không tìm thấy trang này");
   });
 });

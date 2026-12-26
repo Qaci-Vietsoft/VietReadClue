@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   currentLevel, defaultGoal, defaultLevelForGrade, GRADES, MINUTES,
   type DailyMinutes, type Goal, type Grade, type Profile,
 } from "../progress";
+import { Welcome } from "../components/Welcome";
 import { GOAL_NAME } from "../labels";
 import { useProgress } from "../store";
 
@@ -31,7 +32,16 @@ export function Onboarding() {
   const heading = useRef<HTMLHeadingElement>(null);
 
   // Mỗi bước mới đưa con trỏ về tiêu đề để trình đọc màn hình đọc câu hỏi.
-  useEffect(() => heading.current?.focus(), [step]);
+  // Lần đầu mở app thì phần giới thiệu đứng trước, nên không nhảy qua nó.
+  const isNew = !old && progress.level === null && progress.attempts.length === 0;
+  const lastStep = useRef(isNew ? step : 0);
+  useEffect(() => {
+    if (lastStep.current === step) return;
+    lastStep.current = step;
+    heading.current?.focus();
+  }, [step]);
+  const intro = isNew && step === 1;
+  const Ask = intro ? "h2" : "h1";
 
   const finish = (placement: boolean) => {
     const profile: Profile = {
@@ -55,7 +65,7 @@ export function Onboarding() {
     next();
   };
 
-  return (
+  const card = (
     <div className="card stack onboard">
       <div className="row">
         <span className="muted small" aria-live="polite">Bước {step}/{total}</span>
@@ -66,7 +76,7 @@ export function Onboarding() {
 
       {step === 1 && (
         <>
-          <h1 ref={heading} tabIndex={-1} id="lam-quen-lop">Em đang học lớp mấy?</h1>
+          <Ask ref={heading} tabIndex={-1} id="lam-quen-lop">Em đang học lớp mấy?</Ask>
           <p className="muted" style={{ margin: 0 }}>ReadClue chọn bài đọc vừa sức theo lớp của em.</p>
           <fieldset className="picks" aria-labelledby="lam-quen-lop">
             {GRADES.map((g) => (
@@ -132,6 +142,8 @@ export function Onboarding() {
       </p>
     </div>
   );
+  // Khung ngoài giữ nguyên khi sang bước 2 để thẻ câu hỏi không bị dựng lại (mất lựa chọn, mất tiêu điểm).
+  return <div className={intro ? "first-visit" : undefined}>{intro && <Welcome />}{card}{intro && <p className="small muted welcome-teacher">Thầy cô muốn tạo lớp và giao bài? <Link to="/giao-vien">Vào trang giáo viên</Link></p>}</div>;
 }
 
 function Actions({ onBack, onSkip, children }: { onBack?: () => void; onSkip: () => void; children: React.ReactNode }) {

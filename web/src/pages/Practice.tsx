@@ -12,8 +12,9 @@ import { QuestionCard, type Draft } from "../components/QuestionCard";
 import { scaleStyle, TextSizeControl, useTextScale } from "../components/TextSize";
 import { SplitHandle, splitStyle, useSplit } from "../components/SplitHandle";
 import { sentencesOf, toAnswerEvidence, type Span } from "../highlight";
-import { pct, pctFine } from "../labels";
+import { pct, pctFine, scoreTone } from "../labels";
 import { recordAttempt, recordRevision, type LevelChange } from "../progress";
+import { usePageTitle } from "../pageTitle";
 import { memberCard, useProgress } from "../store";
 
 /**
@@ -85,6 +86,8 @@ export function Practice() {
   const { progress, update } = useProgress();
   const { data: p, error, loading, reload } = useAsync(() => api.passage(id), [id]);
 
+  usePageTitle(p?.title);
+
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [active, setActive] = useState(0);
   const [result, setResult] = useState<GradeResult | null>(null);
@@ -146,6 +149,7 @@ export function Practice() {
   if (loading) return <Loading />;
   if (error || !p) return <ErrorBox message={error ?? "Không tải được bài."} onRetry={reload} />;
 
+  const byline = [p.author, p.source !== p.author && p.source].filter(Boolean).join(" · ");
   const phase: Phase = result ? "ket_qua" : readDone ? "lam" : "doc";
   const questions = p.questions;
   const draftOf = (qid: string): Draft => drafts[qid] ?? { evidence: [], highlights: [] };
@@ -400,7 +404,7 @@ export function Practice() {
             <span className="chip">Lớp {p.grade}</span>
           </div>
           <h1>{p.title}</h1>
-          <p className="muted small">{p.author}{p.source && p.source !== p.author ? ` · ${p.source}` : ""}</p>
+          {p.genre !== "tho" && byline && <p className="muted small">{byline}</p>}
           {phase === "lam" && current && (
             <div className="hint-bar"><Icon as={Highlighter} /><span>Đang tô căn cứ cho <b>câu {active + 1}</b>. Chọn cụm từ rồi bấm “Tô căn cứ”, hoặc bấm vào câu để tô cả câu. Bấm vào phần đã tô để bỏ.</span></div>
           )}
@@ -419,6 +423,7 @@ export function Practice() {
           <PassageView
             sentences={p.sentences}
             isPoem={p.genre === "tho"}
+            byline={byline}
             highlights={current ? draftOf(current.id).highlights : []}
             expected={currentResult?.expected_evidence ?? []}
             hinted={currentPending ? currentHint?.byLevel[3]?.can_cu ?? [] : []}
@@ -467,7 +472,7 @@ export function Practice() {
 
 /** Lời nhắn theo điểm: khen khi tốt, chỉ việc tiếp theo khi chưa, không chê. */
 const cheer = (score: number) =>
-  score >= 0.9 ? "Tuyệt vời! Em đọc rất chắc bài này." : score >= 0.6 ? "Tốt lắm! Em đã nắm được phần lớn bài." : "Em đã làm xong bài. Mình xem lại từng câu nhé.";
+  ({ good: "Tuyệt vời! Em đọc rất chắc bài này.", mid: "Tốt lắm! Em đã nắm được phần lớn bài.", low: "Em đã làm xong bài. Mình xem lại từng câu nhé." })[scoreTone(score)];
 
 function ResultSummary({ score, after, pending, change, inClass, fallback }: { score: number; after: number | null; pending: number; change: LevelChange; inClass: boolean; fallback: boolean }) {
   return (

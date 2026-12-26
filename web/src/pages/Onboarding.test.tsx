@@ -76,8 +76,23 @@ describe("làm quen 3 bước", () => {
   it("máy trống: trang chủ đưa vào bước 1 trước mọi nội dung khác", async () => {
     await open("/");
     expect(path).toBe("/lam-quen");
-    expect(host.querySelector("h1")?.textContent).toBe("Em đang học lớp mấy?");
+    expect(host.querySelector("#lam-quen-lop")?.textContent).toBe("Em đang học lớp mấy?");
     expect(text()).toContain("Bước 1/3");
+  });
+
+  it("lần đầu có phần giới thiệu làm thử được; sang bước 2 hoặc mở lại thì không hiện", async () => {
+    await open("/lam-quen");
+    expect(host.querySelectorAll("h1")).toHaveLength(1);
+    expect(host.querySelector("h1")?.textContent).toContain("chỉ ra câu chứng minh");
+    const line = (t: string) => [...host.querySelectorAll<HTMLButtonElement>(".try-line")].find((b) => b.textContent?.includes(t))!;
+    await act(async () => line("Bảy nổi").click());
+    expect(host.querySelector(".try-out")?.textContent).toContain("Chưa phải câu này");
+    await act(async () => line("tấm lòng son").click());
+    expect(host.querySelector(".try-out")?.textContent).toContain("Đúng rồi");
+    await act(async () => radio("Lớp 6").click());
+    await click("Tiếp");
+    expect(host.querySelector(".welcome")).toBeNull();
+    expect(document.activeElement?.textContent).toBe("Em luyện để làm gì?");
   });
 
   it("chọn lớp 9 thì bước 2 chọn sẵn ôn thi vào 10 và 15 phút, đổi được", async () => {
@@ -138,7 +153,7 @@ describe("làm quen 3 bước", () => {
     const look = () => {
       expect(host.querySelectorAll('input[type="text"], input:not([type]), textarea')).toHaveLength(0);
       expect(text()).not.toMatch(/tên của em|tuổi của em|trường nào/i);
-      seen.push(host.querySelector("h1")?.textContent ?? "");
+      seen.push(host.querySelector(".onboard h1, .onboard h2")?.textContent ?? "");
     };
     look();
     await act(async () => radio("Lớp 9").click());
@@ -212,6 +227,6 @@ describe("hồ sơ của em ở trang tiến độ", () => {
     host.remove();
     await open("/");
     expect(path).toBe("/lam-quen");
-    expect(host.querySelector("h1")?.textContent).toBe("Em đang học lớp mấy?");
+    expect(host.querySelector("#lam-quen-lop")?.textContent).toBe("Em đang học lớp mấy?");
   });
 });

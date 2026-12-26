@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 import type { Skill } from "../api";
 import { GenreTile } from "../components/common";
 import {
-  clearAll, defaultProfile, dueReviews, empty, GRADES, lowKeyExams, mastery, MIN_OBS, MINUTES, PASS, streak, weakestGenre,
+  clearAll, defaultProfile, dueReviews, empty, GRADES, lowKeyExams, mastery, MIN_OBS, MINUTES, streak, weakestGenre,
   type DailyMinutes, type Goal, type Grade, type Profile,
 } from "../progress";
-import { GENRES, GOAL_NAME, genreName, pct, skillName, SKILLS } from "../labels";
+import { GENRES, GOAL_NAME, genreName, pct, scoreTone, skillName, SKILLS } from "../labels";
 import { genreInText } from "../mission";
 import { useProgress } from "../store";
 import { clearAll as clearExams, formatPoints } from "../exam";
@@ -15,9 +15,8 @@ import { Icon, Layers } from "../components/icons";
 
 /** Điểm trung bình thành chữ em hiểu ngay; màu đi kèm chữ, không dùng đỏ cho phần còn yếu. */
 function rating(avg: number) {
-  if (avg >= 0.8) return { tone: "good", text: "Tốt" };
-  if (avg >= PASS) return { tone: "mid", text: "Khá" };
-  return { tone: "low", text: "Cần luyện thêm" };
+  const tone = scoreTone(avg);
+  return { tone, text: { good: "Tốt", mid: "Khá", low: "Cần luyện thêm" }[tone] };
 }
 
 const SKILL_HINT: Record<Skill, string> = {

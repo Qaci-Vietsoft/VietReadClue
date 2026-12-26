@@ -6,12 +6,14 @@ import { PassageView } from "../components/PassageView";
 import { QuestionNav } from "../components/QuestionNav";
 import { AUTO_NEXT_MS } from "./Practice";
 import { scaleStyle, TextSizeControl, useTextScale } from "../components/TextSize";
-import { ClockAlert, Highlighter, Icon, Timer } from "../components/icons";
+import { choiceKeys, choiceTab } from "../components/keys";
+import { ArrowLeft, ClockAlert, Highlighter, Icon, Timer } from "../components/icons";
 import {
   buildSubmit, examSource, firstResult, formatClock, formatPoints, isAnswered, loadStore, recordResult,
   remainingSeconds, saveStore, setAnswer, setEvidence, shouldWarn, spokenClock, startExam, type ExamAnswer, type ExamStore,
 } from "../exam";
 import { skillName } from "../labels";
+import { usePageTitle } from "../pageTitle";
 import { memberCard, useProgress } from "../store";
 import { recordBankExam, sourceLine } from "../examBank";
 import { GuideItems, GuideLabel, OriginalLink, SourceBlock } from "../components/ExamSource";
@@ -55,6 +57,7 @@ export function Exam() {
   const assignmentId = search.get("bai-giao");
   const { data: exam, error, loading, reload } = useAsync(() => examSource.get(id), [id]);
   const { update: updateProgress } = useProgress();
+  usePageTitle(exam?.ten);
 
   const [store, setStore] = useState<ExamStore>(loadStore);
   const commit = useCallback((next: ExamStore) => {
@@ -291,8 +294,10 @@ function ExamDoing(props: DoingProps) {
     <div className="stack exam-page" style={scaleStyle(scale)}>
       {/* Thanh dính trên đầu: đồng hồ và lời nhắc luôn trong tầm mắt dù em cuộn tới đâu. */}
       <div className="exam-bar card">
+        {/* Điện thoại ẩn hết menu khi làm đề, nên cần một lối ra ngay trên thanh này. */}
+        <Link className="btn ghost icon-button exam-exit" to="/de-thi" aria-label="Ra Kho đề, bài làm vẫn được lưu" title="Ra Kho đề, bài làm vẫn được lưu"><Icon as={ArrowLeft} size={20} /></Link>
         <div className="exam-bar-title">
-          <strong>{exam.ten}</strong>
+          <h1>{exam.ten}</h1>
           {exam.nguon && <span className="muted small exam-bar-source">{sourceLine(exam.nguon)}</span>}
           <span className="muted small">Đã làm {answered}/{exam.cau.length}</span>
         </div>
@@ -321,6 +326,8 @@ function ExamDoing(props: DoingProps) {
         )}
       </div>
 
+      <div className="exam-tools"><TextSizeControl scale={scale} onChange={setScale} /></div>
+
       <div className="practice">
         <article className="card reader" aria-label="Văn bản">
           {exam.van_ban.length > 1 && (
@@ -333,13 +340,14 @@ function ExamDoing(props: DoingProps) {
           {passage && (
             <>
               <h2>{passage.passage.title}</h2>
-              {passage.passage.author && <p className="muted small">{passage.passage.author}</p>}
+              {passage.passage.genre !== "tho" && passage.passage.author && <p className="muted small">{passage.passage.author}</p>}
               {canMark && (
                 <div className="hint-bar"><Icon as={Highlighter} /><span>Đang tô căn cứ cho <b>câu {current.so}</b>. Bấm lại vào câu đã tô để bỏ.</span></div>
               )}
               <PassageView
                 sentences={passage.passage.sentences}
                 isPoem={passage.passage.genre === "tho"}
+                byline={passage.passage.author}
                 picked={current && passage.so === current.van_ban ? evidence[current.question_id] ?? [] : []}
                 onToggle={canMark ? toggle : undefined}
               />
@@ -370,11 +378,6 @@ function ExamDoing(props: DoingProps) {
             </div>
           )}
           <div className="sticky-submit">
-            {!untimed && (
-              <span className="muted small exam-sticky-clock" aria-hidden="true">
-                <Icon as={Timer} /> {formatClock(left)}
-              </span>
-            )}
             <QuestionNav
               count={exam.cau.length}
               active={active}
@@ -422,7 +425,7 @@ function ExamQuestionCard({
       </div>
       <div className="prompt">{q.prompt}</div>
       {q.kind === "mcq" && q.choices ? (
-        <div className="choices" role="radiogroup" aria-label={`Lựa chọn câu ${q.so}`}>
+        <div className="choices" role="radiogroup" aria-label={`Lựa chọn câu ${q.so}`} onKeyDown={choiceKeys}>
           {q.choices.map((c, i) => (
             <button
               type="button"
@@ -430,6 +433,7 @@ function ExamQuestionCard({
               className="choice"
               role="radio"
               aria-checked={answer.choice === i}
+              tabIndex={choiceTab(answer.choice, i)}
               disabled={locked}
               onClick={() => onChange({ ...answer, choice: i })}
             >
