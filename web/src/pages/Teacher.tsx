@@ -5,7 +5,7 @@ import { ErrorBox, GenreChip, LevelChip, Loading, ScoreChip, SkillChip, useAsync
 import { AssignmentFilter, AttentionCards } from "../components/AttentionCards";
 import { PassageView } from "../components/PassageView";
 import { TeacherAccount } from "../components/TeacherAccount";
-import { HeatCell } from "../components/SkillGenreTable";
+import { HeatCell } from "../components/HeatCell";
 import { ArrowLeft, Highlighter, Icon, RefreshCw } from "../components/icons";
 import { GENRES, SKILLS, genreName, skillName } from "../labels";
 import { legacyTeacherKey, teacherSession } from "../store";

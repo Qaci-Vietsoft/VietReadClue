@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { ChamY, GradedAnswer, Question } from "../api";
 import type { Span } from "../highlight";
 import { SkillChip } from "./common";
-import { CircleCheck, CircleDashed, Icon } from "./icons";
+import { CircleCheck, CircleDashed, Highlighter, Icon } from "./icons";
 
 export interface Draft {
   choice?: number;
@@ -96,7 +96,8 @@ export function QuestionCard({ index, question: q, draft, active, result, onActi
       <div className="evidence-line">
         {active && !done ? (
           draft.highlights ? (
-            <span>Chọn cụm từ trong văn bản rồi bấm <b>Tô căn cứ</b>, hoặc bấm vào câu để tô cả câu.</span>
+            // Cách tô đã ghi ngay trên văn bản: ở đây chỉ báo em đã tô hay chưa.
+            <><Icon as={Highlighter} /><span>{draft.evidence.length ? `Căn cứ em đã tô: câu ${draft.evidence.map((i) => i + 1).join(", ")}` : "Em chưa tô căn cứ cho câu này."}</span></>
           ) : (
             <span>Bấm vào câu trong văn bản để tô <b>câu căn cứ</b> cho câu trả lời này.</span>
           )
@@ -107,7 +108,7 @@ export function QuestionCard({ index, question: q, draft, active, result, onActi
       </div>
 
       {result && (
-        <div className={`feedback ${result.score >= 0.9 ? "good" : result.score >= 0.6 ? "part" : "bad"}`} aria-live="polite">
+        <div className={`feedback ${result.score >= 0.9 ? "good" : result.score >= 0.6 || pending ? "part" : "bad"}`} aria-live="polite">
           {result.cham_y?.du_phong && <p className="notice warn small fallback" role="status">{FALLBACK_NOTICE}</p>}
           {result.cham_y ? (
             <ItemsResult cy={result.cham_y} feedback={result.feedback} />
@@ -131,10 +132,12 @@ export function QuestionCard({ index, question: q, draft, active, result, onActi
 }
 
 function ResultChip({ r }: { r: GradedAnswer }) {
-  if (r.kind === "mcq") return <span className={`chip ${r.correct ? "good" : "bad"}`}>{r.correct ? "Đúng" : "Chưa đúng"}</span>;
+  // Câu còn được sửa: màu vàng "chưa xong", không phải đỏ "sai hẳn".
+  const low = r.trang_thai === "cho_sua" ? "warn" : "bad";
+  if (r.kind === "mcq") return <span className={`chip ${r.correct ? "good" : low}`}>{r.correct ? "Đúng" : "Chưa đúng"}</span>;
   if (r.score >= 0.9) return <span className="chip good">Đạt</span>;
   if (r.score >= 0.6) return <span className="chip warn">Đạt một phần</span>;
-  return <span className="chip bad">Cần sửa</span>;
+  return <span className={`chip ${low}`}>Cần sửa</span>;
 }
 
 /**

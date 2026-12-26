@@ -4,7 +4,7 @@ import { api, type PassageSummary } from "../api";
 import { genreName, skillName } from "../labels";
 import { applyEstimate, dayKey, MISSION_TEXT as T, missionFor, missionStatus, reasonText, REVIEW_MIN, todayMission, totalMinutes } from "../mission";
 import { useProgress } from "../store";
-import { ErrorBox } from "./common";
+import { ErrorBox, GenreTile } from "./common";
 import { Circle, CircleCheck, Icon } from "./icons";
 
 /// Thẻ "Nhiệm vụ hôm nay" ở đầu trang chủ: bài mới + lý do + phút, câu ôn đến hạn, trạng thái xong.
@@ -66,11 +66,11 @@ export function MissionCard({ passages, error, onRetry }: { passages: PassageSum
     <Shell aside={<span className="chip" aria-live="polite">{minutesLabel}</span>}>
       <ul className="mission-list">
         {summary && (
-          <li className={status.newDone ? "mission-item done" : "mission-item"}>
-            <Check done={status.newDone} />
+          <li className={status.newDone ? "mission-item main done" : "mission-item main"}>
+            {status.newDone ? <Check done /> : <GenreTile genre={summary.genre} />}
             <div className="mission-body">
               <span className="muted small">{status.redo ? T.redo : T.newPassage}</span>
-              <b>{summary.title}</b>
+              <b className="mission-title">{summary.title}</b>
               <span className="small">{reasonText(mission.reason)}</span>
               <span className="muted small">
                 {genreName[summary.genre]} · mức {summary.level}
@@ -80,7 +80,7 @@ export function MissionCard({ passages, error, onRetry }: { passages: PassageSum
             {status.newDone ? (
               <span className="chip good">{T.done}</span>
             ) : (
-              <Link className="btn primary sm" to={`/luyen/${summary.id}`} aria-label={`${T.start} bài ${summary.title}`}>{T.start}</Link>
+              <Link className="btn primary big" to={`/luyen/${summary.id}`} aria-label={`${T.start} bài ${summary.title}`}>{T.start}</Link>
             )}
           </li>
         )}

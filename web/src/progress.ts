@@ -183,6 +183,13 @@ export function defaultProfile(grade: Grade | null = null, now = new Date()): Pr
   return { grade, goal: defaultGoal(grade), minutesPerDay: 15, weeklyDays: 5, status: "skipped", at: now.toISOString() };
 }
 
+/// Lớp 6–7 chưa ôn thi vào 10 thì giao diện bớt nhắc đề thi (Kho đề vẫn mở được). Em nào tự chọn mục
+/// tiêu "Ôn thi vào 10" thì hiện đủ như lớp 8–9.
+export function lowKeyExams(p: Progress): boolean {
+  const grade = p.profile?.grade;
+  return (grade === 6 || grade === 7) && p.profile?.goal !== "on_thi_10";
+}
+
 /// Mức mặc định theo lớp khi chưa xếp mức: lớp 6 → 2, 7 → 4, 8 → 6, 9 → 8 (cùng ánh xạ của T25).
 export const defaultLevelForGrade = (grade: Grade) => 2 * (grade - 5);
 
