@@ -154,7 +154,6 @@ export function BottomSheet({ title, summary, defaultOpen = true, footer, childr
           className="sheet-head"
           aria-expanded={open}
           aria-controls={bodyId}
-          aria-label={`${title}${open ? ", đang mở. Bấm để thu gọn" : ", đang thu gọn. Bấm để mở"}. Mũi tên lên xuống để đổi chiều cao`}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -166,6 +165,7 @@ export function BottomSheet({ title, summary, defaultOpen = true, footer, childr
           <span className="sheet-title">
             <b>{title}</b>
             {summary && <span className="muted small">{summary}</span>}
+            <span className="sr-only">{open ? "Bấm để thu gọn." : "Bấm để mở."} Mũi tên lên xuống để đổi chiều cao.</span>
             <span className="spacer" />
             <Icon as={open ? ChevronDown : ChevronUp} size={18} />
           </span>

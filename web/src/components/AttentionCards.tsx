@@ -7,7 +7,7 @@ import { useState } from "react";
 import { ChevronDown, ClipboardX, Target, TrendingDown } from "lucide-react";
 import type { AssignmentRef, Attention, TeacherClass } from "../api";
 import { Icon } from "./icons";
-import { genreName, pct, skillName } from "../labels";
+import { genreName, pct, scoreTone, skillName } from "../labels";
 
 const dueText = (a: AssignmentRef) => (a.due_at ? `hạn ${new Date(a.due_at).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}` : "không đặt hạn");
 
@@ -51,7 +51,7 @@ function WeakestCard({ weakest }: { weakest: Attention["weakest"] }) {
         <>
           <p className="attention-big">{skillName[c.skill]} · {genreName[c.genre]}</p>
           <p className="row" style={{ margin: 0, gap: "0.5rem" }}>
-            <span className={`chip ${c.avg >= 0.8 ? "good" : c.avg >= 0.6 ? "warn" : "bad"}`}>{pct(c.avg)}</span>
+            <span className={`chip ${scoreTone(c.avg)}`}>{pct(c.avg)}</span>
             <span className="small muted">{c.n} câu · {c.students} học sinh</span>
           </p>
         </>

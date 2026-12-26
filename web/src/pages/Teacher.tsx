@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, onTeacherSessionExpired, type Gradebook, type TeacherClass } from "../api";
-import { ErrorBox, GenreChip, LevelChip, Loading, ScoreChip, SkillChip, useAsync } from "../components/common";
+import { ErrorBox, GenreChip, Loading, ScoreChip, SkillChip, useAsync } from "../components/common";
 import { AssignmentFilter, AttentionCards } from "../components/AttentionCards";
 import { PassageView } from "../components/PassageView";
 import { TeacherAccount } from "../components/TeacherAccount";
+import { Tabs } from "../components/Tabs";
 import { HeatCell } from "../components/HeatCell";
 import { ArrowLeft, Highlighter, Icon, RefreshCw } from "../components/icons";
 import { GENRES, SKILLS, genreName, skillName } from "../labels";
@@ -24,6 +25,7 @@ export function Teacher() {
   useEffect(() => onTeacherSessionExpired(() => setSession(null)), [setSession]);
   return (
     <div className="stack">
+      {!token && <h1 style={{ margin: 0 }}>Dành cho giáo viên</h1>}
       <TeacherAccount token={token} onToken={setSession} />
       {token ? <Classes token={token} /> : (
         <p className="small muted" style={{ margin: 0 }}>Người duyệt kho câu hỏi: <Link to="/duyet">vào trang duyệt</Link>.</p>
@@ -141,6 +143,7 @@ function ClaimClass({ token, onClaimed }: { token: string; onClaimed: (id: strin
 const SHORT = { nhan_biet: "NB", thong_hieu: "TH", van_dung: "VD" } as const;
 
 type Tab = "bang-diem" | "giao-bai" | "bai-lam" | "hoc-sinh";
+const TABS: [Tab, string][] = [["bang-diem", "Bảng điểm"], ["giao-bai", "Giao bài"], ["bai-lam", "Bài làm"], ["hoc-sinh", "Học sinh"]];
 
 function Dashboard({ token, classId, onBack }: { token: string; classId: string; onBack: () => void }) {
   const cls = useAsync(() => api.teacherClass(token, classId), [token, classId]);
@@ -174,11 +177,7 @@ function Dashboard({ token, classId, onBack }: { token: string; classId: string;
         <span className="spacer" />
         <button className="btn sm" onClick={refresh}><Icon as={RefreshCw} />Làm mới</button>
       </div>
-      <div className="tabs" role="tablist">
-        {([["bang-diem", "Bảng điểm"], ["giao-bai", "Giao bài"], ["bai-lam", "Bài làm"], ["hoc-sinh", "Học sinh"]] as [Tab, string][]).map(([t, label]) => (
-          <button key={t} role="tab" aria-selected={tab === t} onClick={() => { setTab(t); setOpenSubmission(null); }}>{label}</button>
-        ))}
-      </div>
+      <Tabs id="lop" label="Phần của lớp" tabs={TABS} value={tab} onChange={(t) => { setTab(t); setOpenSubmission(null); }}>
       {(tab === "bang-diem" || (tab === "bai-lam" && !openSubmission)) && (
         <AssignmentFilter assignments={c.assignments} value={assignment} onChange={setAssignment} />
       )}
@@ -191,6 +190,7 @@ function Dashboard({ token, classId, onBack }: { token: string; classId: string;
         ? <SubmissionView token={token} classId={c.id} id={openSubmission} onBack={() => setOpenSubmission(null)} />
         : <Submissions book={book.data} onOpen={setOpenSubmission} />)}
       {tab === "hoc-sinh" && <Members token={token} cls={c} onChanged={refresh} />}
+      </Tabs>
     </div>
   );
 }
@@ -225,14 +225,14 @@ function Members({ token, cls: c, onChanged }: { token: string; cls: TeacherClas
       {c.members.length === 0 ? <p className="muted" style={{ margin: 0 }}>Chưa có học sinh. Đưa mã lớp <b>{c.code}</b> cho học sinh vào mục “Lớp của em”.</p> : (
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Biệt danh</th><th>Bài đã nộp</th><th /></tr></thead>
+            <thead><tr><th>Biệt danh</th><th>Bài đã nộp</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
             <tbody>
               {c.members.map((m) => (
                 <tr key={m.id}>
                   <td>{m.nickname}<div className="small muted">Vào lớp {new Date(m.joined_at).toLocaleDateString("vi-VN")}</div></td>
                   <td>{m.submission_count}</td>
                   <td style={{ textAlign: "right" }}>
-                    <button className="btn sm danger" onClick={() => remove(m)} disabled={busy !== null} aria-label={`Xoá ${m.nickname} khỏi lớp`}>
+                    <button className="btn sm ghost danger" onClick={() => remove(m)} disabled={busy !== null} aria-label={`Xoá ${m.nickname} khỏi lớp`}>
                       {busy === m.id ? "Đang xoá…" : "Xoá"}
                     </button>
                   </td>
@@ -253,8 +253,8 @@ function GradebookView({ book, loading, error }: { book: Gradebook | null; loadi
   const cols = GENRES.flatMap((g) => SKILLS.map((s) => ({ g, s })));
   return (
     <div className="card">
-      <p className="small muted">Điểm trung bình theo kỹ năng trong từng thể loại. Đỏ dưới 60%, vàng 60–79%, xanh từ 80%.</p>
-      <div className="table-wrap">
+      <p className="small muted">Điểm trung bình theo kỹ năng trong từng thể loại: <span className="chip good">từ 80%</span> <span className="chip mid">60–79%</span> <span className="chip low">dưới 60%</span></p>
+      <div className="table-wrap" role="region" aria-label="Bảng điểm" tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -300,45 +300,36 @@ function Assign({ token, cls, onAssigned }: { token: string; cls: TeacherClass; 
     <div className="stack">
       {cls.assignments.length > 0 && (
         <div className="card">
-          <h3>Đã giao</h3>
-          <table>
-            <thead><tr><th>Bài</th><th>Thể loại</th><th>Hạn</th><th>Đã nộp</th></tr></thead>
-            <tbody>
-              {cls.assignments.map((a) => (
-                <tr key={a.id}>
-                  <td>{a.title}</td><td><GenreChip genre={a.genre} /></td>
-                  <td>{a.due_at ? new Date(a.due_at).toLocaleString("vi-VN") : "–"}</td>
-                  <td>{a.submitted}/{cls.members.length}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <h2>Đã giao</h2>
+          <ul className="assign-list">
+            {cls.assignments.map((a) => (
+              <li key={a.id}>
+                <span className="assign-main"><b>{a.title}</b><span className="small muted">{a.due_at ? `Hạn ${new Date(a.due_at).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}` : "Không đặt hạn"}</span></span>
+                <GenreChip genre={a.genre} />
+                <span className="assign-count">Đã nộp <b>{a.submitted}/{cls.members.length}</b></span>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
       <div className="card stack">
-        <h3>Giao bài từ kho</h3>
+        <h2>Giao bài từ kho</h2>
         <div className="field" style={{ maxWidth: 320 }}>
           <label htmlFor="due">Hạn nộp (không bắt buộc)</label>
           <input id="due" type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} />
         </div>
-        {msg && <div className="notice small">{msg}</div>}
+        {msg && <div className="notice small" role="status">{msg}</div>}
         {err && <ErrorBox message={err} />}
         {passages.loading && <Loading />}
-        <div className="table-wrap">
-          <table>
-            <tbody>
-              {(passages.data ?? []).map((p) => (
-                <tr key={p.id}>
-                  <td><b>{p.title}</b><div className="small muted">{p.author}</div></td>
-                  <td><GenreChip genre={p.genre} /></td>
-                  <td><LevelChip level={p.level} /></td>
-                  <td>Lớp {p.grade}</td>
-                  <td><button className="btn sm" onClick={() => assign(p.id)}>{assigned.has(p.id) ? "Cập nhật hạn" : "Giao"}</button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ul className="assign-list">
+          {(passages.data ?? []).map((p) => (
+            <li key={p.id}>
+              <span className="assign-main"><b>{p.title}</b><span className="small muted">Lớp {p.grade} · mức {p.level}{p.author ? ` · ${p.author}` : ""}</span></span>
+              <GenreChip genre={p.genre} />
+              <button className="btn sm" onClick={() => assign(p.id)} aria-label={`${assigned.has(p.id) ? "Cập nhật hạn" : "Giao"} bài ${p.title}`}>{assigned.has(p.id) ? "Cập nhật hạn" : "Giao"}</button>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
@@ -349,13 +340,13 @@ function Submissions({ book, onOpen }: { book: Gradebook | null; onOpen: (id: st
   return (
     <div className="card table-wrap">
       <table>
-        <thead><tr><th>Thời gian</th><th>Học sinh</th><th>Bài</th><th>Điểm</th><th /></tr></thead>
+        <thead><tr><th>Học sinh</th><th>Bài</th><th>Điểm</th><th><span className="sr-only">Thao tác</span></th></tr></thead>
         <tbody>
           {book.submissions.map((s) => (
             <tr key={s.id}>
-              <td>{new Date(s.created_at).toLocaleString("vi-VN")}</td>
-              <td>{s.nickname}</td><td>{s.title}</td><td><ScoreChip score={s.score} /></td>
-              <td><button className="btn sm" onClick={() => onOpen(s.id)}>Xem</button></td>
+              <td>{s.nickname}<div className="small muted">{new Date(s.created_at).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" })}</div></td>
+              <td className="wrap">{s.title}</td><td><ScoreChip score={s.score} /></td>
+              <td><button className="btn sm" onClick={() => onOpen(s.id)} aria-label={`Xem bài ${s.title} của ${s.nickname}`}>Xem</button></td>
             </tr>
           ))}
         </tbody>
@@ -378,7 +369,7 @@ function SubmissionView({ token, classId, id, onBack }: { token: string; classId
         <ScoreChip score={s.score} />
       </div>
       <div className="practice">
-        <article className="card reader">
+        <article className="card reader" tabIndex={0} aria-label="Văn bản">
           <div className="hint-bar"><Icon as={Highlighter} /><span>Câu {active + 1}: <span className="mark-evidence">vàng</span> là căn cứ đáp án, <span className="mark-pick">gạch xanh</span> là câu học sinh tô.</span></div>
           <PassageView sentences={s.sentences} isPoem={s.genre === "tho"} picked={a?.evidence ?? []} expected={a?.expected_evidence ?? []} />
         </article>
@@ -389,6 +380,7 @@ function SubmissionView({ token, classId, id, onBack }: { token: string; classId
                 {x.evidence_ok === true && <span className="chip good">Căn cứ đúng</span>}
                 {x.evidence_ok === false && <span className="chip bad">Căn cứ sai</span>}
                 {x.graded_by === "model" && <span className="chip">AI chấm</span>}
+                <button type="button" className="btn sm see-evidence" aria-pressed={i === active} aria-label={`Xem căn cứ câu ${i + 1}`} onClick={() => setActive(i)}>Xem căn cứ</button>
               </div>
               <div className="prompt">{x.prompt}</div>
               {x.kind === "mcq" ? <p>Chọn: <b>{x.choice !== null ? "ABCDEF"[x.choice] : "bỏ trống"}</b></p> : <p style={{ whiteSpace: "pre-wrap" }}>{x.text || <i className="muted">bỏ trống</i>}</p>}

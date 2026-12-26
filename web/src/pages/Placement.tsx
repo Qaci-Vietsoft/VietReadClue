@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../api";
 import { ErrorBox, GenreChip, Loading, useAsync } from "../components/common";
 import { PassageView } from "../components/PassageView";
+import { choiceKeys, choiceTab } from "../components/keys";
 import { nextPlacementIndex, placementLevel } from "../progress";
 import { useProgress } from "../store";
 
@@ -90,9 +91,9 @@ export function Placement() {
       </article>
       <section className="question active">
         <div className="prompt">{item.question.prompt}</div>
-        <div className="choices" role="radiogroup">
+        <div className="choices" role="radiogroup" aria-label="Lựa chọn" onKeyDown={choiceKeys}>
           {(item.question.choices ?? []).map((c, i) => (
-            <button key={i} type="button" className="choice" role="radio" aria-checked={choice === i} onClick={() => setChoice(i)}>
+            <button key={i} type="button" className="choice" role="radio" aria-checked={choice === i} tabIndex={choiceTab(choice, i)} onClick={() => setChoice(i)}>
               <span className="key">{KEYS[i]}</span><span>{c}</span>
             </button>
           ))}
