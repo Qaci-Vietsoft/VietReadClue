@@ -1,0 +1,168 @@
+{
+  "slug": "em-chua-biet",
+  "title": "Nói “em chưa biết”",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản nghị luận viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 28/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "nghi_luan",
+  "grade": 7,
+  "body": "Trong lớp tôi, câu khó nói nhất không phải là một câu tiếng Anh dài. Đó là ba chữ: “Em chưa biết.”\nChúng ta ngại nói câu ấy vì sợ bị cười. Thế là có bạn gật đầu cho qua, có bạn chép vội bài của người bên cạnh, có bạn trả lời bừa. Nhìn bên ngoài, giờ học vẫn trôi chảy. Nhưng chỗ chưa hiểu thì còn nguyên, và bài sau lại xây lên trên cái chỗ trống ấy.\nThật ra, biết mình chưa biết đã là một hiểu biết. Người thợ giỏi là người biết rõ mối nối nào chưa chắc để làm lại. Bác sĩ giỏi không đoán bệnh cho xong mà nói: “Tôi cần xét nghiệm thêm.” Không ai vì thế mà coi thường họ. Trái lại, ta tin họ hơn.\nCó người sẽ hỏi: cứ nói “em chưa biết” thì có phải là lười không? Có thể, nếu câu nói dừng lại ở đó. “Em chưa biết” chỉ có giá trị khi đi cùng một câu nữa: “Em sẽ tìm hiểu” hoặc “Cô giảng lại giúp em chỗ này.” Chữ “chưa” khác chữ “không” ở chỗ nó để ngỏ một cánh cửa.\nNgười nghe cũng có phần của mình. Một tiếng cười chế giễu có thể khiến cả lớp im lặng suốt nhiều tuần. Vì vậy, khi một bạn dám nói mình chưa hiểu, điều tử tế nhất ta có thể làm là lắng nghe câu trả lời cùng bạn. Biết đâu, ta cũng chưa hiểu thật.",
+  "questions": [
+    {
+      "id": "ef3b9743-253b-5f05-8304-7e283b29b3a1",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Theo văn bản, vì sao nhiều bạn ngại nói “em chưa biết”?",
+      "choices": [
+        "Vì sợ bị cười",
+        "Vì không thích môn học",
+        "Vì thầy cô không cho nói",
+        "Vì đã hiểu hết bài"
+      ],
+      "answer_index": 0,
+      "evidence": [
+        "Chúng ta ngại nói câu ấy vì sợ bị cười"
+      ],
+      "explanation": "Đoạn hai nêu trực tiếp lí do.",
+      "choice_explanations": [
+        null,
+        "Bài không nhắc tới việc thích hay không thích môn học.",
+        "Bài không nói thầy cô cấm.",
+        "Bài nói chỗ chưa hiểu vẫn còn nguyên."
+      ]
+    },
+    {
+      "id": "170d4945-03c8-5c51-b437-98cfe8082961",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Theo tác giả, câu “em chưa biết” có giá trị khi nào?",
+      "choices": [
+        "Khi nói thật to trước cả lớp",
+        "Khi được các bạn vỗ tay khen",
+        "Khi đi cùng lời sẽ tìm hiểu thêm",
+        "Khi chỉ nói riêng với bạn thân"
+      ],
+      "answer_index": 2,
+      "evidence": [
+        "“Em chưa biết” chỉ có giá trị khi đi cùng một câu nữa"
+      ],
+      "explanation": "Đoạn bốn nêu điều kiện này để phân biệt với sự lười biếng.",
+      "choice_explanations": [
+        "Tác giả không bàn tới giọng nói.",
+        "Bài chỉ mong người nghe đừng chế giễu.",
+        null,
+        "Ví dụ trong bài là lời nói với cô giáo."
+      ]
+    },
+    {
+      "id": "5ce1202c-926a-5417-9d0f-019294e5a0b8",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Tác giả nhắc đến người thợ giỏi và bác sĩ giỏi nhằm mục đích gì?",
+      "choices": [
+        "Khuyên học sinh sớm chọn nghề cho mình",
+        "So sánh xem nghề nào khó hơn",
+        "Chê những người làm việc quá chậm",
+        "Chứng minh người giỏi cũng nhận điều mình chưa chắc"
+      ],
+      "answer_index": 3,
+      "evidence": [
+        "Người thợ giỏi là người biết rõ mối nối nào chưa chắc để làm lại",
+        "Trái lại, ta tin họ hơn"
+      ],
+      "explanation": "Hai ví dụ là bằng chứng cho ý “biết mình chưa biết đã là một hiểu biết”.",
+      "choice_explanations": [
+        "Bài bàn về cách học, không bàn việc chọn nghề.",
+        "Hai nghề được nêu cạnh nhau để cùng làm rõ một ý.",
+        "Tác giả khen sự cẩn thận của họ.",
+        null
+      ]
+    },
+    {
+      "id": "c5c8dc05-9d91-5166-85fa-2f6772f370ca",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Theo em, chữ “chưa” khác chữ “không” như thế nào trong câu “Chữ ‘chưa’ khác chữ ‘không’ ở chỗ nó để ngỏ một cánh cửa”?",
+      "rubric": [
+        {
+          "y": "“Không” là dừng lại, khép lại",
+          "tu_khoa": [
+            "dừng lại",
+            "khép lại",
+            "chấm dứt",
+            "bỏ cuộc",
+            "từ bỏ",
+            "đóng lại",
+            "kết thúc"
+          ],
+          "goi_y": "Khi nói “em không biết” rồi thôi, việc học sẽ ra sao?"
+        },
+        {
+          "y": "“Chưa” cho thấy còn có thể học, sẽ biết",
+          "tu_khoa": [
+            "sẽ biết",
+            "có thể học",
+            "cơ hội",
+            "tiếp tục",
+            "tương lai",
+            "tìm hiểu",
+            "cố gắng",
+            "khả năng"
+          ],
+          "goi_y": "Hình ảnh cánh cửa gợi điều gì có thể xảy ra tiếp theo?"
+        }
+      ],
+      "evidence": [
+        "Chữ “chưa” khác chữ “không” ở chỗ nó để ngỏ một cánh cửa"
+      ],
+      "explanation": "“Chưa” hàm ý sẽ còn học tiếp, còn “không” dễ thành lời kết thúc."
+    },
+    {
+      "id": "6331f038-5b31-584b-94a6-f5db8589cc9b",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Em sẽ làm gì để lớp mình có nhiều bạn dám nói “em chưa hiểu” hơn? (Viết 5–7 dòng.)",
+      "rubric": [
+        {
+          "y": "Nêu việc làm cụ thể",
+          "tu_khoa": [
+            "không cười",
+            "không chế giễu",
+            "giảng lại",
+            "giúp bạn",
+            "hỏi trước",
+            "hộp thư",
+            "nhóm học",
+            "lắng nghe",
+            "giơ tay"
+          ],
+          "goi_y": "Em có thể bắt đầu từ thái độ của mình hoặc một hoạt động nhỏ của lớp."
+        },
+        {
+          "y": "Giải thích vì sao việc ấy có ích",
+          "tu_khoa": [
+            "bởi vì",
+            "để các bạn",
+            "tự tin",
+            "mạnh dạn",
+            "không sợ",
+            "thoải mái",
+            "nhờ đó"
+          ],
+          "goi_y": "Việc của em tác động thế nào tới bạn đang ngại?"
+        }
+      ],
+      "evidence": [
+        "Một tiếng cười chế giễu có thể khiến cả lớp im lặng suốt nhiều tuần"
+      ],
+      "explanation": "Bài làm cần một việc làm được ngay và lí do rõ ràng."
+    }
+  ]
+}

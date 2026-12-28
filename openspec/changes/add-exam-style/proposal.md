@@ -14,7 +14,7 @@ Nguyên nhân nằm trong mã: lệnh soạn câu cố định 3 trắc nghiệm
 - **Câu đếm số lượng** ("ghi lại ba hình ảnh") có `so_can`, điểm chia theo số đáp án đúng.
 - **Điểm theo mô hình khi mô hình đã chấm**, từ khoá không còn kéo điểm lên (sửa trong `add-rubric-item-grading`).
 - **21 bài luyện có câu tự luận thay trắc nghiệm.** 63 câu mới ở trạng thái nháp. Khi giáo viên đã duyệt và AI chấm đang bật, học sinh chỉ thấy câu tự luận. Trắc nghiệm được giữ cho bài xếp mức.
-- 4 đề nháp (2 lớp 9, 1 lớp 6, 1 lớp 7) và phiếu duyệt cho giáo viên Ngữ văn.
+- 10 đề nháp (4 lớp 9, 3 lớp 6, 3 lớp 7) và phiếu duyệt cho giáo viên Ngữ văn.
 
 ## Capabilities
 
@@ -30,5 +30,5 @@ Nguyên nhân nằm trong mã: lệnh soạn câu cố định 3 trắc nghiệm
 
 - Máy chủ: `exam.rs`, mới `exam_style.rs`, `drafting.rs`, `bin/{seed,draft_content}.rs`, `grading.rs`, `routes/practice.rs`; `llm-gateway` thêm `Task::DraftExam`. Không có migration.
 - Nội dung: `content/exams/`, `content/exams/templates/`, `content/seed/`.
-- Web: không đổi trong change này.
-- Người: giáo viên Ngữ văn duyệt 4 đề và 63 câu; chốt các giả định ghi trong `gia_dinh` của khung; gán nhãn ít nhất 80 bài để đạt ngưỡng T24 trước khi bật AI chấm.
+- Web: trang chủ mời đề đúng lớp, Kho đề xếp đề luyện lên đầu. `GET /api/exams` trả thêm `khoi`, `ky_thi`, `loai`.
+- Người: giáo viên Ngữ văn duyệt 10 đề và 63 câu; chốt các giả định ghi trong `gia_dinh` của khung; gán nhãn ít nhất 80 bài để đạt ngưỡng T24 trước khi bật AI chấm.

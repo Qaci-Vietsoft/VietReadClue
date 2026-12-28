@@ -116,7 +116,7 @@ Trong cùng giai đoạn, 5 luồng chạy song song. Trong một luồng, làm 
 | [T25-1](T25-day-chuyen-noi-dung-60-bai-300-cau-hieu-chinh-do-kho.md) | Danh sách nguồn được phép dùng | 4 · Nội dung | FR-030 | `add-content-pipeline` · 1 | — | 2 |  | Chưa làm |
 | [T25-2](T25-day-chuyen-noi-dung-60-bai-300-cau-hieu-chinh-do-kho.md) | Lệnh soạn đề, nạp và xuất câu đã duyệt | 4 · Nội dung | FR-032, FR-033 | `add-content-pipeline` · 3, 4 | — (merge sau T23-1 vì cùng sửa lời nhắc soạn câu) | 4,5 | agent · PR #9 · v0.1 | Xong |
 | [T28-1](T28-trien-khai-demo-lop-mau-kich-ban-7-phut.md) | Đưa bản hiện tại lên mạng | 5 · Hạ tầng, pháp lý | FR-120, FR-121, FR-122 | `deploy-demo` · 1, 2, 3 | — | 5 |  | Chưa làm |
-| [T29-1](T29-chuan-bi-thu-nghiem-dong-y-ph-chi-so-dat-truoc.md) | Chính sách dữ liệu và phiếu đồng ý | 5 · Hạ tầng, pháp lý | FR-130 | `prepare-pilot` · 1 | — (việc người, bắt đầu ngay vì chờ duyệt lâu) | 3 |  | Chưa làm |
+| [T29-1](T29-chuan-bi-thu-nghiem-dong-y-ph-chi-so-dat-truoc.md) | Chính sách dữ liệu và phiếu đồng ý | 5 · Hạ tầng, pháp lý | FR-130 | `prepare-pilot` · 1 | — (việc người, bắt đầu ngay vì chờ duyệt lâu) | 3 |  | Có bản nháp, chờ pháp chế duyệt |
 | [T35-1](T35-so-truc-tiep-doi-thu.md) | So trực tiếp với HocKha, Azota, OLM | 5 · Hạ tầng, pháp lý | FR-050 | `(tài liệu)` · — | — (việc người) | 2 |  | Chưa làm |
 
 ### MVP (69,5 ngày công)
@@ -127,34 +127,34 @@ Trong cùng giai đoạn, 5 luồng chạy song song. Trong một luồng, làm 
 | [T24-3](T24-bo-do-chat-luong-cham.md) | Đo thật và quyết định bật máy chấm | 1 · Chấm bài (máy chủ) | FR-023 | `add-grading-eval` · 3, 5 | T23-2, T24-1, T24-2 | 1 |  | Chưa làm |
 | [T26-2](T26-vong-sua-goi-y-ba-bac-to-cum-tu.md) | Lần làm, khoá điểm, sửa một lần | 1 · Chấm bài (máy chủ) | FR-060, FR-061 | `add-revise-loop` · 1, 2 | T23-1 | 4 | agent · PR #19 | Xong |
 | [T26-4](T26-vong-sua-goi-y-ba-bac-to-cum-tu.md) | Gợi ý 3 bậc | 1 · Chấm bài (máy chủ) | FR-063 | `add-revise-loop` · 4 | T26-2, T23-2 | 3 | 24/12 | Xong |
-| [T31-4](T31-de-thi-thu-doc-hieu-vao-10-theo-mau-tinh.md) | Chấm theo thang điểm đề | 1 · Chấm bài (máy chủ) | FR-072 | `add-mock-exam` · 4 | T23-1, T26-2, T31-1 | 2 |  | Chưa làm |
-| [T36-1](T36-chiu-tai-khi-ca-lop-nop.md) | Đo tải khi cả lớp nộp cùng lúc | 1 · Chấm bài (máy chủ) | FR-140 | `(system design SD-06)` · — | T23-2, T28-1 | 1 |  | Chưa làm |
+| [T31-4](T31-de-thi-thu-doc-hieu-vao-10-theo-mau-tinh.md) | Chấm theo thang điểm đề | 1 · Chấm bài (máy chủ) | FR-072 | `add-mock-exam` · 4 | T23-1, T26-2, T31-1 | 2 |  | Xong, chờ merge |
+| [T36-1](T36-chiu-tai-khi-ca-lop-nop.md) | Đo tải khi cả lớp nộp cùng lúc | 1 · Chấm bài (máy chủ) | FR-140 | `(system design SD-06)` · — | T23-2, T28-1 | 1 |  | Đo ở máy xong (40 em: p95 55 ms), chờ đo trên Azure |
 | [T26-5](T26-vong-sua-goi-y-ba-bac-to-cum-tu.md) | Giao diện vòng sửa | 2 · App học sinh | FR-065 | `add-revise-loop` · 5, 6 | T23-3, T26-1, T26-2, T26-4 | 2,5 | 24/12 | Xong (còn ảnh chụp 390px) |
-| [T34-2](T34-lam-quen-3-buoc-va-nhiem-vu-hom-nay.md) | Nhiệm vụ hôm nay | 2 · App học sinh | FR-102 | `add-daily-mission` · 3 | T34-1 | 2,5 |  | Chưa làm |
-| [T31-5](T31-de-thi-thu-doc-hieu-vao-10-theo-mau-tinh.md) | Chữa đề, GV giao đề cho lớp | 2 · App học sinh | FR-074, FR-075 | `add-mock-exam` · 6, 7, 8 | T26-5, T31-2, T31-4, T27-2 | 3 |  | Chưa làm |
-| [T27-2](T27-tai-khoan-giao-vien-dang-nhap-google-vao-lop-bang-link.md) | Nhiều lớp, phân quyền, xoá HS | 3 · App giáo viên | FR-041, FR-043 | `add-teacher-accounts` · 4, 6 | T27-1 | 3,5 |  | Chưa làm |
-| [T27-3](T27-tai-khoan-giao-vien-dang-nhap-google-vao-lop-bang-link.md) | Vào lớp bằng link hoặc QR | 3 · App giáo viên | FR-042 | `add-teacher-accounts` · 5 | T27-2 | 1,5 |  | Chưa làm |
-| [T32-1](T32-giao-vien-nhap-van-ban-rieng-ai-soan-cau-duyet-giao.md) | Văn bản riêng của GV, soạn nháp | 3 · App giáo viên | FR-080, FR-081 | `add-teacher-import` · 1, 2, 3 | T27-2 | 4,5 |  | Chưa làm |
-| [T32-2](T32-giao-vien-nhap-van-ban-rieng-ai-soan-cau-duyet-giao.md) | Duyệt, giao bài, nhập PDF | 3 · App giáo viên | FR-083, FR-082 | `add-teacher-import` · 4, 5, 6 | T32-1 | 4 |  | Chưa làm |
-| [T33-1](T33-bang-diem-ai-can-chu-y-giao-vien-sua-tung-y-xuat-csv.md) | GV sửa điểm từng ý | 3 · App giáo viên | FR-090, FR-092 | `add-class-grading-review` · 1, 2, 4 | T23-1, T27-2 | 5 |  | Chưa làm |
-| [T33-3](T33-bang-diem-ai-can-chu-y-giao-vien-sua-tung-y-xuat-csv.md) | Duyệt xong, xuất CSV | 3 · App giáo viên | FR-093, FR-094 | `add-class-grading-review` · 5, 6, 7 | T33-1 | 2,5 |  | Chưa làm |
-| [T30-1](T30-bao-cao-phu-huynh-toi-thieu.md) | Tính báo cáo phụ huynh | 3 · App giáo viên | FR-110 | `add-parent-report` · 1 | T31-4, T33-1, T34-1 (viết trước được với dữ liệu mẫu) | 2,5 |  | Chưa làm |
-| [T30-2](T30-bao-cao-phu-huynh-toi-thieu.md) | Màn báo cáo phụ huynh | 3 · App giáo viên | FR-111, FR-112 | `add-parent-report` · 2, 3, 4 | T30-1 | 3,5 |  | Chưa làm |
+| [T34-2](T34-lam-quen-3-buoc-va-nhiem-vu-hom-nay.md) | Nhiệm vụ hôm nay | 2 · App học sinh | FR-102 | `add-daily-mission` · 3 | T34-1 | 2,5 |  | Xong, chờ merge |
+| [T31-5](T31-de-thi-thu-doc-hieu-vao-10-theo-mau-tinh.md) | Chữa đề, GV giao đề cho lớp | 2 · App học sinh | FR-074, FR-075 | `add-mock-exam` · 6, 7, 8 | T26-5, T31-2, T31-4, T27-2 | 3 |  | Xong, chờ merge |
+| [T27-2](T27-tai-khoan-giao-vien-dang-nhap-google-vao-lop-bang-link.md) | Nhiều lớp, phân quyền, xoá HS | 3 · App giáo viên | FR-041, FR-043 | `add-teacher-accounts` · 4, 6 | T27-1 | 3,5 |  | Xong, chờ merge |
+| [T27-3](T27-tai-khoan-giao-vien-dang-nhap-google-vao-lop-bang-link.md) | Vào lớp bằng link hoặc QR | 3 · App giáo viên | FR-042 | `add-teacher-accounts` · 5 | T27-2 | 1,5 |  | Xong, chờ merge (còn quét QR bằng điện thoại) |
+| [T32-1](T32-giao-vien-nhap-van-ban-rieng-ai-soan-cau-duyet-giao.md) | Văn bản riêng của GV, soạn nháp | 3 · App giáo viên | FR-080, FR-081 | `add-teacher-import` · 1, 2, 3 | T27-2 | 4,5 |  | Xong, chờ merge |
+| [T32-2](T32-giao-vien-nhap-van-ban-rieng-ai-soan-cau-duyet-giao.md) | Duyệt, giao bài, nhập PDF | 3 · App giáo viên | FR-083, FR-082 | `add-teacher-import` · 4, 5, 6 | T32-1 | 4 |  | Xong, chờ merge (còn thử AI soạn thật) |
+| [T33-1](T33-bang-diem-ai-can-chu-y-giao-vien-sua-tung-y-xuat-csv.md) | GV sửa điểm từng ý | 3 · App giáo viên | FR-090, FR-092 | `add-class-grading-review` · 1, 2, 4 | T23-1, T27-2 | 5 |  | Xong, chờ merge |
+| [T33-3](T33-bang-diem-ai-can-chu-y-giao-vien-sua-tung-y-xuat-csv.md) | Duyệt xong, xuất CSV | 3 · App giáo viên | FR-093, FR-094 | `add-class-grading-review` · 5, 6, 7 | T33-1 | 2,5 |  | Xong, chờ merge (còn mở CSV bằng Excel) |
+| [T30-1](T30-bao-cao-phu-huynh-toi-thieu.md) | Tính báo cáo phụ huynh | 3 · App giáo viên | FR-110 | `add-parent-report` · 1 | T31-4, T33-1, T34-1 (viết trước được với dữ liệu mẫu) | 2,5 |  | Xong, chờ merge |
+| [T30-2](T30-bao-cao-phu-huynh-toi-thieu.md) | Màn báo cáo phụ huynh | 3 · App giáo viên | FR-111, FR-112 | `add-parent-report` · 2, 3, 4 | T30-1 | 3,5 |  | Xong, chờ merge (còn giáo viên đọc thử) |
 | [T25-3](T25-day-chuyen-noi-dung-60-bai-300-cau-hieu-chinh-do-kho.md) | Hiệu chỉnh độ khó | 4 · Nội dung | FR-031 | `add-content-pipeline` · 2 | T25-1 | 3 |  | Chưa làm |
-| [T25-4](T25-day-chuyen-noi-dung-60-bai-300-cau-hieu-chinh-do-kho.md) | Lô 1: 30 bài truyện, thơ | 4 · Nội dung | FR-034 | `add-content-pipeline` · 5 | T25-2 | 5 |  | Chưa làm |
-| [T25-5](T25-day-chuyen-noi-dung-60-bai-300-cau-hieu-chinh-do-kho.md) | Lô 2: 30 bài nghị luận, thông tin | 4 · Nội dung | FR-035 | `add-content-pipeline` · 5 | T25-2 | 5 |  | Chưa làm |
-| [T31-3](T31-de-thi-thu-doc-hieu-vao-10-theo-mau-tinh.md) | 2 đề Hà Nội 2026 | 4 · Nội dung | FR-071 | `add-mock-exam` · 2 | T31-1, T25-2 | 2 |  | Chưa làm |
-| [T28-2](T28-trien-khai-demo-lop-mau-kich-ban-7-phut.md) | Lớp mẫu và kịch bản demo | 5 · Hạ tầng, pháp lý | FR-123, FR-124 | `deploy-demo` · 4, 5, 6 | Các ticket MVP khác | 4 |  | Chưa làm |
+| [T25-4](T25-day-chuyen-noi-dung-60-bai-300-cau-hieu-chinh-do-kho.md) | Lô 1: 30 bài truyện, thơ | 4 · Nội dung | FR-034 | `add-content-pipeline` · 5 | T25-2 | 5 |  | Đang làm: 6 bài nháp ở `content/drafts`, chờ duyệt |
+| [T25-5](T25-day-chuyen-noi-dung-60-bai-300-cau-hieu-chinh-do-kho.md) | Lô 2: 30 bài nghị luận, thông tin | 4 · Nội dung | FR-035 | `add-content-pipeline` · 5 | T25-2 | 5 |  | Đang làm: 6 bài nháp ở `content/drafts`, chờ duyệt |
+| [T31-3](T31-de-thi-thu-doc-hieu-vao-10-theo-mau-tinh.md) | 2 đề Hà Nội 2026 | 4 · Nội dung | FR-071 | `add-mock-exam` · 2 | T31-1, T25-2 | 2 |  | Có 4 đề, chờ giáo viên duyệt |
+| [T28-2](T28-trien-khai-demo-lop-mau-kich-ban-7-phut.md) | Lớp mẫu và kịch bản demo | 5 · Hạ tầng, pháp lý | FR-123, FR-124 | `deploy-demo` · 4, 5, 6 | Các ticket MVP khác | 4 |  | Lớp mẫu và kịch bản xong, chờ dựng bản demo |
 
 ### Thử nghiệm (18 ngày công)
 
 | Ticket | Việc | Luồng | Feature | Change · nhóm task | Phụ thuộc | Ngày công | Ai làm | Trạng thái |
 |---|---|---|---|---|---|---|---|---|
 | [T36-2](T36-chiu-tai-khi-ca-lop-nop.md) | Hàng đợi chấm (nếu T36-1 vượt 5%) | 1 · Chấm bài (máy chủ) | FR-141 | `(system design SD-06)` · — | T36-1 | 3 |  | Chưa làm |
-| [T34-3](T34-lam-quen-3-buoc-va-nhiem-vu-hom-nay.md) | Mục tiêu và tổng kết tuần | 2 · App học sinh | FR-103 | `add-daily-mission` · 4, 5 | T34-2 | 2 |  | Chưa làm |
-| [T29-2](T29-chuan-bi-thu-nghiem-dong-y-ph-chi-so-dat-truoc.md) | Đồng ý phụ huynh, rút và xoá | 5 · Hạ tầng, pháp lý | FR-131, FR-132 | `prepare-pilot` · 2, 3 | T29-1, T27-2 | 5 |  | Chưa làm |
-| [T29-3](T29-chuan-bi-thu-nghiem-dong-y-ph-chi-so-dat-truoc.md) | Ghi danh, sự kiện ẩn danh, thống kê | 5 · Hạ tầng, pháp lý | FR-133, FR-134 | `prepare-pilot` · 4, 5, 6 | T29-2, T31-3 | 5 |  | Chưa làm |
-| [T29-4](T29-chuan-bi-thu-nghiem-dong-y-ph-chi-so-dat-truoc.md) | Trang đặt trước, bản thử nghiệm | 5 · Hạ tầng, pháp lý | FR-135, FR-136 | `prepare-pilot` · 7, 8, 9 | T30-2, T28-1 | 3 |  | Chưa làm |
+| [T34-3](T34-lam-quen-3-buoc-va-nhiem-vu-hom-nay.md) | Mục tiêu và tổng kết tuần | 2 · App học sinh | FR-103 | `add-daily-mission` · 4, 5 | T34-2 | 2 |  | Xong, chờ merge |
+| [T29-2](T29-chuan-bi-thu-nghiem-dong-y-ph-chi-so-dat-truoc.md) | Đồng ý phụ huynh, rút và xoá | 5 · Hạ tầng, pháp lý | FR-131, FR-132 | `prepare-pilot` · 2, 3 | T29-1, T27-2 | 5 |  | Xong, chờ merge |
+| [T29-3](T29-chuan-bi-thu-nghiem-dong-y-ph-chi-so-dat-truoc.md) | Ghi danh, sự kiện ẩn danh, thống kê | 5 · Hạ tầng, pháp lý | FR-133, FR-134 | `prepare-pilot` · 4, 5, 6 | T29-2, T31-3 | 5 |  | Xong, chờ merge |
+| [T29-4](T29-chuan-bi-thu-nghiem-dong-y-ph-chi-so-dat-truoc.md) | Trang đặt trước, bản thử nghiệm | 5 · Hạ tầng, pháp lý | FR-135, FR-136 | `prepare-pilot` · 7, 8, 9 | T30-2, T28-1 | 3 |  | Trang hỏi giá xong, chờ dựng bản thử nghiệm |
 
 ### Kho đề thật (Phase 1, mở 23/12/2026)
 

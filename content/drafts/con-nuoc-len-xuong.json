@@ -1,0 +1,168 @@
+{
+  "slug": "con-nuoc-len-xuong",
+  "title": "Con nước lên, con nước xuống",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản thông tin viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 28/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm. Cần giáo viên bộ môn soát kiến thức khoa học.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "thong_tin",
+  "grade": 9,
+  "body": "Ai sống ở vùng biển đều biết mặt nước không đứng yên. Có lúc nước dâng ngập bãi, có lúc rút xa để lộ những vạt cát dài. Hiện tượng ấy gọi là thuỷ triều.\nNguyên nhân chính của thuỷ triều là sức hút của Mặt Trăng. Nước biển là chất lỏng nên dễ dịch chuyển, bị kéo dồn về phía Mặt Trăng và cả ở phía đối diện của Trái Đất, tạo thành hai vùng nước dâng cao. Trái Đất tự quay, từng vùng bờ biển lần lượt đi qua những vùng nước ấy, nên nước lên rồi xuống.\nMặt Trời cũng hút nước biển, nhưng ảnh hưởng yếu hơn vì ở quá xa. Vào những ngày trăng tròn và những ngày không trăng, Mặt Trời, Mặt Trăng và Trái Đất gần như thẳng hàng. Hai sức hút cộng lại làm nước lên cao nhất, gọi là triều cường.\nKhông phải nơi nào thuỷ triều cũng giống nhau. Nhiều vùng biển trên thế giới có hai lần nước lên, hai lần nước xuống mỗi ngày. Nhưng ở Hòn Dấu, Hải Phòng, phần lớn các ngày chỉ có một lần lên và một lần xuống. Hình dạng bờ biển và đáy biển đã tạo nên sự khác biệt đó.\nHiểu con nước, người xưa biết khi nào nên ra khơi, khi nào nên đóng cống. Năm 938, trên sông Bạch Đằng, Ngô Quyền cho đóng cọc nhọn dưới lòng sông, nhử thuyền giặc vào lúc nước lên rồi phản công khi nước rút. Ngày nay, bảng dự báo thuỷ triều giúp tàu thuyền ra vào cảng an toàn và giúp các thành phố ven biển chuẩn bị trước những ngày ngập.",
+  "questions": [
+    {
+      "id": "adf661a1-d5a9-5621-8545-9f935a37ec80",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Theo văn bản, nguyên nhân chính của thuỷ triều là gì?",
+      "choices": [
+        "Gió mùa",
+        "Sức hút của Mặt Trăng",
+        "Mưa lớn ở thượng nguồn",
+        "Tàu thuyền đi lại"
+      ],
+      "answer_index": 1,
+      "evidence": [
+        "Nguyên nhân chính của thuỷ triều là sức hút của Mặt Trăng"
+      ],
+      "explanation": "Câu mở đầu đoạn hai nêu trực tiếp.",
+      "choice_explanations": [
+        "Văn bản không nhắc tới gió mùa.",
+        null,
+        "Văn bản không nhắc tới mưa.",
+        "Tàu thuyền chỉ dựa vào thuỷ triều để ra vào cảng."
+      ]
+    },
+    {
+      "id": "b41bb35b-f7fd-5fde-8119-4b0c82a0724f",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Ở Hòn Dấu, phần lớn các ngày nước lên xuống như thế nào?",
+      "choices": [
+        "Một lần lên, một lần xuống",
+        "Hai lần lên, hai lần xuống",
+        "Không lên xuống",
+        "Chỉ lên vào ngày trăng tròn"
+      ],
+      "answer_index": 0,
+      "evidence": [
+        "phần lớn các ngày chỉ có một lần lên và một lần xuống"
+      ],
+      "explanation": "Đoạn bốn lấy Hòn Dấu làm ví dụ cho sự khác biệt giữa các vùng.",
+      "choice_explanations": [
+        null,
+        "Đó là đặc điểm của nhiều vùng biển khác trên thế giới.",
+        "Nơi đây vẫn có thuỷ triều.",
+        "Ngày trăng tròn chỉ làm nước lên cao hơn."
+      ]
+    },
+    {
+      "id": "7d31b884-5ee0-5231-9bae-fd61ba8c1ac8",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao triều cường xảy ra vào những ngày trăng tròn và không trăng?",
+      "choices": [
+        "Vì những ngày ấy trời lạnh",
+        "Vì Mặt Trăng ở xa Trái Đất nhất",
+        "Vì sức hút của Mặt Trời và Mặt Trăng cộng lại",
+        "Vì Trái Đất ngừng quay"
+      ],
+      "answer_index": 2,
+      "evidence": [
+        "Mặt Trời, Mặt Trăng và Trái Đất gần như thẳng hàng",
+        "Hai sức hút cộng lại làm nước lên cao nhất"
+      ],
+      "explanation": "Khi ba thiên thể gần thẳng hàng, hai lực cùng kéo nước nên mực nước cao nhất.",
+      "choice_explanations": [
+        "Văn bản không nói tới nhiệt độ.",
+        "Văn bản không nêu lí do này.",
+        null,
+        "Trái Đất luôn tự quay."
+      ]
+    },
+    {
+      "id": "5e18de7d-9700-5938-ba55-9ca5fc391ce6",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Việc nhắc đến trận Bạch Đằng năm 938 có tác dụng gì trong văn bản thông tin này?",
+      "rubric": [
+        {
+          "y": "Làm bằng chứng: hiểu thuỷ triều có ích trong thực tế",
+          "tu_khoa": [
+            "bằng chứng",
+            "dẫn chứng",
+            "ví dụ",
+            "minh họa",
+            "ứng dụng",
+            "lợi ích",
+            "vận dụng"
+          ],
+          "goi_y": "Đoạn văn đang nói người xưa hiểu con nước để làm gì? Trận đánh giúp gì cho ý đó?"
+        },
+        {
+          "y": "Giúp bài viết gần gũi, sinh động, gợi niềm tự hào",
+          "tu_khoa": [
+            "sinh động",
+            "hấp dẫn",
+            "gần gũi",
+            "tự hào",
+            "thuyết phục",
+            "dễ nhớ",
+            "lịch sử"
+          ],
+          "goi_y": "So với những câu giải thích khoa học, một câu chuyện nước nhà đem lại cảm giác gì cho người đọc?"
+        }
+      ],
+      "evidence": [
+        "Năm 938, trên sông Bạch Đằng, Ngô Quyền cho đóng cọc nhọn dưới lòng sông"
+      ],
+      "explanation": "Chi tiết vừa chứng minh cho ý hiểu con nước là có ích, vừa làm bài viết cuốn hút."
+    },
+    {
+      "id": "0fdf25c2-01b2-55af-964d-f6c3d02ad7be",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Theo em, vì sao người sống ở vùng ven biển hoặc ven sông cần hiểu quy luật của thiên nhiên nơi mình ở? (Viết 5–7 dòng.)",
+      "rubric": [
+        {
+          "y": "Nêu lợi ích: an toàn, thuận lợi cho sản xuất và đi lại",
+          "tu_khoa": [
+            "an toàn",
+            "tránh ngập",
+            "phòng tránh",
+            "sản xuất",
+            "đánh bắt",
+            "ra khơi",
+            "trồng trọt",
+            "đi lại",
+            "thiên tai"
+          ],
+          "goi_y": "Nếu biết trước nước lên hay xuống, người ta làm được những việc gì?"
+        },
+        {
+          "y": "Có ví dụ từ văn bản hoặc đời sống",
+          "tu_khoa": [
+            "bạch đằng",
+            "ngô quyền",
+            "triều cường",
+            "ví dụ",
+            "chẳng hạn",
+            "đóng cống",
+            "dự báo",
+            "mùa lũ"
+          ],
+          "goi_y": "Hãy lấy một chuyện trong bài hoặc nơi em biết để làm rõ."
+        }
+      ],
+      "evidence": [
+        "Hiểu con nước, người xưa biết khi nào nên ra khơi, khi nào nên đóng cống"
+      ],
+      "explanation": "Bài làm cần nêu lợi ích và có ví dụ."
+    }
+  ]
+}

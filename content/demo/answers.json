@@ -1,0 +1,18 @@
+{
+  "ghi_chu": "Dữ liệu giả lập cho lớp mẫu (seed --demo). Câu trả lời ghép từ mở đầu + nội dung ý của rubric; ý thiếu thì bỏ. Không lấy từ học sinh thật.",
+  "biet_danh": ["Mây", "Sóc Nâu", "Gió Biển", "Mèo Mun", "Lá Phong", "Cá Vàng", "Hạt Dẻ", "Chim Sẻ", "Tia Nắng", "Bắp Cải", "Sao Hôm", "Kiến Lửa", "Bưởi", "Cún Bông", "Trăng Non", "Dế Mèn", "Khoai Lang", "Ong Vàng", "Sóng Nhỏ", "Nhím Con", "Cầu Vồng", "Hoa Gạo", "Thỏ Trắng", "Mưa Rào", "Đom Đóm"],
+  "mo_dau": ["Theo em, ", "Em nghĩ là ", "Qua bài đọc em thấy ", "Em hiểu là ", ""],
+  "noi_y": [". Ngoài ra ", ", và ", ". Em còn thấy "],
+  "lac_de": ["Em thích bài này vì dễ đọc.", "Hôm nay em hơi mệt nên em viết ngắn thôi ạ.", "Bài này nói về nhiều thứ lắm ạ."],
+  "van_ban_giao_vien": {
+    "title": "Quán nước đầu làng",
+    "genre": "truyen",
+    "grade": 9,
+    "source": "Văn bản giả lập cho bản trình diễn",
+    "body": "Đầu làng tôi có quán nước của bà Tư. Quán chỉ có hai cái ghế tre và một ấm chè xanh lúc nào cũng nóng.\nNgười đi chợ sớm ghé vào uống một bát rồi đi. Ai có tiền thì đặt lên mặt chõng, ai quên thì thôi, bà không nhắc. Tôi hỏi bà có sợ lỗ không. Bà cười, bảo chè thì vườn nhà có, còn người khát thì không đợi được.\nNăm bà yếu, quán đóng cửa. Sáng hôm ấy, người làng đi chợ ngang qua, thấy trên chõng đã có sẵn một ấm chè. Không ai biết ai đã nấu. Từ đó, mỗi sáng lại có một người dậy sớm hơn một chút.\nTôi lên thành phố học, uống nhiều thứ nước ngon hơn. Nhưng mỗi khi khát, tôi lại nhớ hai cái ghế tre và những đồng tiền lẻ nằm yên trên mặt chõng.",
+    "cau_hoi": [
+      {"skill": "nhan_biet", "prompt": "Quán nước của bà Tư có những đồ vật nào?", "rubric": [{"y": "Hai cái ghế tre", "tu_khoa": ["ghế tre"], "goi_y": "Đọc lại câu thứ hai của truyện."}, {"y": "Một ấm chè xanh", "tu_khoa": ["ấm chè", "chè xanh"], "goi_y": "Người đi chợ ghé quán để uống gì?"}]},
+      {"skill": "thong_hieu", "prompt": "Chi tiết “trên chõng đã có sẵn một ấm chè” cho em hiểu gì về người làng?", "rubric": [{"y": "Người làng biết ơn và quý bà Tư", "tu_khoa": ["biết ơn", "quý", "thương"], "goi_y": "Vì sao có người nấu chè thay bà?"}, {"y": "Việc tốt của bà được mọi người tiếp nối", "tu_khoa": ["tiếp nối", "noi theo", "lan toả", "lan tỏa"], "goi_y": "Từ hôm ấy, điều gì lặp lại mỗi sáng?"}]}
+    ]
+  }
+}

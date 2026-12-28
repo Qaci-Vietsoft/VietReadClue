@@ -1,0 +1,256 @@
+{
+  "slug": "ha-noi-2026-de-04",
+  "mau": "ha-noi-2026",
+  "ten": "Vào 10 theo mẫu Hà Nội · Đề luyện 4",
+  "ky_thi": "vao_10",
+  "ghi_chu": "Đề nháp: văn bản và câu hỏi do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-bua-com-mat-dien",
+        "title": "Bữa cơm mất điện",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue soạn cho đề luyện",
+        "license": "original",
+        "license_note": "Văn bản do nhóm soạn với trợ giúp của AI, không trích từ tác phẩm có sẵn.",
+        "genre": "tho",
+        "grade": 9,
+        "body": "Mâm cơm tối bốn người ngồi bốn phía\nBốn màn hình sáng bốn khoảng trời riêng\nBát canh nguội, mẹ nhìn con, không nói\nChỉ ngọn đèn lặng lẽ cúi đầu nghiêng.\n\nRồi một bữa cả khu nhà mất điện\nNgọn nến gầy soi rõ mặt người thân\nCha kể chuyện ngày xưa đi bắt cá\nEm tôi cười, ngồi xích lại thêm gần.\n\nTôi chợt thấy tóc mẹ nhiều sợi trắng\nBàn tay cha thêm mấy vết chai dày\nNhững điều ấy vẫn ở ngay trước mặt\nMà bấy lâu tôi lướt vội qua tay.\n\nĐiện lại sáng. Không ai cầm lấy máy\nNgọn nến tàn còn ấm mãi trong nhau\nCó những lúc phải tắt đi ánh sáng\nĐể nhìn ra ánh sáng ở nơi đâu."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "51ca22c5-6f0f-5d8c-b042-1ed421c98145",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Thể thơ tám chữ",
+          "tu_khoa": [
+            "tám chữ",
+            "8 chữ",
+            "tám tiếng",
+            "8 tiếng"
+          ],
+          "goi_y": "Em đếm số chữ trong mỗi dòng thơ.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Mâm cơm tối bốn người ngồi bốn phía"
+      ],
+      "explanation": "Mỗi dòng đều có tám chữ."
+    },
+    {
+      "so": 2,
+      "id": "08568a8a-4252-5375-8fbf-9f70e466fa32",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai hình ảnh cho thấy sự xa cách giữa các thành viên trong gia đình ở khổ thơ thứ nhất.",
+      "rubric": [
+        {
+          "y": "Hai trong các hình ảnh: bốn người ngồi bốn phía, bốn màn hình sáng, bốn khoảng trời riêng, bát canh nguội, mẹ nhìn con không nói",
+          "tu_khoa": [
+            "bốn phía",
+            "màn hình",
+            "trời riêng",
+            "canh nguội",
+            "không nói"
+          ],
+          "goi_y": "Trong bữa cơm ấy, mỗi người đang nhìn vào đâu? Món ăn ra sao?",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Bốn màn hình sáng bốn khoảng trời riêng",
+        "Bát canh nguội, mẹ nhìn con, không nói"
+      ],
+      "explanation": "Ngồi chung mâm mà mỗi người ở một thế giới."
+    },
+    {
+      "so": 3,
+      "id": "b6371c72-7416-5274-83d3-b9559c79740d",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Nêu tác dụng của biện pháp điệp từ “bốn” trong hai dòng thơ: “Mâm cơm tối bốn người ngồi bốn phía / Bốn màn hình sáng bốn khoảng trời riêng”.",
+      "rubric": [
+        {
+          "y": "Nhấn mạnh sự chia cắt, mỗi người một thế giới",
+          "tu_khoa": [
+            "chia cắt",
+            "tách biệt",
+            "xa cách",
+            "rời rạc",
+            "cách biệt",
+            "thế giới riêng",
+            "xa nhau",
+            "chia rẽ"
+          ],
+          "goi_y": "Con số ấy cứ lặp lại, nhưng có lúc nào cộng thành “một nhà” không?",
+          "trong_so": 1
+        },
+        {
+          "y": "Gợi không khí bữa cơm lạnh lẽo, thiếu gắn kết",
+          "tu_khoa": [
+            "lạnh lẽo",
+            "lạnh nhạt",
+            "thiếu gắn kết",
+            "cô đơn",
+            "trống vắng",
+            "buồn",
+            "thờ ơ",
+            "vô cảm",
+            "tẻ nhạt"
+          ],
+          "goi_y": "Đọc hai dòng thơ, em thấy bữa cơm ấy có vui không?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tạo nhịp điệu đều đều, tăng sức gợi hình, gợi cảm",
+          "tu_khoa": [
+            "nhịp điệu",
+            "gợi hình",
+            "gợi cảm",
+            "giọng điệu",
+            "ấn tượng",
+            "âm điệu"
+          ],
+          "goi_y": "Về cách đọc và cách nghe, việc lặp từ đem lại điều gì cho câu thơ?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Mâm cơm tối bốn người ngồi bốn phía",
+        "Bốn màn hình sáng bốn khoảng trời riêng"
+      ],
+      "explanation": "Bốn lần “bốn” tách một gia đình thành bốn phần rời nhau."
+    },
+    {
+      "so": 4,
+      "id": "e48911f4-3594-5570-acf6-5c16d0e83c04",
+      "origin": "ai",
+      "dang": "nghia_tu_cau",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về hai dòng thơ cuối: “Có những lúc phải tắt đi ánh sáng / Để nhìn ra ánh sáng ở nơi đâu”?",
+      "rubric": [
+        {
+          "y": "“Ánh sáng” phải tắt đi: màn hình, thiết bị điện tử, thế giới ảo",
+          "tu_khoa": [
+            "điện thoại",
+            "thiết bị",
+            "thế giới ảo",
+            "mạng xã hội",
+            "công nghệ",
+            "internet"
+          ],
+          "goi_y": "Thứ gì đã chiếu sáng mỗi người ở khổ đầu?",
+          "trong_so": 1
+        },
+        {
+          "y": "“Ánh sáng” cần nhìn ra: tình thân, hơi ấm gia đình",
+          "tu_khoa": [
+            "tình thân",
+            "tình cảm gia đình",
+            "yêu thương",
+            "hơi ấm",
+            "sự quan tâm",
+            "tình yêu",
+            "hạnh phúc"
+          ],
+          "goi_y": "Trong bữa cơm có nến, cả nhà tìm lại được điều gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lời nhắc biết tạm dừng để quan tâm người bên cạnh",
+          "tu_khoa": [
+            "tạm dừng",
+            "dừng lại",
+            "gác lại",
+            "rời xa",
+            "trân trọng",
+            "quan tâm đến",
+            "quan tâm tới",
+            "lắng nghe",
+            "trò chuyện"
+          ],
+          "goi_y": "Tác giả muốn khuyên người đọc làm gì trong những bữa cơm?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Có những lúc phải tắt đi ánh sáng",
+        "Để nhìn ra ánh sáng ở nơi đâu"
+      ],
+      "explanation": "Cùng một từ “ánh sáng” mang hai nghĩa: ánh sáng của máy móc và ánh sáng của tình thân."
+    },
+    {
+      "so": 5,
+      "id": "53656408-3278-541e-b28e-ba09bbfbcef8",
+      "origin": "ai",
+      "dang": "thong_diep_bai_hoc",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ bài thơ, em rút ra bài học gì về cách sử dụng điện thoại khi ở bên gia đình? (Viết khoảng 5–7 dòng.)",
+      "rubric": [
+        {
+          "y": "Nêu bài học: dùng điện thoại có chừng mực, dành thời gian cho người thân",
+          "tu_khoa": [
+            "chừng mực",
+            "hợp lí",
+            "hợp lý",
+            "đúng lúc",
+            "hạn chế",
+            "dành thời gian",
+            "điều độ",
+            "không lạm dụng"
+          ],
+          "goi_y": "Điện thoại có ích, vậy nên dùng thế nào cho phải?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lí giải vì sao",
+          "tu_khoa": [
+            "bởi vì",
+            "vì",
+            "nếu không",
+            "giúp",
+            "gắn kết",
+            "khiến"
+          ],
+          "goi_y": "Điều gì xảy ra với gia đình khi ai cũng chỉ nhìn vào máy?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu việc làm của bản thân",
+          "tu_khoa": [
+            "em sẽ",
+            "bản thân em",
+            "em cất",
+            "em không",
+            "mỗi ngày",
+            "hằng ngày",
+            "bữa cơm"
+          ],
+          "goi_y": "Bắt đầu từ tối nay, em có thể làm việc nhỏ nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Mà bấy lâu tôi lướt vội qua tay"
+      ],
+      "explanation": "Chấp nhận nhiều cách diễn đạt; không yêu cầu bỏ hẳn điện thoại."
+    }
+  ]
+}

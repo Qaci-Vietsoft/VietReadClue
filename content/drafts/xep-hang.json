@@ -1,0 +1,163 @@
+{
+  "slug": "xep-hang",
+  "title": "Chuyện xếp hàng",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản nghị luận viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 28/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "nghi_luan",
+  "grade": 6,
+  "body": "Giờ ra chơi, căng tin trường tôi chỉ có một ô cửa. Hôm nào các bạn xếp hàng, ai cũng mua xong trước khi trống vào lớp. Hôm nào chen nhau, người khoẻ mua được trước, còn các em lớp nhỏ thì đứng ngoài, và cô bán hàng luống cuống nên bán chậm hẳn. Cùng một ô cửa, cùng chừng ấy người, khác nhau chỉ ở một hàng người.\nCó bạn bảo xếp hàng là mất thời gian. Tôi nghĩ ngược lại. Chen lấn chỉ làm một vài người nhanh hơn, còn tất cả những người khác chậm đi. Xếp hàng làm cho thời gian chờ được chia đều, ai cũng biết khi nào tới lượt mình.\nXếp hàng còn là một cách nói không cần lời: “Việc của bạn cũng quan trọng như việc của tôi.” Người đến trước được phục vụ trước, không kể to nhỏ, giàu nghèo, quen hay lạ. Ít có nơi nào mà sự công bằng lại hiện ra rõ ràng như thế.\nDĩ nhiên cũng có lúc ta nên nhường. Một cụ già, một người đang đau, một em bé khóc đòi mẹ có thể được mời lên trước. Nhưng nhường là do người trong hàng tự nguyện, không phải do ai đó tự cho mình quyền bước lên.\nLần tới, khi đứng sau một người lạ, bạn hãy thử nghĩ: mình không chỉ đang chờ mua một ổ bánh mì. Mình đang giữ cho cả hàng người phía sau một lời hứa.",
+  "questions": [
+    {
+      "id": "9eb07d2b-4762-5b92-89c2-46e128b83612",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Theo văn bản, khi các bạn chen nhau thì chuyện gì xảy ra ở căng tin?",
+      "choices": [
+        "Ai cũng mua xong sớm",
+        "Cô bán hàng bán nhanh hơn",
+        "Căng tin mở thêm ô cửa",
+        "Các em lớp nhỏ phải đứng ngoài"
+      ],
+      "answer_index": 3,
+      "evidence": [
+        "còn các em lớp nhỏ thì đứng ngoài"
+      ],
+      "explanation": "Đoạn đầu tả cảnh chen lấn: người khoẻ mua trước, các em nhỏ đứng ngoài.",
+      "choice_explanations": [
+        "Điều này xảy ra vào hôm các bạn xếp hàng.",
+        "Cô luống cuống nên bán chậm hẳn.",
+        "Căng tin chỉ có một ô cửa.",
+        null
+      ]
+    },
+    {
+      "id": "65445a7b-6a23-5bb8-b866-b30f0b2efe40",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Theo tác giả, xếp hàng làm cho thời gian chờ như thế nào?",
+      "choices": [
+        "Dài hơn cho mọi người",
+        "Được chia đều",
+        "Chỉ ngắn với người khoẻ",
+        "Không còn nữa"
+      ],
+      "answer_index": 1,
+      "evidence": [
+        "Xếp hàng làm cho thời gian chờ được chia đều"
+      ],
+      "explanation": "Đoạn hai nêu trực tiếp ý này.",
+      "choice_explanations": [
+        "Tác giả phản đối ý kiến cho rằng xếp hàng mất thời gian.",
+        null,
+        "Đó là kết quả của việc chen lấn.",
+        "Vẫn phải chờ, nhưng ai cũng biết lúc nào tới lượt."
+      ]
+    },
+    {
+      "id": "d3ab18f8-89e2-5849-a8f3-1c752eef6a44",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Tác giả đưa ra trường hợp cụ già, người đang đau để làm rõ điều gì?",
+      "choices": [
+        "Nhường là việc nên làm khi người trong hàng tự nguyện",
+        "Xếp hàng là việc không cần thiết",
+        "Người già không nên đi mua hàng",
+        "Ai vội thì được lên trước"
+      ],
+      "answer_index": 0,
+      "evidence": [
+        "Nhưng nhường là do người trong hàng tự nguyện"
+      ],
+      "explanation": "Đoạn bốn bổ sung: có lúc nên nhường, nhưng không ai được tự cho mình quyền chen lên.",
+      "choice_explanations": [
+        null,
+        "Cả bài bảo vệ việc xếp hàng.",
+        "Tác giả nói có thể mời cụ già lên trước.",
+        "Tác giả phản đối việc tự cho mình quyền bước lên."
+      ]
+    },
+    {
+      "id": "54b1eaf3-f924-5149-9507-0b49643dc52c",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Nêu hai lí do tác giả đưa ra để cho rằng nên xếp hàng.",
+      "rubric": [
+        {
+          "y": "Thời gian chờ được chia đều, ai cũng mua được, trật tự hơn",
+          "tu_khoa": [
+            "chia đều",
+            "nhanh hơn",
+            "mua xong",
+            "tới lượt",
+            "trật tự",
+            "đỡ mất thời gian"
+          ],
+          "goi_y": "Đọc lại đoạn một và hai: xếp hàng khác chen lấn ở kết quả nào?"
+        },
+        {
+          "y": "Thể hiện sự công bằng, tôn trọng người khác",
+          "tu_khoa": [
+            "công bằng",
+            "tôn trọng",
+            "quan trọng như",
+            "bình đẳng"
+          ],
+          "goi_y": "Đoạn ba nói xếp hàng là một cách nói không cần lời. Nó gửi tới người bên cạnh điều gì?"
+        }
+      ],
+      "evidence": [
+        "Xếp hàng làm cho thời gian chờ được chia đều, ai cũng biết khi nào tới lượt mình",
+        "Ít có nơi nào mà sự công bằng lại hiện ra rõ ràng như thế"
+      ],
+      "explanation": "Xếp hàng vừa có ích cho tất cả, vừa công bằng."
+    },
+    {
+      "id": "04de2321-f3f7-508c-a80c-7e9c2e664bd7",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Kể một nơi công cộng mà em thấy mọi người nên giữ trật tự hơn và đề xuất một việc có thể làm. (Viết 5–7 dòng.)",
+      "rubric": [
+        {
+          "y": "Nêu nơi cụ thể và điều chưa tốt ở đó",
+          "tu_khoa": [
+            "cổng trường",
+            "bến xe",
+            "siêu thị",
+            "nhà xe",
+            "công viên",
+            "bệnh viện",
+            "xe buýt",
+            "thang máy",
+            "chen lấn"
+          ],
+          "goi_y": "Em hay gặp cảnh lộn xộn ở đâu? Người ta đang làm gì?"
+        },
+        {
+          "y": "Đề xuất một việc làm hợp lí",
+          "tu_khoa": [
+            "kẻ vạch",
+            "biển báo",
+            "nhắc nhở",
+            "xếp hàng",
+            "phân công",
+            "làm gương",
+            "tự giác"
+          ],
+          "goi_y": "Em, bạn bè hoặc người quản lí nơi ấy có thể thay đổi điều gì?"
+        }
+      ],
+      "evidence": [
+        "khác nhau chỉ ở một hàng người"
+      ],
+      "explanation": "Bài làm cần nơi cụ thể và một việc có thể làm thật."
+    }
+  ]
+}

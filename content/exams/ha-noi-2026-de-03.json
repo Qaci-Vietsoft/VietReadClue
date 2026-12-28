@@ -1,0 +1,249 @@
+{
+  "slug": "ha-noi-2026-de-03",
+  "mau": "ha-noi-2026",
+  "ten": "Vào 10 theo mẫu Hà Nội · Đề luyện 3",
+  "ky_thi": "vao_10",
+  "ghi_chu": "Đề nháp: văn bản và câu hỏi do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-thu-gui-tu-dao",
+        "title": "Thư gửi từ đảo",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue soạn cho đề luyện",
+        "license": "original",
+        "license_note": "Văn bản do nhóm soạn với trợ giúp của AI, không trích từ tác phẩm có sẵn.",
+        "genre": "tho",
+        "grade": 9,
+        "body": "Con viết thư này khi biển vừa lặng sóng\nNgọn đèn đảo nghiêng xuống trang giấy còn thơm\nỞ nhà mình chắc mẹ đang nhóm bếp\nKhói lam chiều quấn quýt mái rơm.\n\nĐảo nhỏ lắm, mẹ ơi, đi một vòng đã hết\nMà đứng đây con thấy nước non dài\nCây bàng vuông cắn răng qua mùa bão\nNở hoa đêm, lặng lẽ chẳng khoe ai.\n\nRau chúng con trồng trong thùng gỗ cũ\nĐất gửi từ quê, nước ngọt chắt chiu\nMỗi chiếc lá xanh là một lần thắng gió\nBữa cơm chiều có vị của thương yêu.\n\nMẹ đừng lo đêm trùng khơi rét buốt\nBên con còn đồng đội, còn ngọn đèn\nCon thức để những con thuyền được ngủ\nĐể quê nhà yên ả tiếng ru em."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "0bf20cd6-5da5-5894-85f2-a6cf3151c941",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Thể thơ tự do",
+          "tu_khoa": [
+            "tự do"
+          ],
+          "goi_y": "Em đếm số chữ của vài dòng thơ liền nhau: chúng có bằng nhau không?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Đảo nhỏ lắm, mẹ ơi, đi một vòng đã hết",
+        "Mà đứng đây con thấy nước non dài"
+      ],
+      "explanation": "Số chữ trong các dòng không đều nhau."
+    },
+    {
+      "so": 2,
+      "id": "607f3969-9634-5a1c-b218-9bba457400d3",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai hình ảnh cho thấy cuộc sống còn thiếu thốn của người lính đảo trong khổ thơ thứ ba.",
+      "rubric": [
+        {
+          "y": "Hai trong các hình ảnh: rau trồng trong thùng gỗ cũ, đất gửi từ quê, nước ngọt chắt chiu",
+          "tu_khoa": [
+            "thùng gỗ",
+            "đất gửi",
+            "nước ngọt"
+          ],
+          "goi_y": "Để có rau ăn, người lính phải xoay xở những gì?",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Rau chúng con trồng trong thùng gỗ cũ",
+        "Đất gửi từ quê, nước ngọt chắt chiu"
+      ],
+      "explanation": "Ở đảo thiếu cả đất trồng lẫn nước ngọt."
+    },
+    {
+      "so": 3,
+      "id": "a2f2595c-8bb2-556d-b50e-9561f64b1287",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ nhân hoá trong hai dòng thơ: “Cây bàng vuông cắn răng qua mùa bão / Nở hoa đêm, lặng lẽ chẳng khoe ai.”",
+      "rubric": [
+        {
+          "y": "Chỉ ra từ ngữ nhân hoá: “cắn răng”, “chẳng khoe ai”",
+          "tu_khoa": [
+            "cắn răng",
+            "khoe ai",
+            "chẳng khoe"
+          ],
+          "goi_y": "Từ ngữ nào vốn chỉ hành động của người?",
+          "trong_so": 1
+        },
+        {
+          "y": "Cây bàng vuông hiện lên sinh động, kiên cường trước bão gió",
+          "tu_khoa": [
+            "kiên cường",
+            "bền bỉ",
+            "sức sống",
+            "mạnh mẽ",
+            "sinh động",
+            "dẻo dai",
+            "chịu đựng",
+            "kiên gan"
+          ],
+          "goi_y": "Đứng giữa bão mà vẫn nở hoa: cái cây có phẩm chất gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Gợi vẻ đẹp thầm lặng, sự hi sinh của người lính đảo",
+          "tu_khoa": [
+            "người lính",
+            "thầm lặng",
+            "hi sinh",
+            "hy sinh",
+            "cống hiến",
+            "khiêm nhường",
+            "chiến sĩ"
+          ],
+          "goi_y": "Cây bàng vuông khiến em liên tưởng tới ai trên đảo?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Cây bàng vuông cắn răng qua mùa bão",
+        "Nở hoa đêm, lặng lẽ chẳng khoe ai"
+      ],
+      "explanation": "Tả cây cũng là nói về những con người đang giữ đảo."
+    },
+    {
+      "so": 4,
+      "id": "468c9aef-022c-5b5f-91dd-d7a35ebdc8ef",
+      "origin": "ai",
+      "dang": "nghia_tu_cau",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về dòng thơ “Con thức để những con thuyền được ngủ”?",
+      "rubric": [
+        {
+          "y": "“Con thức”: người lính canh gác trong đêm",
+          "tu_khoa": [
+            "canh gác",
+            "đứng gác",
+            "canh giữ",
+            "tuần tra",
+            "trực đêm",
+            "gác biển",
+            "gác đảo"
+          ],
+          "goi_y": "Ban đêm trên đảo, người lính làm nhiệm vụ gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "“Những con thuyền được ngủ”: cuộc sống bình yên của nhân dân",
+          "tu_khoa": [
+            "bình yên",
+            "yên bình",
+            "thanh bình",
+            "an toàn",
+            "yên ổn",
+            "hoà bình",
+            "hòa bình",
+            "yên tâm"
+          ],
+          "goi_y": "Khi biển được giữ vững, người dân được sống thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Ý thức trách nhiệm, sự hi sinh thầm lặng của người lính",
+          "tu_khoa": [
+            "trách nhiệm",
+            "hi sinh",
+            "hy sinh",
+            "cống hiến",
+            "tự nguyện",
+            "tình yêu đất nước",
+            "yêu nước",
+            "yêu tổ quốc"
+          ],
+          "goi_y": "Nhận phần vất vả về mình, người lính cho thấy điều gì trong lòng?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Con thức để những con thuyền được ngủ",
+        "Để quê nhà yên ả tiếng ru em"
+      ],
+      "explanation": "Hai từ “thức” và “ngủ” đối nhau: người này nhận gian khó để người kia được yên lành."
+    },
+    {
+      "so": 5,
+      "id": "284a396c-5fff-5bbd-8df4-cb1cc1b57f29",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ nội dung bài thơ, em hãy trình bày suy nghĩ về trách nhiệm của học sinh đối với quê hương, đất nước (viết khoảng 5–7 dòng).",
+      "rubric": [
+        {
+          "y": "Nêu được vì sao học sinh cần có trách nhiệm với đất nước",
+          "tu_khoa": [
+            "biết ơn",
+            "thế hệ trước",
+            "cha anh",
+            "tương lai",
+            "chủ nhân",
+            "kế thừa",
+            "công dân",
+            "bình yên"
+          ],
+          "goi_y": "Sự yên ổn em đang có đến từ đâu? Mai này ai sẽ gìn giữ?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu việc làm cụ thể, vừa sức học sinh",
+          "tu_khoa": [
+            "học tập",
+            "rèn luyện",
+            "bảo vệ môi trường",
+            "giữ gìn",
+            "tìm hiểu",
+            "tuyên truyền",
+            "viết thư",
+            "chấp hành"
+          ],
+          "goi_y": "Ở tuổi em, việc nào làm được ngay?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ bản thân",
+          "tu_khoa": [
+            "em sẽ",
+            "bản thân em",
+            "chính em",
+            "em cần",
+            "em tự hứa",
+            "em cố gắng"
+          ],
+          "goi_y": "Còn riêng em, em chọn bắt đầu từ điều gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Con thức để những con thuyền được ngủ"
+      ],
+      "explanation": "Chấp nhận nhiều cách nghĩ nếu lí lẽ hợp lí và có việc làm cụ thể."
+    }
+  ]
+}

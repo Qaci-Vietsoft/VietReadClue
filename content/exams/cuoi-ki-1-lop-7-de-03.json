@@ -1,0 +1,297 @@
+{
+  "slug": "cuoi-ki-1-lop-7-de-03",
+  "mau": "cuoi-ki-1-lop-7-2026",
+  "ten": "Cuối kì I lớp 7 · Đề luyện 3",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản và câu hỏi do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-chiec-dong-ho-cua-ong",
+        "title": "Chiếc đồng hồ của ông",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue soạn cho đề luyện",
+        "license": "original",
+        "license_note": "Văn bản do nhóm soạn với trợ giúp của AI, không trích từ tác phẩm có sẵn.",
+        "genre": "tho",
+        "grade": 7,
+        "body": "Ông có chiếc đồng hồ\nTreo bên khung cửa sổ\nTích tắc như nhịp thở\nCủa ngôi nhà ngày thơ.\n\nSáng ông lên dây cót\nCháu đứng ngẩng đầu nhìn\nKim dài đuổi kim ngắn\nVòng quanh mà lặng im.\n\nÔng dạy: “Giờ đã mất\nKhông quay lại bao giờ”\nCháu cười, xin thêm phút\nNằm nghe ông đọc thơ.\n\nNay kim còn chạy mãi\nÔng đã thành mây bay\nCháu lên dây mỗi sáng\nNghe ấm một bàn tay.\n\nTích tắc, lời ông dặn\nĐi cùng cháu tháng năm\nTừng phút giây bé nhỏ\nSáng như ánh trăng rằm."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "74a1a1d4-b612-5dd7-981f-38a41ce1dd2b",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Thể thơ năm chữ",
+          "tu_khoa": [
+            "năm chữ",
+            "5 chữ",
+            "ngũ ngôn",
+            "năm tiếng",
+            "5 tiếng"
+          ],
+          "goi_y": "Em đếm số chữ trong mỗi dòng thơ.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Ông có chiếc đồng hồ"
+      ],
+      "explanation": "Mỗi dòng có năm chữ."
+    },
+    {
+      "so": 2,
+      "id": "a3b13a87-4984-5443-a05a-a719489d8483",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Bài thơ có kể kỉ niệm, nhưng kể để làm gì: thuật lại việc hay bộc lộ tình cảm?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Nghe ấm một bàn tay"
+      ],
+      "explanation": "Cảnh và việc trong bài được nêu ra để bộc lộ tình cảm."
+    },
+    {
+      "so": 3,
+      "id": "81f18d23-3032-5f86-8f4a-8f73e5a542ec",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm hai phó từ trong khổ thơ thứ tư.",
+      "rubric": [
+        {
+          "y": "Hai trong các phó từ: còn, đã, mãi",
+          "tu_khoa": [
+            "còn",
+            "đã",
+            "mãi"
+          ],
+          "goi_y": "Tìm những từ đi kèm động từ “chạy”, “thành” để chỉ thời gian hoặc sự tiếp diễn.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Nay kim còn chạy mãi",
+        "Ông đã thành mây bay"
+      ],
+      "explanation": "“Còn”, “mãi” chỉ sự tiếp diễn; “đã” chỉ việc xảy ra rồi."
+    },
+    {
+      "so": 4,
+      "id": "518c58a2-90d8-5dff-821c-8583dd4ffeac",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba từ ngữ, hình ảnh gợi kỉ niệm giữa hai ông cháu trong khổ thơ thứ hai và thứ ba.",
+      "rubric": [
+        {
+          "y": "Ba trong các hình ảnh: ông lên dây cót, cháu đứng ngẩng đầu nhìn, ông dạy về thời giờ, cháu cười xin thêm phút, nằm nghe ông đọc thơ",
+          "tu_khoa": [
+            "dây cót",
+            "ngẩng đầu",
+            "ông dạy",
+            "xin thêm phút",
+            "đọc thơ"
+          ],
+          "goi_y": "Em tìm việc ông làm và việc cháu làm mỗi khi ở bên nhau.",
+          "trong_so": 1,
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Sáng ông lên dây cót",
+        "Cháu đứng ngẩng đầu nhìn",
+        "Nằm nghe ông đọc thơ"
+      ],
+      "explanation": "Đó là những việc nhỏ, lặp lại mỗi ngày của hai ông cháu."
+    },
+    {
+      "so": 5,
+      "id": "8c605a83-ad9b-559c-a7db-7ba5f19f3e63",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ nói giảm nói tránh trong khổ thơ thứ tư.",
+      "rubric": [
+        {
+          "y": "Chỉ ra cụm từ “thành mây bay” nói về việc ông đã mất",
+          "tu_khoa": [
+            "mây bay"
+          ],
+          "goi_y": "Dòng thơ nào báo tin ông không còn nữa mà không nói thẳng?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm dịu nỗi đau buồn, mất mát",
+          "tu_khoa": [
+            "giảm bớt",
+            "giảm nhẹ",
+            "bớt đau",
+            "làm dịu",
+            "nhẹ nhàng",
+            "vơi bớt",
+            "tránh đau buồn",
+            "bớt nặng nề"
+          ],
+          "goi_y": "So với cách nói thẳng, cách nói này khiến người đọc thấy thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Thể hiện tình yêu, nỗi nhớ của cháu; ông như vẫn ở gần",
+          "tu_khoa": [
+            "yêu thương",
+            "thương nhớ",
+            "nhớ ông",
+            "nỗi nhớ",
+            "kính yêu",
+            "thương ông",
+            "vẫn ở bên",
+            "luôn ở bên"
+          ],
+          "goi_y": "Cháu nghĩ về ông như đám mây trên cao. Điều đó cho thấy tình cảm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Ông đã thành mây bay"
+      ],
+      "explanation": "Cách nói nhẹ đi sự mất mát và giữ lại hình ảnh đẹp về ông."
+    },
+    {
+      "so": 6,
+      "id": "dd020cca-1f46-5e68-b898-4eb10cec9a64",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Việc người cháu “lên dây mỗi sáng” ở khổ thơ thứ tư có ý nghĩa gì? Từ đó, nêu nội dung chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Cháu tiếp nối việc ông làm để giữ gìn kỉ niệm về ông",
+          "tu_khoa": [
+            "tiếp nối",
+            "nối tiếp",
+            "giữ gìn",
+            "kỉ niệm",
+            "kỷ niệm",
+            "thói quen của ông",
+            "nhớ về ông"
+          ],
+          "goi_y": "Ngày trước ai làm việc ấy? Vì sao bây giờ cháu vẫn làm?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nội dung chính: tình ông cháu sâu nặng",
+          "tu_khoa": [
+            "tình ông cháu",
+            "tình cảm ông cháu",
+            "tình cảm gia đình",
+            "yêu ông",
+            "thương ông",
+            "kính yêu"
+          ],
+          "goi_y": "Bài thơ viết về tình cảm giữa ai với ai?",
+          "trong_so": 1
+        },
+        {
+          "y": "Bài học quý trọng thời gian",
+          "tu_khoa": [
+            "quý trọng thời gian",
+            "trân trọng thời gian",
+            "quý thời gian",
+            "trân trọng từng",
+            "quý trọng từng",
+            "không lãng phí",
+            "trân quý"
+          ],
+          "goi_y": "Ông để lại cho cháu lời dặn gì về từng phút giây?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Cháu lên dây mỗi sáng",
+        "Tích tắc, lời ông dặn"
+      ],
+      "explanation": "Chiếc đồng hồ vừa giữ kỉ niệm về ông vừa nhắc lời ông dặn."
+    },
+    {
+      "so": 7,
+      "id": "069bc3f6-1caf-5b26-9698-aa17975e9357",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn ngắn (5–7 câu) trình bày cảm xúc của em sau khi đọc bài thơ.",
+      "rubric": [
+        {
+          "y": "Nêu được cảm xúc của bản thân về bài thơ",
+          "tu_khoa": [
+            "xúc động",
+            "nghẹn ngào",
+            "bồi hồi",
+            "thấm thía",
+            "rất thích",
+            "ấm áp",
+            "bâng khuâng"
+          ],
+          "goi_y": "Đọc tới chỗ ông không còn nữa, trong lòng em thấy thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Chỉ ra từ ngữ, hình ảnh gợi nên cảm xúc và lí giải",
+          "tu_khoa": [
+            "hình ảnh",
+            "câu thơ",
+            "dòng thơ",
+            "khổ thơ",
+            "chi tiết",
+            "từ ngữ"
+          ],
+          "goi_y": "Chỗ nào trong bài làm em dừng lại lâu nhất? Vì sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ với người thân hoặc cách em dùng thời gian",
+          "tu_khoa": [
+            "ông em",
+            "ông bà",
+            "người thân",
+            "gia đình",
+            "em sẽ",
+            "bà em"
+          ],
+          "goi_y": "Bài thơ khiến em nghĩ tới ai, muốn làm gì khi còn ở bên người ấy?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Nghe ấm một bàn tay"
+      ],
+      "explanation": "Đoạn văn cần cảm xúc riêng gắn với hình ảnh cụ thể, không kể lại bài thơ."
+    }
+  ]
+}

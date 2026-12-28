@@ -1,0 +1,164 @@
+{
+  "slug": "cho-dong",
+  "title": "Chợ Đồng",
+  "author": "Nguyễn Khuyến",
+  "source": "Wikisource tiếng Việt",
+  "license": "public-domain",
+  "license_note": "Tác giả đã hết thời hạn bảo hộ. Lấy từ https://vi.wikisource.org/wiki/Ch%E1%BB%A3_%C4%90%E1%BB%93ng. Chính tả và dấu câu theo Wikisource, có chỉnh dấu câu; cần giáo viên đối chiếu bản in trước khi duyệt.",
+  "genre": "tho",
+  "grade": 7,
+  "body": "Tháng chạp hai mươi bốn chợ Đồng,\nNăm nay chợ họp có đông không?\nDở trời, mưa bụi còn hơi rét,\nNếm rượu, tường đền được mấy ông?\nHàng quán người về nghe xáo xác,\nNợ nần năm hết hỏi lung tung.\nDăm ba ngày nữa tin xuân tới,\nPháo trúc nhà ai một tiếng đùng.",
+  "questions": [
+    {
+      "id": "ddc92715-5dad-553c-961d-79ac91fe38bd",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Phiên chợ trong bài thơ họp vào ngày nào?",
+      "choices": [
+        "Mười lăm tháng giêng",
+        "Mồng một tháng giêng",
+        "Hai mươi bốn tháng chạp",
+        "Mười lăm tháng tám"
+      ],
+      "answer_index": 2,
+      "evidence": [
+        "Tháng chạp hai mươi bốn chợ Đồng"
+      ],
+      "explanation": "Dòng thơ đầu nêu rõ thời gian.",
+      "choice_explanations": [
+        "Đây là thời điểm sau Tết, còn bài thơ tả những ngày trước Tết.",
+        "Bài nói dăm ba ngày nữa xuân mới tới.",
+        null,
+        "Bài tả cuối năm, trời mưa bụi và rét."
+      ]
+    },
+    {
+      "id": "c5bb4d2b-e0a3-5024-ba8b-33e9406fc78f",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Thời tiết hôm họp chợ được tả như thế nào?",
+      "choices": [
+        "Mưa bụi, hơi rét",
+        "Nắng to",
+        "Gió bão",
+        "Trời trong, trăng sáng"
+      ],
+      "answer_index": 0,
+      "evidence": [
+        "Dở trời, mưa bụi còn hơi rét"
+      ],
+      "explanation": "Dòng thơ thứ ba tả tiết trời cuối năm.",
+      "choice_explanations": [
+        null,
+        "Bài không có hình ảnh nắng.",
+        "Bài chỉ có mưa bụi nhẹ.",
+        "Trời đang “dở”, có mưa bụi."
+      ]
+    },
+    {
+      "id": "7c67e17a-f55c-541b-9bff-92acc902d292",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Dòng thơ “Nợ nần năm hết hỏi lung tung” cho em hiểu gì về đời sống người dân lúc ấy?",
+      "choices": [
+        "Người dân rất giàu có",
+        "Người dân không quan tâm tới Tết",
+        "Người dân thích cho vay",
+        "Người dân nghèo, lo nợ nần khi Tết đến"
+      ],
+      "answer_index": 3,
+      "evidence": [
+        "Nợ nần năm hết hỏi lung tung"
+      ],
+      "explanation": "Cuối năm là lúc bị đòi nợ; niềm vui đón Tết lẫn với nỗi lo.",
+      "choice_explanations": [
+        "Cảnh hỏi nợ cho thấy điều ngược lại.",
+        "Người ta vẫn họp chợ và đốt pháo đón xuân.",
+        "Dòng thơ nói cảnh đòi nợ, không nói sở thích ấy.",
+        null
+      ]
+    },
+    {
+      "id": "7c5e6e5e-157b-5975-842e-c649a2053b82",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Câu hỏi “Năm nay chợ họp có đông không?” thể hiện tình cảm gì của nhà thơ?",
+      "rubric": [
+        {
+          "y": "Quan tâm tới phiên chợ, tới cuộc sống người dân quê",
+          "tu_khoa": [
+            "quan tâm",
+            "lo lắng",
+            "lo cho",
+            "người dân",
+            "dân làng",
+            "cuộc sống"
+          ],
+          "goi_y": "Vì sao nhà thơ muốn biết chợ vắng hay nhộn nhịp? Điều đó liên quan đến ai?"
+        },
+        {
+          "y": "Gắn bó, yêu quê hương, bâng khuâng trước năm sắp hết",
+          "tu_khoa": [
+            "gắn bó",
+            "yêu quê",
+            "quê hương",
+            "bâng khuâng",
+            "thân thuộc",
+            "nhớ",
+            "tình quê"
+          ],
+          "goi_y": "Hai chữ “năm nay” cho thấy nhà thơ đã biết phiên chợ này từ lâu. Tình cảm ấy là gì?"
+        }
+      ],
+      "evidence": [
+        "Năm nay chợ họp có đông không?"
+      ],
+      "explanation": "Câu hỏi giản dị cho thấy nhà thơ luôn để tâm tới làng quê và người dân."
+    },
+    {
+      "id": "992e9c47-df2e-58ef-b59f-3108c3b7a873",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ bài thơ, em hãy tả lại một phiên chợ hoặc không khí những ngày giáp Tết ở nơi em sống. (Viết 5–7 dòng.)",
+      "rubric": [
+        {
+          "y": "Có chi tiết cụ thể về cảnh, người, âm thanh",
+          "tu_khoa": [
+            "hoa đào",
+            "hoa mai",
+            "lá dong",
+            "bánh chưng",
+            "bánh tét",
+            "người mua",
+            "người bán",
+            "đông vui",
+            "tấp nập"
+          ],
+          "goi_y": "Em nhìn thấy gì, nghe thấy gì, ngửi thấy mùi gì?"
+        },
+        {
+          "y": "Nêu cảm xúc của em",
+          "tu_khoa": [
+            "vui",
+            "háo hức",
+            "ấm áp",
+            "thích",
+            "mong",
+            "nhớ",
+            "rộn ràng"
+          ],
+          "goi_y": "Không khí ấy khiến em thấy thế nào?"
+        }
+      ],
+      "evidence": [
+        "Dăm ba ngày nữa tin xuân tới"
+      ],
+      "explanation": "Bài làm cần hình ảnh cụ thể và cảm xúc riêng."
+    }
+  ]
+}

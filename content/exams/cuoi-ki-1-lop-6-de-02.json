@@ -1,0 +1,308 @@
+{
+  "slug": "cuoi-ki-1-lop-6-de-02",
+  "mau": "cuoi-ki-1-lop-6-2026",
+  "ten": "Cuối kì I lớp 6 · Đề luyện 2",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản và câu hỏi do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-mua-gat",
+        "title": "Mùa gặt",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue soạn cho đề luyện",
+        "license": "original",
+        "license_note": "Văn bản do nhóm soạn với trợ giúp của AI, không trích từ tác phẩm có sẵn.",
+        "genre": "tho",
+        "grade": 6,
+        "body": "Đồng làng trải nắng mênh mông,\nLúa nghiêng bông trĩu, hương nồng gió đưa.\nMẹ ra đồng lúc sương thưa,\nNón che chẳng kín nắng trưa rát đầu.\n\nLiềm đưa xoèn xoẹt nhịp mau,\nTừng bông lúa ngả vào nhau rì rầm.\nMồ hôi rơi xuống âm thầm,\nĐất nâu giữ lấy, ươm mầm mùa sau.\n\nEm theo mót lúa ruộng sâu,\nNâng bông thóc sót trên đầu ngón tay.\nBát cơm thơm dẻo hôm nay\nCó mùi nắng, có tháng ngày mẹ lo."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "131a1fe7-7c95-53ab-b3b7-43a4dd291b80",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Bài thơ tả đồng lúa, kể việc mẹ làm. Tả và kể như vậy để làm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Có mùi nắng, có tháng ngày mẹ lo"
+      ],
+      "explanation": "Cảnh và việc trong bài được nêu ra để bộc lộ tình cảm."
+    },
+    {
+      "so": 2,
+      "id": "3d32df4c-62a1-5b91-84b7-aa811fdefc0e",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ được viết theo thể thơ nào? Dựa vào đâu em nhận ra thể thơ ấy?",
+      "rubric": [
+        {
+          "y": "Thể thơ lục bát",
+          "tu_khoa": [
+            "lục bát"
+          ],
+          "goi_y": "Đây là thể thơ quen thuộc của ca dao.",
+          "trong_so": 1
+        },
+        {
+          "y": "Dấu hiệu: cứ một dòng 6 tiếng đi với một dòng 8 tiếng",
+          "tu_khoa": [
+            "6 tiếng",
+            "sáu tiếng",
+            "6 chữ",
+            "sáu chữ",
+            "câu 6",
+            "câu sáu",
+            "dòng 6",
+            "dòng sáu",
+            "6 8",
+            "sáu tám"
+          ],
+          "goi_y": "Em đếm số tiếng của hai dòng liền nhau.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Đồng làng trải nắng mênh mông",
+        "Lúa nghiêng bông trĩu, hương nồng gió đưa"
+      ],
+      "explanation": "Các dòng 6 tiếng và 8 tiếng nối nhau thành từng cặp."
+    },
+    {
+      "so": 3,
+      "id": "a7245cbd-e938-5669-ad3b-b8c570ba1d90",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm hai từ láy trong bài thơ.",
+      "rubric": [
+        {
+          "y": "Hai trong các từ láy: mênh mông, xoèn xoẹt, rì rầm, âm thầm",
+          "tu_khoa": [
+            "mênh mông",
+            "xoèn xoẹt",
+            "rì rầm",
+            "âm thầm"
+          ],
+          "goi_y": "Tìm những từ hai tiếng có âm đầu hoặc vần giống nhau.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Đồng làng trải nắng mênh mông",
+        "Mồ hôi rơi xuống âm thầm"
+      ],
+      "explanation": "Mỗi từ có hai tiếng láy lại âm đầu hoặc vần của nhau."
+    },
+    {
+      "so": 4,
+      "id": "54463ca4-e322-5e96-9995-d30ab7fe6af7",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Giải thích nghĩa của từ “trĩu” trong dòng thơ “Lúa nghiêng bông trĩu, hương nồng gió đưa”.",
+      "rubric": [
+        {
+          "y": "“Trĩu”: bị sà, cong xuống vì nặng",
+          "tu_khoa": [
+            "nặng",
+            "sà xuống",
+            "oằn",
+            "cong xuống",
+            "cúi xuống",
+            "nhiều hạt",
+            "sai hạt"
+          ],
+          "goi_y": "Bông lúa chín mang nhiều thóc thì có dáng thế nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Lúa nghiêng bông trĩu, hương nồng gió đưa"
+      ],
+      "explanation": "Bông lúa nhiều hạt, chắc hạt nên cong xuống."
+    },
+    {
+      "so": 5,
+      "id": "58b5799b-e1fb-528d-a308-9daa2d93142f",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ trong dòng thơ: “Từng bông lúa ngả vào nhau rì rầm.”",
+      "rubric": [
+        {
+          "y": "Gọi tên biện pháp nhân hoá (bông lúa rì rầm trò chuyện như người)",
+          "tu_khoa": [
+            "nhân hoá",
+            "nhân hóa"
+          ],
+          "goi_y": "Bông lúa ở đây biết làm một việc của con người. Đó là biện pháp gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm cánh đồng lúa sinh động, gần gũi",
+          "tu_khoa": [
+            "sinh động",
+            "gần gũi",
+            "có hồn",
+            "thân thiết",
+            "gợi hình"
+          ],
+          "goi_y": "Nhờ cách tả ấy, em thấy cánh đồng hiện lên thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Gợi không khí ngày mùa vui, tình cảm gắn bó với đồng quê",
+          "tu_khoa": [
+            "vui",
+            "nhộn nhịp",
+            "no ấm",
+            "yêu quê",
+            "gắn bó",
+            "yêu đồng",
+            "tình yêu"
+          ],
+          "goi_y": "Người viết phải có tình cảm thế nào mới nghe được lúa nói chuyện?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Từng bông lúa ngả vào nhau rì rầm"
+      ],
+      "explanation": "“Ngả vào nhau”, “rì rầm” là cách nói về người, dùng cho bông lúa."
+    },
+    {
+      "so": 6,
+      "id": "509a763f-34c9-531b-b76d-563a4a454aa8",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Nêu nội dung chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Vẻ đẹp của cánh đồng mùa gặt",
+          "tu_khoa": [
+            "vẻ đẹp",
+            "cảnh đẹp",
+            "bức tranh",
+            "mùa lúa chín",
+            "khung cảnh",
+            "cảnh đồng quê"
+          ],
+          "goi_y": "Khổ thơ đầu vẽ ra cảnh gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nỗi vất vả của người mẹ làm ra hạt gạo",
+          "tu_khoa": [
+            "vất vả",
+            "cực nhọc",
+            "nhọc nhằn",
+            "khó nhọc",
+            "tảo tần",
+            "công sức"
+          ],
+          "goi_y": "Nắng rát đầu, mồ hôi rơi: những chi tiết ấy nói gì về công việc của mẹ?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lòng thương mẹ, biết quý hạt gạo của người con",
+          "tu_khoa": [
+            "thương mẹ",
+            "biết ơn",
+            "yêu mẹ",
+            "trân trọng",
+            "quý trọng",
+            "kính yêu"
+          ],
+          "goi_y": "Vì sao em nhỏ nâng từng bông thóc sót?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Nón che chẳng kín nắng trưa rát đầu",
+        "Nâng bông thóc sót trên đầu ngón tay",
+        "Có mùi nắng, có tháng ngày mẹ lo"
+      ],
+      "explanation": "Bài thơ đi từ cảnh đồng lúa, tới công sức của mẹ, rồi tới tấm lòng của con."
+    },
+    {
+      "so": 7,
+      "id": "a22c700f-8bd4-52ba-935e-e62b64ee9fb0",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn ngắn (khoảng 5–7 dòng) ghi lại cảm xúc của em về bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Nêu được cảm xúc của bản thân về bài thơ",
+          "tu_khoa": [
+            "xúc động",
+            "bồi hồi",
+            "thấm thía",
+            "rất thích",
+            "yêu thích",
+            "thương mẹ",
+            "biết ơn"
+          ],
+          "goi_y": "Đọc xong khổ cuối, trong lòng em thấy thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Chỉ ra từ ngữ, hình ảnh gợi nên cảm xúc và lí giải",
+          "tu_khoa": [
+            "hình ảnh",
+            "câu thơ",
+            "dòng thơ",
+            "khổ thơ",
+            "chi tiết",
+            "từ ngữ"
+          ],
+          "goi_y": "Chỗ nào trong bài làm em nhớ nhất? Vì sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ với người thân hoặc việc em sẽ làm",
+          "tu_khoa": [
+            "mẹ em",
+            "bố mẹ",
+            "cha mẹ",
+            "ông bà",
+            "em sẽ",
+            "giúp mẹ",
+            "không bỏ phí"
+          ],
+          "goi_y": "Từ nay, trước bát cơm, em muốn làm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Có mùi nắng, có tháng ngày mẹ lo"
+      ],
+      "explanation": "Đoạn văn cần cảm xúc riêng gắn với hình ảnh cụ thể, không kể lại bài thơ."
+    }
+  ]
+}

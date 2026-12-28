@@ -16,14 +16,14 @@
 
 ## 3. Đường mô hình (sau khi T23 merge)
 
-- [ ] 3.1 Nối đường chấm mô hình: `gateway_from_env`, lời nhắc và `merge_model` của T23, hạn 20 giây, thử lại 2 lần (2 giây rồi 4 giây), không dùng bộ nhớ tạm hay trần; kiểm bằng test với `DeterministicFakeProvider` (đếm đúng 1 lời gọi mỗi bài) và một nhà cung cấp giả luôn lỗi (mọi bài là lỗi mô hình, độ khớp 0, mã 1)
+- [x] 3.1 Nối đường chấm mô hình: `gateway_from_env`, lời nhắc và `merge_model` của T23, hạn 20 giây, thử lại 2 lần (2 giây rồi 4 giây), không dùng bộ nhớ tạm hay trần; kiểm bằng test với `DeterministicFakeProvider` (đếm đúng 1 lời gọi mỗi bài) và một nhà cung cấp giả luôn lỗi (mọi bài là lỗi mô hình, độ khớp 0, mã 1)
 - [ ] 3.2 Chạy thử với Gemini trên bộ đo mẫu nhỏ (10 bài, `tests/fixtures`) để xác nhận lời gọi và bảng in ra; ghi đầu ra vào PR (không commit khoá)
 
 ## 4. Bộ đo và tài liệu
 
 - [ ] 4.1 Viết `content/eval/README.md`: khuôn dòng, định nghĩa ba nhóm, quy trình gán nhãn D6, luật hai lần chạy trước khi bật, cách đặt `READCLUE_AI_GRADING=on`; kiểm bằng cách người gán nhãn đọc và làm theo được 5 dòng đầu mà không hỏi lại
-- [ ] 4.2 Thêm câu trả lời ngắn mức nhận biết và câu kiểu đề Hà Nội vào `content/eval/questions/*.json` (văn bản `public-domain` hoặc `original`, ít nhất 4 câu nhận biết); kiểm bằng `eval-grading --kiem` (qua `content::check`) và `seed --check` không nạp các tệp này
-- [ ] 4.3 Agent sinh bản nháp bài làm giả lập theo mức và nhóm vào `content/eval/nhap/` (không có nhãn) và tập lệnh chuyển CSV → JSONL có tính `rubric_sha`; kiểm bằng chạy tập lệnh trên CSV mẫu ra JSONL qua `--kiem`
+- [x] 4.2 Thêm câu trả lời ngắn mức nhận biết và câu kiểu đề Hà Nội vào `content/eval/questions/*.json` (văn bản `public-domain` hoặc `original`, ít nhất 4 câu nhận biết); kiểm bằng `eval-grading --kiem` (qua `content::check`) và `seed --check` không nạp các tệp này **(28/12/2026: thay bằng 63 câu tự luận trong content/seed, gồm câu nhận biết; bản nháp gán nhãn dùng 16 câu của kho)**
+- [x] 4.3 Agent sinh bản nháp bài làm giả lập theo mức và nhóm vào `content/eval/nhap/` (không có nhãn) và tập lệnh chuyển CSV → JSONL có tính `rubric_sha`; kiểm bằng chạy tập lệnh trên CSV mẫu ra JSONL qua `--kiem`
 - [ ] 4.4 **Việc của người:** giáo viên sửa bài nháp, thêm bài thật ẩn danh nếu có đồng ý, gán đạt/không đạt từng ý cho ≥ 80 bài phủ đủ nhóm, ghi mã `GV<số>`; kiểm bằng `cargo run --bin eval-grading -- --kiem` thoát mã 0 trên `content/eval/grading.jsonl`
 - [ ] 4.5 Thêm bước CI `eval-grading --kiem` có điều kiện tệp tồn tại (design, mục Migration Plan); kiểm bằng CI xanh trên nhánh có và không có `grading.jsonl`
 

@@ -1,0 +1,165 @@
+{
+  "slug": "xe-dap-cua-bo",
+  "title": "Chiếc xe đạp của bố",
+  "author": "Nhóm ReadClue",
+  "source": "Truyện ngắn viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 28/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 6,
+  "body": "Bố đi làm xa, để lại cho Tân chiếc xe đạp cũ. Khung xe tróc sơn từng mảng, chuông kêu không ra tiếng, mỗi lần đạp thì xích kêu lạch cạch. Tân ngượng, sáng nào cũng dựng xe tận gốc bàng cuối sân trường cho khuất mắt các bạn.\nMột chiều tan học, trời đổ mưa. Bé Hoa lớp dưới đứng nép ở cổng, tay ôm chiếc cặp ướt, mắt ngóng ra đường. Nhà em ở tận xóm Đình, mẹ em ốm nên không ai đón.\nTân ngần ngừ một lúc rồi dắt xe ra. “Lên đi, anh chở. Xe anh hơi ồn đấy.”\nHoa trèo lên, bám chặt vào yên. Con đường đất trơn như đổ mỡ. Lên dốc Đình, Tân phải nhổm người mà đạp. Chiếc xe cũ kêu lạch cạch, nhưng không tuột xích lần nào. Yên sau được bố buộc thêm một miếng đệm bằng vải bạt, nước mưa trôi tuột đi, chỗ Hoa ngồi vẫn khô.\nLúc ấy Tân mới nhớ ra. Đêm trước hôm đi, bố ngồi rất lâu ngoài hiên với cái đèn pin, tra dầu từng mắt xích, buộc đi buộc lại miếng đệm. Tân hỏi bố làm gì, bố chỉ bảo: “Cho chắc.”\nSáng hôm sau, Tân dựng xe ngay hàng đầu, cạnh cổng trường. Có bạn hỏi xe ai mà cũ thế. Tân đáp: “Xe bố tớ.”",
+  "questions": [
+    {
+      "id": "9c1525db-8edf-56f3-8c73-f4095da05767",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Những ngày đầu, Tân dựng xe ở đâu?",
+      "choices": [
+        "Ngay hàng đầu, cạnh cổng trường",
+        "Dưới gốc bàng cuối sân trường",
+        "Ngoài hiên nhà",
+        "Ở nhà bé Hoa"
+      ],
+      "answer_index": 1,
+      "evidence": [
+        "dựng xe tận gốc bàng cuối sân trường"
+      ],
+      "explanation": "Đoạn đầu kể Tân dựng xe tận gốc bàng cuối sân trường cho khuất mắt các bạn.",
+      "choice_explanations": [
+        "Đó là chỗ Tân dựng xe vào sáng cuối truyện, khi em đã nghĩ khác.",
+        null,
+        "Hiên nhà là nơi bố ngồi sửa xe ban đêm.",
+        "Tân chỉ chở Hoa về, không để xe ở đó."
+      ]
+    },
+    {
+      "id": "83c41cc8-895d-59da-b065-a1c5c4132a28",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Vì sao chiều mưa hôm ấy bé Hoa chưa về được?",
+      "choices": [
+        "Hoa bị mất cặp",
+        "Hoa muốn đi xe của Tân",
+        "Mẹ ốm, không ai đón em",
+        "Hoa đang đợi bố"
+      ],
+      "answer_index": 2,
+      "evidence": [
+        "mẹ em ốm nên không ai đón"
+      ],
+      "explanation": "Truyện kể nhà Hoa ở xa, mẹ ốm nên không có người đón.",
+      "choice_explanations": [
+        "Hoa vẫn ôm chiếc cặp ướt trong tay.",
+        "Hoa đứng nép ở cổng trước khi Tân ngỏ lời chở.",
+        null,
+        "Truyện không nhắc tới bố của Hoa."
+      ]
+    },
+    {
+      "id": "a38a6234-22e9-5e70-bb0d-541905a06851",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Câu trả lời “Xe bố tớ” ở cuối truyện cho thấy điều gì ở Tân?",
+      "choices": [
+        "Tân quý chiếc xe và tự hào về bố",
+        "Tân mong bố mua cho xe mới",
+        "Tân giận vì bạn chê chiếc xe cũ",
+        "Tân muốn khoe mình đạp xe giỏi"
+      ],
+      "answer_index": 0,
+      "evidence": [
+        "Tân dựng xe ngay hàng đầu, cạnh cổng trường",
+        "Xe bố tớ"
+      ],
+      "explanation": "Từ chỗ giấu xe, Tân dựng xe ở hàng đầu và nói rõ đó là xe của bố: em không còn ngượng nữa.",
+      "choice_explanations": [
+        null,
+        "Không có chi tiết nào nói Tân đòi mua xe khác.",
+        "Tân đáp ngắn gọn, truyện không tả sự bực bội.",
+        "Tân nhắc tới bố, không nhắc tới tài đạp xe."
+      ]
+    },
+    {
+      "id": "82f8ff70-4d35-57dd-8bf3-aedb7b70b6cd",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chi tiết bố tra dầu từng mắt xích, buộc đi buộc lại miếng đệm trong đêm trước khi đi xa cho em biết điều gì về người bố?",
+      "rubric": [
+        {
+          "y": "Bố yêu thương, lo cho con",
+          "tu_khoa": [
+            "yêu thương",
+            "thương con",
+            "lo cho",
+            "quan tâm",
+            "lo lắng"
+          ],
+          "goi_y": "Bố làm việc đó trước khi vắng nhà. Bố nghĩ tới ai?"
+        },
+        {
+          "y": "Bố kín đáo, thể hiện bằng việc làm, không nói ra",
+          "tu_khoa": [
+            "không nói",
+            "ít nói",
+            "lặng lẽ",
+            "âm thầm",
+            "kín đáo",
+            "thầm lặng",
+            "việc làm",
+            "hành động"
+          ],
+          "goi_y": "Khi Tân hỏi, bố trả lời mấy chữ? Bố có kể mình đang làm gì cho con?"
+        }
+      ],
+      "evidence": [
+        "tra dầu từng mắt xích, buộc đi buộc lại miếng đệm",
+        "Cho chắc"
+      ],
+      "explanation": "Bố lo cho con đi đường được an toàn, nhưng chỉ lặng lẽ làm chứ không kể."
+    },
+    {
+      "id": "98a6c9f8-c7ed-538c-a7fb-670d11164699",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Em đã bao giờ hiểu ra tình cảm của người thân nhờ một đồ vật hoặc một việc làm nhỏ chưa? Hãy kể lại và nêu suy nghĩ của em. (Viết 5–7 dòng.)",
+      "rubric": [
+        {
+          "y": "Kể được đồ vật hoặc việc làm cụ thể của người thân",
+          "tu_khoa": [
+            "bố",
+            "mẹ",
+            "ông",
+            "bà",
+            "anh",
+            "chị"
+          ],
+          "goi_y": "Em nhớ tới người nào trong nhà? Người ấy đã làm gì?"
+        },
+        {
+          "y": "Nêu được điều em hiểu ra hoặc cảm xúc của em",
+          "tu_khoa": [
+            "hiểu ra",
+            "nhận ra",
+            "biết ơn",
+            "cảm động",
+            "yêu bố",
+            "yêu mẹ",
+            "trân trọng",
+            "quý"
+          ],
+          "goi_y": "Sau chuyện đó, em nghĩ về người ấy khác trước như thế nào?"
+        }
+      ],
+      "evidence": [
+        "Lúc ấy Tân mới nhớ ra"
+      ],
+      "explanation": "Bài làm cần một việc cụ thể và điều em rút ra từ việc ấy."
+    }
+  ]
+}

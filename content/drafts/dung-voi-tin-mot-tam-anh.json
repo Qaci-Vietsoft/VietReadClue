@@ -1,0 +1,166 @@
+{
+  "slug": "dung-voi-tin-mot-tam-anh",
+  "title": "Đừng vội tin một tấm ảnh",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản nghị luận viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 28/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "nghi_luan",
+  "grade": 8,
+  "body": "Người ta thường nói “trăm nghe không bằng một thấy”. Nhưng ở thời điện thoại nào cũng chụp và sửa được ảnh, câu nói ấy cần thêm một vế: thấy rồi vẫn phải hỏi.\nMột tấm ảnh có thể đánh lừa ta mà không cần cắt ghép. Chỉ cần chụp từ góc thấp, vài chục người trông như một đám đông. Chỉ cần bỏ đi phần rìa, một cái bắt tay có thể thành một cú đẩy. Ảnh thật nhưng lời chú thích sai thì câu chuyện cũng sai: cảnh ngập của nhiều năm trước được đăng lại như chuyện sáng nay.\nKhó hơn nữa là những ảnh do máy tạo ra. Có những khuôn mặt chưa từng tồn tại, có những sự việc chưa từng xảy ra. Mắt thường ngày càng khó phân biệt.\nVậy có nên nghi ngờ tất cả? Tôi cho rằng không. Nghi ngờ tất cả cũng nguy hiểm như tin tất cả, vì khi ấy sự thật cũng bị gạt đi. Điều ta cần là một thói quen: dừng lại vài giây trước khi bấm chia sẻ và hỏi ba câu. Ai đăng tấm ảnh này? Ảnh được chụp ở đâu, khi nào? Có nơi đáng tin cậy nào khác cũng đưa tin không?\nBa câu hỏi ấy không mất nhiều thời gian. Nhưng một tấm ảnh sai được chia sẻ có thể làm một người vô tội bị cả nghìn người xa lạ mắng chửi. Mỗi lần dừng lại, ta không chỉ bảo vệ mình khỏi bị lừa, mà còn bảo vệ một người mình chưa hề quen.",
+  "questions": [
+    {
+      "id": "ad5a2406-ea67-553e-ad45-ab50754a7a5c",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Theo văn bản, ảnh thật vẫn có thể kể một câu chuyện sai trong trường hợp nào?",
+      "choices": [
+        "Khi ảnh có màu đẹp",
+        "Khi lời chú thích sai",
+        "Khi ảnh được in ra giấy",
+        "Khi ảnh có nhiều người"
+      ],
+      "answer_index": 1,
+      "evidence": [
+        "Ảnh thật nhưng lời chú thích sai thì câu chuyện cũng sai"
+      ],
+      "explanation": "Đoạn hai nêu ví dụ cảnh ngập cũ được đăng lại như chuyện mới.",
+      "choice_explanations": [
+        "Bài không bàn tới màu sắc.",
+        null,
+        "Bài không nói tới việc in ảnh.",
+        "Vấn đề là góc chụp làm ít người trông như đông."
+      ]
+    },
+    {
+      "id": "2d00e52d-c4a8-5d60-a2c6-9e858afd61f5",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Tác giả khuyên nên làm gì trước khi bấm chia sẻ?",
+      "choices": [
+        "Sửa lại tấm ảnh",
+        "Hỏi ý kiến bạn bè rồi đăng ngay",
+        "Dừng lại vài giây và hỏi ba câu",
+        "Xoá hết ảnh trong máy"
+      ],
+      "answer_index": 2,
+      "evidence": [
+        "dừng lại vài giây trước khi bấm chia sẻ và hỏi ba câu"
+      ],
+      "explanation": "Đoạn bốn nêu thói quen này cùng ba câu hỏi cụ thể.",
+      "choice_explanations": [
+        "Sửa ảnh là một nguyên nhân khiến ảnh khó tin.",
+        "Tác giả không khuyên đăng ngay.",
+        null,
+        "Bài không yêu cầu xoá ảnh."
+      ]
+    },
+    {
+      "id": "363f2124-d7db-5d52-945e-b7bcae032d46",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao tác giả cho rằng nghi ngờ tất cả cũng nguy hiểm?",
+      "choices": [
+        "Vì khi đó sự thật cũng bị gạt đi",
+        "Vì sẽ mất nhiều bạn bè",
+        "Vì ảnh nào cũng là ảnh thật",
+        "Vì tốn nhiều tiền"
+      ],
+      "answer_index": 0,
+      "evidence": [
+        "Nghi ngờ tất cả cũng nguy hiểm như tin tất cả, vì khi ấy sự thật cũng bị gạt đi"
+      ],
+      "explanation": "Tác giả chọn cách ở giữa: kiểm chứng, không tin hết cũng không bác hết.",
+      "choice_explanations": [
+        null,
+        "Bài không nhắc tới tình bạn.",
+        "Bài nêu nhiều ảnh sai hoặc do máy tạo ra.",
+        "Bài không nói tới tiền."
+      ]
+    },
+    {
+      "id": "e94913b9-d75f-51de-b630-fc7e64b58efc",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Câu mở đầu dẫn “trăm nghe không bằng một thấy” rồi thêm “thấy rồi vẫn phải hỏi”. Cách mở bài ấy có tác dụng gì?",
+      "rubric": [
+        {
+          "y": "Gây chú ý vì đi ngược điều quen thuộc",
+          "tu_khoa": [
+            "gây chú ý",
+            "thu hút",
+            "bất ngờ",
+            "tò mò",
+            "hấp dẫn",
+            "ngược",
+            "quen thuộc"
+          ],
+          "goi_y": "Câu tục ngữ ai cũng thuộc, vế thêm vào thì thế nào?"
+        },
+        {
+          "y": "Nêu ngay vấn đề: cần kiểm chứng điều nhìn thấy",
+          "tu_khoa": [
+            "nêu vấn đề",
+            "kiểm chứng",
+            "kiểm tra",
+            "luận đề",
+            "dẫn dắt",
+            "chủ đề",
+            "không vội tin"
+          ],
+          "goi_y": "Vế thêm vào báo trước cả bài sẽ bàn điều gì?"
+        }
+      ],
+      "evidence": [
+        "trăm nghe không bằng một thấy",
+        "thấy rồi vẫn phải hỏi"
+      ],
+      "explanation": "Cách mở bài vừa gợi sự chú ý, vừa nêu ý chính."
+    },
+    {
+      "id": "7807c18c-2917-5c09-8853-8927cfae9dc6",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Hãy kể một lần em (hoặc người quen) gặp thông tin hay hình ảnh chưa chắc đúng trên mạng. Theo em nên xử lí thế nào? (Viết 5–7 dòng.)",
+      "rubric": [
+        {
+          "y": "Nêu tình huống cụ thể",
+          "tu_khoa": [
+            "facebook",
+            "zalo",
+            "tiktok",
+            "trên mạng",
+            "nhóm lớp",
+            "tin nhắn",
+            "bài đăng",
+            "hình ảnh"
+          ],
+          "goi_y": "Em thấy thông tin ấy ở đâu, nói về chuyện gì?"
+        },
+        {
+          "y": "Nêu cách xử lí hợp lí",
+          "tu_khoa": [
+            "kiểm tra",
+            "kiểm chứng",
+            "nguồn",
+            "không chia sẻ",
+            "hỏi người lớn",
+            "tìm hiểu",
+            "báo cáo"
+          ],
+          "goi_y": "Ba câu hỏi trong bài giúp em làm gì trong lúc đó?"
+        }
+      ],
+      "evidence": [
+        "Ai đăng tấm ảnh này?"
+      ],
+      "explanation": "Bài làm cần một tình huống cụ thể và cách xử lí có kiểm chứng."
+    }
+  ]
+}

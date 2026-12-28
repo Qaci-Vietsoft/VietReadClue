@@ -1,6 +1,6 @@
 # Phiếu duyệt đề Đọc hiểu
 
-Dành cho giáo viên Ngữ văn. Bốn đề dưới đây do AI soạn theo khung đề thật và **chưa mở cho học sinh**. Đề chỉ mở khi mọi câu đã được duyệt trên trang `/duyet`.
+Dành cho giáo viên Ngữ văn. Mười đề dưới đây do AI soạn theo khung đề thật và **chưa mở cho học sinh**. Đề chỉ mở khi mọi câu đã được duyệt trên trang `/duyet`.
 
 ## Cách duyệt
 
@@ -75,6 +75,124 @@ Tệp `ha-noi-2026-de-02.json` · khung `ha-noi-2026` · 128 chữ · 4 điểm
 | 3 | TH | 1 | Chỉ ra và nêu tác dụng của một biện pháp tu từ trong hai dòng thơ: “Cô lao công gom từng cơn gió nhỏ / Gom bụi ngày thành một khoảng trời sâu.” | | | |
 | 4 | TH | 1 | Nhận xét sự thay đổi trong suy nghĩ và hành động của nhân vật “em” từ khổ thơ thứ hai đến khổ thơ cuối. | | | |
 | 5 | VD | 1 | Thông điệp nào của bài thơ có ý nghĩa nhất đối với em? Vì sao? (Viết khoảng 5–7 dòng.) | | | |
+
+Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
+
+## Cuối kì I lớp 6 · Đề luyện 2: “Mùa gặt”
+
+Tệp `cuoi-ki-1-lop-6-de-02.json` · khung `cuoi-ki-1-lop-6-2026` · 84 chữ · 5 điểm
+
+| Câu | Mức | Điểm | Câu hỏi | Đúng khung? | Độ khó 1–5 | Cần sửa gì |
+|---|---|---|---|---|---|---|
+| 1 | NB | 0,5 | Xác định phương thức biểu đạt chính của bài thơ. | | | |
+| 2 | NB | 0,5 | Bài thơ được viết theo thể thơ nào? Dựa vào đâu em nhận ra thể thơ ấy? | | | |
+| 3 | NB | 0,5 | Tìm hai từ láy trong bài thơ. | | | |
+| 4 | NB | 0,5 | Giải thích nghĩa của từ “trĩu” trong dòng thơ “Lúa nghiêng bông trĩu, hương nồng gió đưa”. | | | |
+| 5 | TH | 1 | Chỉ ra và nêu tác dụng của biện pháp tu từ trong dòng thơ: “Từng bông lúa ngả vào nhau rì rầm.” | | | |
+| 6 | TH | 1 | Nêu nội dung chính của bài thơ. | | | |
+| 7 | VD | 1 | Viết đoạn văn ngắn (khoảng 5–7 dòng) ghi lại cảm xúc của em về bài thơ trên. | | | |
+
+Cần chốt:
+
+- Câu 4: nếu học sinh chỉ ghi “nhiều hạt” thì cho đủ điểm hay nửa điểm?
+
+Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
+
+## Cuối kì I lớp 6 · Đề luyện 3: “Cây bàng sân trường”
+
+Tệp `cuoi-ki-1-lop-6-de-03.json` · khung `cuoi-ki-1-lop-6-2026` · 84 chữ · 5 điểm
+
+| Câu | Mức | Điểm | Câu hỏi | Đúng khung? | Độ khó 1–5 | Cần sửa gì |
+|---|---|---|---|---|---|---|
+| 1 | NB | 0,5 | Xác định phương thức biểu đạt chính của bài thơ. | | | |
+| 2 | NB | 0,5 | Xác định thể thơ của bài thơ và chỉ ra một cặp tiếng gieo vần với nhau trong hai dòng thơ đầu. | | | |
+| 3 | NB | 0,5 | Tìm hai động từ chỉ hoạt động của cây bàng trong khổ thơ thứ nhất. | | | |
+| 4 | NB | 0,5 | Tìm một cụm danh từ trong dòng thơ “Nào hay chồi biếc nảy ra thắp đèn” và chỉ ra danh từ trung tâm của cụm từ đó. | | | |
+| 5 | TH | 1 | Chỉ ra và nêu tác dụng của biện pháp tu từ trong hai dòng thơ: “Lá bàng chín đỏ, rơi rơi / Như ai gửi thiệp cho người bạn xa.” | | | |
+| 6 | TH | 1 | Nêu nội dung chính của bài thơ. | | | |
+| 7 | VD | 1 | Viết đoạn văn ngắn (khoảng 5–7 dòng) ghi lại cảm xúc của em về bài thơ trên. | | | |
+
+Cần chốt:
+
+- Câu 3: “đứng” có được tính là động từ chỉ hoạt động (hay chỉ trạng thái, tư thế)?
+- Câu 4: có yêu cầu học sinh nêu cả danh từ trung tâm như đề trường không?
+
+Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
+
+## Cuối kì I lớp 7 · Đề luyện 2: “Lớp học lưng đèo”
+
+Tệp `cuoi-ki-1-lop-7-de-02.json` · khung `cuoi-ki-1-lop-7-2026` · 96 chữ · 5 điểm
+
+| Câu | Mức | Điểm | Câu hỏi | Đúng khung? | Độ khó 1–5 | Cần sửa gì |
+|---|---|---|---|---|---|---|
+| 1 | NB | 0,25 | Xác định thể thơ của bài thơ trên. | | | |
+| 2 | NB | 0,25 | Xác định phương thức biểu đạt chính của bài thơ. | | | |
+| 3 | NB | 0,5 | Tìm một phó từ ở khổ thơ thứ nhất và một số từ ở khổ thơ thứ tư. | | | |
+| 4 | NB | 0,5 | Ghi lại ba từ ngữ, hình ảnh cho thấy điều kiện học tập khó khăn ở khổ thơ thứ hai và thứ ba. | | | |
+| 5 | TH | 1 | Chỉ ra và nêu tác dụng của biện pháp tu từ so sánh trong khổ thơ thứ ba. | | | |
+| 6 | TH | 1 | Hình ảnh “ngọn lửa” ở khổ thơ cuối gợi cho em điều gì? Từ đó, nêu nội dung chính của bài thơ. | | | |
+| 7 | VD | 1,5 | Viết đoạn văn ngắn (5–7 câu) trình bày cảm xúc của em sau khi đọc bài thơ. | | | |
+
+Cần chốt:
+
+- Câu 4: khổ thứ hai còn dòng “Chữ nghiêng bên dòng”. Có nhận là hình ảnh nói về khó khăn không? Hướng dẫn chấm hiện chưa nhận.
+
+Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
+
+## Cuối kì I lớp 7 · Đề luyện 3: “Chiếc đồng hồ của ông”
+
+Tệp `cuoi-ki-1-lop-7-de-03.json` · khung `cuoi-ki-1-lop-7-2026` · 100 chữ · 5 điểm
+
+| Câu | Mức | Điểm | Câu hỏi | Đúng khung? | Độ khó 1–5 | Cần sửa gì |
+|---|---|---|---|---|---|---|
+| 1 | NB | 0,25 | Xác định thể thơ của bài thơ trên. | | | |
+| 2 | NB | 0,25 | Xác định phương thức biểu đạt chính của bài thơ. | | | |
+| 3 | NB | 0,5 | Tìm hai phó từ trong khổ thơ thứ tư. | | | |
+| 4 | NB | 0,5 | Ghi lại ba từ ngữ, hình ảnh gợi kỉ niệm giữa hai ông cháu trong khổ thơ thứ hai và thứ ba. | | | |
+| 5 | TH | 1 | Chỉ ra và nêu tác dụng của biện pháp tu từ nói giảm nói tránh trong khổ thơ thứ tư. | | | |
+| 6 | TH | 1 | Việc người cháu “lên dây mỗi sáng” ở khổ thơ thứ tư có ý nghĩa gì? Từ đó, nêu nội dung chính của bài thơ. | | | |
+| 7 | VD | 1,5 | Viết đoạn văn ngắn (5–7 câu) trình bày cảm xúc của em sau khi đọc bài thơ. | | | |
+
+Cần chốt:
+
+- Câu 3: có tính “mãi” là phó từ trong đáp án không?
+- Bài thơ nhắc tới việc ông qua đời: có hợp với đề kiểm tra lớp 7 không?
+
+Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
+
+## Vào 10 theo mẫu Hà Nội · Đề luyện 3: “Thư gửi từ đảo”
+
+Tệp `ha-noi-2026-de-03.json` · khung `ha-noi-2026` · 132 chữ · 4 điểm
+
+| Câu | Mức | Điểm | Câu hỏi | Đúng khung? | Độ khó 1–5 | Cần sửa gì |
+|---|---|---|---|---|---|---|
+| 1 | NB | 0,5 | Xác định thể thơ của bài thơ trên. | | | |
+| 2 | NB | 0,5 | Ghi lại hai hình ảnh cho thấy cuộc sống còn thiếu thốn của người lính đảo trong khổ thơ thứ ba. | | | |
+| 3 | TH | 1 | Chỉ ra và nêu tác dụng của biện pháp tu từ nhân hoá trong hai dòng thơ: “Cây bàng vuông cắn răng qua mùa bão / Nở hoa đêm, lặng lẽ chẳng khoe ai.” | | | |
+| 4 | TH | 1 | Em hiểu thế nào về dòng thơ “Con thức để những con thuyền được ngủ”? | | | |
+| 5 | VD | 1 | Từ nội dung bài thơ, em hãy trình bày suy nghĩ về trách nhiệm của học sinh đối với quê hương, đất nước (viết khoảng 5–7 dòng). | | | |
+
+Cần chốt:
+
+- Câu 2: có nhận “bữa cơm chiều” hoặc “một lần thắng gió” là hình ảnh nói về thiếu thốn không? Hướng dẫn chấm hiện chưa nhận.
+
+Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
+
+## Vào 10 theo mẫu Hà Nội · Đề luyện 4: “Bữa cơm mất điện”
+
+Tệp `ha-noi-2026-de-04.json` · khung `ha-noi-2026` · 128 chữ · 4 điểm
+
+| Câu | Mức | Điểm | Câu hỏi | Đúng khung? | Độ khó 1–5 | Cần sửa gì |
+|---|---|---|---|---|---|---|
+| 1 | NB | 0,5 | Xác định thể thơ của bài thơ trên. | | | |
+| 2 | NB | 0,5 | Ghi lại hai hình ảnh cho thấy sự xa cách giữa các thành viên trong gia đình ở khổ thơ thứ nhất. | | | |
+| 3 | TH | 1 | Nêu tác dụng của biện pháp điệp từ “bốn” trong hai dòng thơ: “Mâm cơm tối bốn người ngồi bốn phía / Bốn màn hình sáng bốn khoảng trời riêng”. | | | |
+| 4 | TH | 1 | Em hiểu thế nào về hai dòng thơ cuối: “Có những lúc phải tắt đi ánh sáng / Để nhìn ra ánh sáng ở nơi đâu”? | | | |
+| 5 | VD | 1 | Từ bài thơ, em rút ra bài học gì về cách sử dụng điện thoại khi ở bên gia đình? (Viết khoảng 5–7 dòng.) | | | |
+
+Cần chốt:
+
+- Câu 3: đề gọi sẵn tên biện pháp “điệp từ”, học sinh chỉ nêu tác dụng. Có cần thêm yêu cầu chỉ ra không?
 
 Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
 

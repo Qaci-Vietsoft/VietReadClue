@@ -15,7 +15,9 @@
 
 - [x] 3.1 `Task::DraftExam`, `draft-content --exam`. Kiểm: `cargo test --test draft_content`.
 - [x] 3.2 4 đề nháp và `content/exams/PHIEU-DUYET.md`.
-- [ ] 3.3 (Người) Giáo viên Ngữ văn duyệt 4 đề, chốt giả định của khung.
+- [ ] 3.3 (Người) Giáo viên Ngữ văn duyệt 10 đề, chốt giả định của khung.
+- [x] 3.4 Thêm 6 đề nháp (lớp 6, 7, 9 mỗi lớp 2 đề). Kiểm: `seed -- ../content/exams --check`, test API `de_nhap_trong_kho_an_toi_khi_duyet_du_va_cham_dung_thang`.
+- [ ] 3.5 (Người) Giáo viên cung cấp ma trận cuối kì lớp 8 để lập khung và soạn đề lớp 8.
 
 ## 4. Bài luyện
 
@@ -25,4 +27,4 @@
 
 ## 5. Giao diện (đợt sau)
 
-- [ ] 5.1 Đưa đề đúng khung lên đầu trang chủ, sau khi thay đổi đang dở trong `web/` được commit.
+- [x] 5.1 Đưa đề đúng lớp lên đầu trang chủ (`ExamInvite`), đề luyện đứng đầu Kho đề, có nhãn AI. `GET /api/exams` trả thêm `khoi`, `ky_thi`, `loai`. Kiểm: `vitest run src/components/ExamInvite.test.tsx`.
