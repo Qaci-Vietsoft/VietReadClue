@@ -70,11 +70,20 @@ pub struct Limits {
     pub claim: RateLimiter,
     /// Tra mã lớp và vào lớp bằng mã không có, theo IP.
     pub class_code: RateLimiter,
+    /// Yêu cầu xoá dữ liệu từ trang chính sách, theo IP.
+    pub deletion: RateLimiter,
+    /// Sự kiện tự luyện của học sinh lớp thử nghiệm, theo học sinh.
+    pub events: RateLimiter,
 }
 
 impl Default for Limits {
     fn default() -> Self {
-        Self { claim: RateLimiter::new(10, Duration::from_secs(60)), class_code: RateLimiter::new(30, Duration::from_secs(60)) }
+        Self {
+            claim: RateLimiter::new(10, Duration::from_secs(60)),
+            class_code: RateLimiter::new(30, Duration::from_secs(60)),
+            deletion: RateLimiter::new(10, Duration::from_secs(60)),
+            events: RateLimiter::new(60, Duration::from_secs(3600)),
+        }
     }
 }
 

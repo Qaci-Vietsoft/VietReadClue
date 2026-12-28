@@ -282,6 +282,16 @@ async fn start_session(state: &AppState, identity: &GoogleIdentity) -> Result<(S
     let mut tx = state.pool.begin().await?;
     // Dọn phiên hết hạn ngay lúc đăng nhập, khỏi cần tác vụ nền.
     sqlx::query("DELETE FROM teacher_sessions WHERE expires_at < now()").execute(&mut *tx).await?;
+    // Bản trình diễn: người trình bày đăng nhập bằng đúng email thì nhận giáo viên mẫu.
+    if state.demo {
+        sqlx::query("UPDATE teachers SET google_sub = $1 WHERE id = $2 AND google_sub = $3 AND lower(email) = lower($4) AND NOT EXISTS (SELECT 1 FROM teachers WHERE google_sub = $1)")
+            .bind(&identity.sub)
+            .bind(crate::demo::TEACHER)
+            .bind(crate::demo::TEACHER_SUB)
+            .bind(&identity.email)
+            .execute(&mut *tx)
+            .await?;
+    }
     let teacher = sqlx::query_as::<_, Teacher>(
         "INSERT INTO teachers (google_sub, email, display_name) VALUES ($1, $2, $3)
          ON CONFLICT (google_sub) DO UPDATE SET email = EXCLUDED.email, display_name = EXCLUDED.display_name

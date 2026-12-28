@@ -19,10 +19,14 @@
 //! báo mọi lỗi của từng tệp (thiếu link gốc, dạng lạ, quyền thiếu người xác nhận, câu AI trong đề
 //! chính thức...) và câu sẽ nạp ở nháp; tệp ghi `xac_minh: chua_tim_thay` được bỏ qua.
 
+//!
+//! Lớp mẫu giả lập (T28): `cargo run --bin seed -- --demo --teacher-email <email>` trên cơ sở dữ liệu demo
+//! riêng, với `READCLUE_DEMO_MODE=true`. Chạy lại thì xoá lớp mẫu và dựng lại y như cũ.
+
 use std::path::{Path, PathBuf};
 
 use anyhow::{bail, Context};
-use readclue_server::content::{check, upsert, SeedPassage};
+use readclue_server::content::{check, upsert, SeedPassage, Sources};
 use readclue_server::coverage::Coverage;
 use readclue_server::exam::{self, ExamFile, ExamTemplate};
 use readclue_server::exam_bank::{self, BankFile, Taxonomy};
@@ -61,6 +65,7 @@ async fn main() -> anyhow::Result<()> {
     let mut dir = None;
     let mut to = None;
     let mut taxonomy_path = None;
+    let (mut demo, mut teacher_email) = (false, std::env::var("READCLUE_DEMO_TEACHER_EMAIL").unwrap_or_default());
     let (mut approve, mut only_check, mut with_db, mut export) = (false, false, false, false);
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
@@ -70,10 +75,23 @@ async fn main() -> anyhow::Result<()> {
             "--db" => with_db = true,
             "--export-approved" => export = true,
             "--to" => to = Some(PathBuf::from(args.next().context("--to cần một thư mục")?)),
+            "--demo" => demo = true,
+            "--teacher-email" => teacher_email = args.next().context("--teacher-email cần một email")?,
             "--taxonomy" => taxonomy_path = Some(PathBuf::from(args.next().context("--taxonomy cần một tệp")?)),
             flag if flag.starts_with("--") => bail!("không hiểu tuỳ chọn {flag}"),
             _ => dir = Some(PathBuf::from(a)),
         }
+    }
+    if demo {
+        let script = std::fs::read_to_string(dir.unwrap_or_else(|| "../content/demo/answers.json".into())).context("đọc content/demo/answers.json")?;
+        let pool = connect().await?;
+        let built = readclue_server::demo::build(&pool, readclue_server::gate::demo_mode_from_env(), &teacher_email, &script).await?;
+        println!("Đã dựng lớp mẫu {} với 25 học sinh giả lập, {} bài nộp.", built.code, built.submissions);
+        match built.exam {
+            Some(t) => println!("Đề thử trong lớp: {t}."),
+            None => println!("Chưa có đề Hà Nội nào đủ câu đã duyệt: lớp mẫu chưa có phần đề thử."),
+        }
+        return Ok(());
     }
     let dir = dir.unwrap_or_else(|| "../content/seed".into());
 
@@ -91,6 +109,12 @@ async fn main() -> anyhow::Result<()> {
         templates.push(t);
     }
 
+    // Danh sách nguồn nằm cạnh thư mục ngữ liệu (`content/sources.json`); thư mục khác thì bỏ qua bước này.
+    let sources: Option<Sources> = match std::fs::read_to_string(dir.join("../sources.json")) {
+        Ok(s) => Some(serde_json::from_str(&s).context("đọc content/sources.json")?),
+        Err(_) => None,
+    };
+    let year = chrono::Datelike::year(&chrono::Utc::now());
     let mut passages = Vec::new();
     let mut coverage = Coverage::default();
     let mut exams: Vec<ExamFile> = Vec::new();
@@ -107,6 +131,9 @@ async fn main() -> anyhow::Result<()> {
         }
         let p: SeedPassage = serde_json::from_value(raw).with_context(|| format!("đọc {}", f.display()))?;
         check(&p)?;
+        if let Some(s) = &sources {
+            s.check(&p, year)?;
+        }
         let feat = features(&p.body, p.genre == "tho");
         println!("{:<28} {:<10} lớp {}  mức {:>2}  {:>4} âm tiết  {:>5.1} âm tiết/câu  hiếm {:.2}  {} câu hỏi",
             p.slug, p.genre, p.grade, feat.level, feat.syllables, feat.avg_sentence_syllables, feat.rare_ratio, p.questions.len());

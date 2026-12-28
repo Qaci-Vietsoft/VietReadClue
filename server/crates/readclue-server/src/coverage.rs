@@ -125,6 +125,7 @@ mod tests {
         .unwrap();
         SeedPassage {
             slug: "x".into(), title: "X".into(), author: None, source: None, license: "original".into(), license_note: None,
+            editor: None,
             genre: genre.into(), grade, in_textbook, body: "Câu.".into(), questions: vec![q; placement_questions],
         }
     }

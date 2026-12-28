@@ -4,9 +4,60 @@
 //! văn bản, hoặc câu không ở trạng thái chờ sửa thì bị từ chối trước khi chấm, nên không lộ đáp án.
 //! Câu đã sửa hoặc đã bỏ sửa thì trả 409.
 
+use std::net::SocketAddr;
+
 use super::*;
 
 use crate::attempt::Attempt;
+use crate::exam::{self as mock, ExamTemplate, PartGrade};
+
+/// Nơi một lần làm diễn ra: một văn bản của bài luyện, hoặc cả đề thi thử.
+pub(super) struct Scope {
+    /// Mã gắn trong mã lần làm: id văn bản, hoặc id đề.
+    pub id: Uuid,
+    pub passages: Vec<PassageRow>,
+    pub questions: Vec<QuestionRow>,
+    /// Mẫu đề và (số câu, id câu) để quy đổi điểm sau sửa theo thang của đề.
+    pub exam: Option<(ExamTemplate, Vec<(i16, Uuid)>)>,
+}
+
+impl Scope {
+    async fn passage(state: &AppState, headers: &HeaderMap, id: Uuid) -> Result<Self, ApiError> {
+        let p = load_passage(state, id).await?;
+        passage_access(state, headers, &p).await?;
+        Ok(Self { id, passages: vec![p], questions: approved_questions(state, id).await?, exam: None })
+    }
+
+    fn passage_of(&self, q: &QuestionRow) -> Result<&PassageRow, ApiError> {
+        self.passages.iter().find(|p| p.id == q.passage_id).ok_or_else(|| ApiError::not_found("Không tìm thấy văn bản."))
+    }
+
+    /// Phần trả về chung của sửa và bỏ sửa: điểm lần đầu, điểm sau sửa và mã lần làm mới.
+    fn outcome(&self, state: &AppState, attempt: &Attempt, results: Vec<Value>) -> Value {
+        let sum = summary(attempt, &self.questions);
+        let mut out = json!({
+            "results": results,
+            "score_lan_dau": sum.score_lan_dau,
+            "score_sau_sua": sum.score_sau_sua,
+            "lan_lam": attempt::encode(&state.attempt_key, attempt),
+        });
+        if let Some((template, parts)) = &self.exam {
+            let grade = |revised: bool| {
+                let graded: Vec<PartGrade> = parts
+                    .iter()
+                    .filter_map(|(so, id)| attempt.question(*id).map(|q| PartGrade { so: *so, ty_le: if revised { q.r.unwrap_or(q.d) } else { q.d } as f64 }))
+                    .collect();
+                mock::score(template, &graded)
+            };
+            let (first, revised) = (grade(false), grade(true));
+            out["thang"] = json!(mock::from_hundredths(first.thang));
+            out["tong_lan_dau"] = json!(mock::from_hundredths(first.tong));
+            out["tong_sau_sua"] = json!(mock::from_hundredths(revised.tong));
+            out["cau"] = revised.cau.iter().map(|c| json!({ "so": c.so, "diem_sau_sua": mock::from_hundredths(c.dat) })).collect();
+        }
+        out
+    }
+}
 
 #[derive(Deserialize)]
 pub(super) struct ReviseIn {
@@ -94,26 +145,29 @@ pub(super) async fn revise(
     headers: HeaderMap,
     Json(input): Json<ReviseIn>,
 ) -> ApiResult<Value> {
-    let p = load_passage(&state, id).await?;
-    let member = request_member(&state, &headers).await?;
-    let sender = request_sender(&state, &headers, member.is_some(), connect.map(|c| c.0));
-    let mut attempt = open_attempt(&state, input.lan_lam.as_deref(), p.id, member.as_ref()).await?;
+    revise_in(&state, Scope::passage(&state, &headers, id).await?, connect.map(|c| c.0), &headers, input).await
+}
+
+/// Phần chung của sửa bài luyện và chữa đề thi thử.
+pub(super) async fn revise_in(state: &AppState, scope: Scope, peer: Option<SocketAddr>, headers: &HeaderMap, input: ReviseIn) -> ApiResult<Value> {
+    let member = request_member(state, headers).await?;
+    let sender = request_sender(state, headers, member.is_some(), peer);
+    let mut attempt = open_attempt(state, input.lan_lam.as_deref(), scope.id, member.as_ref()).await?;
     if input.answers.is_empty() {
         return Err(ApiError::bad("Chưa có câu nào để sửa."));
     }
-    let questions = approved_questions(&state, id).await?;
-    let matched = match_answers(&questions, &input.answers)?;
+    let matched = match_answers(&scope.questions, &input.answers)?;
     for a in &input.answers {
         pending(&attempt, a.question_id)?;
     }
     let ids: Vec<Uuid> = input.answers.iter().map(|a| a.question_id).collect();
 
-    let sentences = p.sentences();
-    let graded = with_claim(&state, &attempt, &ids, async {
+    let graded = with_claim(state, &attempt, &ids, async {
         let mut graded = Vec::new();
         for (a, q) in input.answers.iter().zip(&matched) {
             let first = pending(&attempt, q.id)?.d;
-            let mut r = grade_answer(&state, &sender, &p, &sentences, q, a).await?;
+            let p = scope.passage_of(q)?;
+            let mut r = grade_answer(state, &sender, p, &p.sentences(), q, a).await?;
             let score = r.score;
             r.finish(TrangThai::DaSua, first, Some(score));
             graded.push((a, r));
@@ -142,6 +196,9 @@ pub(super) async fn revise(
         Ok(graded)
     })
     .await?;
+    if let Some(m) = &member {
+        crate::consent::record_event(&state.pool, m.id, "sua_bai", Some(scope.id)).await;
+    }
 
     let mut results = Vec::new();
     for (_, r) in graded {
@@ -156,13 +213,7 @@ pub(super) async fn revise(
             "lan_sua": r,
         }));
     }
-    let sum = summary(&attempt, &questions);
-    Ok(Json(json!({
-        "results": results,
-        "score_lan_dau": sum.score_lan_dau,
-        "score_sau_sua": sum.score_sau_sua,
-        "lan_lam": attempt::encode(&state.attempt_key, &attempt),
-    })))
+    Ok(Json(scope.outcome(state, &attempt, results)))
 }
 
 /// Bỏ sửa để xem đáp án. Câu không có điểm lần sửa; điểm lần đầu không đổi.
@@ -172,9 +223,13 @@ pub(super) async fn reveal(
     headers: HeaderMap,
     Json(input): Json<RevealIn>,
 ) -> ApiResult<Value> {
-    let p = load_passage(&state, id).await?;
-    let member = request_member(&state, &headers).await?;
-    let mut attempt = open_attempt(&state, input.lan_lam.as_deref(), p.id, member.as_ref()).await?;
+    reveal_in(&state, Scope::passage(&state, &headers, id).await?, &headers, input).await
+}
+
+/// Phần chung của bỏ sửa ở bài luyện và đề thi thử.
+pub(super) async fn reveal_in(state: &AppState, scope: Scope, headers: &HeaderMap, input: RevealIn) -> ApiResult<Value> {
+    let member = request_member(state, headers).await?;
+    let mut attempt = open_attempt(state, input.lan_lam.as_deref(), scope.id, member.as_ref()).await?;
     if input.question_ids.is_empty() {
         return Err(ApiError::bad("Chưa chọn câu nào để xem đáp án."));
     }
@@ -185,14 +240,13 @@ pub(super) async fn reveal(
     for q in &input.question_ids {
         pending(&attempt, *q)?;
     }
-    let questions = approved_questions(&state, id).await?;
     let picked: Vec<&QuestionRow> = input
         .question_ids
         .iter()
-        .map(|qid| questions.iter().find(|q| q.id == *qid).ok_or_else(|| ApiError::bad("Câu hỏi không thuộc văn bản này.")))
+        .map(|qid| scope.questions.iter().find(|q| q.id == *qid).ok_or_else(|| ApiError::bad("Câu hỏi không thuộc văn bản này.")))
         .collect::<Result<_, _>>()?;
 
-    with_claim(&state, &attempt, &input.question_ids, async {
+    with_claim(state, &attempt, &input.question_ids, async {
         if let Some(sid) = attempt.s {
             let mut tx = state.pool.begin().await?;
             for qid in &input.question_ids {
@@ -207,9 +261,9 @@ pub(super) async fn reveal(
     })
     .await?;
 
-    let sentences = p.sentences();
     let mut results = Vec::new();
     for q in picked {
+        let sentences = scope.passage_of(q)?.sentences();
         let st = attempt.question_mut(q.id).expect("đã kiểm câu có trong lần làm");
         st.t = TrangThai::BoSua;
         let kind = revision::Kind::from_db(&q.kind);
@@ -224,13 +278,7 @@ pub(super) async fn reveal(
             "cham_y_day_du": full,
         }));
     }
-    let sum = summary(&attempt, &questions);
-    Ok(Json(json!({
-        "results": results,
-        "score_lan_dau": sum.score_lan_dau,
-        "score_sau_sua": sum.score_sau_sua,
-        "lan_lam": attempt::encode(&state.attempt_key, &attempt),
-    })))
+    Ok(Json(scope.outcome(state, &attempt, results)))
 }
 
 /// Danh sách ý cho câu trả lời ngắn đã bỏ sửa: cùng hình dạng `cham_y` dành cho học sinh, có gợi

@@ -16,17 +16,22 @@ pub(super) async fn review_questions(State(state): State<AppState>, headers: Hea
     require_reviewer(&state, &headers).await?;
     let status = f.status.unwrap_or_else(|| "draft".into());
     let rows = sqlx::query_as::<_, QuestionRow>(&format!(
-        "SELECT {} FROM questions q JOIN passages p ON p.id = q.passage_id WHERE q.status = $1 ORDER BY p.level, p.title, q.position",
+        "SELECT {} FROM questions q JOIN passages p ON p.id = q.passage_id WHERE q.status = $1 AND {PUBLIC_PASSAGE} ORDER BY p.level, p.title, q.position",
         QUESTION_COLS.split(", ").map(|c| format!("q.{c}")).collect::<Vec<_>>().join(", ")
     ))
     .bind(&status)
     .fetch_all(&state.pool)
     .await?;
+    Ok(Json(editor_questions(&state, rows).await?))
+}
+
+/// Dữ liệu màn duyệt của từng câu (có đáp án, rubric, căn cứ): chỉ trả cho người duyệt hoặc chủ văn bản.
+pub(super) async fn editor_questions(state: &AppState, rows: Vec<QuestionRow>) -> Result<Vec<Value>, ApiError> {
     let mut cache: BTreeMap<Uuid, PassageRow> = BTreeMap::new();
     let mut out = Vec::new();
     for q in rows {
         if let std::collections::btree_map::Entry::Vacant(e) = cache.entry(q.passage_id) {
-            e.insert(load_passage(&state, q.passage_id).await?);
+            e.insert(load_passage(state, q.passage_id).await?);
         }
         let p = &cache[&q.passage_id];
         let sentences = p.sentences();
@@ -38,10 +43,10 @@ pub(super) async fn review_questions(State(state): State<AppState>, headers: Hea
             "status": q.status, "origin": q.origin, "sentences": sentences,
         }));
     }
-    Ok(Json(out))
+    Ok(out)
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Default)]
 pub(super) struct QuestionPatch {
     prompt: Option<String>,
     choices: Option<Vec<String>>,
@@ -61,16 +66,20 @@ fn present<'de, D: serde::Deserializer<'de>, T: Deserialize<'de>>(d: D) -> Resul
     Ok(Some(Option::deserialize(d)?))
 }
 
-pub(super) async fn update_question(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>, Json(patch): Json<QuestionPatch>) -> ApiResult<Value> {
-    let reviewer = require_reviewer(&state, &headers).await?;
-    let q = sqlx::query_as::<_, QuestionRow>(&format!("SELECT {QUESTION_COLS} FROM questions WHERE id = $1"))
-        .bind(id)
-        .fetch_optional(&state.pool)
-        .await?
-        .ok_or_else(|| ApiError::not_found("Không tìm thấy câu hỏi."))?;
-    let p = load_passage(&state, q.passage_id).await?;
-    let sentences = p.sentences();
+/// Nội dung câu hỏi sau khi áp bản sửa và qua mọi luật kiểm, sẵn sàng ghi.
+pub(super) struct Validated {
+    pub prompt: String,
+    pub choices: Option<Value>,
+    pub answer_index: Option<i32>,
+    pub choice_explanations: Option<Value>,
+    pub rubric: Option<Value>,
+    pub evidence: Value,
+    pub explanation: Option<String>,
+    pub status: String,
+}
 
+/// Kiểm một bản sửa trên câu `q` (dùng chung cho hàng duyệt kho chung và văn bản riêng của giáo viên).
+pub(super) fn validate_patch(q: &QuestionRow, patch: QuestionPatch, sentences: &[Sentence]) -> Result<Validated, ApiError> {
     if let Some(s) = &patch.status {
         if !["draft", "approved", "rejected"].contains(&s.as_str()) {
             return Err(ApiError::bad("Trạng thái không hợp lệ."));
@@ -122,22 +131,77 @@ pub(super) async fn update_question(State(state): State<AppState>, headers: Head
         }
         None => q.evidence.clone(),
     };
+    Ok(Validated {
+        prompt: patch.prompt.unwrap_or_else(|| q.prompt.clone()),
+        choices,
+        answer_index,
+        choice_explanations,
+        rubric,
+        evidence,
+        explanation: patch.explanation.or_else(|| q.explanation.clone()),
+        status: patch.status.unwrap_or_else(|| q.status.clone()),
+    })
+}
+
+/// Nội dung có khác câu cũ không (đổi trạng thái không tính). Rubric so sau khi chuẩn hoá để
+/// trường mặc định thêm vào không bị coi là sửa.
+fn content_changed(q: &QuestionRow, v: &Validated) -> bool {
+    let rubric = |r: &Option<Value>| r.clone().and_then(|r| serde_json::from_value::<Vec<RubricPoint>>(r).ok()).map(|r| json!(r));
+    let anchors = |e: &Value| serde_json::from_value::<Vec<Anchor>>(e.clone()).map(|a| a.iter().map(|x| x.i).collect::<Vec<_>>()).unwrap_or_default();
+    let text = |t: &Option<String>| t.as_deref().unwrap_or("").trim().to_string();
+    q.prompt.trim() != v.prompt.trim()
+        || q.choices != v.choices
+        || q.answer_index != v.answer_index
+        || q.choice_explanations != v.choice_explanations
+        || rubric(&q.rubric) != rubric(&v.rubric)
+        || anchors(&q.evidence) != anchors(&v.evidence)
+        || text(&q.explanation) != text(&v.explanation)
+}
+
+/// Kiểm và ghi bản sửa. Câu AI đang nháp mà nội dung bị đổi thì đánh dấu `edited_before_review`.
+pub(super) async fn apply_patch(state: &AppState, q: &QuestionRow, p: &PassageRow, patch: QuestionPatch, reviewer: &str) -> Result<(), ApiError> {
+    let v = validate_patch(q, patch, &p.sentences())?;
+    let edited = q.origin == "ai" && q.status == "draft" && content_changed(q, &v);
     sqlx::query(
         "UPDATE questions SET prompt = $2, choices = $3, answer_index = $4, rubric = $5, evidence = $6, explanation = $7,
-           status = $8, reviewed_by = $9, choice_explanations = $10, reviewed_at = now() WHERE id = $1",
+           status = $8, reviewed_by = $9, choice_explanations = $10, reviewed_at = now(),
+           edited_before_review = edited_before_review OR $11 WHERE id = $1",
     )
-    .bind(id)
-    .bind(patch.prompt.unwrap_or(q.prompt))
-    .bind(choices)
-    .bind(answer_index)
-    .bind(rubric)
-    .bind(evidence)
-    .bind(patch.explanation.or(q.explanation))
-    .bind(patch.status.unwrap_or(q.status))
+    .bind(q.id)
+    .bind(v.prompt)
+    .bind(v.choices)
+    .bind(v.answer_index)
+    .bind(v.rubric)
+    .bind(v.evidence)
+    .bind(v.explanation)
+    .bind(v.status)
     .bind(reviewer)
-    .bind(choice_explanations)
+    .bind(v.choice_explanations)
+    .bind(edited)
     .execute(&state.pool)
     .await?;
+    Ok(())
+}
+
+/// Câu hỏi cùng văn bản của nó (cho đường sửa câu).
+pub(super) async fn question_with_passage(state: &AppState, id: Uuid) -> Result<(QuestionRow, PassageRow), ApiError> {
+    let q = sqlx::query_as::<_, QuestionRow>(&format!("SELECT {QUESTION_COLS} FROM questions WHERE id = $1"))
+        .bind(id)
+        .fetch_optional(&state.pool)
+        .await?
+        .ok_or_else(|| ApiError::not_found("Không tìm thấy câu hỏi."))?;
+    let p = load_passage(state, q.passage_id).await?;
+    Ok((q, p))
+}
+
+pub(super) async fn update_question(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>, Json(patch): Json<QuestionPatch>) -> ApiResult<Value> {
+    let reviewer = require_reviewer(&state, &headers).await?;
+    let (q, p) = question_with_passage(&state, id).await?;
+    // Câu của văn bản riêng do giáo viên chủ duyệt, hàng duyệt chung không thấy.
+    if p.owner_teacher_id.is_some() {
+        return Err(ApiError::not_found("Không tìm thấy câu hỏi."));
+    }
+    apply_patch(&state, &q, &p, patch, &reviewer).await?;
     Ok(Json(json!({ "ok": true })))
 }
 
@@ -148,17 +212,29 @@ pub(super) async fn draft_questions(State(state): State<AppState>, headers: Head
         return Err(ModelCallError::NotConfigured.into_api_error());
     }
     let p = load_passage(&state, id).await?;
+    if p.owner_teacher_id.is_some() {
+        return Err(ApiError::not_found("Không tìm thấy văn bản."));
+    }
+    let saved = draft_for(&state, &p).await?.map_err(ModelCallError::into_api_error)?;
+    Ok(Json(json!({ "drafted": saved })))
+}
+
+/// Gọi mô hình soạn câu cho một văn bản và lưu câu hợp lệ ở trạng thái nháp. Lỗi ngoài là lỗi cơ sở
+/// dữ liệu; lỗi trong là mô hình không soạn được (nơi gọi tự quyết báo lỗi hay giữ văn bản).
+pub(super) async fn draft_for(state: &AppState, p: &PassageRow) -> Result<Result<usize, ModelCallError>, ApiError> {
+    let id = p.id;
     let sentences = p.sentences();
     let numbered: Vec<String> = sentences.iter().enumerate().map(|(i, s)| format!("[{i}] {}", s.text)).collect();
     // Không có đường dự phòng: hết trần hay mô hình lỗi đều trả lỗi có mã để giao diện báo đúng
     // lý do (design D7). Soạn nháp không phụ thuộc công tắc AI chấm.
-    let done = model_budget::call(&state, &Caller::Staff, Task::DraftQuestions, &numbered.join("\n"), None)
-        .await
-        .map_err(ModelCallError::into_api_error)?;
+    let done = match model_budget::call(state, &Caller::Staff, Task::DraftQuestions, &numbered.join("\n"), None).await {
+        Ok(done) => done,
+        Err(error) => return Ok(Err(error)),
+    };
     let drafts = parse_drafts(&done.text);
     if drafts.is_empty() {
         tracing::warn!("mô hình soạn nháp trả sai định dạng");
-        return Err(ModelCallError::bad_format().into_api_error());
+        return Ok(Err(ModelCallError::bad_format()));
     }
     let next: i32 = sqlx::query_scalar("SELECT coalesce(max(position) + 1, 0) FROM questions WHERE passage_id = $1")
         .bind(id)
@@ -198,5 +274,5 @@ pub(super) async fn draft_questions(State(state): State<AppState>, headers: Head
         .await?;
         saved += 1;
     }
-    Ok(Json(json!({ "drafted": saved })))
+    Ok(Ok(saved))
 }

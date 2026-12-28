@@ -1473,18 +1473,24 @@ async fn bai_luyen_chuyen_sang_tu_luan_khi_ai_cham_bat() {
     db.drop().await;
 }
 
-/// add-exam-style: bốn đề nháp trong kho. Còn nháp thì học sinh không thấy; duyệt đủ câu thì mở, và
+/// add-exam-style: mười đề nháp trong kho. Còn nháp thì học sinh không thấy; duyệt đủ câu thì mở, và
 /// bài nêu đủ ý được trọn điểm theo thang của khung (4 cho Hà Nội, 5 cho cuối kì).
 #[tokio::test]
 async fn de_nhap_trong_kho_an_toi_khi_duyet_du_va_cham_dung_thang() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
     let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../content/exams");
-    for (code, slug, tong, ky_thi) in [
-        ("ha-noi-2026", "ha-noi-2026-de-01", 4.0, "vao_10"),
-        ("ha-noi-2026", "ha-noi-2026-de-02", 4.0, "vao_10"),
-        ("cuoi-ki-1-lop-6-2026", "cuoi-ki-1-lop-6-de-01", 5.0, "cuoi_ky"),
-        ("cuoi-ki-1-lop-7-2026", "cuoi-ki-1-lop-7-de-01", 5.0, "cuoi_ky"),
+    for (code, slug, tong, ky_thi, khoi) in [
+        ("ha-noi-2026", "ha-noi-2026-de-01", 4.0, "vao_10", 9),
+        ("ha-noi-2026", "ha-noi-2026-de-02", 4.0, "vao_10", 9),
+        ("ha-noi-2026", "ha-noi-2026-de-03", 4.0, "vao_10", 9),
+        ("ha-noi-2026", "ha-noi-2026-de-04", 4.0, "vao_10", 9),
+        ("cuoi-ki-1-lop-6-2026", "cuoi-ki-1-lop-6-de-01", 5.0, "cuoi_ky", 6),
+        ("cuoi-ki-1-lop-6-2026", "cuoi-ki-1-lop-6-de-02", 5.0, "cuoi_ky", 6),
+        ("cuoi-ki-1-lop-6-2026", "cuoi-ki-1-lop-6-de-03", 5.0, "cuoi_ky", 6),
+        ("cuoi-ki-1-lop-7-2026", "cuoi-ki-1-lop-7-de-01", 5.0, "cuoi_ky", 7),
+        ("cuoi-ki-1-lop-7-2026", "cuoi-ki-1-lop-7-de-02", 5.0, "cuoi_ky", 7),
+        ("cuoi-ki-1-lop-7-2026", "cuoi-ki-1-lop-7-de-03", 5.0, "cuoi_ky", 7),
     ] {
         let t = ExamTemplate::parse(&std::fs::read_to_string(format!("{dir}/templates/{code}.json")).unwrap()).unwrap();
         upsert_template(&db.pool, &t).await.unwrap();
@@ -1501,6 +1507,8 @@ async fn de_nhap_trong_kho_an_toi_khi_duyet_du_va_cham_dung_thang() {
         let (status, de) = app.call("GET", &path, None, &[]).await;
         assert_eq!(status, StatusCode::OK, "{slug}: {de}");
         assert!(de["cau"].as_array().unwrap().iter().all(|c| c["kind"] == "short"), "{slug}: toàn tự luận");
+        // Web dựa vào ba trường này để đưa đề đúng lớp lên trang chủ và ghi nhãn AI.
+        assert_eq!((&de["khoi"], &de["ky_thi"], &de["loai"]), (&json!(khoi), &json!(ky_thi), &json!("ai_tao")), "{slug}");
         let row: (String, String) = sqlx::query_as("SELECT exam_kind, exam_source FROM exams WHERE id = $1").bind(id).fetch_one(&db.pool).await.unwrap();
         assert_eq!((row.0.as_str(), row.1.as_str()), (ky_thi, "ai_tao"), "{slug}");
 

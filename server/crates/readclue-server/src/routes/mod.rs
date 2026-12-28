@@ -1,6 +1,7 @@
 //! Các đường API. Kiểu dữ liệu và hàm dùng chung nằm ở đây; mỗi nhóm đường một module con:
 //! `practice` (luyện tập ẩn danh, xếp mức), `classroom` (học sinh trong lớp, giáo viên),
 //! `review` (duyệt kho câu hỏi), `exam` (đề thi thử), `exam_bank` (kho đề thật, luyện theo dạng), `attention` (thẻ "ai cần chú ý" đầu bảng điểm),
+//! `consent` (phiếu đồng ý, xoá dữ liệu), `parent_report` (báo cáo tuần), `pilot` (lớp thử nghiệm),
 //! `revise` (sửa một lần và bỏ sửa sau lần nộp đầu).
 
 // Hàng SQL được đọc thẳng thành tuple ngay tại chỗ truy vấn; đặt tên kiểu cho từng truy vấn chỉ
@@ -10,26 +11,34 @@
 
 mod attention;
 mod classroom;
+mod consent;
 mod exam;
 mod exam_bank;
+mod gradebook;
 mod hints;
+mod parent_report;
+mod pilot;
 mod practice;
 mod review;
 mod revise;
+mod teacher_content;
 
 use classroom::*;
 use exam::*;
 use exam_bank::*;
+pub(crate) use gradebook::save_items;
+use gradebook::*;
 use hints::*;
 use practice::*;
 use review::*;
 use revise::*;
+use teacher_content::*;
 
 use std::collections::BTreeMap;
 
 use axum::extract::{Path, Query, State};
 use axum::http::{HeaderMap, StatusCode};
-use axum::routing::{delete, get, patch, post};
+use axum::routing::{delete, get, patch, post, put};
 use axum::{Json, Router};
 use chrono::{DateTime, Utc};
 use llm_gateway::Task;
@@ -69,11 +78,37 @@ pub fn routes() -> Router<AppState> {
         .route("/api/teacher/classes", get(list_owned_classes).post(create_owned_class))
         .route("/api/teacher/classes/:id", get(class_detail))
         .route("/api/teacher/classes/:id/assignments", post(create_assignment))
+        .route("/api/teacher/classes/:id/exam-assignments", post(assign_exam))
         .route("/api/teacher/classes/:id/gradebook", get(gradebook))
         .route("/api/teacher/classes/:id/submissions/:sid", get(submission_detail))
-        .route("/api/teacher/classes/:id/members/:mid", delete(delete_member))
+        .route("/api/teacher/classes/:id/submissions/:sid/items", put(review_item))
+        .route("/api/teacher/classes/:id/submissions/:sid/reviewed", post(mark_reviewed))
+        .route("/api/teacher/classes/:id/assignments/:aid/done", post(assignment_done))
+        .route("/api/teacher/classes/:id/export.csv", get(export_csv))
+        .route("/api/teacher/classes/:id/ai-agreement", get(ai_agreement))
+        .route("/api/teacher/classes/:id/members/:mid", delete(consent::delete_member))
+        .route("/api/teacher/classes/:id/members/:mid/consent", post(consent::confirm))
+        .route("/api/teacher/classes/:id/members/:mid/report", get(parent_report::get_report))
+        .route("/api/teacher/classes/:id/members/:mid/report/review", post(parent_report::review_report))
+        .route("/api/teacher/classes/:id/reports/:rid/sent", post(parent_report::mark_sent))
+        .route("/api/teacher/classes/:id/deletion-requests/:rid", delete(consent::dismiss_request))
+        .route("/api/teacher/classes/:id/assignments/:aid/time-adjust", put(pilot::time_adjust))
+        .route("/api/teacher/pilot/baseline", put(pilot::baseline))
+        .route("/api/teacher/account", get(consent::account_footprint).delete(consent::delete_account))
         .route("/api/teacher/classes/:id/rotate-code", post(rotate_code))
         .route("/api/teacher/claim", post(claim_class))
+        // Văn bản riêng của giáo viên (T32).
+        .route("/api/teacher/passages", get(my_passages).post(import_passage))
+        .route("/api/teacher/passages/:id", delete(delete_passage))
+        .route("/api/teacher/passages/:id/questions", get(my_questions).post(add_question))
+        .route("/api/teacher/passages/:id/draft-questions", post(draft_mine))
+        .route("/api/teacher/questions/:id", patch(update_mine))
+        // Phụ huynh: chính sách, yêu cầu xoá, đặt trước (T29). Không cần tài khoản.
+        .route("/api/policy", get(consent::policy))
+        .route("/api/deletion-requests", post(consent::request_deletion))
+        .route("/api/preorder/:code", get(pilot::preorder_view).post(pilot::preorder_answer))
+        .route("/api/pilot/events", post(pilot::event))
+        .route("/api/pilot/stats", get(pilot::stats))
         // Đường theo khoá giáo viên cũ đã bỏ (T27-2): trả 401 khi không có phiên để trang cũ về màn đăng nhập.
         .route("/api/classes", post(retired_teacher_route))
         .route("/api/teacher/class", get(retired_teacher_route))
@@ -86,6 +121,8 @@ pub fn routes() -> Router<AppState> {
         .route("/api/exams", get(list_exams))
         .route("/api/exams/:id", get(get_exam))
         .route("/api/exams/:id/submit", post(submit_exam))
+        .route("/api/exams/:id/revise", post(revise_exam))
+        .route("/api/exams/:id/reveal", post(reveal_exam))
         .route("/api/exam-bank", get(bank_list))
         .route("/api/exam-bank/question-types", get(bank_question_types))
         .route("/api/exam-bank/questions", get(bank_questions))
@@ -106,6 +143,8 @@ struct PassageRow {
     grade: i16,
     level: i16,
     body: String,
+    /// Chủ của văn bản riêng; `None` = kho chung.
+    owner_teacher_id: Option<Uuid>,
 }
 
 impl PassageRow {
@@ -114,7 +153,7 @@ impl PassageRow {
     }
 }
 
-const PASSAGE_COLS: &str = "id, slug, title, author, source, license, genre, grade, level, body";
+const PASSAGE_COLS: &str = "id, slug, title, author, source, license, genre, grade, level, body, owner_teacher_id";
 
 #[derive(Debug, FromRow, Clone)]
 struct QuestionRow {
@@ -213,6 +252,31 @@ async fn load_passage(state: &AppState, id: Uuid) -> Result<PassageRow, ApiError
 /// Điều kiện SQL "văn bản `p` không thuộc đề thi thử nào": văn bản của đề không hiện ở thư viện,
 /// bài luyện, xếp mức (học sinh chỉ gặp nó lần đầu khi làm đề).
 const NOT_EXAM_PASSAGE: &str = "NOT EXISTS (SELECT 1 FROM exam_passages ep WHERE ep.passage_id = p.id)";
+
+/// Điều kiện SQL "văn bản `p` thuộc kho chung" (không phải văn bản riêng của giáo viên): mọi danh
+/// sách công khai và hàng duyệt chung đều lọc bằng điều kiện này.
+const PUBLIC_PASSAGE: &str = "p.owner_teacher_id IS NULL";
+
+/// Quyền đọc văn bản (T32, design D2). Kho chung thì ai cũng đọc được. Văn bản riêng chỉ mở cho chủ
+/// của nó và học sinh thuộc lớp được giao; người khác nhận 404 như văn bản không tồn tại.
+async fn passage_access(state: &AppState, headers: &HeaderMap, p: &PassageRow) -> Result<(), ApiError> {
+    let Some(owner) = p.owner_teacher_id else { return Ok(()) };
+    if headers.contains_key("x-member-token") {
+        if let Some(m) = request_member(state, headers).await? {
+            let assigned: bool = sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM assignments WHERE class_id = $1 AND passage_id = $2)")
+                .bind(m.class_id)
+                .bind(p.id)
+                .fetch_one(&state.pool)
+                .await?;
+            if assigned {
+                return Ok(());
+            }
+        }
+    } else if headers.contains_key(axum::http::header::AUTHORIZATION) && crate::auth::current_teacher(state, headers).await?.id == owner {
+        return Ok(());
+    }
+    Err(ApiError::not_found("Không tìm thấy văn bản."))
+}
 
 /// Văn bản cho bài luyện: văn bản của đề thi thử coi như không có (404).
 async fn load_practice_passage(state: &AppState, id: Uuid) -> Result<PassageRow, ApiError> {

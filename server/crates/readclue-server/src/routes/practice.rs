@@ -18,7 +18,7 @@ pub(super) async fn list_passages(State(state): State<AppState>, Query(f): Query
         "SELECT p.id, p.slug, p.title, p.author, p.genre, p.grade, p.level, p.license,
                 coalesce(array_agg(q.kind || ':' || q.skill ORDER BY q.position) FILTER (WHERE q.status = 'approved' AND q.exam_id IS NULL), '{{}}')
          FROM passages p LEFT JOIN questions q ON q.passage_id = p.id
-         WHERE ($1::text IS NULL OR p.genre = $1) AND ($2::smallint IS NULL OR p.grade = $2) AND {NOT_EXAM_PASSAGE}
+         WHERE ($1::text IS NULL OR p.genre = $1) AND ($2::smallint IS NULL OR p.grade = $2) AND {NOT_EXAM_PASSAGE} AND {PUBLIC_PASSAGE}
          GROUP BY p.id ORDER BY p.level, p.grade, p.title",
     ))
     .bind(&f.genre)
@@ -64,8 +64,9 @@ fn practice_order(shapes: &[(&str, &str)], ai_grading: bool) -> Vec<usize> {
     .collect()
 }
 
-pub(super) async fn get_passage(State(state): State<AppState>, Path(id): Path<Uuid>) -> ApiResult<Value> {
+pub(super) async fn get_passage(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>) -> ApiResult<Value> {
     let p = load_practice_passage(&state, id).await?;
+    passage_access(&state, &headers, &p).await?;
     let questions = approved_questions(&state, id).await?;
     let mut out = passage_json(&p);
     let shapes: Vec<(&str, &str)> = questions.iter().map(|q| (q.kind.as_str(), q.skill.as_str())).collect();
@@ -73,7 +74,7 @@ pub(super) async fn get_passage(State(state): State<AppState>, Path(id): Path<Uu
     Ok(Json(out))
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Default)]
 pub(super) struct AnswerIn {
     pub(super) question_id: Uuid,
     pub(super) choice: Option<i32>,
@@ -272,6 +273,7 @@ pub(super) async fn grade(
     Json(input): Json<GradeIn>,
 ) -> ApiResult<Value> {
     let p = load_passage(&state, id).await?;
+    passage_access(&state, &headers, &p).await?;
     let sentences = p.sentences();
     let questions = approved_questions(&state, id).await?;
     let member = request_member(&state, &headers).await?;
@@ -287,10 +289,16 @@ pub(super) async fn grade(
     }
     let total = if results.is_empty() { 0.0 } else { results.iter().map(|r| r.score).sum::<f32>() / results.len() as f32 };
 
-    let submission = match member {
-        Some(member) => Some(record_submission(&state, &member, &p, input.assignment_id, &input.answers, &results, total).await?),
-        None => None,
-    };
+    let mut submission = None;
+    let mut waiting = false;
+    if let Some(member) = &member {
+        if state.consent.may_store(&state.pool, member.id).await? {
+            submission = Some(record_submission(&state, member, &p, input.assignment_id, &input.answers, &results, total).await?);
+            crate::consent::record_event(&state.pool, member.id, "nop_bai_luyen", Some(p.id)).await;
+        } else {
+            waiting = true;
+        }
+    }
     let states: Vec<QuestionState> = results
         .iter()
         .map(|r| QuestionState {
@@ -302,7 +310,12 @@ pub(super) async fn grade(
         })
         .collect();
     let lan_lam = attempt::issue(&state.attempt_key, p.id, submission, &states);
-    Ok(Json(json!({ "score": total, "results": results, "lan_lam": lan_lam })))
+    let mut out = json!({ "score": total, "results": results, "lan_lam": lan_lam });
+    if waiting {
+        out["stored"] = json!(false);
+        out["reason"] = json!("cho_xac_nhan");
+    }
+    Ok(Json(out))
 }
 
 pub(super) async fn grade_short(state: &AppState, sender: &Sender, p: &PassageRow, q: &QuestionRow, text: &str, r: &mut GradedAnswer) {
@@ -364,7 +377,7 @@ pub(super) async fn model_grade(state: &AppState, sender: &Sender, p: &PassageRo
 
 /// Đề xếp mức: mỗi văn bản một câu trắc nghiệm nhận biết/thông hiểu, xếp theo độ khó.
 pub(super) async fn placement_items(State(state): State<AppState>) -> ApiResult<Vec<Value>> {
-    let passages = sqlx::query_as::<_, PassageRow>(&format!("SELECT {PASSAGE_COLS} FROM passages p WHERE {NOT_EXAM_PASSAGE} ORDER BY level, grade"))
+    let passages = sqlx::query_as::<_, PassageRow>(&format!("SELECT {PASSAGE_COLS} FROM passages p WHERE {NOT_EXAM_PASSAGE} AND {PUBLIC_PASSAGE} ORDER BY level, grade"))
         .fetch_all(&state.pool)
         .await?;
     let mut items = Vec::new();
@@ -384,12 +397,15 @@ pub(super) struct ChoiceIn {
     choice: i32,
 }
 
-pub(super) async fn check_choice(State(state): State<AppState>, Path(id): Path<Uuid>, Json(c): Json<ChoiceIn>) -> ApiResult<Value> {
-    let answer: Option<Option<i32>> = sqlx::query_scalar("SELECT answer_index FROM questions WHERE id = $1 AND status = 'approved' AND kind = 'mcq' AND exam_id IS NULL")
+pub(super) async fn check_choice(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>, Json(c): Json<ChoiceIn>) -> ApiResult<Value> {
+    let row: Option<(Option<i32>, Uuid)> = sqlx::query_as("SELECT answer_index, passage_id FROM questions WHERE id = $1 AND status = 'approved' AND kind = 'mcq' AND exam_id IS NULL")
         .bind(id)
         .fetch_optional(&state.pool)
         .await?;
-    let answer = answer.flatten().ok_or_else(|| ApiError::not_found("Không tìm thấy câu hỏi."))?;
+    let not_found = || ApiError::not_found("Không tìm thấy câu hỏi.");
+    let (answer, passage) = row.ok_or_else(not_found)?;
+    passage_access(&state, &headers, &load_passage(&state, passage).await?).await.map_err(|_| not_found())?;
+    let answer = answer.ok_or_else(not_found)?;
     Ok(Json(json!({ "correct": answer == c.choice })))
 }
 
@@ -420,7 +436,14 @@ pub(super) async fn record_submission(
         .bind(total)
         .fetch_one(&mut *tx)
         .await?;
-    for (a, r) in answers.iter().zip(results) {
+    insert_answers(&mut tx, sid, answers.iter().zip(results)).await?;
+    tx.commit().await?;
+    Ok(sid)
+}
+
+/// Ghi câu trả lời lần đầu của một bài nộp (bài luyện và đề thi thử dùng chung).
+pub(super) async fn insert_answers<'a>(tx: &mut sqlx::PgConnection, sid: Uuid, answers: impl Iterator<Item = (&'a AnswerIn, &'a GradedAnswer)>) -> Result<(), ApiError> {
+    for (a, r) in answers {
         sqlx::query(
             "INSERT INTO submission_answers (submission_id, question_id, skill, choice, text, evidence, highlights, score, evidence_ok, items, feedback, graded_by)
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)",
@@ -441,10 +464,8 @@ pub(super) async fn record_submission(
         .execute(&mut *tx)
         .await?;
     }
-    tx.commit().await?;
-    Ok(sid)
+    Ok(())
 }
-
 
 #[cfg(test)]
 mod tests {

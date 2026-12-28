@@ -28,6 +28,8 @@ pub(super) struct ExamRow {
     pub answer_note: Option<String>,
     pub writing_note: Option<String>,
     pub unverified: bool,
+    /// Lớp của đề (đề vào 10 là lớp 9); đề nạp trước khi có cột này thì trống.
+    pub grade: Option<i16>,
 }
 
 /// Một đề trong kho cùng mẫu của nó và lý do chưa mở (rỗng = đang mở).
@@ -88,6 +90,7 @@ impl ExamState {
                 "so_cau": t.cau.len(), "so_van_ban": t.van_ban.len(), "phan_viet": t.phan_viet,
             },
             "nguon": self.nguon(),
+            "khoi": self.row.grade, "ky_thi": self.row.exam_kind, "loai": self.row.exam_source,
         })
     }
 
@@ -104,7 +107,7 @@ impl ExamState {
 }
 
 const EXAM_COLS: &str = "e.id, e.slug, e.title, e.template_id, e.exam_kind, e.exam_source, e.exam_year, e.region, e.issuer, e.source_url,
-    e.cross_check_url, e.verification, e.answer_source, e.answer_note, e.writing_note,
+    e.cross_check_url, e.verification, e.answer_source, e.answer_note, e.writing_note, e.grade,
     EXISTS (SELECT 1 FROM exam_passages ep JOIN passages p ON p.id = ep.passage_id WHERE ep.exam_id = e.id AND p.license = 'unverified') AS unverified";
 
 /// Đọc mọi đề (hoặc một đề) và tính trạng thái mở theo câu đã duyệt hiện có trong kho.
@@ -181,7 +184,9 @@ pub(super) async fn exam_content(state: &AppState, exam: Uuid) -> Result<(Vec<(i
 /// bản chưa rõ quyền (trừ xem trước).
 pub(super) async fn list_exams(State(state): State<AppState>) -> ApiResult<Vec<Value>> {
     let exams = load_exams(&state, None).await?;
-    Ok(Json(exams.iter().filter(|e| e.playable(state.exam_bank_preview)).map(ExamState::summary).collect()))
+    // Đề trước/sau của lớp đang thử nghiệm không hiện chung, để học sinh không làm trước.
+    let hidden = super::pilot::hidden_exams(&state).await?;
+    Ok(Json(exams.iter().filter(|e| !hidden.contains(&e.id()) && e.playable(state.exam_bank_preview)).map(ExamState::summary).collect()))
 }
 
 /// Xem đề: mẫu, văn bản (câu đã tách) và câu công khai (không rubric, đáp án, căn cứ).
@@ -213,15 +218,25 @@ pub(super) struct ExamSubmitIn {
     elapsed_seconds: Option<i64>,
     #[serde(default)]
     timed_out: bool,
-    /// Bài giao đề qua lớp (T31 nhóm 4.3/7) chưa có: nhận nhưng chưa ghi.
+    /// Bài giao là đề này của lớp em (cần kèm thẻ học sinh): lần nộp đầu được ghi cho giáo viên.
     #[serde(default)]
-    #[allow(dead_code)]
     assignment_id: Option<Uuid>,
 }
 
+/// Bài giao của lớp em trỏ đúng đề này, nếu có.
+async fn exam_assignment(state: &AppState, member: &Member, exam: Uuid, assignment: Uuid) -> Result<Option<Uuid>, ApiError> {
+    Ok(sqlx::query_scalar("SELECT id FROM assignments WHERE id = $1 AND class_id = $2 AND exam_id = $3")
+        .bind(assignment)
+        .bind(member.class_id)
+        .bind(exam)
+        .fetch_optional(&state.pool)
+        .await?)
+}
+
 /// Nộp đề: chấm từng câu bằng hàm chấm của T23, quy đổi theo thang của mẫu (`exam::score`).
-/// Không ghi gì lên máy chủ (tự luyện). Lần đầu không trả giải thích, đáp án hay căn cứ đúng; đề
-/// thật kèm `huong_dan` có nhãn (điểm đã khoá ngay khi nộp).
+/// Tự luyện thì không ghi gì lên máy chủ. Học sinh làm đề được giao: lần nộp đầu ghi cho giáo viên,
+/// lần sau trả `lan = "lam_lai"` và không ghi. Lần đầu không trả giải thích, đáp án hay căn cứ
+/// đúng; `lan_lam` dùng để chữa bài. Đề thật kèm `huong_dan` có nhãn thay cho chữa bài.
 pub(super) async fn submit_exam(
     State(state): State<AppState>,
     Path(id): Path<Uuid>,
@@ -230,27 +245,37 @@ pub(super) async fn submit_exam(
     Json(input): Json<ExamSubmitIn>,
 ) -> ApiResult<Value> {
     let e = playable_exam(&state, id).await?;
-    // Chưa ghi bài làm đề qua lớp: mọi lần nộp tính trần lượt gọi mô hình theo người gửi tự luyện.
-    let sender = request_sender(&state, &headers, false, connect.map(|c| c.0));
+    let member = request_member(&state, &headers).await?;
+    let assigned = match (&member, input.assignment_id) {
+        (Some(m), Some(a)) => exam_assignment(&state, m, id, a).await?,
+        _ => None,
+    };
+    let pilot = match &member {
+        Some(m) => super::pilot::pilot_student(&state, m.id).await?,
+        None => None,
+    };
+    if let Some(p) = &pilot {
+        p.check_open(id)?;
+    }
+    let waiting = match &member {
+        Some(m) => !state.consent.may_store(&state.pool, m.id).await?,
+        None => false,
+    };
+    let sender = request_sender(&state, &headers, member.is_some(), connect.map(|c| c.0));
     let (passages, questions) = exam_content(&state, id).await?;
     let rows: Vec<QuestionRow> = questions.iter().map(|(_, q)| q.clone()).collect();
     match_answers(&rows, &input.answers)?;
+    let mut given: BTreeMap<Uuid, AnswerIn> = input.answers.into_iter().map(|a| (a.question_id, a)).collect();
 
-    let mut graded = Vec::new();
-    let mut extra: BTreeMap<i16, (Uuid, Option<bool>, Option<ChamY>, Vec<String>)> = BTreeMap::new();
+    let mut done: Vec<(i16, AnswerIn, GradedAnswer)> = Vec::new();
     let mut huong_dan = Vec::new();
     for part in &e.template.cau {
         let Some((_, q)) = questions.iter().find(|(so, _)| *so == part.so) else { continue };
         let Some((_, p)) = passages.iter().find(|(so, _)| *so == part.van_ban) else { continue };
-        let (ty_le, evidence_ok, cham_y, feedback) = match input.answers.iter().find(|a| a.question_id == q.id) {
-            Some(a) => {
-                let r = grade_answer(&state, &sender, p, &p.sentences(), q, a).await?;
-                (r.score, r.evidence_ok, r.cham_y, r.feedback)
-            }
-            None => (0.0, None, None, Vec::new()),
-        };
-        graded.push(PartGrade { so: part.so, ty_le: ty_le as f64 });
-        extra.insert(part.so, (q.id, evidence_ok, cham_y, feedback));
+        // Câu không gửi tính như câu bỏ trống.
+        let a = given.remove(&q.id).unwrap_or_else(|| AnswerIn { question_id: q.id, ..Default::default() });
+        let r = grade_answer(&state, &sender, p, &p.sentences(), q, &a).await?;
+        done.push((part.so, a, r));
         if e.is_bank() {
             let mut g = e.guide(q);
             g["question_id"] = json!(q.id);
@@ -258,32 +283,114 @@ pub(super) async fn submit_exam(
             huong_dan.push(g);
         }
     }
+    let graded: Vec<PartGrade> = done.iter().map(|(so, _, r)| PartGrade { so: *so, ty_le: r.score as f64 }).collect();
     let s = mock::score(&e.template, &graded);
     let limit = i64::from(e.template.thoi_gian_phut) * 60 + 120;
     let raw = input.elapsed_seconds.unwrap_or(0);
+    let (elapsed, timed_out) = (raw.clamp(0, limit), input.timed_out || raw > limit);
     let cau: Vec<Value> = s
         .cau
         .iter()
         .filter_map(|c| {
-            let (qid, evidence_ok, cham_y, feedback) = extra.get(&c.so)?;
+            let (_, _, r) = done.iter().find(|d| d.0 == c.so)?;
+            // Phần chữa bài: cùng hình dạng với một câu của bài luyện, câu chờ sửa không lộ đáp án.
+            let review = (!e.is_bank()).then(|| {
+                let mut r = r.clone();
+                r.finish(revision::initial_state(r.score), r.score, None);
+                r
+            });
             Some(json!({
-                "so": c.so, "question_id": qid, "muc": c.muc, "diem_toi_da": mock::from_hundredths(c.toi_da),
-                "diem": mock::from_hundredths(c.dat), "evidence_ok": evidence_ok, "cham_y": cham_y, "feedback": feedback,
+                "so": c.so, "question_id": r.question_id, "muc": c.muc, "diem_toi_da": mock::from_hundredths(c.toi_da),
+                "diem": mock::from_hundredths(c.dat), "evidence_ok": r.evidence_ok, "cham_y": r.cham_y, "feedback": r.feedback, "ket_qua": review,
             }))
         })
         .collect();
+
+    let mut submission = None;
+    let mut lan = "dau";
+    if let (Some(m), Some(assignment), false) = (&member, assigned, waiting) {
+        let score = if s.thang > 0 { s.tong as f32 / s.thang as f32 } else { 0.0 };
+        let mut tx = state.pool.begin().await?;
+        submission = sqlx::query_scalar::<_, Uuid>(
+            "INSERT INTO submissions (member_id, assignment_id, passage_id, exam_id, score, elapsed_seconds, timed_out)
+             SELECT $1, a.id, a.passage_id, a.exam_id, $3, $4, $5 FROM assignments a WHERE a.id = $2
+             ON CONFLICT (member_id, assignment_id) WHERE exam_id IS NOT NULL DO NOTHING RETURNING id",
+        )
+        .bind(m.id)
+        .bind(assignment)
+        .bind(score)
+        .bind(elapsed as i32)
+        .bind(timed_out)
+        .fetch_optional(&mut *tx)
+        .await?;
+        match submission {
+            Some(sid) => insert_answers(&mut tx, sid, done.iter().map(|(_, a, r)| (a, r))).await?,
+            None => lan = "lam_lai",
+        }
+        tx.commit().await?;
+        if submission.is_some() {
+            crate::consent::record_event(&state.pool, m.id, pilot.as_ref().map_or("nop_de_thu", |p| p.kind(id)), Some(id)).await;
+        }
+    }
+    // Đề thật đã kèm hướng dẫn chấm nên không có lượt chữa.
+    let lan_lam = (!e.is_bank()).then(|| {
+        let states: Vec<QuestionState> = done
+            .iter()
+            .map(|(_, _, r)| QuestionState {
+                id: r.question_id,
+                t: revision::initial_state(r.score),
+                d: r.score,
+                y: r.cham_y.as_ref().map(|c| c.y.iter().map(|v| v.dat).collect()),
+                r: None,
+            })
+            .collect();
+        attempt::issue(&state.attempt_key, id, submission, &states)
+    });
     let mut out = json!({
-        "lan": "dau",
+        "lan": lan,
         "tong": mock::from_hundredths(s.tong),
         "thang": mock::from_hundredths(s.thang),
         "theo_muc": s.theo_muc.iter().map(|l| json!({ "muc": l.muc, "diem": mock::from_hundredths(l.dat), "toi_da": mock::from_hundredths(l.toi_da) })).collect::<Vec<_>>(),
         "cau": cau,
-        "elapsed_seconds": raw.clamp(0, limit),
-        "timed_out": input.timed_out || raw > limit,
-        "submission_id": Value::Null,
+        "elapsed_seconds": elapsed,
+        "timed_out": timed_out,
+        "submission_id": submission,
+        "lan_lam": lan_lam,
     });
     if e.is_bank() {
         out["huong_dan"] = json!(huong_dan);
     }
+    if waiting {
+        out["stored"] = json!(false);
+        out["reason"] = json!("cho_xac_nhan");
+    }
     Ok(Json(out))
+}
+
+/// Chữa bài sau khi có điểm lần đầu: sửa mỗi câu một lần (cùng cơ chế với bài luyện).
+pub(super) async fn revise_exam(
+    State(state): State<AppState>,
+    Path(id): Path<Uuid>,
+    connect: Option<axum::extract::ConnectInfo<std::net::SocketAddr>>,
+    headers: HeaderMap,
+    Json(input): Json<ReviseIn>,
+) -> ApiResult<Value> {
+    revise_in(&state, exam_scope(&state, id).await?, connect.map(|c| c.0), &headers, input).await
+}
+
+/// Bỏ sửa một câu của đề để xem giải thích và căn cứ.
+pub(super) async fn reveal_exam(State(state): State<AppState>, Path(id): Path<Uuid>, headers: HeaderMap, Json(input): Json<RevealIn>) -> ApiResult<Value> {
+    reveal_in(&state, exam_scope(&state, id).await?, &headers, input).await
+}
+
+async fn exam_scope(state: &AppState, id: Uuid) -> Result<Scope, ApiError> {
+    let e = playable_exam(state, id).await?;
+    let (passages, questions) = exam_content(state, id).await?;
+    let parts = questions.iter().map(|(so, q)| (*so, q.id)).collect();
+    Ok(Scope {
+        id,
+        passages: passages.into_iter().map(|(_, p)| p).collect(),
+        questions: questions.into_iter().map(|(_, q)| q).collect(),
+        exam: Some((e.template, parts)),
+    })
 }

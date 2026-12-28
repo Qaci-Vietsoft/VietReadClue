@@ -29,9 +29,26 @@ pub(super) struct HintIn {
     draft: Option<String>,
 }
 
-/// Chỗ móc cho T31 (design D7, bước 2): chạy trước bước kiểm mã lần làm, nên luật chặn câu đề thi
-/// trả đúng 403 kể cả khi yêu cầu không kèm mã. T26 để trống.
-pub(super) fn precheck(_state: &AppState, _question: &QuestionRow, _member: Option<&Member>) -> Result<(), ApiError> {
+/// Câu của đề đang được giao cho lớp mà em chưa nộp lần đầu thì không có gợi ý (T31): 403, kiểm
+/// trước mã lần làm nên đúng cả khi yêu cầu không kèm mã.
+async fn precheck(state: &AppState, exam: Option<Uuid>, member: Option<&Member>) -> Result<(), ApiError> {
+    let (Some(exam), Some(m)) = (exam, member) else { return Ok(()) };
+    // Em đang chờ xác nhận phiếu không bao giờ có bài nộp được lưu; mã lần làm đủ chặn gợi ý sớm.
+    if !state.consent.may_store(&state.pool, m.id).await? {
+        return Ok(());
+    }
+    let waiting: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM assignments a WHERE a.class_id = $1 AND a.exam_id = $2
+            AND NOT EXISTS (SELECT 1 FROM submissions s WHERE s.assignment_id = a.id AND s.member_id = $3))",
+    )
+    .bind(m.class_id)
+    .bind(exam)
+    .bind(m.id)
+    .fetch_one(&state.pool)
+    .await?;
+    if waiting {
+        return Err(ApiError(StatusCode::FORBIDDEN, "Em nộp đề lần đầu rồi mới xem được gợi ý.".into()));
+    }
     Ok(())
 }
 
@@ -53,8 +70,9 @@ pub(super) async fn hint(
     // (1) câu hỏi, (2) móc chặn của T31, (3) mã lần làm, (4) câu đang chờ sửa, (5) theo bậc.
     let q = load_question(&state, id).await?;
     let member = request_member(&state, &headers).await?;
-    precheck(&state, &q, member.as_ref())?;
-    let attempt = open_attempt(&state, input.lan_lam.as_deref(), q.passage_id, member.as_ref()).await?;
+    let exam: Option<Uuid> = sqlx::query_scalar("SELECT exam_id FROM questions WHERE id = $1").bind(q.id).fetch_one(&state.pool).await?;
+    precheck(&state, exam, member.as_ref()).await?;
+    let attempt = open_attempt(&state, input.lan_lam.as_deref(), exam.unwrap_or(q.passage_id), member.as_ref()).await?;
     let st = attempt.question(q.id).ok_or_else(|| ApiError::bad("Câu hỏi không có trong lần làm này."))?;
     if state.spent.is_spent(&attempt, q.id, chrono::Utc::now().timestamp()) {
         return Err(ApiError::conflict("Câu này đã chốt, không còn gợi ý."));
@@ -102,6 +120,9 @@ pub(super) async fn hint(
             .bind(i16::from(input.level))
             .execute(&state.pool)
             .await?;
+    }
+    if let Some(m) = &member {
+        crate::consent::record_event(&state.pool, m.id, "xem_goi_y", Some(q.passage_id)).await;
     }
     Ok(Json(out))
 }

@@ -8,10 +8,14 @@ use std::cell::Cell;
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use async_trait::async_trait;
+use llm_gateway::{Gateway, ModelProvider, ModelReply, ProviderError, SealedPrompt};
 use readclue_server::eval::{
-    diem_gv, do_bo_do, doc_ten_cho_phep, kiem_bo_do, BaiNhan, BoDo, CachCham, CauHinhDo, KetQuaMay, KhoCauHoi, MayCham, YeuCauDoPhu,
+    diem_gv, do_bo_do, doc_ten_cho_phep, kiem_bo_do, BaiNhan, BoDo, CachCham, CauHinhDo, DuongCham, KetQuaMay, KhoCauHoi, MayCham, YeuCauDoPhu,
 };
 use readclue_server::grading::PASS;
 use serde_json::Value;
@@ -306,4 +310,46 @@ async fn tc_021_4_hai_cau_hinh_mo_hinh_hai_bao_cao_rieng() {
     for (json, bai) in [(&noi_dung[0], &bo.bai[9]), (&noi_dung[1], &bo.bai[9])] {
         assert!(!json.contains(&bai.bai_lam), "báo cáo không chép bài làm");
     }
+}
+
+// ---- 3.1 · Đường mô hình thật (qua llm-gateway) với nhà cung cấp giả ----
+
+/// Nhà cung cấp giả: đếm lời gọi, trả `reply` hoặc luôn lỗi khi `reply` là `None`.
+struct NhaCungCapGia {
+    reply: Option<&'static str>,
+    goi: Arc<AtomicUsize>,
+}
+
+#[async_trait]
+impl ModelProvider for NhaCungCapGia {
+    async fn complete(&self, _prompt: SealedPrompt) -> Result<ModelReply, ProviderError> {
+        self.goi.fetch_add(1, Ordering::SeqCst);
+        self.reply.map(|r| ModelReply::new(r.to_string())).ok_or_else(|| ProviderError::Failed("hỏng (giả)".into()))
+    }
+}
+
+fn duong_mo_hinh(reply: Option<&'static str>) -> (DuongCham, Arc<AtomicUsize>) {
+    let goi = Arc::new(AtomicUsize::new(0));
+    let gateway = Arc::new(Gateway::new(Arc::new(NhaCungCapGia { reply, goi: goi.clone() }), Duration::from_secs(5)));
+    (DuongCham::MoHinh { gateway, ten_mo_hinh: "gia".into() }, goi)
+}
+
+#[tokio::test]
+async fn duong_mo_hinh_goi_dung_mot_lan_moi_bai() {
+    let mut bo = muoi_bai();
+    bo.bai.retain(|b| !b.bai_lam.trim().is_empty() && b.rubric.len() == 2);
+    let (may, goi) = duong_mo_hinh(Some(r#"{"y": [{"dat": false, "trich": ""}, {"dat": false, "trich": ""}], "nhan_xet": ""}"#));
+    let (out, _) = do_bo_do(&mau(), &bo, &may, &cfg_nho(), None).await.unwrap();
+    assert!(!bo.bai.is_empty());
+    assert_eq!(goi.load(Ordering::SeqCst), bo.bai.len(), "{out}");
+}
+
+#[tokio::test]
+async fn mo_hinh_luon_loi_thi_khong_bai_nao_khop_va_chua_dat() {
+    let mut bo = muoi_bai();
+    bo.bai.retain(|b| !b.bai_lam.trim().is_empty());
+    let (may, goi) = duong_mo_hinh(None);
+    let (out, ma) = do_bo_do(&mau(), &bo, &may, &cfg_nho(), None).await.unwrap();
+    assert_eq!(goi.load(Ordering::SeqCst), 3 * bo.bai.len(), "một lần và hai lần thử lại mỗi bài");
+    assert_eq!(ma, 1, "{out}");
 }

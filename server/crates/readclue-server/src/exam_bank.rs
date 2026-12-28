@@ -880,6 +880,7 @@ pub async fn upsert(pool: &PgPool, file: &BankFile, taxonomy: &Taxonomy, approve
             source: v.xuat_xu.clone().filter(|s| !s.trim().is_empty()),
             license: quyen.to_string(),
             license_note: note,
+            editor: None,
             genre: v.the_loai.clone(),
             grade: file.grade(),
             in_textbook: false,
