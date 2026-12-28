@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import type { Sentence } from "../api";
 import { addSpans, coverage, MAX_SPANS, partsToSpans, removeSpan, segments, toggleSentence, type RawPart, type Span } from "../highlight";
+import { moveFocus } from "./keys";
 import { Eraser, Highlighter, Icon } from "./icons";
 
 interface Props {
+  /// Tên tác giả (và nguồn) của bài thơ: đứng dưới bài, lệch phải như trong sách. Văn xuôi thì ghi ở đầu bài.
+  byline?: string | null;
   sentences: Sentence[];
   isPoem: boolean;
   /// Câu học sinh đã tô cả câu (cách cũ, dùng ở màn giáo viên, ôn tập, duyệt câu hỏi).
@@ -53,7 +56,7 @@ export function rangeToParts(container: Element, range: Range): RawPart[] {
 }
 
 /// Văn bản chia theo câu (văn xuôi) hoặc dòng (thơ). Học sinh tô căn cứ theo cụm từ hoặc cả câu.
-export function PassageView({ sentences, isPoem, picked = [], expected = [], hinted = [], focusPara = null, onToggle, highlights = [], onHighlightsChange }: Props) {
+export function PassageView({ byline, sentences, isPoem, picked = [], expected = [], hinted = [], focusPara = null, onToggle, highlights = [], onHighlightsChange }: Props) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (focusPara === null) return;
@@ -61,6 +64,8 @@ export function PassageView({ sentences, isPoem, picked = [], expected = [], hin
     box.current?.querySelector(`[data-para="${focusPara}"]`)?.scrollIntoView?.({ behavior: smooth ? "smooth" : "auto", block: "center" });
   }, [focusPara]);
   const [tool, setTool] = useState<Tool | null>(null);
+  /// Cả văn bản là một điểm dừng Tab; mũi tên lên/xuống chuyển câu, Enter hoặc phím cách để tô.
+  const [cursor, setCursor] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
   /// Lúc nhấn xuống đang có vùng chọn thì cú bấm đó chỉ để bỏ chọn, không tô cả câu.
   const hadSelection = useRef(false);
@@ -175,8 +180,11 @@ export function PassageView({ sentences, isPoem, picked = [], expected = [], hin
   const keepSelection = (e: { preventDefault: () => void }) => e.preventDefault();
 
   return (
+    <>
     <div
       ref={box}
+      role={interactive ? "group" : undefined}
+      aria-label={interactive ? "Tô câu trong văn bản. Mũi tên lên xuống để chuyển câu, Enter để tô" : undefined}
       className={`text ${isPoem ? "poem" : ""} ${interactive ? "selectable" : ""} ${editable ? "phrase" : ""}`}
       onPointerDown={() => {
         const sel = document.getSelection();
@@ -186,6 +194,7 @@ export function PassageView({ sentences, isPoem, picked = [], expected = [], hin
       onTouchEnd={editable ? () => setTimeout(readSelection, 0) : undefined}
       onKeyDown={(e) => {
         if (e.key === "Escape" && shown) setTool(null);
+        if (interactive) moveFocus(e, ".sentence");
       }}
     >
       {paras.map(({ para, items }) => (
@@ -212,7 +221,8 @@ export function PassageView({ sentences, isPoem, picked = [], expected = [], hin
                 role="checkbox"
                 aria-checked={cov === "full" ? true : cov === "partial" ? "mixed" : false}
                 aria-label={`Câu ${i + 1}: ${s.text}${cov === "partial" ? ` (đã tô: ${mine.map((m) => m.quote).join("; ")})` : ""}`}
-                tabIndex={0}
+                tabIndex={i === Math.min(cursor, sentences.length - 1) ? 0 : -1}
+                onFocus={() => setCursor(i)}
                 onClick={clickSentence(i)}
                 onKeyDown={key(i)}
               >
@@ -239,5 +249,7 @@ export function PassageView({ sentences, isPoem, picked = [], expected = [], hin
       )}
       {notice && <div className="notice warn small" role="status">{notice}</div>}
     </div>
+    {isPoem && byline && <p className="small muted poem-by">{byline}</p>}
+    </>
   );
 }

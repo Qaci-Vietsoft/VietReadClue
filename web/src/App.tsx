@@ -1,9 +1,10 @@
 import { useState, type ReactNode } from "react";
-import { NavLink, Route, Routes } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import type { LucideIcon } from "lucide-react";
-import { ProgressProvider, useProgress } from "./store";
+import { RouteEffects } from "./pageTitle";
+import { legacyTeacherKey, ProgressProvider, reviewerKey, teacherSession, useProgress } from "./store";
 import { ServerBanner } from "./serverStatus";
-import { dueReviews } from "./progress";
+import { dueReviews, lowKeyExams } from "./progress";
 import { nextTheme, setTheme, THEME_LABEL, useTheme } from "./theme";
 import {
   BookOpen,
@@ -11,6 +12,7 @@ import {
   ClipboardCheck,
   FileStack,
   GraduationCap,
+  House,
   Icon,
   MonitorSmartphone,
   Moon,
@@ -43,6 +45,7 @@ import { Exam } from "./pages/Exam";
 export function App() {
   return (
     <ProgressProvider>
+      <RouteEffects />
       <a className="skip-link" href="#noi-dung">Bỏ qua phần điều hướng</a>
       <div className="app">
         <Sidebar />
@@ -64,7 +67,7 @@ export function App() {
               <Route path="/lop" element={<ClassPage />} />
               <Route path="/giao-vien" element={<Teacher />} />
               <Route path="/duyet" element={<ReviewQuestions />} />
-              <Route path="*" element={<p>Không tìm thấy trang. <a href="/">Về trang chủ</a></p>} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
         </div>
@@ -72,6 +75,24 @@ export function App() {
       </div>
     </ProgressProvider>
   );
+}
+
+function NotFound() {
+  return (
+    <div className="stack">
+      <h1 style={{ margin: 0 }}>Không tìm thấy trang này</h1>
+      <p style={{ margin: 0 }}>Đường dẫn có thể đã đổi hoặc gõ thiếu. <Link to="/">Về trang Hôm nay</Link></p>
+    </div>
+  );
+}
+
+/**
+ * Máy này có đang dùng cho giáo viên không: đang mở trang giáo viên, hoặc đã đăng nhập / có khoá.
+ * Máy của học sinh thì chỉ thấy một lối vào nhỏ, không thấy "Duyệt câu".
+ */
+function useTeacherMode(): boolean {
+  const { pathname } = useLocation();
+  return pathname === "/giao-vien" || pathname === "/duyet" || !!(teacherSession.get() || reviewerKey.get() || legacyTeacherKey.get());
 }
 
 /** Số câu ôn đến hạn, hiện cạnh mục Ôn tập. */
@@ -130,6 +151,9 @@ function useSideCollapsed() {
  */
 function Sidebar() {
   const [collapsed, toggle] = useSideCollapsed();
+  const teacher = useTeacherMode();
+  const examsLast = lowKeyExams(useProgress().progress);
+  const exams = <SideItem to="/de-thi" icon={FileStack} label="Kho đề" />;
   return (
     <aside className={`side${collapsed ? " collapsed" : ""}`} aria-label="Thanh bên">
       <div className="side-top">
@@ -146,37 +170,46 @@ function Sidebar() {
         </button>
       </div>
       <nav className="side-nav" aria-label="Điều hướng chính">
+        <SideItem to="/" icon={House} label="Hôm nay" />
         <SideItem to="/thu-vien" icon={BookOpen} label="Luyện đọc" />
         <SideItem to="/on-tap" icon={RotateCcw} label="Ôn tập" extra={<DueBadge />} />
-        <SideItem to="/de-thi" icon={FileStack} label="Kho đề" />
+        {!examsLast && exams}
         <SideItem to="/tien-do" icon={ChartColumn} label="Tiến độ" />
         <SideItem to="/lop" icon={Users} label="Lớp của em" />
+        {examsLast && exams}
       </nav>
-      <nav className="side-nav" aria-labelledby="nhom-giao-vien">
+      {teacher && <nav className="side-nav" aria-labelledby="nhom-giao-vien">
         <h2 id="nhom-giao-vien" className="side-group"><span className="side-text">Dành cho giáo viên</span></h2>
         <SideItem to="/giao-vien" icon={GraduationCap} label="Giáo viên" />
         <SideItem to="/duyet" icon={ClipboardCheck} label="Duyệt câu" />
-      </nav>
+      </nav>}
       <div className="side-foot">
+        {!teacher && <Link className="side-teacher side-text" to="/giao-vien">Dành cho thầy cô</Link>}
         <ThemeButton withLabel />
       </div>
     </aside>
   );
 }
 
-/** Thanh trên gọn cho điện thoại: logo và nút giao diện. */
+/** Thanh trên gọn cho điện thoại: logo, lối vào của giáo viên (chỉ trên máy của thầy cô) và nút giao diện. */
 function TopBar() {
+  const teacher = useTeacherMode();
   return (
     <header className="topbar">
       <Brand />
       <span className="spacer" />
+      {teacher && <NavLink to="/giao-vien" className="topbar-link"><Icon as={GraduationCap} size={18} />Giáo viên</NavLink>}
       <ThemeButton />
     </header>
   );
 }
 
-/** Thanh mục dưới đáy cho điện thoại: sáu mục hay dùng, có biểu tượng. */
+/**
+ * Thanh mục dưới đáy cho điện thoại: các mục của học sinh, có biểu tượng. Lớp 6–7 chưa ôn thi thì bỏ
+ * mục Kho đề cho đỡ chật; lối vào nằm cuối trang Thư viện.
+ */
 function BottomNav() {
+  const hideExams = lowKeyExams(useProgress().progress);
   const item = (to: string, icon: LucideIcon, label: ReactNode) => (
     <NavLink to={to}>
       <span className="nav-icon"><Icon as={icon} size={20} /></span>
@@ -185,12 +218,12 @@ function BottomNav() {
   );
   return (
     <nav className="nav" aria-label="Điều hướng chính">
-      {item("/thu-vien", BookOpen, "Luyện đọc")}
+      {item("/", House, "Hôm nay")}
+      {item("/thu-vien", BookOpen, <><span className="wide">Luyện đọc</span><span className="tiny">Đọc</span></>)}
       {item("/on-tap", RotateCcw, <>Ôn tập<DueBadge /></>)}
-      {item("/de-thi", FileStack, "Kho đề")}
+      {!hideExams && item("/de-thi", FileStack, "Kho đề")}
       {item("/tien-do", ChartColumn, "Tiến độ")}
       {item("/lop", Users, <><span className="long">Lớp của em</span><span className="short">Lớp</span></>)}
-      {item("/giao-vien", GraduationCap, "Giáo viên")}
     </nav>
   );
 }

@@ -87,9 +87,17 @@ describe("PassageView tô theo cụm từ", () => {
     expect(host.querySelector("mark")).toBeNull();
   });
 
-  it("Tab tới câu rồi Enter thì tô cả câu, Enter lần nữa thì bỏ", () => {
+  it("cả văn bản là một điểm dừng Tab; mũi tên tới câu rồi Enter thì tô cả câu, Enter lần nữa thì bỏ", () => {
+    const stops = () => BANH_TROI.map((_, i) => sentenceEl(i).tabIndex);
+    const press = (key: string) => act(() => { document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true })); });
+    expect(stops()).toEqual([0, -1, -1, -1]);
+    act(() => sentenceEl(0).focus());
+    press("ArrowDown");
+    expect(document.activeElement).toBe(sentenceEl(1));
+    press("End");
     const el = sentenceEl(3);
-    expect(el.tabIndex).toBe(0);
+    expect(document.activeElement).toBe(el);
+    expect(stops()).toEqual([-1, -1, -1, 0]);
     const enter = () => act(() => { el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); });
     enter();
     expect(spans).toEqual([{ i: 3, start: 0, end: 27, quote: "Mà em vẫn giữ tấm lòng son." }]);

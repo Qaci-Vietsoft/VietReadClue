@@ -70,6 +70,7 @@ function Join({ onJoined }: { onJoined: (c: MemberCard) => void }) {
       </label>
       {error && <ErrorBox message={error} />}
       <button className="btn primary" disabled={busy || !consent || code.length < 6 || !nickname.trim()}>{busy ? "Đang vào lớp…" : "Vào lớp"}</button>
+      <p className="small muted" style={{ margin: 0 }}>Thầy cô muốn tạo lớp? <Link to="/giao-vien">Vào trang giáo viên</Link></p>
     </form>
   );
 }

@@ -40,13 +40,13 @@ export function TextSizeControl({ scale, onChange }: { scale: number; onChange: 
   return (
     <div className="text-size" role="group" aria-label="Cỡ chữ">
       <span className="muted small text-size-label">Cỡ chữ</span>
-      <button type="button" className="btn sm" onClick={() => onChange(steps[i - 1])} disabled={i <= 0} aria-label="Chữ nhỏ hơn">
+      <button type="button" className="btn sm" onClick={() => onChange(steps[i - 1])} disabled={i <= 0} aria-label="A−, chữ nhỏ hơn">
         <span aria-hidden="true" style={{ fontSize: "0.85em" }}>A−</span>
       </button>
       <button type="button" className="btn sm ghost text-size-value" onClick={() => onChange(1)} aria-label={`Cỡ chữ ${Math.round(scale * 100)}%, bấm để về mặc định`}>
         {Math.round(scale * 100)}%
       </button>
-      <button type="button" className="btn sm" onClick={() => onChange(steps[i + 1])} disabled={i >= steps.length - 1} aria-label="Chữ to hơn">
+      <button type="button" className="btn sm" onClick={() => onChange(steps[i + 1])} disabled={i >= steps.length - 1} aria-label="A+, chữ to hơn">
         <span aria-hidden="true" style={{ fontSize: "1.15em" }}>A+</span>
       </button>
     </div>

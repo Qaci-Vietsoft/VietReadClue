@@ -196,6 +196,8 @@ function QuestionStep({
   const last = s.i === s.cau.length - 1;
   const sentences = [...q.van_ban.sentences].sort((a, b) => a.i - b.i);
 
+  const byline = [q.van_ban.tac_gia, q.van_ban.xuat_xu].filter(Boolean).join(" · ");
+
   const setDraft = (d: Draft) => onChange({ ...s, drafts: { ...s.drafts, [q.id]: d } });
   const setHighlights = (highlights: Span[]) => setDraft({ ...draft, highlights, evidence: sentencesOf(highlights) });
 
@@ -300,7 +302,7 @@ function QuestionStep({
             <span className="chip">{questionSource(q.nguon)}</span>
           </div>
           <h1>{q.van_ban.ten}</h1>
-          <p className="muted small">{[q.van_ban.tac_gia, q.van_ban.xuat_xu].filter(Boolean).join(" · ")}</p>
+          {!q.van_ban.is_poem && <p className="muted small">{byline}</p>}
           {!result ? (
             <div className="hint-bar"><Icon as={Highlighter} /><span>Chọn cụm từ rồi bấm “Tô căn cứ”, hoặc bấm vào câu để tô cả câu. Bấm vào phần đã tô để bỏ.</span></div>
           ) : (
@@ -313,6 +315,7 @@ function QuestionStep({
             key={q.id}
             sentences={sentences}
             isPoem={q.van_ban.is_poem}
+            byline={byline}
             highlights={draft.highlights ?? []}
             expected={result?.expected_evidence ?? []}
             onHighlightsChange={result ? undefined : setHighlights}

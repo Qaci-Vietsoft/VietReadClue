@@ -571,7 +571,7 @@ export interface ReviewQuestion {
   evidence: number[];
   explanation: string | null;
   status: "draft" | "approved" | "rejected";
-  origin: "seed" | "ai" | "teacher";
+  origin: "seed" | "ai" | "teacher" | "exam";
   sentences: Sentence[];
 }
 

@@ -43,6 +43,26 @@ afterEach(() => {
   host.remove();
 });
 
+describe("em đọc tốt ở đâu", () => {
+  const attempt = (genre: string, scores: number[]) => ({
+    passageId: genre, title: `Bài ${genre}`, genre, level: 4, at: new Date().toISOString(), score: 0.5,
+    results: scores.map((score, i) => ({ questionId: `${genre}${i}`, skill: i === 0 ? "nhan_biet" : "van_dung", score })),
+  });
+
+  it("noi_bang_chu_theo_the_loai_va_ky_nang_the_loai_chua_lam_co_loi_vao", async () => {
+    localStorage.setItem("readclue.progress.v1", JSON.stringify({ version: 1, level: 4, review: [], attempts: [attempt("tho", [1, 0, 0]), attempt("truyen", [1, 1, 1])] }));
+    await open();
+    const row = (name: string) => [...host.querySelectorAll(".rating")].find((r) => r.querySelector("b")!.textContent === name)!;
+    expect(row("Thơ").textContent).toContain("Cần luyện thêm");
+    expect(row("Thơ").textContent).toContain("Đạt 33% điểm · 3 câu");
+    expect(row("Truyện").textContent).toContain("Tốt");
+    expect(row("Nhận biết").textContent).toContain("Đạt 100% điểm · 2 câu");
+    expect(row("Vận dụng").textContent).toContain("Đạt 50% điểm · 4 câu");
+    expect(row("Nghị luận").textContent).toContain("Chưa làm");
+    expect(row("Nghị luận").querySelector("a")!.getAttribute("href")).toBe("/thu-vien?the-loai=nghi_luan");
+  });
+});
+
 describe("Dạng hay mất điểm", () => {
   it("bien_phap_tu_tu_40_phan_tram_dung_dau_kem_nut_luyen_dang_nay", async () => {
     // Scenario: 5 câu "Biện pháp tu từ" đạt 40%, 4 câu "Thông điệp" đạt 90%; dạng chỉ 2 câu không tính.

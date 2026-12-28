@@ -44,7 +44,7 @@ export function QuestionNav({ count, active, dot, onGo, max = 7 }: {
   max?: number;
 }) {
   return (
-    <div className="qnav" role="group" aria-label="Chuyển câu">
+    <div className={`qnav${count <= 5 ? " short" : ""}`} role="group" aria-label="Chuyển câu">
       <button type="button" className="btn sm qnav-arrow" onClick={() => onGo(active - 1)} disabled={active <= 0} aria-label="Câu trước" title="Câu trước">
         <Icon as={ChevronLeft} size={18} />
       </button>

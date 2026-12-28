@@ -3,12 +3,13 @@ import { Link } from "react-router-dom";
 import { api, type ReviewerCred, type ReviewQuestion, type RubricPoint } from "../api";
 import { ErrorBox, Loading, SkillChip, useAsync } from "../components/common";
 import { PassageView } from "../components/PassageView";
+import { Tabs } from "../components/Tabs";
 import { Highlighter, Icon, LogOut, Sparkles } from "../components/icons";
 import { reviewerKey, teacherSession } from "../store";
 
 type Status = "draft" | "approved" | "rejected";
 const STATUS_NAME: Record<Status, string> = { draft: "Chờ duyệt", approved: "Đã duyệt", rejected: "Đã loại" };
-const ORIGIN_NAME = { seed: "Mẫu", ai: "AI soạn", teacher: "Giáo viên" };
+const ORIGIN_NAME = { seed: "Mẫu", ai: "AI soạn", teacher: "Giáo viên", exam: "Đề thi" };
 
 /// Duyệt kho câu hỏi dùng chung. Vào bằng khoá duyệt (READCLUE_REVIEWER_KEY), hoặc tài khoản
 /// quản trị đã đăng nhập ở trang Giáo viên thì vào thẳng.
@@ -51,11 +52,7 @@ function Queue({ reviewer, onLogout }: { reviewer: ReviewerCred; onLogout?: () =
         <span className="spacer" />
         {onLogout ? <button className="btn sm ghost" onClick={onLogout}><Icon as={LogOut} />Thoát</button> : <span className="chip level">Quản trị</span>}
       </div>
-      <div className="tabs" role="tablist">
-        {(Object.keys(STATUS_NAME) as Status[]).map((s) => (
-          <button key={s} role="tab" aria-selected={status === s} onClick={() => { setStatus(s); setOpen(null); }}>{STATUS_NAME[s]}</button>
-        ))}
-      </div>
+      <Tabs id="duyet" label="Trạng thái câu hỏi" tabs={Object.entries(STATUS_NAME) as [Status, string][]} value={status} onChange={(s) => { setStatus(s); setOpen(null); }}>
       {loading && <Loading />}
       {error && (
         <div className="stack">
@@ -81,6 +78,7 @@ function Queue({ reviewer, onLogout }: { reviewer: ReviewerCred; onLogout?: () =
           </div>
         ),
       )}
+      </Tabs>
       <DraftWithAi reviewer={reviewer} onDone={() => { setStatus("draft"); reload(); }} />
     </div>
   );
@@ -191,7 +189,7 @@ function DraftWithAi({ reviewer, onDone }: { reviewer: ReviewerCred; onDone: () 
   const [err, setErr] = useState<string | null>(null);
   return (
     <div className="card stack">
-      <h3 className="title-icon"><Icon as={Sparkles} size={18} />Nhờ AI soạn nháp câu hỏi</h3>
+      <h2 className="title-icon"><Icon as={Sparkles} size={18} />Nhờ AI soạn nháp câu hỏi</h2>
       <p className="small muted" style={{ margin: 0 }}>Câu AI soạn vào mục “Chờ duyệt”, học sinh không thấy cho tới khi được duyệt.</p>
       <div className="row">
         <select value={pid} onChange={(e) => setPid(e.target.value)} aria-label="Chọn văn bản" style={{ maxWidth: 360 }}>

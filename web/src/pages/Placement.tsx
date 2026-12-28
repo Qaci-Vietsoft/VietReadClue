@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../api";
 import { ErrorBox, GenreChip, Loading, useAsync } from "../components/common";
 import { PassageView } from "../components/PassageView";
+import { choiceKeys, choiceTab } from "../components/keys";
 import { nextPlacementIndex, placementLevel } from "../progress";
 import { useProgress } from "../store";
 
@@ -83,16 +84,16 @@ export function Placement() {
       </div>
       <div className="scorebar" aria-hidden><span style={{ width: `${(answered.length / total) * 100}%` }} /></div>
       <p className="muted small">Không có điểm, không có đúng sai ở đây: chỉ để tìm bài vừa sức em. Cứ làm theo hiểu biết của mình.</p>
-      <article className="card">
+      <article className="card paper">
         <div className="row" style={{ gap: "0.4rem", marginBottom: "0.5rem" }}><GenreChip genre={item.genre} /></div>
         <h2>{item.title}</h2>
         <PassageView sentences={item.sentences} isPoem={item.genre === "tho"} />
       </article>
       <section className="question active">
         <div className="prompt">{item.question.prompt}</div>
-        <div className="choices" role="radiogroup">
+        <div className="choices" role="radiogroup" aria-label="Lựa chọn" onKeyDown={choiceKeys}>
           {(item.question.choices ?? []).map((c, i) => (
-            <button key={i} type="button" className="choice" role="radio" aria-checked={choice === i} onClick={() => setChoice(i)}>
+            <button key={i} type="button" className="choice" role="radio" aria-checked={choice === i} tabIndex={choiceTab(choice, i)} onClick={() => setChoice(i)}>
               <span className="key">{KEYS[i]}</span><span>{c}</span>
             </button>
           ))}
