@@ -14,7 +14,19 @@ const TITLES: Record<string, string> = {
   "/lop": "Lớp của em",
   "/giao-vien": "Giáo viên",
   "/duyet": "Duyệt câu hỏi",
+  "/giao-vien/nhap": "Nhập văn bản",
+  "/chinh-sach": "Chính sách quyền riêng tư",
+  "/thong-ke-thu-nghiem": "Số liệu lớp thử nghiệm",
 };
+
+const PREFIXES: [string, string][] = [
+  ["/luyen/", "Bài đọc"],
+  ["/de-thi/", "Đề thi"],
+  ["/vao-lop/", "Vào lớp"],
+  ["/giao-vien/van-ban/", "Văn bản của tôi"],
+  ["/giao-vien/bao-cao/", "Báo cáo phụ huynh"],
+  ["/dat-truoc/", "Hỏi ý kiến phụ huynh"],
+];
 
 const title = (name: string) => `${name} – ${SITE}`;
 
@@ -37,7 +49,7 @@ export function RouteEffects() {
   const last = useRef<string | null>(null);
 
   useEffect(() => {
-    const known = TITLES[pathname] ?? (pathname.startsWith("/luyen/") ? "Bài đọc" : pathname.startsWith("/de-thi/") ? "Đề thi" : "Không tìm thấy trang");
+    const known = TITLES[pathname] ?? PREFIXES.find(([start]) => pathname.startsWith(start))?.[1] ?? "Không tìm thấy trang";
     document.title = title(known);
   }, [pathname]);
 

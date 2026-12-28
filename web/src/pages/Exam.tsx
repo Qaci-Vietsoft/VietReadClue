@@ -1,22 +1,39 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import type { ExamDetail, ExamQuestion, ExamResult } from "../api";
+import { BackLink } from "../components/forms";
 import { ErrorBox, Loading, SkillChip, useAsync } from "../components/common";
 import { PassageView } from "../components/PassageView";
 import { QuestionNav } from "../components/QuestionNav";
-import { AUTO_NEXT_MS } from "./Practice";
+import { ExamReview, loadReview, type ReviewState } from "../components/ExamReview";
+import { FALLBACK_NOTICE, ItemsResult } from "../components/QuestionCard";
+import { AUTO_NEXT_MS, NOT_STORED } from "./Practice";
 import { scaleStyle, TextSizeControl, useTextScale } from "../components/TextSize";
 import { choiceKeys, choiceTab } from "../components/keys";
 import { ArrowLeft, ClockAlert, Highlighter, Icon, Timer } from "../components/icons";
 import {
-  buildSubmit, examSource, firstResult, formatClock, formatPoints, isAnswered, loadStore, recordResult,
-  remainingSeconds, saveStore, setAnswer, setEvidence, shouldWarn, spokenClock, startExam, type ExamAnswer, type ExamStore,
+  AI_EXAM_NOTE, buildSubmit, examSource, firstResult, formatClock, formatPoints, isAnswered, loadStore, recordExamRevision, recordResult,
+  remainingSeconds, saveStore, setAnswer, setEvidence, shouldWarn, spokenClock, startExam, type ExamAnswer, type ExamStore, type InProgress,
 } from "../exam";
 import { skillName } from "../labels";
 import { usePageTitle } from "../pageTitle";
 import { memberCard, useProgress } from "../store";
 import { recordBankExam, sourceLine } from "../examBank";
 import { GuideItems, GuideLabel, OriginalLink, SourceBlock } from "../components/ExamSource";
+
+/** Kết quả vừa nộp, kèm bài làm để chữa. `review` có sau khi em đã vào chữa bài. */
+export interface ExamOutcome {
+  r: ExamResult;
+  timedOut: boolean;
+  lan: "dau" | "lam_lai";
+  work: InProgress;
+  inClass: boolean;
+  review?: ReviewState;
+}
+
+/** Bài đã làm thành bản nháp để sửa: câu căn cứ em tô được giữ nguyên. */
+const draftsOf = (ip: InProgress) =>
+  Object.fromEntries([...new Set([...Object.keys(ip.answers), ...Object.keys(ip.evidence)])].map((q) => [q, { ...ip.answers[q], evidence: ip.evidence[q] ?? [] }]));
 
 /** Giờ hiện tại, cập nhật mỗi giây và ngay khi trang hiện lại (đổi tab, mở máy sau khi ngủ). */
 function useNow(active: boolean): Date {
@@ -65,10 +82,18 @@ export function Exam() {
     setStore(next);
   }, []);
 
-  const [result, setResult] = useState<{ r: ExamResult; timedOut: boolean; lan: "dau" | "lam_lai" } | null>(null);
+  const [result, setResult] = useState<ExamOutcome | null>(null);
+  const [reviewing, setReviewing] = useState<ReviewState | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const submittingRef = useRef(false);
+
+  // Tải lại trang lúc đang chữa bài: mở tiếp đúng chỗ (lưu trong phiên của trình duyệt).
+  useEffect(() => {
+    const saved = loadReview(id);
+    setReviewing(saved);
+    setResult(saved?.outcome ?? null);
+  }, [id]);
 
   const ip = store.inProgress?.examId === id ? store.inProgress : null;
   const doing = !!ip && !result;
@@ -97,7 +122,7 @@ export function Exam() {
           const dangOf = Object.fromEntries(exam.cau.map((q) => [q.question_id, q.dang]));
           updateProgress((p) => recordBankExam(p, ma, r, dangOf));
         }
-        setResult({ r, timedOut, lan: next.history[next.history.length - 1].lan });
+        setResult({ r, timedOut, lan: next.history[next.history.length - 1].lan, work, inClass: !!member });
         window.scrollTo?.({ top: 0, behavior: "smooth" });
       } catch (e) {
         // Nộp lỗi (mất mạng…): bài vẫn còn trên máy, em bấm nộp lại.
@@ -119,7 +144,19 @@ export function Exam() {
   if (error || !exam) return <ErrorBox message={error ?? "Không tải được đề."} onRetry={reload} />;
 
   if (result) {
-    return <ExamDone exam={exam} result={result.r} timedOut={result.timedOut} lan={result.lan} first={firstResult(store, exam.id)} inClass={!!result.r.submission_id} onRetake={() => setResult(null)} />;
+    if (reviewing) {
+      return (
+        <ExamReview
+          exam={exam}
+          initial={reviewing}
+          memberToken={result.inClass ? memberCard.get()?.token : null}
+          onRevised={(rev) => commit(recordExamRevision(loadStore(), exam.id, rev))}
+          onClose={(state) => { setResult({ ...state.outcome, review: state }); setReviewing(null); window.scrollTo?.({ top: 0 }); }}
+        />
+      );
+    }
+    const review = () => setReviewing(result.review ?? { outcome: result, lanLam: result.r.lan_lam ?? null, results: result.r.cau.flatMap((c) => (c.ket_qua ? [c.ket_qua] : [])), drafts: draftsOf(result.work), hints: {}, revision: null });
+    return <ExamDone exam={exam} outcome={result} first={firstResult(store, exam.id)} onReview={result.r.cau.some((c) => c.ket_qua) ? review : undefined} onRetake={() => setResult(null)} />;
   }
   if (!ip) {
     return (
@@ -181,12 +218,13 @@ function ExamIntro({ exam, store, onStart }: { exam: ExamDetail; store: ExamStor
   const untimed = canChoose && mode === "khong_gio";
   return (
     <div className="stack exam-intro">
-      <p className="small" style={{ margin: 0 }}><Link to="/de-thi">← Kho đề</Link></p>
+      <BackLink to="/de-thi">Kho đề</BackLink>
       <div className="card stack">
         {exam.nguon && <SourceBlock nguon={exam.nguon} />}
         <div>
           <h1>{exam.ten}</h1>
-          <p className="muted" style={{ margin: 0 }}>{exam.mau.ten}</p>
+          {/* Tên đề tự soạn đã nói lớp và mẫu; dòng dưới dành cho nhãn AI. */}
+          <p className="muted" style={{ margin: 0 }}>{exam.loai === "ai_tao" ? AI_EXAM_NOTE : exam.mau.ten}</p>
         </div>
         <TemplateChips exam={exam} />
         <div className="notice warn">{exam.mau.phan_viet ?? "Đề thật còn phần Viết, ReadClue chưa chấm phần này."}</div>
@@ -448,7 +486,7 @@ function ExamQuestionCard({
           placeholder="Viết câu trả lời của em…"
           value={answer.text ?? ""}
           disabled={locked}
-          maxLength={4000}
+          maxLength={2000}
           onChange={(e) => onChange({ ...answer, text: e.target.value })}
         />
       )}
@@ -463,22 +501,26 @@ function ExamQuestionCard({
   );
 }
 
+/** Lời nhắc máy chủ gắn vào từng câu chưa tô căn cứ; trang kết quả chỉ nhắc một lần cho cả bài. */
+const EVIDENCE_TIP = "Lần sau hãy tô câu trong văn bản làm căn cứ cho câu trả lời.";
+
 /**
- * Trạng thái đã nộp. Nhận xét từng ý của câu là phần của trang kết quả (task 5.3, cần T31-4).
- * Đề thật: thêm khối nguồn, link đề gốc và phần chữa theo hướng dẫn chấm có nhãn.
+ * Kết quả: điểm lần đầu, điểm theo mức, từng câu. Đề tự soạn có nhận xét theo từng ý (chỉ gợi ý, không
+ * lộ đáp án) và lối vào "Chữa bài"; đề thật có khối nguồn và hướng dẫn chấm có nhãn.
  */
-function ExamDone({
-  exam, result, timedOut, lan, first, inClass, onRetake,
-}: {
+function ExamDone({ exam, outcome, first, onReview, onRetake }: {
   exam: ExamDetail;
-  result: ExamResult;
-  timedOut: boolean;
-  lan: "dau" | "lam_lai";
+  outcome: ExamOutcome;
   first: ReturnType<typeof firstResult>;
-  inClass: boolean;
+  onReview?: () => void;
   onRetake: () => void;
 }) {
+  const { r: result, timedOut, lan, review } = outcome;
   const scale = formatPoints(result.thang);
+  const after = review?.revision;
+  const left = (review?.results ?? result.cau.flatMap((c) => (c.ket_qua ? [c.ket_qua] : []))).filter((x) => x.trang_thai === "cho_sua").length;
+  const fallback = result.cau.some((c) => c.cham_y?.du_phong);
+  const noEvidence = result.cau.some((c) => c.ket_qua?.feedback.includes(EVIDENCE_TIP));
   return (
     <div className="stack">
       <div className="card stack" aria-live="polite">
@@ -487,53 +529,61 @@ function ExamDone({
           <span className="spacer" />
           {timedOut && <span className="chip warn">Nộp do hết giờ</span>}
           {lan === "lam_lai" && <span className="chip">Làm lại</span>}
-          {inClass && <span className="chip good">Đã gửi cho giáo viên</span>}
+          {result.submission_id && <span className="chip good">Đã gửi cho giáo viên</span>}
         </div>
-        <p className="muted" style={{ margin: 0 }}>{exam.ten} · {exam.mau.ten}</p>
+        <p className="muted" style={{ margin: 0 }}>{exam.ten}{exam.loai !== "ai_tao" && ` · ${exam.mau.ten}`}</p>
         {exam.nguon && <SourceBlock nguon={exam.nguon} />}
         <p className="exam-score" style={{ margin: 0 }}>
           {lan === "dau" ? "Điểm lần đầu" : "Điểm lần này"}: <b>{formatPoints(result.tong)}/{scale}</b>
+          {after && <span className="exam-after"> · sau khi sửa <b>{formatPoints(after.tong_sau_sua)}/{scale}</b></span>}
         </p>
         {lan === "lam_lai" && first && (
-          <p className="small" style={{ margin: 0 }}>Điểm lần đầu vẫn giữ: <b>{formatPoints(first.tong)}/{formatPoints(first.thang)}</b>.</p>
+          <p className="small" style={{ margin: 0 }}>Điểm lần đầu vẫn giữ: <b>{formatPoints(first.tong)}/{formatPoints(first.thang)}</b>.{outcome.inClass && " Lớp chỉ ghi lần nộp đầu."}</p>
         )}
+        {result.stored === false && <p className="notice warn small" style={{ margin: 0 }}>{NOT_STORED}</p>}
+        {fallback && <p className="notice warn small" style={{ margin: 0 }}>{FALLBACK_NOTICE.replace("câu này được", "một số câu được")}</p>}
         <p className="small muted" style={{ margin: 0 }}>{ESTIMATE_NOTE} Đây chỉ là phần Đọc hiểu; đề thật còn phần Viết.</p>
+        {onReview && (
+          <div className="row">
+            <button className="btn primary" onClick={onReview}>{left === 0 ? "Xem lại từng câu" : review ? "Chữa bài tiếp" : "Chữa bài"}</button>
+            {left > 0 && <span className="small muted">Còn {left} câu được sửa một lần, có gợi ý từng bước.</span>}
+          </div>
+        )}
       </div>
 
       {result.theo_muc.length > 0 && (
         <div className="card">
           <h2>Điểm theo mức</h2>
-          <div className="table-wrap">
-            <table>
-              <thead><tr><th scope="col">Mức</th><th scope="col">Điểm</th></tr></thead>
-              <tbody>
-                {result.theo_muc.map((m) => (
-                  <tr key={m.muc}><th scope="row">{skillName[m.muc]}</th><td>{formatPoints(m.diem)}/{formatPoints(m.toi_da)}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <dl className="stat-rows">
+            {result.theo_muc.map((m) => <div key={m.muc}><dt>{skillName[m.muc]}</dt><dd>{formatPoints(m.diem)}/{formatPoints(m.toi_da)}</dd></div>)}
+          </dl>
         </div>
       )}
 
       <div className="card">
         <h2>Từng câu</h2>
-        <div className="table-wrap">
-          <table>
-            <thead><tr><th scope="col">Câu</th><th scope="col">Mức</th><th scope="col">Điểm</th></tr></thead>
-            <tbody>
-              {result.cau.map((c) => (
-                <tr key={c.question_id}><th scope="row">Câu {c.so}</th><td>{skillName[c.muc]}</td><td>{formatPoints(c.diem)}/{formatPoints(c.diem_toi_da)}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        {noEvidence && <p className="small muted">{EVIDENCE_TIP}</p>}
+        <ul className="exam-lines">
+          {result.cau.map((c) => {
+            const s = after?.cau.find((x) => x.so === c.so)?.diem_sau_sua;
+            return (
+              <li key={c.question_id}>
+                <div className="exam-line">
+                  <b>Câu {c.so}</b>
+                  <span className="muted">{skillName[c.muc]}</span>
+                  <span className="exam-line-score">{formatPoints(c.diem)}/{formatPoints(c.diem_toi_da)}{s !== undefined && s !== c.diem && ` → ${formatPoints(s)}`}</span>
+                </div>
+                {c.cham_y && !exam.nguon && <ItemsResult cy={c.cham_y} feedback={(c.ket_qua?.feedback ?? []).filter((f) => f !== EVIDENCE_TIP)} />}
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
       {result.huong_dan && result.huong_dan.length > 0 && <GuideSection exam={exam} result={result} />}
 
       <div className="row">
-        <Link className="btn primary" to="/de-thi">Về Kho đề</Link>
+        <Link className={`btn${onReview ? "" : " primary"}`} to={outcome.inClass ? "/lop" : "/de-thi"}>{outcome.inClass ? "Về lớp của em" : "Về Kho đề"}</Link>
         <button className="btn" onClick={onRetake}>Làm lại đề này</button>
         {exam.nguon && <OriginalLink url={exam.nguon.nguon_url} className="btn" />}
       </div>

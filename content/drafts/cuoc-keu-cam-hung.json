@@ -1,0 +1,166 @@
+{
+  "slug": "cuoc-keu-cam-hung",
+  "title": "Cuốc kêu cảm hứng",
+  "author": "Nguyễn Khuyến",
+  "source": "Wikisource tiếng Việt",
+  "license": "public-domain",
+  "license_note": "Tác giả đã hết thời hạn bảo hộ. Lấy từ https://vi.wikisource.org/wiki/Cu%E1%BB%91c_k%C3%AAu_c%E1%BA%A3m_h%E1%BB%A9ng. Chính tả và dấu câu theo Wikisource, có chỉnh dấu câu; cần giáo viên đối chiếu bản in trước khi duyệt.",
+  "genre": "tho",
+  "grade": 9,
+  "body": "Khắc khoải đưa sầu giọng lửng lơ,\nẤy hồn Thục đế thác bao giờ?\nNăm canh máu chảy đêm hè vắng,\nSáu khắc hồn tan bóng nguyệt mờ.\nCó phải tiếc xuân mà đứng gọi,\nHay là nhớ nước vẫn nằm mơ?\nThâu đêm ròng rã kêu ai đó,\nGiục khách giang hồ dạ ngẩn ngơ.",
+  "questions": [
+    {
+      "id": "f4c4b04d-15ca-52af-9809-e5367d61d25f",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Tiếng cuốc trong bài vang lên vào lúc nào?",
+      "choices": [
+        "Đêm hè",
+        "Sáng mùa xuân",
+        "Chiều thu",
+        "Trưa đông"
+      ],
+      "answer_index": 0,
+      "evidence": [
+        "Năm canh máu chảy đêm hè vắng"
+      ],
+      "explanation": "Dòng thơ thứ ba nêu rõ thời gian.",
+      "choice_explanations": [
+        null,
+        "“Tiếc xuân” là điều nhà thơ hỏi, không phải thời gian nghe cuốc kêu.",
+        "Bài không nhắc tới mùa thu.",
+        "Bài không nhắc tới mùa đông."
+      ]
+    },
+    {
+      "id": "d4110add-ac7a-5769-a4a8-5187979e11e4",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ được viết theo thể thơ nào?",
+      "choices": [
+        "Lục bát",
+        "Thơ tự do",
+        "Thất ngôn bát cú",
+        "Thất ngôn tứ tuyệt"
+      ],
+      "answer_index": 2,
+      "evidence": [
+        "Khắc khoải đưa sầu giọng lửng lơ"
+      ],
+      "explanation": "Bài có tám dòng, mỗi dòng bảy chữ.",
+      "choice_explanations": [
+        "Thể này xen kẽ dòng sáu và dòng tám chữ.",
+        "Các dòng trong bài đều nhau và có luật.",
+        null,
+        "Thể này chỉ có bốn dòng."
+      ]
+    },
+    {
+      "id": "b32055a3-3dbe-57d7-b6ba-95ad821395ac",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Theo truyền thuyết, vua nước Thục mất nước, chết hoá thành chim cuốc. Việc nhắc “hồn Thục đế” gợi điều gì?",
+      "choices": [
+        "Niềm vui được làm vua",
+        "Nỗi đau mất nước",
+        "Ước mơ được bay",
+        "Nỗi sợ bóng đêm"
+      ],
+      "answer_index": 1,
+      "evidence": [
+        "Ấy hồn Thục đế thác bao giờ?",
+        "Hay là nhớ nước vẫn nằm mơ?"
+      ],
+      "explanation": "Điển tích gắn tiếng cuốc với người mất nước; nhà thơ sống lúc nước ta rơi vào tay thực dân Pháp.",
+      "choice_explanations": [
+        "Giọng thơ buồn, “đưa sầu”, không có niềm vui.",
+        null,
+        "Bài không nói tới mong ước này.",
+        "Đêm vắng làm nền cho tiếng kêu, không phải điều gây sợ."
+      ]
+    },
+    {
+      "id": "137a5e10-07e0-5d13-8096-6577ce57c4c8",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Nêu tác dụng của hai câu hỏi trong hai dòng thơ thứ năm và thứ sáu.",
+      "rubric": [
+        {
+          "y": "Bộc lộ nỗi niềm nhớ nước, day dứt của nhà thơ",
+          "tu_khoa": [
+            "nhớ nước",
+            "yêu nước",
+            "day dứt",
+            "trăn trở",
+            "đau xót",
+            "nỗi niềm",
+            "tâm trạng"
+          ],
+          "goi_y": "Nhà thơ hỏi con chim nhưng thật ra đang nói về lòng ai?"
+        },
+        {
+          "y": "Làm giọng thơ tha thiết, gợi người đọc suy nghĩ",
+          "tu_khoa": [
+            "tha thiết",
+            "suy nghĩ",
+            "suy ngẫm",
+            "da diết",
+            "giọng thơ",
+            "gợi cảm",
+            "nhấn mạnh"
+          ],
+          "goi_y": "Hỏi mà không có lời đáp thì người đọc được mời làm gì? Giọng điệu trở nên thế nào?"
+        }
+      ],
+      "evidence": [
+        "Có phải tiếc xuân mà đứng gọi",
+        "Hay là nhớ nước vẫn nằm mơ?"
+      ],
+      "explanation": "Hai câu hỏi tu từ mượn tiếng cuốc để nói nỗi lòng với đất nước."
+    },
+    {
+      "id": "b11201bf-a3c7-5653-b937-15ebea9c090d",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ bài thơ, em suy nghĩ gì về cách mỗi người thể hiện tình yêu đất nước trong thời bình? (Viết 5–7 dòng.)",
+      "rubric": [
+        {
+          "y": "Nêu việc làm thể hiện tình yêu đất nước hôm nay",
+          "tu_khoa": [
+            "học tập",
+            "bảo vệ môi trường",
+            "giữ gìn",
+            "lao động",
+            "tìm hiểu lịch sử",
+            "giúp đỡ",
+            "tiếng việt",
+            "văn hóa"
+          ],
+          "goi_y": "Không có chiến tranh, một học sinh có thể làm gì cho quê mình?"
+        },
+        {
+          "y": "Nêu suy nghĩ, lí do",
+          "tu_khoa": [
+            "trách nhiệm",
+            "biết ơn",
+            "tự hào",
+            "bởi vì",
+            "hòa bình",
+            "ý thức",
+            "góp phần"
+          ],
+          "goi_y": "Vì sao những việc nhỏ ấy cũng là yêu nước?"
+        }
+      ],
+      "evidence": [
+        "Hay là nhớ nước vẫn nằm mơ?"
+      ],
+      "explanation": "Bài làm cần việc làm phù hợp với học sinh và lí do rõ ràng."
+    }
+  ]
+}

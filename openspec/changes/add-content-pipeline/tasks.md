@@ -3,9 +3,9 @@
 ## 1. Nguồn hợp lệ và định dạng tệp (B1)
 
 - [ ] 1.1 (Người, T02) Lập `content/sources.json`: tác giả hết bảo hộ kèm năm mất và nguồn bản in/số hoá gợi ý, nhóm văn học dân gian, quy ước văn bản nhóm tự viết (người biên tập, ghi "AI viết nháp" nếu có). Kiểm: mentor hoặc người phụ trách nội dung ký duyệt danh sách trong PR.
-- [ ] 1.2 Mở rộng `SeedPassage`/`SeedQuestion` trong `content.rs` với `in_textbook`, `editor`, `id`, `origin`, `review` (serde default); `choice_explanations` dùng trường T23 đã thêm (nếu T23 chưa merge thì thêm trường cùng định dạng T23 D9). Kiểm: `cargo run --bin seed -- ../content/seed --check` vẫn qua với 9 tệp cũ; test đọc tệp có đủ trường mới.
-- [ ] 1.3 Thêm vào `content::check` kiểm nguồn/ghi chú giấy phép, tác giả `public-domain` có trong `sources.json` và năm mất + 50 < năm hiện tại, `original` có `editor`. Kiểm: test `cargo test -p readclue-server content::` có ca tác giả mất 1980 bị từ chối, tác giả thiếu trong danh sách bị từ chối, văn bản `original` có người biên tập được nhận.
-- [ ] 1.4 Điền `in_textbook: true` cho 2 bài trong SGK, `editor` cho bài `original`, điền sẵn tác giả của 9 tệp vào `sources.json` để người xác nhận ở 1.1. Kiểm: `seed --check` qua.
+- [x] 1.2 Mở rộng `SeedPassage`/`SeedQuestion` trong `content.rs` với `in_textbook`, `editor`, `id`, `origin`, `review` (serde default); `choice_explanations` dùng trường T23 đã thêm (nếu T23 chưa merge thì thêm trường cùng định dạng T23 D9). Kiểm: `cargo run --bin seed -- ../content/seed --check` vẫn qua với 9 tệp cũ; test đọc tệp có đủ trường mới.
+- [x] 1.3 Thêm vào `content::check` kiểm nguồn/ghi chú giấy phép, tác giả `public-domain` có trong `sources.json` và năm mất + 50 < năm hiện tại, `original` có `editor`. Kiểm: test `cargo test -p readclue-server content::` có ca tác giả mất 1980 bị từ chối, tác giả thiếu trong danh sách bị từ chối, văn bản `original` có người biên tập được nhận.
+- [x] 1.4 Điền `in_textbook: true` cho 2 bài trong SGK, `editor` cho bài `original`, điền sẵn tác giả của 9 tệp vào `sources.json` để người xác nhận ở 1.1. Kiểm: `seed --check` qua. **(sources.json còn chờ người phụ trách nội dung xác nhận ở 1.1)**
 
 ## 2. Hiệu chỉnh độ khó (B3)
 
@@ -26,12 +26,13 @@
 
 - [x] 4.1 `content::upsert` nạp câu có `id` theo mã (không ghi đè câu có `reviewed_at` mới hơn bản ghi duyệt của tệp), `approved` khi có `review`, `origin = 'ai'` luôn `draft` dù có `--approve-demo`; câu không có `id` giữ hành vi cũ. Kiểm: test API với Postgres (`tests/api.rs`): nạp tệp nháp với `--approve-demo` → 5 câu `draft`/`ai`, không có trong `GET /api/passages/:id`; sửa một câu qua `PATCH /api/review/questions/:id` rồi nạp lại → bản sửa còn nguyên.
 - [x] 4.2 `seed --export-approved <dir> [--to <dir>]`: ghi câu `approved` (trừ nguồn `teacher`) về tệp theo `slug`, nhãn người duyệt ẩn danh, căn cứ bằng trích dẫn, chạy `check` trước khi ghi. Kiểm: test với Postgres: duyệt 4 câu, loại 1, xuất → tệp có đúng 4 câu; nạp tệp đó vào cơ sở dữ liệu trống → 4 câu `approved` đúng người duyệt và thời điểm.
-- [ ] 4.3 (Chờ T23 merge `0002`) Ghi và xuất `choice_explanations` qua cột cùng tên. Kiểm: test với Postgres: nạp tệp có giải thích phương án, xuất lại giữ nguyên nội dung.
+- [x] 4.3 (Chờ T23 merge `0002`) Ghi và xuất `choice_explanations` qua cột cùng tên. Kiểm: test với Postgres: nạp tệp có giải thích phương án, xuất lại giữ nguyên nội dung.
 - [x] 4.4 `seed --check` in báo cáo độ phủ (thể loại × lớp không tính `in_textbook`, câu đã duyệt theo tệp, câu xếp mức mỗi mức 1–10, cảnh báo 60/15/300/≥ 3 mỗi mức 2–9); thêm `--db` để so số câu đã duyệt trong kho với trong tệp. Kiểm: test đơn vị tạo kho giả có mức 8 chỉ 2 câu xếp mức → có dòng "mức 8: 2/3"; 61 văn bản có 2 bài SGK → báo 59 và cảnh báo.
 
 ## 5. Đạt mục tiêu nội dung trước demo
 
 - [ ] 5.1 (Người + agent) Chọn và chuẩn bị 60 văn bản (15 mỗi thể loại, rải lớp 6–9, ưu tiên ngoài SGK) theo `sources.json`; văn bản nhóm tự viết qua người biên tập. Kiểm: `seed --check` báo đủ 15 mỗi thể loại, không cảnh báo nguồn.
+- 28/12/2026: lô nháp đầu 12 văn bản, 60 câu ở `content/drafts/` (mỗi thể loại 3 bài), agent soạn trực tiếp, chưa qua `draft-content`. Kho còn thiếu 33 văn bản ngoài SGK; chờ góp ý về giọng văn của lô này rồi soạn tiếp.
 - [ ] 5.2 (Agent) Chạy `draft-content` cho 60 văn bản vào `content/drafts/`. Kiểm: 60 tệp nháp qua `seed --check`.
 - [ ] 5.3 (Người, giáo viên) Duyệt, sửa hoặc loại câu trên `/duyet`, soạn bù câu bị loại; xuất về `content/seed/` sau mỗi buổi duyệt. Kiểm: báo cáo độ phủ đạt ≥ 300 câu đã duyệt, mỗi mức 2–9 có ≥ 3 câu xếp mức; ghi tỉ lệ duyệt nguyên/sửa/loại vào PR cho T29.
 - [ ] 5.4 Kiểm bản chạy: nạp `content/seed/` vào cơ sở dữ liệu trống, mở `/xep-muc` và `/thu-vien`. Kiểm: bài xếp mức đi đủ 8 câu ở nhiều mức khác nhau; thư viện lọc theo thể loại thấy ≥ 15 bài mỗi thể loại; trên 390px và 1280px.

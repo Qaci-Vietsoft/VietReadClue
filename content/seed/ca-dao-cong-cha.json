@@ -126,6 +126,91 @@
       "evidence": [
         "Cho tròn chữ hiếu"
       ]
+    },
+    {
+      "id": "12ae6df0-192b-5620-8b4d-e3aa5b1053a8",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài ca dao.",
+      "rubric": [
+        {
+          "y": "Lục bát",
+          "tu_khoa": [
+            "lục bát",
+            "sáu tám"
+          ],
+          "goi_y": "Em đếm số chữ trong mỗi dòng và số dòng của bài."
+        }
+      ],
+      "evidence": [
+        "Công cha như núi Thái Sơn"
+      ],
+      "explanation": "Dòng sáu tiếng xen dòng tám tiếng: lục bát."
+    },
+    {
+      "id": "029ebaa1-492c-5595-80d1-544238e05981",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Công cha và nghĩa mẹ được so sánh với những hình ảnh nào? Ghi lại hai hình ảnh ấy.",
+      "rubric": [
+        {
+          "y": "Ghi đúng hai hình ảnh",
+          "tu_khoa": [
+            "núi thái sơn",
+            "nước trong nguồn"
+          ],
+          "goi_y": "Em tìm những từ ngữ đứng sau từ “như” ở hai dòng đầu.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Công cha như núi Thái Sơn",
+        "Nghĩa mẹ như nước trong nguồn chảy ra"
+      ],
+      "explanation": "Công cha như núi Thái Sơn, nghĩa mẹ như nước trong nguồn."
+    },
+    {
+      "id": "303ffda8-1ca7-584a-96e8-56c0691f5db2",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu cụm từ “một lòng” trong câu “Một lòng thờ mẹ kính cha” như thế nào? Câu ấy nhắc người con điều gì?",
+      "rubric": [
+        {
+          "y": "Trọn vẹn, trước sau không thay đổi",
+          "tu_khoa": [
+            "trọn vẹn",
+            "không thay đổi",
+            "trước sau như một",
+            "hết lòng",
+            "thành tâm",
+            "toàn tâm",
+            "chân thành",
+            "luôn luôn"
+          ],
+          "goi_y": "Tình cảm ấy chỉ có lúc này lúc khác hay kéo dài mãi?"
+        },
+        {
+          "y": "Bổn phận hiếu thảo, biết ơn, chăm sóc cha mẹ",
+          "tu_khoa": [
+            "hiếu thảo",
+            "hiếu kính",
+            "bổn phận",
+            "trách nhiệm",
+            "biết ơn",
+            "đền đáp",
+            "chăm sóc",
+            "phụng dưỡng"
+          ],
+          "goi_y": "Người con cần cư xử với cha mẹ ra sao?"
+        }
+      ],
+      "evidence": [
+        "Một lòng thờ mẹ kính cha"
+      ],
+      "explanation": "“Một lòng” là trọn vẹn, không đổi thay. Câu ca dao nhắc con cái luôn hiếu thảo, biết ơn cha mẹ."
     }
   ]
 }

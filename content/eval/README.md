@@ -10,6 +10,8 @@ Thư mục này chứa bộ bài làm có nhãn giáo viên để đo xem máy c
 |---|---|
 | `grading.jsonl` | Bộ đo: mỗi dòng một bài làm có nhãn (khuôn ở dưới). Hiện rỗng. |
 | `ten-nhan-vat.txt` | Tên nhân vật, địa danh trong văn bản mà lớp che định danh hay nhận nhầm là họ tên. Mỗi dòng một tên, dòng `#` là chú thích. |
+| `nhap/*.csv` | Bài làm giả lập do AI viết nháp, **chưa có nhãn**. Giáo viên sửa và gán nhãn trên bảng này. |
+| `csv_sang_jsonl.py` | Chuyển bảng đã gán nhãn thành `grading.jsonl`. |
 | `questions/*.json` | (Sẽ thêm) câu hỏi riêng của bộ đo, cùng định dạng `content/seed/`, **không** nạp cho học sinh. |
 | `reports/` | (Sẽ thêm) báo cáo JSON của các lần đo, commit làm bằng chứng. |
 
@@ -60,13 +62,13 @@ Lệnh đo từ chối kết luận (thoát mã 2) khi bộ đo chưa đủ:
 - ít nhất **15** bài ở mỗi mức nhận biết, thông hiểu, vận dụng;
 - ít nhất **8** bài cho mỗi nhóm `lac_de`, `khong_dau`, `chep_nguyen_van`.
 
-Kho `content/seed/` hiện chưa có câu trả lời ngắn mức nhận biết, nên cần thêm câu vào `content/eval/questions/` trước.
+Bản nháp `nhap/bai-lam-2026-12.csv` (96 bài, 16 câu của kho luyện, đủ ba mức và ba nhóm) đã đạt độ phủ này khi được gán nhãn hết.
 
 ## Quy trình gán nhãn
 
 1. Agent sinh bản nháp bài làm giả lập theo từng mức và nhóm. Bản nháp **không** có phán định.
 2. Giáo viên (ít nhất 1, tốt nhất 2 người, mã `GV1`, `GV2`) sửa bài làm cho giống học sinh thật, thêm bài thật đã ẩn danh nếu có đồng ý, rồi gán đạt/không đạt cho **từng ý** trên bảng tính.
-3. Chuyển bảng tính thành các dòng JSONL theo khuôn trên, điền `rubric_sha` lấy từ lệnh `--liet-ke-cau`.
+3. Chuyển bảng tính thành JSONL bằng `csv_sang_jsonl.py` (cách chạy ở đầu tệp); công cụ tự điền `rubric_sha` và bỏ qua bài chưa gán xong. Mở `nhap/*.csv` bằng Excel hoặc Google Trang tính, điền `y1`…`y4` (1 = đạt, 0 = chưa đạt) và `nguoi_gan`.
 4. Chạy `--kiem` (ở dưới) và sửa cho tới khi lệnh báo "Bộ đo hợp lệ".
 5. Nếu hai giáo viên cùng chấm một bài mà khác nhau, hai người thống nhất trước khi đưa vào bộ đo. Ghi số bài phải thống nhất vào mục "Mức đồng thuận" ở cuối tệp này.
 

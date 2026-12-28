@@ -116,7 +116,7 @@ async function openPassage() {
   await act(async () => {
     root.render(
       <ProgressProvider>
-        <MemoryRouter initialEntries={["/luyen/p1"]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={["/luyen/p1"]}>
           <Routes>
             <Route path="/luyen/:id" element={<Practice />} />
           </Routes>

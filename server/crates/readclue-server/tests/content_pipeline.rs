@@ -140,7 +140,8 @@ async fn nap_tep_nhap_khong_xoa_cau_mau_san_co_cua_cung_van_ban() {
         .fetch_one(&db.pool)
         .await
         .unwrap();
-    assert_eq!(counts, (5, 5));
+    // 5 câu nháp vừa nạp + 3 câu tự luận nháp có sẵn trong tệp mẫu (add-exam-style).
+    assert_eq!(counts, (5, 8));
     db.drop().await;
 }
 
@@ -240,7 +241,7 @@ async fn xuat_khong_ghi_duyet_san_demo_va_bo_qua_van_ban_chua_co() {
         .fetch_one(&db.pool)
         .await
         .unwrap();
-    assert_eq!(n, 5);
+    assert_eq!(n, 8, "5 câu mẫu + 3 câu tự luận còn nháp, không câu nào bị nhân đôi");
 
     let mut missing = file.clone();
     missing.slug = "chua-co-trong-kho".into();

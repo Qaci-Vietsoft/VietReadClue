@@ -1,0 +1,308 @@
+{
+  "slug": "cuoi-ki-1-lop-6-de-03",
+  "mau": "cuoi-ki-1-lop-6-2026",
+  "ten": "Cuối kì I lớp 6 · Đề luyện 3",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản và câu hỏi do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-cay-bang-san-truong",
+        "title": "Cây bàng sân trường",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue soạn cho đề luyện",
+        "license": "original",
+        "license_note": "Văn bản do nhóm soạn với trợ giúp của AI, không trích từ tác phẩm có sẵn.",
+        "genre": "tho",
+        "grade": 6,
+        "body": "Cây bàng đứng giữa sân trường,\nChe từng trang vở, thân thương mỗi ngày.\nHè sang xoè lá thật dày,\nĐông về thả lá cho đầy nắng tươi.\n\nLá bàng chín đỏ, rơi rơi\nNhư ai gửi thiệp cho người bạn xa.\nCành khô tưởng đã ngủ qua,\nNào hay chồi biếc nảy ra thắp đèn.\n\nMai này lớp cũ thân quen,\nBạn đi mỗi ngả, vẫn bền nhớ nhau.\nBàng ơi, giữ nhé dài lâu\nTiếng cười chúng tớ hôm đầu gặp cây."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "e205ffcb-692b-5f00-b463-88e29095a257",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Bài thơ có tả cây bàng, nhưng tả để làm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Bàng ơi, giữ nhé dài lâu"
+      ],
+      "explanation": "Cảnh và việc trong bài được nêu ra để bộc lộ tình cảm."
+    },
+    {
+      "so": 2,
+      "id": "a4868fa9-1f9f-5cbe-b036-35dff04ad7cc",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ và chỉ ra một cặp tiếng gieo vần với nhau trong hai dòng thơ đầu.",
+      "rubric": [
+        {
+          "y": "Thể thơ lục bát",
+          "tu_khoa": [
+            "lục bát"
+          ],
+          "goi_y": "Em đếm số tiếng của từng dòng: 6 rồi 8.",
+          "trong_so": 1
+        },
+        {
+          "y": "Cặp vần “trường – thương”",
+          "tu_khoa": [
+            "trường thương",
+            "trường và thương",
+            "trường với thương",
+            "trường, thương"
+          ],
+          "goi_y": "So tiếng cuối của dòng 6 với tiếng thứ sáu của dòng 8.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Cây bàng đứng giữa sân trường",
+        "Che từng trang vở, thân thương mỗi ngày"
+      ],
+      "explanation": "Tiếng thứ sáu của dòng lục vần với tiếng thứ sáu của dòng bát."
+    },
+    {
+      "so": 3,
+      "id": "64b979e3-2a03-512e-9e12-a7d8708c0599",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm hai động từ chỉ hoạt động của cây bàng trong khổ thơ thứ nhất.",
+      "rubric": [
+        {
+          "y": "Hai trong các động từ: đứng, che, xoè, thả",
+          "tu_khoa": [
+            "đứng",
+            "che",
+            "xoè",
+            "thả"
+          ],
+          "goi_y": "Trong khổ này, cây bàng làm gì cho học sinh khi nắng, khi rét?",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Cây bàng đứng giữa sân trường",
+        "Hè sang xoè lá thật dày"
+      ],
+      "explanation": "Các từ này vốn chỉ hoạt động, ở đây dùng cho cây bàng."
+    },
+    {
+      "so": 4,
+      "id": "ed1d7916-8bf9-56be-861d-903f50cf0466",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm một cụm danh từ trong dòng thơ “Nào hay chồi biếc nảy ra thắp đèn” và chỉ ra danh từ trung tâm của cụm từ đó.",
+      "rubric": [
+        {
+          "y": "Cụm danh từ “chồi biếc”",
+          "tu_khoa": [
+            "chồi biếc"
+          ],
+          "goi_y": "Sự vật nào trong dòng thơ có thêm từ tả màu đi kèm?",
+          "trong_so": 1
+        },
+        {
+          "y": "Danh từ trung tâm “chồi”",
+          "tu_khoa": [
+            "trung tâm là chồi",
+            "trung tâm chồi",
+            "chồi là danh từ",
+            "chồi là trung tâm",
+            "danh từ chồi",
+            "trung tâm: chồi"
+          ],
+          "goi_y": "Trong cụm từ vừa tìm, từ nào gọi tên sự vật?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Nào hay chồi biếc nảy ra thắp đèn"
+      ],
+      "explanation": "“Chồi” là danh từ trung tâm, “biếc” bổ sung ý chỉ màu sắc."
+    },
+    {
+      "so": 5,
+      "id": "995e0e3f-b53e-595a-ad51-88a365c8bf8b",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ trong hai dòng thơ: “Lá bàng chín đỏ, rơi rơi / Như ai gửi thiệp cho người bạn xa.”",
+      "rubric": [
+        {
+          "y": "Gọi tên biện pháp so sánh (lá bàng rơi như thiệp gửi bạn)",
+          "tu_khoa": [
+            "so sánh"
+          ],
+          "goi_y": "Từ “như” báo hiệu biện pháp nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm hình ảnh lá rơi đẹp, sinh động, gợi hình",
+          "tu_khoa": [
+            "sinh động",
+            "đẹp",
+            "gợi hình",
+            "cụ thể",
+            "gợi cảm",
+            "nên thơ"
+          ],
+          "goi_y": "Lá rụng vốn bình thường. Qua cách tả này em thấy nó thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Gợi tình bạn, nỗi nhớ gửi tới người đi xa",
+          "tu_khoa": [
+            "tình bạn",
+            "tình cảm bạn bè",
+            "nhớ bạn",
+            "nỗi nhớ",
+            "gắn bó",
+            "yêu thương",
+            "lời nhắn"
+          ],
+          "goi_y": "Người ta gửi thiệp cho nhau để nói điều gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Lá bàng chín đỏ, rơi rơi",
+        "Như ai gửi thiệp cho người bạn xa"
+      ],
+      "explanation": "Chiếc lá đỏ được ví với tấm thiệp mang tình cảm bạn bè."
+    },
+    {
+      "so": 6,
+      "id": "6158777f-3141-506d-a703-d3c815de80ec",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Nêu nội dung chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Vẻ đẹp của cây bàng qua các mùa",
+          "tu_khoa": [
+            "vẻ đẹp",
+            "bốn mùa",
+            "các mùa",
+            "qua từng mùa",
+            "đổi thay",
+            "thay đổi"
+          ],
+          "goi_y": "Cây bàng hiện lên thế nào khi hè sang, đông về?",
+          "trong_so": 1
+        },
+        {
+          "y": "Cây bàng gắn bó, chở che cho học trò",
+          "tu_khoa": [
+            "gắn bó",
+            "chở che",
+            "che chở",
+            "thân thiết",
+            "người bạn thân",
+            "gần gũi"
+          ],
+          "goi_y": "Cây bàng giống ai đối với các bạn học sinh?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tình yêu mái trường, bạn bè",
+          "tu_khoa": [
+            "yêu trường",
+            "mái trường",
+            "yêu mến trường",
+            "tình bạn",
+            "bạn bè",
+            "tuổi học trò"
+          ],
+          "goi_y": "Khổ cuối, các bạn nhờ cây bàng giữ hộ điều gì? Vì sao?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Che từng trang vở, thân thương mỗi ngày",
+        "Tiếng cười chúng tớ hôm đầu gặp cây"
+      ],
+      "explanation": "Từ cây bàng, bài thơ nói về tình cảm với trường lớp và bạn bè."
+    },
+    {
+      "so": 7,
+      "id": "08d32f7e-4470-5b5e-9480-177a9b3389a8",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn ngắn (khoảng 5–7 dòng) ghi lại cảm xúc của em về bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Nêu được cảm xúc của bản thân về bài thơ",
+          "tu_khoa": [
+            "xúc động",
+            "bồi hồi",
+            "xao xuyến",
+            "rất thích",
+            "yêu thích",
+            "bâng khuâng",
+            "yêu mến"
+          ],
+          "goi_y": "Bài thơ làm em vui, buồn hay nhớ điều gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Chỉ ra từ ngữ, hình ảnh gợi nên cảm xúc và lí giải",
+          "tu_khoa": [
+            "hình ảnh",
+            "câu thơ",
+            "dòng thơ",
+            "khổ thơ",
+            "chi tiết",
+            "từ ngữ"
+          ],
+          "goi_y": "Chỗ nào trong bài làm em nhớ nhất? Vì sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ với trường lớp, bạn bè của em",
+          "tu_khoa": [
+            "trường em",
+            "lớp em",
+            "bạn em",
+            "các bạn",
+            "thầy cô",
+            "em sẽ"
+          ],
+          "goi_y": "Ở nơi em học có góc nào, người nào em muốn nhớ mãi?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Tiếng cười chúng tớ hôm đầu gặp cây"
+      ],
+      "explanation": "Đoạn văn cần cảm xúc riêng gắn với hình ảnh cụ thể, không kể lại bài thơ."
+    }
+  ]
+}

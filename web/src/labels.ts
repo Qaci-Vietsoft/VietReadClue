@@ -29,3 +29,7 @@ export const scoreTone = (score: number): Tone => (score >= 0.8 ? "good" : score
 export const pct = (x: number) => `${Math.round(x * 100)}%`;
 /** Phần trăm giữ một chữ số thập phân kiểu Việt Nam ("62,5%", "100%"), dùng khi so lần đầu và sau sửa. */
 export const pctFine = (x: number) => `${(Math.round(x * 1000) / 10).toString().replace(".", ",")}%`;
+
+/** "12/12" và "19:30 12/12/26" theo giờ trên máy. */
+export const day = (iso: string) => new Date(iso).toLocaleDateString("vi-VN", { day: "numeric", month: "numeric" });
+export const dayTime = (iso: string) => new Date(iso).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" });

@@ -26,17 +26,17 @@ Bắt đầu nhóm 1–3 bất cứ lúc nào; nhóm 4 cần bảng dữ liệu 
 
 ## 4. Lớp mẫu `seed --demo`
 
-- [ ] 4.1 Viết mẫu câu trả lời giả lập `content/demo/answers.json` cho các văn bản đã duyệt dùng trong lớp mẫu (mỗi câu trả lời ngắn có biến thể đủ ý, thiếu ý, lạc đề, gõ không dấu); kiểm bằng test đơn vị: mọi `trich` dự kiến là chuỗi con của câu trả lời tương ứng
-- [ ] 4.2 Viết `server/crates/readclue-server/src/demo.rs` và cờ `--demo --teacher-email <email>` trong `bin/seed.rs` theo design mục 6 (GV mẫu và lớp mẫu UUID cố định, hạt giống cố định, 25 biệt danh bịa, lịch sử 14 ngày, phân bố nhóm cần chú ý, học sinh chưa có bài, "nhân vật chính" 2,5/4 → 3/4, ~70% ý đã kiểm); kiểm bằng `cargo build --bin seed`
-- [ ] 4.3 Chặn chạy nhầm: thiếu `READCLUE_DEMO_MODE=true` hoặc có lớp không thuộc UUID lớp mẫu thì dừng, không ghi gì; test API scenario "Nhầm vào cơ sở dữ liệu thật"; kiểm bằng `cargo test --test api seed_demo`
-- [ ] 4.4 Test API: chạy `seed --demo` hai lần, sau lần một tạo thêm một bài giao, sau lần hai vẫn đúng 25 học sinh, cùng biệt danh và điểm, bài giao thêm đã mất (scenario "Chạy lại lệnh"); bảng lớp có ô ở cả ba ngưỡng màu, có học sinh cần chú ý và học sinh chưa nộp (scenario "Bảng lớp có đủ tình huống"); báo cáo T30 tuần hiện tại của "nhân vật chính" có điểm 2,5/4; kiểm bằng `cargo test --test api seed_demo`
+- [x] 4.1 Viết mẫu câu trả lời giả lập `content/demo/answers.json` cho các văn bản đã duyệt dùng trong lớp mẫu (mỗi câu trả lời ngắn có biến thể đủ ý, thiếu ý, lạc đề, gõ không dấu); kiểm bằng test đơn vị: mọi `trich` dự kiến là chuỗi con của câu trả lời tương ứng
+- [x] 4.2 Viết `server/crates/readclue-server/src/demo.rs` và cờ `--demo --teacher-email <email>` trong `bin/seed.rs` theo design mục 6 (GV mẫu và lớp mẫu UUID cố định, hạt giống cố định, 25 biệt danh bịa, lịch sử 14 ngày, phân bố nhóm cần chú ý, học sinh chưa có bài, "nhân vật chính" 2,5/4 → 3/4, ~70% ý đã kiểm); kiểm bằng `cargo build --bin seed`
+- [x] 4.3 Chặn chạy nhầm: thiếu `READCLUE_DEMO_MODE=true` hoặc có lớp không thuộc UUID lớp mẫu thì dừng, không ghi gì; test API scenario "Nhầm vào cơ sở dữ liệu thật"; kiểm bằng `cargo test --test api seed_demo`
+- [x] 4.4 Test API: chạy `seed --demo` hai lần, sau lần một tạo thêm một bài giao, sau lần hai vẫn đúng 25 học sinh, cùng biệt danh và điểm, bài giao thêm đã mất (scenario "Chạy lại lệnh"); bảng lớp có ô ở cả ba ngưỡng màu, có học sinh cần chú ý và học sinh chưa nộp (scenario "Bảng lớp có đủ tình huống"); báo cáo T30 tuần hiện tại của "nhân vật chính" có điểm 2,5/4; kiểm bằng `cargo test --test api seed_demo`
 
 ## 5. Triển khai và kịch bản
 
 - [ ] 5.1 Viết `deploy/README.md` (làm một lần: Neon, ảnh GHCR, Container App với secret và readiness probe `/api/health`, Pages với `BACKEND_URL`/`PROXY_SECRET`; cập nhật; lùi; xem hạn mức), không ghi giá trị bí mật thật; kiểm bằng một người khác trong nhóm đọc lại và làm theo được tới bước health
 - [ ] 5.2 (Người) Tạo dự án Firebase (đăng nhập Google, thêm miền Pages), tài nguyên Neon `readclue_demo`, Container App `readclue-demo-server` (`READCLUE_DEMO_MODE=true`, `READCLUE_FIREBASE_PROJECT_ID`), Pages `readclue-demo` dựng với `VITE_FIREBASE_*`; nhập bí mật qua kho bí mật; kiểm bằng `curl https://<pages>/api/health` trả `db=true, model=true, demo=true` và `curl https://<fqdn container>/api/passages` trả 403
 - [ ] 5.3 Nạp kho đã duyệt và chạy `seed --demo --teacher-email <email người trình bày>` trên bản demo; kiểm bằng đăng nhập Google thấy lớp mẫu với biểu ngữ "Dữ liệu giả lập"
-- [ ] 5.4 Viết `docs/demo-script.md` theo design mục 8 (bảng phút, thao tác, điều người xem thấy, danh sách kiểm trước giờ, dự phòng); kiểm bằng tổng thời lượng các bước ≤ 7 phút và mỗi bước trỏ tới UC tương ứng
+- [x] 5.4 Viết `docs/demo-script.md` theo design mục 8 (bảng phút, thao tác, điều người xem thấy, danh sách kiểm trước giờ, dự phòng); kiểm bằng tổng thời lượng các bước ≤ 7 phút và mỗi bước trỏ tới UC tương ứng
 - [ ] 5.5 Kiểm mô hình lỗi trên bản demo: tạm đặt `READCLUE_LLM_URL` trỏ địa chỉ không trả lời ở một revision thử, nộp câu trả lời ngắn thấy chấm từ khoá có báo (scenario "Mô hình không phản hồi giữa demo"); khôi phục revision chuẩn
 
 ## 6. Kiểm tổng

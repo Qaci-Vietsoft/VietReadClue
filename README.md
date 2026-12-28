@@ -17,7 +17,8 @@ server/                 Rust (axum + PostgreSQL)
   crates/vn-text          Chuẩn hoá, bỏ dấu tiếng Việt (từ VietNotion)
   migrations/             Lược đồ cơ sở dữ liệu
 web/                    React + Vite (PWA cài được như app)
-content/seed/           Ngữ liệu mẫu: 9 văn bản, 45 câu hỏi (JSON)
+content/seed/           Ngữ liệu mẫu: 21 văn bản, 168 câu hỏi (JSON)
+content/drafts/         Bài đọc nháp chờ duyệt, học sinh chưa thấy
 ```
 
 ## Bản chạy thử trên mạng

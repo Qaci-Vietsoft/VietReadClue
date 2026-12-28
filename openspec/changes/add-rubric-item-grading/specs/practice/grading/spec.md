@@ -23,7 +23,7 @@ Góp ý cho câu trả lời ngắn SHALL gồm nhận xét và gợi ý: khi ch
 - **THEN** gợi ý đó bị thay bằng gợi ý soạn sẵn của ý 2
 
 ### Requirement: Chấm bằng mô hình khi có cấu hình
-Khi máy chủ có cấu hình mô hình và người vận hành bật AI chấm, câu trả lời ngắn không trống SHALL được gửi cho mô hình kèm văn bản, câu hỏi và các ý rubric (không kèm đáp án mẫu); mô hình trả đạt/không và trích dẫn cho từng ý. Ý đạt khi mô hình báo đạt có trích dẫn hợp lệ hoặc khi khớp từ khoá, nên điểm MUST không thấp hơn điểm từ khoá; điểm mô hình tự cho bị bỏ qua. Mô hình lỗi, sai định dạng, quá giờ hoặc không gọi được thì chấm theo từ khoá.
+Khi máy chủ có cấu hình mô hình và người vận hành bật AI chấm, câu trả lời ngắn không trống SHALL được gửi cho mô hình kèm văn bản, câu hỏi và các ý rubric (không kèm đáp án mẫu); mô hình trả đạt/không và trích dẫn cho từng ý. Điểm theo phán định từng ý của mô hình; điểm mô hình tự cho bị bỏ qua. Mô hình lỗi, sai định dạng, quá giờ hoặc không gọi được thì chấm theo từ khoá.
 
 #### Scenario: Mô hình trả sai định dạng
 - **WHEN** mô hình trả văn bản không chứa JSON hợp lệ
@@ -42,6 +42,17 @@ Khi máy chủ có cấu hình mô hình và người vận hành bật AI chấ
 - **THEN** câu trả lời ngắn được chấm theo từ khoá và không lời gọi mô hình nào được gửi
 
 ## ADDED Requirements
+
+### Requirement: Điểm theo phán định của mô hình
+Khi mô hình trả kết quả hợp lệ thì điểm SHALL theo phán định của mô hình: ý mô hình báo thiếu là không đạt dù bài có từ khoá; ý mô hình báo đạt mà trích dẫn không có trong bài thì chỉ đạt khi khớp từ khoá. Ý yêu cầu một số lượng đáp án MUST được đếm bằng danh sách đáp án và cho điểm theo tỉ lệ.
+
+#### Scenario: Có từ khoá nhưng nói ngược ý
+- **WHEN** ý cần là "biểu cảm", học sinh viết "Miêu tả chứ không phải biểu cảm" và mô hình báo ý đó không đạt
+- **THEN** ý không đạt dù bài có từ khoá "biểu cảm"
+
+#### Scenario: Nêu thiếu số lượng
+- **WHEN** ý cần ba hình ảnh và bài làm nêu đúng một
+- **THEN** ý được một phần ba số điểm, dù mô hình báo đạt
 
 ### Requirement: Kết quả chấm trả lời ngắn theo từng ý
 Kết quả chấm mỗi câu trả lời ngắn SHALL có, cho từng ý rubric theo đúng thứ tự, kết luận đạt hay không và một trích dẫn (đoạn trong bài làm chứng minh ý, rỗng khi không đạt). Kết quả kèm điểm câu bằng tổng trọng số ý đạt chia tổng trọng số (0–1), nhận xét, gợi ý và cách chấm `rule` hoặc `model`. Chấm từ khoá cũng trả đúng hình dạng này, trích dẫn là đoạn khớp từ khoá.

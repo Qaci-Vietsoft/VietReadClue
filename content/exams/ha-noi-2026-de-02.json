@@ -1,0 +1,246 @@
+{
+  "slug": "ha-noi-2026-de-02",
+  "mau": "ha-noi-2026",
+  "ten": "Vào 10 theo mẫu Hà Nội · Đề luyện 2",
+  "ky_thi": "vao_10",
+  "ghi_chu": "Đề nháp: văn bản và câu hỏi do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-tieng-choi-dem",
+        "title": "Tiếng chổi đêm",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue soạn cho đề luyện",
+        "license": "original",
+        "license_note": "Văn bản do nhóm soạn với trợ giúp của AI, không trích từ tác phẩm có sẵn.",
+        "genre": "tho",
+        "grade": 9,
+        "body": "Phố ngủ rồi, đèn vàng soi lá đổ\nChỉ còn nghe tiếng chổi quét đêm thâu\nCô lao công gom từng cơn gió nhỏ\nGom bụi ngày thành một khoảng trời sâu.\n\nEm qua đó những ngày đi học sớm\nThấy con đường sạch tựa giấy trắng tinh\nCứ ngỡ phố tự thay màu áo mới\nĐâu biết ai thao thức với riêng mình.\n\nRồi một tối mưa giăng, em gặp lại\nBóng cô nghiêng bên xe rác đầy vơi\nTà áo bạc, đôi bàn tay chai sạn\nMà nụ cười vẫn ấm giữa mưa rơi.\n\nTừ hôm ấy, mỗi khi cầm giấy vụn\nEm bước thêm mươi bước tới thùng xa\nNghe tiếng chổi ngày mai như nhẹ bớt\nVà phố phường thêm sạch tự lòng ta."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "e0d97078-ab88-5f93-8962-756a264d7a97",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Thể thơ tám chữ",
+          "tu_khoa": [
+            "tám chữ",
+            "8 chữ",
+            "tám tiếng"
+          ],
+          "goi_y": "Em đếm số chữ trong mỗi dòng thơ.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Phố ngủ rồi, đèn vàng soi lá đổ"
+      ],
+      "explanation": "Mỗi dòng đều có tám chữ."
+    },
+    {
+      "so": 2,
+      "id": "6e7a9b79-a621-5ce3-a4e6-94f3f86d11e3",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba từ ngữ, hình ảnh miêu tả cô lao công trong khổ thơ thứ ba.",
+      "rubric": [
+        {
+          "y": "Ba trong các hình ảnh: bóng cô nghiêng, tà áo bạc, đôi bàn tay chai sạn, nụ cười vẫn ấm",
+          "tu_khoa": [
+            "bóng cô nghiêng",
+            "áo bạc",
+            "chai sạn",
+            "nụ cười"
+          ],
+          "goi_y": "Khổ 3 tả dáng, trang phục, tay và gương mặt cô bằng những từ nào?",
+          "trong_so": 1,
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Bóng cô nghiêng bên xe rác đầy vơi",
+        "Tà áo bạc, đôi bàn tay chai sạn",
+        "Mà nụ cười vẫn ấm giữa mưa rơi"
+      ],
+      "explanation": "Các hình ảnh vừa cho thấy nỗi nhọc nhằn vừa cho thấy tấm lòng của cô."
+    },
+    {
+      "so": 3,
+      "id": "00b837b1-bd5e-5974-b6f6-aa7c0425f2fb",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của một biện pháp tu từ trong hai dòng thơ: “Cô lao công gom từng cơn gió nhỏ / Gom bụi ngày thành một khoảng trời sâu.”",
+      "rubric": [
+        {
+          "y": "Chỉ ra điệp từ “gom” hoặc ẩn dụ “gom gió”, “gom bụi ngày thành khoảng trời”",
+          "tu_khoa": [
+            "điệp từ",
+            "điệp ngữ",
+            "ẩn dụ",
+            "lặp lại",
+            "phép điệp"
+          ],
+          "goi_y": "Từ nào xuất hiện hai lần? Có ai thu được gió vào một chỗ không?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nhấn mạnh công việc bền bỉ, nhọc nhằn",
+          "tu_khoa": [
+            "bền bỉ",
+            "vất vả",
+            "nhọc nhằn",
+            "cần mẫn",
+            "nhẫn nại",
+            "kiên trì",
+            "chăm chỉ"
+          ],
+          "goi_y": "Việc cứ tiếp nối suốt đêm như vậy cho thấy cô làm việc thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tôn lên vẻ đẹp, ý nghĩa của công việc bình dị",
+          "tu_khoa": [
+            "vẻ đẹp",
+            "làm đẹp",
+            "ý nghĩa",
+            "trong lành",
+            "cao đẹp",
+            "trân trọng"
+          ],
+          "goi_y": "Từ bụi bặm, cô đem lại điều gì cho thành phố?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Cô lao công gom từng cơn gió nhỏ",
+        "Gom bụi ngày thành một khoảng trời sâu"
+      ],
+      "explanation": "Chấp nhận điệp từ hoặc ẩn dụ, miễn nêu đúng tác dụng."
+    },
+    {
+      "so": 4,
+      "id": "c9e50539-20c4-5b67-84a4-fc0015e56726",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Nhận xét sự thay đổi trong suy nghĩ và hành động của nhân vật “em” từ khổ thơ thứ hai đến khổ thơ cuối.",
+      "rubric": [
+        {
+          "y": "Lúc đầu: vô tư, chưa nhận ra công sức của cô lao công",
+          "tu_khoa": [
+            "vô tư",
+            "vô tâm",
+            "không để ý",
+            "chưa hiểu",
+            "không nhận ra",
+            "chưa nhận ra",
+            "không biết"
+          ],
+          "goi_y": "Ở khổ 2, “em” nghĩ vì sao con đường sạch?",
+          "trong_so": 1
+        },
+        {
+          "y": "Sau khi gặp cô: thấu hiểu, trân trọng, biết ơn",
+          "tu_khoa": [
+            "thấu hiểu",
+            "trân trọng",
+            "biết ơn",
+            "cảm phục",
+            "thương cô",
+            "đồng cảm",
+            "kính trọng"
+          ],
+          "goi_y": "Thấy cô làm việc dưới mưa, tình cảm của “em” đổi ra sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Biết chia sẻ bằng việc làm có trách nhiệm",
+          "tu_khoa": [
+            "trách nhiệm",
+            "ý thức",
+            "bỏ rác",
+            "giữ gìn",
+            "chia sẻ",
+            "đúng chỗ",
+            "đúng nơi"
+          ],
+          "goi_y": "“Bước thêm mươi bước” để làm gì? Việc ấy cho thấy điều gì ở “em”?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Cứ ngỡ phố tự thay màu áo mới",
+        "Em bước thêm mươi bước tới thùng xa"
+      ],
+      "explanation": "Cần nêu được cả trước, sau và hành động cụ thể."
+    },
+    {
+      "so": 5,
+      "id": "8d42e9b5-23a4-503d-904f-d77b2c18e04e",
+      "origin": "ai",
+      "dang": "thong_diep_bai_hoc",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Thông điệp nào của bài thơ có ý nghĩa nhất đối với em? Vì sao? (Viết khoảng 5–7 dòng.)",
+      "rubric": [
+        {
+          "y": "Nêu một thông điệp phù hợp với bài thơ",
+          "tu_khoa": [
+            "trân trọng",
+            "biết ơn",
+            "tôn trọng",
+            "giữ gìn",
+            "trách nhiệm",
+            "sẻ chia",
+            "chia sẻ"
+          ],
+          "goi_y": "Bài thơ muốn nhắc ta cư xử thế nào với người lao động, với nơi mình sống?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lí giải vì sao thông điệp ấy có ý nghĩa",
+          "tu_khoa": [
+            "bởi vì",
+            "vì",
+            "nhờ có",
+            "nếu không",
+            "giúp em"
+          ],
+          "goi_y": "Điều gì sẽ xảy ra khi không ai làm công việc thầm lặng ấy?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ việc làm của bản thân",
+          "tu_khoa": [
+            "em sẽ",
+            "hằng ngày",
+            "mỗi ngày",
+            "ở trường",
+            "ở lớp",
+            "phân loại rác"
+          ],
+          "goi_y": "Từ mai, em có thể bắt đầu bằng hành động nhỏ nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Và phố phường thêm sạch tự lòng ta"
+      ],
+      "explanation": "Chấp nhận nhiều thông điệp khác nhau nếu lí giải hợp lí."
+    }
+  ]
+}

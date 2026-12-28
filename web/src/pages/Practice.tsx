@@ -15,6 +15,7 @@ import { sentencesOf, toAnswerEvidence, type Span } from "../highlight";
 import { pct, pctFine, scoreTone } from "../labels";
 import { recordAttempt, recordRevision, type LevelChange } from "../progress";
 import { usePageTitle } from "../pageTitle";
+import { reportPractice } from "../pilotEvent";
 import { memberCard, useProgress } from "../store";
 
 /**
@@ -27,6 +28,9 @@ import { memberCard, useProgress } from "../store";
  *   bị khoá; tổng kết so "lần đầu → sau sửa".
  */
 type Phase = "doc" | "lam" | "ket_qua";
+
+/** Bài giao của em đang chờ phiếu của phụ huynh: chấm xong nhưng chưa lưu vào lớp. */
+export const NOT_STORED = "Bài đã chấm nhưng chưa lưu vào lớp, vì thầy cô chưa nhận phiếu đồng ý của bố mẹ.";
 
 /** Chờ bao lâu sau khi chọn đáp án trắc nghiệm rồi mới tự sang câu sau. */
 export const AUTO_NEXT_MS = 400;
@@ -84,7 +88,7 @@ export function Practice() {
   const assignmentId = search.get("bai-giao");
   const member = assignmentId ? memberCard.get() : null;
   const { progress, update } = useProgress();
-  const { data: p, error, loading, reload } = useAsync(() => api.passage(id), [id]);
+  const { data: p, error, loading, reload } = useAsync(() => api.passage(id, member?.token), [id, member?.token]);
 
   usePageTitle(p?.title);
 
@@ -178,6 +182,7 @@ export function Practice() {
         return { question_id: q.id, choice: d.choice, text: d.text, ...toAnswerEvidence(d.highlights ?? []) };
       });
       const r = await api.grade(p.id, answers, { memberToken: member?.token, assignmentId });
+      if (!member) reportPractice();
       justGraded.current = true;
       setResult(r);
       // Mở sẵn câu đầu tiên còn được sửa; đúng hết thì về câu 1.
@@ -383,6 +388,7 @@ export function Practice() {
       pending={pendingCount}
       change={change}
       inClass={!!member}
+      stored={result.stored !== false}
       fallback={result.results.some((r) => r.cham_y?.du_phong)}
     />
   );
@@ -474,14 +480,15 @@ export function Practice() {
 const cheer = (score: number) =>
   ({ good: "Tuyệt vời! Em đọc rất chắc bài này.", mid: "Tốt lắm! Em đã nắm được phần lớn bài.", low: "Em đã làm xong bài. Mình xem lại từng câu nhé." })[scoreTone(score)];
 
-function ResultSummary({ score, after, pending, change, inClass, fallback }: { score: number; after: number | null; pending: number; change: LevelChange; inClass: boolean; fallback: boolean }) {
+function ResultSummary({ score, after, pending, change, inClass, stored, fallback }: { score: number; after: number | null; pending: number; change: LevelChange; inClass: boolean; stored: boolean; fallback: boolean }) {
   return (
     <div className="card stack result-card" id="ket-qua" aria-live="polite">
       <div className="row">
         <h2 style={{ margin: 0 }}>{after !== null ? <>Lần đầu {pctFine(score)} → sau sửa {pctFine(after)}</> : <>Kết quả: {pct(score)}</>}</h2>
         <span className="spacer" />
-        {inClass && <span className="chip good">Đã gửi cho giáo viên</span>}
+        {inClass && stored && <span className="chip good">Đã gửi cho giáo viên</span>}
       </div>
+      {inClass && !stored && <p className="notice warn small" style={{ margin: 0 }}>{NOT_STORED}</p>}
       <div className="scorebar" aria-hidden><span style={{ width: pct(after ?? score) }} /></div>
       <p className={`result-cheer${(after ?? score) >= 0.6 ? " great" : ""}`}>{cheer(after ?? score)}</p>
       {fallback && (

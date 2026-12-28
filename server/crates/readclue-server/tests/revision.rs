@@ -595,7 +595,8 @@ async fn migration_0004_chay_sau_khi_da_co_migration_so_lon_hon() {
     std::fs::create_dir_all(&older).unwrap();
     for entry in std::fs::read_dir(source).unwrap().flatten() {
         let name = entry.file_name().into_string().unwrap();
-        if !name.starts_with("0004_") {
+        // Từ 0007 trở đi dùng view của 0004 nên luôn chạy sau nó; chỉ 0005, 0006 từng có trước.
+        if !name.starts_with("0004_") && name.as_str() < "0007" {
             std::fs::copy(entry.path(), older.join(&name)).unwrap();
         }
     }

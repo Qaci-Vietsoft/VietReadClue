@@ -5,6 +5,7 @@
   "source": "Văn bản thông tin do nhóm ReadClue viết",
   "license": "original",
   "license_note": "Nhóm ReadClue viết (có AI hỗ trợ). Cần giáo viên soát lại trước khi dùng với học sinh. Cần giáo viên Sinh học soát lại số liệu.",
+  "editor": "Nhóm ReadClue",
   "genre": "thong_tin",
   "grade": 8,
   "body": "Rùa biển là loài bò sát đã sống trên Trái Đất từ hàng trăm triệu năm trước. Chúng dành gần như cả đời dưới biển, nhưng con cái vẫn phải lên bờ để đẻ trứng.\nĐiều kì lạ là nhiều con rùa cái quay về đúng vùng bãi biển nơi chính nó đã nở ra, dù trước đó đã bơi xa hàng nghìn ki-lô-mét. Các nhà khoa học cho rằng rùa con ghi nhớ đặc điểm từ trường của Trái Đất ở bãi biển quê nhà, rồi dùng nó như một chiếc la bàn để tìm đường trở về.\nVào mùa sinh sản, rùa cái bò lên bãi cát vào ban đêm, đào hố sâu và đẻ khoảng một trăm quả trứng mỗi lần. Sau đó, nó lấp cát lại rồi trở về biển. Trứng được cát giữ ấm trong khoảng 45 đến 60 ngày.\nNhiệt độ của cát quyết định rùa con là đực hay cái. Cát càng ấm thì càng nhiều rùa cái nở ra.\nKhi nở, rùa con bò về phía biển, nơi sáng hơn dưới ánh trăng và ánh sao. Đây là chặng đường nguy hiểm, vì cua, chim và cá đều săn chúng. Người ta ước tính chỉ khoảng một trong một nghìn con rùa con sống sót tới khi trưởng thành.\nỞ Việt Nam, Côn Đảo là nơi rùa biển lên đẻ nhiều nhất. Mỗi mùa, nhân viên vườn quốc gia di dời trứng vào khu ấp an toàn và thả rùa con về biển.\nÁnh đèn từ nhà cửa, quán xá ven biển có thể khiến rùa con đi nhầm vào đất liền. Rác thải nhựa cũng là mối nguy, vì rùa dễ nuốt túi ni lông mà tưởng là sứa. Giữ cho bãi biển sạch và tối là cách giúp những chuyến trở về kì diệu này tiếp tục.",
@@ -142,6 +143,101 @@
       "evidence": [
         "Giữ cho bãi biển sạch và tối"
       ]
+    },
+    {
+      "id": "c8e270b3-98ac-5831-abeb-105acc3f4c34",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của văn bản.",
+      "rubric": [
+        {
+          "y": "Thuyết minh",
+          "tu_khoa": [
+            "thuyết minh"
+          ],
+          "goi_y": "Người viết chủ yếu kể, tả, trình bày thông tin hay bàn bạc, thuyết phục?"
+        }
+      ],
+      "evidence": [
+        "Rùa biển là loài bò sát đã sống trên Trái Đất từ hàng trăm triệu năm trước"
+      ],
+      "explanation": "Văn bản cung cấp thông tin khách quan về rùa biển: thuyết minh."
+    },
+    {
+      "id": "53ecc6a1-4c0f-553e-b6b8-2944b5a9c2e4",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Mỗi lần lên bãi, rùa cái đẻ khoảng bao nhiêu trứng và trứng được cát giữ ấm trong bao lâu?",
+      "rubric": [
+        {
+          "y": "Khoảng một trăm quả",
+          "tu_khoa": [
+            "một trăm",
+            "100"
+          ],
+          "goi_y": "Em tìm câu tả rùa cái đào hố."
+        },
+        {
+          "y": "Khoảng 45 đến 60 ngày",
+          "tu_khoa": [
+            "45 đến 60",
+            "45 60",
+            "45 tới 60"
+          ],
+          "goi_y": "Em tìm câu nói về trứng trong cát, có hai con số."
+        }
+      ],
+      "evidence": [
+        "Vào mùa sinh sản, rùa cái bò lên bãi cát vào ban đêm, đào hố sâu và đẻ khoảng một trăm quả trứng mỗi lần",
+        "Trứng được cát giữ ấm trong khoảng 45 đến 60 ngày"
+      ],
+      "explanation": "Khoảng một trăm quả mỗi lần; trứng nằm trong cát khoảng 45 đến 60 ngày."
+    },
+    {
+      "id": "20c2e184-44ed-537c-8928-f85886308468",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao người viết gọi hành trình của rùa biển là “những chuyến trở về kì diệu”?",
+      "rubric": [
+        {
+          "y": "Đi rất xa vẫn tìm đúng nơi mình sinh ra",
+          "tu_khoa": [
+            "tìm đúng",
+            "tìm về",
+            "tìm được đường",
+            "nơi sinh ra",
+            "nơi chúng sinh ra",
+            "nơi mình sinh ra",
+            "quê hương",
+            "không lạc",
+            "nhớ đường"
+          ],
+          "goi_y": "Quãng đường ấy dài bao nhiêu, và cuối cùng rùa tới đâu?"
+        },
+        {
+          "y": "Vượt nhiều hiểm nguy, khiến con người khâm phục, trân trọng",
+          "tu_khoa": [
+            "vượt qua",
+            "thử thách",
+            "khó khăn",
+            "gian nan",
+            "hiểm nguy",
+            "khâm phục",
+            "ngưỡng mộ",
+            "trân trọng",
+            "sức sống"
+          ],
+          "goi_y": "Trên đường đi, rùa gặp những gì? Người viết có thái độ thế nào với chúng?"
+        }
+      ],
+      "evidence": [
+        "Giữ cho bãi biển sạch và tối là cách giúp những chuyến trở về kì diệu này tiếp tục",
+        "Điều kì lạ là nhiều con rùa cái quay về đúng vùng bãi biển nơi chính nó đã nở ra, dù trước đó đã bơi xa hàng nghìn ki-lô-mét"
+      ],
+      "explanation": "Rùa đi xa hàng nghìn ki-lô-mét vẫn tìm về nơi sinh ra, vượt bao hiểm nguy, nên đáng khâm phục, trân trọng."
     }
   ]
 }

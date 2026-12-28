@@ -29,10 +29,10 @@
 
 ## 5. API chấm và lưu bài giao
 
-- [ ] 5.1 `routes/practice.rs`: thay `grade_short`/`model_grade` bằng luồng D7 (công tắc → bộ nhớ tạm → giới hạn → semaphore → trần → gọi, hạn 20 giây); điền `cham_y` theo D1, `graded_by = cach_cham`, `feedback` từ `nhan_xet`/`goi_y` đã lọc; câu trống không gọi mô hình; kiểm bằng test API với nhà cung cấp giả: `cach_cham = "model"`, `diem` không thấp hơn điểm từ khoá, JSON trả về không có khoá `y` (nội dung ý), `tu_khoa`, `trong_so`
+- [x] 5.1 `routes/practice.rs`: thay `grade_short`/`model_grade` bằng luồng D7 (công tắc → bộ nhớ tạm → giới hạn → semaphore → trần → gọi, hạn 20 giây); điền `cham_y` theo D1, `graded_by = cach_cham`, `feedback` từ `nhan_xet`/`goi_y` đã lọc; câu trống không gọi mô hình; kiểm bằng test API với nhà cung cấp giả: `cach_cham = "model"`, `diem` không thấp hơn điểm từ khoá, JSON trả về không có khoá `y` (nội dung ý), `tu_khoa`, `trong_so`
 - [x] 5.2 Điền `choice_explanation` cho câu trắc nghiệm chọn sai; kiểm bằng test API: chọn C sai thì nhận đúng giải thích của C
-- [ ] 5.3 `record_submission` ghi `submission_answers.items` (có `y`, `trong_so`, `rubric_sha`); kiểm bằng test API: học sinh trong lớp nộp xong thì `items` có số phần tử bằng số ý rubric; luyện tự do không ghi
-- [ ] 5.4 `AppState` thêm công tắc AI, ngân sách, bộ nhớ tạm; `/api/health` trả thêm `ai_grading: bool`; cập nhật `server/.env.example` với các biến mới và giải thích; kiểm bằng `cargo test` và đọc lại `.env.example`
+- [x] 5.3 `record_submission` ghi `submission_answers.items` (có `y`, `trong_so`, `rubric_sha`); kiểm bằng test API: học sinh trong lớp nộp xong thì `items` có số phần tử bằng số ý rubric; luyện tự do không ghi
+- [x] 5.4 `AppState` thêm công tắc AI, ngân sách, bộ nhớ tạm; `/api/health` trả thêm `ai_grading: bool`; cập nhật `server/.env.example` với các biến mới và giải thích; kiểm bằng `cargo test` và đọc lại `.env.example`
 
 ## 6. Web
 

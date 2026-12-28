@@ -20,7 +20,7 @@ async function open(url = "/luyen-dang") {
   await act(async () => {
     root.render(
       <ProgressProvider>
-        <MemoryRouter initialEntries={[url]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={[url]}>
           <Routes><Route path="/luyen-dang" element={<TypePractice />} /></Routes>
         </MemoryRouter>
       </ProgressProvider>,

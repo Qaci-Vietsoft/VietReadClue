@@ -1041,7 +1041,7 @@ mod tests {
     fn rubric_them_y_thi_nhan_het_hieu_luc() {
         let line = dong("a", |_| {});
         let mut p: SeedPassage = serde_json::from_str(VAN_BAN).unwrap();
-        p.questions[1].rubric.as_mut().unwrap().push(RubricPoint { y: "Buồn".into(), tu_khoa: vec!["buồn".into()], goi_y: String::new(), trong_so: 1.0 });
+        p.questions[1].rubric.as_mut().unwrap().push(RubricPoint { y: "Buồn".into(), tu_khoa: vec!["buồn".into()], goi_y: String::new(), trong_so: 1.0, so_can: None });
         let mut k = KhoCauHoi::default();
         k.them("seed", &p).unwrap();
         let bo = kiem_bo_do(&line, &k, &HashSet::new());
@@ -1173,7 +1173,7 @@ mod tests {
     // ---- 2.1 chỉ số ----
 
     fn kq(id: &str, gv: &[bool], may: Option<(&[bool], f32)>) -> KetQuaBai {
-        let rubric: Vec<RubricPoint> = gv.iter().map(|_| RubricPoint { y: "ý".into(), tu_khoa: vec!["x".into()], goi_y: String::new(), trong_so: 1.0 }).collect();
+        let rubric: Vec<RubricPoint> = gv.iter().map(|_| RubricPoint { y: "ý".into(), tu_khoa: vec!["x".into()], goi_y: String::new(), trong_so: 1.0, so_can: None }).collect();
         KetQuaBai {
             dong: 1,
             id: id.into(),
@@ -1305,6 +1305,6 @@ mod tests {
         assert_eq!(phan_tram(0.875), "87,5%");
         assert_eq!(so(0.1), "0,10");
         assert_eq!(so(-0.0), "0,00");
-        assert_eq!(diem_gv(&[RubricPoint { y: "a".into(), tu_khoa: vec![], goi_y: String::new(), trong_so: 1.0 }], &[false]).to_string(), "0");
+        assert_eq!(diem_gv(&[RubricPoint { y: "a".into(), tu_khoa: vec![], goi_y: String::new(), trong_so: 1.0, so_can: None }], &[false]).to_string(), "0");
     }
 }

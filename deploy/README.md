@@ -26,6 +26,8 @@ trả `index.html` cho đường không có tệp (chế độ SPA). Đừng th�
 | Ảnh Docker / container app | `READCLUE_VERSION` | Mã phiên bản `/api/health` trả về. `cd.yml` đã đặt sẵn mã commit ngắn trong ảnh; đặt trên container app thì đè lên. |
 | Container app | `READCLUE_DEMO_MODE` | `true` chỉ cho bản demo dữ liệu giả lập trên cơ sở dữ liệu riêng (T28-2): học sinh không vào lớp được, giao diện hiện "Dữ liệu giả lập". Không đặt cho bản có học sinh thật. |
 | Container app | `READCLUE_ADMIN_EMAILS` | Email quản trị, cách nhau bằng dấu phẩy. Quản trị đăng nhập Google thì thấy và mở được mọi lớp, vào trang Duyệt câu không cần khoá duyệt. Chỉ đặt ở container app, không ghi email vào repo (repo công khai). Bỏ email khỏi biến là mất quyền ngay ở lần gọi sau. |
+| Container app | `READCLUE_POLICY_VERSION`, `READCLUE_POLICY_APPROVED_ON` | Phiên bản (ví dụ `2027-01-v1`) và ngày duyệt (`YYYY-MM-DD`) của chính sách quyền riêng tư. **Chỉ đặt sau khi người phụ trách pháp chế duyệt.** Bỏ trống: máy chủ vẫn chấm nhưng không lưu bài của lớp nào, và giáo viên không xác nhận phiếu được. |
+| Container app (secret) | `READCLUE_PILOT_KEY` | Khoá mở `/thong-ke-thu-nghiem`, ít nhất 12 ký tự. Bỏ trống hoặc ngắn hơn: trang thống kê tắt. |
 | Container app | `READCLUE_EXAM_BANK_PREVIEW` | **Không đặt** trên bản mạng. `1` chỉ ở máy thử nghiệm nội bộ: học sinh thấy cả đề có văn bản chưa rõ quyền sử dụng (T38). Không đặt thì đề chưa xác nhận quyền chỉ hiện thẻ thông tin và link đề gốc. |
 
 `GET /api/health` trả `{ok, db, model, ai_grading, auth, demo, version}`, mã 503 khi cơ sở dữ liệu không trả
@@ -71,6 +73,12 @@ unset PROXY_SECRET
 - `--min-replicas 0`: máy ngủ khi không ai dùng, lần mở đầu chờ khoảng 10–20 giây.
 - AI chấm cho học sinh đang tắt (`READCLUE_AI_GRADING` chưa đặt, chờ T24 đạt 85%): trả lời ngắn chấm theo từ khoá, gợi ý bậc 2 dùng gợi ý soạn sẵn.
 - Dữ liệu Neon: 21 bài thư viện (`seed ../content/seed --approve-demo`), 101 đề thật (`seed ../corpus/private/exams`, văn bản quyền "chưa rõ" nên chỉ hiện thẻ thông tin).
+
+### Trước khi đưa bản có migration 0007–0011 lên
+
+- Migration chỉ thêm bảng và cột; đã chạy thử trên bản sao dữ liệu máy phát triển, số lớp, học sinh và bài nộp không đổi. Vẫn nên tạo nhánh Neon để có đường lùi.
+- **Lớp đang có sẽ ngừng lưu bài mới** cho tới khi đặt `READCLUE_POLICY_VERSION` và giáo viên xác nhận phiếu cho từng em. Bài đã lưu giữ nguyên. Báo trước cho giáo viên.
+- Em chưa có phiếu và chưa có bài nào được lưu sẽ bị xoá khỏi lớp sau 7 ngày.
 
 ## Việc làm một lần còn lại
 

@@ -1,0 +1,167 @@
+{
+  "slug": "dom-dom-phat-sang",
+  "title": "Đom đóm phát sáng để làm gì?",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản thông tin viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 28/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm. Cần giáo viên bộ môn soát kiến thức khoa học.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "thong_tin",
+  "grade": 6,
+  "body": "Những đêm hè ở nông thôn, ta có thể gặp các đốm sáng nhỏ chập chờn trên bờ ruộng, bụi tre. Đó là đom đóm. Đom đóm không phải là ruồi mà thuộc nhóm bọ cánh cứng, họ hàng với bọ rùa.\nÁnh sáng của đom đóm sinh ra ở phần cuối bụng. Trong các tế bào ở đó có một chất đặc biệt. Khi chất này gặp ô-xi trong không khí và có thêm men xúc tác, một phản ứng xảy ra và phát ra ánh sáng. Khác với bóng đèn sợi đốt, ánh sáng của đom đóm gần như không toả nhiệt, vì thế người ta gọi là “ánh sáng lạnh”.\nĐom đóm phát sáng trước hết để tìm bạn. Ở nhiều loài, con đực vừa bay vừa nháy sáng theo một nhịp riêng. Con cái đậu trên cỏ, nếu nhận ra đúng nhịp của loài mình thì nháy sáng đáp lại. Nhờ vậy, giữa đêm tối, chúng vẫn tìm được nhau mà không nhầm với loài khác.\nÁnh sáng còn là lời cảnh báo. Nhiều loài đom đóm có vị khó chịu. Kẻ săn mồi đã nếm một lần thì lần sau thấy đốm sáng sẽ tránh.\nNgày nay, ở nhiều nơi đom đóm ít dần. Thuốc trừ sâu và việc san lấp ruộng, ao làm chúng mất chỗ sống. Đèn điện sáng suốt đêm cũng khiến chúng khó nhìn thấy tín hiệu của nhau. Tắt bớt những bóng đèn không cần thiết là một việc nhỏ có thể giúp đom đóm trở lại.",
+  "questions": [
+    {
+      "id": "7a8b1ef8-9378-5875-a4d9-ee4bdf6e4d51",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Theo văn bản, đom đóm thuộc nhóm nào?",
+      "choices": [
+        "Nhóm ruồi",
+        "Nhóm bướm đêm",
+        "Nhóm bọ cánh cứng",
+        "Nhóm muỗi"
+      ],
+      "answer_index": 2,
+      "evidence": [
+        "thuộc nhóm bọ cánh cứng, họ hàng với bọ rùa"
+      ],
+      "explanation": "Đoạn đầu nêu đom đóm là họ hàng của bọ rùa.",
+      "choice_explanations": [
+        "Văn bản nói rõ đom đóm không phải là ruồi.",
+        "Văn bản không nhắc tới bướm.",
+        null,
+        "Văn bản không nhắc tới muỗi."
+      ]
+    },
+    {
+      "id": "fa37ef22-2695-5878-b768-b974c845fb97",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Vì sao ánh sáng của đom đóm được gọi là “ánh sáng lạnh”?",
+      "choices": [
+        "Vì chỉ có vào mùa đông",
+        "Vì gần như không toả nhiệt",
+        "Vì có màu trắng xanh",
+        "Vì phát ra ban đêm"
+      ],
+      "answer_index": 1,
+      "evidence": [
+        "ánh sáng của đom đóm gần như không toả nhiệt"
+      ],
+      "explanation": "Đoạn hai so sánh với bóng đèn sợi đốt để giải thích tên gọi này.",
+      "choice_explanations": [
+        "Văn bản tả đom đóm trong những đêm hè.",
+        null,
+        "Văn bản không giải thích bằng màu sắc.",
+        "Thời điểm phát sáng không phải lí do của tên gọi."
+      ]
+    },
+    {
+      "id": "072ae825-d712-5c2f-844e-1ea4c5a71372",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao mỗi loài đom đóm cần có nhịp nháy sáng riêng?",
+      "choices": [
+        "Để bay nhanh hơn",
+        "Để làm con mồi hoảng sợ",
+        "Để sưởi ấm cho nhau",
+        "Để nhận ra bạn cùng loài"
+      ],
+      "answer_index": 3,
+      "evidence": [
+        "nếu nhận ra đúng nhịp của loài mình thì nháy sáng đáp lại",
+        "không nhầm với loài khác"
+      ],
+      "explanation": "Nhịp riêng giúp con đực và con cái tìm đúng nhau trong đêm.",
+      "choice_explanations": [
+        "Văn bản không nói ánh sáng giúp bay nhanh.",
+        "Ánh sáng cảnh báo kẻ săn mồi, không phải doạ con mồi.",
+        "Ánh sáng của chúng gần như không có nhiệt.",
+        null
+      ]
+    },
+    {
+      "id": "15a2b9cc-8cc8-5c44-b790-445185d9c8f6",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao đèn điện sáng suốt đêm có thể làm đom đóm ít đi? Hãy giải thích dựa vào văn bản.",
+      "rubric": [
+        {
+          "y": "Đèn sáng làm chúng khó thấy tín hiệu của nhau",
+          "tu_khoa": [
+            "khó nhìn thấy",
+            "khó thấy",
+            "không thấy",
+            "tín hiệu",
+            "lấn át",
+            "che mất"
+          ],
+          "goi_y": "Đom đóm liên lạc với nhau bằng gì? Khi xung quanh quá sáng thì sao?"
+        },
+        {
+          "y": "Vì thế khó tìm được bạn, sinh sản ít đi",
+          "tu_khoa": [
+            "tìm bạn",
+            "tìm nhau",
+            "tìm được nhau",
+            "sinh sản",
+            "ghép đôi",
+            "kết đôi",
+            "giao phối"
+          ],
+          "goi_y": "Đoạn ba nói nháy sáng trước hết nhằm việc gì? Việc ấy bị cản trở thì số lượng ra sao?"
+        }
+      ],
+      "evidence": [
+        "Đèn điện sáng suốt đêm cũng khiến chúng khó nhìn thấy tín hiệu của nhau",
+        "Đom đóm phát sáng trước hết để tìm bạn"
+      ],
+      "explanation": "Cần nối hai thông tin ở hai đoạn: ánh sáng dùng để tìm bạn, và đèn điện làm mờ tín hiệu ấy."
+    },
+    {
+      "id": "3b34732f-af43-5e10-86b8-010b9f2a30df",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Em hãy đề xuất một việc mà gia đình hoặc trường em có thể làm để bảo vệ các loài vật nhỏ quanh mình và nêu lí do. (Viết 5–7 dòng.)",
+      "rubric": [
+        {
+          "y": "Đề xuất việc làm cụ thể",
+          "tu_khoa": [
+            "tắt đèn",
+            "tắt bớt",
+            "trồng cây",
+            "không dùng thuốc",
+            "giảm thuốc",
+            "không bắt",
+            "giữ ao",
+            "dọn rác",
+            "trồng hoa"
+          ],
+          "goi_y": "Đoạn cuối nêu những nguyên nhân nào? Em có thể bớt đi nguyên nhân nào?"
+        },
+        {
+          "y": "Nêu lí do hợp lí",
+          "tu_khoa": [
+            "bởi vì",
+            "để chúng",
+            "môi trường",
+            "chỗ sống",
+            "cân bằng",
+            "sinh sống",
+            "có ích"
+          ],
+          "goi_y": "Việc của em giúp gì cho các loài vật ấy?"
+        }
+      ],
+      "evidence": [
+        "Tắt bớt những bóng đèn không cần thiết là một việc nhỏ"
+      ],
+      "explanation": "Bài làm cần việc làm được thật và lí do gắn với đời sống loài vật."
+    }
+  ]
+}

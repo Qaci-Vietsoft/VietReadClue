@@ -188,7 +188,8 @@ pub async fn save_skip(tx: &mut PgConnection, submission_id: Uuid, question_id: 
 pub async fn refresh_revised_score(tx: &mut PgConnection, submission_id: Uuid) -> Result<(), sqlx::Error> {
     sqlx::query(
         "UPDATE submissions SET revised_score =
-            (SELECT avg(coalesce(revised_score, score))::real FROM submission_answers WHERE submission_id = $1)
+            (SELECT (sum(question_points(question_id) * coalesce(revised_score, score)) / nullif(sum(question_points(question_id)), 0))::real
+               FROM submission_answers WHERE submission_id = $1)
          WHERE id = $1",
     )
     .bind(submission_id)

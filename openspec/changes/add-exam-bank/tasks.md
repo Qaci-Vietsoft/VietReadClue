@@ -4,9 +4,9 @@ Phase 1 của kho đề. MVP: Đọc hiểu lớp 9, đề vào 10 năm 2025–2
 
 ## 1. Danh mục và chuẩn hoá (T38-1)
 
-- [ ] 1.1 Lập danh mục đề vào 10 năm 2025 (63 tỉnh) và 2026 (34 tỉnh): `content/exams/catalog/{2025,2026}.csv` (chỉ thông tin và link), toàn văn tìm được ở `corpus/private/exams/<năm>/`. Kiểm: mỗi tỉnh có một dòng; dòng `chua_tim_thay` ghi lý do.
-- [ ] 1.2 Viết `content/taxonomy/question-types.json` theo design mục 5. Kiểm: `seed --check` đọc được bảng.
-- [ ] 1.3 Chuyển toàn văn đã thu thập sang tệp đề chuẩn hoá `corpus/private/exams/<năm>/<mã>.json` theo design mục 4 (agent gắn mức và dạng gợi ý, chép hướng dẫn chấm nếu có kèm nhãn). Kiểm: `seed ../corpus/private/exams --check` không lỗi định dạng; báo cáo số đề đủ hướng dẫn chấm chính thức, tham khảo, thiếu.
+- [x] 1.1 Lập danh mục đề vào 10 năm 2025 (63 tỉnh) và 2026 (34 tỉnh): `content/exams/catalog/{2025,2026}.csv` (chỉ thông tin và link), toàn văn tìm được ở `corpus/private/exams/<năm>/`. Kiểm: mỗi tỉnh có một dòng; dòng `chua_tim_thay` ghi lý do.
+- [x] 1.2 Viết `content/taxonomy/question-types.json` theo design mục 5. Kiểm: `seed --check` đọc được bảng.
+- [x] 1.3 Chuyển toàn văn đã thu thập sang tệp đề chuẩn hoá `corpus/private/exams/<năm>/<mã>.json` theo design mục 4 (agent gắn mức và dạng gợi ý, chép hướng dẫn chấm nếu có kèm nhãn). Kiểm: `seed ../corpus/private/exams --check` không lỗi định dạng; báo cáo số đề đủ hướng dẫn chấm chính thức, tham khảo, thiếu.
 
 ## 2. Lược đồ và nạp (T38-2)
 

@@ -1,0 +1,284 @@
+{
+  "slug": "cuoi-ki-1-lop-6-de-01",
+  "mau": "cuoi-ki-1-lop-6-2026",
+  "ten": "Cuối kì I lớp 6 · Đề luyện 1",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản và câu hỏi do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-ganh-rau-cua-ba",
+        "title": "Gánh rau của bà",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue soạn cho đề luyện",
+        "license": "original",
+        "license_note": "Văn bản do nhóm soạn với trợ giúp của AI, không trích từ tác phẩm có sẵn.",
+        "genre": "tho",
+        "grade": 6,
+        "body": "Sáng ra sương đọng bờ ao,\nBà đi cắt cải, hái vào rổ tre.\nNắng lên rón rén vàng hoe,\nTheo chân bà bước ra hè, xuống sân.\n\nĐòn tre cong xuống bao lần,\nNhư lưng bà cúi tảo tần sớm hôm.\nĐường làng lấp lánh cỏ thơm,\nGánh rau nặng những bữa cơm cháu ngồi.\n\nChợ tan bà lại về thôi,\nRổ không mà đựng khoảng trời trong veo.\nCháu ra đầu ngõ chạy theo,\nNíu bà, níu cả nắng reo trên đầu."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "3ffd2a4e-fb4c-5dae-a841-f72048d8e35a",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Bài thơ chủ yếu kể việc, tả cảnh hay bộc lộ tình cảm của cháu?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Níu bà, níu cả nắng reo trên đầu"
+      ],
+      "explanation": "Bài thơ có tả và kể, nhưng chủ yếu bộc lộ tình cảm của cháu dành cho bà."
+    },
+    {
+      "so": 2,
+      "id": "59c50cf2-32ba-5855-accf-30bc39543cf9",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Chỉ ra cách ngắt nhịp của dòng thơ “Sáng ra sương đọng bờ ao” và một cặp tiếng gieo vần với nhau trong hai dòng thơ đầu.",
+      "rubric": [
+        {
+          "y": "Nhịp 2/2/2",
+          "tu_khoa": [
+            "2/2/2",
+            "nhịp chẵn",
+            "nhịp hai"
+          ],
+          "goi_y": "Em đọc chậm dòng thơ: mỗi lần nghỉ là sau mấy tiếng?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tiếng “ao” vần với tiếng “vào”",
+          "tu_khoa": [
+            "ao - vào",
+            "ao và vào",
+            "ao với vào",
+            "vào - ao",
+            "ao vần với vào"
+          ],
+          "goi_y": "Trong thơ lục bát, tiếng cuối dòng sáu vần với tiếng thứ mấy của dòng tám?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Sáng ra sương đọng bờ ao",
+        "Bà đi cắt cải, hái vào rổ tre"
+      ],
+      "explanation": "Sáng ra / sương đọng / bờ ao. Tiếng thứ sáu của dòng sáu (ao) vần với tiếng thứ sáu của dòng tám (vào)."
+    },
+    {
+      "so": 3,
+      "id": "1a4f2083-6292-50d2-bf72-4984c7727f84",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm hai từ láy trong bài thơ.",
+      "rubric": [
+        {
+          "y": "Hai từ láy: rón rén, lấp lánh",
+          "tu_khoa": [
+            "rón rén",
+            "lấp lánh"
+          ],
+          "goi_y": "Em tìm những từ có hai tiếng lặp lại âm đầu, tả nắng và tả đường làng.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Nắng lên rón rén vàng hoe",
+        "Đường làng lấp lánh cỏ thơm"
+      ],
+      "explanation": "“Rón rén” gợi nắng lên nhẹ nhàng, “lấp lánh” gợi cỏ còn đọng sương."
+    },
+    {
+      "so": 4,
+      "id": "d3236d63-0386-5b16-a83e-df36775ca517",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định cụm danh từ trong dòng thơ “Rổ không mà đựng khoảng trời trong veo”.",
+      "rubric": [
+        {
+          "y": "Cụm danh từ “khoảng trời trong veo”",
+          "tu_khoa": [
+            "khoảng trời trong veo",
+            "khoảng trời"
+          ],
+          "goi_y": "Chiếc rổ “đựng” cái gì? Em lấy cả phần miêu tả đi kèm.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Rổ không mà đựng khoảng trời trong veo"
+      ],
+      "explanation": "Phần trung tâm là “khoảng trời”, phần phụ sau “trong veo” bổ sung đặc điểm."
+    },
+    {
+      "so": 5,
+      "id": "cd860b84-0059-5675-ae15-8bf782d851c8",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ trong hai dòng thơ: “Đòn tre cong xuống bao lần, / Như lưng bà cúi tảo tần sớm hôm.”",
+      "rubric": [
+        {
+          "y": "Chỉ ra phép so sánh: đòn tre cong được ví với lưng bà cúi",
+          "tu_khoa": [
+            "so sánh"
+          ],
+          "goi_y": "Từ “như” nối hai hình ảnh nào với nhau?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm nổi bật sự vất vả, nhẫn nại của bà",
+          "tu_khoa": [
+            "vất vả",
+            "nhọc nhằn",
+            "lam lũ",
+            "cực nhọc",
+            "khó nhọc",
+            "chịu khó"
+          ],
+          "goi_y": "Lưng cúi, đòn cong “bao lần” cho em thấy công việc của bà thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Bộc lộ tình cảm thương yêu, biết ơn của cháu",
+          "tu_khoa": [
+            "thương bà",
+            "yêu bà",
+            "biết ơn",
+            "yêu thương",
+            "kính yêu",
+            "xót xa"
+          ],
+          "goi_y": "Người nhìn thấy dáng lưng ấy là ai? Người ấy có tình cảm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Đòn tre cong xuống bao lần",
+        "Như lưng bà cúi tảo tần sớm hôm"
+      ],
+      "explanation": "So sánh vật với người làm hình dáng bà hiện lên cụ thể, vừa cho thấy nỗi vất vả vừa gửi gắm tình thương."
+    },
+    {
+      "so": 6,
+      "id": "68877c24-a59b-57ea-8e2d-40b24680f034",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Nêu nội dung chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Hình ảnh người bà chịu thương chịu khó với gánh rau nuôi cháu",
+          "tu_khoa": [
+            "vất vả",
+            "chịu khó",
+            "cần cù",
+            "đảm đang",
+            "lam lũ",
+            "tần tảo",
+            "chăm chỉ"
+          ],
+          "goi_y": "Qua việc hái rau, gánh rau ra chợ, em thấy bà là người thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tình yêu thương, gắn bó của cháu với bà",
+          "tu_khoa": [
+            "yêu thương",
+            "thương bà",
+            "yêu bà",
+            "biết ơn",
+            "kính yêu",
+            "tình bà cháu"
+          ],
+          "goi_y": "Cháu chạy ra đầu ngõ, “níu bà” cho thấy điều gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Như lưng bà cúi tảo tần sớm hôm",
+        "Níu bà, níu cả nắng reo trên đầu"
+      ],
+      "explanation": "Cần nêu cả hai: hình ảnh người bà và tình cảm của cháu."
+    },
+    {
+      "so": 7,
+      "id": "95ad5db4-3c08-5f41-abec-a187c23e6fd4",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn ngắn (khoảng 5–7 dòng) ghi lại cảm xúc của em về bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Nêu được cảm xúc của bản thân về bài thơ",
+          "tu_khoa": [
+            "xúc động",
+            "yêu thích",
+            "rất thích",
+            "ấm áp",
+            "thấm thía",
+            "bồi hồi",
+            "thương bà"
+          ],
+          "goi_y": "Đọc xong bài thơ, trong lòng em thấy thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Chỉ ra từ ngữ, hình ảnh gợi nên cảm xúc ấy",
+          "tu_khoa": [
+            "hình ảnh",
+            "câu thơ",
+            "dòng thơ",
+            "chi tiết",
+            "từ láy"
+          ],
+          "goi_y": "Chỗ nào trong bài làm em nhớ nhất? Vì sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ với người thân hoặc việc làm của mình",
+          "tu_khoa": [
+            "bà em",
+            "bà của em",
+            "bà ngoại",
+            "bà nội",
+            "em sẽ",
+            "giúp bà",
+            "ông bà"
+          ],
+          "goi_y": "Bài thơ khiến em nghĩ tới ai trong gia đình, muốn làm gì cho người ấy?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Đòn tre cong xuống bao lần"
+      ],
+      "explanation": "Đoạn văn cần có cảm xúc riêng, gắn với một hình ảnh cụ thể, không kể lại bài thơ."
+    }
+  ]
+}

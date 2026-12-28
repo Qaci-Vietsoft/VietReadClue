@@ -4,6 +4,7 @@ use anyhow::Context;
 use axum::http::{header, HeaderValue, Method};
 use readclue_server::attempt::AttemptKey;
 use readclue_server::auth::auth_from_env;
+use readclue_server::consent::{purge_expired, Consent};
 use readclue_server::{ai_grading_from_env, exam_bank_preview_from_env, gate, gateway_from_env, router, AppState, BudgetConfig};
 use sqlx::postgres::PgPoolOptions;
 use tower_http::cors::CorsLayer;
@@ -56,7 +57,15 @@ async fn main() -> anyhow::Result<()> {
     let version = gate::version_from_env();
     tracing::info!(%version, "phiên bản");
     let attempt_key = AttemptKey::from_env().context("đọc READCLUE_ATTEMPT_SECRET")?;
+    let consent = Consent::from_env(demo);
+    match (&consent.policy, consent.enforce) {
+        (_, false) => {}
+        (Some(p), _) => tracing::info!(version = %p.version, approved_on = %p.approved_on, "chính sách quyền riêng tư"),
+        (None, _) => tracing::warn!("chưa đặt READCLUE_POLICY_VERSION/READCLUE_POLICY_APPROVED_ON: bài làm trong lớp được chấm nhưng KHÔNG lưu"),
+    }
     let state = AppState::new(pool, gateway)
+        .with_consent(consent)
+        .with_pilot_key(std::env::var("READCLUE_PILOT_KEY").ok())
         .with_ai_grading(ai_grading)
         .with_budget(budget)
         .with_model_name(&model)
@@ -66,6 +75,19 @@ async fn main() -> anyhow::Result<()> {
         .with_proxy_secret(proxy_secret)
         .with_attempt_key(attempt_key)
         .with_exam_bank_preview(exam_bank_preview);
+    // Mỗi giờ xoá học sinh chờ xác nhận quá hạn.
+    let (pool, consent) = (state.pool.clone(), state.consent.clone());
+    tokio::spawn(async move {
+        let mut tick = tokio::time::interval(std::time::Duration::from_secs(3600));
+        loop {
+            tick.tick().await;
+            match purge_expired(&pool, &consent).await {
+                Ok(0) => {}
+                Ok(n) => tracing::info!(n, "đã xoá học sinh chờ xác nhận quá 7 ngày"),
+                Err(error) => tracing::warn!(%error, "xoá học sinh chờ quá hạn"),
+            }
+        }
+    });
     let mut app = router(state);
 
     if let Ok(dir) = std::env::var("READCLUE_WEB_DIR") {
@@ -77,8 +99,8 @@ async fn main() -> anyhow::Result<()> {
     // Chỉ cho phép trang web chạy bằng Vite ở máy cá nhân gọi chéo nguồn.
     let cors = CorsLayer::new()
         .allow_origin(HeaderValue::from_static("http://localhost:5173"))
-        .allow_methods([Method::GET, Method::POST, Method::PATCH, Method::DELETE])
-        .allow_headers([header::CONTENT_TYPE, header::AUTHORIZATION, "x-member-token".parse()?, "x-reviewer-key".parse()?]);
+        .allow_methods([Method::GET, Method::POST, Method::PUT, Method::PATCH, Method::DELETE])
+        .allow_headers([header::CONTENT_TYPE, header::AUTHORIZATION, "x-member-token".parse()?, "x-reviewer-key".parse()?, "x-pilot-key".parse()?]);
     app = app.layer(cors);
 
     let addr: SocketAddr = std::env::var("READCLUE_ADDR").unwrap_or_else(|_| "127.0.0.1:8090".into()).parse()?;

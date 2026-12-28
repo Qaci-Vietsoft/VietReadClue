@@ -34,7 +34,7 @@ async function open(url: string) {
   root = createRoot(host);
   await act(async () => {
     root.render(
-      <MemoryRouter initialEntries={[url]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <MemoryRouter initialEntries={[url]}>
         <ProgressProvider>
           <Where />
           <Routes>

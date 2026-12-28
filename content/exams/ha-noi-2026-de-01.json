@@ -1,0 +1,240 @@
+{
+  "slug": "ha-noi-2026-de-01",
+  "mau": "ha-noi-2026",
+  "ten": "Vào 10 theo mẫu Hà Nội · Đề luyện 1",
+  "ky_thi": "vao_10",
+  "ghi_chu": "Đề nháp: văn bản và câu hỏi do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-nhung-chiec-cau",
+        "title": "Những chiếc cầu",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue soạn cho đề luyện",
+        "license": "original",
+        "license_note": "Văn bản do nhóm soạn với trợ giúp của AI, không trích từ tác phẩm có sẵn.",
+        "genre": "tho",
+        "grade": 9,
+        "body": "Ngày con nhỏ, sông rộng như nỗi sợ\nCha bắc cầu bằng một thân cau\nCon bước trước, run run từng nhịp thở\nCha lội dưới dòng, tay đỡ phía sau.\n\nNăm tháng đi qua. Con sông hẹp lại\nCầu bê tông đã nối đôi bờ\nCon qua những cây cầu dài, xa ngái\nNhững ngã tư đèn sáng đến bơ vơ.\n\nĐêm thành phố, một mình con đứng lại\nGiữa bao người mà chẳng thấy ai quen\nBỗng nghe nước dưới chân mình vỗ mãi\nBàn tay nào còn ướt đỡ con lên.\n\nCha ơi, có cây cầu không ai thấy\nKhông trên bản đồ, chẳng đặt tên\nCon đi hết cuộc đời rộng ấy\nVẫn thân cau cha bắc, vững và bền."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "fadec2d0-8062-5f2b-aeab-c2fd6931b596",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Thể thơ tự do",
+          "tu_khoa": [
+            "tự do"
+          ],
+          "goi_y": "Số chữ ở các dòng thơ có bằng nhau không?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Cha bắc cầu bằng một thân cau"
+      ],
+      "explanation": "Các dòng dài ngắn khác nhau, không theo số chữ cố định."
+    },
+    {
+      "so": 2,
+      "id": "e1485914-b7ca-5ba0-a83f-3ba38977fa8f",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai hình ảnh thể hiện sự chở che của người cha trong khổ thơ đầu.",
+      "rubric": [
+        {
+          "y": "Hai trong các hình ảnh: cha bắc cầu bằng thân cau, cha lội dưới dòng, tay đỡ phía sau",
+          "tu_khoa": [
+            "thân cau",
+            "lội dưới dòng",
+            "tay đỡ"
+          ],
+          "goi_y": "Để con qua được sông, cha đã làm những việc gì?",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Cha bắc cầu bằng một thân cau",
+        "Cha lội dưới dòng, tay đỡ phía sau"
+      ],
+      "explanation": "Cha nhận phần nguy hiểm về mình để con được bước trên cầu."
+    },
+    {
+      "so": 3,
+      "id": "78dc0ffa-e84d-57a2-88ca-97aa7218d4a3",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Nêu tác dụng của biện pháp tu từ so sánh trong dòng thơ “Ngày con nhỏ, sông rộng như nỗi sợ”.",
+      "rubric": [
+        {
+          "y": "Làm câu thơ gợi hình, gợi cảm: cái rộng của sông được cảm nhận bằng tâm trạng",
+          "tu_khoa": [
+            "gợi hình",
+            "gợi cảm",
+            "cụ thể",
+            "sinh động",
+            "tâm trạng"
+          ],
+          "goi_y": "So một con sông với một cảm giác thì người đọc hình dung con sông thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Cho thấy sự bé nhỏ, non nớt của con trước thử thách",
+          "tu_khoa": [
+            "bé nhỏ",
+            "nhỏ bé",
+            "non nớt",
+            "yếu ớt",
+            "trẻ thơ",
+            "đứa trẻ",
+            "thử thách"
+          ],
+          "goi_y": "Ai đang nhìn con sông ấy? Vì sao người ấy thấy nó đáng ngại?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm nổi bật ý nghĩa sự nâng đỡ của cha",
+          "tu_khoa": [
+            "điểm tựa",
+            "chỗ dựa",
+            "che chở",
+            "chở che",
+            "nâng đỡ",
+            "tình cha"
+          ],
+          "goi_y": "Đọc tiếp ba dòng sau: ai giúp con vượt qua cảm giác ấy?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Ngày con nhỏ, sông rộng như nỗi sợ"
+      ],
+      "explanation": "So sánh cái cụ thể (sông) với cái trừu tượng (nỗi sợ) là điểm đặc sắc của dòng thơ."
+    },
+    {
+      "so": 4,
+      "id": "cce4ffee-03ca-504b-9ccb-01f777d6bb28",
+      "origin": "ai",
+      "dang": "nghia_tu_cau",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về hình ảnh “cây cầu không ai thấy” trong khổ thơ cuối?",
+      "rubric": [
+        {
+          "y": "Là tình yêu thương, sự nâng đỡ thầm lặng của cha",
+          "tu_khoa": [
+            "tình yêu thương",
+            "tình thương",
+            "tình cha",
+            "yêu thương",
+            "nâng đỡ",
+            "thầm lặng",
+            "hi sinh"
+          ],
+          "goi_y": "Cây cầu ấy không có trên bản đồ: vậy nó làm bằng gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Theo con suốt đời, giúp con vượt qua khó khăn",
+          "tu_khoa": [
+            "suốt đời",
+            "cả đời",
+            "vượt qua",
+            "vững bước",
+            "vững vàng",
+            "sức mạnh",
+            "trưởng thành"
+          ],
+          "goi_y": "Khi đứng một mình giữa thành phố, điều gì giúp con bước tiếp?",
+          "trong_so": 1
+        },
+        {
+          "y": "Thể hiện sự thấu hiểu, biết ơn của con",
+          "tu_khoa": [
+            "biết ơn",
+            "thấu hiểu",
+            "trân trọng",
+            "kính yêu",
+            "ghi nhớ"
+          ],
+          "goi_y": "Tiếng gọi “Cha ơi” cho thấy con đã nhận ra điều gì và có tình cảm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Cha ơi, có cây cầu không ai thấy",
+        "Vẫn thân cau cha bắc, vững và bền"
+      ],
+      "explanation": "Từ cây cầu thật ở khổ đầu, hình ảnh chuyển thành cây cầu tinh thần."
+    },
+    {
+      "so": 5,
+      "id": "25af826f-9663-55d2-904b-11947baf8d64",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ nội dung bài thơ, em hãy trình bày suy nghĩ về ý nghĩa của điểm tựa gia đình đối với mỗi người trên hành trình trưởng thành (viết khoảng 5–7 dòng).",
+      "rubric": [
+        {
+          "y": "Nêu được ý nghĩa của điểm tựa gia đình",
+          "tu_khoa": [
+            "sức mạnh",
+            "động lực",
+            "bình yên",
+            "niềm tin",
+            "nơi trở về",
+            "chốn về",
+            "tự tin"
+          ],
+          "goi_y": "Có gia đình phía sau, con người có thêm điều gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lí giải bằng lí lẽ hoặc dẫn chứng cụ thể",
+          "tu_khoa": [
+            "ví dụ",
+            "chẳng hạn",
+            "bởi vì",
+            "khi gặp khó khăn",
+            "vấp ngã",
+            "thất bại"
+          ],
+          "goi_y": "Lúc nào người ta cần gia đình nhất? Em nêu một tình huống.",
+          "trong_so": 1
+        },
+        {
+          "y": "Rút ra thái độ, việc làm của bản thân",
+          "tu_khoa": [
+            "em sẽ",
+            "trân trọng",
+            "quan tâm",
+            "chăm sóc",
+            "biết ơn",
+            "giữ gìn"
+          ],
+          "goi_y": "Hiểu điều đó, em cần cư xử với người thân ra sao?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Bàn tay nào còn ướt đỡ con lên"
+      ],
+      "explanation": "Đoạn văn cần có ý kiến, lí giải và liên hệ, không chỉ kể lại bài thơ."
+    }
+  ]
+}

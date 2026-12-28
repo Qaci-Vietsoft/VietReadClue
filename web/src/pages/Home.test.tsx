@@ -55,7 +55,7 @@ async function open(url = "/") {
   root = createRoot(host);
   await act(async () => {
     root.render(
-      <MemoryRouter initialEntries={[url]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <MemoryRouter initialEntries={[url]}>
         <ProgressProvider>
           <Where />
           <Routes>
@@ -178,7 +178,7 @@ describe("thẻ Nhiệm vụ hôm nay", () => {
     expect(cardText()).not.toMatch(/hạng|bạn khác|chia sẻ|chuỗi/i);
     for (const [url, init] of fetchMock.mock.calls as unknown as [string, RequestInit | undefined][]) {
       expect(init?.method ?? "GET").toBe("GET");
-      expect(url).toMatch(/^\/api\/passages(\/[^/?]+)?$/);
+      expect(url).toMatch(/^\/api\/(passages(\/[^/?]+)?|exams)$/);
     }
   });
 });

@@ -10,7 +10,10 @@ use std::time::Duration;
 use async_trait::async_trait;
 use llm_gateway::{DeterministicFakeProvider, Gateway, ModelProvider, ModelReply, ProviderError, SealedPrompt};
 use readclue_server::content::{check, SeedPassage};
-use readclue_server::drafting::{draft_file, input_limit, SLOTS};
+use readclue_server::drafting::{draft_exam_file, draft_file, input_limit, SLOTS};
+use readclue_server::exam::{ExamFile, ExamTemplate};
+use readclue_server::exam_bank::Taxonomy;
+use readclue_server::exam_style;
 use serde_json::{json, Value};
 
 fn fixture() -> PathBuf {
@@ -193,6 +196,84 @@ async fn van_ban_co_ho_ten_mo_hinh_chi_thay_cho_giu() {
     // Mô hình giả chép câu căn cứ (có chỗ giữ) vào phương án đúng; tệp nháp ghi lại họ tên gốc.
     let written = std::fs::read_to_string(path).unwrap();
     assert!(written.contains("Nguyễn Văn An") && !written.contains("TEN_"), "{written}");
+    std::fs::remove_dir_all(src).ok();
+    std::fs::remove_dir_all(out).ok();
+}
+
+// ---------- `draft-content --exam` (add-exam-style) ----------
+
+fn content_dir() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../content")
+}
+
+fn khung(code: &str) -> (ExamTemplate, Taxonomy) {
+    let raw = std::fs::read_to_string(content_dir().join(format!("exams/templates/{code}.json"))).unwrap();
+    (ExamTemplate::parse(&raw).unwrap(), Taxonomy::read(&content_dir().join("taxonomy/question-types.json")).unwrap())
+}
+
+/// Văn bản nguồn lấy từ chính đề nháp trong kho, để độ dài và thể loại đúng khung.
+fn poem_source(dir: &Path, exam: &str, extra: &str) -> PathBuf {
+    let file: Value = serde_json::from_str(&std::fs::read_to_string(content_dir().join(format!("exams/{exam}.json"))).unwrap()).unwrap();
+    let p = &file["van_ban"][0]["passage"];
+    let text = |k: &str| p[k].as_str().unwrap().to_string();
+    let path = dir.join("de-thu.txt");
+    std::fs::write(&path, format!(
+        "---\ntitle: {}\nauthor: Nhóm ReadClue\nsource: Nhóm tự viết\nlicense: original\nlicense_note: Nhóm tự viết.\ngenre: {}\ngrade: {}\n---\n{}{extra}\n",
+        text("title"), text("genre"), p["grade"], text("body"),
+    )).unwrap();
+    path
+}
+
+#[tokio::test]
+async fn soan_de_dung_so_cau_muc_diem_cua_khung_va_toan_tu_luan() {
+    for (code, exam, n) in [("ha-noi-2026", "ha-noi-2026-de-01", 5), ("cuoi-ki-1-lop-7-2026", "cuoi-ki-1-lop-7-de-01", 7)] {
+        let (src, out) = (temp_dir(), temp_dir());
+        let (t, tax) = khung(code);
+        let (path, attempts) = draft_exam_file(Some(&fake_gateway()), &t, &tax, &poem_source(&src, exam, ""), &out, false).await.unwrap();
+        assert_eq!(attempts, 1, "{code}");
+        let file: ExamFile = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+        file.check(&t).unwrap();
+        assert!(exam_style::problems(&t, &file).is_empty());
+        assert_eq!(file.cau.len(), n);
+        for (q, part) in file.cau.iter().zip(&t.cau) {
+            assert_eq!((q.so, q.question.kind.as_str(), q.question.skill.as_str()), (part.so, "short", part.muc.as_str()));
+            assert!(part.dang.contains(q.dang.as_ref().unwrap()));
+            assert!(q.review.is_none() && q.origin.as_deref() == Some("ai") && q.id.is_some(), "luôn là nháp chờ duyệt");
+        }
+        let again = draft_exam_file(Some(&fake_gateway()), &t, &tax, &poem_source(&src, exam, ""), &out, false).await.unwrap_err().to_string();
+        assert!(again.contains("--force"), "{again}");
+        std::fs::remove_dir_all(src).ok();
+        std::fs::remove_dir_all(out).ok();
+    }
+}
+
+#[tokio::test]
+async fn de_thieu_cau_thi_thu_lai_roi_bao_loi_va_khong_ghi_tep() {
+    let (src, out) = (temp_dir(), temp_dir());
+    let (t, tax) = khung("ha-noi-2026");
+    let input = poem_source(&src, "ha-noi-2026-de-01", "");
+    let (gateway, calls, seen) = scripted(vec![json!({ "cau": [] }).to_string()]);
+    let err = draft_exam_file(Some(&gateway), &t, &tax, &input, &out, false).await.unwrap_err().to_string();
+    assert!(err.contains("thiếu câu 5 (vận dụng)"), "{err}");
+    assert_eq!(calls.load(Ordering::SeqCst), 2, "thử lại đúng 1 lần");
+    let seen = seen.lock().unwrap();
+    assert!(seen[0].contains("KHUNG ĐỀ") && seen[0].contains("câu 1 | nhận biết |"), "{}", seen[0]);
+    assert!(seen[1].contains("LẦN TRƯỚC CÒN SAI"), "lần hai gửi kèm chỗ sai");
+    assert_eq!(std::fs::read_dir(&out).unwrap().count(), 0, "không ghi tệp");
+    std::fs::remove_dir_all(src).ok();
+    std::fs::remove_dir_all(out).ok();
+}
+
+#[tokio::test]
+async fn van_ban_qua_ngan_bi_chan_truoc_khi_goi_mo_hinh() {
+    let (src, out) = (temp_dir(), temp_dir());
+    let (t, tax) = khung("ha-noi-2026");
+    let path = src.join("ngan.txt");
+    std::fs::write(&path, "---\ntitle: Ngắn\nauthor: Nhóm ReadClue\nsource: Nhóm tự viết\nlicense: original\nlicense_note: Nhóm tự viết.\ngenre: tho\ngrade: 9\n---\nMột dòng thơ ngắn\nHai dòng thơ ngắn\n").unwrap();
+    let (gateway, calls, _) = scripted(vec!["{}".into()]);
+    let err = draft_exam_file(Some(&gateway), &t, &tax, &path, &out, false).await.unwrap_err().to_string();
+    assert!(err.contains("không hợp khung ha-noi-2026"), "{err}");
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
     std::fs::remove_dir_all(src).ok();
     std::fs::remove_dir_all(out).ok();
 }

@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import type { ChamY, GradedAnswer, Question } from "../api";
 import type { Span } from "../highlight";
-import { scoreTone } from "../labels";
-import { SkillChip } from "./common";
+import { scoreTone, skillName } from "../labels";
 import { choiceKeys, choiceTab } from "./keys";
 import { CircleCheck, CircleDashed, Highlighter, Icon } from "./icons";
 
@@ -45,12 +44,11 @@ export function QuestionCard({ index, question: q, draft, active, result, onActi
     >
       <div className="qhead">
         <strong>Câu {index + 1}</strong>
-        <SkillChip skill={q.skill} />
-        <span className="chip">{q.kind === "mcq" ? "Trắc nghiệm" : "Trả lời ngắn"}</span>
+        <span className="qmeta">{skillName[q.skill]}, {q.kind === "mcq" ? "trắc nghiệm" : "tự luận"}</span>
         {result && <ResultChip r={result} />}
-        {pending && <span className="chip">Được sửa 1 lần</span>}
-        {result?.trang_thai === "da_sua" && <span className="chip">Đã sửa</span>}
-        {result?.trang_thai === "bo_sua" && <span className="chip">Đã xem đáp án</span>}
+        {pending && <span className="qmeta">Được sửa 1 lần</span>}
+        {result?.trang_thai === "da_sua" && <span className="qmeta">Đã sửa</span>}
+        {result?.trang_thai === "bo_sua" && <span className="qmeta">Đã xem đáp án</span>}
         {result?.cham_y?.du_phong && <span className="chip warn">Chấm theo từ khoá</span>}
       </div>
       <div className="prompt">{q.prompt}</div>
@@ -153,7 +151,7 @@ function ResultChip({ r }: { r: GradedAnswer }) {
  * Kết quả câu trả lời ngắn theo từng ý (FR-015): ý "đã nêu" kèm cụm từ em viết, ý "còn thiếu"
  * chỉ có câu gợi ý. Không bao giờ hiện nội dung ý hay từ khoá (máy chủ cũng không gửi).
  */
-function ItemsResult({ cy, feedback }: { cy: ChamY; feedback: string[] }) {
+export function ItemsResult({ cy, feedback }: { cy: ChamY; feedback: string[] }) {
   const got = cy.y.filter((it) => it.dat);
   const missing = cy.y.filter((it) => !it.dat);
   const hints = new Set(cy.y.map((it) => it.goi_y));
@@ -166,7 +164,7 @@ function ItemsResult({ cy, feedback }: { cy: ChamY; feedback: string[] }) {
       {cy.nhan_xet && <p className="items-note">{cy.nhan_xet}</p>}
       {got.length > 0 && (
         <div>
-          <h4 className="items-head">Đã nêu · {got.length}/{cy.y.length} ý</h4>
+          <p className="items-head">Đã nêu · {got.length}/{cy.y.length} ý</p>
           <ul className="items">
             {got.map((it) => (
               <li key={it.i} className="item got">
@@ -182,7 +180,7 @@ function ItemsResult({ cy, feedback }: { cy: ChamY; feedback: string[] }) {
       )}
       {missing.length > 0 && (
         <div>
-          <h4 className="items-head">Còn thiếu · {missing.length} ý</h4>
+          <p className="items-head">Còn thiếu · {missing.length} ý</p>
           <ul className="items">
             {missing.map((it) => (
               <li key={it.i} className="item missing">

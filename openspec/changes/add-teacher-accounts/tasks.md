@@ -26,10 +26,10 @@
 
 ## 5. Giao diện web
 
-- [ ] 5.1 Chép `web/src/firebase.ts` từ VietNotion (nạp SDK động, `VITE_FIREBASE_*`), thêm đăng nhập phát triển khi thiếu cấu hình; lưu mã phiên trong `store.tsx` thay khoá giáo viên; kiểm: `npm test` và `npm run build` xanh, bản dựng không có Firebase thì không tải SDK
-- [ ] 5.2 Viết lại `web/src/pages/Teacher.tsx`: màn đăng nhập Google (nhận diện trình duyệt nhúng Zalo/Facebook và hướng dẫn mở bằng Chrome/Safari), danh sách lớp, tạo lớp, "Nhận lớp bằng khoá cũ", mở lớp; `api.ts` gửi `Authorization: Bearer`, 401 thì về màn đăng nhập; kiểm: thủ công ở 1280px và 390px, ảnh chụp trong PR
+- [x] 5.1 Chép `web/src/firebase.ts` từ VietNotion (nạp SDK động, `VITE_FIREBASE_*`), thêm đăng nhập phát triển khi thiếu cấu hình; lưu mã phiên trong `store.tsx` thay khoá giáo viên; kiểm: `npm test` và `npm run build` xanh, bản dựng không có Firebase thì không tải SDK
+- [x] 5.2 Viết lại `web/src/pages/Teacher.tsx`: màn đăng nhập Google (nhận diện trình duyệt nhúng Zalo/Facebook và hướng dẫn mở bằng Chrome/Safari), danh sách lớp, tạo lớp, "Nhận lớp bằng khoá cũ", mở lớp; `api.ts` gửi `Authorization: Bearer`, 401 thì về màn đăng nhập; kiểm: thủ công ở 1280px và 390px, ảnh chụp trong PR
 - [ ] 5.3 Thêm khối link + QR (gói npm `qrcode`, sinh tại chỗ) và nút "Đổi mã lớp" trong trang lớp; kiểm: quét QR bằng điện thoại mở đúng `/vao-lop/<MÃ>`, tab Mạng của trình duyệt không có yêu cầu nào tới dịch vụ QR ngoài
-- [ ] 5.4 Thêm route `/vao-lop/:code` (hiện tên lớp, mã điền sẵn, chỉ hỏi biệt danh + phụ huynh đồng ý) và xử lý 401 ở `ClassPage.tsx` (xoá thẻ lớp, báo "Em không còn trong lớp này", giữ tiến độ tự luyện); kiểm: test vitest cho xử lý 401 không đụng `progress.ts`, thủ công mở link cũ sau khi đổi mã thấy báo hết hiệu lực
+- [x] 5.4 Thêm route `/vao-lop/:code` (hiện tên lớp, mã điền sẵn, chỉ hỏi biệt danh + phụ huynh đồng ý) và xử lý 401 ở `ClassPage.tsx` (xoá thẻ lớp, báo "Em không còn trong lớp này", giữ tiến độ tự luyện); kiểm: test vitest cho xử lý 401 không đụng `progress.ts`, thủ công mở link cũ sau khi đổi mã thấy báo hết hiệu lực
 - [x] 5.5 Thêm nút xoá học sinh ở tab "Học sinh" với hộp xác nhận nêu biệt danh và số bài làm sẽ mất; kiểm: thủ công xoá một học sinh mẫu, bảng điểm cập nhật ngay
 
 ## 6. Kiểm tổng

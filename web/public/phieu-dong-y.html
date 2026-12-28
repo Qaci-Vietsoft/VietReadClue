@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Phiếu đồng ý của phụ huynh – ReadClue</title>
+<style>
+  @page { size: A4; margin: 18mm 20mm; }
+  body { font: 12.5pt/1.55 "Times New Roman", Times, serif; color: #111; background: #fff; max-width: 170mm; margin: 24px auto; padding: 0 16px; }
+  h1 { font-size: 17pt; text-align: center; margin: 0 0 4pt; }
+  h2 { font-size: 12.5pt; margin: 12pt 0 3pt; }
+  p, ul { margin: 0 0 6pt; } ul { padding-left: 18pt; } li { margin-bottom: 2pt; }
+  .sub { text-align: center; }
+  .line { display: flex; gap: 6pt; margin: 7pt 0; } .line::after { content: ""; flex: 1; border-bottom: 1px dotted #333; }
+  .opts { list-style: none; padding: 0; } .opts li::before { content: "☐ "; font-size: 14pt; }
+  .sign { display: flex; justify-content: flex-end; margin-top: 14pt; text-align: center; } .sign div { width: 70mm; min-height: 32mm; }
+  .draft { border: 1px solid #8a5a00; background: #fff6e0; padding: 8px 12px; font: 11pt/1.45 system-ui, sans-serif; }
+  .bar { text-align: right; margin-bottom: 12px; } button { font: 600 15px system-ui, sans-serif; min-height: 44px; padding: 0 18px; }
+  @media print { body { margin: 0; padding: 0; max-width: none; } .bar { display: none; } }
+</style>
+</head>
+<body>
+<!-- BẢN NHÁP. Bỏ khung cảnh báo dưới đây sau khi pháp chế duyệt và điền số phiên bản chính sách. -->
+<div class="bar"><button type="button" onclick="window.print()">In phiếu</button></div>
+<p class="draft"><b>Bản nháp, chờ duyệt.</b> Chưa dùng để thu chữ ký cho tới khi chính sách quyền riêng tư được duyệt.</p>
+<h1>Phiếu đồng ý của phụ huynh</h1>
+<p class="sub">Cho con dùng ReadClue trong lớp Ngữ văn</p>
+
+<p>ReadClue là trang luyện đọc hiểu. Khi con tham gia lớp do thầy cô tạo, bài làm của con được lưu trên máy chủ để thầy cô chấm và theo dõi. Việc này cần gia đình đồng ý trước.</p>
+
+<h2>Lưu những gì</h2>
+<ul>
+  <li>Biệt danh con tự đặt, câu trả lời, điểm, nhận xét và phần thầy cô sửa.</li>
+  <li>Không hỏi họ tên đầy đủ, ngày sinh, địa chỉ, số điện thoại hay email. Thầy cô giữ phiếu này, không tải lên ReadClue.</li>
+</ul>
+<h2>Dùng để làm gì, ai xem được</h2>
+<ul>
+  <li>Để chấm bài và soạn báo cáo tuần cho gia đình. Không quảng cáo, không bán dữ liệu.</li>
+  <li>Thầy cô phụ trách lớp xem được. Người quản trị ReadClue chỉ xem khi cần sửa lỗi.</li>
+  <li>Dữ liệu đặt trên máy chủ ở nước ngoài. Khi bật AI chấm bài, câu trả lời được gửi tới nhà cung cấp AI ở nước ngoài sau khi đã che số điện thoại, email và thông tin tương tự.</li>
+</ul>
+<h2>Quyền của gia đình</h2>
+<ul>
+  <li>Rút đồng ý hoặc yêu cầu xoá bất cứ lúc nào bằng cách nhắn thầy cô, hoặc gửi mẫu ở trang Chính sách quyền riêng tư của ReadClue.</li>
+  <li>Không đồng ý thì con vẫn tự luyện được và không ảnh hưởng điểm ở trường.</li>
+</ul>
+
+<h2>Phần gia đình điền</h2>
+<div class="line">Lớp:</div>
+<div class="line">Biệt danh của con trên ReadClue:</div>
+<p>Tôi đã đọc nội dung trên và (đánh dấu một ô):</p>
+<ul class="opts"><li>Đồng ý cho con dùng ReadClue trong lớp này.</li><li>Không đồng ý.</li></ul>
+<p>Nhận báo cáo tuần của con qua (đánh dấu một ô):</p>
+<ul class="opts"><li>Zalo</li><li>Email</li><li>Bản giấy</li><li>Không nhận báo cáo</li></ul>
+<div class="sign"><div>Ngày ...... tháng ...... năm ..........<br><b>Cha, mẹ hoặc người giám hộ</b><br>(ký, ghi rõ họ tên)</div></div>
+</body>
+</html>

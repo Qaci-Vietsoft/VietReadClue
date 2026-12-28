@@ -4,13 +4,14 @@
 
 use super::*;
 
-/// Nguồn điểm từng câu cho bảng điểm và thẻ: mỗi dòng một (bài nộp, câu) với kỹ năng và điểm 0–1.
-/// Hiện là điểm AI chấm. Khi T33-1 thêm view `effective_answer_scores` (điểm lần đầu, đã thay bằng
-/// điểm giáo viên sửa) thì chỉ đổi hằng này, giữ nguyên tên cột.
-pub(super) const ANSWER_SCORES: &str = "SELECT submission_id, question_id, skill, score FROM submission_answers";
+/// Nguồn điểm từng câu cho bảng điểm và thẻ: điểm lần đầu (0–1), đã thay bằng điểm giáo viên sửa.
+pub(super) const ANSWER_SCORES: &str = "SELECT submission_id, question_id, skill, score FROM effective_answer_scores WHERE attempt = 1";
 
-/// Nguồn điểm cả bài nộp (0–1). Khi có view `effective_submission_scores` của T33-1 thì đổi ở đây.
-pub(super) const SUBMISSION_SCORES: &str = "SELECT id AS submission_id, score FROM submissions";
+/// Nguồn điểm cả bài nộp lần đầu (0–1), đã tính phần giáo viên sửa.
+pub(super) const SUBMISSION_SCORES: &str = "SELECT submission_id, score FROM effective_submission_scores";
+
+/// Bài giao `a` không phải đề trước/sau của lớp đang thử nghiệm (mỗi em làm đề đó vào ngày khác nhau).
+const NOT_PILOT_EXAM: &str = "NOT EXISTS (SELECT 1 FROM pilot_classes pc WHERE pc.class_id = a.class_id AND pc.ended_at IS NULL AND a.exam_id IN (pc.exam_a, pc.exam_b))";
 
 /// Ô yếu nhất chỉ xét ô có ít nhất chừng này câu…
 pub(super) const MIN_CELL_QUESTIONS: i64 = 5;
@@ -49,7 +50,8 @@ async fn weakest(state: &AppState, class_id: Uuid, assignment: Option<Uuid>) -> 
          FROM submissions s
          JOIN class_members m ON m.id = s.member_id
          JOIN answer_scores sa ON sa.submission_id = s.id
-         JOIN passages p ON p.id = s.passage_id
+         JOIN questions q ON q.id = sa.question_id
+         JOIN passages p ON p.id = q.passage_id
          WHERE m.class_id = $1 AND ($2::uuid IS NULL OR s.assignment_id = $2)
          GROUP BY sa.skill, p.genre
          HAVING count(*) >= $3 AND count(DISTINCT s.member_id) >= $4
@@ -68,12 +70,12 @@ async fn weakest(state: &AppState, class_id: Uuid, assignment: Option<Uuid>) -> 
 
 async fn unsubmitted(state: &AppState, class_id: Uuid, assignment: Option<Uuid>) -> Result<Value, ApiError> {
     // Bài giao đang lọc, hoặc bài giao mới nhất của lớp.
-    let target: Option<(Uuid, String, Option<DateTime<Utc>>, bool)> = sqlx::query_as(
-        "SELECT a.id, p.title, a.due_at, coalesce(a.due_at < now(), false)
-         FROM assignments a JOIN passages p ON p.id = a.passage_id
-         WHERE a.class_id = $1 AND ($2::uuid IS NULL OR a.id = $2)
-         ORDER BY a.created_at DESC LIMIT 1",
-    )
+    let target: Option<(Uuid, String, Option<DateTime<Utc>>, bool)> = sqlx::query_as(&format!(
+        "SELECT a.id, coalesce(e.title, p.title), a.due_at, coalesce(a.due_at < now(), false)
+         FROM assignments a JOIN passages p ON p.id = a.passage_id LEFT JOIN exams e ON e.id = a.exam_id
+         WHERE a.class_id = $1 AND (a.id = $2 OR ($2::uuid IS NULL AND {NOT_PILOT_EXAM}))
+         ORDER BY a.created_at DESC LIMIT 1"
+    ))
     .bind(class_id)
     .bind(assignment)
     .fetch_optional(&state.pool)
@@ -81,15 +83,17 @@ async fn unsubmitted(state: &AppState, class_id: Uuid, assignment: Option<Uuid>)
     let Some((target_id, title, due_at, overdue)) = target else { return Ok(Value::Null) };
 
     // Mọi cặp (học sinh, bài giao chưa nộp) của lớp, để mỗi tên mở được danh sách bài em còn nợ.
-    let missing: Vec<(Uuid, String, Uuid, String, Option<DateTime<Utc>>, bool)> = sqlx::query_as(
-        "SELECT m.id, m.nickname, a.id, p.title, a.due_at, coalesce(a.due_at < now(), false)
+    let missing: Vec<(Uuid, String, Uuid, String, Option<DateTime<Utc>>, bool)> = sqlx::query_as(&format!(
+        "SELECT m.id, m.nickname, a.id, coalesce(e.title, p.title), a.due_at, coalesce(a.due_at < now(), false)
          FROM class_members m
          JOIN assignments a ON a.class_id = m.class_id
          JOIN passages p ON p.id = a.passage_id
-         WHERE m.class_id = $1
+         LEFT JOIN exams e ON e.id = a.exam_id
+         WHERE m.class_id = $1 AND {NOT_PILOT_EXAM}
+           AND NOT EXISTS (SELECT 1 FROM pilot_members pm WHERE pm.member_id = m.id AND pm.nhom = 'tu_chon')
            AND NOT EXISTS (SELECT 1 FROM submissions s WHERE s.member_id = m.id AND s.assignment_id = a.id)
-         ORDER BY m.nickname, m.id, a.created_at DESC",
-    )
+         ORDER BY m.nickname, m.id, a.created_at DESC"
+    ))
     .bind(class_id)
     .fetch_all(&state.pool)
     .await?;

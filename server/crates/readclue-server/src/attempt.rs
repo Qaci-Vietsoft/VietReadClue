@@ -126,6 +126,14 @@ impl AttemptKey {
         Self::new(secret.as_bytes()).map_err(|e| anyhow::anyhow!(e))
     }
 
+    /// Chuỗi 128 bit suy từ khoá và `label`: đoán không được nếu không có khoá, và dựng lại được mà
+    /// không phải lưu.
+    pub fn derive(&self, label: &str) -> String {
+        let mut mac = self.mac();
+        mac.update(label.as_bytes());
+        hex::encode(&mac.finalize().into_bytes()[..16])
+    }
+
     fn mac(&self) -> HmacSha256 {
         HmacSha256::new_from_slice(&self.0).expect("HMAC nhận khoá mọi độ dài")
     }

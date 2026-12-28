@@ -21,8 +21,8 @@ Chỉ sửa web; lệnh chạy trong `web/`. Không cần change nào khác merg
 
 ## 4. Mục tiêu và tổng kết tuần
 
-- [ ] 4.1 `weekKey`, `weeklyProgress` (ngày đạt = ngày xong bài mới của nhiệm vụ, thứ Hai → Chủ nhật), `weeklySummary` (ngày đạt/mục tiêu, số bài, số câu, ô tiến bộ nhất và cần luyện nhất theo `score` với ngưỡng 3 câu, câu sửa được, câu ôn đã thuộc, câu nhận xét từ mẫu). Kiểm: `npm test mission` có ca thứ Năm 2/5, ca tuần mới về 0/5 không có chuỗi chê, ca ô vận dụng × nghị luận 40% → 65% là tiến bộ nhất, ca 2 câu ghi "chưa đủ bài để nhận xét".
-- [ ] 4.2 Dải mục tiêu tuần và thẻ tổng kết (đóng được, ghi `summarySeen`) ở `Home.tsx`; mục "Tuần trước" ở `ProgressPage.tsx`; rà các chuỗi trong `mission.ts` không có lời chê, thứ hạng hay so sánh. Kiểm: test vitest thẻ tổng kết hiện từ thứ Hai và mất sau khi đóng; `grep -i "xếp hạng\|hạng\|bạn khác" web/src` không có chuỗi giao diện nào như vậy.
+- [x] 4.1 `weekKey`, `weeklyProgress` (ngày đạt = ngày xong bài mới của nhiệm vụ, thứ Hai → Chủ nhật), `weeklySummary` (ngày đạt/mục tiêu, số bài, số câu, ô tiến bộ nhất và cần luyện nhất theo `score` với ngưỡng 3 câu, câu sửa được, câu ôn đã thuộc, câu nhận xét từ mẫu). Kiểm: `npm test mission` có ca thứ Năm 2/5, ca tuần mới về 0/5 không có chuỗi chê, ca ô vận dụng × nghị luận 40% → 65% là tiến bộ nhất, ca 2 câu ghi "chưa đủ bài để nhận xét".
+- [x] 4.2 Dải mục tiêu tuần và thẻ tổng kết (đóng được, ghi `summarySeen`) ở `Home.tsx`; mục "Tuần trước" ở `ProgressPage.tsx`; rà các chuỗi trong `mission.ts` không có lời chê, thứ hạng hay so sánh. Kiểm: test vitest thẻ tổng kết hiện từ thứ Hai và mất sau khi đóng; `grep -i "xếp hạng\|hạng\|bạn khác" web/src` không có chuỗi giao diện nào như vậy.
 
 ## 5. Kiểm tích hợp
 

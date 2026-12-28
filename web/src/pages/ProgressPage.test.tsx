@@ -23,7 +23,7 @@ async function open() {
   await act(async () => {
     root.render(
       <ProgressProvider>
-        <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter>
           <ProgressPage />
         </MemoryRouter>
       </ProgressProvider>,

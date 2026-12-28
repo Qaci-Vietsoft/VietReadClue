@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { BankGradeResult, BankQuestion, Genre, GradedAnswer, Question } from "../api";
 import { BottomSheet, NARROW_QUERY, useMediaQuery } from "../components/BottomSheet";
+import { BackLink } from "../components/forms";
 import { ErrorBox, GenreChip, useAsync } from "../components/common";
 import { GuideItems, GuideLabel, OriginalLink } from "../components/ExamSource";
 import { ArrowLeft, Highlighter, Icon, Layers } from "../components/icons";
@@ -113,7 +114,7 @@ export function TypePractice() {
   const doneOfType = dang ? doneQuestionIds(progress, dang).length : 0;
   return (
     <div className="stack type-setup">
-      <p className="small" style={{ margin: 0 }}><Link to="/de-thi">← Kho đề</Link></p>
+      <BackLink to="/de-thi">Kho đề</BackLink>
       <div>
         <h1 className="title-icon" style={{ margin: 0 }}><Icon as={Layers} size={22} /> Luyện theo dạng</h1>
         <p className="muted" style={{ margin: 0 }}>
@@ -371,7 +372,7 @@ function SessionEnd({
   const empty = s.cau.length === 0;
   return (
     <div className="stack type-setup">
-      <p className="small" style={{ margin: 0 }}><Link to="/de-thi">← Kho đề</Link></p>
+      <BackLink to="/de-thi">Kho đề</BackLink>
       <div className="card stack" aria-live="polite">
         <h1 style={{ margin: 0 }}>{empty ? name : "Xong lượt luyện"}</h1>
         {!empty && (

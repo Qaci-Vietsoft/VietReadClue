@@ -1,0 +1,167 @@
+{
+  "slug": "tu-sach-cuoi-hanh-lang",
+  "title": "Tủ sách cuối hành lang",
+  "author": "Nhóm ReadClue",
+  "source": "Truyện ngắn viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 28/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 7,
+  "body": "Cuối hành lang tầng hai có một tủ sách không khoá. Trên cánh tủ dán tờ giấy: “Lấy một cuốn, trả một cuốn.” Không ai biết tủ có từ bao giờ.\nVy hay ghé vào giờ ra chơi. Em để ý trong mỗi cuốn đều kẹp một mẩu giấy nhỏ, chữ nghiêng nghiêng, ghi vài dòng về cuốn sách. Có mẩu viết: “Đọc chậm trang 40 nhé.” Có mẩu chỉ hỏi: “Nếu là em, em có tha thứ không?” Vy bắt đầu viết câu trả lời ở mặt sau rồi kẹp lại. Tuần sau, dưới dòng chữ của em có thêm một câu hỏi khác.\nVy đoán người viết là cô thư viện, nhưng cô lắc đầu. Em đoán là một anh chị lớp trên. Cả lớp chia nhau rình suốt một tuần mà chẳng thấy ai.\nHôm tổng vệ sinh cuối năm, Vy ở lại muộn. Bác Lâm bảo vệ đi khoá cửa từng phòng. Đến tủ sách, bác dừng lại, đeo kính, rút trong túi áo ra một mẩu giấy. Bác viết chậm lắm, vừa viết vừa mấp máy môi.\nVy nép sau cột, không lên tiếng. Bác đi rồi, em mới mở cuốn sách ra. Mẩu giấy ghi: “Hồi nhỏ bác phải nghỉ học sớm. Nhờ các cháu trả lời mà bác đọc được nhiều hơn.”\nTối đó Vy chọn mãi trên giá sách nhà mình. Sáng hôm sau, trong tủ có thêm một cuốn mới, kẹp mẩu giấy nắn nót: “Bác đọc chậm trang 12 nhé.”",
+  "questions": [
+    {
+      "id": "499aac69-cfe6-5847-a183-93b237d914a9",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Trên cánh tủ sách dán dòng chữ nào?",
+      "choices": [
+        "Đọc chậm trang 40 nhé",
+        "Nếu là em, em có tha thứ không?",
+        "Bác đọc chậm trang 12 nhé",
+        "Lấy một cuốn, trả một cuốn"
+      ],
+      "answer_index": 3,
+      "evidence": [
+        "Trên cánh tủ dán tờ giấy: “Lấy một cuốn, trả một cuốn.”"
+      ],
+      "explanation": "Câu thứ hai của truyện ghi rõ tờ giấy dán trên cánh tủ.",
+      "choice_explanations": [
+        "Dòng này nằm trong một mẩu giấy kẹp trong sách.",
+        "Đây là câu hỏi viết trong một mẩu giấy khác.",
+        "Dòng này do Vy viết ở cuối truyện.",
+        null
+      ]
+    },
+    {
+      "id": "d92d4d27-e1b7-58b1-9ed7-dba546934f0e",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "nhan_biet",
+      "prompt": "Ai là người viết những mẩu giấy kẹp trong sách?",
+      "choices": [
+        "Bác Lâm bảo vệ",
+        "Cô thư viện",
+        "Một anh chị lớp trên",
+        "Bạn cùng lớp của Vy"
+      ],
+      "answer_index": 0,
+      "evidence": [
+        "Bác Lâm bảo vệ đi khoá cửa từng phòng",
+        "rút trong túi áo ra một mẩu giấy"
+      ],
+      "explanation": "Hôm ở lại muộn, Vy thấy bác Lâm viết và kẹp mẩu giấy vào sách.",
+      "choice_explanations": [
+        null,
+        "Vy từng đoán như vậy, nhưng cô lắc đầu.",
+        "Đó chỉ là lời đoán của Vy.",
+        "Cả lớp còn chia nhau rình để tìm người viết."
+      ]
+    },
+    {
+      "id": "553f8101-872c-589f-a638-acd941dca3e3",
+      "origin": "ai",
+      "kind": "mcq",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao Vy nép sau cột mà không lên tiếng?",
+      "choices": [
+        "Vì Vy sợ bị phạt do ở lại muộn",
+        "Vì Vy muốn giữ riêng điều bí mật và tôn trọng bác",
+        "Vì Vy không nhận ra bác",
+        "Vì Vy đang chơi trốn tìm"
+      ],
+      "answer_index": 1,
+      "evidence": [
+        "Vy nép sau cột, không lên tiếng",
+        "Bác đi rồi, em mới mở cuốn sách ra"
+      ],
+      "explanation": "Vy đợi bác đi rồi mới đọc và trả lời bằng một mẩu giấy khác: em giữ gìn niềm vui thầm lặng của bác.",
+      "choice_explanations": [
+        "Truyện không nói tới việc phạt; hôm ấy là ngày tổng vệ sinh.",
+        null,
+        "Truyện gọi rõ tên bác Lâm.",
+        "Không có trò chơi nào trong đoạn này."
+      ]
+    },
+    {
+      "id": "5a0414e9-ff6d-5808-aaef-0ebc568c82c0",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Mẩu giấy “Bác đọc chậm trang 12 nhé” của Vy ở cuối truyện có ý nghĩa gì?",
+      "rubric": [
+        {
+          "y": "Vy đáp lại, đổi vai: giờ em là người giới thiệu sách cho bác",
+          "tu_khoa": [
+            "đáp lại",
+            "trả lời",
+            "giới thiệu",
+            "chia sẻ",
+            "tặng",
+            "đổi vai",
+            "gửi lại"
+          ],
+          "goi_y": "So với các mẩu giấy trước, lần này ai viết và ai sẽ đọc?"
+        },
+        {
+          "y": "Thể hiện sự trân trọng, đồng cảm với bác Lâm",
+          "tu_khoa": [
+            "trân trọng",
+            "kính trọng",
+            "tôn trọng",
+            "đồng cảm",
+            "quan tâm",
+            "biết ơn",
+            "yêu quý",
+            "động viên"
+          ],
+          "goi_y": "Sau khi biết chuyện hồi nhỏ của bác, Vy có tình cảm gì?"
+        }
+      ],
+      "evidence": [
+        "kẹp mẩu giấy nắn nót: “Bác đọc chậm trang 12 nhé.”"
+      ],
+      "explanation": "Vy trở thành người trò chuyện qua sách với bác, bằng chính cách bác đã làm."
+    },
+    {
+      "id": "5061c19e-52be-5e55-9d5a-ec944aa71755",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ truyện, em nghĩ gì về việc học của những người đã lớn tuổi? (Viết 5–7 dòng.)",
+      "rubric": [
+        {
+          "y": "Nêu suy nghĩ: học không giới hạn tuổi, đáng khâm phục",
+          "tu_khoa": [
+            "suốt đời",
+            "không bao giờ muộn",
+            "mọi lứa tuổi",
+            "khâm phục",
+            "đáng quý",
+            "ngưỡng mộ",
+            "ham học"
+          ],
+          "goi_y": "Bác Lâm lớn tuổi rồi mà vẫn làm gì? Em thấy điều đó thế nào?"
+        },
+        {
+          "y": "Có lí do hoặc ví dụ từ truyện hay đời sống",
+          "tu_khoa": [
+            "bác lâm",
+            "ví dụ",
+            "chẳng hạn",
+            "ông em",
+            "bà em",
+            "bởi vì",
+            "nhờ"
+          ],
+          "goi_y": "Em dựa vào chi tiết nào, hoặc người nào em biết, để nghĩ như vậy?"
+        }
+      ],
+      "evidence": [
+        "Nhờ các cháu trả lời mà bác đọc được nhiều hơn"
+      ],
+      "explanation": "Bài làm cần nêu suy nghĩ rõ ràng và có lí do."
+    }
+  ]
+}

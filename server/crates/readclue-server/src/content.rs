@@ -36,6 +36,9 @@ pub struct SeedPassage {
     pub source: Option<String>,
     pub license: String,
     pub license_note: Option<String>,
+    /// Người hoặc nhóm chịu trách nhiệm biên tập, bắt buộc với văn bản `original` trong kho.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub editor: Option<String>,
     pub genre: String,
     pub grade: i16,
     /// Văn bản có trong SGK: vẫn nạp được nhưng không tính vào mục tiêu kho (báo cáo độ phủ).
@@ -189,6 +192,43 @@ pub fn check(p: &SeedPassage) -> Result<Vec<Vec<Anchor>>> {
         .collect()
 }
 
+/// Danh sách nguồn hợp lệ (`content/sources.json`) do người phụ trách nội dung xác nhận.
+#[derive(Debug, Deserialize)]
+pub struct Sources {
+    pub tac_gia: Vec<SourceAuthor>,
+    /// Nhãn tác giả của văn học dân gian.
+    #[serde(default)]
+    pub dan_gian: Vec<String>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct SourceAuthor {
+    pub ten: String,
+    pub nam_mat: i32,
+}
+
+impl Sources {
+    /// Kiểm nguồn của một văn bản trong kho: tác giả hết bảo hộ phải có trong danh sách và đã mất hơn
+    /// 50 năm; văn bản tự viết phải có người biên tập; mọi văn bản ghi nguồn hoặc ghi chú giấy phép.
+    pub fn check(&self, p: &SeedPassage, year: i32) -> Result<()> {
+        let blank = |s: &Option<String>| s.as_deref().is_none_or(|v| v.trim().is_empty());
+        if blank(&p.source) && blank(&p.license_note) {
+            bail!("{}: thiếu nguồn hoặc ghi chú giấy phép", p.slug);
+        }
+        match (p.license.as_str(), p.author.as_deref().map(str::trim)) {
+            ("original", _) if blank(&p.editor) => bail!("{}: văn bản tự viết cần ghi người biên tập (editor)", p.slug),
+            ("public-domain", Some(author)) if !self.dan_gian.iter().any(|d| author.starts_with(d.as_str())) => {
+                let a = self.tac_gia.iter().find(|a| a.ten == author).ok_or_else(|| anyhow!("{}: tác giả '{author}' chưa có trong content/sources.json", p.slug))?;
+                if a.nam_mat + 50 >= year {
+                    bail!("{}: tác giả '{author}' mất năm {}, chưa hết thời hạn bảo hộ", p.slug, a.nam_mat);
+                }
+                Ok(())
+            }
+            _ => Ok(()),
+        }
+    }
+}
+
 /// Ghi một văn bản (theo `slug`) và câu hỏi của nó.
 ///
 /// - Câu có `id`: thêm nếu chưa có; đã có thì chỉ cập nhật khi bản trong kho chưa có người duyệt
@@ -308,6 +348,7 @@ mod tests {
             source: None,
             license: license.into(),
             license_note: None,
+            editor: None,
             genre: "truyen".into(),
             grade: 7,
             in_textbook: false,
@@ -393,7 +434,17 @@ mod tests {
         for entry in std::fs::read_dir(dir).unwrap().flatten() {
             let p: SeedPassage = serde_json::from_str(&std::fs::read_to_string(entry.path()).unwrap()).unwrap();
             check(&p).unwrap();
-            assert!(p.questions.iter().all(|q| q.id.is_none() && q.origin() == "seed" && q.review.is_none()));
+            // Câu cũ nguồn `seed` không có mã. Câu tự luận thay trắc nghiệm (add-exam-style) là câu
+            // `ai` có mã cố định: chỉ mở khi giáo viên duyệt, và phải qua bộ kiểm quá dễ.
+            let (cu, moi): (Vec<_>, Vec<_>) = p.questions.iter().partition(|q| q.origin() == "seed");
+            assert!(cu.iter().all(|q| q.id.is_none() && q.review.is_none()), "{}", p.slug);
+            let muc: Vec<&str> = moi.iter().map(|q| q.skill.as_str()).collect();
+            assert_eq!(muc, ["nhan_biet", "nhan_biet", "thong_hieu"], "{}: đủ câu tự luận thay ba câu trắc nghiệm", p.slug);
+            for q in moi {
+                assert!(q.kind == "short" && q.id.is_some(), "{}", p.slug);
+                let loi = crate::exam_style::rubric_problems(&q.skill, &q.prompt, q.rubric.as_deref().unwrap(), &p.body);
+                assert!(loi.is_empty(), "{} · {}: {}", p.slug, q.prompt, loi.join("; "));
+            }
         }
         let p: SeedPassage = serde_json::from_value(json!({
             "slug": "x", "title": "X", "author": null, "source": "S", "license": "original", "license_note": "n",
@@ -486,5 +537,20 @@ mod tests {
         check_choice_explanations(&choices, 0, &ex).unwrap();
         assert_eq!(stored_choice_explanations(0, &ex), vec![None, Some("Bài không nói tới nắng.".into())]);
         assert!(check_choice_explanations(&choices, 0, &ex[..1]).unwrap_err().contains("1 phần tử"));
+    }
+
+    #[test]
+    fn nguon_hop_le() {
+        let src: Sources = serde_json::from_value(json!({ "tac_gia": [{ "ten": "Tản Đà", "nam_mat": 1939 }, { "ten": "Nhà thơ X", "nam_mat": 1980 }], "dan_gian": ["Ca dao"] })).unwrap();
+        let p = |license: &str, author: Option<&str>, editor: Option<&str>| -> SeedPassage {
+            serde_json::from_value(json!({ "slug": "a", "title": "A", "author": author, "source": "sách", "license": license, "license_note": null, "editor": editor, "genre": "tho", "grade": 8, "body": "a" })).unwrap()
+        };
+        let ok = |p: SeedPassage| src.check(&p, 2027).map_err(|e| e.to_string());
+        assert!(ok(p("public-domain", Some("Tản Đà"), None)).is_ok());
+        assert!(ok(p("public-domain", Some("Ca dao"), None)).is_ok());
+        assert!(ok(p("public-domain", Some("Nhà thơ X"), None)).unwrap_err().contains("chưa hết thời hạn"));
+        assert!(ok(p("public-domain", Some("Ai đó"), None)).unwrap_err().contains("chưa có trong"));
+        assert!(ok(p("original", Some("Nhóm"), None)).unwrap_err().contains("người biên tập"));
+        assert!(ok(p("original", Some("Nhóm"), Some("Nhóm ReadClue"))).is_ok());
     }
 }

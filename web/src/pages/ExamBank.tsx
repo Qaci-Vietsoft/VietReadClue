@@ -1,10 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import type { BankExam, ExamBankFilters, ExamBankQuery, Genre } from "../api";
+import type { BankExam, ExamBankFilters, ExamBankQuery, ExamSummary, Genre } from "../api";
 import { ErrorBox, Loading, useAsync } from "../components/common";
 import { OriginalLink } from "../components/ExamSource";
 import { Icon, Layers, Search, SlidersHorizontal } from "../components/icons";
-import { examSource, firstResult, formatClock, formatPoints, loadStore, remainingSeconds } from "../exam";
+import { AI_EXAM_NOTE, examFits, examSource, firstResult, formatClock, formatPoints, loadStore, remainingSeconds } from "../exam";
 import { answerLabel, bankSource, examKindName, FILTER_KEYS, kyThiName, lastBankExam, queryFromSearch, sourceLine } from "../examBank";
 import { genreName } from "../labels";
 import { lowKeyExams } from "../progress";
@@ -15,13 +15,15 @@ const SEARCH_DELAY = 300;
 /**
  * Kho đề (`/de-thi`): đề thật đã công bố có nguồn, lọc theo năm, địa phương, kỳ thi, loại, thể loại,
  * dạng câu hỏi và tìm theo tác phẩm, tác giả. Bộ lọc nằm trên URL nên gửi link là thấy đúng kết quả.
- * Đề chưa làm được (chưa xác nhận quyền sử dụng văn bản) chỉ có thẻ thông tin. Đề thi thử ReadClue
- * (T31) vẫn ở cuối trang khi không lọc.
+ * Đề chưa làm được (chưa xác nhận quyền sử dụng văn bản) chỉ có thẻ thông tin. Đề ReadClue tự soạn
+ * (T31, add-exam-style) làm được ngay nên đứng đầu trang khi không lọc, đề đúng lớp của em lên trước.
  */
 export function ExamBank() {
   const [search, setSearch] = useSearchParams();
   const query = queryFromSearch(search);
-  const young = lowKeyExams(useProgress().progress);
+  const { progress } = useProgress();
+  const young = lowKeyExams(progress);
+  const own = useAsync(() => examSource.list(), []);
   const key = FILTER_KEYS.map((k) => query[k] ?? "").join("|");
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const bank = useAsync(() => bankSource.list(query), [key]);
@@ -56,7 +58,12 @@ export function ExamBank() {
     setSearch(new URLSearchParams(), { replace: true });
   };
 
-  const de = bank.data?.de ?? [];
+  // Đề tự soạn có mục riêng ở đầu trang, đề của lớp khác gập lại.
+  // Kho cũng trả các đề này: không lọc thì bỏ khỏi kho cho khỏi lặp, đang lọc thì chúng là thẻ trong kho.
+  const fits = (e: ExamSummary) => examFits(e, progress.profile);
+  const mocks = (own.data ?? []).filter((e) => !e.nguon);
+  const ownIds = new Set(filtering ? [] : mocks.map((e) => e.id));
+  const de = (bank.data?.de ?? []).filter((e) => !e.exam_id || !ownIds.has(e.exam_id));
   // Đề làm được lên trên, đề chỉ có thẻ thông tin xuống dưới; trong mỗi nhóm giữ thứ tự máy chủ trả.
   const ready = de.filter(isDoable);
   const waiting = de.filter((e) => !isDoable(e));
@@ -70,20 +77,23 @@ export function ExamBank() {
         <div className="bank-title">
           <h1 style={{ margin: 0 }}>Kho đề</h1>
           <p className="muted" style={{ margin: 0 }}>
-            Đề Ngữ văn vào 10 đã công bố, có ghi nguồn. Em làm cả đề hoặc luyện riêng từng dạng câu hỏi.
+            Em làm cả đề hoặc luyện riêng từng dạng câu hỏi. Đề thi đã công bố đều có ghi nguồn.
           </p>
         </div>
         <span className="spacer" />
         <Link className="btn" to="/luyen-dang"><Icon as={Layers} /> Luyện theo dạng</Link>
       </div>
 
-      {young && (
+      {young && own.data && !mocks.some(fits) && (
         <div className="notice row">
           <span>Đây là đề dành cho lớp 9. Em xem cho biết cũng được, còn hằng ngày cứ đọc bài vừa sức mình nhé.</span>
           <Link className="btn sm" to="/thu-vien">Về Thư viện</Link>
         </div>
       )}
       <InProgressNotice />
+
+      {!filtering && mocks.length > 0 && <MockExams list={mocks} fits={fits} />}
+      {!filtering && mocks.length > 0 && <h2 className="bank-group-title">Đề thi vào 10 đã công bố</h2>}
 
       <form className="card bank-filters" role="search" aria-label="Lọc kho đề" onSubmit={submitSearch}>
         <div className="field bank-search">
@@ -139,7 +149,10 @@ export function ExamBank() {
         </section>
       )}
 
-      {!filtering && <MockExams hide={new Set(de.map((e) => e.exam_id).filter((x): x is string => !!x))} />}
+      {!filtering && own.error && <ErrorBox message={own.error} onRetry={own.reload} />}
+      {!filtering && own.data && mocks.length === 0 && (
+        <p className="muted" style={{ margin: 0 }}>Chưa có đề luyện ReadClue nào mở. Giáo viên đang chuẩn bị đề.</p>
+      )}
     </div>
   );
 }
@@ -247,41 +260,50 @@ function InProgressNotice() {
   );
 }
 
-/** Đề thi thử ReadClue (T31): phần Đọc hiểu theo mẫu, làm có giờ. Bỏ đề đã có trong kho đề. */
-function MockExams({ hide }: { hide: Set<string> }) {
-  const { data, error, loading, reload } = useAsync(() => examSource.list(), []);
-  const [store] = useState(loadStore);
-  const ip = store.inProgress;
-  const list = (data ?? []).filter((e) => !hide.has(e.id));
+/** Đề luyện ReadClue tự soạn theo mẫu đề thật, làm có giờ. Có đề đúng lớp em thì đề lớp khác gập lại. */
+function MockExams({ list, fits }: { list: ExamSummary[]; fits: (e: ExamSummary) => boolean }) {
+  const mine = list.filter(fits);
+  const others = mine.length > 0 ? list.filter((e) => !fits(e)) : [];
   return (
-    <section className="stack" aria-labelledby="de-thi-thu">
+    <section className="stack" aria-labelledby="de-luyen">
       <div>
-        <h2 id="de-thi-thu" style={{ margin: 0 }}>Đề thi thử ReadClue</h2>
+        <h2 id="de-luyen" style={{ margin: 0 }}>Đề luyện ReadClue</h2>
         <p className="muted small" style={{ margin: 0 }}>
-          Phần Đọc hiểu theo đúng mẫu đề tuyển sinh vào lớp 10, làm có giờ. Nộp xong mới có điểm và nhận xét.
+          Phần Đọc hiểu theo cấu trúc đề thật, làm có giờ. Nộp xong em mới xem điểm và nhận xét.
+          {list.some((e) => e.loai === "ai_tao") && ` ${AI_EXAM_NOTE}`}
         </p>
       </div>
-      {loading && <Loading />}
-      {error && <ErrorBox message={error} onRetry={reload} />}
-      {data && list.length === 0 && <p className="muted" style={{ margin: 0 }}>Chưa có đề thi thử nào mở. Giáo viên đang chuẩn bị đề.</p>}
-      <div className="grid">
-        {list.map((e) => {
-          const first = firstResult(store, e.id);
-          return (
-            <Link key={e.id} to={`/de-thi/${e.id}`} className="card passage-card">
-              <div className="row" style={{ gap: "0.4rem" }}>
-                <span className="chip level">{e.mau.thoi_gian_phut} phút</span>
-                <span className="chip">{e.mau.so_cau} câu</span>
-                <span className="chip">/{formatPoints(e.mau.tong)} điểm</span>
+      <MockGrid list={mine.length > 0 ? mine : list} />
+      {others.length > 0 && (
+        <details className="about">
+          <summary>Đề của lớp khác ({others.length})</summary>
+          <MockGrid list={others} />
+        </details>
+      )}
+    </section>
+  );
+}
+
+function MockGrid({ list }: { list: ExamSummary[] }) {
+  const [store] = useState(loadStore);
+  const ip = store.inProgress;
+  return (
+    <div className="grid">
+      {list.map((e) => {
+        const first = firstResult(store, e.id);
+        return (
+          <Link key={e.id} to={`/de-thi/${e.id}`} className="card passage-card">
+            <h3>{e.ten}</h3>
+            <span className="muted small">{e.mau.so_cau} câu · {e.mau.thoi_gian_phut} phút · {formatPoints(e.mau.tong)} điểm</span>
+            {(ip?.examId === e.id || first) && (
+              <span className="row" style={{ gap: "0.4rem" }}>
                 {ip?.examId === e.id && <span className="chip warn">Đang làm dở</span>}
                 {first && <span className="chip good">Lần đầu {formatPoints(first.tong)}/{formatPoints(first.thang)}</span>}
-              </div>
-              <h3>{e.ten}</h3>
-              <span className="muted small">{e.mau.ten}</span>
-            </Link>
-          );
-        })}
-      </div>
-    </section>
+              </span>
+            )}
+          </Link>
+        );
+      })}
+    </div>
   );
 }

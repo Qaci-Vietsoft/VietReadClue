@@ -76,7 +76,7 @@ export function ServerBanner() {
   return (
     <>
       {demo && (
-        <div className="server-banner demo" role="note">
+        <div className="server-banner demo" role="region" aria-label="Bản trình diễn">
           <b>Dữ liệu giả lập · bản trình diễn</b>
           <span>Lớp, học sinh và điểm trên trang đều là dữ liệu bịa để trình diễn.</span>
         </div>

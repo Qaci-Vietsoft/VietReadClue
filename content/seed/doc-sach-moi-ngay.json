@@ -5,6 +5,7 @@
   "source": "Bài nghị luận do nhóm ReadClue viết",
   "license": "original",
   "license_note": "Nhóm ReadClue tự viết.",
+  "editor": "Nhóm ReadClue",
   "genre": "nghi_luan",
   "grade": 7,
   "body": "Nhiều bạn trẻ hôm nay nói rằng mình không có thời gian đọc sách. Điện thoại lúc nào cũng có video mới, trò chơi mới, tin nhắn mới. Thế nhưng, dành mỗi ngày mười lăm phút cho một cuốn sách là thói quen nhỏ mang lại lợi ích lớn.\nTrước hết, đọc sách giúp ta hiểu biết rộng hơn. Một cuốn sách có thể đưa ta đến những vùng đất chưa từng đặt chân, gặp những con người sống cách ta hàng trăm năm. Những điều ấy, một đoạn video ngắn khó mà chở hết.\nKhông chỉ vậy, đọc sách còn rèn sự tập trung. Khi đọc, ta phải theo dõi một mạch ý dài, tự hình dung, tự đặt câu hỏi. Đó là cách luyện cho đầu óc biết suy nghĩ chậm và sâu.\nCó người cho rằng đọc trên mạng cũng là đọc. Điều đó không sai. Nhưng những dòng chữ lướt qua trên màn hình thường ngắn, vụn và dễ quên. Sách, nhất là những cuốn sách hay, được viết cẩn thận để ta đọc chậm và nghĩ lâu.\nVì vậy, đừng đợi có thật nhiều thời gian mới đọc. Hãy bắt đầu bằng mười lăm phút trước khi ngủ, với một cuốn sách em thích. Một thói quen nhỏ, giữ đều mỗi ngày, sẽ làm nên một con người khác.",
@@ -123,6 +124,88 @@
       "evidence": [
         "ngắn, vụn và dễ quên"
       ]
+    },
+    {
+      "id": "21e40b2c-db14-51ce-ac36-6d52ecec1b38",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của văn bản.",
+      "rubric": [
+        {
+          "y": "Nghị luận",
+          "tu_khoa": [
+            "nghị luận"
+          ],
+          "goi_y": "Người viết chủ yếu kể, tả, trình bày thông tin hay bàn bạc, thuyết phục?"
+        }
+      ],
+      "evidence": [
+        "Thế nhưng, dành mỗi ngày mười lăm phút cho một cuốn sách là thói quen nhỏ mang lại lợi ích lớn"
+      ],
+      "explanation": "Văn bản nêu ý kiến và dùng lí lẽ để thuyết phục: nghị luận."
+    },
+    {
+      "id": "8d78d512-6f26-5279-921d-cd73fc837b56",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại câu văn ở đoạn đầu nêu ý kiến chính của người viết.",
+      "rubric": [
+        {
+          "y": "Ghi đúng câu nêu ý kiến",
+          "tu_khoa": [
+            "thói quen nhỏ mang lại lợi ích lớn",
+            "mười lăm phút cho một cuốn sách",
+            "15 phút cho một cuốn sách"
+          ],
+          "goi_y": "Em chú ý câu đứng sau từ “Thế nhưng”."
+        }
+      ],
+      "evidence": [
+        "Thế nhưng, dành mỗi ngày mười lăm phút cho một cuốn sách là thói quen nhỏ mang lại lợi ích lớn"
+      ],
+      "explanation": "Câu cuối đoạn đầu nêu ý kiến: mười lăm phút đọc sách mỗi ngày mang lại lợi ích lớn."
+    },
+    {
+      "id": "744141e0-64e9-561f-a727-69a9e3c38ca4",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về ý kiến: “Một thói quen nhỏ, giữ đều mỗi ngày, sẽ làm nên một con người khác”?",
+      "rubric": [
+        {
+          "y": "Việc nhỏ cần làm bền bỉ, tích lũy dần",
+          "tu_khoa": [
+            "kiên trì",
+            "đều đặn",
+            "bền bỉ",
+            "duy trì",
+            "lâu dài",
+            "tích lũy",
+            "từng chút",
+            "lâu ngày"
+          ],
+          "goi_y": "Điều gì xảy ra nếu mỗi ngày làm một ít và không bỏ dở?"
+        },
+        {
+          "y": "Con người thay đổi theo hướng tốt hơn",
+          "tu_khoa": [
+            "thay đổi",
+            "tốt hơn",
+            "tiến bộ",
+            "trưởng thành",
+            "giỏi hơn",
+            "hoàn thiện",
+            "tốt lên"
+          ],
+          "goi_y": "“Một con người khác” ở đây là khác theo hướng nào?"
+        }
+      ],
+      "evidence": [
+        "Một thói quen nhỏ, giữ đều mỗi ngày, sẽ làm nên một con người khác"
+      ],
+      "explanation": "Việc nhỏ làm bền bỉ sẽ tích lũy dần, giúp con người thay đổi theo hướng tốt hơn."
     }
   ]
 }

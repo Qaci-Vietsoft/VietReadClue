@@ -19,13 +19,18 @@
 //! báo mọi lỗi của từng tệp (thiếu link gốc, dạng lạ, quyền thiếu người xác nhận, câu AI trong đề
 //! chính thức...) và câu sẽ nạp ở nháp; tệp ghi `xac_minh: chua_tim_thay` được bỏ qua.
 
+//!
+//! Lớp mẫu giả lập (T28): `cargo run --bin seed -- --demo --teacher-email <email>` trên cơ sở dữ liệu demo
+//! riêng, với `READCLUE_DEMO_MODE=true`. Chạy lại thì xoá lớp mẫu và dựng lại y như cũ.
+
 use std::path::{Path, PathBuf};
 
 use anyhow::{bail, Context};
-use readclue_server::content::{check, upsert, SeedPassage};
+use readclue_server::content::{check, upsert, SeedPassage, Sources};
 use readclue_server::coverage::Coverage;
 use readclue_server::exam::{self, ExamFile, ExamTemplate};
 use readclue_server::exam_bank::{self, BankFile, Taxonomy};
+use readclue_server::exam_style;
 use readclue_server::export::{approved_in_db, export_approved};
 use readclue_server::text::features;
 use sqlx::postgres::PgPoolOptions;
@@ -60,6 +65,7 @@ async fn main() -> anyhow::Result<()> {
     let mut dir = None;
     let mut to = None;
     let mut taxonomy_path = None;
+    let (mut demo, mut teacher_email) = (false, std::env::var("READCLUE_DEMO_TEACHER_EMAIL").unwrap_or_default());
     let (mut approve, mut only_check, mut with_db, mut export) = (false, false, false, false);
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
@@ -69,10 +75,23 @@ async fn main() -> anyhow::Result<()> {
             "--db" => with_db = true,
             "--export-approved" => export = true,
             "--to" => to = Some(PathBuf::from(args.next().context("--to cần một thư mục")?)),
+            "--demo" => demo = true,
+            "--teacher-email" => teacher_email = args.next().context("--teacher-email cần một email")?,
             "--taxonomy" => taxonomy_path = Some(PathBuf::from(args.next().context("--taxonomy cần một tệp")?)),
             flag if flag.starts_with("--") => bail!("không hiểu tuỳ chọn {flag}"),
             _ => dir = Some(PathBuf::from(a)),
         }
+    }
+    if demo {
+        let script = std::fs::read_to_string(dir.unwrap_or_else(|| "../content/demo/answers.json".into())).context("đọc content/demo/answers.json")?;
+        let pool = connect().await?;
+        let built = readclue_server::demo::build(&pool, readclue_server::gate::demo_mode_from_env(), &teacher_email, &script).await?;
+        println!("Đã dựng lớp mẫu {} với 25 học sinh giả lập, {} bài nộp.", built.code, built.submissions);
+        match built.exam {
+            Some(t) => println!("Đề thử trong lớp: {t}."),
+            None => println!("Chưa có đề Hà Nội nào đủ câu đã duyệt: lớp mẫu chưa có phần đề thử."),
+        }
+        return Ok(());
     }
     let dir = dir.unwrap_or_else(|| "../content/seed".into());
 
@@ -90,6 +109,12 @@ async fn main() -> anyhow::Result<()> {
         templates.push(t);
     }
 
+    // Danh sách nguồn nằm cạnh thư mục ngữ liệu (`content/sources.json`); thư mục khác thì bỏ qua bước này.
+    let sources: Option<Sources> = match std::fs::read_to_string(dir.join("../sources.json")) {
+        Ok(s) => Some(serde_json::from_str(&s).context("đọc content/sources.json")?),
+        Err(_) => None,
+    };
+    let year = chrono::Datelike::year(&chrono::Utc::now());
     let mut passages = Vec::new();
     let mut coverage = Coverage::default();
     let mut exams: Vec<ExamFile> = Vec::new();
@@ -106,6 +131,9 @@ async fn main() -> anyhow::Result<()> {
         }
         let p: SeedPassage = serde_json::from_value(raw).with_context(|| format!("đọc {}", f.display()))?;
         check(&p)?;
+        if let Some(s) = &sources {
+            s.check(&p, year)?;
+        }
         let feat = features(&p.body, p.genre == "tho");
         println!("{:<28} {:<10} lớp {}  mức {:>2}  {:>4} âm tiết  {:>5.1} âm tiết/câu  hiếm {:.2}  {} câu hỏi",
             p.slug, p.genre, p.grade, feat.level, feat.syllables, feat.avg_sentence_syllables, feat.rare_ratio, p.questions.len());
@@ -113,6 +141,8 @@ async fn main() -> anyhow::Result<()> {
         passages.push((f.clone(), p));
     }
 
+    let taxonomy = find_taxonomy(taxonomy_path)?;
+    check_style(&templates, &exams, taxonomy.as_ref())?;
     let practice_slugs: Vec<&str> = passages.iter().map(|(_, p)| p.slug.as_str()).collect();
     for (e, (t, c)) in exams.iter().zip(exam::check_set(&templates, &exams, &practice_slugs)?) {
         let status = if c.open_problems.is_empty() {
@@ -122,7 +152,6 @@ async fn main() -> anyhow::Result<()> {
         };
         println!("đề {:<24} {} · {} văn bản · {}/{} câu đã duyệt · {status}", e.slug, t.ten, e.van_ban.len(), c.approved, t.cau.len());
     }
-    let taxonomy = find_taxonomy(taxonomy_path)?;
     if !bank.is_empty() {
         let tax = taxonomy.as_ref().context("tệp đề thật cần bảng dạng câu hỏi: không tìm thấy content/taxonomy/question-types.json (dùng --taxonomy)")?;
         check_bank(&mut bank, tax, approve)?;
@@ -167,6 +196,29 @@ async fn main() -> anyhow::Result<()> {
         exams.len(),
         if approve { " (câu hỏi mẫu đánh dấu đã duyệt để chạy thử; câu AI soạn và câu đề nguồn ai vẫn là nháp trừ khi tệp có bản ghi duyệt)" } else { "" }
     );
+    Ok(())
+}
+
+/// Kiểm phong cách ra đề: dạng câu trong mẫu có thật, và mỗi đề theo đúng khung, không quá dễ.
+/// In hết lỗi của mọi đề rồi mới dừng.
+fn check_style(templates: &[ExamTemplate], exams: &[ExamFile], tax: Option<&Taxonomy>) -> anyhow::Result<()> {
+    let mut errors = Vec::new();
+    for t in templates {
+        for d in t.cau.iter().flat_map(|c| &c.dang) {
+            if !tax.context("mẫu đề có dạng câu nhưng không tìm thấy bảng dạng câu hỏi (dùng --taxonomy)")?.contains(d) {
+                errors.push(format!("mẫu {}: dạng '{d}' không có trong bảng dạng câu hỏi", t.code));
+            }
+        }
+    }
+    for e in exams {
+        if let Some(t) = templates.iter().find(|t| t.code == e.mau) {
+            errors.extend(exam_style::problems(t, e).into_iter().map(|p| format!("đề {}: {p}", e.slug)));
+        }
+    }
+    if !errors.is_empty() {
+        eprintln!("\nLỗi phong cách đề:\n{}", errors.join("\n"));
+        bail!("{} lỗi phong cách đề", errors.len());
+    }
     Ok(())
 }
 

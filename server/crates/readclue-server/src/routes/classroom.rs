@@ -56,7 +56,7 @@ const NO_CLASS: &str = "Không có lớp nào mang mã này.";
 
 /// Lớp mang mã `code` (không phân biệt hoa thường). Mã không có được đếm theo IP; quá 30 lần
 /// trượt mỗi phút thì IP đó bị chặn tra mã và vào lớp tới hết phút (chống dò tên lớp).
-async fn class_by_code(state: &AppState, ip: &str, code: &str) -> Result<(Uuid, String), ApiError> {
+pub(super) async fn class_by_code(state: &AppState, ip: &str, code: &str) -> Result<(Uuid, String), ApiError> {
     let limiter = &state.limits.class_code;
     if limiter.exhausted(ip) {
         return Err(too_many());
@@ -89,27 +89,39 @@ pub(super) async fn me(State(state): State<AppState>, headers: HeaderMap) -> Api
     let token = headers.get("x-member-token").and_then(|v| v.to_str().ok()).ok_or_else(ApiError::unauthorized)?;
     let m = member_by_token(&state, token).await?;
     let class_name: String = sqlx::query_scalar("SELECT name FROM classes WHERE id = $1").bind(m.class_id).fetch_one(&state.pool).await?;
-    let rows: Vec<(Uuid, Uuid, String, String, i16, Option<DateTime<Utc>>, Option<f32>)> = sqlx::query_as(
-        "SELECT a.id, p.id, p.title, p.genre, p.level, a.due_at,
-                (SELECT max(s.score) FROM submissions s WHERE s.assignment_id = a.id AND s.member_id = $2)
+    let rows: Vec<(Uuid, Uuid, String, String, i16, Option<DateTime<Utc>>, Option<f32>, Option<Uuid>, Option<f64>)> = sqlx::query_as(
+        "SELECT a.id, p.id, coalesce(e.title, p.title), p.genre, p.level, a.due_at,
+                (SELECT max(ss.score) FROM submissions s JOIN effective_submission_scores ss ON ss.submission_id = s.id
+                 WHERE s.assignment_id = a.id AND s.member_id = $2),
+                a.exam_id, t.total_points::float8
          FROM assignments a JOIN passages p ON p.id = a.passage_id
+         LEFT JOIN exams e ON e.id = a.exam_id LEFT JOIN exam_templates t ON t.id = e.template_id
          WHERE a.class_id = $1 ORDER BY a.created_at DESC",
     )
     .bind(m.class_id)
     .bind(m.id)
     .fetch_all(&state.pool)
     .await?;
-    let assignments: Vec<Value> = rows
+    let mut assignments: Vec<Value> = rows
         .into_iter()
-        .map(|(id, pid, title, genre, level, due, best)| json!({ "id": id, "passage_id": pid, "title": title, "genre": genre, "level": level, "due_at": due, "best_score": best }))
+        .map(|(id, pid, title, genre, level, due, best, exam, thang)| {
+            json!({ "id": id, "passage_id": pid, "title": title, "genre": genre, "level": level, "due_at": due, "best_score": best, "exam_id": exam, "thang": thang })
+        })
         .collect();
-    Ok(Json(json!({ "nickname": m.nickname, "class_name": class_name, "assignments": assignments })))
+    let stored = state.consent.may_store(&state.pool, m.id).await?;
+    let due: Option<DateTime<Utc>> = if stored { None } else { Some(sqlx::query_scalar("SELECT consent_due_at FROM class_members WHERE id = $1").bind(m.id).fetch_one(&state.pool).await?) };
+    let pilot = super::pilot::pilot_student(&state, m.id).await?.map(|p| super::pilot::split_assignments(&p, &mut assignments));
+    Ok(Json(json!({
+        "nickname": m.nickname, "class_name": class_name, "assignments": assignments,
+        // Chưa có phiếu của phụ huynh: bài vẫn được chấm nhưng chưa lưu.
+        "cho_xac_nhan": !stored, "han_xac_nhan": due, "pilot": pilot,
+    })))
 }
 
 // ---------- Giáo viên ----------
 
 /// Giáo viên đang đăng nhập và lớp `class_id` của giáo viên đó.
-async fn owned(state: &AppState, headers: &HeaderMap, class_id: Uuid) -> Result<(Teacher, ClassRow), ApiError> {
+pub(super) async fn owned(state: &AppState, headers: &HeaderMap, class_id: Uuid) -> Result<(Teacher, ClassRow), ApiError> {
     let teacher = current_teacher(state, headers).await?;
     let class = owned_class(state, &teacher, class_id).await?;
     Ok((teacher, class))
@@ -202,42 +214,35 @@ pub(super) async fn retired_teacher_route(State(state): State<AppState>, headers
 /// Chi tiết lớp: học sinh (kèm số bài đã nộp, để hộp xác nhận xoá nêu được) và bài giao.
 pub(super) async fn class_detail(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>) -> ApiResult<Value> {
     let (_, class) = owned(&state, &headers, id).await?;
-    let members: Vec<(Uuid, String, DateTime<Utc>, i64)> = sqlx::query_as(
-        "SELECT m.id, m.nickname, m.joined_at, (SELECT count(*) FROM submissions s WHERE s.member_id = m.id)
-         FROM class_members m WHERE m.class_id = $1 ORDER BY m.nickname",
+    let members: Vec<(Uuid, String, DateTime<Utc>, i64, DateTime<Utc>, Option<DateTime<Utc>>, Option<String>, Option<String>)> = sqlx::query_as(
+        "SELECT m.id, m.nickname, m.joined_at, (SELECT count(*) FROM submissions s WHERE s.member_id = m.id),
+                m.consent_due_at, r.confirmed_at, r.form_kind, r.report_channel
+         FROM class_members m LEFT JOIN consent_records r ON r.member_id = m.id WHERE m.class_id = $1 ORDER BY m.nickname",
     )
     .bind(class.id)
     .fetch_all(&state.pool)
     .await?;
-    let assignments: Vec<(Uuid, Uuid, String, String, i16, Option<DateTime<Utc>>, i64)> = sqlx::query_as(
-        "SELECT a.id, p.id, p.title, p.genre, p.level, a.due_at,
-                (SELECT count(DISTINCT s.member_id) FROM submissions s WHERE s.assignment_id = a.id)
-         FROM assignments a JOIN passages p ON p.id = a.passage_id WHERE a.class_id = $1 ORDER BY a.created_at DESC",
+    // `review_minutes`: phút từ bài nộp đầu tiên đến lúc giáo viên bấm "Duyệt xong" (chỉ số E1).
+    let assignments: Vec<(Uuid, Uuid, String, String, i16, Option<DateTime<Utc>>, i64, Option<DateTime<Utc>>, Option<i64>, Option<Uuid>)> = sqlx::query_as(
+        "SELECT a.id, p.id, coalesce(e.title, p.title), p.genre, p.level, a.due_at,
+                (SELECT count(DISTINCT s.member_id) FROM submissions s WHERE s.assignment_id = a.id),
+                a.reviewed_at,
+                (SELECT round(extract(epoch FROM a.reviewed_at - min(s.created_at)) / 60)::bigint FROM submissions s WHERE s.assignment_id = a.id),
+                a.exam_id
+         FROM assignments a JOIN passages p ON p.id = a.passage_id LEFT JOIN exams e ON e.id = a.exam_id WHERE a.class_id = $1 ORDER BY a.created_at DESC",
     )
     .bind(class.id)
     .fetch_all(&state.pool)
     .await?;
     Ok(Json(json!({
         "id": class.id, "name": class.name, "code": class.code,
-        "members": members.into_iter().map(|(id, n, j, s)| json!({"id": id, "nickname": n, "joined_at": j, "submission_count": s})).collect::<Vec<_>>(),
-        "assignments": assignments.into_iter().map(|(id, pid, t, g, l, d, n)| json!({"id": id, "passage_id": pid, "title": t, "genre": g, "level": l, "due_at": d, "submitted": n})).collect::<Vec<_>>(),
+        "members": members.into_iter().map(|(id, n, j, s, due, at, form, channel)| json!({
+            "id": id, "nickname": n, "joined_at": j, "submission_count": s, "confirmed_at": at, "consent_due_at": due, "form_kind": form, "report_channel": channel,
+        })).collect::<Vec<_>>(),
+        "assignments": assignments.into_iter().map(|(id, pid, t, g, l, d, n, r, m, x)| json!({"id": id, "passage_id": pid, "title": t, "genre": g, "level": l, "due_at": d, "submitted": n, "reviewed_at": r, "review_minutes": m, "exam_id": x})).collect::<Vec<_>>(),
+        "dong_y": super::consent::class_consent(&state, class.id).await?,
+        "pilot": super::pilot::class_pilot(&state, class.id).await?,
     })))
-}
-
-/// Xoá học sinh khỏi lớp (design D8): cascade xoá thẻ, biệt danh và mọi bài làm của em đó.
-/// Trả số bài làm đã xoá. Học sinh không thuộc lớp này trả 404 và không xoá gì.
-pub(super) async fn delete_member(State(state): State<AppState>, headers: HeaderMap, Path((id, member)): Path<(Uuid, Uuid)>) -> ApiResult<Value> {
-    let (_, class) = owned(&state, &headers, id).await?;
-    let mut tx = state.pool.begin().await?;
-    let submissions: i64 = sqlx::query_scalar("SELECT count(*) FROM submissions WHERE member_id = $1").bind(member).fetch_one(&mut *tx).await?;
-    let nickname: Option<String> = sqlx::query_scalar("DELETE FROM class_members WHERE id = $1 AND class_id = $2 RETURNING nickname")
-        .bind(member)
-        .bind(class.id)
-        .fetch_optional(&mut *tx)
-        .await?;
-    let nickname = nickname.ok_or_else(|| ApiError::not_found("Không tìm thấy học sinh trong lớp."))?;
-    tx.commit().await?;
-    Ok(Json(json!({ "nickname": nickname, "deleted_submissions": submissions })))
 }
 
 /// Đổi mã lớp (design D7): mã, link và QR cũ hết hiệu lực ngay; thẻ học sinh không đổi nên học
@@ -262,9 +267,18 @@ pub(super) struct AssignIn {
 }
 
 pub(super) async fn create_assignment(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>, Json(a): Json<AssignIn>) -> ApiResult<Value> {
-    let class_id = owned(&state, &headers, id).await?.1.id;
+    let (teacher, class) = owned(&state, &headers, id).await?;
+    let class_id = class.id;
     // Văn bản của đề thi thử không giao như bài luyện (giao đề qua lớp là việc riêng của đề).
-    load_practice_passage(&state, a.passage_id).await?;
+    let p = load_practice_passage(&state, a.passage_id).await?;
+    if let Some(owner) = p.owner_teacher_id {
+        if owner != teacher.id {
+            return Err(ApiError::not_found("Không tìm thấy văn bản."));
+        }
+        if approved_questions(&state, p.id).await?.is_empty() {
+            return Err(ApiError::bad("Văn bản này chưa có câu nào được duyệt. Thầy cô duyệt ít nhất một câu rồi giao."));
+        }
+    }
     let id: Uuid = sqlx::query_scalar(
         "INSERT INTO assignments (class_id, passage_id, due_at) VALUES ($1,$2,$3)
          ON CONFLICT (class_id, passage_id) DO UPDATE SET due_at = EXCLUDED.due_at RETURNING id",
@@ -274,114 +288,32 @@ pub(super) async fn create_assignment(State(state): State<AppState>, headers: He
     .bind(a.due_at)
     .fetch_one(&state.pool)
     .await?;
+    if p.owner_teacher_id.is_some() {
+        sqlx::query("UPDATE passages SET first_assigned_at = now() WHERE id = $1 AND first_assigned_at IS NULL").bind(p.id).execute(&state.pool).await?;
+    }
     Ok(Json(json!({ "id": id })))
 }
 
 #[derive(Deserialize)]
-pub(super) struct GradebookQuery {
-    /// Chỉ tính bài nộp cho bài giao này; bỏ trống thì tính mọi bài nộp của lớp.
-    assignment: Option<Uuid>,
+pub(super) struct AssignExamIn {
+    exam_id: Uuid,
+    due_at: Option<DateTime<Utc>>,
 }
 
-/// Bảng điểm lớp: điểm trung bình mỗi học sinh theo ô kỹ năng × thể loại, danh sách bài làm
-/// và ba thẻ "ai cần chú ý"; lọc được theo một bài giao (`?assignment=`).
-pub(super) async fn gradebook(
-    State(state): State<AppState>,
-    headers: HeaderMap,
-    Path(id): Path<Uuid>,
-    Query(q): Query<GradebookQuery>,
-) -> ApiResult<Value> {
-    use super::attention::{ANSWER_SCORES, SUBMISSION_SCORES};
+/// Giao một đề thi thử cho lớp. Bài giao trỏ vào văn bản đầu của đề (văn bản này không bao giờ
+/// được giao như bài luyện), nên giao lại cùng đề chỉ đổi hạn nộp.
+pub(super) async fn assign_exam(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>, Json(a): Json<AssignExamIn>) -> ApiResult<Value> {
     let class_id = owned(&state, &headers, id).await?.1.id;
-    let assignment = match q.assignment {
-        Some(a) => Some(super::attention::class_assignment(&state, class_id, a).await?),
-        None => None,
-    };
-    let cells: Vec<(Uuid, String, String, String, f64, i64)> = sqlx::query_as(&format!(
-        "WITH answer_scores AS ({ANSWER_SCORES})
-         SELECT m.id, m.nickname, sa.skill, p.genre, avg(sa.score)::float8, count(*)
-         FROM class_members m
-         JOIN submissions s ON s.member_id = m.id
-         JOIN answer_scores sa ON sa.submission_id = s.id
-         JOIN passages p ON p.id = s.passage_id
-         WHERE m.class_id = $1 AND ($2::uuid IS NULL OR s.assignment_id = $2)
-         GROUP BY m.id, m.nickname, sa.skill, p.genre"
-    ))
-    .bind(class_id)
-    .bind(assignment)
-    .fetch_all(&state.pool)
-    .await?;
-    let mut members: BTreeMap<String, (Uuid, BTreeMap<String, Value>)> = BTreeMap::new();
-    for (id, nick, skill, genre, avg, n) in cells {
-        members
-            .entry(nick)
-            .or_insert_with(|| (id, BTreeMap::new()))
-            .1
-            .insert(format!("{skill}|{genre}"), json!({ "avg": avg, "n": n }));
-    }
-    let submissions: Vec<(Uuid, String, String, f32, DateTime<Utc>)> = sqlx::query_as(&format!(
-        "WITH submission_scores AS ({SUBMISSION_SCORES})
-         SELECT s.id, m.nickname, p.title, ss.score, s.created_at
-         FROM submissions s JOIN submission_scores ss ON ss.submission_id = s.id
-         JOIN class_members m ON m.id = s.member_id JOIN passages p ON p.id = s.passage_id
-         WHERE m.class_id = $1 AND ($2::uuid IS NULL OR s.assignment_id = $2)
-         ORDER BY s.created_at DESC LIMIT 200"
-    ))
-    .bind(class_id)
-    .bind(assignment)
-    .fetch_all(&state.pool)
-    .await?;
-    let attention = super::attention::cards(&state, class_id, assignment).await?;
-    Ok(Json(json!({
-        "assignment": assignment,
-        "members": members.into_iter().map(|(nick, (id, cells))| json!({"id": id, "nickname": nick, "cells": cells})).collect::<Vec<_>>(),
-        "submissions": submissions.into_iter().map(|(id, n, t, s, c)| json!({"id": id, "nickname": n, "title": t, "score": s, "created_at": c})).collect::<Vec<_>>(),
-        "attention": attention,
-    })))
-}
-
-pub(super) async fn submission_detail(State(state): State<AppState>, headers: HeaderMap, Path((class, id)): Path<(Uuid, Uuid)>) -> ApiResult<Value> {
-    let class_id = owned(&state, &headers, class).await?.1.id;
-    let head: Option<(Uuid, String, f32, Option<f32>)> = sqlx::query_as(
-        "SELECT s.passage_id, m.nickname, s.score, s.revised_score FROM submissions s JOIN class_members m ON m.id = s.member_id WHERE s.id = $1 AND m.class_id = $2",
+    let exam = super::exam::playable_exam(&state, a.exam_id).await?;
+    let id: Uuid = sqlx::query_scalar(
+        "INSERT INTO assignments (class_id, passage_id, exam_id, due_at)
+         SELECT $1, ep.passage_id, ep.exam_id, $3 FROM exam_passages ep WHERE ep.exam_id = $2 ORDER BY ep.slot LIMIT 1
+         ON CONFLICT (class_id, passage_id) DO UPDATE SET due_at = EXCLUDED.due_at RETURNING id",
     )
-    .bind(id)
     .bind(class_id)
-    .fetch_optional(&state.pool)
+    .bind(exam.id())
+    .bind(a.due_at)
+    .fetch_one(&state.pool)
     .await?;
-    let (passage_id, nickname, score, revised_score) = head.ok_or_else(|| ApiError::not_found("Không tìm thấy bài làm."))?;
-    let p = load_passage(&state, passage_id).await?;
-    let sentences = p.sentences();
-    // `lan_sua`: lần sửa hoặc bỏ sửa (T26), `null` khi câu chưa qua vòng sửa.
-    let rows: Vec<(Uuid, String, String, String, Option<i32>, Option<String>, Value, f32, Option<bool>, Option<String>, String, Value, Value, Option<Value>)> = sqlx::query_as(
-        "SELECT q.id, q.kind, q.skill, q.prompt, sa.choice, sa.text, sa.evidence, sa.score, sa.evidence_ok, sa.feedback, sa.graded_by, q.evidence,
-                sa.highlights,
-                CASE WHEN sa.revised_at IS NOT NULL OR sa.revision_skipped_at IS NOT NULL THEN jsonb_build_object(
-                    'choice', sa.revised_choice, 'text', sa.revised_text, 'evidence', sa.revised_evidence,
-                    'highlights', sa.revised_highlights, 'score', sa.revised_score, 'evidence_ok', sa.revised_evidence_ok,
-                    'feedback', sa.revised_feedback, 'graded_by', sa.revised_graded_by,
-                    'revised_at', sa.revised_at, 'skipped_at', sa.revision_skipped_at) END
-         FROM submission_answers sa JOIN questions q ON q.id = sa.question_id
-         WHERE sa.submission_id = $1 ORDER BY q.position",
-    )
-    .bind(id)
-    .fetch_all(&state.pool)
-    .await?;
-    let answers: Vec<Value> = rows
-        .into_iter()
-        .map(|(qid, kind, skill, prompt, choice, text, evidence, s, ok, feedback, by, expected, highlights, lan_sua)| {
-            let anchors: Vec<Anchor> = serde_json::from_value(expected).unwrap_or_default();
-            let expected: Vec<usize> = anchors.iter().filter_map(|a| crate::text::reanchor(&sentences, a)).collect();
-            json!({"question_id": qid, "kind": kind, "skill": skill, "prompt": prompt, "choice": choice, "text": text,
-                   "evidence": evidence, "highlights": highlights, "expected_evidence": expected, "score": s, "evidence_ok": ok,
-                   "feedback": feedback, "graded_by": by, "lan_sua": lan_sua})
-        })
-        .collect();
-    let mut out = passage_json(&p);
-    out["nickname"] = json!(nickname);
-    out["score"] = json!(score);
-    out["revised_score"] = json!(revised_score);
-    out["answers"] = json!(answers);
-    Ok(Json(out))
+    Ok(Json(json!({ "id": id })))
 }
-

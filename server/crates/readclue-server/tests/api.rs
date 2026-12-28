@@ -307,16 +307,16 @@ async fn tc_011_5_bo_qua_diem_may_tu_cho() {
 }
 
 #[tokio::test]
-async fn may_cham_gia_tien_dinh_khong_thap_hon_tu_khoa() {
+async fn may_cham_gia_tien_dinh_diem_theo_mo_hinh() {
     let Some(db) = TestDb::new().await else { return };
     let fake = app_with_model(db.pool.clone(), Arc::new(DeterministicFakeProvider), true);
-    let rule = App::new(db.pool.clone());
     for bai in [BAI_A, BAI_B, BAI_C] {
         let by_model = nop_cau_4(&fake, bai).await;
-        let by_rule = nop_cau_4(&rule, bai).await;
         assert_eq!(by_model["cham_y"]["cach_cham"], "model");
         assert_eq!(by_model["cham_y"]["y"].as_array().unwrap().len(), 2);
-        assert!(by_model["score"].as_f64() >= by_rule["score"].as_f64(), "{bai}");
+        // Mô hình giả chỉ cho ý 1 đạt: ý 2 có khớp từ khoá (bài A) cũng không tự được điểm.
+        assert_eq!(dat(&by_model), [true, false], "{bai}");
+        assert_eq!(by_model["score"], 0.5);
     }
     db.drop().await;
 }
@@ -755,8 +755,9 @@ async fn nap_lai_thay_cau_seed_nhung_giu_cau_ai() {
 
     let n_seed = count(&db.pool, &format!("SELECT count(*) FROM questions WHERE passage_id = '{pid}' AND origin = 'seed'")).await;
     let n_ai = count(&db.pool, &format!("SELECT count(*) FROM questions WHERE passage_id = '{pid}' AND origin = 'ai'")).await;
-    assert_eq!(n_seed, seed.questions.len() as i64, "câu seed được thay, không nhân đôi");
-    assert_eq!(n_ai, 1, "câu AI soạn phải được giữ");
+    let (seed_q, ai_q): (Vec<_>, Vec<_>) = seed.questions.iter().partition(|q| q.origin() == "seed");
+    assert_eq!(n_seed, seed_q.len() as i64, "câu seed được thay, không nhân đôi");
+    assert_eq!(n_ai, 1 + ai_q.len() as i64, "câu AI soạn phải được giữ");
     db.drop().await;
 }
 
@@ -1439,5 +1440,89 @@ async fn di_tru_loi_tien_trinh_thoat_khac_0() {
     assert!(stderr.contains("migration"), "phải báo lỗi di trú: {stderr}");
     assert!(!stderr.contains(&url), "lời báo lộ chuỗi kết nối: {stderr}");
     assert!(std::net::TcpStream::connect(("127.0.0.1", port)).is_err());
+    db.drop().await;
+}
+
+/// add-exam-style: duyệt câu tự luận nhận biết rồi thì bài luyện thành tự luận khi AI chấm bật; AI
+/// chấm tắt thì học sinh thấy bài như cũ. Xếp mức vẫn dùng câu trắc nghiệm.
+#[tokio::test]
+async fn bai_luyen_chuyen_sang_tu_luan_khi_ai_cham_bat() {
+    let Some(db) = TestDb::new().await else { return };
+    let on = app_with_model(db.pool.clone(), Arc::new(DeterministicFakeProvider), true);
+    let off = App::new(db.pool.clone());
+    let pid: uuid::Uuid = sqlx::query_scalar("SELECT id FROM passages WHERE slug = 'thu-dieu'").fetch_one(&db.pool).await.unwrap();
+    let path = format!("/api/passages/{pid}");
+    let kinds = |v: &Value| -> Vec<String> {
+        v["questions"].as_array().unwrap().iter().map(|q| format!("{}:{}", q["kind"].as_str().unwrap(), q["skill"].as_str().unwrap())).collect()
+    };
+    let cu = ["mcq:nhan_biet", "mcq:nhan_biet", "mcq:thong_hieu", "short:thong_hieu", "short:van_dung"];
+    assert_eq!(kinds(&on.call("GET", &path, None, &[]).await.1), cu, "câu tự luận mới còn là nháp: chưa hiện");
+
+    sqlx::query("UPDATE questions SET status = 'approved', reviewed_by = 'reviewer:1234abcd', reviewed_at = now() WHERE passage_id = $1 AND origin = 'ai'")
+        .bind(pid).execute(&db.pool).await.unwrap();
+    let tu_luan = ["short:nhan_biet", "short:nhan_biet", "short:thong_hieu", "short:thong_hieu", "short:van_dung"];
+    assert_eq!(kinds(&on.call("GET", &path, None, &[]).await.1), tu_luan);
+    assert_eq!(kinds(&off.call("GET", &path, None, &[]).await.1), cu);
+    for app in [&on, &off] {
+        let (_, list) = app.call("GET", "/api/passages", None, &[]).await;
+        let row = list.as_array().unwrap().iter().find(|p| p["slug"] == "thu-dieu").unwrap().clone();
+        assert_eq!(row["question_count"], 5, "số câu trên thẻ khớp số câu học sinh làm");
+        let (_, items) = app.call("GET", "/api/placement/items", None, &[]).await;
+        assert!(items.as_array().unwrap().iter().any(|i| i["slug"] == "thu-dieu" && i["question"]["kind"] == "mcq"));
+    }
+    db.drop().await;
+}
+
+/// add-exam-style: mười đề nháp trong kho. Còn nháp thì học sinh không thấy; duyệt đủ câu thì mở, và
+/// bài nêu đủ ý được trọn điểm theo thang của khung (4 cho Hà Nội, 5 cho cuối kì).
+#[tokio::test]
+async fn de_nhap_trong_kho_an_toi_khi_duyet_du_va_cham_dung_thang() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../content/exams");
+    for (code, slug, tong, ky_thi, khoi) in [
+        ("ha-noi-2026", "ha-noi-2026-de-01", 4.0, "vao_10", 9),
+        ("ha-noi-2026", "ha-noi-2026-de-02", 4.0, "vao_10", 9),
+        ("ha-noi-2026", "ha-noi-2026-de-03", 4.0, "vao_10", 9),
+        ("ha-noi-2026", "ha-noi-2026-de-04", 4.0, "vao_10", 9),
+        ("cuoi-ki-1-lop-6-2026", "cuoi-ki-1-lop-6-de-01", 5.0, "cuoi_ky", 6),
+        ("cuoi-ki-1-lop-6-2026", "cuoi-ki-1-lop-6-de-02", 5.0, "cuoi_ky", 6),
+        ("cuoi-ki-1-lop-6-2026", "cuoi-ki-1-lop-6-de-03", 5.0, "cuoi_ky", 6),
+        ("cuoi-ki-1-lop-7-2026", "cuoi-ki-1-lop-7-de-01", 5.0, "cuoi_ky", 7),
+        ("cuoi-ki-1-lop-7-2026", "cuoi-ki-1-lop-7-de-02", 5.0, "cuoi_ky", 7),
+        ("cuoi-ki-1-lop-7-2026", "cuoi-ki-1-lop-7-de-03", 5.0, "cuoi_ky", 7),
+    ] {
+        let t = ExamTemplate::parse(&std::fs::read_to_string(format!("{dir}/templates/{code}.json")).unwrap()).unwrap();
+        upsert_template(&db.pool, &t).await.unwrap();
+        let f: ExamFile = serde_json::from_str(&std::fs::read_to_string(format!("{dir}/{slug}.json")).unwrap()).unwrap();
+        // Kể cả khi nạp với `--approve-demo`, câu AI soạn vẫn là nháp.
+        let id = upsert_exam(&db.pool, &f, true).await.unwrap();
+        let path = format!("/api/exams/{id}");
+        assert_eq!(app.call("GET", &path, None, &[]).await.0, StatusCode::NOT_FOUND, "{slug}");
+
+        let duyet = "UPDATE questions SET status = 'approved', reviewed_by = 'reviewer:1234abcd', reviewed_at = now() WHERE exam_id = $1";
+        sqlx::query(&format!("{duyet} AND exam_part > 1")).bind(id).execute(&db.pool).await.unwrap();
+        assert_eq!(app.call("GET", &path, None, &[]).await.0, StatusCode::NOT_FOUND, "{slug}: còn một câu nháp");
+        sqlx::query(duyet).bind(id).execute(&db.pool).await.unwrap();
+        let (status, de) = app.call("GET", &path, None, &[]).await;
+        assert_eq!(status, StatusCode::OK, "{slug}: {de}");
+        assert!(de["cau"].as_array().unwrap().iter().all(|c| c["kind"] == "short"), "{slug}: toàn tự luận");
+        // Web dựa vào ba trường này để đưa đề đúng lớp lên trang chủ và ghi nhãn AI.
+        assert_eq!((&de["khoi"], &de["ky_thi"], &de["loai"]), (&json!(khoi), &json!(ky_thi), &json!("ai_tao")), "{slug}");
+        let row: (String, String) = sqlx::query_as("SELECT exam_kind, exam_source FROM exams WHERE id = $1").bind(id).fetch_one(&db.pool).await.unwrap();
+        assert_eq!((row.0.as_str(), row.1.as_str()), (ky_thi, "ai_tao"), "{slug}");
+
+        let answers: Vec<Value> = f
+            .cau
+            .iter()
+            .map(|q| {
+                let text: Vec<String> = q.question.rubric.as_ref().unwrap().iter().map(|p| p.tu_khoa.join(", ")).collect();
+                json!({ "question_id": q.id, "text": text.join(". ") })
+            })
+            .collect();
+        let (status, r) = app.call("POST", &format!("{path}/submit"), Some(json!({ "answers": answers })), &[]).await;
+        assert_eq!(status, StatusCode::OK, "{slug}: {r}");
+        assert_eq!((r["tong"].as_f64(), r["thang"].as_f64()), (Some(tong), Some(tong)), "{slug}: {r}");
+    }
     db.drop().await;
 }

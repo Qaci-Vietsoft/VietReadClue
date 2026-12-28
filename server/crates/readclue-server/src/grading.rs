@@ -4,7 +4,8 @@
 //! 1. **Theo từ khoá rubric** ([`rule_items`], luôn chạy, không cần mạng): mỗi ý có danh sách
 //!    từ khoá thay thế nhau; khớp sau khi bỏ dấu để học sinh gõ không dấu vẫn được nhận.
 //! 2. **Theo mô hình** ([`merge_model`], khi bật AI chấm): mô hình báo đạt/không và trích dẫn cho
-//!    từng ý. Ý chỉ được tính đạt khi trích dẫn có thật trong bài làm; điểm tính từ trọng số ý đạt,
+//!    từng ý. Mô hình đã chấm thì từ khoá không cứu ý mô hình báo thiếu. Ý chỉ được tính đạt khi
+//!    trích dẫn có thật trong bài làm; điểm tính từ trọng số ý đạt,
 //!    không lấy điểm mô hình tự cho. Lời gọi đi qua `llm-gateway`, nên bài làm được che định danh.
 //!
 //! Hai đường trả cùng hình dạng [`ItemGrade`]. Góp ý luôn **gợi mở** (lấy từ `goi_y` của ý còn
@@ -32,6 +33,11 @@ pub struct RubricPoint {
     /// `diem` (ví dụ 0,25): tỉ lệ giữa các ý giữ nguyên nên dùng thẳng làm trọng số.
     #[serde(default = "one", alias = "diem")]
     pub trong_so: f32,
+    /// Ý đếm số lượng ("ghi lại ba hình ảnh"): mỗi từ khoá là **một** đáp án khác nhau, cần nêu
+    /// đủ chừng này. Nêu thiếu thì được điểm theo tỉ lệ. Đếm bằng từ khoá ở cả hai cách chấm, nên
+    /// `tu_khoa` phải liệt kê hết đáp án được nhận.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub so_can: Option<u8>,
 }
 
 fn one() -> f32 {
@@ -190,11 +196,12 @@ impl ItemGrade {
     }
 }
 
-/// Tổng trọng số ý đạt chia tổng trọng số.
-fn weighted(rubric: &[RubricPoint], items: &[ItemVerdict]) -> f32 {
+/// Tổng trọng số được hưởng chia tổng trọng số. `phan` là phần được hưởng của từng ý (0–1): 1 khi
+/// đạt, 0 khi không, ở giữa khi ý đếm số lượng mới nêu được một phần.
+fn weighted(rubric: &[RubricPoint], phan: &[f32]) -> f32 {
     // Cộng từ 0.0 thay vì `sum()`: tổng rỗng của `f32` là -0.0, sẽ hiện thành `"diem": -0.0`.
     let total: f32 = rubric.iter().map(|p| p.trong_so).fold(0.0, |a, w| a + w);
-    let got: f32 = items.iter().filter(|v| v.dat).filter_map(|v| rubric.get(v.i)).map(|p| p.trong_so).fold(0.0, |a, w| a + w);
+    let got: f32 = rubric.iter().zip(phan).map(|(p, x)| p.trong_so * x).fold(0.0, |a, w| a + w);
     if total > 0.0 {
         got / total
     } else {
@@ -229,19 +236,29 @@ fn keyword_quote(answer: &str, spans: &Spans, point: &RubricPoint) -> Option<Str
     point.tu_khoa.iter().find_map(|k| find_quote(answer, spans, k))
 }
 
+/// Chấm một ý bằng từ khoá: phán định và phần điểm được hưởng (0–1).
+fn keyword_verdict(answer: &str, spans: &Spans, i: usize, point: &RubricPoint) -> (ItemVerdict, f32) {
+    let Some(can) = point.so_can.filter(|n| *n > 1).map(usize::from) else {
+        let trich = keyword_quote(answer, spans, point);
+        let dat = trich.is_some();
+        return (ItemVerdict { i, dat, trich: trich.unwrap_or_default() }, if dat { 1.0 } else { 0.0 });
+    };
+    let mut co: Vec<String> = Vec::new();
+    for k in &point.tu_khoa {
+        if co.len() == can {
+            break;
+        }
+        co.extend(find_quote(answer, spans, k));
+    }
+    (ItemVerdict { i, dat: co.len() == can, trich: co.join(", ") }, co.len() as f32 / can as f32)
+}
+
 /// Chấm theo từ khoá, trả đúng hình dạng [`ItemGrade`]: `trich` là đoạn nguyên văn khớp từ
 /// khoá. Góp ý: câu trống thì nhắc viết, đủ ý thì báo đủ, thiếu thì gợi ý của tối đa hai ý thiếu.
 pub fn rule_items(answer: &str, rubric: &[RubricPoint]) -> ItemGrade {
     let answer = vn_text::to_nfc(answer);
     let spans = syllable_spans(&answer);
-    let items: Vec<ItemVerdict> = rubric
-        .iter()
-        .enumerate()
-        .map(|(i, point)| {
-            let trich = keyword_quote(&answer, &spans, point);
-            ItemVerdict { i, dat: trich.is_some(), trich: trich.unwrap_or_default() }
-        })
-        .collect();
+    let (items, phan): (Vec<ItemVerdict>, Vec<f32>) = rubric.iter().enumerate().map(|(i, point)| keyword_verdict(&answer, &spans, i, point)).unzip();
     let matched: Vec<bool> = items.iter().map(|v| v.dat).collect();
     let hints = hints_for_missing(rubric, &matched).join(" ");
     let (nhan_xet, goi_y) = if answer.trim().is_empty() {
@@ -251,7 +268,7 @@ pub fn rule_items(answer: &str, rubric: &[RubricPoint]) -> ItemGrade {
     } else {
         (String::new(), hints)
     };
-    ItemGrade { diem: weighted(rubric, &items), items, nhan_xet, goi_y, cach_cham: GradedBy::Rule, du_phong: None }
+    ItemGrade { diem: weighted(rubric, &phan), items, nhan_xet, goi_y, cach_cham: GradedBy::Rule, du_phong: None }
 }
 
 /// JSON mô hình trả cho `Task::Grade`. Trường thừa (kể cả `diem`) bị bỏ qua.
@@ -279,10 +296,13 @@ fn first_json_object<T: for<'de> Deserialize<'de>>(reply: &str) -> Option<T> {
     serde_json::from_str(reply.get(start..=end)?).ok()
 }
 
-/// Gộp phán định của mô hình với từ khoá theo từng ý (design D2, D3, D4).
+/// Đọc phán định của mô hình theo từng ý (change `add-exam-style`, thay D2 cũ; D3, D4 giữ nguyên).
 ///
-/// - Ý đạt khi mô hình báo đạt **và** `trich` nằm trong bài làm, hoặc khi khớp từ khoá. Mô
-///   hình báo đạt mà trích dẫn bịa thì ý không đạt (trừ khi khớp từ khoá).
+/// - Mô hình đã chấm thì theo mô hình: báo không đạt là không đạt, dù bài có từ khoá ("miêu tả
+///   chứ không phải biểu cảm" không được điểm ý "biểu cảm").
+/// - Ý đạt khi mô hình báo đạt **và** `trich` nằm trong bài làm. Trích dẫn bịa thì ý chỉ đạt khi
+///   từ khoá xác nhận.
+/// - Ý đếm số lượng (`so_can`) luôn đếm bằng từ khoá: mô hình nhỏ hay cho đủ khi mới nêu một.
 /// - `trich` trả về là đoạn nguyên văn trong bài làm, kể cả khi mô hình thêm dấu.
 /// - Điểm tính từ trọng số ý đạt; điểm mô hình tự cho bị bỏ qua.
 /// - Góp ý lộ nội dung hay từ khoá của ý còn thiếu bị thay bằng gợi ý soạn sẵn của ý thiếu đầu.
@@ -296,19 +316,23 @@ pub fn merge_model(answer: &str, rubric: &[RubricPoint], reply: &str) -> Option<
     }
     let answer = vn_text::to_nfc(answer);
     let spans = syllable_spans(&answer);
-    let items: Vec<ItemVerdict> = rubric
+    let (items, phan): (Vec<ItemVerdict>, Vec<f32>) = rubric
         .iter()
         .zip(&verdicts.y)
         .enumerate()
         .map(|(i, (point, verdict))| {
-            let from_model = match (&verdict.trich, verdict.dat) {
-                (Some(trich), true) => find_quote(&answer, &spans, trich),
-                _ => None,
-            };
-            let trich = from_model.or_else(|| keyword_quote(&answer, &spans, point));
-            ItemVerdict { i, dat: trich.is_some(), trich: trich.unwrap_or_default() }
+            if point.so_can.is_some_and(|n| n > 1) {
+                return keyword_verdict(&answer, &spans, i, point);
+            }
+            if !verdict.dat {
+                return (ItemVerdict { i, dat: false, trich: String::new() }, 0.0);
+            }
+            match verdict.trich.as_deref().and_then(|t| find_quote(&answer, &spans, t)) {
+                Some(trich) => (ItemVerdict { i, dat: true, trich }, 1.0),
+                None => keyword_verdict(&answer, &spans, i, point),
+            }
         })
-        .collect();
+        .unzip();
     let missing: Vec<&RubricPoint> = items.iter().filter(|v| !v.dat).map(|v| &rubric[v.i]).collect();
     let fallback_hint = missing.first().map(|p| p.goi_y.clone()).unwrap_or_default();
     let clean = |text: Option<String>| {
@@ -325,7 +349,7 @@ pub fn merge_model(answer: &str, rubric: &[RubricPoint], reply: &str) -> Option<
         hint if hint.is_empty() => fallback_hint.clone(),
         hint => hint,
     };
-    Some(ItemGrade { diem: weighted(rubric, &items), items, nhan_xet, goi_y, cach_cham: GradedBy::Model, du_phong: None })
+    Some(ItemGrade { diem: weighted(rubric, &phan), items, nhan_xet, goi_y, cach_cham: GradedBy::Model, du_phong: None })
 }
 
 /// Số âm tiết liền nhau lấy từ nội dung một ý còn thiếu đủ để coi góp ý là lộ ý ("bị người
@@ -412,8 +436,8 @@ mod tests {
 
     fn rubric() -> Vec<RubricPoint> {
         vec![
-            RubricPoint { y: "Mùa thu".into(), tu_khoa: vec!["mùa thu".into(), "trời thu".into()], goi_y: "Cảnh trong bài thuộc mùa nào?".into(), trong_so: 1.0 },
-            RubricPoint { y: "Tĩnh lặng".into(), tu_khoa: vec!["tĩnh lặng".into(), "yên tĩnh".into(), "vắng".into()], goi_y: "Âm thanh trong bài thế nào?".into(), trong_so: 1.0 },
+            RubricPoint { y: "Mùa thu".into(), tu_khoa: vec!["mùa thu".into(), "trời thu".into()], goi_y: "Cảnh trong bài thuộc mùa nào?".into(), trong_so: 1.0, so_can: None },
+            RubricPoint { y: "Tĩnh lặng".into(), tu_khoa: vec!["tĩnh lặng".into(), "yên tĩnh".into(), "vắng".into()], goi_y: "Âm thanh trong bài thế nào?".into(), trong_so: 1.0, so_can: None },
         ]
     }
 
@@ -538,19 +562,41 @@ mod tests {
         assert!(merge_model(BAI_A, &r, &reply(&[(true, "a"), (true, "b"), (false, "")], "")).is_none(), "thừa một ý");
     }
 
+    // add-exam-style: mô hình đã chấm thì từ khoá không cứu ý mô hình báo thiếu.
     #[test]
-    fn tu_khoa_giu_y_mo_hinh_bo_sot() {
-        // Mô hình nói ý 1 không đạt nhưng bài có từ khoá: vẫn đạt, trích là đoạn khớp từ khoá.
-        let g = merge_model(BAI_B, &banh_troi(), &reply(&[(false, ""), (false, "")], "")).unwrap();
-        assert_eq!(g.items[0], ItemVerdict { i: 0, dat: true, trich: "thủy chung".into() });
-        assert!(g.diem >= rule_items(BAI_B, &banh_troi()).diem);
+    fn mo_hinh_bao_thieu_thi_tu_khoa_khong_cuu() {
+        let r = vec![RubricPoint { y: "Biểu cảm".into(), tu_khoa: vec!["biểu cảm".into()], goi_y: "Tác giả kể, tả hay bộc lộ cảm xúc?".into(), trong_so: 1.0, so_can: None }];
+        let bai = "Miêu tả chứ không phải biểu cảm";
+        let g = merge_model(bai, &r, &reply(&[(false, "")], "")).unwrap();
+        assert_eq!((g.items[0].dat, g.diem), (false, 0.0));
+        assert_eq!(rule_items(bai, &r).diem, 1.0, "chấm từ khoá vẫn nhầm: chỉ dùng khi không có mô hình");
+        // Mô hình báo đạt nhưng chép sai trích dẫn: từ khoá xác nhận thì vẫn đạt.
+        let g = merge_model("Đó là biểu cảm.", &r, &reply(&[(true, "phương thức biểu cảm")], "")).unwrap();
+        assert_eq!(g.items[0], ItemVerdict { i: 0, dat: true, trich: "biểu cảm".into() });
+    }
+
+    // add-exam-style: "ghi lại ba hình ảnh" tính điểm theo số hình ảnh nêu đúng, ở cả hai cách chấm.
+    #[test]
+    fn y_dem_so_luong_tinh_theo_ti_le() {
+        let r: Vec<RubricPoint> = serde_json::from_value(json!([{
+            "y": "Ba hình ảnh trong bài", "tu_khoa": ["hàng cau", "giọt sương", "bếp lửa", "khoai nướng"], "goi_y": "Em đọc lại hai khổ thơ.", "so_can": 3
+        }])).unwrap();
+        for (bai, diem, dat) in [("hàng cau, giọt sương, bếp lửa", 1.0, true), ("giọt sương", 1.0 / 3.0, false), ("hàng cau, dòng sông, giot suong", 2.0 / 3.0, false), ("dòng sông", 0.0, false)] {
+            for g in [rule_items(bai, &r), merge_model(bai, &r, &reply(&[(true, bai)], "")).unwrap()] {
+                assert!((g.diem - diem).abs() < 1e-6, "{bai}: {}", g.diem);
+                assert_eq!(g.items[0].dat, dat, "{bai}");
+            }
+        }
+        assert_eq!(rule_items("giọt sương và hàng cau", &r).items[0].trich, "hàng cau, giọt sương");
+        // Rubric cũ không có `so_can`: khoá không được ghi ra, nên băm rubric không đổi.
+        assert!(!serde_json::to_string(&rubric()).unwrap().contains("so_can"));
     }
 
     #[test]
     fn loc_gop_y_lo_tu_khoa_cua_y_thieu() {
         let r = vec![
-            RubricPoint { y: "Mẹ hy sinh".into(), tu_khoa: vec!["hy sinh".into()], goi_y: "Mẹ đã làm gì cho con?".into(), trong_so: 1.0 },
-            RubricPoint { y: "Tình mẫu tử".into(), tu_khoa: vec!["tình mẹ".into()], goi_y: "Câu cuối nói về tình cảm nào?".into(), trong_so: 1.0 },
+            RubricPoint { y: "Mẹ hy sinh".into(), tu_khoa: vec!["hy sinh".into()], goi_y: "Mẹ đã làm gì cho con?".into(), trong_so: 1.0, so_can: None },
+            RubricPoint { y: "Tình mẫu tử".into(), tu_khoa: vec!["tình mẹ".into()], goi_y: "Câu cuối nói về tình cảm nào?".into(), trong_so: 1.0, so_can: None },
         ];
         let reply = r#"{"y": [{"dat": true, "trich": "hy sinh"}, {"dat": false, "trich": ""}],
                         "nhan_xet": "Em đã thấy mẹ hy sinh.", "goi_y": "Em hãy nói về tình mẹ"}"#;

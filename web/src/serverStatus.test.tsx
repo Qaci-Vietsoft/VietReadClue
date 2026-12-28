@@ -47,7 +47,7 @@ async function open(path = "/lop") {
   root = createRoot(host);
   await act(async () => {
     root.render(
-      <MemoryRouter initialEntries={[path]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <MemoryRouter initialEntries={[path]}>
         <ServerStatusProvider>
           <ServerBanner />
           <ClassPage />

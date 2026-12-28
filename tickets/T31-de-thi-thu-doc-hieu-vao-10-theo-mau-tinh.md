@@ -40,4 +40,10 @@ Học sinh lớp 9 làm đề Đọc hiểu đúng mẫu Hà Nội 2026 có gi�
 | T31-5 | MVP | Chữa đề, GV giao đề cho lớp | FR-074, FR-075 | 6, 7, 8 | T26-5, T31-2, T31-4, T27-2 |
 | T31-3 | MVP | 2 đề Hà Nội 2026 | FR-071 | 2 | T31-1, T25-2 |
 
+## Cập nhật 26/12/2026: ra đề theo phong cách đề thật
+
+Change [`add-exam-style`](../openspec/changes/add-exam-style/). Đã có: khung Hà Nội 2026, cuối kì I lớp 6 và 7; bộ kiểm chặn đề lệch khung và quá dễ; `draft-content --exam` (task 2.2); 4 đề nháp trong `content/exams/`, gồm 2 đề theo mẫu Hà Nội cho T31-3.
+
+Còn chờ giáo viên Ngữ văn: duyệt theo [phiếu duyệt](../content/exams/PHIEU-DUYET.md), chốt các giả định trong khung.
+
 Test case của từng phần: tab Test case trong `docs/readclue-features.xlsx`.

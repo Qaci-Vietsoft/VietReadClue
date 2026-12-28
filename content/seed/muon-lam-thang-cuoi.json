@@ -152,6 +152,94 @@
       "evidence": [
         "Đêm thu buồn lắm chị Hằng ơi!"
       ]
+    },
+    {
+      "id": "6ba81bd1-0c2c-5408-a6a2-0a6b0db1108c",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ.",
+      "rubric": [
+        {
+          "y": "Thất ngôn bát cú Đường luật",
+          "tu_khoa": [
+            "thất ngôn bát cú",
+            "tám câu bảy chữ",
+            "bảy chữ tám câu"
+          ],
+          "goi_y": "Em đếm số chữ trong mỗi dòng và số dòng của bài."
+        }
+      ],
+      "evidence": [
+        "Đêm thu buồn lắm chị Hằng ơi"
+      ],
+      "explanation": "Tám câu, mỗi câu bảy chữ: thất ngôn bát cú Đường luật."
+    },
+    {
+      "id": "3538f4ef-9507-59ff-96bb-88069b25fd1f",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai từ ngữ trực tiếp bộc lộ tâm trạng của nhà thơ trong hai câu đầu.",
+      "rubric": [
+        {
+          "y": "Ghi đúng hai từ ngữ",
+          "tu_khoa": [
+            "buồn",
+            "chán"
+          ],
+          "goi_y": "Mỗi câu có một từ gọi thẳng tên tâm trạng.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Đêm thu buồn lắm chị Hằng ơi",
+        "Trần thế em nay chán nửa rồi"
+      ],
+      "explanation": "Hai từ “buồn” và “chán” gọi thẳng tên tâm trạng nhà thơ."
+    },
+    {
+      "id": "aa0643e2-aff5-5c36-b360-337380131a4d",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Cách gọi “chị Hằng”, xưng “em” cùng lời xin “Cành đa xin chị nhắc lên chơi” cho thấy tình cảm và tính cách gì của nhà thơ?",
+      "rubric": [
+        {
+          "y": "Coi trăng như người thân, gần gũi",
+          "tu_khoa": [
+            "thân mật",
+            "gần gũi",
+            "thân thiết",
+            "thân tình",
+            "như người thân",
+            "như chị em",
+            "bầu bạn",
+            "tri kỉ",
+            "tri âm"
+          ],
+          "goi_y": "Ta thường gọi ai bằng “chị” và xưng “em”?"
+        },
+        {
+          "y": "Hồn nhiên, tinh nghịch, có nét ngông",
+          "tu_khoa": [
+            "hồn nhiên",
+            "tinh nghịch",
+            "hóm hỉnh",
+            "dí dỏm",
+            "ngông",
+            "phóng khoáng",
+            "bay bổng",
+            "lãng mạn"
+          ],
+          "goi_y": "Một người lớn xin lên trăng chơi thì tính nết ra sao?"
+        }
+      ],
+      "evidence": [
+        "Cành đa xin chị nhắc lên chơi",
+        "Đêm thu buồn lắm chị Hằng ơi"
+      ],
+      "explanation": "Nhà thơ coi trăng như người chị thân thiết và ngỏ lời xin hồn nhiên, có nét ngông."
     }
   ]
 }

@@ -93,6 +93,8 @@ Phương án đã cân nhắc: (a) thêm trường phẳng vào `GradedAnswer`. 
 
 ### D2. Gộp phán định mô hình với từ khoá theo từng ý
 
+> Sửa ngày 26/12/2026 (change `add-exam-style`): khi mô hình đã chấm thì theo mô hình. Từ khoá chỉ xác nhận ý mô hình báo đạt nhưng trích sai, đếm các ý có `so_can`, và chấm thay khi mô hình lỗi hoặc tắt. Lý do: với bài tự luận, quy tắc cũ cho điểm cả câu nói ngược ý hoặc chép từ khoá. Đoạn dưới là quyết định ban đầu, giữ để tra cứu.
+
 Ý đạt nếu (mô hình báo `dat` và `trich` hợp lệ) **hoặc** khớp từ khoá. Khi chỉ khớp từ khoá thì `trich` là đoạn khớp từ khoá. Cách này giữ bảo đảm cũ "điểm không thấp hơn điểm từ khoá" mà không lấy điểm mô hình tự cho. Phương án chỉ tin mô hình bị loại: mô hình chặt hơn giáo viên với diễn đạt ngắn thì học sinh mất điểm ý đã có từ khoá do giáo viên soạn. T24 đo đúng hàm gộp này, tức là đúng kết quả học sinh nhận.
 
 ### D3. Kiểm `trich` bằng dãy âm tiết đã bỏ dấu, trả về nguyên văn

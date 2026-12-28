@@ -9,18 +9,23 @@
 
 pub mod attempt;
 pub mod auth;
+pub mod consent;
 pub mod content;
 pub mod eval;
 pub mod coverage;
+pub mod demo;
 pub mod drafting;
 pub mod export;
 pub mod exam;
 pub mod exam_bank;
+pub mod exam_style;
 pub mod gate;
 pub mod grade_cache;
 pub mod grading;
 pub mod limits;
 pub mod model_budget;
+pub mod pilot;
+pub mod report;
 pub mod revision;
 pub mod text;
 
@@ -69,6 +74,10 @@ pub struct AppState {
     /// Chế độ xem trước kho đề (`READCLUE_EXAM_BANK_PREVIEW=1`, T38): bật thì đường học sinh trả cả
     /// văn bản chưa rõ quyền sử dụng. Chỉ dùng ở máy thử nghiệm nội bộ; bản trên mạng để tắt.
     pub exam_bank_preview: bool,
+    /// Cổng đồng ý của phụ huynh (T29). Mặc định tắt; máy chủ thật đọc [`consent::Consent::from_env`].
+    pub consent: Arc<consent::Consent>,
+    /// Khoá xem số liệu thử nghiệm (`READCLUE_PILOT_KEY`); `None` thì trang thống kê tắt.
+    pub pilot_key: Option<Arc<str>>,
 }
 
 impl AppState {
@@ -89,7 +98,21 @@ impl AppState {
             attempt_key: Arc::new(attempt::AttemptKey::random()),
             spent: Arc::default(),
             exam_bank_preview: false,
+            consent: Arc::default(),
+            pilot_key: None,
         }
+    }
+
+    /// Đặt cổng đồng ý của phụ huynh (xem [`consent::Consent`]).
+    pub fn with_consent(mut self, consent: consent::Consent) -> Self {
+        self.consent = Arc::new(consent);
+        self
+    }
+
+    /// Bật trang số liệu thử nghiệm; khoá ngắn hơn 12 ký tự coi như không đặt.
+    pub fn with_pilot_key(mut self, key: Option<String>) -> Self {
+        self.pilot_key = key.map(|k| k.trim().to_string()).filter(|k| k.len() >= 12).map(Arc::from);
+        self
     }
 
     /// Bật xem trước kho đề (xem [`exam_bank_preview_from_env`]).

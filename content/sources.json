@@ -1,0 +1,49 @@
+{
+  "ghi_chu": "Bản AI điền sẵn từ các tệp hiện có, CHỜ người phụ trách nội dung xác nhận (T02). Tác giả hết bảo hộ khi đã mất hơn 50 năm. Tuỳ bản in, phần chú giải của nhà xuất bản vẫn còn quyền.",
+  "xac_nhan": null,
+  "tac_gia": [
+    {
+      "ten": "Hồ Xuân Hương",
+      "nam_mat": 1822,
+      "nguon_goi_y": [
+        "Thơ Hồ Xuân Hương (thơ Nôm truyền tụng)"
+      ],
+      "ghi_chu": "Năm mất theo phỏng đoán của giới nghiên cứu."
+    },
+    {
+      "ten": "Bà Huyện Thanh Quan",
+      "nam_mat": 1848,
+      "nguon_goi_y": [
+        "Hợp tuyển thơ văn Việt Nam thế kỉ XVIII – nửa đầu thế kỉ XIX"
+      ]
+    },
+    {
+      "ten": "Nguyễn Khuyến",
+      "nam_mat": 1909,
+      "nguon_goi_y": [
+        "Thơ văn Nguyễn Khuyến"
+      ]
+    },
+    {
+      "ten": "Tản Đà",
+      "nam_mat": 1939,
+      "nguon_goi_y": [
+        "Khối tình con"
+      ]
+    },
+    {
+      "ten": "Trần Tế Xương",
+      "nam_mat": 1907,
+      "nguon_goi_y": [
+        "Thơ văn Trần Tế Xương"
+      ]
+    }
+  ],
+  "dan_gian": [
+    "Ca dao",
+    "Tục ngữ",
+    "Truyền thuyết",
+    "Truyện cổ tích"
+  ],
+  "tu_viet": "Văn bản `original` phải ghi `editor`: người hoặc nhóm chịu trách nhiệm biên tập. AI viết nháp thì ghi rõ trong license_note."
+}

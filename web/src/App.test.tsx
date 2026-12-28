@@ -15,7 +15,7 @@ async function open(url: string, grade: Grade, goal?: Goal) {
   const profile = defaultProfile(grade);
   save({ ...empty(), profile: { ...profile, goal: goal ?? profile.goal, status: "done" } });
   await act(async () => {
-    root.render(<MemoryRouter initialEntries={[url]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><App /></MemoryRouter>);
+    root.render(<MemoryRouter initialEntries={[url]}><App /></MemoryRouter>);
   });
   await act(async () => {});
 }

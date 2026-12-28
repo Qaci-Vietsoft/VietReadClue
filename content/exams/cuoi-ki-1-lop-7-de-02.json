@@ -1,0 +1,305 @@
+{
+  "slug": "cuoi-ki-1-lop-7-de-02",
+  "mau": "cuoi-ki-1-lop-7-2026",
+  "ten": "Cuối kì I lớp 7 · Đề luyện 2",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản và câu hỏi do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-lop-hoc-lung-deo",
+        "title": "Lớp học lưng đèo",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue soạn cho đề luyện",
+        "license": "original",
+        "license_note": "Văn bản do nhóm soạn với trợ giúp của AI, không trích từ tác phẩm có sẵn.",
+        "genre": "tho",
+        "grade": 7,
+        "body": "Cô lên bản nhỏ\nKhi núi còn mơ\nSương giăng trắng cửa\nSuối ngân như thơ.\n\nLớp là nhà gỗ\nBảng là ván thông\nGió lùa khe vách\nChữ nghiêng bên dòng.\n\nCó bàn tay nhỏ\nTím vì rét căm\nCô ôm, cô ủ\nNhư ủ chồi măng.\n\nĐêm, đèn một ngọn\nCô ngồi soạn bài\nNgoài kia núi thức\nCanh giấc sương dài.\n\nNay em xuống phố\nHọc tiếp trường to\nMở từng trang vở\nThấy bàn tay cô.\n\nMai em trở lại\nLớp gỗ lưng đèo\nThắp thêm ngọn lửa\nCho đàn em theo."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "8d0a8b0c-6e90-5e83-beba-b9f5b4b79c24",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Thể thơ bốn chữ",
+          "tu_khoa": [
+            "bốn chữ",
+            "4 chữ",
+            "bốn tiếng",
+            "4 tiếng"
+          ],
+          "goi_y": "Em đếm số chữ trong mỗi dòng thơ.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Cô lên bản nhỏ"
+      ],
+      "explanation": "Mỗi dòng có bốn chữ."
+    },
+    {
+      "so": 2,
+      "id": "ec024ab6-dbdd-5ca4-8c7a-d8fc547cebc8",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Bài thơ có kể chuyện, nhưng kể để làm gì: thuật lại việc hay bộc lộ tình cảm?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Thấy bàn tay cô"
+      ],
+      "explanation": "Cảnh và việc trong bài được nêu ra để bộc lộ tình cảm."
+    },
+    {
+      "so": 3,
+      "id": "2e3e20ac-1c7c-5c81-be8d-48a98d6e3e86",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm một phó từ ở khổ thơ thứ nhất và một số từ ở khổ thơ thứ tư.",
+      "rubric": [
+        {
+          "y": "Phó từ “còn”",
+          "tu_khoa": [
+            "còn"
+          ],
+          "goi_y": "Từ nào đứng trước động từ “mơ”, cho biết việc ấy vẫn tiếp diễn?",
+          "trong_so": 1
+        },
+        {
+          "y": "Số từ “một”",
+          "tu_khoa": [
+            "một"
+          ],
+          "goi_y": "Trong đêm, cô có mấy ngọn đèn?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Khi núi còn mơ",
+        "Đêm, đèn một ngọn"
+      ],
+      "explanation": "“Còn” bổ sung ý tiếp diễn cho “mơ”; “một” chỉ số lượng ngọn đèn."
+    },
+    {
+      "so": 4,
+      "id": "8bf06a44-9f9d-5010-aafe-f5bd42503b2d",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba từ ngữ, hình ảnh cho thấy điều kiện học tập khó khăn ở khổ thơ thứ hai và thứ ba.",
+      "rubric": [
+        {
+          "y": "Ba trong các hình ảnh: lớp là nhà gỗ, bảng là ván thông, gió lùa khe vách, bàn tay tím vì rét căm",
+          "tu_khoa": [
+            "nhà gỗ",
+            "ván thông",
+            "gió lùa",
+            "rét căm"
+          ],
+          "goi_y": "Em nhìn vào chỗ học, đồ dùng và thời tiết.",
+          "trong_so": 1,
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Lớp là nhà gỗ",
+        "Bảng là ván thông",
+        "Gió lùa khe vách",
+        "Tím vì rét căm"
+      ],
+      "explanation": "Các hình ảnh cho thấy lớp học đơn sơ và cái rét vùng cao."
+    },
+    {
+      "so": 5,
+      "id": "80faf469-a2bf-5a7f-8329-fa506869203b",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ so sánh trong khổ thơ thứ ba.",
+      "rubric": [
+        {
+          "y": "Chỉ ra: cô ủ bàn tay nhỏ của học trò như ủ chồi măng",
+          "tu_khoa": [
+            "chồi măng"
+          ],
+          "goi_y": "Cô sưởi tay cho em nhỏ được ví với việc gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Gợi sự non nớt, bé bỏng của học trò",
+          "tu_khoa": [
+            "non nớt",
+            "bé bỏng",
+            "yếu ớt",
+            "mong manh",
+            "bé nhỏ",
+            "nhỏ bé"
+          ],
+          "goi_y": "Mầm cây mới nhú có đặc điểm gì giống các em?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm nổi bật tình yêu thương, sự nâng niu của cô",
+          "tu_khoa": [
+            "yêu thương",
+            "nâng niu",
+            "chăm sóc",
+            "che chở",
+            "chở che",
+            "dịu dàng",
+            "ân cần",
+            "chăm chút"
+          ],
+          "goi_y": "Người ta phải đối xử với mầm cây non thế nào? Cô thì sao?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Cô ôm, cô ủ",
+        "Như ủ chồi măng"
+      ],
+      "explanation": "Học trò như mầm non cần được giữ ấm, còn cô là người chăm chút cho mầm ấy."
+    },
+    {
+      "so": 6,
+      "id": "be86f182-fcf1-51d9-9fc8-ae74aa268d4d",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hình ảnh “ngọn lửa” ở khổ thơ cuối gợi cho em điều gì? Từ đó, nêu nội dung chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "“Ngọn lửa”: tri thức, tình thương, niềm tin được truyền tiếp",
+          "tu_khoa": [
+            "tri thức",
+            "kiến thức",
+            "tình thương",
+            "tình yêu thương",
+            "ước mơ",
+            "niềm tin",
+            "hi vọng",
+            "hy vọng",
+            "con chữ"
+          ],
+          "goi_y": "Người học trò trở về để đem cho các em nhỏ điều gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tấm lòng tận tuỵ của cô giáo vùng cao",
+          "tu_khoa": [
+            "tận tuỵ",
+            "tận tụy",
+            "tận tâm",
+            "hi sinh",
+            "hy sinh",
+            "hết lòng",
+            "yêu nghề",
+            "tâm huyết"
+          ],
+          "goi_y": "Cô lên bản, ủ tay cho trò, thức soạn bài: cô là người thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lòng biết ơn và mong muốn tiếp nối của học trò",
+          "tu_khoa": [
+            "biết ơn",
+            "tri ân",
+            "tiếp nối",
+            "tiếp bước",
+            "nối tiếp",
+            "đền đáp"
+          ],
+          "goi_y": "Vì sao người học trò muốn quay về lớp cũ?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Cô ngồi soạn bài",
+        "Thắp thêm ngọn lửa",
+        "Cho đàn em theo"
+      ],
+      "explanation": "Ngọn lửa cô thắp được người học trò mang về thắp tiếp."
+    },
+    {
+      "so": 7,
+      "id": "a905f69e-c987-540a-8462-262da2307dc1",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn ngắn (5–7 câu) trình bày cảm xúc của em sau khi đọc bài thơ.",
+      "rubric": [
+        {
+          "y": "Nêu được cảm xúc của bản thân về bài thơ",
+          "tu_khoa": [
+            "xúc động",
+            "bồi hồi",
+            "thấm thía",
+            "rất thích",
+            "ấm áp",
+            "cảm phục",
+            "kính trọng",
+            "biết ơn"
+          ],
+          "goi_y": "Đọc xong khổ cuối, trong lòng em thấy thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Chỉ ra từ ngữ, hình ảnh gợi nên cảm xúc và lí giải",
+          "tu_khoa": [
+            "hình ảnh",
+            "câu thơ",
+            "dòng thơ",
+            "khổ thơ",
+            "chi tiết",
+            "từ ngữ"
+          ],
+          "goi_y": "Chỗ nào trong bài làm em dừng lại lâu nhất? Vì sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ với thầy cô của mình hoặc việc em sẽ làm",
+          "tu_khoa": [
+            "thầy cô",
+            "cô giáo em",
+            "cô giáo của em",
+            "thầy giáo",
+            "em sẽ",
+            "học tốt"
+          ],
+          "goi_y": "Bài thơ khiến em nghĩ tới ai, muốn làm gì cho người ấy?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Thấy bàn tay cô"
+      ],
+      "explanation": "Đoạn văn cần cảm xúc riêng gắn với hình ảnh cụ thể, không kể lại bài thơ."
+    }
+  ]
+}

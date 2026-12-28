@@ -5,6 +5,7 @@
   "source": "Văn bản nghị luận do nhóm ReadClue viết",
   "license": "original",
   "license_note": "Nhóm ReadClue viết (có AI hỗ trợ). Cần giáo viên soát lại trước khi dùng với học sinh.",
+  "editor": "Nhóm ReadClue",
   "genre": "nghi_luan",
   "grade": 9,
   "body": "Tin nhắn kiểu “ko bít j lun” hay “hôm nay mood hơi down” xuất hiện hằng ngày trên mạng xã hội. Có người cho rằng đó chỉ là cách nói vui, nhanh và tiện. Tôi cho rằng chúng ta cần tỉnh táo hơn với cách viết này.\nPhải thừa nhận, viết tắt giúp gõ nhanh, còn một vài từ mượn giúp diễn đạt điều tiếng Việt chưa có từ tương ứng. Ngôn ngữ vốn luôn vận động, không thể đứng yên.\nNhưng vấn đề nằm ở thói quen. Khi ngày nào cũng viết tắt, nhiều bạn mang luôn lối viết ấy vào bài kiểm tra, vào đơn từ. Có bạn viết bài văn nghị luận mà chêm cả câu “nói chung là nó khá ok”. Thói quen nhỏ đã làm hỏng một kĩ năng lớn: viết đúng, viết chuẩn.\nHơn nữa, lạm dụng tiếng nước ngoài khi tiếng Việt đã có từ đủ nghĩa là tự làm nghèo tiếng mẹ đẻ. Những từ buồn, chán, hụt hẫng, trống trải đều tinh tế hơn một chữ “down” chung chung.\nGiữ gìn tiếng Việt không có nghĩa là cấm viết tắt hay cấm từ mượn. Điều cần thiết là biết dùng đúng chỗ. Nhắn tin vui với bạn thân có thể thoải mái, nhưng bài làm, thư từ, bài đăng nơi công cộng thì nên viết đúng chính tả, rõ ràng.\nTiếng Việt là tài sản cha ông để lại qua hàng nghìn năm. Mỗi người dùng tiếng Việt cẩn thận hơn một chút, tài sản ấy sẽ còn giàu đẹp mãi.",
@@ -140,6 +141,97 @@
       "evidence": [
         "Tôi cho rằng chúng ta cần tỉnh táo hơn với cách viết này"
       ]
+    },
+    {
+      "id": "cad11d6a-9126-5a96-83fb-19a7ed287b5d",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định vấn đề nghị luận của văn bản.",
+      "rubric": [
+        {
+          "y": "Cách dùng, việc giữ gìn tiếng Việt trên mạng xã hội",
+          "tu_khoa": [
+            "tiếng việt trên mạng",
+            "giữ gìn tiếng việt",
+            "giữ tiếng việt",
+            "dùng tiếng việt",
+            "sử dụng tiếng việt",
+            "viết tắt"
+          ],
+          "goi_y": "Em đọc nhan đề và xem người viết bàn về cách viết nào."
+        }
+      ],
+      "evidence": [
+        "Tôi cho rằng chúng ta cần tỉnh táo hơn với cách viết này"
+      ],
+      "explanation": "Văn bản bàn về việc giữ gìn tiếng Việt khi viết trên mạng xã hội."
+    },
+    {
+      "id": "e6826684-b91a-51cd-8b77-3e893bf23112",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba từ tiếng Việt mà người viết cho là tinh tế hơn chữ “down”.",
+      "rubric": [
+        {
+          "y": "Ghi đúng ba từ",
+          "tu_khoa": [
+            "buồn",
+            "chán",
+            "hụt hẫng",
+            "trống trải"
+          ],
+          "goi_y": "Em tìm câu văn liệt kê các từ chỉ tâm trạng.",
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Những từ buồn, chán, hụt hẫng, trống trải đều tinh tế hơn một chữ “down” chung chung"
+      ],
+      "explanation": "Buồn, chán, hụt hẫng, trống trải."
+    },
+    {
+      "id": "e99f789a-790d-5ad4-8f1f-937de5bca69a",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao người viết gọi tiếng Việt là “tài sản cha ông để lại qua hàng nghìn năm”? Cách gọi ấy nhắc nhở người đọc điều gì?",
+      "rubric": [
+        {
+          "y": "Vì tiếng Việt quý giá, được bao thế hệ vun đắp",
+          "tu_khoa": [
+            "quý giá",
+            "quý báu",
+            "vốn quý",
+            "giá trị",
+            "di sản",
+            "truyền thống",
+            "văn hóa",
+            "bao thế hệ",
+            "nhiều thế hệ"
+          ],
+          "goi_y": "Ta thường gọi thứ như thế nào là “tài sản”?"
+        },
+        {
+          "y": "Mỗi người cần có trách nhiệm trân trọng, gìn giữ",
+          "tu_khoa": [
+            "trách nhiệm",
+            "trân trọng",
+            "gìn giữ",
+            "bảo vệ",
+            "phát huy",
+            "yêu quý",
+            "nâng niu",
+            "có ý thức"
+          ],
+          "goi_y": "Được nhận một thứ như vậy, em nên cư xử với nó ra sao?"
+        }
+      ],
+      "evidence": [
+        "Tiếng Việt là tài sản cha ông để lại qua hàng nghìn năm"
+      ],
+      "explanation": "Gọi là “tài sản” để nói tiếng Việt quý giá, nhiều thế hệ vun đắp, nên mỗi người có trách nhiệm gìn giữ."
     }
   ]
 }

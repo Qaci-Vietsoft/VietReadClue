@@ -150,6 +150,93 @@
       "evidence": [
         "Dừng chân đứng lại, trời, non, nước"
       ]
+    },
+    {
+      "id": "3892041d-7a91-50ba-93cb-d22234f30cca",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ.",
+      "rubric": [
+        {
+          "y": "Thất ngôn bát cú Đường luật",
+          "tu_khoa": [
+            "thất ngôn bát cú",
+            "tám câu bảy chữ",
+            "bảy chữ tám câu"
+          ],
+          "goi_y": "Em đếm số chữ trong mỗi dòng và số dòng của bài."
+        }
+      ],
+      "evidence": [
+        "Bước tới Đèo Ngang, bóng xế tà"
+      ],
+      "explanation": "Tám câu, mỗi câu bảy chữ: thất ngôn bát cú Đường luật."
+    },
+    {
+      "id": "ae9f2d55-482e-5161-b046-e5e355b9a23b",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai từ láy gợi hình trong câu thơ thứ ba và thứ tư.",
+      "rubric": [
+        {
+          "y": "Ghi đúng hai từ láy",
+          "tu_khoa": [
+            "lom khom",
+            "lác đác"
+          ],
+          "goi_y": "Em nhìn hai tiếng đứng đầu mỗi câu thơ ấy.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Lom khom dưới núi, tiều vài chú",
+        "Lác đác bên sông, chợ mấy nhà"
+      ],
+      "explanation": "Hai từ láy “lom khom”, “lác đác” đứng đầu hai câu thơ."
+    },
+    {
+      "id": "a259ea57-bf3d-57cc-85cd-77d371ce53f4",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra một biện pháp tu từ trong hai câu “Nhớ nước đau lòng, con quốc quốc / Thương nhà mỏi miệng, cái gia gia” và nêu tác dụng.",
+      "rubric": [
+        {
+          "y": "Gọi đúng một biện pháp (phép đối, chơi chữ, đảo ngữ, nhân hoá)",
+          "tu_khoa": [
+            "phép đối",
+            "đối nhau",
+            "đối xứng",
+            "chơi chữ",
+            "đảo ngữ",
+            "nhân hóa",
+            "ẩn dụ"
+          ],
+          "goi_y": "Em so hai câu thơ theo từng vế, hoặc nghĩ xem “quốc”, “gia” còn có nghĩa gì."
+        },
+        {
+          "y": "Diễn tả nỗi nhớ da diết với đất nước, gia đình",
+          "tu_khoa": [
+            "nỗi nhớ",
+            "nhớ thương",
+            "hoài cổ",
+            "da diết",
+            "khắc khoải",
+            "yêu nước",
+            "nhớ quê",
+            "nhớ nhà",
+            "tiếc nuối"
+          ],
+          "goi_y": "Tiếng chim ấy nói hộ lòng nhà thơ điều gì?"
+        }
+      ],
+      "evidence": [
+        "Nhớ nước đau lòng, con quốc quốc",
+        "Thương nhà mỏi miệng, cái gia gia"
+      ],
+      "explanation": "Hai câu dùng phép đối và chơi chữ (quốc là nước, gia là nhà) để diễn tả nỗi nhớ nước, thương nhà da diết."
     }
   ]
 }
