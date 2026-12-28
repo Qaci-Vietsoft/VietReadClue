@@ -11,6 +11,7 @@ import { genreInText } from "../mission";
 import { useProgress } from "../store";
 import { clearAll as clearExams, formatPoints } from "../exam";
 import { typeName, weakTypes } from "../examBank";
+import { LastWeek } from "../components/WeekSummary";
 import { Icon, Layers } from "../components/icons";
 
 /** Điểm trung bình thành chữ em hiểu ngay; màu đi kèm chữ, không dùng đỏ cho phần còn yếu. */
@@ -88,6 +89,8 @@ export function ProgressPage() {
               </ul>
             </section>
           </div>
+
+          <LastWeek />
 
           <section className="card" aria-labelledby="bai-gan-day">
             <h2 id="bai-gan-day">Bài gần đây</h2>

@@ -1,8 +1,10 @@
 import { Link, Navigate } from "react-router-dom";
 import { api } from "../api";
 import { useAsync } from "../components/common";
+import { ExamInvite } from "../components/ExamInvite";
 import { MissionCard } from "../components/MissionCard";
 import { WeekCard } from "../components/WeekCard";
+import { WeekSummary } from "../components/WeekSummary";
 import type { LucideIcon } from "lucide-react";
 import { Highlighter, Icon, Route, ShieldCheck, Target } from "../components/icons";
 import { defaultProfile, lowKeyExams, type Profile } from "../progress";
@@ -30,6 +32,8 @@ export function Home() {
         </div>
       )}
       <h1 className="hello">Chào em, <Greeting profile={progress.profile} /></h1>
+      <WeekSummary />
+      <ExamInvite />
       <div className="today">
         <MissionCard passages={passages.data} error={passages.error} onRetry={passages.reload} />
         <WeekCard progress={progress} />

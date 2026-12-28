@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { api, ApiError, type TeacherAccount as Account } from "../api";
 import { finishRedirectSignIn, firebaseEnabled, firebaseMessage, firebaseSignOut, prepareFirebase, signInWithGoogle, type FirebaseOutcome } from "../firebase";
+import { inAppName, realBrowser } from "../inApp";
 import { ErrorBox } from "./common";
+import { CopyButton } from "./CopyButton";
 
 /**
  * Khối đăng nhập giáo viên bằng Google: nút “Đăng nhập bằng Google”, hoặc tên giáo viên khi đã
@@ -80,7 +82,7 @@ export function TeacherAccount({ token, onToken }: { token: string | null; onTok
 
   if (token && account) {
     return (
-      <div className="card row">
+      <div className="card row account-row">
         <span>Đã đăng nhập: <b>{account.display_name ?? account.email}</b>{account.email.includes("@") && <span className="muted small"> {account.email}</span>}</span>
         {account.is_admin && <span className="chip level">Quản trị</span>}
         <span className="spacer" />
@@ -91,6 +93,16 @@ export function TeacherAccount({ token, onToken }: { token: string | null; onTok
   if (token || mode === undefined) return null;
   if (mode === null) {
     return <div className="notice warn">Máy chủ chưa bật đăng nhập giáo viên nên chưa tạo hay mở lớp được. Học sinh vẫn tự luyện bình thường.</div>;
+  }
+
+  const app = mode === "google" ? inAppName() : null;
+  if (app) {
+    return (
+      <div className="card stack">
+        <p style={{ margin: 0 }}><b>Mở trang này bằng {realBrowser()} để đăng nhập.</b> Google không cho đăng nhập ngay trong {app}. Chép liên kết rồi dán vào {realBrowser()}, hoặc bấm nút ⋯ ở góc màn hình và chọn mở bằng trình duyệt.</p>
+        <div className="row"><CopyButton text={window.location.href} label="Chép liên kết trang này" /></div>
+      </div>
+    );
   }
 
   return (

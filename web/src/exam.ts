@@ -5,7 +5,8 @@
 // `startedAt + phút × 60 − bây giờ`, nên tải lại trang, đóng tab hay ngủ máy đều không làm
 // đồng hồ dừng hay chạy lại từ đầu.
 
-import { api, type ExamDetail, type ExamResult, type ExamSubmitIn, type ExamSummary, type Skill } from "./api";
+import { api, type ExamDetail, type ExamResult, type ExamRevision, type ExamSubmitIn, type ExamSummary, type Skill } from "./api";
+import type { Profile } from "./progress";
 
 const KEY = "readclue.exam.v1";
 /** Còn bấy nhiêu giây thì nhắc "Còn 5 phút". */
@@ -183,10 +184,11 @@ export function buildSubmit(exam: ExamDetail, ip: InProgress, timedOut: boolean,
 
 /**
  * Ghi kết quả vào lịch sử và xoá bài dở dang. Tự luyện: máy chủ không giữ trạng thái nên
- * lần đầu/làm lại lấy từ lịch sử trên máy; học sinh trong lớp (có `submission_id`): máy chủ quyết định.
+ * lần đầu/làm lại lấy từ lịch sử trên máy; học sinh trong lớp (có `submission_id`, hoặc máy chủ báo
+ * `lam_lai` vì bài lớp chỉ ghi lần đầu): máy chủ quyết định.
  */
 export function recordResult(s: ExamStore, exam: ExamSummary, r: ExamResult, timedOut: boolean, now: Date = new Date()): ExamStore {
-  const lan = r.submission_id ? r.lan : isRetake(s, exam.id) ? "lam_lai" : "dau";
+  const lan = r.submission_id || r.lan === "lam_lai" ? r.lan : isRetake(s, exam.id) ? "lam_lai" : "dau";
   const entry: ExamHistoryEntry = {
     examId: exam.id,
     ten: exam.ten,
@@ -202,10 +204,38 @@ export function recordResult(s: ExamStore, exam: ExamSummary, r: ExamResult, tim
   return { inProgress: null, history: [...s.history, entry] };
 }
 
+/** Ghi điểm sau khi chữa bài vào lần làm mới nhất của đề. Điểm lần đầu giữ nguyên. */
+export function recordExamRevision(s: ExamStore, examId: string, rev: ExamRevision): ExamStore {
+  const at = s.history.map((h) => h.examId).lastIndexOf(examId);
+  if (at < 0) return s;
+  const after = new Map(rev.cau.map((c) => [c.so, c.diem_sau_sua]));
+  const entry = s.history[at];
+  const next = { ...entry, tongSauSua: rev.tong_sau_sua, cau: entry.cau.map((c) => ({ ...c, diemSauSua: after.get(c.so) ?? c.diem })) };
+  return { ...s, history: s.history.map((h, i) => (i === at ? next : h)) };
+}
+
 /** Điểm theo thang, dấu phẩy thập phân, tối đa 2 chữ số, bỏ số 0 thừa: 2,5 · 0,67 · 4. */
 export function formatPoints(x: number): string {
   return (Math.round(x * 100) / 100).toLocaleString("vi-VN", { maximumFractionDigits: 2, useGrouping: false });
 }
+
+// ---------- Đề hợp với em ----------
+
+/** Đề có đúng lớp và mục tiêu của em không: ôn vào 10 (hoặc lớp 9) thì đề vào 10, còn lại thì đề kiểm tra của lớp mình. */
+export function examFits(e: ExamSummary, profile: Profile | undefined): boolean {
+  if (!profile) return false;
+  if (profile.goal === "on_thi_10") return e.ky_thi === "vao_10";
+  return profile.grade !== null && e.khoi === profile.grade;
+}
+
+/** Đề mời em làm ở trang chủ: đề hợp đầu tiên em chưa làm. Đang làm dở một đề thì mời làm tiếp đề đó. */
+export function suggestExam(list: ExamSummary[], profile: Profile | undefined, s: ExamStore): ExamSummary | null {
+  const open = list.find((e) => e.id === s.inProgress?.examId);
+  return open ?? list.find((e) => examFits(e, profile) && !isRetake(s, e.id)) ?? null;
+}
+
+/** Nhãn bắt buộc của đề do AI soạn (đề chỉ mở khi giáo viên đã duyệt từng câu). */
+export const AI_EXAM_NOTE = "Bài đọc và câu hỏi do AI soạn, giáo viên đã duyệt.";
 
 // ---------- Nguồn dữ liệu đề ----------
 // Khi máy chủ chưa có API đề (T31-1/T31-4 chưa merge), build với VITE_FAKE_EXAMS=1 để dùng đề giả

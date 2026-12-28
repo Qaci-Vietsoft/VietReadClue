@@ -62,7 +62,7 @@ describe("ôn tập: sửa được một lần nhưng bước ôn theo lần đ
     await act(async () => {
       root.render(
         <ProgressProvider>
-          <MemoryRouter initialEntries={["/on-tap"]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <MemoryRouter initialEntries={["/on-tap"]}>
             <Routes><Route path="/on-tap" element={<Review />} /></Routes>
           </MemoryRouter>
         </ProgressProvider>,

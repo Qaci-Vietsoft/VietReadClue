@@ -24,7 +24,7 @@ async function open(url = "/de-thi") {
   await act(async () => {
     root.render(
       <ProgressProvider>
-        <MemoryRouter initialEntries={[url]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={[url]}>
           <Routes><Route path="/de-thi" element={<><ExamBank /><Probe /></>} /></Routes>
         </MemoryRouter>
       </ProgressProvider>,
@@ -81,8 +81,10 @@ describe("trang Kho đề", () => {
     const link = [...a.querySelectorAll("a")].find((x) => x.textContent?.includes("Xem đề gốc"))!;
     expect(link.getAttribute("target")).toBe("_blank");
     expect(link.getAttribute("rel")).toContain("noopener");
-    // Không lọc: đề thi thử ReadClue vẫn ở cuối trang.
-    expect(host.textContent).toContain("Đề thi thử ReadClue");
+    // Không lọc: đề luyện ReadClue làm được ngay nên đứng trên kho đề đã công bố.
+    const h2 = [...host.querySelectorAll("h2")].map((h) => h.textContent);
+    expect(h2.indexOf("Đề luyện ReadClue")).toBeGreaterThanOrEqual(0);
+    expect(h2.indexOf("Đề luyện ReadClue")).toBeLessThan(h2.indexOf("Đề thi vào 10 đã công bố"));
     expect(host.textContent).toContain("Đề giả Hà Nội (40 phút)");
   });
 
@@ -144,8 +146,8 @@ describe("trang Kho đề", () => {
       "Đề chính thức · Vào 10 · Huế 2026",
       "Đề chính thức · Vào 10 · Tỉnh mẫu A 2026",
     ]);
-    // Đang lọc: phần đề thi thử ẩn, có nút xoá lọc.
-    expect(host.textContent).not.toContain("Đề thi thử ReadClue");
+    // Đang lọc: phần đề luyện ẩn, có nút xoá lọc.
+    expect(host.textContent).not.toContain("Đề luyện ReadClue");
   });
 
   it("doi_bo_loc_ghi_len_url_va_xoa_loc", async () => {

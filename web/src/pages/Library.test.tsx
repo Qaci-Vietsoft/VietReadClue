@@ -19,7 +19,7 @@ let root: Root;
 async function open(url = "/thu-vien") {
   await act(async () => {
     root.render(
-      <MemoryRouter initialEntries={[url]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <MemoryRouter initialEntries={[url]}>
         <ProgressProvider><Library /></ProgressProvider>
       </MemoryRouter>,
     );

@@ -113,7 +113,7 @@ export function Library() {
         </section>
       ))}
       {data && lowKeyExams(progress) && (
-        <p className="library-exams">Muốn thử sức với đề thi thật? <Link to="/de-thi">Xem Kho đề vào lớp 10</Link></p>
+        <p className="library-exams">Muốn thử sức với một đề kiểm tra? <Link to="/de-thi">Xem Kho đề</Link></p>
       )}
     </div>
   );

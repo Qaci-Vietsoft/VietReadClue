@@ -8,6 +8,7 @@ import { PassageView } from "../components/PassageView";
 import { QuestionCard, type Draft } from "../components/QuestionCard";
 import { skillName } from "../labels";
 import { dueReviews, recordReview, type ReviewItem } from "../progress";
+import { reportPractice } from "../pilotEvent";
 import { useProgress } from "../store";
 
 /// Ôn câu sai: mỗi lần một câu, kèm văn bản gốc. Đúng thì câu quay lại sau 3 rồi 7 ngày.
@@ -93,6 +94,7 @@ function ReviewOne({ item, onDone, backLabel = "Về danh sách ôn" }: { item: 
     setErr(null);
     try {
       const r = await api.grade(p.id, [{ question_id: q.id, choice: draft.choice, text: draft.text, evidence: draft.evidence }]);
+      reportPractice();
       const res = r.results[0];
       setResult(res);
       setLanLam(r.lan_lam ?? null);

@@ -4,7 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import type { ChamY, GradedAnswer, Question } from "../api";
-import { choiceExplanations } from "../pages/ReviewQuestions";
+import { choiceExplanations } from "./QuestionEditor";
 import { FALLBACK_NOTICE, QuestionCard, type Draft } from "./QuestionCard";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;

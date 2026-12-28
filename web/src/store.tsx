@@ -39,6 +39,8 @@ export interface MemberCard {
   token: string;
   className: string;
   nickname: string;
+  /** Em ở lớp thử nghiệm (trang lớp ghi lại): mỗi lần tự luyện được báo ẩn danh. */
+  pilot?: boolean;
 }
 
 function read<T>(key: string): T | null {

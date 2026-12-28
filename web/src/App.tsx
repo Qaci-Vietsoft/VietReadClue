@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { lazy, Suspense, useState, type ReactNode } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import type { LucideIcon } from "lucide-react";
 import { RouteEffects } from "./pageTitle";
@@ -34,7 +34,16 @@ import { Teacher } from "./pages/Teacher";
 import { ReviewQuestions } from "./pages/ReviewQuestions";
 import { ExamBank } from "./pages/ExamBank";
 import { TypePractice } from "./pages/TypePractice";
+import { Loading } from "./components/common";
 import { Exam } from "./pages/Exam";
+
+// Trang ít người mở: tải riêng để máy học sinh không phải tải mã của thầy cô.
+const Import = lazy(() => import("./pages/Import").then((m) => ({ default: m.Import })));
+const TeacherPassage = lazy(() => import("./pages/TeacherPassage").then((m) => ({ default: m.TeacherPassage })));
+const ParentReport = lazy(() => import("./pages/ParentReport").then((m) => ({ default: m.ParentReport })));
+const Policy = lazy(() => import("./pages/Policy").then((m) => ({ default: m.Policy })));
+const Preorder = lazy(() => import("./pages/Preorder").then((m) => ({ default: m.Preorder })));
+const PilotStats = lazy(() => import("./pages/PilotStats").then((m) => ({ default: m.PilotStats })));
 
 /**
  * Khung trang theo VietNotion (design system VietSoft): máy tính có thanh bên trái và vùng nội
@@ -53,6 +62,7 @@ export function App() {
           <TopBar />
           <ServerBanner />
           <main id="noi-dung" tabIndex={-1}>
+            <Suspense fallback={<Loading />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/thu-vien" element={<Library />} />
@@ -65,11 +75,20 @@ export function App() {
               <Route path="/on-tap" element={<Review />} />
               <Route path="/tien-do" element={<ProgressPage />} />
               <Route path="/lop" element={<ClassPage />} />
+              <Route path="/vao-lop/:code" element={<ClassPage />} />
               <Route path="/giao-vien" element={<Teacher />} />
+              <Route path="/giao-vien/nhap" element={<Import />} />
+              <Route path="/giao-vien/van-ban/:id" element={<TeacherPassage />} />
+              <Route path="/giao-vien/bao-cao/:lop/:hs" element={<ParentReport />} />
+              <Route path="/chinh-sach" element={<Policy />} />
+              <Route path="/dat-truoc/:code" element={<Preorder />} />
+              <Route path="/thong-ke-thu-nghiem" element={<PilotStats />} />
               <Route path="/duyet" element={<ReviewQuestions />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </Suspense>
           </main>
+          <footer className="foot"><Link to="/chinh-sach">Chính sách quyền riêng tư</Link></footer>
         </div>
         <BottomNav />
       </div>
@@ -92,7 +111,7 @@ function NotFound() {
  */
 function useTeacherMode(): boolean {
   const { pathname } = useLocation();
-  return pathname === "/giao-vien" || pathname === "/duyet" || !!(teacherSession.get() || reviewerKey.get() || legacyTeacherKey.get());
+  return pathname.startsWith("/giao-vien") || pathname === "/duyet" || !!(teacherSession.get() || reviewerKey.get() || legacyTeacherKey.get());
 }
 
 /** Số câu ôn đến hạn, hiện cạnh mục Ôn tập. */

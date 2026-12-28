@@ -3,8 +3,8 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
-import { api, type ExamDetail } from "../api";
-import { clearAll } from "../exam";
+import { api, type ExamDetail, type GradedAnswer } from "../api";
+import { clearAll, emptyStore, loadStore, recordResult, startExam } from "../exam";
 import { FAKE_EXAM, fakeExam, fakeSubmit } from "../exam.fake";
 import { ProgressProvider } from "../store";
 import { Exam } from "./Exam";
@@ -24,7 +24,7 @@ async function mount(id = FAKE_EXAM.id) {
   await act(async () => {
     root.render(
       <ProgressProvider>
-        <MemoryRouter initialEntries={[`/de-thi/${id}`]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <MemoryRouter initialEntries={[`/de-thi/${id}`]}>
           <Routes><Route path="/de-thi/:id" element={<Exam />} /></Routes>
         </MemoryRouter>
       </ProgressProvider>,
@@ -77,6 +77,7 @@ function useExam(minutes: number) {
 beforeEach(() => {
   vi.useFakeTimers({ now: t0, toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "Date"] });
   localStorage.clear();
+  sessionStorage.clear();
   clearAll();
   window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
   submit = vi.spyOn(api, "submitExam").mockImplementation((id, body) => fakeSubmit(id, body));
@@ -314,5 +315,48 @@ describe("làm đề thật trong kho đề", () => {
     expect(p.bankQuestions[2]).toEqual({
       id: "kho-gia-a-2026-q3", dang: "bien_phap_tu_tu", diem: 0.75, toi_da: 1, ngay: t0.toISOString(), ma_de: "vao-10-tinh-mau-a-2026-chinh-thuc",
     });
+  });
+});
+
+describe("chữa đề thi thử", () => {
+  const graded = (id: string, score: number): GradedAnswer => ({
+    question_id: id, kind: "short", skill: "thong_hieu", score, correct: score >= 0.6, feedback: [], evidence_ok: null, evidence: [], highlights: [], expected_evidence: [], explanation: null, correct_index: null, graded_by: "rule",
+    cham_y: { y: [{ i: 0, goi_y: "Em đọc lại khổ hai.", dat: false, trich: "" }], diem: score, nhan_xet: "", goi_y: "", cach_cham: "rule", du_phong: null }, trang_thai: score >= 1 ? "chot" : "cho_sua",
+  });
+
+  it("sửa một câu thì điểm sau sửa hiện cạnh, điểm lần đầu đứng yên, tải lại trang vẫn chữa tiếp", async () => {
+    useExam(20);
+    submit.mockImplementation(async (id, body) => {
+      const r = await fakeSubmit(id, body);
+      return { ...r, lan_lam: "ma1", cau: r.cau.map((c) => ({ ...c, cham_y: graded(c.question_id, 0.5).cham_y, ket_qua: graded(c.question_id, 0.5) })) };
+    });
+    const q = FAKE_EXAM.cau.find((c) => c.kind === "short")!;
+    const revise = vi.spyOn(api, "reviseExam").mockImplementation(async () => ({
+      results: [{ question_id: q.question_id, lan_dau: { score: 0.5, correct: false }, lan_sua: graded(q.question_id, 1) }],
+      score_lan_dau: 0, score_sau_sua: 0, lan_lam: "ma2", thang: 4, tong_lan_dau: 1, tong_sau_sua: 3, cau: [{ so: q.so, diem_sau_sua: 1 }],
+    }));
+    let m = await mount();
+    await click(button(m.el, "Bắt đầu"));
+    await type(answerBox(m.el, q.so), "bài lần đầu");
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    await click(button(m.el, "Nộp bài"));
+    expect(m.el.textContent).toContain("Em đọc lại khổ hai.");
+    const first = loadStore().history[0].tong;
+    await click(button(m.el, "Chữa bài"));
+    m = await reloadPage(m);
+    expect(m.el.querySelector("h1")?.textContent).toBe("Chữa bài");
+    await type(answerBox(m.el, q.so), "bài đã sửa");
+    const card = answerBox(m.el, q.so).closest("section")!;
+    await click(button(card as HTMLElement, "Nộp lại câu này"));
+    expect(revise.mock.calls[0][1]).toBe("ma1");
+    expect(m.el.textContent).toContain("sau khi sửa 3/");
+    const saved = loadStore().history[0];
+    expect([saved.tong, saved.tongSauSua]).toEqual([first, 3]);
+  });
+
+  it("đề lớp đã nộp một lần: máy chủ báo làm lại thì ghi là làm lại", () => {
+    const s = startExam(emptyStore(), { id: "x", ten: "X", minutes: 20 }, t0, "a1");
+    const r = { lan: "lam_lai" as const, tong: 2, thang: 4, theo_muc: [], cau: [], submission_id: null };
+    expect(recordResult(s, { ...FAKE_EXAM, id: "x" }, r, false).history[0].lan).toBe("lam_lai");
   });
 });

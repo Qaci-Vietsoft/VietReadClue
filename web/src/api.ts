@@ -135,6 +135,9 @@ export interface GradeResult {
   results: GradedAnswer[];
   /** Mã lần làm: cần cho sửa, bỏ sửa và gợi ý. Bản máy chủ cũ không có. */
   lan_lam?: string;
+  /** `false` khi bài được chấm nhưng chưa lưu (đang chờ phiếu của phụ huynh). */
+  stored?: boolean;
+  reason?: "cho_xac_nhan";
 }
 
 export interface PlacementItem extends Omit<Passage, "questions"> {
@@ -159,7 +162,8 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(method: string, path: string, body?: unknown, headers: Record<string, string> = {}): Promise<T> {
+/** Gửi yêu cầu và trả phản hồi thành công; lỗi mạng hay mã lỗi đều thành `ApiError` tiếng Việt. */
+async function send(method: string, path: string, body?: unknown, headers: Record<string, string> = {}): Promise<Response> {
   let res: Response;
   try {
     res = await fetch(path, {
@@ -170,13 +174,18 @@ async function request<T>(method: string, path: string, body?: unknown, headers:
   } catch {
     throw new ApiError(0, "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.");
   }
-  const data = await res.json().catch(() => ({}));
   if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
     // Phiên giáo viên hết hạn hoặc đã đăng xuất ở máy khác: báo trang Giáo viên về màn đăng nhập.
     if (res.status === 401 && "authorization" in headers) sessionExpired?.();
     throw new ApiError(res.status, data.error ?? `Lỗi ${res.status}`);
   }
-  return data as T;
+  return res;
+}
+
+async function request<T>(method: string, path: string, body?: unknown, headers?: Record<string, string>): Promise<T> {
+  const res = await send(method, path, body, headers);
+  return (await res.json().catch(() => ({}))) as T;
 }
 
 let sessionExpired: (() => void) | null = null;
@@ -205,7 +214,8 @@ export const api = {
     const s = params.toString();
     return request<PassageSummary[]>("GET", `/api/passages${s ? `?${s}` : ""}`);
   },
-  passage: (id: string) => request<Passage>("GET", `/api/passages/${id}`),
+  /** Văn bản riêng của giáo viên chỉ mở được bằng thẻ học sinh của lớp được giao. */
+  passage: (id: string, memberToken?: string | null) => request<Passage>("GET", `/api/passages/${id}`, undefined, member(memberToken)),
   grade: (id: string, answers: AnswerIn[], opts: { memberToken?: string | null; assignmentId?: string | null } = {}) =>
     request<GradeResult>("POST", `/api/passages/${id}/grade`, { answers, assignment_id: opts.assignmentId ?? null }, member(opts.memberToken)),
   revise: (id: string, lanLam: string, answers: AnswerIn[], memberToken?: string | null) =>
@@ -219,6 +229,8 @@ export const api = {
 
   join: (code: string, nickname: string, parentConsent: boolean) =>
     request<{ member_token: string; class_name: string; nickname: string }>("POST", "/api/join", { code, nickname, parent_consent: parentConsent }),
+  /** Tên lớp của một mã, cho trang vào lớp bằng liên kết hoặc mã QR. */
+  lookupClass: (code: string) => request<{ name: string }>("GET", `/api/classes/lookup?code=${encodeURIComponent(code)}`),
   me: (token: string) => request<StudentHome>("GET", "/api/me", undefined, member(token)),
 
   // Giáo viên: mọi đường kèm mã phiên (`Authorization: Bearer`) và theo lớp.
@@ -234,9 +246,64 @@ export const api = {
     request<Gradebook>("GET", cls(classId, `/gradebook${assignment ? `?assignment=${encodeURIComponent(assignment)}` : ""}`), undefined, session(token)),
   submission: (token: string, classId: string, id: string) =>
     request<SubmissionDetail>("GET", cls(classId, `/submissions/${encodeURIComponent(id)}`), undefined, session(token)),
-  /** Xoá học sinh cùng mọi bài làm của em đó; trả số bài đã xoá. */
-  deleteMember: (token: string, classId: string, memberId: string) =>
-    request<{ nickname: string; deleted_submissions: number }>("DELETE", cls(classId, `/members/${encodeURIComponent(memberId)}`), undefined, session(token)),
+  /** Đổi phán định một ý của một câu; trả điểm câu và điểm bài mới. */
+  reviewItem: (token: string, classId: string, id: string, body: { question_id: string; attempt: 1 | 2; item_index: number; dat: boolean }) =>
+    request<{ answer_score: number; score: number; revised_score: number | null }>("PUT", cls(classId, `/submissions/${id}/items`), body, session(token)),
+  /** "Đã kiểm": các ý chưa đổi được ghi là đồng ý với máy. */
+  markReviewed: (token: string, classId: string, id: string) =>
+    request<{ reviewed_at: string }>("POST", cls(classId, `/submissions/${id}/reviewed`), undefined, session(token)),
+  /** "Duyệt xong" một bài giao; trả số phút tính từ bài nộp đầu tiên. */
+  assignmentDone: (token: string, classId: string, id: string) =>
+    request<{ reviewed_at: string; review_minutes: number }>("POST", cls(classId, `/assignments/${id}/done`), undefined, session(token)),
+  agreement: (token: string, classId: string) => request<Agreement>("GET", cls(classId, "/ai-agreement"), undefined, session(token)),
+  exportCsv: async (token: string, classId: string, assignment: string | null): Promise<{ blob: Blob; name: string }> => {
+    const res = await send("GET", cls(classId, `/export.csv${assignment ? `?assignment=${encodeURIComponent(assignment)}` : ""}`), undefined, session(token));
+    const name = /filename="([^"]+)"/.exec(res.headers.get("content-disposition") ?? "")?.[1] ?? "readclue.csv";
+    return { blob: await res.blob(), name };
+  },
+  assignExam: (token: string, classId: string, examId: string, dueAt: string | null) =>
+    request<{ id: string }>("POST", cls(classId, "/exam-assignments"), { exam_id: examId, due_at: dueAt }, session(token)),
+  /** Mã, liên kết và QR cũ hết hiệu lực ngay; học sinh đã vào lớp không bị ảnh hưởng. */
+  rotateCode: (token: string, classId: string) => request<{ code: string }>("POST", cls(classId, "/rotate-code"), undefined, session(token)),
+  /** Xoá học sinh cùng mọi bài làm của em đó; trả số bài đã xoá. `withdraw`: phụ huynh rút đồng ý. */
+  deleteMember: (token: string, classId: string, memberId: string, withdraw = false) =>
+    request<{ nickname: string; deleted_submissions: number }>("DELETE", cls(classId, `/members/${encodeURIComponent(memberId)}${withdraw ? "?rut_dong_y=true" : ""}`), undefined, session(token)),
+  confirmConsent: (token: string, classId: string, memberId: string, body: { form_kind: FormKind; report_channel: ReportChannel }) =>
+    request<unknown>("POST", cls(classId, `/members/${memberId}/consent`), body, session(token)),
+  dismissDeletion: (token: string, classId: string, id: string) => request<unknown>("DELETE", cls(classId, `/deletion-requests/${id}`), undefined, session(token)),
+  accountFootprint: (token: string) => request<Footprint>("GET", "/api/teacher/account", undefined, session(token)),
+  /** Xoá tài khoản giáo viên cùng mọi lớp; máy chủ từ chối nếu hai con số không còn đúng. */
+  deleteAccount: (token: string, seen: Footprint) => request<unknown>("DELETE", "/api/teacher/account", seen, session(token)),
+
+  parentReport: (token: string, classId: string, memberId: string, q: { week?: string; next?: string } = {}) =>
+    request<ParentReport>("GET", cls(classId, `/members/${memberId}/report${queryString(q)}`), undefined, session(token)),
+  reviewReport: (token: string, classId: string, memberId: string, body: { week: string; next_passage_id: string | null }) =>
+    request<{ id: string }>("POST", cls(classId, `/members/${memberId}/report/review`), body, session(token)),
+  reportSent: (token: string, classId: string, reportId: string, failed: boolean) =>
+    request<unknown>("POST", cls(classId, `/reports/${reportId}/sent`), { loi: failed }, session(token)),
+
+  // Văn bản riêng của giáo viên (add-teacher-import).
+  myPassages: (token: string) => request<MyPassage[]>("GET", "/api/teacher/passages", undefined, session(token)),
+  importPassage: (token: string, body: ImportIn) => request<DraftOutcome>("POST", "/api/teacher/passages", body, session(token)),
+  myQuestions: (token: string, id: string) =>
+    request<{ passage: Omit<Passage, "questions">; questions: ReviewQuestion[] }>("GET", `/api/teacher/passages/${id}/questions`, undefined, session(token)),
+  addMyQuestion: (token: string, id: string, body: { kind: "mcq" | "short"; skill: Skill } & Partial<ReviewPatch>) =>
+    request<{ id: string }>("POST", `/api/teacher/passages/${id}/questions`, body, session(token)),
+  updateMyQuestion: (token: string, id: string, patch: Partial<ReviewPatch>) => request<unknown>("PATCH", `/api/teacher/questions/${id}`, patch, session(token)),
+  draftMine: (token: string, id: string) => request<DraftOutcome>("POST", `/api/teacher/passages/${id}/draft-questions`, undefined, session(token)),
+  deleteMyPassage: (token: string, id: string) => request<unknown>("DELETE", `/api/teacher/passages/${id}`, undefined, session(token)),
+
+  // Chính sách, yêu cầu xoá, thử nghiệm và đặt trước (prepare-pilot).
+  policy: () => request<{ version: string | null; approved_on: string | null }>("GET", "/api/policy"),
+  requestDeletion: (code: string, nickname: string) => request<unknown>("POST", "/api/deletion-requests", { code, nickname }),
+  /** Báo có một lần tự luyện, chỉ gửi khi em ở lớp thử nghiệm. Không kèm nội dung bài. */
+  pilotEvent: (memberToken: string) => request<unknown>("POST", "/api/pilot/events", { kind: "nop_bai_luyen" }, member(memberToken)),
+  pilotStats: (key: string) => request<PilotStats>("GET", "/api/pilot/stats", undefined, { "x-pilot-key": key }),
+  pilotBaseline: (token: string, body: PilotBaseline) => request<unknown>("PUT", "/api/teacher/pilot/baseline", body, session(token)),
+  timeAdjust: (token: string, classId: string, assignmentId: string, body: { wait_min: number; outside_min: number }) =>
+    request<unknown>("PUT", cls(classId, `/assignments/${assignmentId}/time-adjust`), body, session(token)),
+  preorder: (code: string) => request<PreorderState>("GET", `/api/preorder/${encodeURIComponent(code)}`),
+  answerPreorder: (code: string, chon: "chap_nhan" | "tu_choi" | "dat_truoc") => request<PreorderState>("POST", `/api/preorder/${encodeURIComponent(code)}`, { chon }),
 
   // Giáo viên đăng nhập: Google gửi `id_token`, đăng nhập thử (máy phát triển) gửi `subject`.
   login: (cred: { id_token: string } | { subject: string }) => request<{ token: string; teacher: TeacherAccount }>("POST", "/api/auth/login", cred),
@@ -253,6 +320,11 @@ export const api = {
   exam: (id: string) => request<ExamDetail>("GET", `/api/exams/${id}`),
   submitExam: (id: string, body: ExamSubmitIn, opts: { memberToken?: string | null } = {}) =>
     request<ExamResult>("POST", `/api/exams/${id}/submit`, body, member(opts.memberToken)),
+  /** Chữa bài: mỗi câu sửa một lần sau khi đã có điểm lần đầu. */
+  reviseExam: (id: string, lanLam: string, answers: AnswerIn[], memberToken?: string | null) =>
+    request<ReviseResult & ExamRevision>("POST", `/api/exams/${id}/revise`, { lan_lam: lanLam, answers }, member(memberToken)),
+  revealExam: (id: string, lanLam: string, questionIds: string[], memberToken?: string | null) =>
+    request<RevealResult & ExamRevision>("POST", `/api/exams/${id}/reveal`, { lan_lam: lanLam, question_ids: questionIds }, member(memberToken)),
 
   // Kho đề thật (add-exam-bank, design mục 6). Khi máy chủ chưa có các đường này, build với
   // VITE_FAKE_EXAM_BANK=1 để dùng dữ liệu giả `examBank.fake.ts` (xem `bankSource` trong `examBank.ts`).
@@ -296,6 +368,12 @@ export interface ExamSummary {
   slug: string;
   ten: string;
   mau: ExamTemplateInfo;
+  /** Lớp, kỳ thi và loại đề. Máy chủ bản cũ chưa trả thì coi như không rõ. */
+  khoi?: number | null;
+  ky_thi?: string;
+  loai?: ExamKind;
+  /** Nguồn của đề thật trong kho đề; `null` (hoặc không có) với đề tự soạn. */
+  nguon?: ExamSourceInfo | null;
 }
 
 export interface ExamPassage {
@@ -320,8 +398,6 @@ export interface ExamQuestion {
 export interface ExamDetail extends ExamSummary {
   van_ban: ExamPassage[];
   cau: ExamQuestion[];
-  /** Nguồn của đề thật trong kho đề; `null` (hoặc không có) với đề thi thử tự soạn. */
-  nguon?: ExamSourceInfo | null;
 }
 
 export interface ExamSubmitIn {
@@ -337,10 +413,22 @@ export interface ExamResult {
   tong: number;
   thang: number;
   theo_muc: { muc: Skill; diem: number; toi_da: number }[];
-  cau: { so: number; question_id: string; muc: Skill; diem_toi_da: number; diem: number; evidence_ok: boolean | null; cham_y?: unknown; dang?: string }[];
+  cau: { so: number; question_id: string; muc: Skill; diem_toi_da: number; diem: number; evidence_ok: boolean | null; cham_y?: ChamY | null; dang?: string; ket_qua?: GradedAnswer | null }[];
   submission_id?: string | null;
+  /** Mã lần làm để chữa bài. Đề thật có hướng dẫn chấm nên không có. */
+  lan_lam?: string | null;
+  stored?: boolean;
+  reason?: "cho_xac_nhan";
   /** Hướng dẫn chấm từng câu của đề thật, kèm nhãn nguồn đáp án. */
   huong_dan?: ExamGuide[];
+}
+
+/** Điểm theo thang của đề sau mỗi lần sửa hoặc bỏ sửa. */
+export interface ExamRevision {
+  thang: number;
+  tong_lan_dau: number;
+  tong_sau_sua: number;
+  cau: { so: number; diem_sau_sua: number }[];
 }
 
 export interface ExamGuide {
@@ -471,7 +559,31 @@ export interface TeacherAccount {
 export interface StudentHome {
   nickname: string;
   class_name: string;
-  assignments: { id: string; passage_id: string; title: string; genre: Genre; level: number; due_at: string | null; best_score: number | null }[];
+  assignments: StudentAssignment[];
+  /** Chưa có phiếu đồng ý của phụ huynh: bài vẫn được chấm nhưng chưa lưu. */
+  cho_xac_nhan?: boolean;
+  han_xac_nhan?: string | null;
+  pilot?: { nhom: "gv_giao" | "tu_chon" | null; de_truoc: PilotExam | null; de_sau: PilotExam | null } | null;
+}
+
+export interface StudentAssignment {
+  id: string;
+  passage_id: string;
+  title: string;
+  genre: Genre;
+  level: number;
+  due_at: string | null;
+  best_score: number | null;
+  /** Có thì bài giao là một đề thi thử, điểm hiện theo thang của đề. */
+  exam_id?: string | null;
+  thang?: number | null;
+}
+
+/** Đề trước hoặc đề sau của lớp thử nghiệm. */
+export interface PilotExam {
+  assignment: StudentAssignment;
+  mo_ngay: string;
+  dang_mo: boolean;
 }
 
 export interface ClassRef {
@@ -493,15 +605,152 @@ export interface TeacherClass {
   name: string;
   code: string;
   /** `submission_count`: số bài đã nộp, sẽ mất khi xoá học sinh. */
-  members: { id: string; nickname: string; joined_at: string; submission_count: number }[];
-  assignments: { id: string; passage_id: string; title: string; genre: Genre; level: number; due_at: string | null; submitted: number }[];
+  members: ClassMember[];
+  assignments: ClassAssignment[];
+  dong_y?: ClassConsent;
+  pilot?: { day1: string; da_chia_nhom: boolean; mo_gia: boolean; moc: { [K in keyof PilotBaseline]: number | null } } | null;
+}
+
+export type FormKind = "giay" | "bieu_mau";
+export type ReportChannel = "zalo" | "email" | "giay" | "khong";
+
+export interface ClassMember {
+  id: string;
+  nickname: string;
+  joined_at: string;
+  submission_count: number;
+  confirmed_at?: string | null;
+  consent_due_at?: string | null;
+  form_kind?: FormKind | null;
+  report_channel?: ReportChannel | null;
+}
+
+export interface ClassAssignment {
+  id: string;
+  passage_id: string;
+  title: string;
+  genre: Genre;
+  level: number;
+  due_at: string | null;
+  submitted: number;
+  reviewed_at?: string | null;
+  /** Phút từ bài nộp đầu tiên đến lúc bấm "Duyệt xong". */
+  review_minutes?: number | null;
+  exam_id?: string | null;
+}
+
+export interface ClassConsent {
+  /** Máy chủ chỉ lưu bài của em đã có phiếu. */
+  bat_buoc: boolean;
+  /** Phiên bản chính sách đã duyệt; `null` thì chưa xác nhận phiếu được. */
+  chinh_sach: string | null;
+  da_xac_nhan: number;
+  tong: number;
+  yeu_cau_xoa: { id: string; nickname: string; created_at: string; member_id: string | null }[];
+}
+
+export interface Footprint {
+  so_lop: number;
+  so_hoc_sinh: number;
+}
+
+export interface PilotBaseline {
+  prep_min: number;
+  grading_min: number;
+  class_size: number;
+  essay_questions: number;
+}
+
+/** Độ khớp giữa máy chấm và thầy cô trên các ý đã kiểm. */
+export interface Agreement {
+  model: { checked: number; edited: number };
+  rule: { checked: number; edited: number };
+  checked: number;
+  total: number;
+  questions: { question_id: string; prompt: string; title: string; cach_cham: "rule" | "model"; checked: number; edited: number }[];
+}
+
+export interface ReportContent {
+  diem: string;
+  ky_nang: string;
+  viec: string;
+  tong_cau: number;
+  text: string;
+  next_passage_id: string | null;
+}
+
+export interface ParentReport {
+  nickname: string;
+  class_name: string;
+  /** Thứ Hai của tuần (`YYYY-MM-DD`). */
+  week: string;
+  demo: boolean;
+  draft: ReportContent;
+  options: { id: string; title: string; da_giao: boolean }[];
+  pending_items: number;
+  can_review: boolean;
+  has_new_data: boolean;
+  versions: { id: string; version: number; content: ReportContent; reviewed_at: string; sent_channel: string | null; sent_at: string | null }[];
+  channel: ReportChannel | null;
+  send_block_reason: string | null;
+  offer_code: string | null;
+  send_failed: boolean;
+}
+
+export interface MyPassage {
+  id: string;
+  title: string;
+  author: string | null;
+  genre: Genre;
+  grade: number;
+  level: number;
+  created_at: string;
+  draft: number;
+  approved: number;
+  classes: string[];
+  /** Phút từ lúc dán văn bản đến lần giao đầu. */
+  prep_minutes: number | null;
+  submissions: number;
+}
+
+export interface ImportIn {
+  title: string;
+  genre: Genre;
+  grade: number;
+  author?: string;
+  source?: string;
+  body: string;
+  pasted_at: string | null;
+  confirm_rights: boolean;
+}
+
+export type DraftError = "no_model" | "cap_reached" | "model_failed";
+export interface DraftOutcome {
+  passage_id: string;
+  drafted: number;
+  draft_error: DraftError | null;
+}
+
+export interface PreorderState {
+  gia: number;
+  response: "chap_nhan" | "tu_choi" | null;
+  preordered: boolean;
+}
+
+/** Một chỉ số thử nghiệm: tử, mẫu, tỉ lệ, ngưỡng và số trường hợp thiếu dữ liệu. */
+export interface Metric {
+  tu: number;
+  mau: number;
+  ty_le: number | null;
+  nguong?: number | null;
+  thieu?: number;
 }
 
 export interface Gradebook {
   /** Bài giao đang lọc, `null` khi tính mọi bài nộp của lớp. */
   assignment: string | null;
   members: { id: string; nickname: string; cells: Record<string, { avg: number; n: number }> }[];
-  submissions: { id: string; nickname: string; title: string; score: number; created_at: string }[];
+  submissions: { id: string; nickname: string; title: string; score: number; created_at: string; reviewed?: boolean }[];
   attention: Attention;
 }
 
@@ -532,20 +781,56 @@ export interface Attention {
 export interface SubmissionDetail extends Omit<Passage, "questions"> {
   nickname: string;
   score: number;
-  answers: {
-    question_id: string;
-    kind: "mcq" | "short";
-    skill: Skill;
-    prompt: string;
+  revised_score?: number | null;
+  reviewed_at?: string | null;
+  /** Các văn bản của bài; đề thi có thể có hai. */
+  passages?: Omit<Passage, "questions">[];
+  exam?: { ten: string; thang: number; elapsed_seconds: number | null; timed_out: boolean } | null;
+  answers: SubmissionAnswer[];
+}
+
+/** Một ý trong rubric khi giáo viên kiểm bài. */
+export interface ReviewItem {
+  i: number;
+  y: string;
+  trong_so: number;
+  /** Phán định của máy. */
+  dat: boolean;
+  trich: string;
+  cach_cham: "rule" | "model";
+  /** Phán định của giáo viên, `null` khi chưa kiểm. */
+  teacher_dat: boolean | null;
+}
+
+export interface SubmissionAnswer {
+  question_id: string;
+  passage_id?: string;
+  kind: "mcq" | "short";
+  skill: Skill;
+  prompt: string;
+  choice: number | null;
+  text: string | null;
+  evidence: number[];
+  expected_evidence: number[];
+  score: number;
+  evidence_ok: boolean | null;
+  feedback: string | null;
+  graded_by: string;
+  y?: ReviewItem[];
+  highlights?: HighlightIn[];
+  diem_toi_da?: number | null;
+  lan_sua?: {
     choice: number | null;
     text: string | null;
-    evidence: number[];
-    expected_evidence: number[];
-    score: number;
+    evidence: number[] | null;
+    score: number | null;
     evidence_ok: boolean | null;
     feedback: string | null;
-    graded_by: string;
-  }[];
+    graded_by: string | null;
+    revised_at: string | null;
+    skipped_at: string | null;
+    y: ReviewItem[];
+  } | null;
 }
 
 export interface RubricPoint {
@@ -585,4 +870,22 @@ export interface ReviewPatch {
   evidence: number[];
   explanation: string;
   status: "draft" | "approved" | "rejected";
+}
+
+export interface PilotClassStats {
+  lop: string;
+  day1: string;
+  ket_thuc: string | null;
+  xac_nhan: Metric;
+  ngay7: { chung: Metric; gv_giao: Metric; tu_chon: Metric; bat_dau_muon: number };
+  e1: { phut_cu: number | null; phut_moi: number | null; tiet_kiem: number | null; nguong: number; chua_duyet_xong: number; can_do_lai: boolean };
+  e2: { sua: Metric; do_phu: Metric; tu_khoa: Metric };
+  duyet_ai: { nguyen: Metric; sua_roi_duyet: Metric; loai: Metric };
+  truoc_sau: { du_hai_de: number; bo_do: number; truoc: number | null; sau: number | null };
+  gia: { chap_nhan: Metric; gui_loi: number; phan_hoi_muon: number; luot_xem: number; dat_truoc: number };
+}
+
+export interface PilotStats {
+  lop: PilotClassStats[];
+  tiet_kiem_trung_vi: number | null;
 }
