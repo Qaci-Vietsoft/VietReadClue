@@ -137,7 +137,8 @@ pub(super) async fn submission_detail(State(state): State<AppState>, headers: He
          FROM submission_answers sa JOIN questions q ON q.id = sa.question_id
          JOIN effective_answer_scores e1 ON e1.submission_id = sa.submission_id AND e1.question_id = sa.question_id AND e1.attempt = 1
          LEFT JOIN effective_answer_scores e2 ON e2.submission_id = sa.submission_id AND e2.question_id = sa.question_id AND e2.attempt = 2
-         WHERE sa.submission_id = $1 ORDER BY q.exam_part, q.position",
+         WHERE sa.submission_id = $1
+         ORDER BY q.exam_part, CASE WHEN q.exam_id IS NULL THEN array_position(ARRAY['nhan_biet','thong_hieu','van_dung'], q.skill) END, q.position",
     )
     .bind(id)
     .fetch_all(&state.pool)

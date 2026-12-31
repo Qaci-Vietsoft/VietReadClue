@@ -93,3 +93,14 @@ impl App {
         (status, serde_json::from_slice(&bytes).unwrap_or(Value::Null))
     }
 }
+
+/// Bài "Bánh trôi nước" như kho cũ, khi bài luyện còn trắc nghiệm: mã văn bản và 5 câu đã duyệt (3 trắc
+/// nghiệm đáp án 3, 2, 3; câu 4 "tấm lòng son" và câu 5 tự luận). Học sinh không còn được giao câu trắc
+/// nghiệm mới, nhưng lần làm đang dở và bài đã nộp có câu ấy vẫn phải chấm, sửa và đọc được.
+pub async fn banh_troi_cu(pool: &PgPool) -> (String, Vec<String>) {
+    let p: SeedPassage = serde_json::from_str(include_str!("../fixtures/trac-nghiem-cu/banh-troi-nuoc.json")).unwrap();
+    let id = upsert(pool, &p, true).await.unwrap();
+    let q: Vec<uuid::Uuid> = sqlx::query_scalar("SELECT id FROM questions WHERE passage_id = $1 AND status = 'approved' ORDER BY position").bind(id).fetch_all(pool).await.unwrap();
+    assert_eq!(q.len(), 5);
+    (id.to_string(), q.iter().map(ToString::to_string).collect())
+}

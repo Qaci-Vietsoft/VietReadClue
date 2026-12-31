@@ -83,6 +83,8 @@ pub(super) async fn hint(
         TrangThai::DaSua | TrangThai::BoSua => return Err(ApiError::conflict("Câu này đã chốt, không còn gợi ý.")),
     }
     let p = load_passage(&state, q.passage_id).await?;
+    // Văn bản riêng đã thôi giao cho lớp thì gợi ý cũng đóng, như đường chấm và đường sửa.
+    passage_access(&state, &headers, &p).await?;
     let sentences = p.sentences();
     let evidence = q.evidence_indices(&sentences);
 

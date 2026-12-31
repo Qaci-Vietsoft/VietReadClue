@@ -5,8 +5,8 @@
 //!
 //! Câu hỏi có `id` (do `draft-content` cấp, hoặc do lệnh xuất ghi lại) được nạp **theo mã**:
 //! chưa có thì thêm, đã có thì chỉ cập nhật khi tệp mang bản ghi duyệt mới hơn bản trong kho,
-//! nên nạp lại không làm mất bản người duyệt đã sửa trên `/duyet`. Câu không có `id` giữ cách
-//! nạp cũ (xoá rồi chèn lại).
+//! nên nạp lại không làm mất bản người duyệt đã sửa trên `/duyet`. Câu không có `id` nhận lại mã
+//! của câu cùng đề bài trong kho. Câu không còn trong tệp được cất đi chứ không xoá ([`upsert`]).
 
 use std::collections::HashSet;
 
@@ -192,6 +192,32 @@ pub fn check(p: &SeedPassage) -> Result<Vec<Vec<Anchor>>> {
         .collect()
 }
 
+/// Khung một bài luyện: hai câu nhận biết, hai câu thông hiểu, một câu vận dụng, đều tự luận.
+pub const PRACTICE_SKILLS: [&str; 5] = ["nhan_biet", "nhan_biet", "thong_hieu", "thong_hieu", "van_dung"];
+
+/// Mọi chỗ câu hỏi của một tệp bài luyện (`content/seed`, `content/drafts`) lệch quy định (change
+/// `add-exam-style`): còn câu trắc nghiệm, sai khung năm câu, quá dễ, sai kiến thức kiểm được bằng máy.
+/// Rỗng = đạt. Không gọi trong [`check`] vì đề thật giữ nguyên câu trắc nghiệm của đề.
+pub fn practice_problems(p: &SeedPassage) -> Vec<String> {
+    let mut out = Vec::new();
+    let skills: Vec<&str> = p.questions.iter().map(|q| q.skill.as_str()).collect();
+    // Tệp đã qua duyệt chỉ còn các câu giáo viên nhận nên có thể ít hơn năm câu, vẫn phải đúng thứ tự.
+    let reviewed = p.questions.iter().any(|q| q.review.is_some());
+    let ordered = skills.windows(2).all(|w| PRACTICE_SKILLS.iter().position(|s| *s == w[0]) <= PRACTICE_SKILLS.iter().position(|s| *s == w[1]));
+    if !(if reviewed { ordered } else { skills == PRACTICE_SKILLS }) {
+        out.push(format!("{}: cần đúng 5 câu theo thứ tự 2 nhận biết, 2 thông hiểu, 1 vận dụng; đang có: {}", p.slug, skills.join(", ")));
+    }
+    for (n, q) in p.questions.iter().enumerate() {
+        let errs = if q.kind != "short" {
+            vec!["bài luyện chỉ dùng câu tự luận, không dùng trắc nghiệm".to_string()]
+        } else {
+            crate::exam_style::practice_problems(&q.skill, &q.prompt, q.rubric.as_deref().unwrap_or_default(), q.explanation.as_deref(), &p.body)
+        };
+        out.extend(errs.into_iter().map(|e| format!("{} câu {}: {e}", p.slug, n + 1)));
+    }
+    out
+}
+
 /// Danh sách nguồn hợp lệ (`content/sources.json`) do người phụ trách nội dung xác nhận.
 #[derive(Debug, Deserialize)]
 pub struct Sources {
@@ -234,9 +260,11 @@ impl Sources {
 /// - Câu có `id`: thêm nếu chưa có; đã có thì chỉ cập nhật khi bản trong kho chưa có người duyệt
 ///   thật đụng tới (chưa duyệt, hoặc chỉ được `demo-seed` duyệt sẵn), hoặc khi tệp mang bản ghi
 ///   duyệt mới hơn.
-/// - Câu không có `id`: như cũ, xoá câu nguồn `seed` của văn bản (trừ câu có mã trong tệp) rồi chèn
-///   lại. Chỉ xoá khi tệp có câu nguồn `seed`, để nạp một tệp nháp toàn câu `ai` không xoá câu mẫu
-///   sẵn có của cùng văn bản.
+/// - Câu không có `id`: nhận lại mã của câu cùng loại, cùng đề bài đang có trong kho, nên nạp lại không
+///   làm mất bài học sinh đã làm (bài làm trỏ tới mã câu).
+/// - Câu không còn trong tệp thì **cất đi** (`rejected`), không xoá, để bài đã nộp vẫn đọc lại được:
+///   mọi câu trắc nghiệm của bài luyện, và khi tệp có câu nguồn `seed` thì cả câu `seed` cũ chưa có
+///   người duyệt thật. Tệp nháp toàn câu `ai` không đụng tới câu mẫu sẵn có của cùng văn bản.
 /// - Trạng thái: có `review` thì `approved` với đúng người duyệt và thời điểm; không thì `draft`,
 ///   trừ câu nguồn `seed` khi `approve` (`--approve-demo`, duyệt sẵn để chạy thử: giáo viên thật
 ///   phải duyệt lại trước khi dùng với học sinh). Câu `ai` không bao giờ được duyệt sẵn.
@@ -245,6 +273,16 @@ pub async fn upsert(pool: &PgPool, p: &SeedPassage, approve: bool) -> Result<Uui
     let mut tx = pool.begin().await?;
     let id = write_passage(&mut tx, p).await?;
 
+    // Mã của từng câu: ghi trong tệp, hoặc mã câu cùng đề bài đang có trong kho.
+    let known: Vec<(Uuid, String, String)> = sqlx::query_as("SELECT id, kind, prompt FROM questions WHERE passage_id = $1 AND origin = 'seed' AND exam_id IS NULL ORDER BY status = 'rejected', created_at, id")
+        .bind(id)
+        .fetch_all(&mut *tx)
+        .await?;
+    let ids: Vec<Uuid> = p
+        .questions
+        .iter()
+        .map(|q| q.id.or_else(|| known.iter().find(|k| k.1 == q.kind && k.2 == q.prompt).map(|k| k.0)).unwrap_or_else(Uuid::new_v4))
+        .collect();
     let file_ids: Vec<Uuid> = p.questions.iter().filter_map(|q| q.id).collect();
     let foreign: Option<Uuid> = sqlx::query_scalar("SELECT id FROM questions WHERE id = ANY($1) AND passage_id <> $2 LIMIT 1")
         .bind(&file_ids)
@@ -254,14 +292,18 @@ pub async fn upsert(pool: &PgPool, p: &SeedPassage, approve: bool) -> Result<Uui
     if let Some(q) = foreign {
         bail!("{}: mã câu {q} đã thuộc một văn bản khác trong kho", p.slug);
     }
-    if p.questions.iter().any(|q| q.origin() == "seed") {
-        sqlx::query("DELETE FROM questions WHERE passage_id = $1 AND origin = 'seed' AND NOT (id = ANY($2))")
-            .bind(id)
-            .bind(&file_ids)
-            .execute(&mut *tx)
-            .await?;
+    if !p.questions.is_empty() {
+        sqlx::query(
+            "UPDATE questions SET status = 'rejected' WHERE passage_id = $1 AND exam_id IS NULL AND origin IN ('seed', 'ai') AND NOT (id = ANY($2)) AND status <> 'rejected'
+               AND (kind = 'mcq' OR ($3 AND origin = 'seed' AND (reviewed_at IS NULL OR reviewed_by = 'demo-seed')))",
+        )
+        .bind(id)
+        .bind(&ids)
+        .bind(p.questions.iter().any(|q| q.origin() == "seed"))
+        .execute(&mut *tx)
+        .await?;
     }
-    for (n, (q, anchors)) in p.questions.iter().zip(anchors).enumerate() {
+    for (n, ((q, anchors), qid)) in p.questions.iter().zip(anchors).zip(&ids).enumerate() {
         let (status, by, at): (&str, Option<&str>, Option<DateTime<Utc>>) = match &q.review {
             Some(r) => ("approved", Some(&r.by), Some(r.at)),
             None if approve && q.origin() == "seed" => ("approved", Some(DEMO_REVIEWER), Some(Utc::now())),
@@ -271,7 +313,7 @@ pub async fn upsert(pool: &PgPool, p: &SeedPassage, approve: bool) -> Result<Uui
         // `review`) không bao giờ ghi đè được bản đã sửa.
         sqlx::query(
             "INSERT INTO questions (id, passage_id, position, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin, reviewed_by, reviewed_at, choice_explanations)
-             VALUES (coalesce($1, gen_random_uuid()),$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
              ON CONFLICT (id) DO UPDATE SET position=EXCLUDED.position, kind=EXCLUDED.kind, skill=EXCLUDED.skill,
                prompt=EXCLUDED.prompt, choices=EXCLUDED.choices, answer_index=EXCLUDED.answer_index, rubric=EXCLUDED.rubric,
                choice_explanations=EXCLUDED.choice_explanations,
@@ -280,7 +322,7 @@ pub async fn upsert(pool: &PgPool, p: &SeedPassage, approve: bool) -> Result<Uui
              WHERE questions.reviewed_at IS NULL OR questions.reviewed_by = 'demo-seed'
                OR (EXCLUDED.reviewed_by <> 'demo-seed' AND EXCLUDED.reviewed_at > questions.reviewed_at)",
         )
-        .bind(q.id)
+        .bind(qid)
         .bind(id)
         .bind(n as i32)
         .bind(&q.kind)
@@ -434,17 +476,10 @@ mod tests {
         for entry in std::fs::read_dir(dir).unwrap().flatten() {
             let p: SeedPassage = serde_json::from_str(&std::fs::read_to_string(entry.path()).unwrap()).unwrap();
             check(&p).unwrap();
-            // Câu cũ nguồn `seed` không có mã. Câu tự luận thay trắc nghiệm (add-exam-style) là câu
-            // `ai` có mã cố định: chỉ mở khi giáo viên duyệt, và phải qua bộ kiểm quá dễ.
-            let (cu, moi): (Vec<_>, Vec<_>) = p.questions.iter().partition(|q| q.origin() == "seed");
-            assert!(cu.iter().all(|q| q.id.is_none() && q.review.is_none()), "{}", p.slug);
-            let muc: Vec<&str> = moi.iter().map(|q| q.skill.as_str()).collect();
-            assert_eq!(muc, ["nhan_biet", "nhan_biet", "thong_hieu"], "{}: đủ câu tự luận thay ba câu trắc nghiệm", p.slug);
-            for q in moi {
-                assert!(q.kind == "short" && q.id.is_some(), "{}", p.slug);
-                let loi = crate::exam_style::rubric_problems(&q.skill, &q.prompt, q.rubric.as_deref().unwrap(), &p.body);
-                assert!(loi.is_empty(), "{} · {}: {}", p.slug, q.prompt, loi.join("; "));
-            }
+            let loi = practice_problems(&p);
+            assert!(loi.is_empty(), "{}", loi.join("\n"));
+            // Câu mẫu do người soạn không có mã; câu AI soạn có mã cố định và chưa có bản ghi duyệt.
+            assert!(p.questions.iter().all(|q| q.id.is_some() == (q.origin() == "ai")), "{}", p.slug);
         }
         let p: SeedPassage = serde_json::from_value(json!({
             "slug": "x", "title": "X", "author": null, "source": "S", "license": "original", "license_note": "n",
@@ -497,7 +532,7 @@ mod tests {
     }
 
     fn banh_troi() -> SeedPassage {
-        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../content/seed/banh-troi-nuoc.json");
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/trac-nghiem-cu/banh-troi-nuoc.json");
         serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
     }
 

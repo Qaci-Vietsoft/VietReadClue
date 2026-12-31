@@ -22,10 +22,12 @@ mod practice;
 mod review;
 mod revise;
 mod teacher_content;
+mod tutor;
 
 use classroom::*;
 use exam::*;
 use exam_bank::*;
+pub use tutor::Tutor;
 pub(crate) use gradebook::save_items;
 use gradebook::*;
 use hints::*;
@@ -66,7 +68,7 @@ pub fn routes() -> Router<AppState> {
         .route("/api/passages/:id/revise", post(revise))
         .route("/api/passages/:id/reveal", post(reveal))
         .route("/api/placement/items", get(placement_items))
-        .route("/api/questions/:id/check", post(check_choice))
+        .route("/api/questions/:id/check", post(check_answer))
         .route("/api/questions/:id/hint", post(hint))
         .route("/api/join", post(join_class))
         .route("/api/me", get(me))
@@ -118,6 +120,13 @@ pub fn routes() -> Router<AppState> {
         .route("/api/review/questions", get(review_questions))
         .route("/api/review/questions/:id", patch(update_question))
         .route("/api/review/passages/:id/draft-questions", post(draft_questions))
+        // Hỏi cô 1-1 và phần nói, nghe.
+        .route("/api/hoi-co", post(tutor::ask))
+        .route("/api/hoi-co/:id/tieng", get(tutor::speak))
+        .route("/api/hoi-co/:id/bao-sai", post(tutor::report))
+        .route("/api/nghe", post(tutor::listen))
+        .route("/api/review/tutor-reports", get(tutor::reports))
+        .route("/api/review/tutor-reports/:id/done", post(tutor::report_done))
         .route("/api/exams", get(list_exams))
         .route("/api/exams/:id", get(get_exam))
         .route("/api/exams/:id/submit", post(submit_exam))
@@ -132,6 +141,7 @@ pub fn routes() -> Router<AppState> {
 // ---------- Kiểu dữ liệu ----------
 
 #[derive(Debug, FromRow)]
+#[cfg_attr(test, derive(Default))]
 struct PassageRow {
     id: Uuid,
     slug: String,
@@ -176,9 +186,11 @@ struct QuestionRow {
     question_type: Option<String>,
     /// Nhãn hướng dẫn chấm riêng của câu (kho đề); `None` thì theo nhãn của đề.
     answer_source: Option<String>,
+    /// Số câu trong đề; `None` là câu của bài luyện.
+    exam_part: Option<i16>,
 }
 
-const QUESTION_COLS: &str = "id, passage_id, position, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin, choice_explanations, question_type, answer_source";
+const QUESTION_COLS: &str = "id, passage_id, position, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin, choice_explanations, question_type, answer_source, exam_part";
 
 impl QuestionRow {
     fn rubric(&self) -> Vec<RubricPoint> {
@@ -212,6 +224,9 @@ struct PassageSummary {
     level: i16,
     license: String,
     question_count: i64,
+    /// Câu đầu của văn xuôi, hoặc hai dòng đầu của thơ ngăn bằng ` / `, để danh sách bài không phải
+    /// tải từng văn bản.
+    opening: Option<String>,
 }
 
 // ---------- Luyện tập ----------
@@ -237,6 +252,7 @@ async fn health(State(state): State<AppState>) -> (StatusCode, Json<Value>) {
     let body = json!({
         "ok": db, "db": db, "model": state.gateway.is_some(), "ai_grading": ai_grading, "auth": auth,
         "demo": state.demo, "version": &*state.version,
+        "tutor": state.tutor.on && state.gateway.is_some(), "voice": state.tutor.voice.is_some(),
     });
     (status, Json(body))
 }

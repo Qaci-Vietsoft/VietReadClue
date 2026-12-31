@@ -5,6 +5,8 @@
 //! Chỉ áp cho mẫu có khai dạng câu (`cau[].dang`). Cấu trúc (đủ câu, đúng mức, đúng loại) và neo
 //! căn cứ do [`crate::exam::ExamFile::check`] kiểm.
 //!
+//! Lỗi kiến thức kiểm được bằng cách đếm chữ, so âm: tên thể thơ, từ láy ([`knowledge_problems`]).
+//!
 //! Hai dấu hiệu "quá dễ" đo được bằng máy:
 //! - câu thông hiểu, vận dụng mà **chép lại văn bản đã được quá nửa số điểm**: hướng dẫn chấm đang
 //!   hỏi điều có sẵn trong bài, là câu nhận biết đội lốt;
@@ -81,14 +83,172 @@ fn question_problems(part: &TemplatePart, q: &ExamFileQuestion, body: &str) -> V
             }
         }
         "van_dung" => {
-            let length = prompt.windows(2).any(|w| w[0].chars().all(|c| c.is_ascii_digit()) && ["dong", "cau"].contains(&w[1].as_str()));
-            if !length {
+            if !has_length(&prompt) {
                 out.push("câu vận dụng phải ghi độ dài đoạn viết (ví dụ \"5–7 dòng\")".into());
             }
         }
         _ => {}
     }
+    if needs_two_points(part) && rubric.len() == 1 && rubric[0].so_can.is_none() {
+        out.push("câu từ 1 điểm chỉ có một ý nên được hết hoặc mất hết: tách thành ít nhất hai ý (ví dụ chỉ ra và tác dụng)".into());
+    }
+    if [&q.question.prompt].into_iter().chain(rubric.iter().flat_map(|p| [&p.y, &p.goi_y])).chain(&q.question.explanation).any(|s| has_index(s)) {
+        out.push("nhắc số thứ tự dạng [2] mà học sinh không thấy: trích nguyên văn dòng thơ hoặc ghi \"khổ thơ thứ hai\"".into());
+    }
     out.extend(rubric_problems(&part.muc, &q.question.prompt, rubric, body));
+    out.extend(knowledge_problems(&q.question.prompt, rubric, body));
+    out
+}
+
+/// Câu thông hiểu, vận dụng từ 1 điểm cần từ hai ý, như hướng dẫn chấm của đề thật.
+pub(crate) fn needs_two_points(part: &TemplatePart) -> bool {
+    part.muc != "nhan_biet" && part.diem >= 1.0
+}
+
+/// Có số thứ tự câu trong ngoặc vuông ("dòng thơ [2]") không.
+fn has_index(s: &str) -> bool {
+    s.split('[').skip(1).any(|r| r.split_once(']').is_some_and(|(n, _)| !n.is_empty() && n.chars().all(|c| c.is_ascii_digit())))
+}
+
+/// Tên các thể thơ nhận ra trong từ khoá (âm tiết đã bỏ dấu) và số chữ mỗi dòng; 0 = tự do, 68 = lục bát.
+const THE_THO: [(&str, usize); 15] = [
+    ("tự do", 0), ("lục bát", 68), ("bốn chữ", 4), ("4 chữ", 4), ("bốn tiếng", 4), ("năm chữ", 5), ("5 chữ", 5), ("năm tiếng", 5), ("ngũ ngôn", 5),
+    ("sáu chữ", 6), ("bảy chữ", 7), ("7 chữ", 7), ("thất ngôn", 7), ("tám chữ", 8), ("8 chữ", 8),
+];
+
+/// Các tên thể thơ đúng với văn bản, đếm từ số chữ mỗi dòng. Rỗng khi không chắc (song thất lục bát,
+/// văn bản chỉ có một dòng): khi đó không kiểm. Bài gần đều chữ thì nhận cả "tự do" lẫn thể theo số chữ.
+fn verse_forms(body: &str) -> Vec<usize> {
+    let n: Vec<usize> = body.lines().map(|l| l.split_whitespace().filter(|w| w.chars().any(char::is_alphanumeric)).count()).filter(|n| *n > 0).collect();
+    if n.len() < 2 {
+        return Vec::new();
+    }
+    if n.chunks(2).all(|c| c[0] == 6 && c.get(1).is_none_or(|x| *x == 8)) {
+        return vec![68];
+    }
+    if n.windows(4).any(|w| w == [7, 7, 6, 8]) {
+        return Vec::new();
+    }
+    let top = *n.iter().max_by_key(|x| n.iter().filter(|y| y == x).count()).expect("có dòng");
+    match n.iter().filter(|x| **x == top).count() {
+        c if c == n.len() => vec![top],
+        c if c * 5 >= n.len() * 4 => vec![top, 0],
+        _ => vec![0],
+    }
+}
+
+/// Tên thể thơ đếm được, để đưa sẵn cho mô hình soạn đề (mô hình nhỏ đếm chữ hay sai). `None` khi
+/// không chắc.
+pub(crate) fn verse_name(body: &str) -> Option<&'static str> {
+    let [form] = verse_forms(body)[..] else { return None };
+    Some(match form {
+        0 => "tự do",
+        68 => "lục bát",
+        4 => "bốn chữ",
+        5 => "năm chữ",
+        6 => "sáu chữ",
+        7 => "bảy chữ",
+        8 => "tám chữ",
+        _ => return None,
+    })
+}
+
+/// Hai âm tiết láy nhau: giống phụ âm đầu hoặc giống vần (so sau khi bỏ dấu, nên nới chứ không chặt).
+fn reduplicates(a: &str, b: &str) -> bool {
+    let split = |s: &str| {
+        let at = s.find(|c: char| "aeiouy".contains(c)).unwrap_or(s.len());
+        let (dau, van) = s.split_at(at);
+        let dau = match dau {
+            "k" | "q" => "c",
+            "gh" => "g",
+            "ngh" => "ng",
+            d => d,
+        };
+        (dau.to_string(), van.to_string())
+    };
+    let (a, b) = (split(a), split(b));
+    a.0 == b.0 || a.1 == b.1
+}
+
+/// Các đoạn trích từ ba tiếng trở lên trong đề bài; đoạn nhiều dòng thơ ngăn bằng `/` thì tách từng dòng.
+/// Nhan đề không nằm trong văn bản nên bỏ qua khi ngay trước nó là "bài thơ", "nhan đề", "văn bản".
+fn quotes(prompt: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut rest = prompt;
+    while let Some(at) = rest.find(['“', '"']) {
+        let open = rest[at..].chars().next().expect("có ngoặc");
+        let tail = &rest[at + open.len_utf8()..];
+        let Some(end) = tail.find(['”', '"']) else { break };
+        let before = syllables(&rest[..at]);
+        let title = syllables(&tail[end..]).starts_with(&syllables("thuộc thể loại")) || ["bai tho", "nhan de", "van ban", "doan trich", "truyen"].iter().any(|t| before.ends_with(&syllables(t)));
+        if !title {
+            out.extend(tail[..end].split(['/', '…']).map(str::trim).filter(|l| syllables(l).len() >= 3).map(String::from));
+        }
+        rest = &tail[end + tail[end..].chars().next().map_or(1, char::len_utf8)..];
+    }
+    out
+}
+
+/// Khổ thơ duy nhất mà đề hỏi tới ("khổ thơ thứ hai", "khổ đầu", "khổ thơ cuối") và số thứ tự của nó.
+/// `None` khi đề không nêu khổ hoặc nêu nhiều khổ.
+fn stanza<'a>(hoi: &[String], body: &'a str) -> Option<(usize, &'a str)> {
+    let kho: Vec<&str> = body.split("\n\n").map(str::trim).filter(|k| !k.is_empty()).collect();
+    let at: Vec<usize> = (0..hoi.len()).filter(|&i| hoi[i] == "kho").collect();
+    let [i] = at[..] else { return None };
+    let sau: Vec<&str> = hoi[i + 1..].iter().map(String::as_str).filter(|w| !["tho", "thu"].contains(w)).take(2).collect();
+    // "ba khổ thơ đầu", "khổ thứ hai và thứ ba" là nhiều khổ.
+    if (i > 0 && ["hai", "ba", "bon", "cac", "nhung", "2", "3"].contains(&hoi[i - 1].as_str())) || sau.get(1) == Some(&"va") {
+        return None;
+    }
+    let n = match *sau.first()? {
+        "nhat" | "dau" | "1" => 1,
+        "hai" | "2" => 2,
+        "ba" | "3" => 3,
+        "tu" | "bon" | "4" => 4,
+        "nam" | "5" => 5,
+        "sau" | "6" => 6,
+        "cuoi" => kho.len(),
+        _ => return None,
+    };
+    Some((n, *kho.get(n.checked_sub(1)?)?))
+}
+
+/// Đáp án sai kiến thức kiểm được bằng máy: tên thể thơ trái với số chữ mỗi dòng; "từ láy" chỉ có một
+/// tiếng, không láy âm nào hoặc không có trong văn bản.
+fn knowledge_problems(prompt: &str, rubric: &[RubricPoint], body: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let hoi = syllables(prompt);
+    // Ý đầu là đáp án; các ý sau là dấu hiệu ("dòng sáu chữ, dòng tám chữ") hay tác dụng.
+    let keys = || rubric.first().into_iter().flat_map(|p| &p.tu_khoa);
+    if contains_seq(&hoi, &syllables("thể thơ")) {
+        let dung = verse_forms(body);
+        let ten: Vec<(&String, usize)> = keys().filter_map(|k| THE_THO.iter().find(|(t, _)| contains_seq(&syllables(k), &syllables(t))).map(|(_, n)| (k, *n))).collect();
+        if !dung.is_empty() {
+            if let Some((k, _)) = ten.iter().find(|(_, n)| !dung.contains(n)) {
+                out.push(format!("sai thể thơ: đáp án \"{k}\" trái với số chữ đếm được trong các dòng"));
+            }
+        }
+    }
+    out.extend(quotes(prompt).into_iter().filter(|q| !contains_seq(&syllables(body), &syllables(q))).map(|q| format!("câu trích \"{q}\" không đúng nguyên văn trong văn bản")));
+    if let Some((n, kho)) = stanza(&hoi, body) {
+        let (kho, ca_bai) = (syllables(kho), syllables(body));
+        // Không từ khoá nào ở khổ được hỏi mà lại có ở khổ khác: đề chỉ nhầm khổ. Chỉ cần một từ khoá
+        // nằm đúng khổ là được, vì từ khoá còn gồm cách nói khác tình cờ trùng khổ khác.
+        if !keys().any(|k| contains_seq(&kho, &syllables(k))) {
+            out.extend(keys().find(|k| contains_seq(&ca_bai, &syllables(k))).map(|k| format!("\"{k}\" không nằm ở khổ thơ thứ {n} mà đề hỏi")));
+        }
+    }
+    if contains_seq(&hoi, &syllables("từ láy")) {
+        let van_ban = syllables(body);
+        for k in keys() {
+            let am = syllables(k);
+            if !contains_seq(&van_ban, &am) {
+                out.push(format!("\"{k}\" không có trong văn bản"));
+            } else if am.len() < 2 || !am.windows(2).any(|w| reduplicates(&w[0], &w[1])) {
+                out.push(format!("\"{k}\" không phải từ láy"));
+            }
+        }
+    }
     out
 }
 
@@ -111,6 +271,29 @@ pub fn rubric_problems(muc: &str, prompt: &str, rubric: &[RubricPoint], body: &s
         out.extend(point_problems(p).into_iter().map(|e| format!("ý {}: {e}", k + 1)));
     }
     out
+}
+
+/// Bộ kiểm cho câu tự luận của bài luyện (không có khung điểm): phần chung với đề, độ dài đoạn viết của
+/// câu vận dụng, ít nhất hai ý ở câu thông hiểu và vận dụng.
+pub fn practice_problems(muc: &str, prompt: &str, rubric: &[RubricPoint], explanation: Option<&str>, body: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    if muc != "nhan_biet" && rubric.len() == 1 && rubric[0].so_can.is_none() {
+        out.push("câu thông hiểu, vận dụng cần ít nhất hai ý".into());
+    }
+    if muc == "van_dung" && !has_length(&syllables(prompt)) {
+        out.push("câu vận dụng phải ghi độ dài đoạn viết (ví dụ \"5–7 dòng\")".into());
+    }
+    if [prompt].into_iter().chain(rubric.iter().flat_map(|p| [p.y.as_str(), p.goi_y.as_str()])).chain(explanation).any(has_index) {
+        out.push("nhắc số thứ tự dạng [2] mà học sinh không thấy".into());
+    }
+    out.extend(rubric_problems(muc, prompt, rubric, body));
+    out.extend(knowledge_problems(prompt, rubric, body));
+    out
+}
+
+/// Đề có ghi độ dài đoạn viết ("5–7 dòng", "5 đến 7 câu") không.
+fn has_length(prompt: &[String]) -> bool {
+    prompt.windows(2).any(|w| w[0].chars().all(|c| c.is_ascii_digit()) && ["dong", "cau"].contains(&w[1].as_str()))
 }
 
 fn point_problems(p: &RubricPoint) -> Vec<String> {
@@ -187,10 +370,10 @@ mod tests {
                   "rubric": [{ "y": "Hai hình ảnh", "tu_khoa": ["nép hàng cây", "trùm con"], "goi_y": "Đọc dòng 2 và dòng 4.", "so_can": 2 }] },
                 { "so": 2, "id": "1d745915-8be5-4bd3-bc6f-b2a522f1cae0", "dang": "nghia_tu_cau", "kind": "short", "skill": "thong_hieu",
                   "prompt": "Dòng thơ “Mẹ trùm con thật dày” cho em hiểu điều gì về mẹ?",
-                  "rubric": [{ "y": "Mẹ nhường phần che chở cho con", "tu_khoa": ["nhường", "che chở", "hi sinh"], "goi_y": "Áo chỉ có một, mẹ dành cho ai?" }] },
+                  "rubric": [{ "y": "Mẹ nhường phần che chở cho con", "tu_khoa": ["nhường", "che chở", "hi sinh"], "goi_y": "Áo chỉ có một, mẹ dành cho ai?" }, { "y": "Tình thương thầm lặng", "tu_khoa": ["thương con", "thầm lặng"], "goi_y": "Mẹ có nói ra điều đó không?" }] },
                 { "so": 3, "id": "25db27cb-2ad5-485d-9d07-c716adc43b3a", "dang": "cam_xuc_thai_do", "kind": "short", "skill": "van_dung",
                   "prompt": "Viết đoạn văn 5–7 câu nêu cảm xúc của em về bài thơ.",
-                  "rubric": [{ "y": "Nêu cảm xúc", "tu_khoa": ["xúc động", "thương"], "goi_y": "Bài thơ khiến em thấy thế nào?" }] }
+                  "rubric": [{ "y": "Nêu cảm xúc", "tu_khoa": ["xúc động", "thương"], "goi_y": "Bài thơ khiến em thấy thế nào?" }, { "y": "Lí giải", "tu_khoa": ["vì mẹ", "bởi vì"], "goi_y": "Điều gì khiến em nghĩ vậy?" }] }
             ]
         });
         sua(&mut v);
@@ -224,7 +407,10 @@ mod tests {
 
     #[test]
     fn chep_van_ban_la_duoc_diem_thi_qua_de() {
-        let e = loi(|v| v["cau"][1]["rubric"][0]["tu_khoa"] = json!(["trùm con", "nhường"]));
+        let e = loi(|v| {
+            v["cau"][1]["rubric"][0]["tu_khoa"] = json!(["trùm con", "nhường"]);
+            v["cau"][1]["rubric"][1]["tu_khoa"] = json!(["thật dày"]);
+        });
         assert!(e.contains("câu 2 (1 điểm): quá dễ: chép lại văn bản đã được 100% điểm"), "{e}");
         // Một nửa số điểm cho việc chỉ ra từ ngữ, nửa còn lại phải suy ra: chấp nhận.
         let e = loi(|v| {
@@ -256,6 +442,52 @@ mod tests {
     #[test]
     fn goi_y_lo_tu_khoa() {
         assert!(loi(|v| v["cau"][1]["rubric"][0]["goi_y"] = json!("Mẹ hi sinh gì cho con?")).contains("gợi ý lộ từ khoá \"hi sinh\""));
+    }
+
+    #[test]
+    fn dap_an_sai_the_tho_hoac_tu_lay_bi_chan() {
+        let hoi = |prompt: &str, keys: &[&str], body: &str| {
+            let r: Vec<RubricPoint> = serde_json::from_value(json!([{ "y": "Đáp án", "tu_khoa": keys, "goi_y": "Đếm lại." }])).unwrap();
+            knowledge_problems(prompt, &r, body).join("; ")
+        };
+        // Lỗi thật của mô hình ngày 30/12/2026: thơ bốn chữ mà đáp án là năm chữ.
+        let bon = "Cô lên bản nhỏ\nKhi núi còn mơ\nSương giăng trắng cửa\nSuối ngân như thơ.";
+        assert!(hoi("Xác định thể thơ của văn bản.", &["thơ năm chữ"], bon).contains("sai thể thơ"));
+        assert_eq!(hoi("Xác định thể thơ của văn bản.", &["bốn chữ", "4 chữ"], bon), "");
+        assert_eq!(hoi("Bài thơ viết theo thể thơ nào?", &["lục bát"], "Sáng ra sương đọng bờ ao,\nBà đi cắt cải, hái vào rổ tre."), "");
+        assert!(hoi("Bài thơ viết theo thể thơ nào?", &["tự do"], "Sáng ra sương đọng bờ ao,\nBà đi cắt cải, hái vào rổ tre.").contains("sai thể thơ"));
+        assert_eq!(hoi("Xác định thể thơ.", &["tự do"], "Con viết thư này\nKhi biển vừa lặng sóng ngoài kia\nMẹ ơi"), "");
+        // Câu không hỏi thể thơ thì không kiểm.
+        assert_eq!(hoi("Chỉ ra cách ngắt nhịp.", &["2/2"], bon), "");
+
+        let bai = "Nắng lên rón rén vàng hoe, bàn tay nhỏ, cỏ mênh mông, êm ả.";
+        assert_eq!(hoi("Tìm một từ láy.", &["rón rén", "mênh mông", "êm ả"], bai), "");
+        assert!(hoi("Tìm một từ láy.", &["rón rén", "vàng hoe"], bai).contains("\"vàng hoe\" không phải từ láy"));
+        assert!(hoi("Tìm một từ láy.", &["nhỏ"], bai).contains("không phải từ láy"));
+        assert!(hoi("Tìm một từ láy.", &["lấp lánh"], bai).contains("không có trong văn bản"));
+    }
+
+    #[test]
+    fn trich_sai_va_chi_nham_kho_bi_chan() {
+        let bai = "Con ngồi sau lưng mẹ\nNghe mưa gõ trên đầu\n\nCon đường về lầy lội\nNgọn đèn phố ngủ quên";
+        let hoi = |prompt: &str, key: &str| {
+            let r: Vec<RubricPoint> = serde_json::from_value(json!([{ "y": "Đáp án", "tu_khoa": [key], "goi_y": "Đọc lại." }])).unwrap();
+            knowledge_problems(prompt, &r, bai).join("; ")
+        };
+        assert!(hoi("Tìm một từ láy trong khổ thơ thứ nhất.", "lầy lội").contains("không nằm ở khổ thơ thứ 1"));
+        assert_eq!(hoi("Tìm một từ láy trong khổ thơ thứ hai.", "lầy lội"), "");
+        assert_eq!(hoi("Tìm một từ láy trong khổ thơ cuối.", "lầy lội"), "");
+        assert_eq!(hoi("Tìm một từ láy trong hai khổ thơ đầu.", "lầy lội"), "");
+        assert_eq!(hoi("Dòng thơ “Ngọn đèn phố ngủ quên / Con đường về lầy lội” gợi gì?", "vắng"), "");
+        assert!(hoi("Dòng thơ “Ngọn đèn phố thức mãi” gợi gì?", "vắng").contains("không đúng nguyên văn"));
+        assert_eq!(hoi("Nhan đề “Áo mưa của mẹ” gợi gì?", "vắng"), "");
+    }
+
+    #[test]
+    fn lo_so_thu_tu_va_cau_mot_diem_mot_y() {
+        assert!(loi(|v| v["cau"][1]["prompt"] = json!("Dòng thơ [2] cho em hiểu điều gì?")).contains("số thứ tự"));
+        assert!(!has_index("Bài [trích] có [HO_TEN_1]") && has_index("ở câu [12]."));
+        assert!(loi(|v| v["cau"][1]["rubric"].as_array_mut().unwrap().truncate(1)).contains("câu từ 1 điểm chỉ có một ý"));
     }
 
     #[test]

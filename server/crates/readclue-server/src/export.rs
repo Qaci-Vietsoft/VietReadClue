@@ -55,14 +55,14 @@ pub async fn export_approved(pool: &PgPool, file: &SeedPassage) -> Result<Option
     };
     let rows = sqlx::query_as::<_, Row>(
         "SELECT id, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin, reviewed_by, reviewed_at, choice_explanations
-         FROM questions WHERE passage_id = $1 AND origin <> 'teacher' ORDER BY origin = 'ai', position, created_at",
+         FROM questions WHERE passage_id = $1 AND origin <> 'teacher' AND kind = 'short' ORDER BY array_position(ARRAY['nhan_biet','thong_hieu','van_dung'], skill), origin = 'ai', position, created_at",
     )
     .bind(passage_id)
     .fetch_all(pool)
     .await?;
 
-    // Câu mẫu trước, câu AI sau (mỗi nhóm theo thứ tự trong kho): tệp nháp nạp chồng lên văn bản
-    // có sẵn câu mẫu dùng trùng số thứ tự 0–4, ghi theo nhóm để nạp lại có thứ tự liền mạch.
+    // Theo mức như đề thật; cùng mức thì câu mẫu trước, câu AI sau. Câu trắc nghiệm cũ không xuất: bài
+    // luyện chỉ còn câu tự luận.
     let mut out = Exported { passage: file.clone(), approved: 0, drafts: 0, rejected: 0 };
     out.passage.questions.clear();
     for r in rows {
@@ -108,7 +108,7 @@ pub async fn export_approved(pool: &PgPool, file: &SeedPassage) -> Result<Option
 pub async fn approved_in_db(pool: &PgPool, slug: &str) -> Result<i64> {
     Ok(sqlx::query_scalar(
         "SELECT count(*) FROM questions q JOIN passages p ON p.id = q.passage_id
-         WHERE p.slug = $1 AND q.status = 'approved' AND q.origin <> 'teacher' AND coalesce(q.reviewed_by, '') <> $2",
+         WHERE p.slug = $1 AND q.status = 'approved' AND q.origin <> 'teacher' AND q.kind = 'short' AND coalesce(q.reviewed_by, '') <> $2",
     )
     .bind(slug)
     .bind(DEMO_REVIEWER)

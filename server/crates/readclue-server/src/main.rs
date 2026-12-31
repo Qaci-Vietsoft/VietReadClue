@@ -5,7 +5,7 @@ use axum::http::{header, HeaderValue, Method};
 use readclue_server::attempt::AttemptKey;
 use readclue_server::auth::auth_from_env;
 use readclue_server::consent::{purge_expired, Consent};
-use readclue_server::{ai_grading_from_env, exam_bank_preview_from_env, gate, gateway_from_env, router, AppState, BudgetConfig};
+use readclue_server::{ai_grading_from_env, exam_bank_preview_from_env, gate, gateway_from_env, router, AppState, BudgetConfig, Tutor};
 use sqlx::postgres::PgPoolOptions;
 use tower_http::cors::CorsLayer;
 use tower_http::services::{ServeDir, ServeFile};
@@ -63,7 +63,12 @@ async fn main() -> anyhow::Result<()> {
         (Some(p), _) => tracing::info!(version = %p.version, approved_on = %p.approved_on, "chính sách quyền riêng tư"),
         (None, _) => tracing::warn!("chưa đặt READCLUE_POLICY_VERSION/READCLUE_POLICY_APPROVED_ON: bài làm trong lớp được chấm nhưng KHÔNG lưu"),
     }
+    let tutor = Tutor::from_env()?;
+    if tutor.on {
+        tracing::warn!(co_giong = tutor.voice.is_some(), "READCLUE_TUTOR: học sinh hỏi được cô ảo, AI trả lời trong phạm vi bài đọc");
+    }
     let state = AppState::new(pool, gateway)
+        .with_tutor(tutor)
         .with_consent(consent)
         .with_pilot_key(std::env::var("READCLUE_PILOT_KEY").ok())
         .with_ai_grading(ai_grading)

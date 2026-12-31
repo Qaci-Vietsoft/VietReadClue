@@ -14,10 +14,10 @@ pub(super) struct PassageFilter {
 }
 
 pub(super) async fn list_passages(State(state): State<AppState>, Query(f): Query<PassageFilter>) -> ApiResult<Vec<PassageSummary>> {
-    let rows: Vec<(Uuid, String, String, Option<String>, String, i16, i16, String, Vec<String>)> = sqlx::query_as(&format!(
+    let rows: Vec<(Uuid, String, String, Option<String>, String, i16, i16, String, i64, String)> = sqlx::query_as(&format!(
         "SELECT p.id, p.slug, p.title, p.author, p.genre, p.grade, p.level, p.license,
-                coalesce(array_agg(q.kind || ':' || q.skill ORDER BY q.position) FILTER (WHERE q.status = 'approved' AND q.exam_id IS NULL), '{{}}')
-         FROM passages p LEFT JOIN questions q ON q.passage_id = p.id
+                count(q.id), p.body
+         FROM passages p JOIN questions q ON q.passage_id = p.id AND q.status = 'approved' AND q.kind = 'short' AND q.exam_id IS NULL
          WHERE ($1::text IS NULL OR p.genre = $1) AND ($2::smallint IS NULL OR p.grade = $2) AND {NOT_EXAM_PASSAGE} AND {PUBLIC_PASSAGE}
          GROUP BY p.id ORDER BY p.level, p.grade, p.title",
     ))
@@ -27,50 +27,34 @@ pub(super) async fn list_passages(State(state): State<AppState>, Query(f): Query
     .await?;
     Ok(Json(
         rows.into_iter()
-            .filter(|r| !r.8.is_empty())
-            .map(|(id, slug, title, author, genre, grade, level, license, questions)| {
-                let shapes: Vec<(&str, &str)> = questions.iter().filter_map(|q| q.split_once(':')).collect();
-                let question_count = practice_order(&shapes, state.ai_grading).len() as i64;
-                PassageSummary { id, slug, title, author, genre, grade, level, license, question_count }
+            .map(|(id, slug, title, author, genre, grade, level, license, question_count, body)| {
+                let opening = text::opening(&body, genre == "tho");
+                PassageSummary { id, slug, title, author, genre, grade, level, license, question_count, opening }
             })
             .collect(),
     ))
 }
 
-/// Câu nào của một văn bản được đưa cho học sinh luyện, theo thứ tự hiện (change `add-exam-style`).
-///
-/// Văn bản "đã chuyển sang tự luận" là văn bản có cả trắc nghiệm lẫn câu tự luận **nhận biết** đã
-/// duyệt. Với văn bản ấy:
-/// - AI chấm bật: chỉ câu tự luận, xếp nhận biết → thông hiểu → vận dụng như đề thật;
-/// - AI chấm tắt: như trước khi chuyển (trắc nghiệm, một câu tự luận thông hiểu, một câu vận dụng),
-///   vì chấm từ khoá không đủ tin cho cả bài tự luận.
-///
-/// Văn bản khác giữ nguyên mọi câu. `shapes` là (loại, mức) theo `position`; trả về chỉ số câu.
-fn practice_order(shapes: &[(&str, &str)], ai_grading: bool) -> Vec<usize> {
-    let all = 0..shapes.len();
-    if !(shapes.contains(&("short", "nhan_biet")) && shapes.iter().any(|s| s.0 == "mcq")) {
-        return all.collect();
-    }
-    if ai_grading {
-        let rank = |i: &usize| ["nhan_biet", "thong_hieu", "van_dung"].iter().position(|m| *m == shapes[*i].1);
-        let mut out: Vec<usize> = all.filter(|&i| shapes[i].0 == "short").collect();
-        out.sort_by_key(rank);
-        return out;
-    }
-    all.filter(|&i| {
-        let (kind, skill) = shapes[i];
-        kind == "mcq" || (skill != "nhan_biet" && !shapes[..i].contains(&("short", skill)))
-    })
-    .collect()
+/// Thứ tự hiện của bài luyện: nhận biết → thông hiểu → vận dụng như đề thật, cùng mức thì theo
+/// `position`. Bài luyện chỉ có câu tự luận (change `add-exam-style`): câu trắc nghiệm đã duyệt từ
+/// trước vẫn nằm trong kho để xem lại bài cũ nhưng không đưa cho học sinh nữa, dù AI chấm bật hay tắt.
+fn practice_order<T>(questions: Vec<T>, shape: impl Fn(&T) -> (&str, &str)) -> Vec<T> {
+    let rank = |q: &T| ["nhan_biet", "thong_hieu", "van_dung"].iter().position(|m| *m == shape(q).1);
+    let mut out: Vec<T> = questions.into_iter().filter(|q| shape(q).0 == "short").collect();
+    out.sort_by_key(rank);
+    out
+}
+
+/// Câu tự luận đã duyệt của một văn bản, theo thứ tự học sinh thấy.
+pub(super) async fn practice_questions(state: &AppState, passage: Uuid) -> Result<Vec<QuestionRow>, ApiError> {
+    Ok(practice_order(approved_questions(state, passage).await?, |q| (q.kind.as_str(), q.skill.as_str())))
 }
 
 pub(super) async fn get_passage(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>) -> ApiResult<Value> {
     let p = load_practice_passage(&state, id).await?;
     passage_access(&state, &headers, &p).await?;
-    let questions = approved_questions(&state, id).await?;
     let mut out = passage_json(&p);
-    let shapes: Vec<(&str, &str)> = questions.iter().map(|q| (q.kind.as_str(), q.skill.as_str())).collect();
-    out["questions"] = practice_order(&shapes, state.ai_grading).into_iter().map(|i| questions[i].public()).collect();
+    out["questions"] = practice_questions(&state, id).await?.iter().map(QuestionRow::public).collect();
     Ok(Json(out))
 }
 
@@ -330,6 +314,7 @@ pub(super) async fn grade_short(state: &AppState, sender: &Sender, p: &PassageRo
     } else {
         grading::rule_items(text, &rubric)
     };
+    let grade = grading::limit_short_answer(grade, &q.prompt, text);
 
     r.score = grade.diem;
     r.correct = grade.diem >= PASS;
@@ -375,15 +360,16 @@ pub(super) async fn model_grade(state: &AppState, sender: &Sender, p: &PassageRo
     Ok(grade)
 }
 
-/// Đề xếp mức: mỗi văn bản một câu trắc nghiệm nhận biết/thông hiểu, xếp theo độ khó.
+/// Đề xếp mức: mỗi văn bản một câu tự luận nhận biết, xếp theo độ khó. Văn bản chưa có câu nhận biết nào
+/// được duyệt thì dùng câu thông hiểu, để bài xếp mức vẫn chạy trong lúc chờ giáo viên duyệt.
 pub(super) async fn placement_items(State(state): State<AppState>) -> ApiResult<Vec<Value>> {
     let passages = sqlx::query_as::<_, PassageRow>(&format!("SELECT {PASSAGE_COLS} FROM passages p WHERE {NOT_EXAM_PASSAGE} AND {PUBLIC_PASSAGE} ORDER BY level, grade"))
         .fetch_all(&state.pool)
         .await?;
     let mut items = Vec::new();
     for p in passages {
-        let qs = approved_questions(&state, p.id).await?;
-        if let Some(q) = qs.iter().find(|q| q.kind == "mcq" && q.skill != "van_dung") {
+        // Câu đã xếp nhận biết trước, nên câu đầu là câu dễ nhất đang có.
+        if let Some(q) = practice_questions(&state, p.id).await?.first().filter(|q| q.skill != "van_dung") {
             let mut item = passage_json(&p);
             item["question"] = q.public();
             items.push(item);
@@ -393,20 +379,32 @@ pub(super) async fn placement_items(State(state): State<AppState>) -> ApiResult<
 }
 
 #[derive(Deserialize)]
-pub(super) struct ChoiceIn {
-    choice: i32,
+pub(super) struct CheckIn {
+    text: Option<String>,
+    /// Cách gửi cũ, cho câu trắc nghiệm đã làm từ trước.
+    choice: Option<i32>,
 }
 
-pub(super) async fn check_choice(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>, Json(c): Json<ChoiceIn>) -> ApiResult<Value> {
-    let row: Option<(Option<i32>, Uuid)> = sqlx::query_as("SELECT answer_index, passage_id FROM questions WHERE id = $1 AND status = 'approved' AND kind = 'mcq' AND exam_id IS NULL")
+/// Kiểm nhanh một câu của bài xếp mức: đúng hay chưa, không kèm đáp án. Câu tự luận chấm theo từ khoá.
+pub(super) async fn check_answer(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>, Json(c): Json<CheckIn>) -> ApiResult<Value> {
+    let not_found = || ApiError::not_found("Không tìm thấy câu hỏi.");
+    let q = sqlx::query_as::<_, QuestionRow>(&format!("SELECT {QUESTION_COLS} FROM questions WHERE id = $1 AND status = 'approved' AND exam_id IS NULL"))
         .bind(id)
         .fetch_optional(&state.pool)
-        .await?;
-    let not_found = || ApiError::not_found("Không tìm thấy câu hỏi.");
-    let (answer, passage) = row.ok_or_else(not_found)?;
-    passage_access(&state, &headers, &load_passage(&state, passage).await?).await.map_err(|_| not_found())?;
-    let answer = answer.ok_or_else(not_found)?;
-    Ok(Json(json!({ "correct": answer == c.choice })))
+        .await?
+        .ok_or_else(not_found)?;
+    passage_access(&state, &headers, &load_passage(&state, q.passage_id).await?).await.map_err(|_| not_found())?;
+    let correct = if q.kind == "mcq" {
+        let choice = c.choice.ok_or_else(|| ApiError::bad("Em chưa chọn đáp án."))?;
+        q.answer_index == Some(choice)
+    } else {
+        let text = c.text.as_deref().map(str::trim).filter(|t| !t.is_empty()).ok_or_else(|| ApiError::bad("Em chưa viết câu trả lời."))?;
+        if text.chars().count() > MAX_ANSWER_CHARS {
+            return Err(ApiError::bad("Câu trả lời quá dài."));
+        }
+        grading::rule_grade(text, &q.rubric()).score >= PASS
+    };
+    Ok(Json(json!({ "correct": correct })))
 }
 
 pub(super) async fn record_submission(
@@ -471,22 +469,16 @@ pub(super) async fn insert_answers<'a>(tx: &mut sqlx::PgConnection, sid: Uuid, a
 mod tests {
     use super::practice_order;
 
-    const CU: [(&str, &str); 5] = [("mcq", "nhan_biet"), ("mcq", "nhan_biet"), ("mcq", "thong_hieu"), ("short", "thong_hieu"), ("short", "van_dung")];
-
-    #[test]
-    fn van_ban_chua_chuyen_giu_nguyen_moi_cau() {
-        for ai in [true, false] {
-            assert_eq!(practice_order(&CU, ai), [0, 1, 2, 3, 4]);
-            // Chỉ mới duyệt câu tự luận thông hiểu: chưa có câu nhận biết thay trắc nghiệm.
-            let nua: Vec<_> = CU.into_iter().chain([("short", "thong_hieu")]).collect();
-            assert_eq!(practice_order(&nua, ai).len(), 6);
-        }
+    fn xep(shapes: &[(&'static str, &'static str)]) -> Vec<usize> {
+        practice_order(shapes.iter().copied().enumerate().collect(), |q| q.1).into_iter().map(|q| q.0).collect()
     }
 
     #[test]
-    fn van_ban_da_chuyen_theo_ai_cham() {
-        let moi: Vec<_> = CU.into_iter().chain([("short", "nhan_biet"), ("short", "nhan_biet"), ("short", "thong_hieu")]).collect();
-        assert_eq!(practice_order(&moi, true), [5, 6, 3, 7, 4], "chỉ tự luận, nhận biết trước");
-        assert_eq!(practice_order(&moi, false), [0, 1, 2, 3, 4], "AI chấm tắt: như trước khi chuyển");
+    fn chi_tu_luan_va_nhan_biet_truoc() {
+        let cu = [("mcq", "nhan_biet"), ("mcq", "nhan_biet"), ("mcq", "thong_hieu"), ("short", "thong_hieu"), ("short", "van_dung")];
+        assert_eq!(xep(&cu), [3, 4], "chưa duyệt câu nhận biết tự luận thì cũng không đưa trắc nghiệm thay");
+        let moi: Vec<_> = cu.into_iter().chain([("short", "nhan_biet"), ("short", "nhan_biet"), ("short", "thong_hieu")]).collect();
+        assert_eq!(xep(&moi), [5, 6, 3, 7, 4]);
+        assert!(xep(&cu[..3]).is_empty());
     }
 }

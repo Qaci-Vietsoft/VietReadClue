@@ -268,7 +268,7 @@ pub async fn build(pool: &PgPool, demo_mode: bool, email: &str, script: &str) ->
     for (n, (slug, days)) in PLAN.iter().enumerate() {
         let passage: Option<(Uuid, String)> = sqlx::query_as("SELECT id, genre FROM passages WHERE slug = $1").bind(slug).fetch_optional(&mut *tx).await?;
         let (passage, genre) = passage.with_context(|| format!("kho chưa có văn bản {slug}: chạy `seed -- ../content/seed` trước"))?;
-        let qs = questions(&mut tx, "passage_id = $1 AND exam_id IS NULL", passage).await?;
+        let qs = questions(&mut tx, "passage_id = $1 AND exam_id IS NULL AND kind = 'short'", passage).await?;
         if qs.is_empty() {
             bail!("văn bản {slug} chưa có câu nào được duyệt");
         }
@@ -280,6 +280,8 @@ pub async fn build(pool: &PgPool, demo_mode: bool, email: &str, script: &str) ->
             .bind(given)
             .fetch_one(&mut *tx)
             .await?;
+        // Nhân vật chính hụt câu thông hiểu của văn nghị luận; kho chưa có câu ấy được duyệt thì hụt câu vận dụng.
+        let weak_skill = if qs.iter().any(|q| q.skill == "thong_hieu") { "thong_hieu" } else { "van_dung" };
         for (i, m) in members.iter().enumerate() {
             // Hai em chưa nộp bài giao gần nhất; một em chưa có bài nào.
             if i == EMPTY || (n == PLAN.len() - 1 && [7, 15].contains(&i)) {
@@ -294,8 +296,8 @@ pub async fn build(pool: &PgPool, demo_mode: bool, email: &str, script: &str) ->
             let plays: Vec<Play> = qs
                 .iter()
                 .map(|q| {
-                    // Nhân vật chính chỉ hụt câu trả lời ngắn thông hiểu của văn nghị luận: thiếu một ý, có bài tự bổ sung được.
-                    let weak = genre == "nghi_luan" && q.skill == "thong_hieu";
+                    // Hụt nghĩa là thiếu một ý, có bài tự bổ sung được.
+                    let weak = genre == "nghi_luan" && q.skill == weak_skill;
                     let have: Vec<bool> = q.rubric.iter().enumerate().map(|(k, _)| if hero { !(weak && k + 1 == q.rubric.len()) } else { rng.gen_bool(ability) }).collect();
                     let revised = have.contains(&false).then(|| have.iter().map(|h| *h || (hero && n != 1) || (!hero && rng.gen_bool(0.5))).collect());
                     Play { right: hero || rng.gen_bool(ability), have, revised }

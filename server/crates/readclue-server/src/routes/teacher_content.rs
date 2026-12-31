@@ -119,8 +119,8 @@ pub(super) async fn my_passages(State(state): State<AppState>, headers: HeaderMa
     let teacher = current_teacher(&state, &headers).await?;
     let rows: Vec<(Uuid, String, Option<String>, String, i16, i16, DateTime<Utc>, i64, i64, Vec<String>, Option<i64>, i64)> = sqlx::query_as(
         "SELECT p.id, p.title, p.author, p.genre, p.grade, p.level, p.created_at,
-                (SELECT count(*) FROM questions q WHERE q.passage_id = p.id AND q.status = 'draft'),
-                (SELECT count(*) FROM questions q WHERE q.passage_id = p.id AND q.status = 'approved'),
+                (SELECT count(*) FROM questions q WHERE q.passage_id = p.id AND q.status = 'draft' AND q.kind = 'short'),
+                (SELECT count(*) FROM questions q WHERE q.passage_id = p.id AND q.status = 'approved' AND q.kind = 'short'),
                 coalesce((SELECT array_agg(c.name ORDER BY a.created_at) FROM assignments a JOIN classes c ON c.id = a.class_id WHERE a.passage_id = p.id), '{}'),
                 round(extract(epoch FROM p.first_assigned_at - p.pasted_at) / 60)::bigint,
                 (SELECT count(*) FROM submissions s WHERE s.passage_id = p.id)
@@ -151,16 +151,25 @@ pub(super) async fn my_questions(State(state): State<AppState>, headers: HeaderM
 
 #[derive(Deserialize)]
 pub(super) struct NewQuestionIn {
+    /// Bỏ trống là tự luận. Câu trắc nghiệm mới bị từ chối.
+    #[serde(default = "essay")]
     kind: String,
     skill: String,
     #[serde(flatten)]
     content: QuestionPatch,
 }
 
+fn essay() -> String {
+    "short".into()
+}
+
 /// Thêm câu giáo viên tự soạn, qua cùng luật kiểm với câu AI soạn.
 pub(super) async fn add_question(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<Uuid>, Json(input): Json<NewQuestionIn>) -> ApiResult<Value> {
     let (teacher, p) = mine(&state, &headers, id).await?;
-    if !["mcq", "short"].contains(&input.kind.as_str()) || !["nhan_biet", "thong_hieu", "van_dung"].contains(&input.skill.as_str()) {
+    if input.kind == "mcq" {
+        return Err(ApiError::bad(NO_MCQ));
+    }
+    if input.kind != "short" || !["nhan_biet", "thong_hieu", "van_dung"].contains(&input.skill.as_str()) {
         return Err(ApiError::bad("Loại câu hoặc mức không hợp lệ."));
     }
     let blank = QuestionRow {
@@ -180,12 +189,13 @@ pub(super) async fn add_question(State(state): State<AppState>, headers: HeaderM
         choice_explanations: None,
         question_type: None,
         answer_source: None,
+        exam_part: None,
     };
     let v = validate_patch(&blank, input.content, &p.sentences())?;
     if v.prompt.trim().is_empty() {
         return Err(ApiError::bad("Câu hỏi còn trống."));
     }
-    if blank.kind == "short" && v.rubric.is_none() {
+    if v.rubric.is_none() {
         return Err(ApiError::bad("Câu trả lời ngắn cần ít nhất một ý trong rubric."));
     }
     let qid: Uuid = sqlx::query_scalar(

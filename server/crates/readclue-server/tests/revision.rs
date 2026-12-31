@@ -5,6 +5,8 @@
 //!
 //! Cần `READCLUE_TEST_DATABASE_URL` như `tests/api.rs`. Mỗi test tạo một cơ sở dữ liệu tạm.
 
+mod support;
+
 use axum::body::Body;
 use axum::http::{Request, StatusCode};
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
@@ -60,6 +62,8 @@ impl TestDb {
     }
 }
 
+use support::banh_troi_cu;
+
 const SECRET: &[u8] = b"khoa-ky-ma-lan-lam-chi-dung-trong-test";
 
 #[derive(Clone)]
@@ -85,16 +89,6 @@ impl App {
         let bytes = res.into_body().collect().await.unwrap().to_bytes();
         (status, serde_json::from_slice(&bytes).unwrap_or(Value::Null))
     }
-}
-
-/// Bài "Bánh trôi nước": id văn bản và 5 câu hỏi theo thứ tự (3 trắc nghiệm, đáp án 3, 2, 3;
-/// câu 4 "tấm lòng son" và câu 5 trả lời ngắn, mỗi câu 2 ý).
-async fn banh_troi(app: &App) -> (String, Vec<String>) {
-    let (_, list) = app.call("GET", "/api/passages", None, &[]).await;
-    let pid = list.as_array().unwrap().iter().find(|p| p["slug"] == "banh-troi-nuoc").unwrap()["id"].as_str().unwrap().to_string();
-    let (_, p) = app.call("GET", &format!("/api/passages/{pid}"), None, &[]).await;
-    let qs = p["questions"].as_array().unwrap().iter().map(|q| q["id"].as_str().unwrap().to_string()).collect();
-    (pid, qs)
 }
 
 /// Bài B (0,5 điểm: chỉ có ý 1) và bài A (1 điểm: đủ hai ý) cho câu "tấm lòng son".
@@ -157,7 +151,7 @@ async fn lop_co_bai_giao(app: &App, pid: &str, nickname: &str) -> ((String, Stri
 async fn tc_061_1_chua_sua_thi_khong_lo_dap_an() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
-    let (pid, q) = banh_troi(&app).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
     let (status, r) = app
         .call("POST", &format!("/api/passages/{pid}/grade"), Some(json!({"answers": [
             {"question_id": q[0], "choice": 3, "evidence": [0]},
@@ -198,7 +192,7 @@ async fn tc_061_1_chua_sua_thi_khong_lo_dap_an() {
 async fn ma_lan_lam_thieu_hoac_sai_thi_400_va_khong_cham() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
-    let (pid, q) = banh_troi(&app).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
     let reveal = format!("/api/passages/{pid}/reveal");
     let revise = format!("/api/passages/{pid}/revise");
 
@@ -269,7 +263,7 @@ async fn ma_lan_lam_thieu_hoac_sai_thi_400_va_khong_cham() {
 async fn tc_061_2_chi_duoc_sua_mot_lan() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
-    let (pid, q) = banh_troi(&app).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
     let (_, first) = app
         .call("POST", &format!("/api/passages/{pid}/grade"), Some(json!({"answers": [{"question_id": q[1], "choice": 0}]})), &[])
         .await;
@@ -304,7 +298,7 @@ async fn tc_061_2_chi_duoc_sua_mot_lan() {
 async fn tc_061_3_bo_sua_thi_xem_dap_an() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
-    let (pid, q) = banh_troi(&app).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
     let (_, first) = app
         .call("POST", &format!("/api/passages/{pid}/grade"), Some(json!({"answers": [
             {"question_id": q[1], "choice": 0}, {"question_id": q[3], "text": BAI_B}
@@ -348,7 +342,7 @@ async fn tc_061_3_bo_sua_thi_xem_dap_an() {
 async fn tra_loi_ngan_van_duoi_nguong_sau_khi_sua() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
-    let (pid, q) = banh_troi(&app).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
     let (_, first) = app
         .call("POST", &format!("/api/passages/{pid}/grade"), Some(json!({"answers": [{"question_id": q[3], "text": "Em chưa biết."}]})), &[])
         .await;
@@ -370,7 +364,7 @@ async fn tra_loi_ngan_van_duoi_nguong_sau_khi_sua() {
 async fn tong_ket_lan_dau_62_5_sau_sua_87_5() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
-    let (pid, q) = banh_troi(&app).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
     let (_, first) = app
         .call("POST", &format!("/api/passages/{pid}/grade"), Some(json!({"answers": [
             {"question_id": q[0], "choice": 3}, {"question_id": q[1], "choice": 0},
@@ -398,7 +392,7 @@ async fn tong_ket_lan_dau_62_5_sau_sua_87_5() {
 async fn tc_060_2_tu_luyen_khong_luu_gi() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
-    let (pid, q) = banh_troi(&app).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
     let rows = "SELECT (SELECT count(*) FROM submissions) + (SELECT count(*) FROM submission_answers)";
     assert_eq!(count(&db.pool, rows).await, 0);
     let (_, first) = app
@@ -423,7 +417,7 @@ async fn tc_060_2_tu_luyen_khong_luu_gi() {
 async fn tc_060_1_bai_giao_giu_diem_lan_dau() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
-    let (pid, q) = banh_troi(&app).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
     let ((bearer, class_id), member, assignment) = lop_co_bai_giao(&app, &pid, "Sóc").await;
     let teacher = [("authorization", bearer.as_str())];
     let hs = [("x-member-token", member.as_str())];
@@ -516,7 +510,7 @@ async fn tc_060_1_bai_giao_giu_diem_lan_dau() {
 async fn bai_giao_bo_sua_va_sua_khong_doi_diem() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
-    let (pid, q) = banh_troi(&app).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
     let (_, member, assignment) = lop_co_bai_giao(&app, &pid, "Sẻ").await;
     let hs = [("x-member-token", member.as_str())];
     let (_, first) = app
@@ -558,7 +552,7 @@ async fn bai_giao_bo_sua_va_sua_khong_doi_diem() {
 async fn hai_yeu_cau_sua_dong_thoi_chi_mot_thanh_cong() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
-    let (pid, q) = banh_troi(&app).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
     let (_, member, assignment) = lop_co_bai_giao(&app, &pid, "Cò").await;
     let hs = [("x-member-token", member.as_str())];
     let (_, first) = app

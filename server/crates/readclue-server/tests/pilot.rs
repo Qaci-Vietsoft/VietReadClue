@@ -163,7 +163,7 @@ async fn bao_cao_ky_nang_yeu_va_viec_tuan_toi() {
     // Làm trống mọi câu của các bài cùng một thể loại cho tới khi có ô đủ 3 câu.
     let (_, list) = c.app.call("GET", "/api/passages", None, &[]).await;
     let poems: Vec<&Value> = list.as_array().unwrap().iter().filter(|p| p["genre"] == "tho").collect();
-    for p in &poems[..2] {
+    for p in &poems[..3] {
         let (_, d) = c.app.call("GET", &format!("/api/passages/{}", s(&p["id"])), None, &[]).await;
         let answers: Vec<Value> = d["questions"].as_array().unwrap().iter().map(|q| json!({ "question_id": q["id"], "text": "" })).collect();
         let (status, _) = c.member("POST", &format!("/api/passages/{}/grade", s(&p["id"])), Some(json!({ "answers": answers })), &may).await;
@@ -173,7 +173,7 @@ async fn bao_cao_ky_nang_yeu_va_viec_tuan_toi() {
     let (_, r) = c.teacher("GET", &path, None).await;
     assert!(s(&r["draft"]["ky_nang"]).contains("trong thơ"), "{}", r["draft"]);
     assert!(s(&r["draft"]["diem"]).contains("chưa đủ bài để nhận xét"));
-    let done: Vec<String> = poems[..2].iter().map(|p| s(&p["id"])).collect();
+    let done: Vec<String> = poems[..3].iter().map(|p| s(&p["id"])).collect();
     let options = r["options"].as_array().unwrap();
     assert!(!options.is_empty() && options.iter().all(|o| !done.contains(&s(&o["id"]))));
     // Bài đã giao lên đầu; giáo viên đổi được sang bài khác trong danh sách.

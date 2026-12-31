@@ -74,7 +74,7 @@ async fn dung_lai_hai_lan_giong_nhau_va_du_tinh_huong() {
     let (_, r) = app.call("GET", &format!("{base}/members/{hero}/report"), None, &auth).await;
     let (diem, kn) = (r["draft"]["diem"].as_str().unwrap(), r["draft"]["ky_nang"].as_str().unwrap());
     assert!(diem.contains("2,5/4") && diem.contains("Sau khi sửa: 3/4"), "{diem}");
-    assert!(kn.contains("thông hiểu trong văn nghị luận") && kn.contains("tự bổ sung đúng"), "{kn}");
+    assert!(kn.contains("vận dụng trong văn nghị luận") && kn.contains("tự bổ sung đúng"), "{kn}");
     assert_eq!((&r["can_review"], &r["send_block_reason"]), (&json!(true), &json!("Dữ liệu giả lập nên không gửi báo cáo.")));
 
     // Cụm trích của mọi ý đạt là chuỗi con của câu trả lời.
