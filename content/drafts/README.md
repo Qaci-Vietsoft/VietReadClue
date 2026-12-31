@@ -1,6 +1,6 @@
 # Bài đọc nháp, chờ người biên tập và giáo viên duyệt
 
-46 văn bản, 230 câu hỏi, tất cả là tự luận. **Học sinh chưa thấy bài nào ở đây.** Khi nạp, mọi câu đều ở trạng thái nháp (`origin: "ai"`, chưa có `review`).
+46 văn bản, 230 câu hỏi, tất cả là tự luận. **Học sinh chưa thấy bài nào ở đây**, trừ sáu bài SGK Ngữ văn 8 đã duyệt ngày 01/01/2027 và xuất sang [../seed](../seed): Lễ xướng danh khoa Đinh Dậu, Chùm ca dao trào phúng, Chùm truyện cười dân gian Việt Nam, Nam quốc sơn hà, Thiên Trường vãn vọng, Hịch tướng sĩ (trích). Khi nạp, mọi câu đều ở trạng thái nháp (`origin: "ai"`, chưa có `review`).
 
 - 32 văn bản do AI viết nháp, trong đó 5 truyện kể lại và 1 bài thơ tự dịch cho Ngữ văn 6, 1 chùm truyện cười kể lại và 1 bài thơ tự dịch nghĩa cho Ngữ văn 8 (Kết nối tri thức). Người biên tập cần đọc, sửa rồi thay trường `editor` bằng tên nhóm hoặc người chịu trách nhiệm.
 - 10 bài thơ, 1 đoạn truyện và 1 đoạn hịch lấy từ Wikisource tiếng Việt, tác giả và người dịch đã hết thời hạn bảo hộ; 1 chùm ca dao đối chiếu ở Wikiquote, 1 chùm ca dao trào phúng lấy lời từ một bài giảng trên mạng. Cần đối chiếu với bản in và xem bài có trong SGK đang dùng không.

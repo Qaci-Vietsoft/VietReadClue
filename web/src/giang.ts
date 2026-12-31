@@ -58,12 +58,12 @@ export const TEXTBOOK_APPROVED = false;
 
 /** Bài đã có buổi học. `duyet` ghi ai duyệt, ngày nào; ở đây phải khớp `bai.json`; chưa duyệt thì chỉ bản trình diễn mới hiện. */
 export const LESSONS: { slug: string; ten: string; the_loai: Genre; duyet: boolean }[] = [
-  { slug: "banh-troi-nuoc", ten: "Bánh trôi nước", the_loai: "tho", duyet: false },
-  { slug: "chiec-ao-len", ten: "Chiếc áo len xanh rêu", the_loai: "truyen", duyet: false },
-  { slug: "la-cay-doi-mau", ten: "Vì sao lá cây đổi màu?", the_loai: "thong_tin", duyet: false },
-  { slug: "ca-dao-cong-cha", ten: "Công cha như núi Thái Sơn", the_loai: "tho", duyet: false },
-  { slug: "dung-ngai-hoi", ten: "Đừng ngại hỏi", the_loai: "nghi_luan", duyet: false },
-  { slug: "thu-dieu", ten: "Thu điếu", the_loai: "tho", duyet: false },
+  { slug: "banh-troi-nuoc", ten: "Bánh trôi nước", the_loai: "tho", duyet: true },
+  { slug: "chiec-ao-len", ten: "Chiếc áo len xanh rêu", the_loai: "truyen", duyet: true },
+  { slug: "la-cay-doi-mau", ten: "Vì sao lá cây đổi màu?", the_loai: "thong_tin", duyet: true },
+  { slug: "ca-dao-cong-cha", ten: "Công cha như núi Thái Sơn", the_loai: "tho", duyet: true },
+  { slug: "dung-ngai-hoi", ten: "Đừng ngại hỏi", the_loai: "nghi_luan", duyet: true },
+  { slug: "thu-dieu", ten: "Thu điếu", the_loai: "tho", duyet: true },
   { slug: "le-xuong-danh-khoa-dinh-dau", ten: "Lễ xướng danh khoa Đinh Dậu", the_loai: "tho", duyet: true },
   { slug: "ca-dao-trao-phung", ten: "Chùm ca dao trào phúng", the_loai: "tho", duyet: true },
   { slug: "truyen-cuoi-dan-gian", ten: "Chùm truyện cười dân gian Việt Nam", the_loai: "truyen", duyet: true },

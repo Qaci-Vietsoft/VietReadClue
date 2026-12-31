@@ -6,7 +6,7 @@ Dành cho giáo viên Ngữ văn. Mọi câu dưới đây do AI soạn và **h�
 
 | Phần | Văn bản | Câu chờ duyệt | Vì sao nên làm theo thứ tự này |
 |---|---|---|---|
-| 1. Bài đang mở | 21 | 73 | Mỗi bài mới mở được 1 hoặc 2 câu. Duyệt xong thì học sinh có đủ 5 câu. |
+| 1. Bài đang mở | 27 | 73 | Mỗi bài mới mở được 1 hoặc 2 câu. Duyệt xong thì học sinh có đủ 5 câu. |
 | 2. Bài mới | 46 | 230 | Duyệt cả văn bản lẫn câu hỏi thì thư viện có thêm bài. |
 | 3. Đề thi thử | 38 | 219 | Phiếu riêng: [exams/PHIEU-DUYET.md](exams/PHIEU-DUYET.md). |
 

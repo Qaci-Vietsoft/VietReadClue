@@ -1,0 +1,290 @@
+{
+  "slug": "le-xuong-danh-khoa-dinh-dau",
+  "title": "Lễ xướng danh khoa Đinh Dậu",
+  "author": "Trần Tế Xương",
+  "source": "Wikisource tiếng Việt",
+  "license": "public-domain",
+  "license_note": "Tác giả đã hết thời hạn bảo hộ (mất năm 1907). Lấy từ https://vi.wikisource.org/wiki/L%E1%BB%85_x%C6%B0%E1%BB%9Bng_danh_khoa_%C4%90inh_D%E1%BA%ADu. Có thêm dấu câu cuối dòng và viết “oẹ” theo cách viết nay. Dòng 5 có dị bản “Lọng cắm rợp trời”. Bài có trong SGK Ngữ văn 8 (Kết nối tri thức), còn gọi là “Vịnh khoa thi Hương”; cần giáo viên đối chiếu từng chữ với bản in.",
+  "genre": "tho",
+  "grade": 8,
+  "in_textbook": true,
+  "body": "Nhà nước ba năm mở một khoa,\nTrường Nam thi lẫn với trường Hà.\nLôi thôi sĩ tử vai đeo lọ,\nẬm oẹ quan trường miệng thét loa.\nCờ kéo rợp trời, quan sứ đến,\nVáy lê quét đất, mụ đầm ra.\nNhân tài đất Bắc nào ai đó?\nNgoảnh cổ mà trông cảnh nước nhà!",
+  "questions": [
+    {
+      "id": "86fa9a9d-43d5-5eef-b7e3-dd07c193a64a",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ được viết theo thể thơ nào? Nêu dấu hiệu giúp em nhận ra.",
+      "rubric": [
+        {
+          "y": "Thất ngôn bát cú Đường luật",
+          "tu_khoa": [
+            "thất ngôn bát cú",
+            "thất ngôn"
+          ],
+          "goi_y": "Gọi tên thể thơ cổ có tám dòng.",
+          "trong_so": 1.0
+        },
+        {
+          "y": "Tám dòng, mỗi dòng bảy chữ",
+          "tu_khoa": [
+            "bảy chữ",
+            "7 chữ",
+            "bảy tiếng",
+            "7 tiếng",
+            "tám dòng",
+            "tám câu",
+            "8 dòng",
+            "8 câu"
+          ],
+          "goi_y": "Đếm số dòng của bài và số chữ ở một dòng bất kì.",
+          "trong_so": 1.0
+        }
+      ],
+      "evidence": [
+        "Nhà nước ba năm mở một khoa,",
+        "Trường Nam thi lẫn với trường Hà.",
+        "Lôi thôi sĩ tử vai đeo lọ,",
+        "Ậm oẹ quan trường miệng thét loa.",
+        "Cờ kéo rợp trời, quan sứ đến,",
+        "Váy lê quét đất, mụ đầm ra.",
+        "Nhân tài đất Bắc nào ai đó?",
+        "Ngoảnh cổ mà trông cảnh nước nhà!"
+      ],
+      "explanation": "Bài có tám dòng, mỗi dòng bảy chữ, theo thể thất ngôn bát cú Đường luật.",
+      "review": {
+        "by": "reviewer:43a6e8ac",
+        "at": "2026-12-31T17:32:08.164080Z"
+      }
+    },
+    {
+      "id": "fd0c642c-62b3-5dcf-8a9a-009c64d3d7af",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai từ ngữ trong dòng thơ thứ ba và thứ tư: một từ tả dáng vẻ của sĩ tử (người đi thi), một từ tả giọng của quan trường (người coi thi, chấm thi).",
+      "rubric": [
+        {
+          "y": "Hai từ ngữ tả sĩ tử và quan trường",
+          "tu_khoa": [
+            "lôi thôi",
+            "ậm oẹ"
+          ],
+          "goi_y": "Mỗi dòng có một từ đứng ngay ở đầu. Đó là từ nào?",
+          "trong_so": 1.0,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Lôi thôi sĩ tử vai đeo lọ",
+        "Ậm oẹ quan trường miệng thét loa"
+      ],
+      "explanation": "“Lôi thôi” tả dáng vẻ sĩ tử, “ậm oẹ” tả giọng quan trường.",
+      "review": {
+        "by": "reviewer:43a6e8ac",
+        "at": "2026-12-31T17:32:08.166218Z"
+      }
+    },
+    {
+      "id": "bee05ed9-ef56-5420-b7d7-178f145df578",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Ở hai dòng thơ “Lôi thôi sĩ tử vai đeo lọ, / Ậm oẹ quan trường miệng thét loa”, từ “lôi thôi” và từ “ậm oẹ” đứng ở vị trí khác thường. Cách viết ấy có tác dụng gì, và cho em thấy cảnh trường thi như thế nào?",
+      "rubric": [
+        {
+          "y": "Đảo ngữ: đưa từ tả lên đầu dòng để nhấn mạnh",
+          "tu_khoa": [
+            "đảo ngữ",
+            "đảo trật tự",
+            "đảo từ",
+            "đảo lên",
+            "đưa lên đầu",
+            "đặt lên đầu",
+            "đặt ở đầu",
+            "đứng đầu câu",
+            "đứng đầu dòng",
+            "nhấn mạnh",
+            "làm nổi bật",
+            "gây ấn tượng",
+            "gây chú ý"
+          ],
+          "goi_y": "So vị trí của từ tả với vị trí thường gặp. Người đọc sẽ để ý tới điều gì trước tiên?",
+          "trong_so": 1.0
+        },
+        {
+          "y": "Trường thi nhếch nhác, nhốn nháo, mất vẻ trang nghiêm",
+          "tu_khoa": [
+            "nhếch nhác",
+            "luộm thuộm",
+            "nhốn nháo",
+            "lộn xộn",
+            "hỗn loạn",
+            "ồn ào",
+            "bát nháo",
+            "xô bồ",
+            "láo nháo",
+            "nhố nhăng",
+            "thiếu trang nghiêm",
+            "không trang nghiêm",
+            "mất trang nghiêm",
+            "mất vẻ trang nghiêm",
+            "không còn trang nghiêm",
+            "thiếu nghiêm túc",
+            "không nghiêm túc",
+            "như cái chợ",
+            "như chợ"
+          ],
+          "goi_y": "Một kì thi lớn của đất nước đáng lẽ phải ra sao? Cảnh ở đây có được như thế không?",
+          "trong_so": 1.0
+        }
+      ],
+      "evidence": [
+        "Lôi thôi sĩ tử vai đeo lọ",
+        "Ậm oẹ quan trường miệng thét loa"
+      ],
+      "explanation": "Đảo ngữ làm nổi bật vẻ nhếch nhác của sĩ tử và giọng nạt nộ mà không rõ lời của quan trường: trường thi nhốn nháo, mất vẻ trang nghiêm.",
+      "review": {
+        "by": "reviewer:43a6e8ac",
+        "at": "2026-12-31T17:32:08.168339Z"
+      }
+    },
+    {
+      "id": "f063fc4d-adb7-51fc-a3ba-ed0635dc8531",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hai dòng thơ thứ năm và thứ sáu đặt “cờ” đối với “váy”, “quan sứ” (viên quan người Pháp đứng đầu tỉnh) đối với “mụ đầm” (người đàn bà Pháp đi cùng). Cách đối ấy gây cười ở chỗ nào, và nhà thơ tỏ thái độ gì?",
+      "rubric": [
+        {
+          "y": "Đặt cái uy nghi ngang với cái tầm thường nên cảnh đón rước thành lố bịch",
+          "tu_khoa": [
+            "lố bịch",
+            "lố lăng",
+            "nhố nhăng",
+            "kệch cỡm",
+            "tầm thường",
+            "hài hước",
+            "nực cười",
+            "buồn cười",
+            "mất uy nghiêm",
+            "mất vẻ uy nghiêm",
+            "mất oai",
+            "hết oai",
+            "không còn trang nghiêm",
+            "mất trang nghiêm",
+            "mất vẻ trang nghiêm",
+            "ngang hàng",
+            "ngang nhau",
+            "hạ thấp",
+            "hạ bệ"
+          ],
+          "goi_y": "Một thứ được kéo lên cao để chào đón, một thứ lê dưới đất. Khi hai thứ đứng thành cặp, cảnh đón rước còn giữ được vẻ oai không?",
+          "trong_so": 1.0
+        },
+        {
+          "y": "Mỉa mai, khinh ghét bọn thực dân cai trị",
+          "tu_khoa": [
+            "mỉa mai",
+            "châm biếm",
+            "chế giễu",
+            "giễu cợt",
+            "đả kích",
+            "khinh bỉ",
+            "khinh ghét",
+            "khinh thường",
+            "coi thường",
+            "căm ghét",
+            "căm giận",
+            "phê phán",
+            "lên án",
+            "chê cười"
+          ],
+          "goi_y": "Gọi người đi cùng một viên quan lớn là “mụ” thì người nói có kính trọng không?",
+          "trong_so": 1.0
+        }
+      ],
+      "evidence": [
+        "Cờ kéo rợp trời, quan sứ đến",
+        "Váy lê quét đất, mụ đầm ra"
+      ],
+      "explanation": "Lá cờ nghi lễ bị đặt cạnh chiếc váy lê đất, quan sứ sánh với “mụ đầm”: vẻ oai thành lố bịch, lộ rõ sự mỉa mai của nhà thơ với kẻ cai trị.",
+      "review": {
+        "by": "reviewer:43a6e8ac",
+        "at": "2026-12-31T17:32:08.170349Z"
+      }
+    },
+    {
+      "id": "9f8a85c5-7ce9-5f15-897c-7a6898afdf5a",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Đọc lại hai dòng thơ cuối: “Nhân tài đất Bắc nào ai đó? / Ngoảnh cổ mà trông cảnh nước nhà!”. Theo em, nhà thơ muốn nhắn gửi điều gì tới những người có học? Lời nhắn ấy gợi cho em nghĩ mình cần làm gì hôm nay? Viết 5–7 dòng.",
+      "rubric": [
+        {
+          "y": "Thức tỉnh người có học trước nỗi nhục mất nước",
+          "tu_khoa": [
+            "thức tỉnh",
+            "đánh thức",
+            "lay tỉnh",
+            "tỉnh ngộ",
+            "kêu gọi",
+            "mất nước",
+            "nỗi nhục",
+            "nhục nhã",
+            "tủi nhục",
+            "nô lệ",
+            "bị đô hộ",
+            "bị xâm lược",
+            "bị cai trị",
+            "đừng thờ ơ",
+            "không thờ ơ",
+            "đừng làm ngơ",
+            "không làm ngơ",
+            "đừng quay lưng",
+            "lòng yêu nước",
+            "lòng tự trọng"
+          ],
+          "goi_y": "Năm 1897 ai đang nắm quyền trên đất nước ta? Nhà thơ muốn người đi thi nhìn ra điều gì?",
+          "trong_so": 1.0
+        },
+        {
+          "y": "Nêu việc em cần làm, có việc cụ thể",
+          "tu_khoa": [
+            "học tập",
+            "học tốt",
+            "học giỏi",
+            "chăm học",
+            "chăm chỉ",
+            "rèn luyện",
+            "đọc sách",
+            "tìm hiểu lịch sử",
+            "học lịch sử",
+            "giúp đỡ",
+            "tình nguyện",
+            "bảo vệ môi trường",
+            "giữ gìn",
+            "xây dựng đất nước",
+            "góp sức",
+            "đóng góp",
+            "cống hiến",
+            "không gian lận",
+            "trung thực"
+          ],
+          "goi_y": "Ở tuổi em, ở lớp hay nơi em sống, việc nào em bắt tay vào được ngay?",
+          "trong_so": 1.0
+        }
+      ],
+      "evidence": [
+        "Nhân tài đất Bắc nào ai đó",
+        "Ngoảnh cổ mà trông cảnh nước nhà"
+      ],
+      "explanation": "Hai dòng cuối vừa hỏi vừa giục người có học nhìn thẳng vào cảnh mất nước. Phần liên hệ cần một việc cụ thể, vừa sức em.",
+      "review": {
+        "by": "reviewer:43a6e8ac",
+        "at": "2026-12-31T17:32:08.172188Z"
+      }
+    }
+  ]
+}
