@@ -5,7 +5,7 @@ import { ErrorBox, useAsync } from "../components/common";
 import { OriginalLink } from "../components/ExamSource";
 import { FileText, Icon, Search, SlidersHorizontal } from "../components/icons";
 import { Sec } from "../components/Sec";
-import { AI_EXAM_NOTE, examFits, examSource, firstResult, formatClock, formatPoints, loadStore, remainingSeconds } from "../exam";
+import { aiListNote, examFits, examSource, firstResult, formatClock, formatPoints, loadStore, remainingSeconds } from "../exam";
 import { answerLabel, bankSource, examKindName, FILTER_KEYS, kyThiName, lastBankExam, queryFromSearch, sourceLine } from "../examBank";
 import { genreName } from "../labels";
 import { lowKeyExams } from "../progress";
@@ -258,6 +258,7 @@ function InProgressNotice() {
 function MockExams({ list, fits }: { list: ExamSummary[]; fits: (e: ExamSummary) => boolean }) {
   const mine = list.filter(fits);
   const others = mine.length > 0 ? list.filter((e) => !fits(e)) : [];
+  const note = aiListNote(list);
   return (
     <Sec
       id="de-luyen"
@@ -265,7 +266,7 @@ function MockExams({ list, fits }: { list: ExamSummary[]; fits: (e: ExamSummary)
       note="Phần Đọc hiểu theo cấu trúc đề thật, làm có giờ. Nộp xong em mới xem điểm và nhận xét."
     >
       <MockRows list={mine.length > 0 ? mine : list} />
-      {list.some((e) => e.loai === "ai_tao") && <p className="muted small">{AI_EXAM_NOTE}</p>}
+      {note && <p className="muted small">{note}</p>}
       {others.length > 0 && (
         <details className="about">
           <summary>Đề của lớp khác ({others.length})</summary>

@@ -69,6 +69,7 @@ cd server && cargo test              # tách câu, độ khó, chấm theo rubri
 # test API với Postgres thật (mỗi test tạo cơ sở dữ liệu tạm):
 READCLUE_TEST_DATABASE_URL=postgres://readclue:change-me@127.0.0.1:5433/readclue cargo test --test api
 cd server && cargo run --bin seed -- ../content/seed --check   # kiểm ngữ liệu: giấy phép, đáp án, neo căn cứ
+cd server && cargo run --bin seed -- ../content/exams --check   # kiểm đề; thư mục đề khác thì thêm --templates ../content/exams/templates
 cd web && npm test                   # xếp mức, lên/xuống cấp, ôn 1-3-7 ngày, kỹ năng × thể loại
 ```
 

@@ -1,0 +1,98 @@
+{
+  "code": "lop-7-truyen-2026",
+  "tinh": "Khung tổng hợp",
+  "nam_thi": 2026,
+  "nam_hoc": "2026–2027",
+  "ten": "Khung tổng hợp · lớp 7, truyện, năm 2026",
+  "thoi_gian_phut": 40,
+  "tong": 5,
+  "ky_thi": "cuoi_ky",
+  "khoi": 7,
+  "van_ban": [
+    {
+      "so": 1,
+      "goi_y_the_loai": [
+        "truyen"
+      ],
+      "so_chu": [
+        185,
+        400
+      ]
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "van_ban": 1,
+      "muc": "nhan_biet",
+      "loai": "short",
+      "diem": 0.5,
+      "dang": [
+        "the_loai_the_tho",
+        "ngoi_ke_diem_nhin"
+      ]
+    },
+    {
+      "so": 2,
+      "van_ban": 1,
+      "muc": "nhan_biet",
+      "loai": "short",
+      "diem": 0.5,
+      "dang": [
+        "chi_tiet_hinh_anh"
+      ]
+    },
+    {
+      "so": 3,
+      "van_ban": 1,
+      "muc": "nhan_biet",
+      "loai": "short",
+      "diem": 0.5,
+      "dang": [
+        "tieng_viet"
+      ]
+    },
+    {
+      "so": 4,
+      "van_ban": 1,
+      "muc": "thong_hieu",
+      "loai": "short",
+      "diem": 1,
+      "dang": [
+        "nghia_tu_cau",
+        "cam_xuc_thai_do"
+      ]
+    },
+    {
+      "so": 5,
+      "van_ban": 1,
+      "muc": "thong_hieu",
+      "loai": "short",
+      "diem": 1,
+      "dang": [
+        "noi_dung_chu_de",
+        "bien_phap_tu_tu"
+      ]
+    },
+    {
+      "so": 6,
+      "van_ban": 1,
+      "muc": "van_dung",
+      "loai": "short",
+      "diem": 1.5,
+      "dang": [
+        "thong_diep_bai_hoc",
+        "lien_he_ban_than"
+      ]
+    }
+  ],
+  "phan_viet": "Đề thật còn phần Viết, ReadClue chưa chấm phần này.",
+  "nguon": null,
+  "gia_dinh": [
+    "Cỡ mẫu nhỏ: 10 đề truyện lớp 7; độ dài 185–400 chữ theo phân vị 20–80 (186–396).",
+    "Đề thật lớp này lẫn trắc nghiệm; khung chuyển hết sang tự luận theo quyết định của nhóm.",
+    "6 câu, 5 điểm là giả định, chờ giáo viên chốt.",
+    "Phần Đọc hiểu 40 phút là giả định, chờ giáo viên chốt.",
+    "Đây là khung rút từ thống kê đề thật (docs/format-de.md), không phải ma trận chính thức của sở hay trường nào."
+  ]
+}

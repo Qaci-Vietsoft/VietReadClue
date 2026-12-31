@@ -13,6 +13,9 @@
 //! `<thư mục>/templates/*.json`; tệp có khoá `mau` là tệp đề. Câu đề nguồn `ai` chỉ được duyệt
 //! khi tệp có bản ghi `review` (bỏ qua `--approve-demo`).
 //!
+//! Đề mới trên tác phẩm chưa xin phép: `seed ../corpus/private/de-moi --templates ../content/exams/templates`.
+//! Ngoài `corpus/private/`, văn bản quyền `unverified` bị từ chối.
+//!
 //! Kho đề thật (T38): `cargo run --bin seed -- ../corpus/private/exams [--check] [--approve-demo]
 //! [--taxonomy <tệp>]`. Tệp có khoá `ma` là tệp đề chuẩn hoá (`<ma>.json`, có thể nằm trong thư mục
 //! con theo năm). Bảng dạng câu hỏi mặc định `../content/taxonomy/question-types.json`. `--check`
@@ -26,7 +29,7 @@
 use std::path::{Path, PathBuf};
 
 use anyhow::{bail, Context};
-use readclue_server::content::{check, practice_problems, upsert, SeedPassage, Sources};
+use readclue_server::content::{check, is_private, practice_problems, upsert, SeedPassage, Sources};
 use readclue_server::coverage::Coverage;
 use readclue_server::exam::{self, ExamFile, ExamTemplate};
 use readclue_server::exam_bank::{self, BankFile, Taxonomy};
@@ -65,6 +68,7 @@ async fn main() -> anyhow::Result<()> {
     let mut dir = None;
     let mut to = None;
     let mut taxonomy_path = None;
+    let mut templates_path = None;
     let (mut demo, mut teacher_email) = (false, std::env::var("READCLUE_DEMO_TEACHER_EMAIL").unwrap_or_default());
     let (mut approve, mut only_check, mut with_db, mut export) = (false, false, false, false);
     let mut args = std::env::args().skip(1);
@@ -77,6 +81,7 @@ async fn main() -> anyhow::Result<()> {
             "--to" => to = Some(PathBuf::from(args.next().context("--to cần một thư mục")?)),
             "--demo" => demo = true,
             "--teacher-email" => teacher_email = args.next().context("--teacher-email cần một email")?,
+            "--templates" => templates_path = Some(PathBuf::from(args.next().context("--templates cần một thư mục")?)),
             "--taxonomy" => taxonomy_path = Some(PathBuf::from(args.next().context("--taxonomy cần một tệp")?)),
             flag if flag.starts_with("--") => bail!("không hiểu tuỳ chọn {flag}"),
             _ => dir = Some(PathBuf::from(a)),
@@ -96,7 +101,7 @@ async fn main() -> anyhow::Result<()> {
     let dir = dir.unwrap_or_else(|| "../content/seed".into());
 
     let files = exam_bank::json_files_recursive(&dir)?;
-    let templates_dir = dir.join("templates");
+    let templates_dir = templates_path.unwrap_or_else(|| dir.join("templates"));
     let template_files = if templates_dir.is_dir() { json_files(&templates_dir)? } else { Vec::new() };
     if files.is_empty() && template_files.is_empty() {
         bail!("không có tệp .json nào trong {}", dir.display());
@@ -126,7 +131,15 @@ async fn main() -> anyhow::Result<()> {
             continue;
         }
         if raw.get("mau").is_some() {
-            exams.push(serde_json::from_value(raw).with_context(|| format!("đọc tệp đề {}", f.display()))?);
+            let mut e: ExamFile = serde_json::from_value(raw).with_context(|| format!("đọc tệp đề {}", f.display()))?;
+            e.noi_bo = is_private(f);
+            if let Some(s) = &sources {
+                // Đề cũ nhóm tự viết chưa ghi người biên tập, nên chỉ kiểm tác phẩm hết bảo hộ.
+                for v in e.van_ban.iter().filter(|v| v.passage.license == "public-domain") {
+                    s.check(&v.passage, year).with_context(|| format!("tệp đề {}", f.display()))?;
+                }
+            }
+            exams.push(e);
             continue;
         }
         let p: SeedPassage = serde_json::from_value(raw).with_context(|| format!("đọc {}", f.display()))?;
@@ -207,6 +220,8 @@ async fn main() -> anyhow::Result<()> {
 /// Kiểm phong cách ra đề: dạng câu trong mẫu có thật, và mỗi đề theo đúng khung, không quá dễ.
 /// In hết lỗi của mọi đề rồi mới dừng.
 fn check_style(templates: &[ExamTemplate], exams: &[ExamFile], tax: Option<&Taxonomy>) -> anyhow::Result<()> {
+    // Có dữ liệu đề thật trên máy thì kiểm thêm lời hỏi không chép của đề thật.
+    let real = if exams.is_empty() { exam_style::RealPrompts::default() } else { exam_style::RealPrompts::read(Path::new("../corpus/private/exams"))? };
     let mut errors = Vec::new();
     for t in templates {
         for d in t.cau.iter().flat_map(|c| &c.dang) {
@@ -217,7 +232,7 @@ fn check_style(templates: &[ExamTemplate], exams: &[ExamFile], tax: Option<&Taxo
     }
     for e in exams {
         if let Some(t) = templates.iter().find(|t| t.code == e.mau) {
-            errors.extend(exam_style::problems(t, e).into_iter().map(|p| format!("đề {}: {p}", e.slug)));
+            errors.extend(exam_style::problems(t, e).into_iter().chain(real.problems(e)).map(|p| format!("đề {}: {p}", e.slug)));
         }
     }
     if !errors.is_empty() {

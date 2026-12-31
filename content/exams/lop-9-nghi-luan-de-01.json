@@ -1,0 +1,229 @@
+{
+  "slug": "lop-9-nghi-luan-de-01",
+  "mau": "lop-9-nghi-luan-2026",
+  "ten": "Lớp 9, nghị luận · Đề luyện 1",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-su-lap-than",
+        "title": "Sự lập thân của thanh niên nam nữ đời nay (trích)",
+        "author": "Phan Khôi",
+        "source": "Phụ nữ tân văn, 1931, https://vi.wikisource.org/wiki/Sự_lập_thân_của_thanh_niên_nam_nữ_đời_nay",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1959, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in.",
+        "genre": "nghi_luan",
+        "grade": 9,
+        "in_textbook": false,
+        "body": "Cái tâm lý cũ ấy không hiệp với hoàn cảnh mới nữa. Người Việt Nam sanh trong ngày nay, bất luận đàn ông đàn bà, cách lập thân thế nào đều do nơi mình tự chủ lấy, chớ không quan hệ ở sự đắc dụng hay không đắc dụng. Một người đàn ông thời nay không cần nhờ có nhà nước dùng mới lập nên công nghiệp, cũng như một người đàn bà thời nay không cần phải lấy chồng quan mới có địa vị danh tiếng ở đời.\nĐã vậy thì cũng không nên kể mạng nữa. Sự tự lập ở đời nầy cậy ở tài mà thôi: có tài thì làm nên long trời lở đất, không thì vùi giập với cỏ cây, chớ lại có mạng là cái gì?\nNói ví dụ mà nghe, thì sự lập thân đời xưa cũng như đánh các thứ bài, tổ tôm hay là tứ sắc, vẫn có cao thấp, nhưng quan hệ ở đỏ đen; còn sự lập thân đời nay cũng như đánh cờ tướng, hễ cao thì được, thấp thì thua, chớ cờ tướng không ai hề kể đen đỏ bao giờ!\n[…]\nHạnh phước thay là kẻ sanh ra ở đời nầy! Hạnh phước thay là thanh niên nam nữ sanh ra trong nước Việt Nam về thời đại nầy! Cái hạnh phước ở trong sự mình làm chủ lấy mình, mình muốn làm nên người bực nào tùy ý. Cái hạnh phước ở trong sự mình khỏi bị ai dùng hết, nếu muốn thì tự mình cũng có thể lập nên công nghiệp để đời.\nThật vậy, muốn làm nhân nhân chí sĩ ư? Tự mình dùng lấy mình mà làm nhân nhân chí sĩ. Muốn làm hào kiệt anh hùng ư? Tự mình dùng lấy mình mà làm hào kiệt anh hùng. Anh hùng, hào kiệt, nhân nhân, chí sĩ, là những cái nhân cách bậc nhứt trong xã hội, mà tự mình muốn làm còn làm được thay; huống chi là nhà triết học, nhà văn hào, nhà mỹ thuật muốn chiếm lấy một cái địa vị nào đó tự mình, ai mà cấm đặng?",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "da4c1ec1-1e56-5489-89f1-268e3880bff0",
+      "origin": "ai",
+      "dang": "luan_de_luan_diem",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định vấn đề nghị luận của đoạn trích.",
+      "rubric": [
+        {
+          "y": "Sự lập thân của thanh niên thời ấy: phải tự mình, dựa vào tài của mình",
+          "tu_khoa": [
+            "lập thân",
+            "tự lập",
+            "tự chủ"
+          ],
+          "goi_y": "Nhan đề và hai câu đầu nhắc nhiều tới chuyện gì của người trẻ?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "cách lập thân thế nào đều do nơi mình tự chủ lấy"
+      ],
+      "explanation": "Đoạn trích bàn về sự lập thân của thanh niên nam nữ: ngày nay con người tự chủ, dựa vào tài năng của mình."
+    },
+    {
+      "so": 2,
+      "id": "782c6b60-e4c4-506f-9d37-b092f9751a2c",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tác giả ví sự lập thân đời xưa và sự lập thân đời nay với những trò chơi nào?",
+      "rubric": [
+        {
+          "y": "Đời xưa: như đánh các thứ bài (tổ tôm, tứ sắc)",
+          "tu_khoa": [
+            "đánh bài",
+            "các thứ bài",
+            "tổ tôm",
+            "tứ sắc"
+          ],
+          "goi_y": "Trò chơi nào có cả chuyện đỏ đen?",
+          "trong_so": 1
+        },
+        {
+          "y": "Đời nay: như đánh cờ tướng",
+          "tu_khoa": [
+            "cờ tướng",
+            "đánh cờ"
+          ],
+          "goi_y": "Trò chơi nào chỉ kể cao thấp?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "thì sự lập thân đời xưa cũng như đánh các thứ bài, tổ tôm hay là tứ sắc",
+        "còn sự lập thân đời nay cũng như đánh cờ tướng"
+      ],
+      "explanation": "Đời xưa được ví với đánh bài, còn đời nay được ví với đánh cờ tướng."
+    },
+    {
+      "so": 3,
+      "id": "d3505c54-19d1-5f38-b9a5-6e7322d7b2cb",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ trong câu: “sự lập thân đời nay cũng như đánh cờ tướng, hễ cao thì được, thấp thì thua”.",
+      "rubric": [
+        {
+          "y": "So sánh sự lập thân với việc đánh cờ tướng",
+          "tu_khoa": [
+            "so sánh",
+            "ví sự lập thân"
+          ],
+          "goi_y": "Một việc lớn của đời người được đặt cạnh một trò chơi. Đó là phép gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm lí lẽ dễ hiểu, thuyết phục: thành bại do tài sức, không do may rủi",
+          "tu_khoa": [
+            "dễ hiểu",
+            "thuyết phục",
+            "cụ thể",
+            "sinh động",
+            "may rủi",
+            "thực lực",
+            "năng lực",
+            "tài năng",
+            "gần gũi"
+          ],
+          "goi_y": "Trong ván cờ, điều gì quyết định người thắng?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "còn sự lập thân đời nay cũng như đánh cờ tướng, hễ cao thì được, thấp thì thua"
+      ],
+      "explanation": "Phép so sánh biến một ý trừu tượng thành hình ảnh quen thuộc: như chơi cờ, thành công tuỳ vào năng lực chứ không vào may rủi."
+    },
+    {
+      "so": 4,
+      "id": "0c7ff15a-7e62-55d4-8a9b-8893d5fa4281",
+      "origin": "ai",
+      "dang": "nghia_tu_cau",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về ý kiến: “Cái hạnh phước ở trong sự mình làm chủ lấy mình, mình muốn làm nên người bực nào tùy ý.”?",
+      "rubric": [
+        {
+          "y": "Hạnh phúc là được tự quyết định con đường, tương lai của mình",
+          "tu_khoa": [
+            "tự quyết định",
+            "quyết định",
+            "lựa chọn",
+            "tự do",
+            "tương lai",
+            "không phụ thuộc",
+            "ước mơ",
+            "làm chủ",
+            "tự chọn"
+          ],
+          "goi_y": "Khi không ai sắp đặt cuộc đời thay mình, ta được làm gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Vì vậy mỗi người phải nỗ lực và chịu trách nhiệm về mình",
+          "tu_khoa": [
+            "nỗ lực",
+            "cố gắng",
+            "trách nhiệm",
+            "phấn đấu",
+            "rèn luyện",
+            "tự chịu",
+            "bản lĩnh"
+          ],
+          "goi_y": "Quyền tự chọn thường đi cùng với điều gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Cái hạnh phước ở trong sự mình làm chủ lấy mình, mình muốn làm nên người bực nào tùy ý."
+      ],
+      "explanation": "Theo tác giả, được làm chủ cuộc đời là hạnh phúc của tuổi trẻ. Nhưng đã tự chọn thì cũng phải tự nỗ lực và chịu trách nhiệm."
+    },
+    {
+      "so": 5,
+      "id": "2df3d54f-0dcb-5ade-9648-09a956da1f41",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Bài viết ra đời năm 1931. Theo em, lời khuyên “tự mình dùng lấy mình” còn đúng với học sinh hôm nay không? Hãy trả lời trong khoảng 5–7 dòng.",
+      "rubric": [
+        {
+          "y": "Nêu rõ ý kiến",
+          "tu_khoa": [
+            "vẫn đúng",
+            "em nghĩ",
+            "đồng ý",
+            "chưa đủ"
+          ],
+          "goi_y": "Em tin vào sức mình, hay thấy cần thêm điều gì khác?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lí giải bằng lí lẽ hoặc ví dụ",
+          "tu_khoa": [
+            "vì",
+            "bởi",
+            "ví dụ",
+            "chẳng hạn",
+            "cơ hội",
+            "tự học",
+            "cạnh tranh",
+            "công nghệ"
+          ],
+          "goi_y": "Em biết ai đã đi lên bằng sức mình không?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ bản thân",
+          "tu_khoa": [
+            "em sẽ",
+            "bản thân em",
+            "kế hoạch",
+            "tự giác",
+            "mục tiêu",
+            "rèn luyện",
+            "kĩ năng",
+            "kỹ năng"
+          ],
+          "goi_y": "Hiện giờ em đang tự làm chủ được việc gì, còn việc gì phải đợi nhắc?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Tự mình dùng lấy mình mà làm hào kiệt anh hùng."
+      ],
+      "explanation": "Có thể cho rằng lời khuyên vẫn đúng, hoặc đúng nhưng cần thêm sự giúp đỡ của người khác. Cần có lí lẽ và liên hệ với việc học của em."
+    }
+  ]
+}

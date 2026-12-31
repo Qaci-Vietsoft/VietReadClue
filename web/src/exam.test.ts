@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ExamResult } from "./api";
 import {
-  buildSubmit, clearAll, elapsedSeconds, emptyStore, firstResult, formatClock, formatPoints, isRetake, loadStore, recordResult,
+  aiExamNote, aiListNote, buildSubmit, clearAll, elapsedSeconds, emptyStore, firstResult, formatClock, formatPoints, isRetake, loadStore, recordResult,
   remainingSeconds, saveStore, setAnswer, shouldWarn, startExam,
 } from "./exam";
 import { FAKE_EXAM } from "./exam.fake";
@@ -13,6 +13,22 @@ const exam = { id: FAKE_EXAM.id, ten: FAKE_EXAM.ten, minutes: 40 };
 
 const result = (tong: number, extra: Partial<ExamResult> = {}): ExamResult => ({
   lan: "dau", tong, thang: 4, theo_muc: [{ muc: "nhan_biet", diem: 1, toi_da: 1 }], cau: [{ so: 1, question_id: "gia-q1", muc: "nhan_biet", diem_toi_da: 0.5, diem: 0.5, evidence_ok: null }], ...extra,
+});
+
+describe("nhãn đề do AI soạn", () => {
+  it("đề dùng tác phẩm có thật ghi tên tác giả, không nói bài đọc do AI soạn", () => {
+    expect(aiExamNote({ tac_gia_that: "Nam Cao" })).toBe("Tác phẩm của Nam Cao; câu hỏi do AI soạn, giáo viên đã duyệt.");
+    expect(aiExamNote({ tac_gia_that: null })).toBe("Bài đọc và câu hỏi do AI soạn, giáo viên đã duyệt.");
+  });
+
+  it("nhãn chung đúng với danh sách có cả hai loại", () => {
+    const that = { loai: "ai_tao" as const, tac_gia_that: "Nam Cao" };
+    const ai = { loai: "ai_tao" as const, tac_gia_that: null };
+    expect(aiListNote([{ loai: "chinh_thuc" }])).toBeNull();
+    expect(aiListNote([ai])).toContain("Bài đọc và câu hỏi do AI soạn");
+    expect(aiListNote([that])).toContain("Bài đọc là tác phẩm đã công bố");
+    expect(aiListNote([that, ai])).toContain("một số bài đọc do AI soạn");
+  });
 });
 
 describe("đồng hồ tính từ mốc bắt đầu", () => {

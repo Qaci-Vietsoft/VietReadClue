@@ -234,8 +234,23 @@ export function suggestExam(list: ExamSummary[], profile: Profile | undefined, s
   return open ?? list.find((e) => examFits(e, profile) && !isRetake(s, e.id)) ?? null;
 }
 
-/** Nhãn bắt buộc của đề do AI soạn (đề chỉ mở khi giáo viên đã duyệt từng câu). */
-export const AI_EXAM_NOTE = "Bài đọc và câu hỏi do AI soạn, giáo viên đã duyệt.";
+/** Nhãn bắt buộc của đề do AI soạn (đề chỉ mở khi giáo viên đã duyệt từng câu). Đề dùng tác phẩm có thật thì ghi tên tác giả. */
+export function aiExamNote(e: Pick<ExamSummary, "tac_gia_that">): string {
+  return e.tac_gia_that
+    ? `Tác phẩm của ${e.tac_gia_that}; câu hỏi do AI soạn, giáo viên đã duyệt.`
+    : "Bài đọc và câu hỏi do AI soạn, giáo viên đã duyệt.";
+}
+
+/** Nhãn chung dưới danh sách đề luyện, đúng với cả danh sách lẫn hai loại. `null` khi không có đề AI. */
+export function aiListNote(list: Pick<ExamSummary, "loai" | "tac_gia_that">[]): string | null {
+  const ai = list.filter((e) => e.loai === "ai_tao");
+  if (ai.length === 0) return null;
+  const real = ai.filter((e) => e.tac_gia_that).length;
+  if (real === 0) return aiExamNote({});
+  return real === ai.length
+    ? "Bài đọc là tác phẩm đã công bố; câu hỏi do AI soạn, giáo viên đã duyệt."
+    : "Câu hỏi và một số bài đọc do AI soạn, giáo viên đã duyệt.";
+}
 
 // ---------- Nguồn dữ liệu đề ----------
 // Khi máy chủ chưa có API đề (T31-1/T31-4 chưa merge), build với VITE_FAKE_EXAMS=1 để dùng đề giả

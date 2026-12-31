@@ -1122,6 +1122,28 @@ async fn tc_070_1_them_tinh_khac_bang_du_lieu() {
     db.drop().await;
 }
 
+/// Đề tự soạn trên tác phẩm chưa xin phép: không có trong danh sách, mở thẳng thì 404; bật xem trước mới
+/// thấy, kèm tên tác giả thật để ghi công.
+#[tokio::test]
+async fn de_tu_soan_tren_tac_pham_chua_xin_phep_khong_hien_cho_hoc_sinh() {
+    let Some(db) = TestDb::new().await else { return };
+    nap_mau_ha_noi(&db.pool).await;
+    let mut f = de_ha_noi(5);
+    f.van_ban[0].passage.license = "unverified".into();
+    f.van_ban[0].passage.author = Some("Tác giả Thử".into());
+    assert!(upsert_exam(&db.pool, &f, false).await.is_err(), "không có cờ nội bộ thì không nạp");
+    f.noi_bo = true;
+    let exam = upsert_exam(&db.pool, &f, false).await.unwrap();
+    let app = App::new(db.pool.clone());
+    assert_eq!(app.call("GET", "/api/exams", None, &[]).await.1.as_array().unwrap().len(), 0);
+    assert_eq!(app.call("GET", &format!("/api/exams/{exam}"), None, &[]).await.0, StatusCode::NOT_FOUND);
+    assert_eq!(app.call("POST", &format!("/api/exams/{exam}/submit"), Some(json!({ "answers": [] })), &[]).await.0, StatusCode::NOT_FOUND);
+    let xem = App(router(AppState::new(db.pool.clone(), None).with_exam_bank_preview(true)));
+    let (status, v) = xem.call("GET", &format!("/api/exams/{exam}"), None, &[]).await;
+    assert_eq!((status, v["tac_gia_that"].as_str()), (StatusCode::OK, Some("Tác giả Thử")));
+    db.drop().await;
+}
+
 /// TC-070-2: văn bản và câu của đề không hiện ở thư viện, bài đọc, xếp mức, và không chấm qua bài luyện.
 #[tokio::test]
 async fn tc_070_2_bai_trong_de_khong_hien_o_luyen_tap() {

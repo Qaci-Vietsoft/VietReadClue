@@ -1,0 +1,86 @@
+{
+  "code": "lop-9-tho-2026",
+  "tinh": "Khung tổng hợp",
+  "nam_thi": 2026,
+  "nam_hoc": "2026–2027",
+  "ten": "Khung tổng hợp · lớp 9, thơ, năm 2026",
+  "thoi_gian_phut": 40,
+  "tong": 4,
+  "ky_thi": "cuoi_ky",
+  "khoi": 9,
+  "van_ban": [
+    {
+      "so": 1,
+      "goi_y_the_loai": [
+        "tho"
+      ],
+      "so_chu": [
+        110,
+        170
+      ]
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "van_ban": 1,
+      "muc": "nhan_biet",
+      "loai": "short",
+      "diem": 0.5,
+      "dang": [
+        "the_loai_the_tho"
+      ]
+    },
+    {
+      "so": 2,
+      "van_ban": 1,
+      "muc": "nhan_biet",
+      "loai": "short",
+      "diem": 0.5,
+      "dang": [
+        "chi_tiet_hinh_anh",
+        "tieng_viet"
+      ]
+    },
+    {
+      "so": 3,
+      "van_ban": 1,
+      "muc": "thong_hieu",
+      "loai": "short",
+      "diem": 1,
+      "dang": [
+        "bien_phap_tu_tu"
+      ]
+    },
+    {
+      "so": 4,
+      "van_ban": 1,
+      "muc": "thong_hieu",
+      "loai": "short",
+      "diem": 1,
+      "dang": [
+        "nghia_tu_cau",
+        "cam_xuc_thai_do"
+      ]
+    },
+    {
+      "so": 5,
+      "van_ban": 1,
+      "muc": "van_dung",
+      "loai": "short",
+      "diem": 1,
+      "dang": [
+        "lien_he_ban_than",
+        "thong_diep_bai_hoc"
+      ]
+    }
+  ],
+  "phan_viet": "Đề thật còn phần Viết, ReadClue chưa chấm phần này.",
+  "nguon": null,
+  "gia_dinh": [
+    "Cỡ mẫu: 17 đề thơ lớp 9, trong đó 6 đề có 5 câu tự luận; độ dài 110–170 chữ theo phân vị 20–80 (112–168).",
+    "4 điểm là mức gặp ở 6 đề; 7 đề khác dành 6 điểm cho Đọc hiểu. Chờ giáo viên chốt.",
+    "Phần Đọc hiểu 40 phút là giả định, chờ giáo viên chốt.",
+    "Đây là khung rút từ thống kê đề thật (docs/format-de.md), không phải ma trận chính thức của sở hay trường nào."
+  ]
+}

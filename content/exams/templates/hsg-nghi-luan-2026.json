@@ -1,0 +1,76 @@
+{
+  "code": "hsg-nghi-luan-2026",
+  "tinh": "Khung tổng hợp",
+  "nam_thi": 2026,
+  "nam_hoc": "2026–2027",
+  "ten": "Khung tổng hợp (tạm) · học sinh giỏi lớp 8–9, nghị luận, năm 2026",
+  "thoi_gian_phut": 40,
+  "tong": 4,
+  "ky_thi": "hsg",
+  "khoi": 9,
+  "van_ban": [
+    {
+      "so": 1,
+      "goi_y_the_loai": [
+        "nghi_luan"
+      ],
+      "so_chu": [
+        200,
+        300
+      ]
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "van_ban": 1,
+      "muc": "nhan_biet",
+      "loai": "short",
+      "diem": 0.5,
+      "dang": [
+        "luan_de_luan_diem",
+        "chi_tiet_hinh_anh"
+      ]
+    },
+    {
+      "so": 2,
+      "van_ban": 1,
+      "muc": "thong_hieu",
+      "loai": "short",
+      "diem": 1,
+      "dang": [
+        "luan_de_luan_diem",
+        "bien_phap_tu_tu"
+      ]
+    },
+    {
+      "so": 3,
+      "van_ban": 1,
+      "muc": "thong_hieu",
+      "loai": "short",
+      "diem": 1,
+      "dang": [
+        "nghia_tu_cau"
+      ]
+    },
+    {
+      "so": 4,
+      "van_ban": 1,
+      "muc": "van_dung",
+      "loai": "short",
+      "diem": 1.5,
+      "dang": [
+        "lien_he_ban_than",
+        "thong_diep_bai_hoc"
+      ]
+    }
+  ],
+  "phan_viet": "Đề thật còn phần Viết, ReadClue chưa chấm phần này.",
+  "nguon": null,
+  "gia_dinh": [
+    "Tạm: cỡ mẫu chỉ 4 đề học sinh giỏi cùng thể loại, mỗi đề một cách chia điểm.",
+    "Bốn đề dài 207–225 chữ; khung nới 200–300 chữ để lấy được trọn một đoạn lập luận. Bốn câu, 4 điểm là giả định, chờ giáo viên chốt.",
+    "Phần Đọc hiểu 40 phút là giả định, chờ giáo viên chốt.",
+    "Đây là khung rút từ thống kê đề thật (docs/format-de.md), không phải ma trận chính thức của sở hay trường nào."
+  ]
+}

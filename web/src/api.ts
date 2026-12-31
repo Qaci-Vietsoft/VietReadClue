@@ -418,6 +418,8 @@ export interface ExamSummary {
   loai?: ExamKind;
   /** Nguồn của đề thật trong kho đề; `null` (hoặc không có) với đề tự soạn. */
   nguon?: ExamSourceInfo | null;
+  /** Tác giả của bài đọc có thật (không phải văn bản do nhóm hay AI viết). Không có thì coi như bài đọc tự soạn. */
+  tac_gia_that?: string | null;
 }
 
 export interface ExamPassage {

@@ -1,0 +1,231 @@
+{
+  "slug": "ha-noi-2026-de-10",
+  "mau": "ha-noi-2026",
+  "ten": "Vào 10 theo mẫu Hà Nội · Đề luyện 10",
+  "ky_thi": "vao_10",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-anh-ve-que-cu",
+        "title": "Anh về quê cũ (trích)",
+        "author": "Nguyễn Bính",
+        "source": "Thơ Nguyễn Bính, viết năm 1942, https://vi.wikisource.org/wiki/Anh_về_quê_cũ",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1966, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in.",
+        "genre": "tho",
+        "grade": 9,
+        "in_textbook": false,
+        "body": "Thôn Vân có biếc, có hồng\nHồng trong nắng sớm, biếc trong vườn chiều.\nĐê cao có đất thả diều\nTrời cao lắm lắm có nhiều chim bay.\nQuả lành nặng trĩu từng cây\nSen đầy ao cá, cá đầy ao sen.\nHiu hiu gió quạt, trăng đèn\nVới dăm trẻ nhỏ thả thuyền ta chơi.\nĂn gỏi cá, đánh cờ người\nThần tiên riêng một góc trời thôn Vân.\n\nƠi thôn Vân, hỡi thôn Vân!\nPhương nào kết dải mây Tần cho ta\nTừ nay, khi nhớ quê nhà\nThấy mây Tần biết đó là thôn Vân.\n\nƠi thôn Vân, hỡi thôn Vân!\nAnh em ly tán, lầu dần thành ra,\nKhông còn ai ở lại nhà,\nHỏi còn ai nữa? Để hoa đầy vườn,\nTrăng đầy ngõ, gió đầy thôn,\nAnh về quê cũ có buồn không anh?",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "6f287bfc-8d05-511f-a975-a64e24438238",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của đoạn trích trên.",
+      "rubric": [
+        {
+          "y": "Thể thơ lục bát",
+          "tu_khoa": [
+            "lục bát",
+            "sáu tám",
+            "6 8"
+          ],
+          "goi_y": "Em đếm số tiếng của hai dòng thơ liền nhau.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Thôn Vân có biếc, có hồng",
+        "Hồng trong nắng sớm, biếc trong vườn chiều."
+      ],
+      "explanation": "Cứ một dòng sáu tiếng đi với một dòng tám tiếng: đó là thể lục bát."
+    },
+    {
+      "so": 2,
+      "id": "16bc41c0-31c3-5224-8450-f5171f71d967",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba hình ảnh cho thấy vẻ đẹp thanh bình, trù phú của thôn Vân trong khổ thơ đầu.",
+      "rubric": [
+        {
+          "y": "Ba trong các hình ảnh: nắng sớm, vườn chiều, đê thả diều, trời cao nhiều chim, cây trĩu quả, ao đầy sen và cá, thuyền thả chơi",
+          "tu_khoa": [
+            "nắng sớm",
+            "vườn chiều",
+            "thả diều",
+            "chim bay",
+            "quả lành",
+            "đầy ao",
+            "thả thuyền"
+          ],
+          "goi_y": "Em đi từ con đê, nhìn lên trời, rồi vào vườn và xuống mặt nước.",
+          "trong_so": 1,
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Đê cao có đất thả diều",
+        "Quả lành nặng trĩu từng cây"
+      ],
+      "explanation": "Có thể chọn ba trong các hình ảnh: nắng sớm, vườn chiều, đê thả diều, trời nhiều chim bay, quả nặng trĩu cây, ao đầy sen đầy cá, thả thuyền chơi."
+    },
+    {
+      "so": 3,
+      "id": "b79e158c-0f1d-5cc2-9979-dcfd7d4c5a83",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Dòng thơ “Ơi thôn Vân, hỡi thôn Vân!” xuất hiện ở cả hai khổ thơ cuối. Chỉ ra và nêu tác dụng của biện pháp tu từ ấy.",
+      "rubric": [
+        {
+          "y": "Điệp ngữ: lời gọi tên thôn Vân được lặp lại",
+          "tu_khoa": [
+            "điệp",
+            "lặp lại",
+            "lặp đi lặp lại",
+            "nhắc lại"
+          ],
+          "goi_y": "Cùng một lời gọi mà nhà thơ dùng mấy lần?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nhấn mạnh nỗi nhớ, tình yêu tha thiết với quê và tạo giọng thơ da diết",
+          "tu_khoa": [
+            "tha thiết",
+            "da diết",
+            "nỗi nhớ",
+            "yêu quê",
+            "gắn bó",
+            "nhớ thương",
+            "khắc khoải",
+            "sâu nặng"
+          ],
+          "goi_y": "Người ta gọi tên một nơi nhiều lần như thế khi trong lòng thế nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Ơi thôn Vân, hỡi thôn Vân!"
+      ],
+      "explanation": "Điệp ngữ “thôn Vân” cùng các tiếng gọi “ơi”, “hỡi” làm lời thơ như tiếng gọi quê, bộc lộ tình yêu và nỗi nhớ da diết."
+    },
+    {
+      "so": 4,
+      "id": "45f19211-7802-502c-b516-8314eddbc624",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hoa vẫn đầy vườn, trăng vẫn đầy ngõ, vì sao nhà thơ lại hỏi “Anh về quê cũ có buồn không anh?”?",
+      "rubric": [
+        {
+          "y": "Vì cảnh còn đẹp nhưng người thân không còn sum vầy, nhà cửa vắng lặng",
+          "tu_khoa": [
+            "vắng người",
+            "vắng vẻ",
+            "vắng lặng",
+            "xa cách",
+            "không còn sum họp",
+            "chia lìa",
+            "thiếu người thân",
+            "mỗi người một nơi",
+            "vắng mặt",
+            "sự vắng"
+          ],
+          "goi_y": "Khổ cuối cho biết những người từng sống trong ngôi nhà giờ ra sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Câu hỏi bộc lộ nỗi xót xa, trống trải, thương quê",
+          "tu_khoa": [
+            "xót xa",
+            "trống trải",
+            "cô đơn",
+            "ngậm ngùi",
+            "hụt hẫng",
+            "tiếc nuối",
+            "thương cảm",
+            "lẻ loi"
+          ],
+          "goi_y": "Đặt mình vào người trở về giữa cảnh ấy, em sẽ thấy trong lòng thế nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Anh em ly tán, lầu dần thành ra,",
+        "Không còn ai ở lại nhà,",
+        "Anh về quê cũ có buồn không anh?"
+      ],
+      "explanation": "Cảnh càng đầy hoa, đầy trăng thì sự vắng mặt của anh em càng rõ. Câu hỏi là lời sẻ chia với người về và cũng là nỗi xót xa của chính nhà thơ."
+    },
+    {
+      "so": 5,
+      "id": "d9bf4aa9-95ac-5bbd-88f8-fa52936af2f6",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ khổ thơ cuối, hãy viết khoảng 5–7 dòng trình bày suy nghĩ của em về ý kiến: Có người thân yêu thì một nơi chốn mới thật sự là quê nhà.",
+      "rubric": [
+        {
+          "y": "Nêu ý kiến của mình về ý kiến trên",
+          "tu_khoa": [
+            "đồng ý",
+            "đồng tình",
+            "em nghĩ",
+            "theo em",
+            "ý kiến đúng",
+            "chưa hẳn"
+          ],
+          "goi_y": "Em nghiêng về phía nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lí giải: người thân cho ta tình yêu thương, kỉ niệm, chỗ dựa",
+          "tu_khoa": [
+            "yêu thương",
+            "kỉ niệm",
+            "kỷ niệm",
+            "chỗ dựa",
+            "điểm tựa",
+            "chờ đợi",
+            "chăm sóc",
+            "ấm áp"
+          ],
+          "goi_y": "Một ngôi nhà đẹp mà không có ai đợi thì thiếu điều gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ việc làm với gia đình",
+          "tu_khoa": [
+            "em sẽ",
+            "gia đình em",
+            "ông bà",
+            "bố mẹ",
+            "dành thời gian",
+            "hỏi thăm",
+            "về thăm"
+          ],
+          "goi_y": "Em có thể làm gì để người nhà gần nhau hơn?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Không còn ai ở lại nhà,"
+      ],
+      "explanation": "Có thể đồng ý hoặc bổ sung ý kiến, miễn là lí giải được vai trò của người thân và liên hệ với gia đình mình."
+    }
+  ]
+}

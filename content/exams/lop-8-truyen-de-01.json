@@ -1,0 +1,238 @@
+{
+  "slug": "lop-8-truyen-de-01",
+  "mau": "lop-8-truyen-2026",
+  "ten": "Lớp 8, truyện · Đề luyện 1",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-ngheo",
+        "title": "Nghèo (trích)",
+        "author": "Nam Cao",
+        "source": "Truyện ngắn Nam Cao, https://vi.wikisource.org/wiki/Nghèo",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1951, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in. Đã sửa lỗi gõ của nguồn: \"dến hai tiếng\" thành \"đến hai tiếng\".",
+        "genre": "truyen",
+        "grade": 8,
+        "in_textbook": false,
+        "body": "Không đợi đến hai tiếng, chị Gái hớn hở chạy về, lôi thôi lếch thếch trong mấy mảnh giẻ rách tả tơi, vừa đến bếp nó đã reo lên:\n- Sướng quá! Lại được ăn chè kia chứ! Có ngọt không bu? Bu lấy đâu được mật mà lại nấu chè thế?\nChị Chuột mắng yêu con:\n- Úi chà! Tíu tít như con mẹ dại ấy! Tha hồ ăn đến chán chê, chỉ sợ không sao nuốt được thôi, con ạ.\nRồi chị bảo thằng cu Bé:\n- Bé lại đây, bu cho ăn.\nThằng cu ngồi xổm bên mẹ, hấc mặt lên, há hốc mồm ra như con chim non đợi mẹ mớm mồi. Một miếng vào mồm, nó đã vội nuốt thỏm đi, khen “ngon quá”. Nhưng chưa kịp ăn miếng nữa, nó đã oẹ một cái, mũi đỏ lên, nước mắt ứa ra giàn giụa.\n- Sao thế?\nNó chỉ hụ hị nhìn mẹ mà không nói, cũng không chịu há mồm ăn nữa. Cái Gái nhìn mẹ, xêu một miếng chè nữa ăn thử lại:\n- Nhạt quá, bu ạ.\nChị Chuột mắng con:\n- Làm gì có nhiều mật mà ngọt. Có mà ăn cho no bụng là phúc rồi.\nThằng cu chừng đói quá không chịu được, lại há mồm ra. Mẹ nó đút cho nó một xêu nhỏ nữa. Nó nhắm mắt, duỗi cổ, cố nuốt cho trôi. Nhưng cũng như lần trước, nó lại oẹ ra, và khóc oà lên. Chị đĩ Chuột lấy tay áo lau nước mắt không cầm nổi đã trào ra hai má hõm xanh bùng như người ngã nước. Cái Gái lấy ngón tay di một cục “chè”. Rồi bỗng nói to lên:\n- À! Con biết rồi! Không phải chè, cám mà! Cám nâu mà bu bảo chè!\nNhưng mẹ nó đưa mắt nhìn nó, lấy ngón tay chỉ ra phía nhà ngoài nói khẽ, nhưng hơi gắt:\n- Khe khẽ cái mồm một tí! Réo mãi lên, thằng bố mày nó nghe thì nó chết. Nó đã ốm nằm đấy, thuốc không có, mà còn bực mình thì nó chết.\nRồi hai mẹ con lẳng lặng ăn, cố nuốt những bát cám đặc khè cho đỡ đói.",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "f486e57a-a73e-5987-b3ff-3bf480e3b2b3",
+      "origin": "ai",
+      "dang": "ngoi_ke_diem_nhin",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Đoạn trích được kể theo ngôi thứ mấy?",
+      "rubric": [
+        {
+          "y": "Ngôi thứ ba",
+          "tu_khoa": [
+            "ngôi thứ ba",
+            "ngôi kể thứ ba",
+            "ngôi thứ 3",
+            "ngôi 3",
+            "ngôi ba"
+          ],
+          "goi_y": "Người kể có xưng “tôi” không?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chị Chuột mắng yêu con:"
+      ],
+      "explanation": "Người kể giấu mình, gọi nhân vật là chị Chuột, cái Gái, thằng cu Bé: ngôi thứ ba."
+    },
+    {
+      "so": 2,
+      "id": "662280b8-003d-5922-bd9b-780018db19b8",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Món “chè” mà ba mẹ con chị Chuột ăn thật ra được nấu bằng gì?",
+      "rubric": [
+        {
+          "y": "Nấu bằng cám",
+          "tu_khoa": [
+            "cám"
+          ],
+          "goi_y": "Em đọc lời cái Gái sau khi lấy ngón tay di một cục “chè”.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Không phải chè, cám mà!"
+      ],
+      "explanation": "Cái Gái phát hiện đó là cám nâu, không phải chè."
+    },
+    {
+      "so": 3,
+      "id": "64cb107d-4521-5c44-acba-2c4d36a5c02c",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ trong câu văn: “Thằng cu ngồi xổm bên mẹ, hấc mặt lên, há hốc mồm ra như con chim non đợi mẹ mớm mồi.”",
+      "rubric": [
+        {
+          "y": "So sánh thằng cu Bé với con chim non đợi mồi",
+          "tu_khoa": [
+            "so sánh",
+            "ví thằng cu",
+            "ví cu Bé"
+          ],
+          "goi_y": "Từ “như” đặt đứa bé bên cạnh hình ảnh nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Gợi vẻ bé bỏng, ngây thơ, cơn đói của em và lòng thương xót nơi người đọc",
+          "tu_khoa": [
+            "bé bỏng",
+            "nhỏ bé",
+            "ngây thơ",
+            "tội nghiệp",
+            "đáng thương",
+            "cơn đói",
+            "đói khát",
+            "háo hức",
+            "thương xót"
+          ],
+          "goi_y": "Chim non chưa tự kiếm ăn được. Đứa bé giống nó ở điểm nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Thằng cu ngồi xổm bên mẹ, hấc mặt lên, há hốc mồm ra như con chim non đợi mẹ mớm mồi."
+      ],
+      "explanation": "Đứa bé được so sánh với con chim non chờ mồi. Hình ảnh ấy cho thấy em bé bỏng, đói và hoàn toàn trông vào mẹ, làm người đọc xót xa."
+    },
+    {
+      "so": 4,
+      "id": "1bd30cd5-5c95-55f3-8473-a4473228bc1e",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chị Chuột “lấy tay áo lau nước mắt” rồi dặn con “Khe khẽ cái mồm một tí!”. Các chi tiết ấy cho em hiểu gì về hoàn cảnh và tấm lòng của chị?",
+      "rubric": [
+        {
+          "y": "Hoàn cảnh nghèo đói cùng cực",
+          "tu_khoa": [
+            "nghèo đói",
+            "cùng cực",
+            "cùng quẫn",
+            "bế tắc",
+            "khốn khổ",
+            "túng thiếu",
+            "khổ cực",
+            "nghèo khổ",
+            "nghèo tới mức",
+            "ăn cám",
+            "nhà nghèo"
+          ],
+          "goi_y": "Vì sao một người mẹ phải cho con ăn thứ ấy?",
+          "trong_so": 1
+        },
+        {
+          "y": "Chị thương con, đau lòng vì không lo nổi cho con",
+          "tu_khoa": [
+            "thương con",
+            "xót con",
+            "đau lòng",
+            "đau đớn",
+            "xót xa",
+            "bất lực",
+            "tủi"
+          ],
+          "goi_y": "Nước mắt của chị trào ra đúng lúc nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Chị lo cho chồng ốm, tự mình giấu nỗi khổ",
+          "tu_khoa": [
+            "lo cho chồng",
+            "thương chồng",
+            "giấu",
+            "chịu đựng",
+            "hi sinh",
+            "hy sinh",
+            "gánh vác",
+            "âm thầm"
+          ],
+          "goi_y": "Người nằm ở nhà ngoài là ai, và vì sao chị không muốn người ấy nghe thấy?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chị đĩ Chuột lấy tay áo lau nước mắt không cầm nổi đã trào ra hai má hõm xanh bùng như người ngã nước.",
+        "- Khe khẽ cái mồm một tí!"
+      ],
+      "explanation": "Nhà chị nghèo tới mức phải ăn cám. Chị đau lòng vì con, lại lo chồng đang ốm biết chuyện sẽ khổ thêm nên giấu nước mắt và nỗi khổ vào lòng."
+    },
+    {
+      "so": 5,
+      "id": "8e11d440-0932-5aed-95f9-2014582c05a1",
+      "origin": "ai",
+      "dang": "thong_diep_bai_hoc",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ bữa ăn của ba mẹ con chị Chuột, hãy viết khoảng 5–7 dòng về điều em nghĩ tới khi nhìn lại bữa cơm và cuộc sống của mình hôm nay.",
+      "rubric": [
+        {
+          "y": "Nêu suy nghĩ: biết quý bữa cơm, cuộc sống đủ đầy",
+          "tu_khoa": [
+            "trân trọng",
+            "quý",
+            "may mắn",
+            "biết ơn",
+            "đủ đầy",
+            "no ấm",
+            "không lãng phí"
+          ],
+          "goi_y": "Có lần nào em bỏ dở bát cơm? Nghĩ lại em thấy sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Đồng cảm với người nghèo khó",
+          "tu_khoa": [
+            "thương",
+            "đồng cảm",
+            "thông cảm",
+            "chia sẻ",
+            "khó khăn",
+            "người nghèo",
+            "xót xa"
+          ],
+          "goi_y": "Ngày nay còn ai đang thiếu ăn, thiếu mặc không?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu việc làm cụ thể",
+          "tu_khoa": [
+            "em sẽ",
+            "không bỏ thừa",
+            "tiết kiệm",
+            "quyên góp",
+            "giúp đỡ",
+            "giúp mẹ",
+            "ủng hộ"
+          ],
+          "goi_y": "Từ bữa cơm tối nay em có thể thay đổi điều gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Có mà ăn cho no bụng là phúc rồi."
+      ],
+      "explanation": "Đoạn viết nên đi từ chi tiết trong truyện tới cuộc sống của em, nêu lòng biết ơn, sự đồng cảm và một việc làm được."
+    }
+  ]
+}

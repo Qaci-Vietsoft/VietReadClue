@@ -19,10 +19,10 @@ use serde::Deserialize;
 use serde_json::Value;
 use uuid::Uuid;
 
-use crate::content::{check, SeedPassage, SeedQuestion};
+use crate::content::{check, check_with, is_private, SeedPassage, SeedQuestion};
 use crate::exam::{fmt_diem, ten_muc, to_hundredths, ExamFile, ExamFileQuestion, ExamFileText, ExamTemplate};
 use crate::exam_bank::Taxonomy;
-use crate::exam_style;
+use crate::exam_style::{self, RealPrompts};
 use crate::grading::{contains_seq, RubricPoint};
 use crate::text::{split_sentences, syllables};
 
@@ -373,7 +373,7 @@ fn parse_exam_drafts(reply: &str) -> Vec<ExamDraft> {
 }
 
 /// Khung đề gửi mô hình: mỗi câu một dòng `câu 1 | nhận biết | 0,5 điểm | mã (tên) hoặc mã (tên)`.
-fn exam_input(t: &ExamTemplate, p: &SeedPassage, tax: &Taxonomy) -> String {
+fn exam_input(t: &ExamTemplate, p: &SeedPassage, tax: &Taxonomy, real: &RealPrompts) -> String {
     let mut out = String::from("KHUNG ĐỀ:\n");
     for c in &t.cau {
         let dang: Vec<String> = c.dang.iter().map(|d| format!("{d} ({})", tax.types.iter().find(|x| x.ma == *d).map_or("", |x| x.ten.as_str()))).collect();
@@ -383,21 +383,34 @@ fn exam_input(t: &ExamTemplate, p: &SeedPassage, tax: &Taxonomy) -> String {
     if let Some(form) = Some(p).filter(|p| p.genre == "tho").and_then(|p| exam_style::verse_name(&p.body)) {
         out.push_str(&format!("\nTHỂ THƠ ĐÃ ĐẾM: {form} (dùng đúng tên này, không đếm lại)\n"));
     }
-    out.push_str(&format!("\nVĂN BẢN: {}\n{}", p.title, numbered_input(p).0));
-    out
+    let text = format!("\nVĂN BẢN: {}\n{}", p.title, numbered_input(p).0);
+    // Lời hỏi mẫu chỉ để học giọng: văn bản dài gần hết giới hạn thì bớt mẫu, không bớt văn bản.
+    let mut room = input_limit().saturating_sub(out.chars().count() + text.chars().count() + 120);
+    let mut samples = String::new();
+    for s in real.samples(t, &p.genre, &p.slug) {
+        let line = format!("- {}\n", s.split_whitespace().collect::<Vec<_>>().join(" "));
+        if let Some(left) = room.checked_sub(line.chars().count()) {
+            room = left;
+            samples.push_str(&line);
+        }
+    }
+    if !samples.is_empty() {
+        out.push_str(&format!("\nLỜI HỎI MẪU CỦA ĐỀ THẬT (về văn bản khác; chỉ học giọng, không chép lại):\n{samples}"));
+    }
+    out + &text
 }
 
 /// Kiểm khung và văn bản trước khi gọi mô hình: chỉ soạn cho khung tự luận, một văn bản, có khai dạng
 /// câu; văn bản đúng lớp, thể loại, độ dài và không vượt giới hạn đầu vào.
-fn precheck_exam(t: &ExamTemplate, p: &SeedPassage, input: &str) -> Result<()> {
-    check(p)?;
+fn precheck_exam(t: &ExamTemplate, p: &SeedPassage, input: &str, noi_bo: bool) -> Result<()> {
+    check_with(p, noi_bo)?;
     if t.van_ban.len() != 1 {
         bail!("khung {}: mới soạn được đề một văn bản", t.code);
     }
     if let Some(c) = t.cau.iter().find(|c| c.loai != "short" || c.dang.is_empty()) {
         bail!("khung {} câu {}: cần là câu tự luận (short) và có khai dạng câu (dang)", t.code, c.so);
     }
-    let empty = exam_file(t, p, "kiem-truoc", Vec::new());
+    let empty = exam_file(t, p, "kiem-truoc", Vec::new(), noi_bo);
     let problems = exam_style::problems(t, &empty);
     if !problems.is_empty() {
         bail!("{}: văn bản không hợp khung {}: {}", p.slug, t.code, problems.join("; "));
@@ -409,7 +422,7 @@ fn precheck_exam(t: &ExamTemplate, p: &SeedPassage, input: &str) -> Result<()> {
     Ok(())
 }
 
-fn exam_file(t: &ExamTemplate, p: &SeedPassage, slug: &str, cau: Vec<ExamFileQuestion>) -> ExamFile {
+fn exam_file(t: &ExamTemplate, p: &SeedPassage, slug: &str, cau: Vec<ExamFileQuestion>, noi_bo: bool) -> ExamFile {
     ExamFile {
         slug: slug.to_string(),
         mau: t.code.clone(),
@@ -418,12 +431,13 @@ fn exam_file(t: &ExamTemplate, p: &SeedPassage, slug: &str, cau: Vec<ExamFileQue
         ghi_chu: Some("Đề nháp do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật.".into()),
         van_ban: vec![ExamFileText { so: 1, passage: p.clone() }],
         cau,
+        noi_bo,
     }
 }
 
 /// Mọi lỗi của một lượt soạn, để lần thử lại sửa một lượt: thiếu câu, căn cứ ngoài văn bản, sai khung,
 /// quá dễ.
-fn build_exam(t: &ExamTemplate, p: &SeedPassage, drafts: Vec<ExamDraft>) -> Result<ExamFile, Vec<String>> {
+fn build_exam(t: &ExamTemplate, p: &SeedPassage, drafts: Vec<ExamDraft>, real: &RealPrompts, noi_bo: bool) -> Result<ExamFile, Vec<String>> {
     let sentences = split_sentences(&p.body, p.genre == "tho");
     let mut errs = Vec::new();
     let mut cau = Vec::new();
@@ -473,8 +487,9 @@ fn build_exam(t: &ExamTemplate, p: &SeedPassage, drafts: Vec<ExamDraft>) -> Resu
             },
         });
     }
-    let file = exam_file(t, p, &p.slug, cau);
+    let file = exam_file(t, p, &p.slug, cau, noi_bo);
     errs.extend(exam_style::problems(t, &file));
+    errs.extend(real.problems(&file));
     if errs.is_empty() {
         if let Err(e) = file.check(t) {
             errs.push(format!("{e:#}"));
@@ -557,9 +572,9 @@ fn drop_nested_keys(p: &mut RubricPoint) {
 
 /// Soạn một đề tự luận theo khung cho một văn bản (thử lại 2 lần kèm danh sách lỗi). Trả tệp đề nháp
 /// và số lần gọi mô hình.
-pub async fn draft_exam(gateway: &Gateway, t: &ExamTemplate, passage: &SeedPassage, tax: &Taxonomy) -> Result<(ExamFile, usize)> {
-    let input = exam_input(t, passage, tax);
-    precheck_exam(t, passage, &input)?;
+pub async fn draft_exam(gateway: &Gateway, t: &ExamTemplate, passage: &SeedPassage, tax: &Taxonomy, real: &RealPrompts, noi_bo: bool) -> Result<(ExamFile, usize)> {
+    let input = exam_input(t, passage, tax, real);
+    precheck_exam(t, passage, &input, noi_bo)?;
     let mut session = ShieldSession::new();
     let mut last: Vec<String> = Vec::new();
     // Câu đã đạt ở lượt trước được giữ, để lượt sửa không làm hỏng câu đang đúng.
@@ -574,7 +589,7 @@ pub async fn draft_exam(gateway: &Gateway, t: &ExamTemplate, passage: &SeedPassa
         let done = send_waiting(gateway, &mut session, &text).await.with_context(|| format!("{}: gọi mô hình lần {attempt}", passage.slug))?;
         let fresh = parse_exam_drafts(&done.text).into_iter().filter(|d| kept.iter().all(|k| k.so != d.so)).collect::<Vec<_>>();
         let drafts: Vec<ExamDraft> = kept.drain(..).chain(fresh).collect();
-        match build_exam(t, passage, drafts.clone()) {
+        match build_exam(t, passage, drafts.clone(), real, noi_bo) {
             Ok(file) => return Ok((file, attempt)),
             Err(errs) => {
                 let bad = |so: i16| errs.iter().any(|e| [format!("câu {so} "), format!("câu {so}:"), format!("thiếu câu {so} ")].iter().any(|p| e.starts_with(p.as_str())));
@@ -590,12 +605,15 @@ pub async fn draft_exam(gateway: &Gateway, t: &ExamTemplate, passage: &SeedPassa
 }
 
 /// Lệnh `draft-content --exam` cho một tệp văn bản: ghi `<out_dir>/<slug>.json`. Không ghi gì khi có
-/// lỗi; không ghi đè trừ khi `force`.
-pub async fn draft_exam_file(gateway: Option<&Gateway>, t: &ExamTemplate, tax: &Taxonomy, input: &Path, out_dir: &Path, force: bool) -> Result<(PathBuf, usize)> {
+/// lỗi; không ghi đè trừ khi `force`. Văn bản chưa xin phép (`unverified`) chỉ soạn được khi cả tệp vào
+/// lẫn thư mục ra đều nằm dưới `corpus/private/`.
+pub async fn draft_exam_file(gateway: Option<&Gateway>, t: &ExamTemplate, tax: &Taxonomy, real: &RealPrompts, input: &Path, out_dir: &Path, force: bool) -> Result<(PathBuf, usize)> {
     let slug = input.file_stem().and_then(|s| s.to_str()).unwrap_or_default().to_string();
     let raw = std::fs::read_to_string(input).with_context(|| format!("đọc {}", input.display()))?;
     let passage = parse_source(&slug, &raw)?;
-    precheck_exam(t, &passage, &exam_input(t, &passage, tax))?;
+    std::fs::create_dir_all(out_dir).with_context(|| format!("tạo thư mục {}", out_dir.display()))?;
+    let noi_bo = is_private(input) && is_private(out_dir);
+    precheck_exam(t, &passage, &exam_input(t, &passage, tax, real), noi_bo)?;
     let out = out_dir.join(format!("{slug}.json"));
     if out.exists() && !force {
         bail!("{slug}: đã có {}; thêm --force để soạn lại (câu mới sẽ mang mã mới)", out.display());
@@ -603,8 +621,7 @@ pub async fn draft_exam_file(gateway: Option<&Gateway>, t: &ExamTemplate, tax: &
     let Some(gateway) = gateway else {
         bail!("chưa cấu hình mô hình ngôn ngữ (đặt READCLUE_LLM_URL, READCLUE_LLM_MODEL, READCLUE_LLM_API_KEY); không ghi tệp nào");
     };
-    let (file, attempts) = draft_exam(gateway, t, &passage, tax).await?;
-    std::fs::create_dir_all(out_dir).with_context(|| format!("tạo thư mục {}", out_dir.display()))?;
+    let (file, attempts) = draft_exam(gateway, t, &passage, tax, real, noi_bo).await?;
     std::fs::write(&out, format!("{}\n", serde_json::to_string_pretty(&file)?)).with_context(|| format!("ghi {}", out.display()))?;
     Ok((out, attempts))
 }

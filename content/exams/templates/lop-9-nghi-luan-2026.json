@@ -1,0 +1,85 @@
+{
+  "code": "lop-9-nghi-luan-2026",
+  "tinh": "Khung tổng hợp",
+  "nam_thi": 2026,
+  "nam_hoc": "2026–2027",
+  "ten": "Khung tổng hợp · lớp 9, nghị luận, năm 2026",
+  "thoi_gian_phut": 40,
+  "tong": 5,
+  "ky_thi": "cuoi_ky",
+  "khoi": 9,
+  "van_ban": [
+    {
+      "so": 1,
+      "goi_y_the_loai": [
+        "nghi_luan"
+      ],
+      "so_chu": [
+        275,
+        370
+      ]
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "van_ban": 1,
+      "muc": "nhan_biet",
+      "loai": "short",
+      "diem": 0.5,
+      "dang": [
+        "luan_de_luan_diem"
+      ]
+    },
+    {
+      "so": 2,
+      "van_ban": 1,
+      "muc": "nhan_biet",
+      "loai": "short",
+      "diem": 0.5,
+      "dang": [
+        "tieng_viet",
+        "chi_tiet_hinh_anh"
+      ]
+    },
+    {
+      "so": 3,
+      "van_ban": 1,
+      "muc": "thong_hieu",
+      "loai": "short",
+      "diem": 1,
+      "dang": [
+        "luan_de_luan_diem",
+        "bien_phap_tu_tu"
+      ]
+    },
+    {
+      "so": 4,
+      "van_ban": 1,
+      "muc": "thong_hieu",
+      "loai": "short",
+      "diem": 1,
+      "dang": [
+        "nghia_tu_cau"
+      ]
+    },
+    {
+      "so": 5,
+      "van_ban": 1,
+      "muc": "van_dung",
+      "loai": "short",
+      "diem": 2,
+      "dang": [
+        "lien_he_ban_than",
+        "thong_diep_bai_hoc"
+      ]
+    }
+  ],
+  "phan_viet": "Đề thật còn phần Viết, ReadClue chưa chấm phần này.",
+  "nguon": null,
+  "gia_dinh": [
+    "Cỡ mẫu rất nhỏ: 5 đề nghị luận lớp 9 (278–365 chữ), trong đó 4 đề có 5 câu tự luận.",
+    "Phần Đọc hiểu 40 phút là giả định, chờ giáo viên chốt.",
+    "Đây là khung rút từ thống kê đề thật (docs/format-de.md), không phải ma trận chính thức của sở hay trường nào."
+  ]
+}
