@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { api, type ExamDetail, type ExamRevision, type GradedAnswer, type RevealResult, type ReviseResult } from "../api";
 import { formatPoints } from "../exam";
 import type { ExamOutcome } from "../pages/Exam";
+import { useCompanion, useCompanionPlace } from "../companion";
+import { scoreTone } from "../labels";
 import { NO_HINT, type HintState } from "./HintPanel";
 import { ArrowLeft, Highlighter, Icon } from "./icons";
 import { PassageView } from "./PassageView";
@@ -76,6 +78,9 @@ export function ExamReview({ exam, initial, memberToken, onRevised, onClose }: {
   const passage = exam.van_ban.find((v) => v.so === current?.van_ban) ?? exam.van_ban[0];
   const left = results.filter((r) => r.trang_thai === "cho_sua").length;
 
+  const { react } = useCompanion();
+  useCompanionPlace(current && passage ? { o: "sua", passage: passage.passage, questionId: current.question_id, muc: current.muc, lanLam, memberToken } : null);
+
   const work = async (id: string, fn: () => Promise<void>) => {
     setBusy(id);
     setErrors((e) => ({ ...e, [id]: null }));
@@ -104,6 +109,7 @@ export function ExamReview({ exam, initial, memberToken, onRevised, onClose }: {
     const out = await api.reviseExam(exam.id, lanLam!, [{ question_id: id, choice: d.choice, text: d.text, evidence: d.evidence }], memberToken);
     const got = out.results.find((r) => r.question_id === id);
     settle(out, id, (r) => (got ? { ...got.lan_sua, trang_thai: "da_sua" } : r));
+    if (got) react(scoreTone(got.lan_sua.score) === "good" ? "sua-dung" : "sua-chua");
   });
   const skip = (id: string) => work(id, async () => {
     const out = await api.revealExam(exam.id, lanLam!, [id], memberToken);
@@ -130,7 +136,7 @@ export function ExamReview({ exam, initial, memberToken, onRevised, onClose }: {
       <div className="row">
         <button type="button" className="btn sm" onClick={() => onClose(state)}><Icon as={ArrowLeft} />Xem kết quả</button>
       </div>
-      <div className="grade-head">
+      <div className="grade-head mark-line">
         <h1>Chữa bài</h1>
         <p aria-live="polite">
           Điểm lần đầu <b>{formatPoints(outcome.r.tong)}/{scale}</b>
@@ -142,7 +148,7 @@ export function ExamReview({ exam, initial, memberToken, onRevised, onClose }: {
         <article className="card reader" aria-label="Văn bản">
           <div className="hint-bar"><Icon as={Highlighter} />
             {open ? <span>Đang sửa <b>câu {current.so}</b>. Bấm vào câu trong văn bản để tô lại căn cứ nếu cần.</span>
-              : <span>Câu {current.so}: <span className="mark-evidence">tô vàng</span> là căn cứ đúng, <span className="mark-pick">gạch xanh</span> là phần em đã tô.</span>}
+              : <span>Câu {current.so}: <span className="mark-evidence">tô vàng</span> là căn cứ đúng, <span className="mark-pick">gạch tím</span> là phần em đã tô.</span>}
           </div>
           <h2>{passage.passage.title}</h2>
           {passage.passage.genre !== "tho" && passage.passage.author && <p className="muted small">{passage.passage.author}</p>}
@@ -157,7 +163,7 @@ export function ExamReview({ exam, initial, memberToken, onRevised, onClose }: {
             onToggle={open ? toggle : undefined}
           />
         </article>
-        <div className="stack">
+        <div className="stack qpanel">
           {exam.cau.map((q, i) => {
             const id = q.question_id;
             const d = draftOf(id);
@@ -165,6 +171,7 @@ export function ExamReview({ exam, initial, memberToken, onRevised, onClose }: {
               <QuestionCard
                 key={id}
                 index={i}
+                sentences={exam.van_ban.find((v) => v.so === q.van_ban)?.passage.sentences}
                 question={{ id, kind: q.kind, skill: q.muc, prompt: q.prompt, choices: q.choices }}
                 draft={d}
                 active={i === active}

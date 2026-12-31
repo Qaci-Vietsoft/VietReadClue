@@ -13,6 +13,25 @@ Máy chủ SHALL chạy đủ chức năng khi không cấu hình mô hình (ch�
 
 ## ADDED Requirements
 
+### Requirement: Hai chế độ mô hình
+Người vận hành SHALL chọn nơi chạy mô hình bằng cấu hình, không đổi mã: mô hình tự chạy (`local`) hoặc dịch vụ của một hãng (`provider`). Cả hai MUST đi qua cùng lớp che định danh và cùng cách tính điểm. Khoá của một hãng MUST chỉ gửi tới địa chỉ của hãng đó. Đặt chế độ mà cấu hình thiếu hoặc sai thì máy chủ MUST dừng khi khởi động và nêu tên phần thiếu.
+
+#### Scenario: Không đặt chế độ
+- **WHEN** cấu hình cũ chỉ có địa chỉ, tên mô hình và khoá
+- **THEN** máy chủ gọi mô hình như trước khi có hai chế độ
+
+#### Scenario: Đổi hãng khi còn địa chỉ cũ
+- **WHEN** cấu hình chọn hãng Claude nhưng địa chỉ Gemini của lần trước vẫn còn
+- **THEN** khoá và văn bản đã che chỉ được gửi tới địa chỉ của Claude
+
+#### Scenario: Thiếu khoá
+- **WHEN** chế độ là `provider`, hãng là GPT và chưa đặt khoá
+- **THEN** máy chủ không khởi động và lời báo nêu tên biến còn thiếu
+
+#### Scenario: Mô hình không nhận trường tuỳ chọn
+- **WHEN** dịch vụ trả HTTP 400 cho yêu cầu có trường tuỳ chọn
+- **THEN** máy chủ gửi lại đúng một lần không có các trường đó
+
 ### Requirement: Trần số lời gọi mô hình mỗi ngày
 Máy chủ SHALL đếm mọi lời gọi mô hình thực sự gửi đi trong một ngày theo giờ Việt Nam và MUST NOT gửi thêm khi đã chạm trần do người vận hành đặt; khi đó việc cần mô hình dùng đường dự phòng. Kết quả lấy lại từ bộ nhớ tạm không tính vào trần. Bộ đếm dùng chung cho mọi bản chạy của máy chủ và chỉ lưu số đếm theo ngày.
 

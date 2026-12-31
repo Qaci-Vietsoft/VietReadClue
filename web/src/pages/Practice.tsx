@@ -1,9 +1,14 @@
+import { Tip } from "../components/Tip";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, type AnswerIn, type GradedAnswer, type GradeResult, type HintResult } from "../api";
-import { ErrorBox, GenreChip, LevelChip, Loading, useAsync } from "../components/common";
+import { ErrorBox, Loading, useAsync } from "../components/common";
 import { NO_HINT, type HintState } from "../components/HintPanel";
 import { ReviseFooter } from "../components/ReviseFooter";
+import { LiveInvite } from "../components/LiveInvite";
+import { CountUp } from "../components/CountUp";
+import { ScoreTeacher } from "../components/ScoreTeacher";
+import { momentOf, useCompanion, useCompanionPlace } from "../companion";
 import { BottomSheet, NARROW_QUERY, useMediaQuery } from "../components/BottomSheet";
 import { PassageView } from "../components/PassageView";
 import { ArrowLeft, BookOpenCheck, Highlighter, Icon } from "../components/icons";
@@ -12,7 +17,7 @@ import { QuestionCard, type Draft } from "../components/QuestionCard";
 import { scaleStyle, TextSizeControl, useTextScale } from "../components/TextSize";
 import { SplitHandle, splitStyle, useSplit } from "../components/SplitHandle";
 import { sentencesOf, toAnswerEvidence, type Span } from "../highlight";
-import { pct, pctFine, scoreTone } from "../labels";
+import { genreName, pct, pctFine, scoreTone } from "../labels";
 import { recordAttempt, recordRevision, type LevelChange } from "../progress";
 import { usePageTitle } from "../pageTitle";
 import { reportPractice } from "../pilotEvent";
@@ -150,6 +155,14 @@ export function Practice() {
     if (!narrow) document.getElementById("ket-qua")?.scrollIntoView?.({ block: "start" });
   }, [result, narrow]);
 
+  // Người đi cùng biết em đang đọc, đang làm câu nào hay đang sửa.
+  const { react } = useCompanion();
+  const q0 = p?.questions[active];
+  useCompanionPlace(p ? {
+    o: result ? "sua" : readDone ? "lam" : "doc", passage: p, muc: q0?.skill, memberToken: member?.token,
+    questionId: readDone ? q0?.id : undefined, lanLam: result ? lanLam : null,
+  } : null);
+
   if (loading) return <Loading />;
   if (error || !p) return <ErrorBox message={error ?? "Không tải được bài."} onRetry={reload} />;
 
@@ -184,6 +197,7 @@ export function Practice() {
       const r = await api.grade(p.id, answers, { memberToken: member?.token, assignmentId });
       if (!member) reportPractice();
       justGraded.current = true;
+      react(momentOf(r.score));
       setResult(r);
       // Mở sẵn câu đầu tiên còn được sửa; đúng hết thì về câu 1.
       setActive(Math.max(0, questions.findIndex((q) => r.results.some((x) => x.question_id === q.id && x.trang_thai === "cho_sua"))));
@@ -222,6 +236,7 @@ export function Practice() {
       const got = r.results.find((x) => x.question_id === qid);
       if (got) {
         replaceResult(qid, () => ({ ...got.lan_sua, trang_thai: "da_sua" }));
+        react(scoreTone(got.lan_sua.score) === "good" ? "sua-dung" : "sua-chua");
         update((pr) => recordRevision(pr, p.id, qid, got.lan_sua.score));
       }
       setLanLam(r.lan_lam);
@@ -320,10 +335,11 @@ export function Practice() {
   };
 
   const cards = questions.map((q, i) => (
-    <div key={q.id} id={`cau-${q.id}`} className="qcard-anchor">
+    <div key={q.id} id={`cau-${q.id}`} className={`qcard-anchor${i === active ? " on" : ""}`}>
       <QuestionCard
         index={i}
         question={q}
+        sentences={p.sentences}
         draft={draftOf(q.id)}
         active={i === active}
         result={resultOf(q.id)}
@@ -404,25 +420,21 @@ export function Practice() {
       {narrow && summaryCard}
       <div ref={splitBox} className={`practice${phase === "doc" ? " reading" : ""}${narrow ? " narrow" : ""}`}>
         <article className="card reader" aria-label="Văn bản">
-          <div className="meta">
-            <GenreChip genre={p.genre} />
-            <LevelChip level={p.level} />
-            <span className="chip">Lớp {p.grade}</span>
-          </div>
+          <p className="reader-kind" data-genre={p.genre}><span className="genre-word">{genreName[p.genre]}</span> lớp {p.grade}, mức {p.level}</p>
           <h1>{p.title}</h1>
           {p.genre !== "tho" && byline && <p className="muted small">{byline}</p>}
           {phase === "lam" && current && (
-            <div className="hint-bar"><Icon as={Highlighter} /><span>Đang tô căn cứ cho <b>câu {active + 1}</b>. Chọn cụm từ rồi bấm “Tô căn cứ”, hoặc bấm vào câu để tô cả câu. Bấm vào phần đã tô để bỏ.</span></div>
+            <div className="hint-bar"><Icon as={Highlighter} /><span>Bấm vào câu văn làm căn cứ cho <b>câu {active + 1}</b>.</span><Tip about="cách tô căn cứ">Bấm vào câu để tô cả câu, hoặc chọn một cụm từ rồi bấm “Tô căn cứ”. Bấm vào phần đã tô để bỏ.</Tip></div>
           )}
           {result && currentPending && (
-            <div className="hint-bar"><Icon as={Highlighter} /><span>Câu {active + 1} được sửa một lần: em sửa câu trả lời, tô lại căn cứ nếu cần, rồi bấm “Nộp lại câu này”.</span></div>
+            <div className="hint-bar"><Icon as={Highlighter} /><span>Em đang sửa câu {active + 1}, được sửa một lần.</span><Tip about="cách sửa">Em sửa câu trả lời, tô lại căn cứ nếu cần, rồi bấm “Nộp lại câu này”.</Tip></div>
           )}
           {result && currentResult && !currentPending && (
             <div className="hint-bar">
               <Icon as={Highlighter} />
               <span>
                 Câu {active + 1}: <span className="mark-evidence">tô vàng</span> là căn cứ đúng,{" "}
-                <span className="mark-pick">gạch xanh</span> là phần em đã tô.
+                <span className="mark-pick">gạch tím</span> là phần em đã tô.
               </span>
             </div>
           )}
@@ -439,6 +451,7 @@ export function Practice() {
           {phase === "doc" && (
             <div className="read-done">
               {memberNotice}
+              {!member && <LiveInvite slug={p.slug} />}
               <p className="muted small">Đọc hết văn bản một lượt. Đọc xong em bấm nút bên dưới để xem câu hỏi.</p>
               <button type="button" className="btn primary" onClick={finishReading}>
                 <Icon as={BookOpenCheck} size={18} />
@@ -482,33 +495,31 @@ const cheer = (score: number) =>
 
 function ResultSummary({ score, after, pending, change, inClass, stored, fallback }: { score: number; after: number | null; pending: number; change: LevelChange; inClass: boolean; stored: boolean; fallback: boolean }) {
   return (
-    <div className="card stack result-card" id="ket-qua" aria-live="polite">
-      <div className="row">
-        <h2 style={{ margin: 0 }}>{after !== null ? <>Lần đầu {pctFine(score)} → sau sửa {pctFine(after)}</> : <>Kết quả: {pct(score)}</>}</h2>
-        <span className="spacer" />
-        {inClass && stored && <span className="chip good">Đã gửi cho giáo viên</span>}
+    <div className="card mark-box" id="ket-qua" aria-live="polite">
+      <h2 className="mark-score">
+        <ScoreTeacher score={after ?? score} />
+        {after !== null
+          ? <><span className="mark-cap">Lần đầu {pctFine(score)} → sau sửa </span><span className="mark-num"><CountUp value={after} format={pctFine} /></span></>
+          : <><span className="mark-cap">Kết quả: </span><span className="mark-num"><CountUp value={score} format={pct} /></span></>}
+      </h2>
+      <div className="mark-note">
+        <p className="mark-cap">{cheer(after ?? score)}</p>
+        {pending > 0 ? (
+          <p className="tip-line"><span>Còn <b>{pending} câu</b> chưa đúng, em sửa nhé.</span><Tip about="sửa bài">Mỗi câu được sửa một lần, có gợi ý từng bước. Điểm lần đầu được giữ nguyên.</Tip></p>
+        ) : (
+          <p>Chọn từng câu để xem căn cứ đúng được tô vàng trong bài đọc.</p>
+        )}
+        {change && change.to > change.from && <p><b>Lên mức {change.to}!</b> Bài tiếp theo sẽ khó hơn một chút.</p>}
+        {change && change.to < change.from && <p>Mình củng cố lại ở mức {change.to} vài bài nhé. Đọc chắc ở mức này sẽ giúp em lên lại nhanh hơn.</p>}
+        <p className="small muted">Điểm ước tính, do máy chấm.</p>
+        {inClass && stored && <p>Bài đã gửi cho giáo viên.</p>}
+        {inClass && !stored && <p className="notice warn small">{NOT_STORED}</p>}
+        {fallback && (
+          <div className="notice warn small" role="status">
+            <b>Chấm theo từ khoá.</b> AI chấm đang tạm nghỉ, các câu trả lời ngắn lần này được chấm theo từ khoá.
+          </div>
+        )}
       </div>
-      {inClass && !stored && <p className="notice warn small" style={{ margin: 0 }}>{NOT_STORED}</p>}
-      <div className="scorebar" aria-hidden><span style={{ width: pct(after ?? score) }} /></div>
-      <p className={`result-cheer${(after ?? score) >= 0.6 ? " great" : ""}`}>{cheer(after ?? score)}</p>
-      {fallback && (
-        <div className="notice warn" role="status">
-          <b>Chấm theo từ khoá.</b> AI chấm đang tạm nghỉ, các câu trả lời ngắn lần này được chấm theo từ khoá.
-        </div>
-      )}
-      {change && change.to > change.from && <div className="notice">Lên mức {change.to}! Bài tiếp theo sẽ khó hơn một chút.</div>}
-      {change && change.to < change.from && (
-        <div className="notice warn">
-          Mình củng cố lại ở mức {change.to} vài bài nhé. Đọc chắc ở mức này sẽ giúp em lên lại nhanh hơn.
-        </div>
-      )}
-      {pending > 0 ? (
-        <p className="small" style={{ margin: 0 }}>
-          Còn <b>{pending} câu</b> chưa đúng. Mỗi câu được sửa một lần, có gợi ý từng bước. Điểm lần đầu được giữ nguyên.
-        </p>
-      ) : (
-        <p className="small muted" style={{ margin: 0 }}>Bấm vào từng câu bên dưới để xem căn cứ đúng được tô vàng trong văn bản.</p>
-      )}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { Tip } from "../components/Tip";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, onTeacherSessionExpired, type Gradebook } from "../api";
@@ -57,21 +58,19 @@ function Classes({ token, onSignedOut }: { token: string; onSignedOut: () => voi
         <p className="muted" style={{ margin: 0 }}>Chưa có lớp nào. Tạo lớp mới, hoặc nhận lớp đã tạo trước đây bằng khoá giáo viên.</p>
       )}
       {list.data && list.data.length > 0 && (
-        <div className="grid">
+        <ul className="class-rows">
           {list.data.map((c) => (
-            <div key={c.id} className="card stack">
-              <div className="row">
-                <h2 style={{ margin: 0 }}>{c.name}</h2>
-                {c.mine === false && <span className="chip">Lớp của giáo viên khác</span>}
-              </div>
-              <span className="muted small">Mã lớp <b style={{ letterSpacing: "0.15em" }}>{c.code}</b> · {c.member_count} học sinh · {c.assignment_count} bài giao</span>
-              <button className="btn primary" onClick={() => openClass(c.id)}>Mở lớp</button>
-            </div>
+            <li key={c.id}>
+              <span className="class-name"><h2>{c.name}</h2>{c.mine === false && <span className="small muted">Lớp của giáo viên khác</span>}</span>
+              <span className="class-code"><span className="small muted">Mã lớp</span> <b>{c.code}</b></span>
+              <span className="muted">{c.member_count} học sinh, {c.assignment_count} bài giao</span>
+              <button className="btn primary" aria-label={`Mở lớp ${c.name}`} onClick={() => openClass(c.id)}>Mở lớp</button>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
       <MyPassages token={token} />
-      <div className="grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))" }}>
+      <div className="two-forms">
         <CreateClass token={token} onCreated={(id) => openClass(id)} />
         <ClaimClass token={token} onClaimed={(id) => openClass(id)} />
       </div>
@@ -101,8 +100,7 @@ function CreateClass({ token, onCreated }: { token: string; onCreated: (id: stri
         }
       }}
     >
-      <h2>Tạo lớp mới</h2>
-      <p className="muted small" style={{ margin: 0 }}>Lớp gắn với tài khoản của bạn. Học sinh vào lớp bằng mã lớp, không cần tài khoản.</p>
+      <div className="tip-line"><h2>Tạo lớp mới</h2><Tip about="tạo lớp">Lớp gắn với tài khoản của thầy cô. Học sinh vào lớp bằng mã lớp, không cần tài khoản.</Tip></div>
       <div className="field">
         <label htmlFor="cname">Tên lớp</label>
         <input id="cname" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="VD: 9A – Ôn thi vào 10" required maxLength={80} />
@@ -136,8 +134,8 @@ function ClaimClass({ token, onClaimed }: { token: string; onClaimed: (id: strin
         }
       }}
     >
-      <h2>Nhận lớp bằng khoá cũ</h2>
-      <p className="muted small" style={{ margin: 0 }}>Lớp tạo trước đây bằng khoá giáo viên: nhập khoá để chuyển lớp, học sinh và bài làm về tài khoản này. Khoá chỉ dùng được một lần.</p>
+      <div className="tip-line"><h2>Nhận lớp bằng khoá cũ</h2><Tip about="khoá cũ">Dành cho lớp tạo trước đây bằng khoá giáo viên. Nhập khoá thì lớp, học sinh và bài làm chuyển về tài khoản này.</Tip></div>
+      <p className="muted small" style={{ margin: 0 }}>Khoá chỉ dùng được một lần.</p>
       <div className="field">
         <label htmlFor="tkey">Khoá giáo viên</label>
         <input id="tkey" type="password" value={key} onChange={(e) => setKey(e.target.value)} autoComplete="off" required />
@@ -192,7 +190,7 @@ function Dashboard({ token, classId, onBack }: { token: string; classId: string;
         {back}
         <div>
           <h1 style={{ margin: 0 }}>{c.name}</h1>
-          <span className="muted">Mã lớp: <b style={{ letterSpacing: "0.15em" }}>{c.code}</b> · {c.members.length} học sinh</span>
+          <span className="muted">Mã lớp <b className="code-inline">{c.code}</b>, {c.members.length} học sinh</span>
         </div>
         <span className="spacer" />
         <button className="btn sm" onClick={refresh}><Icon as={RefreshCw} />Làm mới</button>
@@ -226,8 +224,9 @@ function GradebookView({ book, loading, error }: { book: Gradebook | null; loadi
   if (!book || book.members.length === 0) return <p className="muted">Chưa có bài làm nào.</p>;
   const cols = GENRES.flatMap((g) => SKILLS.map((s) => ({ g, s })));
   return (
-    <div className="card">
-      <p className="small muted">Điểm trung bình theo kỹ năng trong từng thể loại: <span className="chip good">từ 80%</span> <span className="chip mid">60–79%</span> <span className="chip low">dưới 60%</span></p>
+    <section className="card" aria-labelledby="so-diem">
+      <h2 id="so-diem">Sổ điểm</h2>
+      <p className="small muted">Điểm trung bình theo mức câu hỏi trong từng thể loại: <span className="chip good">từ 80%</span> <span className="chip mid">60–79%</span> <span className="chip low">dưới 60%</span></p>
       <div className="table-wrap" role="region" aria-label="Bảng điểm" tabIndex={0}>
         <table>
           <thead>
@@ -247,8 +246,8 @@ function GradebookView({ book, loading, error }: { book: Gradebook | null; loadi
           </tbody>
         </table>
       </div>
-      <p className="small muted" style={{ marginBottom: 0 }}>NB: nhận biết · TH: thông hiểu · VD: vận dụng</p>
-    </div>
+      <p className="small muted" style={{ marginBottom: 0 }}>NB: nhận biết, TH: thông hiểu, VD: vận dụng</p>
+    </section>
   );
 }
 

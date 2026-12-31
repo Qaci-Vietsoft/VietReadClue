@@ -51,6 +51,16 @@ describe("Kho đề theo lớp", () => {
     expect(labels(".nav a")).toContain("Kho đề");
   });
 
+  it("giới thiệu nằm ở thanh bên, không còn ở trang Hôm nay", async () => {
+    await open("/", 9);
+    expect(host.textContent).not.toContain("ReadClue giúp em luyện đọc thế nào?");
+    expect(host.querySelector('.side a[href="/gioi-thieu"]')?.textContent).toBe("Về ReadClue");
+    act(() => root.unmount());
+    root = createRoot(host);
+    await open("/gioi-thieu", 9);
+    expect(host.querySelector("h1")!.textContent).toBe("ReadClue giúp em luyện đọc thế nào?");
+  });
+
   it("lớp 6: lời chào không nhắc thi, trang Tiến độ không mời làm đề", async () => {
     await open("/", 6);
     expect(host.querySelector("h1")!.textContent).toBe("Chào em, hôm nay mình đọc gì nào?");

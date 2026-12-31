@@ -4,7 +4,7 @@
 
 - `passages` chỉ có văn bản kho chung (`license IN ('public-domain','original','permission')`, `slug UNIQUE`). Mọi đường học sinh (`routes/practice.rs::list_passages`, `get_passage`, `grade`, `placement_items`, `check_choice`) đọc thẳng theo mã, không kiểm ai được xem.
 - `routes/review.rs` đã có: kiểm hợp lệ khi sửa câu (`update_question`), gọi `Task::DraftQuestions` qua gateway và lọc câu nháp (`draft_questions`, `parse_drafts`). Tất cả gắn với `require_reviewer` (khoá duyệt).
-- Lời nhắc `Task::DraftQuestions` ở `llm-gateway/src/local_model.rs` đã soạn đúng 5 câu: 2 NB trắc nghiệm, 1 TH trắc nghiệm, 1 TH trả lời ngắn, 1 VD trả lời ngắn. T25 có thể chỉnh lời nhắc này trong `content/question-drafting`.
+- Lời nhắc `Task::DraftQuestions` ở `llm-gateway/src/local_model.rs` soạn đúng 5 câu tự luận: 2 NB, 2 TH, 1 VD (đổi cuối tháng 12/2026, xem `add-exam-style` D4). T25 có thể chỉnh lời nhắc này trong `content/question-drafting`.
 - T27 cung cấp `current_teacher(state, headers) -> Teacher { id, email }` và `owned_class(state, teacher_id, class_id)` trong `auth.rs`; mọi đường giáo viên đã theo lớp `/api/teacher/classes/:id/...`.
 - Ràng buộc: câu AI soạn chỉ đến học sinh sau khi giáo viên duyệt; mọi văn bản tới mô hình qua PII Shield; repo công khai nên văn bản riêng không được vào `content/seed/`.
 
@@ -99,3 +99,18 @@ Xoá văn bản: `DELETE FROM passages WHERE id = $1 AND owner_teacher_id = $2 A
 ## Open Questions
 
 - Có giới hạn số văn bản riêng/giáo viên hoặc số lần soạn AI/giáo viên/ngày để giữ chi phí bản miễn phí không? Có thể đặt sau khi T23 có trần lượt gọi và số liệu thử nghiệm.
+
+## Rà truy vấn văn bản riêng
+
+Rà ngày 31/12/2026 mọi `FROM passages`, `JOIN passages` và nơi gọi `load_passage`:
+
+| Đường | Chặn bằng |
+|---|---|
+| Thư viện, xếp mức, hàng duyệt chung | lọc `PUBLIC_PASSAGE` |
+| Mở bài, chấm, kiểm một câu, sửa, xem đáp án | `passage_access` |
+| Gợi ý (`/api/questions/:id/hint`) | **thiếu, đã thêm** `passage_access`: trước đó em còn mã lần làm vẫn xin được gợi ý sau khi lớp thôi được giao. Kiểm: test `nhap_soan_duyet_giao_va_chi_lop_duoc_giao_xem` |
+| Sửa câu, soạn nháp bằng khoá duyệt | 404 khi văn bản có chủ |
+| Màn văn bản của giáo viên | so `owner_teacher_id` với phiên |
+| Bảng điểm, thẻ cần chú ý, bài giao, báo cáo phụ huynh | theo lớp của giáo viên; gợi ý bài tuần tới chỉ lấy văn bản riêng của chính giáo viên và đã giao cho lớp |
+| Đề và ngân hàng đề | văn bản nạp từ tệp, không có chủ |
+| Xuất, nạp, demo, xoá tài khoản | lệnh máy chủ, không có đường HTTP |

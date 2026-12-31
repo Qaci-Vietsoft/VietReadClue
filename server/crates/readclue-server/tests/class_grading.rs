@@ -11,7 +11,7 @@ use http_body_util::BodyExt;
 use readclue_server::auth::TeacherAuth;
 use readclue_server::{router, AppState};
 use serde_json::{json, Value};
-use support::{App, TestDb};
+use support::{banh_troi_cu, App, TestDb};
 use tower::ServiceExt;
 use uuid::Uuid;
 
@@ -21,6 +21,7 @@ struct Ctx {
     class: String,
     member: String,
     passage: String,
+    questions: Vec<String>,
     assignment: String,
 }
 
@@ -32,10 +33,10 @@ impl Ctx {
         let (_, c) = app.call("POST", "/api/teacher/classes", Some(json!({ "name": "9A" })), &auth).await;
         let class = s(&c["id"]);
         let (_, j) = app.call("POST", "/api/join", Some(json!({ "code": c["code"], "nickname": "=Mèo", "parent_consent": true })), &[]).await;
-        let (_, list) = app.call("GET", "/api/passages", None, &[]).await;
-        let passage = s(&list.as_array().unwrap().iter().find(|p| p["slug"] == "banh-troi-nuoc").unwrap()["id"]);
+        // Lớp còn bài nộp từ khi có trắc nghiệm: giáo viên vẫn xem và sửa điểm được.
+        let (passage, questions) = banh_troi_cu(&db.pool).await;
         let (_, a) = app.call("POST", &format!("/api/teacher/classes/{class}/assignments"), Some(json!({ "passage_id": passage })), &auth).await;
-        Self { class, member: s(&j["member_token"]), passage, assignment: s(&a["id"]), bearer, app }
+        Self { class, member: s(&j["member_token"]), passage, questions, assignment: s(&a["id"]), bearer, app }
     }
 
     async fn teacher(&self, method: &str, rest: &str, body: Option<Value>) -> (StatusCode, Value) {
@@ -44,8 +45,7 @@ impl Ctx {
 
     /// Nộp mọi câu, câu trả lời ngắn để trống ý. Trả id bài nộp.
     async fn submit(&self, text: &str) -> String {
-        let (_, p) = self.app.call("GET", &format!("/api/passages/{}", self.passage), None, &[]).await;
-        let answers: Vec<Value> = p["questions"].as_array().unwrap().iter().map(|q| json!({ "question_id": q["id"], "choice": 0, "text": text })).collect();
+        let answers: Vec<Value> = self.questions.iter().map(|q| json!({ "question_id": q, "choice": 0, "text": text })).collect();
         let (status, out) = self
             .app
             .call("POST", &format!("/api/passages/{}/grade", self.passage), Some(json!({ "answers": answers, "assignment_id": self.assignment })), &[("x-member-token", &self.member)])

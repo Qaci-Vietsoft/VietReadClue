@@ -1,0 +1,200 @@
+{
+  "slug": "ro-khe-tren-bo-tuong",
+  "title": "Rổ khế trên bờ tường",
+  "author": "Nhóm ReadClue",
+  "source": "Truyện ngắn viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 6,
+  "body": "Cành khế nhà bà Tám chìa hẳn sang sân nhà Hậu. Quả chín vàng, năm múi mọng nước, treo ngay trên đầu. Mẹ dặn: “Cành ở bên mình nhưng cây là của bà. Muốn ăn thì xin.”\nHậu ngại xin. Bà Tám ở một mình, ít cười, cổng lúc nào cũng khép. Trưa ấy cả nhà ngủ, Hậu bắc ghế, kiễng chân, vặt liền ba quả. Quả thứ ba nằm cao quá. Cành khế bật lên, quất vào mái tôn một tiếng “rầm”.\nBên kia tường có tiếng dép. Hậu nhảy xuống, nấp sau chum nước, tim đập thình thình. Tiếng dép dừng lại một lúc rồi đi vào.\nCả chiều Hậu chờ bà sang mách. Bà không sang. Ba quả khế giấu trong ngăn bàn toả mùi thơm, Hậu không dám ăn.\nSáng hôm sau, trên bờ tường có một cái rổ tre úp lá chuối. Trong rổ là một rổ khế chín, lau sạch từng quả, và một cái móc sắt buộc vào đầu cây sào. Bà Tám đứng bên kia, nói vọng sang: “Lần sau lấy sào mà hái. Trèo ghế ngã đấy.”\nHậu ôm rổ, mặt nóng bừng. Rồi em chạy vào nhà, mở ngăn bàn, lấy ba quả khế hôm qua đặt lại vào rổ.\n“Bà ơi,” Hậu gọi qua tường, “cho cháu sang quét lá khế giúp bà nhé!”\nLần đầu tiên, em nghe thấy tiếng cổng nhà bà Tám mở ra.",
+  "questions": [
+    {
+      "id": "48d240e0-d6e1-5bd9-9abb-a285df4730c4",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Mẹ dặn Hậu điều gì về cành khế chìa sang sân nhà mình?",
+      "rubric": [
+        {
+          "y": "Cây là của bà Tám, muốn ăn thì phải xin",
+          "tu_khoa": [
+            "phải xin",
+            "thì xin",
+            "xin phép",
+            "của bà",
+            "xin bà"
+          ],
+          "goi_y": "Đọc lời mẹ trong ngoặc kép ở đoạn đầu."
+        }
+      ],
+      "evidence": [
+        "Muốn ăn thì xin.”"
+      ],
+      "explanation": "Mẹ dặn cành ở bên nhà mình nhưng cây là của bà, muốn ăn phải xin."
+    },
+    {
+      "id": "6d2c85da-1891-52b1-9cc7-3d216e3ab219",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Sáng hôm sau, bà Tám để những gì trên bờ tường cho Hậu? Ghi lại hai thứ.",
+      "rubric": [
+        {
+          "y": "Hai thứ bà để lại",
+          "tu_khoa": [
+            "rổ khế",
+            "khế chín",
+            "móc sắt",
+            "cây sào"
+          ],
+          "goi_y": "Đọc câu tả những thứ có trong cái rổ tre.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Trong rổ là một rổ khế chín, lau sạch từng quả, và một cái móc sắt buộc vào đầu cây sào."
+      ],
+      "explanation": "Bà để một rổ khế chín và cái móc sắt buộc vào cây sào."
+    },
+    {
+      "id": "8bc7c09e-641f-5ebb-a5a7-d5fd746ee50c",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Bà Tám biết Hậu hái trộm mà chỉ nói: “Lần sau lấy sào mà hái. Trèo ghế ngã đấy.” Lời nói ấy cho em hiểu gì về bà?",
+      "rubric": [
+        {
+          "y": "Bà bao dung, không trách mắng",
+          "tu_khoa": [
+            "bao dung",
+            "độ lượng",
+            "rộng lượng",
+            "tha thứ",
+            "không trách",
+            "không mắng",
+            "vị tha",
+            "hiền",
+            "tốt bụng",
+            "bỏ qua"
+          ],
+          "goi_y": "Bà có nhắc tới chuyện hái trộm không? Người cư xử như thế có tấm lòng ra sao?"
+        },
+        {
+          "y": "Bà lo cho sự an toàn của Hậu, kín đáo quan tâm trẻ nhỏ",
+          "tu_khoa": [
+            "lo cho",
+            "lo lắng",
+            "quan tâm",
+            "an toàn",
+            "thương trẻ",
+            "thương cháu",
+            "sợ ngã",
+            "sợ hậu ngã",
+            "chu đáo",
+            "tế nhị"
+          ],
+          "goi_y": "Điều khiến bà bận lòng là mấy quả khế hay là chuyện khác?"
+        }
+      ],
+      "evidence": [
+        "Trèo ghế ngã đấy.”"
+      ],
+      "explanation": "Bà không trách mà lo Hậu ngã: sau vẻ ít cười là một người bao dung, quan tâm."
+    },
+    {
+      "id": "7144e977-47f0-5c56-b311-004341835d71",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao Hậu “lấy ba quả khế hôm qua đặt lại vào rổ” rồi xin sang quét lá giúp bà?",
+      "rubric": [
+        {
+          "y": "Hậu ân hận, muốn sửa lỗi",
+          "tu_khoa": [
+            "ân hận",
+            "hối hận",
+            "xấu hổ",
+            "hối lỗi",
+            "nhận lỗi",
+            "sửa lỗi",
+            "chuộc lỗi",
+            "biết lỗi",
+            "sửa sai",
+            "có lỗi",
+            "áy náy"
+          ],
+          "goi_y": "Cả buổi chiều hôm trước Hậu có dám ăn khế không? Lòng em đang thế nào?"
+        },
+        {
+          "y": "Hậu cảm động, muốn đáp lại lòng tốt và gần gũi với bà",
+          "tu_khoa": [
+            "cảm động",
+            "biết ơn",
+            "đáp lại",
+            "đền đáp",
+            "gần gũi",
+            "thân thiết",
+            "làm thân",
+            "trả ơn",
+            "quý bà",
+            "thương bà",
+            "bà đỡ"
+          ],
+          "goi_y": "Bà đã tốt với em. Em muốn làm điều gì cho người ở một mình ấy?"
+        }
+      ],
+      "evidence": [
+        "Rồi em chạy vào nhà, mở ngăn bàn, lấy ba quả khế hôm qua đặt lại vào rổ."
+      ],
+      "explanation": "Trả lại khế là nhận lỗi, xin quét lá là đáp lại lòng tốt của bà."
+    },
+    {
+      "id": "28a072e8-7dcc-5871-a089-c8a143766176",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Truyện kết thúc bằng tiếng cổng nhà bà Tám mở ra. Từ chi tiết ấy, em nghĩ gì về cách cư xử giữa những người hàng xóm? Viết 5–7 dòng.",
+      "rubric": [
+        {
+          "y": "Nêu suy nghĩ về tình làng nghĩa xóm",
+          "tu_khoa": [
+            "quan tâm",
+            "giúp đỡ",
+            "chia sẻ",
+            "thân thiện",
+            "chào hỏi",
+            "hỏi thăm",
+            "gần gũi",
+            "cởi mở",
+            "tình làng nghĩa xóm",
+            "đoàn kết",
+            "tử tế"
+          ],
+          "goi_y": "Hàng xóm nên đối xử với nhau thế nào để không còn những cánh cổng luôn khép?"
+        },
+        {
+          "y": "Có ví dụ từ truyện hoặc đời sống",
+          "tu_khoa": [
+            "bà tám",
+            "bạn hậu",
+            "hậu đã",
+            "ví dụ",
+            "chẳng hạn",
+            "hàng xóm nhà em",
+            "xóm em",
+            "khu em",
+            "nhà bên cạnh",
+            "bác hàng xóm"
+          ],
+          "goi_y": "Em dựa vào việc nào trong truyện, hoặc ở nơi em sống, để nghĩ như vậy?"
+        }
+      ],
+      "evidence": [
+        "Lần đầu tiên, em nghe thấy tiếng cổng nhà bà Tám mở ra."
+      ],
+      "explanation": "Đoạn viết cần một suy nghĩ rõ về tình hàng xóm và một ví dụ."
+    }
+  ]
+}

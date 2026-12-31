@@ -1,9 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { BankExam, ExamBankFilters, ExamBankQuery, ExamSummary, Genre } from "../api";
-import { ErrorBox, Loading, useAsync } from "../components/common";
+import { ErrorBox, useAsync } from "../components/common";
 import { OriginalLink } from "../components/ExamSource";
-import { Icon, Layers, Search, SlidersHorizontal } from "../components/icons";
+import { FileText, Icon, Search, SlidersHorizontal } from "../components/icons";
+import { Sec } from "../components/Sec";
 import { AI_EXAM_NOTE, examFits, examSource, firstResult, formatClock, formatPoints, loadStore, remainingSeconds } from "../exam";
 import { answerLabel, bankSource, examKindName, FILTER_KEYS, kyThiName, lastBankExam, queryFromSearch, sourceLine } from "../examBank";
 import { genreName } from "../labels";
@@ -72,16 +73,12 @@ export function ExamBank() {
   for (const e of waiting) counts.set(reasonOf(e), (counts.get(reasonOf(e)) ?? 0) + 1);
   const common = [...counts].sort((x, y) => y[1] - x[1]).find(([, n]) => n >= 3)?.[0] ?? null;
   return (
-    <div className="stack">
-      <div className="row bank-head">
-        <div className="bank-title">
-          <h1 style={{ margin: 0 }}>Kho đề</h1>
-          <p className="muted" style={{ margin: 0 }}>
-            Em làm cả đề hoặc luyện riêng từng dạng câu hỏi. Đề thi đã công bố đều có ghi nguồn.
-          </p>
-        </div>
-        <span className="spacer" />
-        <Link className="btn" to="/luyen-dang"><Icon as={Layers} /> Luyện theo dạng</Link>
+    <div className="page">
+      <div>
+        <h1 style={{ margin: 0 }}>Kho đề</h1>
+        <p className="muted" style={{ margin: "0.25rem 0 0" }}>
+          Em làm cả đề, hoặc <Link to="/luyen-dang">luyện riêng từng dạng câu hỏi</Link>.
+        </p>
       </div>
 
       {young && own.data && !mocks.some(fits) && (
@@ -93,65 +90,61 @@ export function ExamBank() {
       <InProgressNotice />
 
       {!filtering && mocks.length > 0 && <MockExams list={mocks} fits={fits} />}
-      {!filtering && mocks.length > 0 && <h2 className="bank-group-title">Đề thi vào 10 đã công bố</h2>}
 
-      <form className="card bank-filters" role="search" aria-label="Lọc kho đề" onSubmit={submitSearch}>
-        <div className="field bank-search">
-          <label htmlFor="kho-tim">Tìm tác phẩm, tác giả</label>
-          <div className="bank-search-box">
-            <Icon as={Search} size={18} className="bank-search-icon" />
-            <input
-              id="kho-tim"
-              type="search"
-              value={text}
-              placeholder="Ví dụ: thanh thao, bà ngoại"
-              autoComplete="off"
-              onChange={(e) => setText(e.target.value)}
-            />
+      <Sec id="de-cong-bo" title={filtering ? "Tìm đề" : "Đề thi vào 10 đã công bố"} panel>
+        {bank.error && <ErrorBox message={bank.error} onRetry={bank.reload} />}
+        {/* Kho chưa có đề nào thì không bày bộ lọc rỗng. */}
+        {bank.data && de.length === 0 && !filtering ? <p className="muted">Chưa có đề nào trong mục này.</p> : <>
+        <form className="bank-filters" role="search" aria-label="Lọc kho đề" onSubmit={submitSearch}>
+          <div className="field bank-search">
+            <label htmlFor="kho-tim">Tìm tác phẩm, tác giả</label>
+            <div className="bank-search-box">
+              <Icon as={Search} size={18} className="bank-search-icon" />
+              <input
+                id="kho-tim"
+                type="search"
+                value={text}
+                placeholder="Ví dụ: thanh thao, bà ngoại"
+                autoComplete="off"
+                onChange={(e) => setText(e.target.value)}
+              />
+            </div>
           </div>
+          <Filters filters={bank.data?.bo_loc ?? null} query={query} onChange={setFilter} />
+        </form>
+        <div className="row bank-count">
+          <span role="status" aria-live="polite" className="muted">
+            {bank.loading && !bank.data ? "Đang tải kho đề…" : `${de.length} đề, ${ready.length} làm được ngay`}
+          </span>
+          {filtering && <button type="button" className="btn sm" onClick={clear}>Xoá lọc</button>}
         </div>
-        <Filters filters={bank.data?.bo_loc ?? null} query={query} onChange={setFilter} />
-      </form>
+        {bank.data && de.length === 0 && <p className="muted">Không có đề nào khớp bộ lọc. Em thử bỏ bớt điều kiện nhé.</p>}
+        </>}
+      </Sec>
 
-      <div className="row bank-count">
-        <span role="status" aria-live="polite" className="muted small">
-          {bank.loading && !bank.data ? "Đang tải kho đề…" : `${de.length} đề · ${ready.length} làm được`}
-        </span>
-        <span className="spacer" />
-        {filtering && <button type="button" className="btn sm ghost" onClick={clear}>Xoá lọc</button>}
-      </div>
-
-      {bank.error && <ErrorBox message={bank.error} onRetry={bank.reload} />}
-      {bank.loading && !bank.data && <Loading />}
-      {bank.data && de.length === 0 && (
-        <p className="muted">Không có đề nào khớp bộ lọc. Em thử bỏ bớt điều kiện nhé.</p>
-      )}
       {ready.length > 0 && (
-        <section className="stack bank-group" aria-labelledby="kho-lam-duoc">
-          <h2 id="kho-lam-duoc" className="bank-group-title">Làm được ngay <span className="chip good">{ready.length}</span></h2>
-          <div className="grid bank-grid">
+        <Sec id="kho-lam-duoc" title="Làm được ngay" note={`${ready.length} đề`} className="bank-group">
+          <div className="bank-rows">
             {ready.map((e) => <BankCard key={e.ma} exam={e} />)}
           </div>
-        </section>
+        </Sec>
       )}
       {waiting.length > 0 && (
-        <section className="bank-group" aria-labelledby="kho-cho-duyet">
+        <Sec id="kho-cho-duyet" title="Chưa làm được, xem đề gốc" note={`${waiting.length} đề`} className="bank-group">
+          {common && <p className="muted">{common} Em vẫn xem được đề gốc.</p>}
           {/* Em chưa làm được các đề này nên gập lại; đang lọc hoặc chưa có đề nào làm được thì mở sẵn. */}
-          <details className="card bank-waiting" open={filtering || ready.length === 0}>
-            <summary>
-              <h2 id="kho-cho-duyet" className="bank-group-title">Chưa làm được, xem đề gốc <span className="chip">{waiting.length}</span></h2>
-            </summary>
-            {common && <p className="muted small bank-common">{common} Em vẫn xem được đề gốc.</p>}
+          <details className="bank-waiting" open={filtering || ready.length === 0}>
+            <summary>Xem {waiting.length} đề</summary>
             <div className="bank-rows">
               {waiting.map((e) => <BankCard key={e.ma} exam={e} hideReason={reasonOf(e) === common} />)}
             </div>
           </details>
-        </section>
+        </Sec>
       )}
 
       {!filtering && own.error && <ErrorBox message={own.error} onRetry={own.reload} />}
       {!filtering && own.data && mocks.length === 0 && (
-        <p className="muted" style={{ margin: 0 }}>Chưa có đề luyện ReadClue nào mở. Giáo viên đang chuẩn bị đề.</p>
+        <p className="muted">Chưa có đề luyện ReadClue nào mở. Giáo viên đang chuẩn bị đề.</p>
       )}
     </div>
   );
@@ -208,7 +201,7 @@ function Filters({ filters, query, onChange }: { filters: ExamBankFilters | null
   );
 }
 
-/** Thẻ một đề thật: nguồn, tác phẩm, tác giả, nhãn đáp án, link đề gốc; làm được thì có nút làm. */
+/** Một dòng đề thật: nguồn, tác phẩm, tác giả, nhãn đáp án, link đề gốc; làm được thì có nút làm. */
 const reasonOf = (e: BankExam) => e.ly_do ?? "Đề này chưa làm được trên ReadClue.";
 const isDoable = (e: BankExam) => e.co_the_lam && !!e.exam_id;
 
@@ -218,15 +211,16 @@ export function BankCard({ exam: e, hideReason = false }: { exam: BankExam; hide
   const last = lastBankExam(progress, e.ma);
   const authors = [...new Set(e.van_ban.map((v) => v.tac_gia).filter(Boolean))];
   return (
-    <article className={`${doable ? "card " : ""}bank-card${doable ? "" : " info-only"}`} aria-label={`${sourceLine(e)}`}>
-      <div className="row bank-chips">
-        {[...new Set(e.van_ban.map((v) => v.the_loai))].map((g) => <span key={g} className="chip genre" data-genre={g}>{genreName[g] ?? g}</span>)}
-        <span className="muted small">{e.so_cau} câu · {e.tong_diem > 0 ? `${formatPoints(e.tong_diem)} điểm` : "chưa rõ điểm"}</span>
-        {last && <span className="chip good">Đã làm {formatPoints(last.diem)}/{formatPoints(last.tong)}</span>}
-      </div>
+    <article className={`bank-card${doable ? "" : " info-only"}`} aria-label={`${sourceLine(e)}`}>
+      <span className="tile-icon" data-genre={e.van_ban[0]?.the_loai ?? "de"}><Icon as={FileText} size={22} /></span>
       <div className="bank-main">
         <h3>{e.van_ban.map((v) => v.ten).join(" / ") || "Chưa rõ tác phẩm"}</h3>
-        {authors.length > 0 && <p className="bank-author">{authors.join(", ")}</p>}
+        <p className="bank-meta">
+          {[...new Set(e.van_ban.map((v) => v.the_loai))].map((g) => <span key={g} className="genre-word" data-genre={g}>{genreName[g] ?? g}</span>)}
+          {authors.length > 0 && <span className="bank-author">{authors.join(", ")}</span>}
+          <span>{e.so_cau} câu, {e.tong_diem > 0 ? `${formatPoints(e.tong_diem)} điểm` : "chưa rõ điểm"}</span>
+          {last && <span className="done-note good">Đã làm {formatPoints(last.diem)}/{formatPoints(last.tong)}</span>}
+        </p>
         <p className="bank-source">{sourceLine(e)}</p>
         {/* Barem AI chỉ mang nhãn "GV đã duyệt" khi đề đã mở; trước đó đề chưa có hướng dẫn chấm. */}
         <p className="bank-answer">
@@ -236,7 +230,7 @@ export function BankCard({ exam: e, hideReason = false }: { exam: BankExam; hide
         </p>
         {!doable && !hideReason && <p className="bank-reason">{reasonOf(e)}</p>}
       </div>
-      <div className="row bank-actions">
+      <div className="bank-actions">
         {doable && <Link className="btn primary" to={`/de-thi/${e.exam_id}`}>{last ? "Làm lại đề" : "Làm đề"}</Link>}
         <OriginalLink url={e.nguon_url} className="btn sm ghost" />
       </div>
@@ -265,45 +259,45 @@ function MockExams({ list, fits }: { list: ExamSummary[]; fits: (e: ExamSummary)
   const mine = list.filter(fits);
   const others = mine.length > 0 ? list.filter((e) => !fits(e)) : [];
   return (
-    <section className="stack" aria-labelledby="de-luyen">
-      <div>
-        <h2 id="de-luyen" style={{ margin: 0 }}>Đề luyện ReadClue</h2>
-        <p className="muted small" style={{ margin: 0 }}>
-          Phần Đọc hiểu theo cấu trúc đề thật, làm có giờ. Nộp xong em mới xem điểm và nhận xét.
-          {list.some((e) => e.loai === "ai_tao") && ` ${AI_EXAM_NOTE}`}
-        </p>
-      </div>
-      <MockGrid list={mine.length > 0 ? mine : list} />
+    <Sec
+      id="de-luyen"
+      title="Đề luyện ReadClue"
+      note="Phần Đọc hiểu theo cấu trúc đề thật, làm có giờ. Nộp xong em mới xem điểm và nhận xét."
+    >
+      <MockRows list={mine.length > 0 ? mine : list} />
+      {list.some((e) => e.loai === "ai_tao") && <p className="muted small">{AI_EXAM_NOTE}</p>}
       {others.length > 0 && (
         <details className="about">
           <summary>Đề của lớp khác ({others.length})</summary>
-          <MockGrid list={others} />
+          <MockRows list={others} />
         </details>
       )}
-    </section>
+    </Sec>
   );
 }
 
-function MockGrid({ list }: { list: ExamSummary[] }) {
+/** Mỗi đề luyện một thẻ: tên đề, số câu, thời gian, điểm. */
+function MockRows({ list }: { list: ExamSummary[] }) {
   const [store] = useState(loadStore);
   const ip = store.inProgress;
   return (
-    <div className="grid">
+    <ul className="courses two mock-rows">
       {list.map((e) => {
         const first = firstResult(store, e.id);
         return (
-          <Link key={e.id} to={`/de-thi/${e.id}`} className="card passage-card">
-            <h3>{e.ten}</h3>
-            <span className="muted small">{e.mau.so_cau} câu · {e.mau.thoi_gian_phut} phút · {formatPoints(e.mau.tong)} điểm</span>
-            {(ip?.examId === e.id || first) && (
-              <span className="row" style={{ gap: "0.4rem" }}>
-                {ip?.examId === e.id && <span className="chip warn">Đang làm dở</span>}
-                {first && <span className="chip good">Lần đầu {formatPoints(first.tong)}/{formatPoints(first.thang)}</span>}
+          <li key={e.id}>
+            <Link to={`/de-thi/${e.id}`} className="course" data-genre="de">
+              <span className="course-block"><Icon as={FileText} size={28} /></span>
+              <span className="course-body">
+                <h3 className="course-title">{e.ten}</h3>
+                <span className="course-sub">{e.mau.so_cau} câu, {e.mau.thoi_gian_phut} phút, {formatPoints(e.mau.tong)} điểm</span>
+                {ip?.examId === e.id && <span className="done-note again">Đang làm dở</span>}
+                {first && <span className="done-note good">Lần đầu {formatPoints(first.tong)}/{formatPoints(first.thang)}</span>}
               </span>
-            )}
-          </Link>
+            </Link>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }

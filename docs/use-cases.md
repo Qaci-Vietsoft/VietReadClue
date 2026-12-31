@@ -121,7 +121,7 @@ HS là học sinh, GV là giáo viên, PH là phụ huynh, TT là trung tâm. S�
 
 | Đề đã đối chiếu [V] | Cách dùng trong ReadClue [I] |
 |---|---|
-| [Hà Nội][hn] có một bài thơ, 5 câu tự luận Đọc hiểu, lần lượt 0,5 + 0,5 + 1 + 1 + 1 = 4 điểm. | Dùng cho B4. Giữ riêng bài luyện hỗn hợp trắc nghiệm và tự luận của B2. Không áp đồng loạt bước điểm 0,25 khi chưa có hướng dẫn chấm từng ý. |
+| [Hà Nội][hn] có một bài thơ, 5 câu tự luận Đọc hiểu, lần lượt 0,5 + 0,5 + 1 + 1 + 1 = 4 điểm. | Dùng cho B4. Bài luyện của B2 cũng toàn tự luận nhưng không theo thang 4. Không áp đồng loạt bước điểm 0,25 khi chưa có hướng dẫn chấm từng ý. |
 | [TP.HCM][hcm] chia hai phần đọc gắn với viết. Đọc văn bản văn học được 3 điểm, đọc văn bản nghị luận được 1 điểm. | Cùng tổng 4 điểm nhưng cần hai văn bản. Không đổi tên mẫu Hà Nội thành đề TP.HCM. |
 | [Thanh Hoá][th] có 5 câu Đọc hiểu, tổng 3 điểm. | Báo cáo theo thang của đề. Không mặc định mọi địa phương đều chấm trên 4. |
 

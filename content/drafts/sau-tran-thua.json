@@ -1,0 +1,204 @@
+{
+  "slug": "sau-tran-thua",
+  "title": "Sau một trận thua",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản nghị luận viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "nghi_luan",
+  "grade": 7,
+  "body": "Đội bóng lớp tôi thua 0–4 ở vòng loại. Trên đường về, cả đội tranh nhau tìm lí do: sân trơn, trọng tài thiên vị, thủ môn bị đau tay. Không ai nói câu đơn giản nhất: đội bạn đá hay hơn.\nTôi cho rằng biết thua cũng là một năng lực, và nó cần được tập như tập sút bóng.\nNgười không biết thua thường làm một trong hai việc. Hoặc đổ lỗi: khi mọi nguyên nhân đều nằm ở bên ngoài thì ta chẳng còn gì để sửa, và trận sau lại thua y như trận trước. Hoặc tự dằn vặt: “Mình kém cỏi, mình không hợp với bóng đá.” Nghe thì khác hẳn đổ lỗi, nhưng kết quả giống nhau, vì người đã tin mình kém cỏi cũng không tập nữa.\nBiết thua là đi giữa hai lối ấy. Ta thừa nhận trận này mình chưa bằng họ, rồi hỏi: chưa bằng ở chỗ nào? Tuần sau, đội tôi xem lại đoạn phim mẹ một bạn quay được. Hoá ra ba trong bốn bàn thua đến từ cùng một lỗi: hậu vệ dâng lên mà không ai lùi về. Đó là thứ sửa được. Sân trơn thì không.\nCó người bảo dạy trẻ con “biết thua” sẽ làm các em mất ý chí chiến thắng. Tôi thấy ngược lại. Chỉ người thật sự muốn thắng mới chịu ngồi xem lại bốn bàn thua của mình.\nMùa sau chúng tôi vẫn không vô địch. Chúng tôi thua ở bán kết, 1–2. Trên đường về, không ai nhắc tới trọng tài. Cả đội cãi nhau xem nên sửa quả phạt góc thế nào.",
+  "questions": [
+    {
+      "id": "0a94f360-bd5d-5c2c-a821-4be0515e084c",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ý kiến chính của người viết là gì?",
+      "rubric": [
+        {
+          "y": "Biết thua cũng là một năng lực, cần được tập",
+          "tu_khoa": [
+            "năng lực",
+            "cần được tập",
+            "phải tập",
+            "biết thua"
+          ],
+          "goi_y": "Đọc câu bắt đầu bằng “Tôi cho rằng”."
+        }
+      ],
+      "evidence": [
+        "Tôi cho rằng biết thua cũng là một năng lực, và nó cần được tập như tập sút bóng."
+      ],
+      "explanation": "Biết thua cũng là một năng lực và cần được tập."
+    },
+    {
+      "id": "3d6cbbc3-0edd-52a8-882f-f6e09f44f7fc",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xem lại đoạn phim, đội bóng phát hiện ra lỗi gì?",
+      "rubric": [
+        {
+          "y": "Hậu vệ dâng lên mà không ai lùi về",
+          "tu_khoa": [
+            "hậu vệ",
+            "không ai lùi",
+            "lùi về",
+            "dâng lên"
+          ],
+          "goi_y": "Đọc đoạn bốn, câu có “ba trong bốn bàn thua”."
+        }
+      ],
+      "evidence": [
+        "Hoá ra ba trong bốn bàn thua đến từ cùng một lỗi: hậu vệ dâng lên mà không ai lùi về."
+      ],
+      "explanation": "Hậu vệ dâng lên mà không ai lùi về."
+    },
+    {
+      "id": "09c52235-5493-5866-8919-d85a1cd4929c",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao người viết cho rằng đổ lỗi và tự dằn vặt “nghe thì khác hẳn” mà kết quả lại giống nhau?",
+      "rubric": [
+        {
+          "y": "Đổ lỗi cho người khác nên không thấy điều mình cần thay đổi",
+          "tu_khoa": [
+            "không thấy lỗi",
+            "không nhận ra",
+            "không nhận lỗi",
+            "lỗi của mình",
+            "không tự sửa",
+            "không chịu sửa",
+            "không thay đổi",
+            "tại người khác",
+            "do người khác",
+            "cho người khác"
+          ],
+          "goi_y": "Người luôn nói “tại sân, tại trọng tài” có xem lại bản thân không?"
+        },
+        {
+          "y": "Tự dằn vặt làm mất tự tin, bỏ cuộc; cả hai đều không tiến bộ",
+          "tu_khoa": [
+            "mất tự tin",
+            "thiếu tự tin",
+            "tự ti",
+            "bỏ cuộc",
+            "nản",
+            "chán nản",
+            "không tiến bộ",
+            "không cố gắng",
+            "không tốt lên",
+            "dậm chân tại chỗ",
+            "giậm chân tại chỗ",
+            "buông xuôi"
+          ],
+          "goi_y": "Người tin mình kém cỏi sẽ làm gì vào buổi tập hôm sau? Hai kiểu người ấy có khá lên không?"
+        }
+      ],
+      "evidence": [
+        "Hoặc đổ lỗi: khi mọi nguyên nhân đều nằm ở bên ngoài thì ta chẳng còn gì để sửa, và trận sau lại thua y như trận trước.",
+        "Nghe thì khác hẳn đổ lỗi, nhưng kết quả giống nhau, vì người đã tin mình kém cỏi cũng không tập nữa."
+      ],
+      "explanation": "Một bên không thấy lỗi của mình, một bên mất tự tin mà bỏ cuộc: cả hai đều không tiến bộ."
+    },
+    {
+      "id": "0dd48989-65c5-5805-b9f3-53f17e65adcc",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Đoạn kết kể đội bóng vẫn thua ở bán kết, nhưng trên đường về “cả đội cãi nhau xem nên sửa quả phạt góc thế nào”. Kết bài như vậy có tác dụng gì?",
+      "rubric": [
+        {
+          "y": "Cho thấy cả đội đã thay đổi, trưởng thành so với lần đầu",
+          "tu_khoa": [
+            "thay đổi",
+            "trưởng thành",
+            "tiến bộ",
+            "khác trước",
+            "khác lần đầu",
+            "không đổ lỗi",
+            "không còn đổ lỗi",
+            "đã biết thua",
+            "học được",
+            "biết nhìn lại"
+          ],
+          "goi_y": "So hai lần đi về sau trận thua: các bạn nói với nhau những chuyện gì?"
+        },
+        {
+          "y": "Làm ý kiến thêm thuyết phục, chân thực: biết thua không cần đổi lấy cúp",
+          "tu_khoa": [
+            "thuyết phục",
+            "chân thực",
+            "chân thật",
+            "thực tế",
+            "chứng minh",
+            "khẳng định",
+            "không cần vô địch",
+            "không phải lúc nào",
+            "dẫn chứng",
+            "củng cố",
+            "làm rõ"
+          ],
+          "goi_y": "Nếu người viết kể rằng đội vô địch thì em có tin bằng không? Vì sao?"
+        }
+      ],
+      "evidence": [
+        "Trên đường về, không ai nhắc tới trọng tài.",
+        "Cả đội cãi nhau xem nên sửa quả phạt góc thế nào."
+      ],
+      "explanation": "Kết bài đối chiếu với mở bài, cho thấy sự trưởng thành, và làm ý kiến thêm đáng tin."
+    },
+    {
+      "id": "29a1d803-5da5-538e-9559-e290916f67a3",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Kể một lần em không đạt điều mình muốn (thi đấu, học tập, một trò chơi). Lúc đó em đã phản ứng thế nào, và bây giờ em sẽ làm gì khác? Viết 5–7 dòng.",
+      "rubric": [
+        {
+          "y": "Kể một lần cụ thể và phản ứng của em",
+          "tu_khoa": [
+            "có lần",
+            "lần đó",
+            "hôm đó",
+            "năm ngoái",
+            "năm lớp",
+            "em đã khóc",
+            "em buồn",
+            "em tức",
+            "em giận",
+            "em thất vọng",
+            "em đã đổ lỗi",
+            "kì thi",
+            "cuộc thi"
+          ],
+          "goi_y": "Chuyện xảy ra khi nào? Lúc biết kết quả, em nói gì, nghĩ gì?"
+        },
+        {
+          "y": "Nêu điều em sẽ làm khác",
+          "tu_khoa": [
+            "bây giờ",
+            "lần sau",
+            "sẽ xem lại",
+            "em sẽ",
+            "nếu được làm lại",
+            "rút kinh nghiệm",
+            "tìm ra",
+            "luyện thêm",
+            "hỏi thầy",
+            "hỏi cô",
+            "nhận ra"
+          ],
+          "goi_y": "Nếu gặp lại đúng chuyện ấy, bước đầu tiên của em là gì?"
+        }
+      ],
+      "evidence": [
+        "Ta thừa nhận trận này mình chưa bằng họ, rồi hỏi: chưa bằng ở chỗ nào?"
+      ],
+      "explanation": "Đoạn viết cần một chuyện thật và điều em sẽ làm khác đi."
+    }
+  ]
+}

@@ -150,7 +150,7 @@ async fn tc_012_1_nhan_xet_lo_y_thieu_khong_toi_hoc_sinh() {
     let m = model(db.pool.clone(), Reply::Text(reply), BudgetConfig::default());
     let res = nop(&m.app, BAI_B, &[]).await;
     assert_eq!(cach(&res), ("model", &Value::Null));
-    let goi_y_soan_san = "Câu thơ thứ ba cho thấy số phận người phụ nữ do ai định đoạt?";
+    let goi_y_soan_san = "Câu thơ thứ ba cho thấy cuộc đời người phụ nữ do ai định đoạt?";
     assert_eq!(res["cham_y"]["nhan_xet"], goi_y_soan_san);
     assert!(res["feedback"].as_array().unwrap().iter().any(|f| f == goi_y_soan_san));
     let shown = format!("{} {}", res["feedback"], res["cham_y"]);
@@ -381,12 +381,12 @@ async fn tc_013_4_soan_nhap_khi_het_tran_tra_429() {
 
     // Soạn nháp không phụ thuộc công tắc AI chấm, và có trần thì chạy được.
     let calls = Arc::new(AtomicUsize::new(0));
-    let fake = Fake { reply: Reply::Text(r#"{"cau": [{"kind": "mcq", "skill": "nhan_biet", "prompt": "Câu?", "choices": ["A", "B"], "answer_index": 0, "evidence": [0]}]}"#.into()), calls: calls.clone(), seen: Default::default() };
+    let fake = Fake { reply: Reply::Text(r#"{"cau": [{"kind": "mcq", "skill": "nhan_biet", "prompt": "Câu?", "choices": ["A", "B"], "answer_index": 0, "evidence": [0]}, {"kind": "short", "skill": "nhan_biet", "prompt": "Xác định thể thơ.", "rubric": [{"y": "Tứ tuyệt", "tu_khoa": ["tứ tuyệt"], "goi_y": "Đếm số dòng."}], "evidence": [0]}]}"#.into()), calls: calls.clone(), seen: Default::default() };
     let state = AppState::new(db.pool.clone(), Some(Arc::new(Gateway::new(Arc::new(fake), Duration::from_secs(5)))));
     let off = App(router(state));
     let (status, body) = off.call("POST", &format!("/api/review/passages/{id}/draft-questions"), None, &key).await;
     assert_eq!(status, StatusCode::OK, "{body}");
-    assert_eq!(body["drafted"], 1);
+    assert_eq!(body["drafted"], 1, "câu trắc nghiệm mô hình lỡ soạn bị bỏ");
     db.drop().await;
 }
 

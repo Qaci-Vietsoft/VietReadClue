@@ -19,9 +19,9 @@ export function useMediaQuery(query: string): boolean {
   return matches;
 }
 
-/** Cao tối đa 60% màn hình; mới mở cao 40% để phần lớn màn vẫn là văn bản. */
+/** Cao tối đa 60% màn hình; mới mở cao 50% để đủ một câu hỏi, ô viết và dòng căn cứ. */
 const MAX_RATIO = 0.6;
-const OPEN_RATIO = 0.4;
+const OPEN_RATIO = 0.5;
 /** Kéo xuống thấp hơn mức này (tính từ phần đầu ngăn) thì thu gọn. */
 const COLLAPSE_SLACK = 72;
 /** Di chuyển ít hơn mức này coi như bấm, không phải kéo. */

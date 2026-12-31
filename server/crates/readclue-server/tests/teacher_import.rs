@@ -27,9 +27,10 @@ struct Drafter(Arc<Mutex<Vec<String>>>);
 impl ModelProvider for Drafter {
     async fn complete(&self, prompt: SealedPrompt) -> Result<ModelReply, ProviderError> {
         self.0.lock().unwrap().push(prompt.masked_text().to_string());
-        let mcq = |i: usize| json!({ "kind": "mcq", "skill": "nhan_biet", "prompt": format!("Câu {i}?"), "choices": ["A", "B", "C", "D"], "answer_index": 1, "evidence": [0], "explanation": "Vì thế." });
+        // Câu trắc nghiệm mô hình lỡ soạn thì máy chủ bỏ.
+        let mcq = json!({ "kind": "mcq", "skill": "nhan_biet", "prompt": "Câu?", "choices": ["A", "B", "C", "D"], "answer_index": 1, "evidence": [0], "explanation": "Vì thế." });
         let short = |skill: &str| json!({ "kind": "short", "skill": skill, "prompt": "Vì sao?", "rubric": [{ "y": "Hiểu người khác", "tu_khoa": ["hiểu người"], "goi_y": "Đọc câu đầu." }], "evidence": [0] });
-        Ok(ModelReply::new(json!({ "cau": [mcq(1), mcq(2), mcq(3), short("thong_hieu"), short("van_dung")] }).to_string()))
+        Ok(ModelReply::new(json!({ "cau": [mcq, short("van_dung"), short("nhan_biet"), short("nhan_biet"), short("thong_hieu"), short("thong_hieu")] }).to_string()))
     }
 }
 
@@ -80,20 +81,24 @@ async fn nhap_soan_duyet_giao_va_chi_lop_duoc_giao_xem() {
     let qs = mine["questions"].as_array().unwrap().clone();
     assert!(qs.iter().all(|q| q["status"] == "draft" && q["origin"] == "ai"));
     let (c9a, code9a) = class(&app, &lan, "9A").await;
-    let (_, code9b) = class(&app, &lan, "9B").await;
+    let (c9b, code9b) = class(&app, &lan, "9B").await;
     let assign = format!("/api/teacher/classes/{c9a}/assignments");
     assert_eq!(app.call("POST", &assign, Some(json!({ "passage_id": pid })), &a).await.0, StatusCode::BAD_REQUEST, "chưa có câu duyệt");
 
     // Duyệt nguyên câu 1; sửa rồi duyệt câu 2; câu tự soạn.
     let patch = |q: &Value| format!("/api/teacher/questions/{}", q["id"].as_str().unwrap());
-    let same = json!({ "prompt": qs[0]["prompt"], "choices": qs[0]["choices"], "answer_index": 1, "choice_explanations": null, "evidence": [0], "explanation": "Vì thế.", "status": "approved" });
+    let same = json!({ "prompt": qs[0]["prompt"], "rubric": qs[0]["rubric"], "evidence": [0], "status": "approved" });
     assert_eq!(app.call("PATCH", &patch(&qs[0]), Some(same), &a).await.0, StatusCode::OK);
     assert_eq!(app.call("PATCH", &patch(&qs[3]), Some(json!({ "prompt": "Vì sao tác giả khuyên đọc?", "status": "approved" })), &a).await.0, StatusCode::OK);
     let edited: Vec<bool> = sqlx::query_scalar("SELECT edited_before_review FROM questions WHERE status = 'approved' AND origin = 'ai' ORDER BY position").fetch_all(&db.pool).await.unwrap();
     assert_eq!(edited, [false, true]);
     let add = format!("/api/teacher/passages/{pid}/questions");
     assert_eq!(app.call("POST", &add, Some(json!({ "kind": "short", "skill": "van_dung", "prompt": "Em sẽ làm gì?" })), &a).await.0, StatusCode::BAD_REQUEST, "thiếu rubric");
-    let (status, _) = app.call("POST", &add, Some(json!({ "kind": "short", "skill": "van_dung", "prompt": "Em sẽ làm gì?", "rubric": [{ "y": "Việc làm", "tu_khoa": ["mỗi tối"], "goi_y": "Nghĩ tới buổi tối." }], "evidence": [3], "status": "approved" })), &a).await;
+    let (status, out) = app.call("POST", &add, Some(json!({ "kind": "mcq", "skill": "nhan_biet", "prompt": "Câu?", "choices": ["A", "B"], "answer_index": 0, "evidence": [0] })), &a).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert!(out["error"].as_str().unwrap().contains("Tự luận"), "{out}");
+    // Không ghi `kind` thì là câu tự luận.
+    let (status, _) = app.call("POST", &add, Some(json!({ "skill": "van_dung", "prompt": "Em sẽ làm gì?", "rubric": [{ "y": "Việc làm", "tu_khoa": ["mỗi tối"], "goi_y": "Nghĩ tới buổi tối." }], "evidence": [3], "status": "approved" })), &a).await;
     assert_eq!(status, StatusCode::OK);
 
     assert_eq!(app.call("POST", &assign, Some(json!({ "passage_id": pid })), &a).await.0, StatusCode::OK);
@@ -114,17 +119,30 @@ async fn nhap_soan_duyet_giao_va_chi_lop_duoc_giao_xem() {
     for secret in ["answer_index", "rubric", "evidence", "tu_khoa"] {
         assert!(!p.to_string().contains(secret), "lộ {secret}");
     }
-    let grade = json!({ "answers": [{ "question_id": qs[0]["id"], "choice": 1 }] });
+    let grade = json!({ "answers": [{ "question_id": qs[0]["id"], "text": "Đọc để hiểu người khác." }] });
     let check = format!("/api/questions/{}/check", s(&qs[0]["id"]));
     for who in [vec![], vec![("x-member-token", cun.as_str())], vec![("authorization", minh.as_str())]] {
         assert_eq!(app.call("GET", &open, None, &who).await.0, StatusCode::NOT_FOUND);
         assert_eq!(app.call("POST", &format!("{open}/grade"), Some(grade.clone()), &who).await.0, StatusCode::NOT_FOUND);
-        assert_eq!(app.call("POST", &check, Some(json!({ "choice": 1 })), &who).await.0, StatusCode::NOT_FOUND);
+        assert_eq!(app.call("POST", &check, Some(json!({ "text": "hiểu người khác" })), &who).await.0, StatusCode::NOT_FOUND);
     }
     assert_eq!(app.call("GET", &open, None, &a).await.0, StatusCode::OK, "chủ văn bản xem được");
-    assert_eq!(app.call("POST", &check, Some(json!({ "choice": 1 })), &[("x-member-token", &meo)]).await.1["correct"], true);
+    assert_eq!(app.call("POST", &check, Some(json!({ "text": "hiểu người khác" })), &[("x-member-token", &meo)]).await.1["correct"], true);
     let (status, g) = app.call("POST", &format!("{open}/grade"), Some(grade), &[("x-member-token", &meo)]).await;
     assert_eq!(status, StatusCode::OK, "{g}");
+
+    // Mọi đường dùng mã lần làm (sửa, xem đáp án, gợi ý) cũng đóng khi lớp thôi được giao.
+    let hs = [("x-member-token", meo.as_str())];
+    let sai = json!({ "answers": [{ "question_id": qs[0]["id"], "text": "Em chưa rõ." }] });
+    let (_, g) = app.call("POST", &format!("{open}/grade"), Some(sai), &hs).await;
+    let hint = format!("/api/questions/{}/hint", s(&qs[0]["id"]));
+    let xin = json!({ "lan_lam": g["lan_lam"], "level": 1 });
+    assert_eq!(app.call("POST", &hint, Some(xin.clone()), &hs).await.0, StatusCode::OK);
+    sqlx::query("UPDATE assignments SET class_id = $1::uuid WHERE class_id = $2::uuid").bind(&c9b).bind(&c9a).execute(&db.pool).await.unwrap();
+    for (path, body) in [(hint.clone(), xin), (format!("{open}/reveal"), json!({ "lan_lam": g["lan_lam"], "question_ids": [qs[0]["id"]] })), (check.clone(), json!({ "text": "hiểu người" }))] {
+        assert_eq!(app.call("POST", &path, Some(body), &hs).await.0, StatusCode::NOT_FOUND, "{path}");
+    }
+    sqlx::query("UPDATE assignments SET class_id = $2::uuid WHERE class_id = $1::uuid").bind(&c9b).bind(&c9a).execute(&db.pool).await.unwrap();
 
     // Giáo viên khác: 404 ở mọi đường, không lời gọi mô hình nào thêm.
     let calls = seen.lock().unwrap().len();

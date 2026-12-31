@@ -1,0 +1,212 @@
+{
+  "slug": "dong-chay-xa-bo",
+  "title": "Khi biển kéo bạn ra xa",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản thông tin viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm. Cần giáo viên bộ môn soát kiến thức khoa học. Ý khoa học đã đối chiếu với: nhc.noaa.gov/rip-currents/survive.html, oceanservice.noaa.gov. Đây là bài về an toàn tính mạng, cần soát kĩ từng bước trước khi duyệt.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "thong_tin",
+  "grade": 8,
+  "body": "Nhiều người nghĩ chỗ nguy hiểm nhất ở bãi biển là chỗ sóng to. Thật ra có một mối nguy lặng lẽ hơn: dòng chảy xa bờ.\nSóng liên tục đẩy nước vào bãi. Lượng nước ấy phải tìm đường quay ra. Khi nó dồn vào một lối hẹp, chỗ đó thành một dòng chảy mạnh hướng thẳng ra khơi. Người đang đứng tắm có thể thấy mình bị kéo khỏi bờ rất nhanh, dù bơi hết sức.\nĐiều cần nhớ trước tiên: dòng chảy này kéo bạn ra xa, chứ không dìm bạn xuống đáy. Phần lớn tai nạn xảy ra vì người bị kéo hoảng sợ, cố bơi ngược dòng để vào bờ cho đến khi kiệt sức.\nNếu bị cuốn, hãy làm theo thứ tự sau.\nMột, giữ bình tĩnh, thả nổi để lấy lại hơi.\nHai, đừng bơi ngược dòng. Hãy bơi song song với bờ. Dòng chảy thường hẹp, bơi ngang một đoạn là ra khỏi nó.\nBa, khi không còn bị kéo nữa, bơi chếch vào bờ.\nBốn, nếu quá mệt, cứ nằm nổi, quay mặt về phía bờ, giơ tay vẫy và gọi người cứu.\nNếu bạn ở trên bờ và thấy người khác bị cuốn, đừng nhảy xuống theo. Rất nhiều người cứu bạn đã gặp nạn cùng bạn. Hãy gọi nhân viên cứu hộ, ném phao, can nhựa hay bất cứ thứ gì nổi được, và chỉ cho người đó bơi ngang.\nCách an toàn nhất vẫn là phòng tránh. Chỉ tắm ở nơi có người cứu hộ, trong vùng cắm cờ cho phép. Trước khi xuống nước, đứng trên cao nhìn vài phút: một khoảng nước sẫm màu, ít sóng bạc đầu, nằm giữa hai vùng sóng vỡ trắng xoá, có thể chính là lối nước chảy ra. Chỗ trông êm nhất đôi khi lại là chỗ không nên xuống.",
+  "questions": [
+    {
+      "id": "ad34e4be-d34b-53dd-aa2c-ea83629db3cd",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Theo văn bản, khi bị cuốn mà đã quá mệt thì nên làm gì?",
+      "rubric": [
+        {
+          "y": "Nằm nổi",
+          "tu_khoa": [
+            "nằm nổi",
+            "thả nổi",
+            "giữ nổi"
+          ],
+          "goi_y": "Đọc bước thứ tư."
+        },
+        {
+          "y": "Giơ tay vẫy, gọi người cứu",
+          "tu_khoa": [
+            "giơ tay",
+            "vẫy",
+            "gọi người",
+            "gọi cứu",
+            "kêu cứu"
+          ],
+          "goi_y": "Làm cách nào để người trên bờ biết?"
+        }
+      ],
+      "evidence": [
+        "Bốn, nếu quá mệt, cứ nằm nổi, quay mặt về phía bờ, giơ tay vẫy và gọi người cứu."
+      ],
+      "explanation": "Khi quá mệt, hãy nằm nổi, quay mặt về bờ, giơ tay vẫy và gọi người cứu."
+    },
+    {
+      "id": "41f402f5-09f5-5d4f-9e29-bde8cfc5b57c",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Trước khi xuống nước, dấu hiệu nào giúp nhận ra nơi có thể có dòng chảy xa bờ?",
+      "rubric": [
+        {
+          "y": "Khoảng nước sẫm màu, ít sóng, nằm giữa hai vùng sóng vỡ trắng",
+          "tu_khoa": [
+            "sẫm màu",
+            "ít sóng",
+            "giữa hai vùng sóng",
+            "nước sẫm"
+          ],
+          "goi_y": "Đọc đoạn cuối, phần tả điều cần quan sát từ trên cao."
+        }
+      ],
+      "evidence": [
+        "Trước khi xuống nước, đứng trên cao nhìn vài phút: một khoảng nước sẫm màu, ít sóng bạc đầu, nằm giữa hai vùng sóng vỡ trắng xoá, có thể chính là lối nước chảy ra."
+      ],
+      "explanation": "Đó là khoảng nước sẫm màu, ít sóng bạc đầu, nằm giữa hai vùng sóng vỡ trắng."
+    },
+    {
+      "id": "7a433216-3db6-56b9-b2bf-73046c6a092a",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao bơi song song với bờ lại hiệu quả hơn bơi thẳng vào bờ? Giải thích bằng lời của em.",
+      "rubric": [
+        {
+          "y": "Bơi thẳng vào là chống lại dòng nước mạnh, sẽ đuối sức",
+          "tu_khoa": [
+            "đuối sức",
+            "mất sức",
+            "tốn sức",
+            "mau mệt",
+            "nhanh mệt",
+            "bị mệt",
+            "mệt lả",
+            "chống lại",
+            "không thắng được",
+            "không lại được",
+            "nước mạnh hơn",
+            "khoẻ hơn",
+            "khỏe hơn"
+          ],
+          "goi_y": "Sức người và sức nước đang hướng thẳng ra khơi, bên nào hơn?"
+        },
+        {
+          "y": "Dòng chảy hẹp nên đi ngang sẽ nhanh thoát ra",
+          "tu_khoa": [
+            "nhanh thoát",
+            "thoát khỏi",
+            "thoát ra",
+            "ra khỏi dòng",
+            "không rộng",
+            "rất hẹp",
+            "bề ngang",
+            "chiều ngang",
+            "đoạn ngắn",
+            "đường ngắn"
+          ],
+          "goi_y": "Dòng nước ấy rộng hay chỉ là một lối? Vậy đi theo hướng nào thì ngắn nhất?"
+        }
+      ],
+      "evidence": [
+        "Dòng chảy thường hẹp, bơi ngang một đoạn là ra khỏi nó."
+      ],
+      "explanation": "Bơi thẳng vào là chống lại dòng nước nên mau đuối sức; dòng hẹp nên bơi ngang sẽ sớm thoát."
+    },
+    {
+      "id": "c6c5aae3-1a61-5e14-a259-95dd825ffa98",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao người viết trình bày cách xử lí thành bốn bước có đánh số thay vì viết thành một đoạn liền?",
+      "rubric": [
+        {
+          "y": "Để dễ đọc, dễ nhớ",
+          "tu_khoa": [
+            "dễ nhớ",
+            "dễ đọc",
+            "dễ hiểu",
+            "dễ theo dõi",
+            "rõ ràng",
+            "ngắn gọn",
+            "mạch lạc",
+            "dễ thuộc",
+            "dễ làm theo"
+          ],
+          "goi_y": "So với một đoạn văn dài, cách trình bày này giúp gì cho trí nhớ của em?"
+        },
+        {
+          "y": "Vì khi nguy cấp cần làm đúng trình tự, không kịp suy nghĩ nhiều",
+          "tu_khoa": [
+            "đúng thứ tự",
+            "trình tự",
+            "trước sau",
+            "thứ tự các bước",
+            "từng bước",
+            "nguy cấp",
+            "khẩn cấp",
+            "lúc nguy hiểm",
+            "hoảng",
+            "tình huống nguy hiểm",
+            "không lúng túng"
+          ],
+          "goi_y": "Ở giữa dòng nước, người ta có thời gian nghĩ lâu không?"
+        }
+      ],
+      "evidence": [
+        "Nếu bị cuốn, hãy làm theo thứ tự sau."
+      ],
+      "explanation": "Chia bước giúp dễ nhớ và làm đúng trình tự trong lúc nguy cấp."
+    },
+    {
+      "id": "85c2fb09-5566-51c4-aacb-6e12f44bbed4",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Lớp em sắp đi tắm biển. Hãy viết lời dặn các bạn trong 5–7 dòng: cần làm gì trước khi xuống nước và khi thấy bạn mình bị cuốn, kèm lí do.",
+      "rubric": [
+        {
+          "y": "Lời dặn phòng tránh trước khi xuống nước",
+          "tu_khoa": [
+            "các bạn nhớ",
+            "chúng mình",
+            "chúng ta",
+            "quan sát",
+            "nhìn biển",
+            "không tắm một mình",
+            "áo phao",
+            "thầy cô",
+            "khởi động",
+            "đi cùng",
+            "hỏi người",
+            "hỏi chú"
+          ],
+          "goi_y": "Chọn chỗ tắm thế nào? Có ai trông chừng không?"
+        },
+        {
+          "y": "Lời dặn khi thấy bạn bị cuốn, có nêu lí do",
+          "tu_khoa": [
+            "vì nếu",
+            "bởi vì",
+            "vì có thể",
+            "vì như thế",
+            "vì như vậy",
+            "vì mình",
+            "vì bạn",
+            "để tránh",
+            "kẻo",
+            "nếu không",
+            "cả hai"
+          ],
+          "goi_y": "Người muốn cứu bạn có thể gặp chuyện gì nếu lao xuống ngay?"
+        }
+      ],
+      "evidence": [
+        "Nếu bạn ở trên bờ và thấy người khác bị cuốn, đừng nhảy xuống theo.",
+        "Chỉ tắm ở nơi có người cứu hộ, trong vùng cắm cờ cho phép."
+      ],
+      "explanation": "Lời dặn cần có việc phòng tránh, cách giúp bạn an toàn và lí do."
+    }
+  ]
+}

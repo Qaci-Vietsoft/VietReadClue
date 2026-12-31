@@ -22,29 +22,22 @@ Lệnh soạn nháp SHALL nhận một tệp văn bản có phần đầu ghi ti
 - **THEN** mô hình chỉ nhận chỗ giữ thay cho họ tên, tệp nháp ghi lại họ tên gốc
 
 ### Requirement: Đúng cấu trúc 5 câu của đề vào 10
-Mỗi tệp nháp SHALL có đúng 5 câu theo thứ tự: 2 câu nhận biết trắc nghiệm, 1 câu thông hiểu trắc nghiệm, 1 câu thông hiểu trả lời ngắn, 1 câu vận dụng trả lời ngắn yêu cầu viết 5–7 dòng. Khi mô hình trả thiếu hoặc sai cấu trúc, lệnh MUST thử lại tối đa một lần; vẫn sai thì dừng, nêu các ô còn thiếu và không ghi tệp.
+Mỗi tệp nháp SHALL có đúng 5 câu tự luận theo thứ tự: 2 câu nhận biết, 2 câu thông hiểu, 1 câu vận dụng yêu cầu viết 5–7 dòng. Tệp nháp MUST NOT có câu trắc nghiệm. Câu thông hiểu và vận dụng MUST qua cùng bộ kiểm quá dễ như đề tự soạn. Khi mô hình trả thiếu hoặc sai cấu trúc, lệnh MUST thử lại tối đa một lần; vẫn sai thì dừng, nêu các ô còn thiếu và không ghi tệp.
 
-#### Scenario: Mô hình trả 2 câu vận dụng, thiếu câu thông hiểu trả lời ngắn
-- **WHEN** cả hai lần gọi mô hình đều thiếu câu thông hiểu trả lời ngắn
-- **THEN** lệnh dừng, báo "thiếu: thông hiểu, trả lời ngắn" và không ghi tệp nháp
+#### Scenario: Mô hình trả 2 câu vận dụng, thiếu câu thông hiểu
+- **WHEN** cả hai lần gọi mô hình đều chỉ có một câu thông hiểu
+- **THEN** lệnh dừng, báo "thiếu: thông hiểu" và không ghi tệp nháp
+
+#### Scenario: Mô hình trả câu trắc nghiệm
+- **WHEN** mô hình trả một câu có các lựa chọn A, B, C, D
+- **THEN** câu đó không được tính vào ô nào của cấu trúc
 
 #### Scenario: Câu vận dụng ghi rõ độ dài
 - **WHEN** tệp nháp được ghi thành công
-- **THEN** câu thứ 5 là trả lời ngắn mức vận dụng và đề bài yêu cầu viết 5–7 dòng
-
-### Requirement: Câu trắc nghiệm có giải thích từng phương án
-Mỗi câu trắc nghiệm trong tệp nháp SHALL có đúng 4 lựa chọn, một đáp án trong khoảng, một giải thích chung nêu vì sao đáp án đúng dựa vào văn bản, và một giải thích riêng cho từng phương án sai; vị trí đáp án để trống. Câu thiếu giải thích của bất kỳ phương án sai nào, hoặc có giải thích phương án sai chứa nguyên văn phương án đúng, MUST được coi là sai cấu trúc.
-
-#### Scenario: Thiếu giải thích một phương án sai
-- **WHEN** mô hình trả câu trắc nghiệm chỉ giải thích 2 trong 3 phương án sai
-- **THEN** câu đó bị coi là sai cấu trúc và áp dụng quy tắc thử lại
-
-#### Scenario: Giải thích phương án sai lộ đáp án
-- **WHEN** giải thích của phương án B chứa nguyên văn phương án đúng D
-- **THEN** câu đó bị coi là sai cấu trúc
+- **THEN** câu thứ 5 là câu tự luận mức vận dụng và đề bài yêu cầu viết 5–7 dòng
 
 ### Requirement: Câu trả lời ngắn có rubric gợi mở
-Mỗi câu trả lời ngắn SHALL có rubric từ 2 đến 4 ý; mỗi ý có nội dung ý, ít nhất một từ khoá, một gợi ý và trọng số dương. Gợi ý của một ý MUST NOT chứa từ khoá nào của chính ý đó (so khớp không dấu, theo dãy âm tiết), để học sinh được gợi mở chứ không nhận đáp án.
+Mỗi câu thông hiểu và vận dụng SHALL có rubric từ 2 đến 4 ý, mỗi câu nhận biết từ 1 đến 4 ý; mỗi ý có nội dung ý, ít nhất một từ khoá, một gợi ý và trọng số dương. Gợi ý của một ý MUST NOT chứa từ khoá nào của chính ý đó (so khớp không dấu, theo dãy âm tiết), để học sinh được gợi mở chứ không nhận đáp án.
 
 #### Scenario: Gợi ý lộ từ khoá
 - **WHEN** một ý có từ khoá "tĩnh lặng" và gợi ý "Cảnh trong bài tĩnh lặng thế nào?"

@@ -14,7 +14,7 @@ Có đủ 60 bài (15 mỗi thể loại) và 300 câu đã duyệt trước dem
 
 ## Xong khi
 
-- [ ] `cargo run --bin draft-content -- <file.txt>` ghi tệp nháp có đúng 5 câu (2 NB trắc nghiệm, 1 TH trắc nghiệm, 1 TH trả lời ngắn, 1 VD 5–7 dòng) kèm rubric, căn cứ, giải thích từng phương án, và tệp qua `seed --check`; sai cấu trúc hai lần thì không ghi tệp và báo ô thiếu.
+- [ ] `cargo run --bin draft-content -- <file.txt>` ghi tệp nháp có đúng 5 câu tự luận (2 NB, 2 TH, 1 VD 5–7 dòng) kèm rubric, căn cứ, và tệp qua `seed --check`; sai cấu trúc hai lần thì không ghi tệp và báo ô thiếu.
 - [ ] Nạp tệp nháp (kể cả với `--approve-demo`) chỉ tạo câu `draft`/`ai`, học sinh không thấy; câu người duyệt đã sửa không bị ghi đè khi nạp lại; `seed --export-approved` ghi đúng câu đã duyệt về tệp và nạp vào cơ sở dữ liệu trống giữ trạng thái duyệt.
 - [ ] Test CI tính tương quan hạng giữa mức tính ra và lớp trên tập kiểm giữ riêng lớp 6–9 ≥ 0,6; repo không chứa văn bản ViMMRC.
 - [ ] `seed --check` từ chối tác giả còn thời hạn bảo hộ hoặc chưa có trong `content/sources.json`, và báo cáo độ phủ cho thấy ≥ 60 bài (15 mỗi thể loại, không tính bài SGK), ≥ 300 câu đã duyệt, mỗi mức 2–9 có ≥ 3 câu xếp mức.

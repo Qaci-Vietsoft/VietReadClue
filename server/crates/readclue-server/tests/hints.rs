@@ -15,7 +15,7 @@ use llm_gateway::{Gateway, ModelProvider, ModelReply, ProviderError, SealedPromp
 use readclue_server::{router, AppState, BudgetConfig};
 use serde_json::{json, Value};
 use sqlx::PgPool;
-use support::{App, TestDb};
+use support::{banh_troi_cu, App, TestDb};
 
 /// Chấm: ý 1 đạt, ý 2 thiếu. Gợi ý: câu `hint` cho sẵn.
 struct Fake {
@@ -63,16 +63,6 @@ fn plain(pool: PgPool) -> App {
     App(router(AppState::new(pool, None).with_auth(Some(Arc::new(readclue_server::auth::TeacherAuth::Dev)))))
 }
 
-/// Bài "Bánh trôi nước": id văn bản và 5 câu hỏi theo thứ tự. Câu 4 ("tấm lòng son", trả lời
-/// ngắn 2 ý) có căn cứ là câu 3 và câu 2; câu 2 trắc nghiệm, đáp án 2.
-async fn banh_troi(app: &App) -> (String, Vec<String>) {
-    let (_, list) = app.call("GET", "/api/passages", None, &[]).await;
-    let pid = list.as_array().unwrap().iter().find(|p| p["slug"] == "banh-troi-nuoc").unwrap()["id"].as_str().unwrap().to_string();
-    let (_, p) = app.call("GET", &format!("/api/passages/{pid}"), None, &[]).await;
-    let qs = p["questions"].as_array().unwrap().iter().map(|q| q["id"].as_str().unwrap().to_string()).collect();
-    (pid, qs)
-}
-
 const BAI_B: &str = "Người phụ nữ rất thủy chung và trong sạch.";
 
 /// Nộp lần đầu: câu 1 đúng (chốt), câu 2 sai (chờ sửa), câu 4 nửa điểm (chờ sửa).
@@ -98,7 +88,7 @@ async fn goi_y(app: &App, qid: &str, body: Value, headers: &[(&str, &str)]) -> (
 async fn ba_bac_theo_dung_hinh_dang_va_khong_lo_dap_an() {
     let Some(db) = TestDb::new().await else { return };
     let app = plain(db.pool.clone());
-    let (pid, q) = banh_troi(&app).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
 
     // Chưa nộp lần đầu: không có mã thì 400.
     let (status, r) = goi_y(&app, &q[3], json!({"level": 1}), &[]).await;
@@ -158,7 +148,7 @@ async fn ba_bac_theo_dung_hinh_dang_va_khong_lo_dap_an() {
 async fn bac_2_mo_hinh_soan_cau_hoi_goi_mo() {
     let Some(db) = TestDb::new().await else { return };
     let m = model(db.pool.clone(), "Em thấy ai nặn nên hình dạng chiếc bánh?", 50);
-    let (pid, q) = banh_troi(&m.app).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
     let lan_lam = nop_lan_dau(&m.app, &pid, &q, &[], None).await;
 
     let (status, r) = goi_y(&m.app, &q[3], json!({"lan_lam": lan_lam, "level": 2, "draft": BAI_B}), &[]).await;
@@ -183,7 +173,7 @@ async fn bac_2_mo_hinh_soan_cau_hoi_goi_mo() {
 async fn bac_2_mo_hinh_lo_tu_khoa_thi_dung_goi_y_soan_san() {
     let Some(db) = TestDb::new().await else { return };
     let m = model(db.pool.clone(), "Người phụ nữ phụ thuộc vào ai trong câu thơ thứ ba?", 50);
-    let (pid, q) = banh_troi(&m.app).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
     let lan_lam = nop_lan_dau(&m.app, &pid, &q, &[], None).await;
     let (_, r) = goi_y(&m.app, &q[3], json!({"lan_lam": lan_lam, "level": 2, "draft": BAI_B}), &[]).await;
     assert_eq!(r["cach_goi_y"], "rule", "câu chứa từ khoá 'phụ thuộc' của ý thiếu bị loại");
@@ -196,7 +186,7 @@ async fn bac_2_mo_hinh_lo_tu_khoa_thi_dung_goi_y_soan_san() {
 async fn bac_2_het_tran_ngay_bao_du_phong() {
     let Some(db) = TestDb::new().await else { return };
     let m = model(db.pool.clone(), "Em thấy ai nặn nên hình dạng chiếc bánh?", 0);
-    let (pid, q) = banh_troi(&m.app).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
     let lan_lam = nop_lan_dau(&m.app, &pid, &q, &[], None).await;
     let (_, r) = goi_y(&m.app, &q[3], json!({"lan_lam": lan_lam, "level": 2, "draft": BAI_B}), &[]).await;
     assert_eq!(r["cach_goi_y"], "rule");
@@ -209,7 +199,7 @@ async fn bac_2_het_tran_ngay_bao_du_phong() {
 async fn bai_giao_ghi_bac_cao_nhat_va_khong_luu_ban_nhap() {
     let Some(db) = TestDb::new().await else { return };
     let app = plain(db.pool.clone());
-    let (pid, q) = banh_troi(&app).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
     let (status, out) = app.call("POST", "/api/auth/login", Some(json!({"subject": "gv-9a"})), &[]).await;
     assert_eq!(status, StatusCode::OK, "{out}");
     let bearer = format!("Bearer {}", out["token"].as_str().unwrap());

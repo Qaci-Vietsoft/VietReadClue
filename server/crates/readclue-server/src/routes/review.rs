@@ -2,7 +2,7 @@
 
 use super::*;
 use crate::content::{check_choice_explanations, stored_choice_explanations};
-use crate::drafting::parse_drafts;
+use crate::drafting::{parse_drafts, Draft};
 use crate::model_budget::{self, Caller, ModelCallError};
 
 // ---------- Duyệt câu hỏi ----------
@@ -16,7 +16,7 @@ pub(super) async fn review_questions(State(state): State<AppState>, headers: Hea
     require_reviewer(&state, &headers).await?;
     let status = f.status.unwrap_or_else(|| "draft".into());
     let rows = sqlx::query_as::<_, QuestionRow>(&format!(
-        "SELECT {} FROM questions q JOIN passages p ON p.id = q.passage_id WHERE q.status = $1 AND {PUBLIC_PASSAGE} ORDER BY p.level, p.title, q.position",
+        "SELECT {} FROM questions q JOIN passages p ON p.id = q.passage_id WHERE q.status = $1 AND {PUBLIC_PASSAGE} AND (q.kind = 'short' OR q.exam_id IS NOT NULL OR q.status <> 'draft') ORDER BY p.level, p.title, q.position",
         QUESTION_COLS.split(", ").map(|c| format!("q.{c}")).collect::<Vec<_>>().join(", ")
     ))
     .bind(&status)
@@ -158,8 +158,15 @@ fn content_changed(q: &QuestionRow, v: &Validated) -> bool {
         || text(&q.explanation) != text(&v.explanation)
 }
 
+/// Báo cho người duyệt và giáo viên khi thêm hoặc duyệt câu trắc nghiệm cho bài luyện.
+pub(super) const NO_MCQ: &str = "Bài luyện chỉ dùng câu tự luận nên không thêm hay duyệt câu trắc nghiệm. Thầy cô chọn loại Tự luận.";
+
 /// Kiểm và ghi bản sửa. Câu AI đang nháp mà nội dung bị đổi thì đánh dấu `edited_before_review`.
 pub(super) async fn apply_patch(state: &AppState, q: &QuestionRow, p: &PassageRow, patch: QuestionPatch, reviewer: &str) -> Result<(), ApiError> {
+    // Đề thật giữ nguyên câu trắc nghiệm của đề nên vẫn duyệt được.
+    if q.kind == "mcq" && q.exam_part.is_none() && q.status != "approved" && patch.status.as_deref() == Some("approved") {
+        return Err(ApiError::bad(NO_MCQ));
+    }
     let v = validate_patch(q, patch, &p.sentences())?;
     let edited = q.origin == "ai" && q.status == "draft" && content_changed(q, &v);
     sqlx::query(
@@ -231,7 +238,10 @@ pub(super) async fn draft_for(state: &AppState, p: &PassageRow) -> Result<Result
         Ok(done) => done,
         Err(error) => return Ok(Err(error)),
     };
-    let drafts = parse_drafts(&done.text);
+    // Bài luyện chỉ có câu tự luận: bỏ câu trắc nghiệm nếu mô hình vẫn trả, xếp theo mức như đề thật.
+    let rank = |d: &Draft| ["nhan_biet", "thong_hieu", "van_dung"].iter().position(|m| *m == d.skill);
+    let mut drafts: Vec<Draft> = parse_drafts(&done.text).into_iter().filter(|d| d.kind == "short" && rank(d).is_some() && d.rubric.as_ref().is_some_and(|r| !r.is_empty())).collect();
+    drafts.sort_by_key(rank);
     if drafts.is_empty() {
         tracing::warn!("mô hình soạn nháp trả sai định dạng");
         return Ok(Err(ModelCallError::bad_format()));
@@ -243,30 +253,20 @@ pub(super) async fn draft_for(state: &AppState, p: &PassageRow) -> Result<Result
     let mut saved = 0;
     for (n, d) in drafts.into_iter().enumerate() {
         let anchors: Vec<Anchor> = d.evidence.iter().filter_map(|&i| sentences.get(i).map(|s| Anchor { i, quote: s.text.clone() })).collect();
-        let ok = match d.kind.as_str() {
-            "mcq" => d.choices.as_ref().is_some_and(|c| c.len() >= 2) && d.answer_index.is_some_and(|i| i >= 0 && (i as usize) < d.choices.as_ref().map_or(0, Vec::len)),
-            "short" => d.rubric.as_ref().is_some_and(|r| !r.is_empty()),
-            _ => false,
-        } && ["nhan_biet", "thong_hieu", "van_dung"].contains(&d.skill.as_str());
-        if !ok {
-            continue;
-        }
         let rubric = d.rubric.map(|r| {
             r.into_iter()
                 .map(|p| RubricPoint { tu_khoa: if p.tu_khoa.is_empty() { vec![p.y.clone()] } else { p.tu_khoa }, ..p })
                 .collect::<Vec<_>>()
         });
         sqlx::query(
-            "INSERT INTO questions (passage_id, position, kind, skill, prompt, choices, answer_index, rubric, evidence, explanation, status, origin)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'draft','ai')",
+            "INSERT INTO questions (passage_id, position, kind, skill, prompt, rubric, evidence, explanation, status, origin)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'draft','ai')",
         )
         .bind(id)
         .bind(next + n as i32)
         .bind(&d.kind)
         .bind(&d.skill)
         .bind(&d.prompt)
-        .bind(d.choices.map(|c| json!(c)))
-        .bind(d.answer_index)
         .bind(rubric.map(serde_json::to_value).transpose()?)
         .bind(serde_json::to_value(anchors)?)
         .bind(&d.explanation)

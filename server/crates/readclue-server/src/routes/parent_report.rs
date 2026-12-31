@@ -124,7 +124,7 @@ async fn next_options(state: &AppState, s: &Student, week: NaiveDate, genre: Opt
          SELECT p.id, p.title, a.id IS NOT NULL AS da_giao
            FROM passages p LEFT JOIN assignments a ON a.passage_id = p.id AND a.class_id = $3
           WHERE ($4::text IS NULL OR p.genre = $4) AND (p.owner_teacher_id IS NULL OR (p.owner_teacher_id = $5 AND a.id IS NOT NULL)) AND {NOT_EXAM_PASSAGE}
-            AND EXISTS (SELECT 1 FROM questions q WHERE q.passage_id = p.id AND q.status = 'approved' AND q.exam_id IS NULL)
+            AND EXISTS (SELECT 1 FROM questions q WHERE q.passage_id = p.id AND q.status = 'approved' AND q.kind = 'short' AND q.exam_id IS NULL)
             AND NOT EXISTS (SELECT 1 FROM submissions s WHERE s.member_id = $1 AND s.passage_id = p.id)
           ORDER BY a.id IS NULL, a.created_at DESC, abs(p.level - coalesce((SELECT v FROM lv), p.level)), p.title LIMIT 40"
     ))

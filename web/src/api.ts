@@ -18,6 +18,8 @@ export interface PassageSummary {
   level: number;
   license: string;
   question_count: number;
+  /** Câu mở đầu của văn bản, để danh sách bài cho em nếm trước. Máy chủ cũ không gửi. */
+  opening?: string | null;
 }
 
 export interface Question {
@@ -154,7 +156,37 @@ export interface Health {
   /** Bản trình diễn dữ liệu giả lập (`READCLUE_DEMO_MODE`). */
   demo?: boolean;
   version?: string;
+  /** Học sinh hỏi được cô ảo (`READCLUE_TUTOR`); `voice`: máy đọc và máy nghe đang bật. */
+  tutor?: boolean;
+  voice?: boolean;
 }
+
+export interface TeacherAsk {
+  passage_id: string;
+  question_id?: string;
+  lan_lam?: string | null;
+  hoi: string;
+  /** Lượt hỏi đáp ngay trước. */
+  truoc: [string, string] | null;
+  /** Những lời em đã nghe về chỗ này, để cô nói cách khác chứ không nhắc lại. */
+  da_noi: string[];
+  /** Em chọn giọng thầy. */
+  thay: boolean;
+  /** Buổi học: `hoi` là lời em nói thử cho câu cô vừa hỏi; `y` là lời giảng của chỗ đó. */
+  thu?: { cau_hoi: string; y: string };
+}
+/** `cau`: số thứ tự câu trong bài làm chỗ dựa, máy chủ đã kiểm là có thật. */
+export interface TeacherReply {
+  id: string;
+  loai: "tra_loi" | "goi_mo" | "ngoai_bai" | "khong_chac" | "nghe_em";
+  /** Khi em nói thử: em hiểu tới đâu, để buổi học rẽ nhánh. Không phải điểm. */
+  muc?: "dung" | "gan" | "chua" | "khac";
+  loi: string;
+  cau: number | null;
+  /** Lời chia thành mấy đoạn để đọc: đoạn nào xong thì phát trước. */
+  so_doan: number;
+}
+export interface TutorReport { id: string; bai: string; hoi: string; loi: string; luc: string }
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -207,6 +239,17 @@ const cls = (id: string, rest = "") => `/api/teacher/classes/${encodeURIComponen
 
 export const api = {
   health: () => request<Health>("GET", "/api/health"),
+  askTeacher: (q: TeacherAsk, memberToken?: string | null) => request<TeacherReply>("POST", "/api/hoi-co", q, member(memberToken)),
+  reportTeacher: (id: string) => request<{ ok: boolean }>("POST", `/api/hoi-co/${id}/bao-sai`),
+  /** Tiếng 16 kHz em vừa nói, máy chủ chép thành chữ rồi bỏ tiếng. */
+  hearQuestion: async (pcm: Int16Array, passageId: string, memberToken?: string | null): Promise<{ chu: string }> => {
+    const r = await fetch(`/api/nghe?bai=${passageId}`, { method: "POST", headers: { "content-type": "application/octet-stream", ...member(memberToken) }, body: pcm.buffer as ArrayBuffer });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new ApiError(r.status, d.error ?? "Chưa nghe được. Em gõ câu hỏi nhé.");
+    return d;
+  },
+  tutorReports: (c: ReviewerCred) => request<TutorReport[]>("GET", "/api/review/tutor-reports", undefined, reviewer(c)),
+  tutorReportDone: (c: ReviewerCred, id: string) => request<{ ok: boolean }>("POST", `/api/review/tutor-reports/${id}/done`, undefined, reviewer(c)),
   passages: (q: { genre?: Genre; grade?: number } = {}) => {
     const params = new URLSearchParams();
     if (q.genre) params.set("genre", q.genre);
@@ -225,7 +268,8 @@ export const api = {
   hint: (questionId: string, body: { lan_lam: string; level: number; draft?: string }, memberToken?: string | null) =>
     request<HintResult>("POST", `/api/questions/${questionId}/hint`, body, member(memberToken)),
   placementItems: () => request<PlacementItem[]>("GET", "/api/placement/items"),
-  check: (questionId: string, choice: number) => request<{ correct: boolean }>("POST", `/api/questions/${questionId}/check`, { choice }),
+  /** Bài xếp mức: chấm một câu tự luận ngắn, chỉ trả đạt hay chưa. */
+  check: (questionId: string, text: string) => request<{ correct: boolean }>("POST", `/api/questions/${questionId}/check`, { text }),
 
   join: (code: string, nickname: string, parentConsent: boolean) =>
     request<{ member_token: string; class_name: string; nickname: string }>("POST", "/api/join", { code, nickname, parent_consent: parentConsent }),

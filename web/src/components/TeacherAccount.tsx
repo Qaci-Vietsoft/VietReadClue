@@ -82,9 +82,9 @@ export function TeacherAccount({ token, onToken }: { token: string | null; onTok
 
   if (token && account) {
     return (
-      <div className="card row account-row">
-        <span>Đã đăng nhập: <b>{account.display_name ?? account.email}</b>{account.email.includes("@") && <span className="muted small"> {account.email}</span>}</span>
-        {account.is_admin && <span className="chip level">Quản trị</span>}
+      <div className="account-row">
+        <span>Đã đăng nhập: <b>{account.display_name ?? account.email}</b>{account.display_name && account.display_name !== account.email && account.email.includes("@") && <span className="muted small"> {account.email}</span>}</span>
+        {account.is_admin && <span>Quản trị</span>}
         <span className="spacer" />
         <button className="btn sm ghost" onClick={logout}>Đăng xuất</button>
       </div>
@@ -106,10 +106,9 @@ export function TeacherAccount({ token, onToken }: { token: string | null; onTok
   }
 
   return (
-    <div className="card stack">
+    <div className="stack form-page">
+      <p className="login-lead">Đăng nhập bằng tài khoản Google để tạo lớp, giao bài và xem học sinh đang vướng ở đâu.</p>
       <div className="row">
-        <span className="muted">Đăng nhập bằng tài khoản Google để tạo và quản lý các lớp của bạn.</span>
-        <span className="spacer" />
         {mode === "google" && (
           <button className="btn primary" onClick={google} disabled={busy || !firebaseEnabled}>Đăng nhập bằng Google</button>
         )}

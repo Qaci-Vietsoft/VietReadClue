@@ -1,10 +1,9 @@
 //! Soạn nháp câu hỏi bằng mô hình: đọc câu trả lời của mô hình, kiểm đúng cấu trúc đề vào 10 và
 //! dựng tệp nháp đúng định dạng `content/seed/` (lệnh `draft-content`).
 //!
-//! Cấu trúc 5 câu, đúng thứ tự: 2 nhận biết trắc nghiệm, 1 thông hiểu trắc nghiệm, 1 thông hiểu
-//! trả lời ngắn, 1 vận dụng trả lời ngắn viết 5–7 dòng. Câu trắc nghiệm có 4 lựa chọn, giải thích
-//! đáp án và giải thích riêng từng phương án sai; câu trả lời ngắn có rubric 2–4 ý, gợi ý không
-//! lộ từ khoá. Mọi lời gọi mô hình đi qua `llm-gateway` (che định danh trước khi gửi). Câu soạn
+//! Cấu trúc 5 câu tự luận, đúng thứ tự: 2 nhận biết, 2 thông hiểu, 1 vận dụng viết 5–7 dòng. Rubric
+//! của câu nhận biết có 1–3 ý, câu thông hiểu và vận dụng 2–4 ý; gợi ý không lộ từ khoá, và mỗi câu
+//! qua cùng bộ kiểm quá dễ với đề luyện ([`exam_style::practice_problems`]). Mọi lời gọi mô hình đi qua `llm-gateway` (che định danh trước khi gửi). Câu soạn
 //! ra luôn mang nguồn `ai` và không có bản ghi duyệt, nên luôn nạp ở trạng thái nháp.
 //!
 //! Đường `/api/review/passages/:id/draft-questions` dùng chung [`parse_drafts`] nhưng vẫn nhận
@@ -14,13 +13,13 @@ use std::fmt;
 use std::path::{Path, PathBuf};
 
 use anyhow::{bail, Context, Result};
-use llm_gateway::{Gateway, Task, MAX_INPUT_CHARS};
+use llm_gateway::{Completion, Gateway, GatewayError, Task, MAX_INPUT_CHARS};
 use pii_shield::ShieldSession;
 use serde::Deserialize;
 use serde_json::Value;
 use uuid::Uuid;
 
-use crate::content::{check, letter, SeedPassage, SeedQuestion};
+use crate::content::{check, SeedPassage, SeedQuestion};
 use crate::exam::{fmt_diem, ten_muc, to_hundredths, ExamFile, ExamFileQuestion, ExamFileText, ExamTemplate};
 use crate::exam_bank::Taxonomy;
 use crate::exam_style;
@@ -33,11 +32,6 @@ pub struct Draft {
     pub kind: String,
     pub skill: String,
     pub prompt: String,
-    pub choices: Option<Vec<String>>,
-    pub answer_index: Option<i32>,
-    /// Cùng độ dài `choices`, `null` ở vị trí đáp án (định dạng T23 D9).
-    #[serde(default)]
-    pub choice_explanations: Option<Vec<Option<String>>>,
     pub rubric: Option<Vec<RubricPoint>>,
     #[serde(default)]
     pub evidence: Vec<usize>,
@@ -67,14 +61,9 @@ pub fn leaks_answer(explanation: &str, correct: &str) -> bool {
     contains_seq(&syllables(explanation), &syllables(correct))
 }
 
-/// Năm ô của đề, đúng thứ tự: (mức, loại, tên ô khi báo thiếu).
-pub const SLOTS: [(&str, &str, &str); 5] = [
-    ("nhan_biet", "mcq", "nhận biết, trắc nghiệm"),
-    ("nhan_biet", "mcq", "nhận biết, trắc nghiệm"),
-    ("thong_hieu", "mcq", "thông hiểu, trắc nghiệm"),
-    ("thong_hieu", "short", "thông hiểu, trả lời ngắn"),
-    ("van_dung", "short", "vận dụng, trả lời ngắn"),
-];
+/// Năm ô của bài luyện, đúng thứ tự: (mức, tên ô khi báo thiếu). Ô nào cũng là câu tự luận.
+pub const SLOTS: [(&str, &str); 5] =
+    [("nhan_biet", "nhận biết"), ("nhan_biet", "nhận biết"), ("thong_hieu", "thông hiểu"), ("thong_hieu", "thông hiểu"), ("van_dung", "vận dụng")];
 
 /// Kết quả kiểm sai cấu trúc: các ô còn thiếu và lỗi của từng câu mô hình trả.
 #[derive(Debug, Clone, PartialEq)]
@@ -95,26 +84,26 @@ impl fmt::Display for Missing {
 
 impl std::error::Error for Missing {}
 
-/// Xếp các câu mô hình trả vào 5 ô của đề và kiểm từng câu. Câu hợp lệ được chuẩn hoá (vị trí
-/// đáp án trong `choice_explanations` để `null`, câu vận dụng ghi rõ 5–7 dòng). Câu thừa (ô đã
+/// Xếp các câu mô hình trả vào 5 ô của đề và kiểm từng câu với văn bản `body` (đã tách thành
+/// `sentences` câu). Câu hợp lệ được chuẩn hoá (câu vận dụng ghi rõ 5–7 dòng). Câu thừa (ô đã
 /// đủ) bị bỏ. Thiếu ô nào thì trả [`Missing`] nêu ô đó và lỗi của các câu bị loại.
-pub fn validate_structure(drafts: Vec<Draft>, sentences: usize) -> Result<[Draft; 5], Missing> {
+pub fn validate_structure(drafts: Vec<Draft>, body: &str, sentences: usize) -> Result<[Draft; 5], Missing> {
     let mut filled: [Option<Draft>; 5] = Default::default();
     let mut problems = Vec::new();
     for (n, mut d) in drafts.into_iter().enumerate() {
-        let Some(label) = SLOTS.iter().find(|s| s.0 == d.skill && s.1 == d.kind).map(|s| s.2) else {
-            problems.push(format!("câu {}: mức '{}' loại '{}' không thuộc cấu trúc đề", n + 1, d.skill, d.kind));
+        let Some(label) = SLOTS.iter().find(|s| s.0 == d.skill && d.kind == "short").map(|s| s.1) else {
+            problems.push(format!("câu {}: mức '{}' loại '{}' không thuộc cấu trúc đề (chỉ có câu tự luận short)", n + 1, d.skill, d.kind));
             continue;
         };
-        let Some(slot) = (0..5).find(|&i| SLOTS[i].2 == label && filled[i].is_none()) else {
+        let Some(slot) = (0..5).find(|&i| SLOTS[i].1 == label && filled[i].is_none()) else {
             continue; // thừa
         };
-        match check_draft(&mut d, sentences) {
+        match check_draft(&mut d, body, sentences) {
             Ok(()) => filled[slot] = Some(d),
             Err(errs) => problems.extend(errs.into_iter().map(|e| format!("câu {} ({label}): {e}", n + 1))),
         }
     }
-    let slots: Vec<&'static str> = (0..5).filter(|&i| filled[i].is_none()).map(|i| SLOTS[i].2).collect();
+    let slots: Vec<&'static str> = (0..5).filter(|&i| filled[i].is_none()).map(|i| SLOTS[i].1).collect();
     if !slots.is_empty() {
         return Err(Missing { slots, problems });
     }
@@ -123,7 +112,7 @@ pub fn validate_structure(drafts: Vec<Draft>, sentences: usize) -> Result<[Draft
 
 /// Kiểm (và chuẩn hoá) một câu đã biết thuộc ô nào. Trả mọi lỗi tìm được, để lần thử lại sửa
 /// một lượt.
-fn check_draft(d: &mut Draft, sentences: usize) -> Result<(), Vec<String>> {
+fn check_draft(d: &mut Draft, body: &str, sentences: usize) -> Result<(), Vec<String>> {
     let mut errs = Vec::new();
     if d.prompt.trim().is_empty() {
         errs.push("thiếu đề bài".to_string());
@@ -136,79 +125,27 @@ fn check_draft(d: &mut Draft, sentences: usize) -> Result<(), Vec<String>> {
             errs.push(format!("căn cứ câu {i} ngoài văn bản (văn bản có {sentences} câu, đánh số 0–{})", sentences.saturating_sub(1)));
         }
     }
-    match d.kind.as_str() {
-        "mcq" => {
-            d.rubric = None;
-            let choices = d.choices.clone().unwrap_or_default();
-            if choices.len() != 4 {
-                errs.push(format!("cần đúng 4 lựa chọn, có {}", choices.len()));
-            }
-            if choices.iter().any(|c| c.trim().is_empty()) {
-                errs.push("có lựa chọn để trống".to_string());
-            }
-            let answer = d.answer_index.filter(|&i| i >= 0 && (i as usize) < choices.len()).map(|i| i as usize);
-            if answer.is_none() {
-                errs.push("đáp án ngoài khoảng".to_string());
-            }
-            if d.explanation.as_deref().is_none_or(|e| e.trim().is_empty()) {
-                errs.push("thiếu giải thích đáp án".to_string());
-            }
-            match (&mut d.choice_explanations, answer) {
-                (None, _) => errs.push("thiếu giải thích các phương án sai".to_string()),
-                (Some(ex), _) if ex.len() != choices.len() => {
-                    errs.push(format!("giải thích phương án có {} phần tử, lựa chọn có {}", ex.len(), choices.len()));
-                }
-                (Some(ex), Some(answer)) => {
-                    ex[answer] = None;
-                    for (j, e) in ex.iter().enumerate() {
-                        if j == answer {
-                            continue;
-                        }
-                        match e.as_deref().map(str::trim) {
-                            None | Some("") => errs.push(format!("thiếu giải thích phương án {}", letter(j))),
-                            Some(e) if leaks_answer(e, &choices[answer]) => {
-                                errs.push(format!("giải thích phương án {} chứa nguyên văn đáp án", letter(j)));
-                            }
-                            Some(_) => {}
-                        }
-                    }
-                }
-                (Some(_), None) => {}
-            }
-        }
-        "short" => {
-            d.choices = None;
-            d.answer_index = None;
-            d.choice_explanations = None;
-            let rubric = d.rubric.clone().unwrap_or_default();
-            if !(2..=4).contains(&rubric.len()) {
-                errs.push(format!("rubric cần 2–4 ý, có {}", rubric.len()));
-            }
-            for (k, p) in rubric.iter().enumerate() {
-                let k = k + 1;
-                if p.y.trim().is_empty() {
-                    errs.push(format!("ý {k}: thiếu nội dung ý"));
-                }
-                if p.tu_khoa.is_empty() || p.tu_khoa.iter().any(|t| syllables(t).is_empty()) {
-                    errs.push(format!("ý {k}: thiếu từ khoá"));
-                }
-                if p.goi_y.trim().is_empty() {
-                    errs.push(format!("ý {k}: thiếu gợi ý"));
-                }
-                if !(p.trong_so.is_finite() && p.trong_so > 0.0) {
-                    errs.push(format!("ý {k}: trọng số phải dương"));
-                }
-                let hint = syllables(&p.goi_y);
-                if let Some(t) = p.tu_khoa.iter().find(|t| contains_seq(&hint, &syllables(t))) {
-                    errs.push(format!("ý {k}: gợi ý lộ từ khoá \"{t}\""));
-                }
-            }
-            if d.skill == "van_dung" && !asks_five_to_seven_lines(&d.prompt) {
-                d.prompt = format!("{} (Viết 5–7 dòng.)", d.prompt.trim_end());
-            }
-        }
-        other => errs.push(format!("loại '{other}' không hợp lệ")),
+    let rubric = d.rubric.clone().unwrap_or_default();
+    let min = if d.skill == "nhan_biet" { 1 } else { 2 };
+    if !(min..=4).contains(&rubric.len()) {
+        errs.push(format!("rubric cần {min}–4 ý, có {}", rubric.len()));
     }
+    for (k, p) in rubric.iter().enumerate() {
+        let k = k + 1;
+        if p.y.trim().is_empty() {
+            errs.push(format!("ý {k}: thiếu nội dung ý"));
+        }
+        if p.tu_khoa.is_empty() || p.tu_khoa.iter().any(|t| syllables(t).is_empty()) {
+            errs.push(format!("ý {k}: thiếu từ khoá"));
+        }
+        if !(p.trong_so.is_finite() && p.trong_so > 0.0) {
+            errs.push(format!("ý {k}: trọng số phải dương"));
+        }
+    }
+    if d.skill == "van_dung" && !asks_five_to_seven_lines(&d.prompt) {
+        d.prompt = format!("{} (Viết 5–7 dòng.)", d.prompt.trim_end());
+    }
+    errs.extend(exam_style::practice_problems(&d.skill, &d.prompt, &rubric, d.explanation.as_deref(), body));
     if errs.is_empty() {
         Ok(())
     } else {
@@ -355,7 +292,7 @@ pub async fn draft_passage(gateway: &Gateway, passage: &SeedPassage) -> Result<D
             .await
             .with_context(|| format!("{}: gọi mô hình lần {attempt}", passage.slug))?;
         prompts_sent.push(done.prompt_sent);
-        match validate_structure(parse_drafts(&done.text), n_sentences) {
+        match validate_structure(parse_drafts(&done.text), &passage.body, n_sentences) {
             Ok(drafts) => {
                 let mut out = passage.clone();
                 out.questions = drafts.into_iter().map(|d| to_seed_question(d, &sentences)).collect();
@@ -383,9 +320,9 @@ fn to_seed_question(d: Draft, sentences: &[crate::text::Sentence]) -> SeedQuesti
         kind: d.kind,
         skill: d.skill,
         prompt: d.prompt.trim().to_string(),
-        choices: d.choices,
-        answer_index: d.answer_index,
-        choice_explanations: d.choice_explanations,
+        choices: None,
+        answer_index: None,
+        choice_explanations: None,
         rubric: d.rubric,
         evidence,
         explanation: d.explanation.filter(|e| !e.trim().is_empty()),
@@ -440,7 +377,11 @@ fn exam_input(t: &ExamTemplate, p: &SeedPassage, tax: &Taxonomy) -> String {
     let mut out = String::from("KHUNG ĐỀ:\n");
     for c in &t.cau {
         let dang: Vec<String> = c.dang.iter().map(|d| format!("{d} ({})", tax.types.iter().find(|x| x.ma == *d).map_or("", |x| x.ten.as_str()))).collect();
-        out.push_str(&format!("câu {} | {} | {} điểm | {}\n", c.so, ten_muc(&c.muc), to_hundredths(c.diem).map_or_else(String::new, fmt_diem), dang.join(" hoặc ")));
+        let so_y = if exam_style::needs_two_points(c) { "2–4 ý" } else { "1–2 ý" };
+        out.push_str(&format!("câu {} | {} | {} điểm, {so_y} | {}\n", c.so, ten_muc(&c.muc), to_hundredths(c.diem).map_or_else(String::new, fmt_diem), dang.join(" hoặc ")));
+    }
+    if let Some(form) = Some(p).filter(|p| p.genre == "tho").and_then(|p| exam_style::verse_name(&p.body)) {
+        out.push_str(&format!("\nTHỂ THƠ ĐÃ ĐẾM: {form} (dùng đúng tên này, không đếm lại)\n"));
     }
     out.push_str(&format!("\nVĂN BẢN: {}\n{}", p.title, numbered_input(p).0));
     out
@@ -503,6 +444,13 @@ fn build_exam(t: &ExamTemplate, p: &SeedPassage, drafts: Vec<ExamDraft>) -> Resu
                 evidence.push(quote);
             }
         }
+        let mut rubric = d.rubric.clone();
+        for r in &mut rubric {
+            drop_nested_keys(r);
+            r.y = quote_indices(&r.y, &sentences);
+            spell_out(r);
+            r.goi_y = quote_indices(&r.goi_y, &sentences);
+        }
         cau.push(ExamFileQuestion {
             so: part.so,
             id: Some(Uuid::new_v4()),
@@ -514,13 +462,13 @@ fn build_exam(t: &ExamTemplate, p: &SeedPassage, drafts: Vec<ExamDraft>) -> Resu
                 origin: None,
                 kind: part.loai.clone(),
                 skill: part.muc.clone(),
-                prompt: d.prompt.trim().to_string(),
+                prompt: quote_indices(d.prompt.trim(), &sentences),
                 choices: None,
                 answer_index: None,
                 choice_explanations: None,
-                rubric: Some(d.rubric.clone()),
+                rubric: Some(rubric),
                 evidence,
-                explanation: d.explanation.clone().filter(|e| !e.trim().is_empty()),
+                explanation: d.explanation.as_deref().filter(|e| !e.trim().is_empty()).map(|e| quote_indices(e, &sentences)),
                 review: None,
             },
         });
@@ -535,27 +483,110 @@ fn build_exam(t: &ExamTemplate, p: &SeedPassage, drafts: Vec<ExamDraft>) -> Resu
     if errs.is_empty() { Ok(file) } else { Err(errs) }
 }
 
-/// Soạn một đề tự luận theo khung cho một văn bản (thử lại 1 lần kèm danh sách lỗi). Trả tệp đề nháp
+/// Số lượt soạn một đề: lượt đầu và hai lượt sửa theo danh sách lỗi.
+const EXAM_ATTEMPTS: usize = 3;
+
+/// Gọi mô hình soạn đề; dịch vụ báo hết hạn mức theo phút hay quá tải thì đợi rồi gọi lại (lệnh chạy
+/// tay, không có học sinh chờ).
+async fn send_waiting(gateway: &Gateway, session: &mut ShieldSession, text: &str) -> Result<Completion, GatewayError> {
+    for wait in [20, 40] {
+        match gateway.send(session, Task::DraftExam, text).await {
+            Err(GatewayError::Provider(e)) if e.is_temporary() => tokio::time::sleep(std::time::Duration::from_secs(wait)).await,
+            done => return done,
+        }
+    }
+    gateway.send(session, Task::DraftExam, text).await
+}
+
+/// Đổi số thứ tự `[2]` mô hình lỡ viết vào lời văn thành dòng thơ, câu văn được trích: học sinh không
+/// thấy các số này. Lời văn đã trích sẵn dòng đó thì chỉ bỏ số.
+fn quote_indices(text: &str, sentences: &[crate::text::Sentence]) -> String {
+    let mut out = String::new();
+    let mut rest = text;
+    while let Some(at) = rest.find('[') {
+        let (before, tail) = rest.split_at(at);
+        out.push_str(before);
+        let found = tail[1..].split_once(']').and_then(|(n, after)| Some((sentences.get(n.parse::<usize>().ok()?)?, after)));
+        match found {
+            Some((s, after)) => {
+                let quote = s.text.trim().trim_end_matches(['.', ',', ';', ':']);
+                if text.contains(quote) {
+                    out.truncate(out.trim_end().len());
+                    // "hai dòng thơ [4] và [5]: “…”" → "hai dòng thơ: “…”".
+                    if let Some(at) = out.strip_suffix("và").map(|o| o.trim_end().len()) {
+                        out.truncate(at);
+                    }
+                } else {
+                    out.push_str(&format!("“{quote}”"));
+                }
+                rest = after;
+            }
+            None => {
+                out.push('[');
+                rest = &tail[1..];
+            }
+        }
+    }
+    out + rest
+}
+
+/// Ý ghi cụt ("Tác dụng", "Lí giải") thì thêm vài từ khoá vào nội dung ý: người duyệt và mô hình chấm chỉ
+/// đọc `y`, không thấy từ khoá.
+fn spell_out(p: &mut RubricPoint) {
+    let y = syllables(&p.y);
+    if !p.tu_khoa.iter().any(|k| contains_seq(&y, &syllables(k))) {
+        let vi_du: Vec<&str> = p.tu_khoa.iter().take(4).map(String::as_str).collect();
+        p.y = format!("{} (ví dụ: {})", p.y.trim().trim_end_matches(['.', ':']), vi_du.join("; "));
+    }
+}
+
+/// Ý đếm số lượng: bỏ từ khoá chứa trọn một từ khoá ngắn hơn ("tà áo bạc" khi đã có "áo bạc"). Bản
+/// ngắn khớp cả hai cách viết, giữ cả hai thì một đáp án bị đếm hai lần.
+fn drop_nested_keys(p: &mut RubricPoint) {
+    if p.so_can.is_none() {
+        return;
+    }
+    let keys: Vec<Vec<String>> = p.tu_khoa.iter().map(|k| syllables(k)).collect();
+    let mut i = 0;
+    p.tu_khoa.retain(|_| {
+        let nested = (0..keys.len()).any(|j| j != i && contains_seq(&keys[i], &keys[j]) && (keys[j].len() < keys[i].len() || j < i));
+        i += 1;
+        !nested
+    });
+}
+
+/// Soạn một đề tự luận theo khung cho một văn bản (thử lại 2 lần kèm danh sách lỗi). Trả tệp đề nháp
 /// và số lần gọi mô hình.
 pub async fn draft_exam(gateway: &Gateway, t: &ExamTemplate, passage: &SeedPassage, tax: &Taxonomy) -> Result<(ExamFile, usize)> {
     let input = exam_input(t, passage, tax);
     precheck_exam(t, passage, &input)?;
     let mut session = ShieldSession::new();
     let mut last: Vec<String> = Vec::new();
-    for attempt in 1..=2 {
+    // Câu đã đạt ở lượt trước được giữ, để lượt sửa không làm hỏng câu đang đúng.
+    let mut kept: Vec<ExamDraft> = Vec::new();
+    for attempt in 1..=EXAM_ATTEMPTS {
         let text = if last.is_empty() {
             input.clone()
         } else {
             let note: String = format!("\nLẦN TRƯỚC CÒN SAI (sửa các chỗ này, vẫn trả đủ {} câu): {}", t.cau.len(), last.join("; ")).chars().take(RETRY_NOTE_BUDGET).collect();
             format!("{input}{note}")
         };
-        let done = gateway.send(&mut session, Task::DraftExam, &text).await.with_context(|| format!("{}: gọi mô hình lần {attempt}", passage.slug))?;
-        match build_exam(t, passage, parse_exam_drafts(&done.text)) {
+        let done = send_waiting(gateway, &mut session, &text).await.with_context(|| format!("{}: gọi mô hình lần {attempt}", passage.slug))?;
+        let fresh = parse_exam_drafts(&done.text).into_iter().filter(|d| kept.iter().all(|k| k.so != d.so)).collect::<Vec<_>>();
+        let drafts: Vec<ExamDraft> = kept.drain(..).chain(fresh).collect();
+        match build_exam(t, passage, drafts.clone()) {
             Ok(file) => return Ok((file, attempt)),
-            Err(errs) => last = errs,
+            Err(errs) => {
+                let bad = |so: i16| errs.iter().any(|e| [format!("câu {so} "), format!("câu {so}:"), format!("thiếu câu {so} ")].iter().any(|p| e.starts_with(p.as_str())));
+                // Lỗi không gắn với câu nào thì không biết câu nào đúng: soạn lại hết.
+                if errs.iter().all(|e| e.starts_with("câu ") || e.starts_with("thiếu câu ")) {
+                    kept = drafts.into_iter().filter(|d| !bad(d.so)).collect();
+                }
+                last = errs;
+            }
         }
     }
-    bail!("{}: đề soạn 2 lần vẫn chưa đạt khung {}, không ghi tệp:\n  {}", passage.slug, t.code, last.join("\n  "))
+    bail!("{}: đề soạn {EXAM_ATTEMPTS} lần vẫn chưa đạt khung {}, không ghi tệp:\n  {}", passage.slug, t.code, last.join("\n  "))
 }
 
 /// Lệnh `draft-content --exam` cho một tệp văn bản: ghi `<out_dir>/<slug>.json`. Không ghi gì khi có
@@ -583,14 +614,13 @@ mod tests {
     use super::*;
     use serde_json::json;
 
+    const BAI: &str = "Rừng mọc ven biển. Nước dâng mỗi ngày hai lần. Trời se lạnh, lá rụng đầy sân.";
+
     /// 5 câu đúng cấu trúc cho một văn bản 12 câu.
     fn good() -> Vec<Value> {
-        let mcq = |skill: &str, answer: i32| {
-            let mut ex = vec![json!("Văn bản không nói vậy."); 4];
-            ex[answer as usize] = Value::Null;
-            json!({"kind": "mcq", "skill": skill, "prompt": "Chi tiết nào có trong văn bản?",
-                   "choices": ["Rừng mọc ven biển", "Trên núi cao", "Giữa sa mạc", "Ven hồ trên núi"],
-                   "answer_index": answer, "choice_explanations": ex, "evidence": [0], "explanation": "Câu [0] nêu rõ."})
+        let find = |prompt: &str, key: &str| {
+            json!({"kind": "short", "skill": "nhan_biet", "prompt": prompt, "evidence": [0], "explanation": "Câu đầu nêu rõ.",
+                   "rubric": [{"y": "Ghi đúng chi tiết", "tu_khoa": [key], "goi_y": "Em đọc lại câu mở đầu.", "trong_so": 1}]})
         };
         let short = |skill: &str, prompt: &str| {
             json!({"kind": "short", "skill": skill, "prompt": prompt, "evidence": [3, 4], "rubric": [
@@ -599,10 +629,10 @@ mod tests {
             ]})
         };
         vec![
-            mcq("nhan_biet", 0),
-            mcq("nhan_biet", 1),
-            mcq("thong_hieu", 2),
+            find("Rừng trong văn bản mọc ở đâu?", "ven biển"),
+            find("Nước dâng mấy lần mỗi ngày?", "hai lần"),
             short("thong_hieu", "Cảnh trong bài có gì đặc biệt?"),
+            short("thong_hieu", "Chi tiết lá rụng gợi điều gì?"),
             short("van_dung", "Em hãy viết đoạn văn 5–7 dòng nêu cảm nhận."),
         ]
     }
@@ -612,16 +642,16 @@ mod tests {
     }
 
     fn err(items: Vec<Value>) -> Missing {
-        validate_structure(drafts(items), 12).unwrap_err()
+        validate_structure(drafts(items), BAI, 12).unwrap_err()
     }
 
     #[test]
     fn du_5_cau_dung_thu_tu_ke_ca_khi_mo_hinh_tron_thu_tu() {
         let mut items = good();
         items.reverse();
-        let ok = validate_structure(drafts(items), 12).unwrap();
+        let ok = validate_structure(drafts(items), BAI, 12).unwrap();
         let got: Vec<(&str, &str)> = ok.iter().map(|d| (d.skill.as_str(), d.kind.as_str())).collect();
-        assert_eq!(got, SLOTS.iter().map(|s| (s.0, s.1)).collect::<Vec<_>>());
+        assert_eq!(got, SLOTS.map(|s| (s.0, "short")));
         assert!(ok[4].prompt.contains("5–7 dòng"));
     }
 
@@ -633,45 +663,33 @@ mod tests {
     }
 
     #[test]
-    fn thieu_cau_thong_hieu_tra_loi_ngan() {
-        // Mô hình trả 2 câu vận dụng, không có câu thông hiểu trả lời ngắn.
+    fn thieu_mot_cau_thong_hieu() {
+        // Mô hình trả 2 câu vận dụng, chỉ có một câu thông hiểu.
         let mut items = good();
         items[3]["skill"] = json!("van_dung");
         let m = err(items);
-        assert_eq!(m.slots, vec!["thông hiểu, trả lời ngắn"]);
-        assert!(m.to_string().starts_with("thiếu: thông hiểu, trả lời ngắn"), "{m}");
+        assert_eq!(m.slots, vec!["thông hiểu"]);
+        assert!(m.to_string().starts_with("thiếu: thông hiểu"), "{m}");
     }
 
     #[test]
-    fn chi_tra_4_cau() {
+    fn chi_tra_4_cau_hoac_tra_trac_nghiem() {
         let mut items = good();
         items.remove(1);
-        assert_eq!(err(items).slots, vec!["nhận biết, trắc nghiệm"]);
-    }
-
-    #[test]
-    fn thieu_giai_thich_mot_phuong_an_sai() {
+        assert_eq!(err(items).slots, vec!["nhận biết"]);
         let mut items = good();
-        items[0]["choice_explanations"][2] = Value::Null;
+        items[0] = json!({"kind": "mcq", "skill": "nhan_biet", "prompt": "Rừng mọc ở đâu?", "choices": ["Ven biển", "Trên núi"], "answer_index": 0, "evidence": [0]});
         let m = err(items);
-        assert!(m.to_string().contains("thiếu giải thích phương án C"), "{m}");
+        assert_eq!(m.slots, vec!["nhận biết"]);
+        assert!(m.to_string().contains("chỉ có câu tự luận"), "{m}");
     }
 
     #[test]
-    fn giai_thich_phuong_an_sai_chua_nguyen_van_dap_an() {
+    fn chep_van_ban_la_du_diem_thi_bi_loai() {
         let mut items = good();
-        // Đáp án là A "Rừng mọc ven biển"; giải thích phương án B chép lại (không dấu vẫn bị bắt).
-        items[0]["choice_explanations"][1] = json!("Sai, vì đúng ra là rung moc ven bien.");
-        let m = err(items);
-        assert!(m.to_string().contains("giải thích phương án B chứa nguyên văn đáp án"), "{m}");
-    }
-
-    #[test]
-    fn vi_tri_dap_an_duoc_de_trong() {
-        let mut items = good();
-        items[0]["choice_explanations"][0] = json!("Đúng vì câu đầu nói vậy.");
-        let ok = validate_structure(drafts(items), 12).unwrap();
-        assert_eq!(ok[0].choice_explanations.as_ref().unwrap()[0], None);
+        items[2]["rubric"][0]["tu_khoa"] = json!(["se lạnh"]);
+        items[2]["rubric"][1]["tu_khoa"] = json!(["lá rụng"]);
+        assert!(err(items).to_string().contains("quá dễ"));
     }
 
     #[test]
@@ -695,28 +713,28 @@ mod tests {
         let mut items = good();
         items[2]["evidence"] = json!([40]);
         let m = err(items);
-        assert_eq!(m.slots, vec!["thông hiểu, trắc nghiệm"]);
+        assert_eq!(m.slots, vec!["thông hiểu"]);
         assert!(m.to_string().contains("căn cứ câu 40 ngoài văn bản (văn bản có 12 câu"), "{m}");
     }
 
     #[test]
-    fn rubric_2_den_4_y_trong_so_duong_va_4_lua_chon() {
+    fn so_y_cua_rubric_theo_muc_va_trong_so_duong() {
         let mut items = good();
         items[3]["rubric"].as_array_mut().unwrap().truncate(1);
         assert!(err(items).to_string().contains("rubric cần 2–4 ý, có 1"));
         let mut items = good();
+        items[0]["rubric"] = json!([]);
+        assert!(err(items).to_string().contains("rubric cần 1–4 ý, có 0"));
+        let mut items = good();
         items[4]["rubric"][0]["trong_so"] = json!(0);
         assert!(err(items).to_string().contains("ý 1: trọng số phải dương"));
-        let mut items = good();
-        items[1]["choices"].as_array_mut().unwrap().pop();
-        assert!(err(items).to_string().contains("cần đúng 4 lựa chọn, có 3"));
     }
 
     #[test]
     fn cau_van_dung_luon_ghi_5_7_dong() {
         let mut items = good();
         items[4]["prompt"] = json!("Em rút ra bài học gì?");
-        let ok = validate_structure(drafts(items), 12).unwrap();
+        let ok = validate_structure(drafts(items), BAI, 12).unwrap();
         assert_eq!(ok[4].prompt, "Em rút ra bài học gì? (Viết 5–7 dòng.)");
         assert!(asks_five_to_seven_lines("Viết đoạn văn 5 - 7 dong"));
     }
@@ -730,5 +748,32 @@ mod tests {
         assert!(parse_source("x", "---\ntitle: X\nlicense: original\ngenre: tho\n---\nA").unwrap_err().to_string().contains("'grade'"));
         assert!(parse_source("x", "---\ntitel: X\n---\nA").unwrap_err().to_string().contains("titel"));
         assert!(parse_source("Có Dấu", "---\n---\nA").is_err());
+    }
+
+    #[test]
+    fn dap_an_long_nhau_chi_giu_ban_ngan() {
+        let mut p: RubricPoint = serde_json::from_value(json!({ "y": "Ba hình ảnh", "tu_khoa": ["áo bạc", "tà áo bạc", "tay chai sạn", "nụ cười", "nụ cười"], "goi_y": "Đọc khổ ba.", "so_can": 3 })).unwrap();
+        drop_nested_keys(&mut p);
+        assert_eq!(p.tu_khoa, ["áo bạc", "tay chai sạn", "nụ cười"]);
+    }
+
+    #[test]
+    fn so_thu_tu_trong_loi_van_doi_thanh_trich_dan() {
+        let s = split_sentences("Lúa nghiêng bông trĩu,\nLiềm đưa xoèn xoẹt nhịp mau,", true);
+        assert_eq!(quote_indices("Tìm từ láy trong dòng thơ [1].", &s), "Tìm từ láy trong dòng thơ “Liềm đưa xoèn xoẹt nhịp mau”.");
+        assert_eq!(quote_indices("Dòng thơ [0] “Lúa nghiêng bông trĩu” gợi gì?", &s), "Dòng thơ “Lúa nghiêng bông trĩu” gợi gì?");
+        assert_eq!(quote_indices("Hai dòng thơ [0] và [1]: “Lúa nghiêng bông trĩu, / Liềm đưa xoèn xoẹt nhịp mau” có gì hay?", &s), "Hai dòng thơ: “Lúa nghiêng bông trĩu, / Liềm đưa xoèn xoẹt nhịp mau” có gì hay?");
+        assert_eq!(quote_indices("Dòng [9] và [HO_TEN_1]", &s), "Dòng [9] và [HO_TEN_1]");
+    }
+
+    #[test]
+    fn y_ghi_cut_duoc_them_vi_du() {
+        let y = |y: &str| {
+            let mut p: RubricPoint = serde_json::from_value(json!({ "y": y, "tu_khoa": ["sinh động", "gần gũi"], "goi_y": "?" })).unwrap();
+            spell_out(&mut p);
+            p.y
+        };
+        assert_eq!(y("Tác dụng."), "Tác dụng (ví dụ: sinh động; gần gũi)");
+        assert_eq!(y("Làm câu thơ sinh động"), "Làm câu thơ sinh động");
     }
 }

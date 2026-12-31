@@ -26,7 +26,7 @@
 use std::path::{Path, PathBuf};
 
 use anyhow::{bail, Context};
-use readclue_server::content::{check, upsert, SeedPassage, Sources};
+use readclue_server::content::{check, practice_problems, upsert, SeedPassage, Sources};
 use readclue_server::coverage::Coverage;
 use readclue_server::exam::{self, ExamFile, ExamTemplate};
 use readclue_server::exam_bank::{self, BankFile, Taxonomy};
@@ -143,6 +143,11 @@ async fn main() -> anyhow::Result<()> {
 
     let taxonomy = find_taxonomy(taxonomy_path)?;
     check_style(&templates, &exams, taxonomy.as_ref())?;
+    let practice: Vec<String> = passages.iter().flat_map(|(_, p)| practice_problems(p)).collect();
+    if !practice.is_empty() {
+        eprintln!("\nLỗi câu hỏi bài luyện:\n{}", practice.join("\n"));
+        bail!("{} lỗi câu hỏi bài luyện", practice.len());
+    }
     let practice_slugs: Vec<&str> = passages.iter().map(|(_, p)| p.slug.as_str()).collect();
     for (e, (t, c)) in exams.iter().zip(exam::check_set(&templates, &exams, &practice_slugs)?) {
         let status = if c.open_problems.is_empty() {

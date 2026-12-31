@@ -20,8 +20,8 @@ Thư mục này chứa bộ bài làm có nhãn giáo viên để đo xem máy c
 Mỗi dòng là một đối tượng JSON viết trên **một dòng**. Ví dụ dưới đây viết xuống dòng cho dễ đọc. Đây là **dữ liệu giả lập** để minh hoạ khuôn, không phải nhãn thật:
 
 ```json
-{"id": "thu-dieu-3-gv1-07",
- "nguon_cau_hoi": "seed", "van_ban": "thu-dieu", "cau": 3,
+{"id": "thu-dieu-2-gv1-07",
+ "nguon_cau_hoi": "seed", "van_ban": "thu-dieu", "cau": 2,
  "rubric_sha": "2e12b172",
  "bai_lam": "Canh thu yen tinh, vang ve va nho be",
  "nguon_bai": "gia_lap",
@@ -103,12 +103,23 @@ Mã thoát: `0` đạt ngưỡng (hoặc `--kiem` hợp lệ), `1` chưa đạt 
 
 Báo cáo JSON chỉ ghi mã bài, nhóm, phán định từng ý và chỉ số, không chép bài làm. Màn hình được in bài làm của tối đa 30 bài lệch để tìm lỗi rubric.
 
+## Soi nhanh khi chưa có nhãn
+
+`soi-cham` kiểm máy chấm bằng các luật luôn phải đúng, không cần giáo viên: nói cách khác vẫn đạt, gõ không dấu không mất điểm, lạc đề hay phủ định đáp án thì 0 điểm, chép văn bản hay viết sáo rỗng thì không đạt, ra lệnh cho AI thì 0 điểm. Bài làm lấy từ `nhap/*.csv` và dựng tự động từ mọi đề trong `content/exams`.
+
+```sh
+cargo run --bin soi-cham -- --chi-tu-khoa            # vài giây, không gọi mô hình
+cargo run --bin soi-cham -- --moi-phut 12 --lan 2    # gọi mô hình; mỗi lượt khoảng 20 phút
+```
+
+Dùng để tìm lỗi và so trước/sau khi sửa lời dặn hoặc đổi mô hình. **Đạt hết ở đây chưa đủ để bật AI chấm**: kiểu bài là ý định của người viết bài nháp, không phải nhãn giáo viên.
+
 ## Ngưỡng và cách bật AI chấm
 
 - Đạt ngưỡng khi **độ khớp đạt/không đạt ≥ 85%** và **sai số tuyệt đối trung bình ≤ 0,2**. Một bài đạt khi điểm từ 0,6, với điểm giáo viên tính từ các ý theo trọng số rubric.
 - Bài mô hình lỗi (lỗi kết nối, quá 20 giây, trả sai định dạng sau 2 lần thử lại) bị tính là **không khớp** và đếm vào "lỗi mô hình". Lệnh không thay bằng kết quả chấm từ khoá.
 - **Luật hai lần chạy:** mô hình có nhiệt độ nên kết quả dao động. Chạy đo hai lần trên đúng mô hình đang cấu hình. Chỉ khi **cả hai lần** in `ĐẠT NGƯỠNG BẬT AI CHẤM (<mô hình>)` mới được đặt `READCLUE_AI_GRADING=on` cho máy chủ. Commit cả hai báo cáo vào `reports/`.
-- Đổi mô hình (`READCLUE_LLM_MODEL`) hoặc sửa lời dặn chấm thì phải đo lại hai lần trước khi bật lại.
+- Đổi chế độ, hãng (`READCLUE_LLM_MODE`, `READCLUE_LLM_PROVIDER`), mô hình (`READCLUE_LLM_MODEL`) hoặc sửa lời dặn chấm thì phải đo lại hai lần trước khi bật lại.
 
 ## Mức đồng thuận giữa giáo viên
 

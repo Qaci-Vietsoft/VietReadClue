@@ -138,7 +138,7 @@ describe("trang Kho đề", () => {
     for (const c of cards()) {
       const line = c.querySelector(".bank-source")!.textContent!;
       expect(line).toMatch(/ · Vào 10 · .+ 2026/);
-      expect([...c.querySelectorAll(".chip")].some((x) => x.textContent === "Thơ")).toBe(true);
+      expect([...c.querySelectorAll(".genre-word")].some((x) => x.textContent === "Thơ")).toBe(true);
     }
     const official = cards().filter((c) => c.querySelector(".bank-source")!.textContent!.startsWith("Đề chính thức"));
     expect(official.map((c) => c.querySelector(".bank-source")!.textContent!.split(" · Sở")[0]).sort((x, y) => x.localeCompare(y, "vi"))).toEqual([

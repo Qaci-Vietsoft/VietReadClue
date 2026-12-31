@@ -11,129 +11,6 @@
   "body": "Rừng ngập mặn là kiểu rừng mọc ở vùng đất bùn ven biển và cửa sông, nơi nước triều lên xuống mỗi ngày. Các loài cây như đước, mắm, bần có thể sống trong nước lợ, điều mà phần lớn cây trên cạn không làm được.\nĐiểm đặc biệt dễ thấy nhất là bộ rễ. Rễ đước tỏa ra như những chiếc chân chống, giữ cây đứng vững trên nền bùn mềm. Rễ mắm lại nhô lên khỏi mặt bùn như những chiếc bút chì, giúp cây hô hấp khi đất ngập nước.\nRừng ngập mặn được ví như lá chắn xanh của vùng ven biển. Những hàng cây dày đặc làm giảm sức mạnh của sóng và gió bão trước khi chúng tràn vào đất liền. Bộ rễ chằng chịt giữ đất, hạn chế sạt lở bờ biển.\nRừng còn là nơi sinh sống và sinh sản của nhiều loài tôm, cua, cá. Vì vậy, sinh kế của nhiều gia đình ven biển gắn chặt với rừng. Ngoài ra, đất bùn dưới rừng ngập mặn tích trữ một lượng lớn các-bon, góp phần làm chậm biến đổi khí hậu.\nDù quý giá như vậy, rừng ngập mặn ở nhiều nơi đã bị thu hẹp do chặt phá để nuôi tôm, lấy củi hoặc xây dựng. Trồng lại và bảo vệ rừng ngập mặn vì thế là việc làm cần thiết cho cả thiên nhiên và con người.",
   "questions": [
     {
-      "kind": "mcq",
-      "skill": "nhan_biet",
-      "prompt": "Rừng ngập mặn thường mọc ở đâu?",
-      "choices": [
-        "Vùng đất bùn ven biển và cửa sông",
-        "Trên núi cao",
-        "Giữa sa mạc",
-        "Ven hồ nước ngọt trên núi"
-      ],
-      "answer_index": 0,
-      "evidence": [
-        "mọc ở vùng đất bùn ven biển và cửa sông"
-      ],
-      "explanation": "Câu mở đầu văn bản nêu nơi rừng ngập mặn mọc."
-    },
-    {
-      "kind": "mcq",
-      "skill": "nhan_biet",
-      "prompt": "Rễ mắm nhô lên khỏi mặt bùn có tác dụng gì?",
-      "choices": [
-        "Giữ cây khỏi đổ",
-        "Giúp cây hô hấp khi đất ngập nước",
-        "Hút nước ngọt",
-        "Làm tổ cho chim"
-      ],
-      "answer_index": 1,
-      "evidence": [
-        "Rễ mắm lại nhô lên khỏi mặt bùn"
-      ],
-      "explanation": "Đoạn thứ hai: rễ mắm giúp cây hô hấp khi đất ngập nước."
-    },
-    {
-      "kind": "mcq",
-      "skill": "thong_hieu",
-      "prompt": "Vì sao rừng ngập mặn được ví như “lá chắn xanh”?",
-      "choices": [
-        "Vì làm giảm sức sóng, gió bão và giữ đất ven biển",
-        "Vì cây có lá rất to",
-        "Vì rừng ngăn người ra biển",
-        "Vì rừng xanh quanh năm"
-      ],
-      "answer_index": 0,
-      "evidence": [
-        "làm giảm sức mạnh của sóng",
-        "Bộ rễ chằng chịt giữ đất"
-      ],
-      "explanation": "Đoạn thứ ba giải thích hình ảnh “lá chắn xanh”."
-    },
-    {
-      "kind": "short",
-      "skill": "thong_hieu",
-      "prompt": "Nêu hai lợi ích của rừng ngập mặn đối với con người.",
-      "rubric": [
-        {
-          "y": "Chắn sóng, bão, chống sạt lở",
-          "tu_khoa": [
-            "chắn sóng",
-            "giảm sóng",
-            "sóng",
-            "bão",
-            "sạt lở",
-            "giữ đất",
-            "lá chắn"
-          ],
-          "goi_y": "Đoạn thứ ba nói rừng bảo vệ đất liền trước những gì?"
-        },
-        {
-          "y": "Nguồn sống thủy sản, sinh kế, tích trữ các-bon",
-          "tu_khoa": [
-            "tôm",
-            "cua",
-            "cá",
-            "sinh kế",
-            "thủy sản",
-            "các-bon",
-            "carbon",
-            "khí hậu"
-          ],
-          "goi_y": "Ngoài chắn sóng, rừng còn mang lại gì cho các gia đình ven biển?"
-        }
-      ],
-      "evidence": [
-        "lá chắn xanh",
-        "sinh kế của nhiều gia đình ven biển"
-      ]
-    },
-    {
-      "kind": "short",
-      "skill": "van_dung",
-      "prompt": "Nếu được đề xuất một việc làm để bảo vệ rừng ngập mặn ở một địa phương ven biển, em sẽ đề xuất gì và vì sao? (5–7 dòng)",
-      "rubric": [
-        {
-          "y": "Đề xuất cụ thể",
-          "tu_khoa": [
-            "trồng",
-            "bảo vệ",
-            "không chặt",
-            "tuyên truyền",
-            "cấm",
-            "giữ gìn",
-            "trồng lại"
-          ],
-          "goi_y": "Văn bản nêu những nguyên nhân làm rừng bị thu hẹp. Việc làm của em có thể ngăn nguyên nhân nào?"
-        },
-        {
-          "y": "Lí do gắn với văn bản",
-          "tu_khoa": [
-            "vì",
-            "bởi",
-            "chắn sóng",
-            "bão",
-            "sinh kế",
-            "các-bon",
-            "khí hậu"
-          ],
-          "goi_y": "Hãy giải thích vì sao việc đó quan trọng, dựa vào lợi ích của rừng trong văn bản."
-        }
-      ],
-      "evidence": [
-        "bị thu hẹp do chặt phá"
-      ]
-    },
-    {
       "id": "8ec56dbf-8bb5-5a15-b69c-e8b6e8c1fbd1",
       "origin": "ai",
       "kind": "short",
@@ -177,6 +54,51 @@
       "explanation": "Rừng bị chặt phá để nuôi tôm, lấy củi hoặc xây dựng."
     },
     {
+      "id": "b0e08622-c1fc-557f-a389-d402693c8645",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao tác giả ví rừng ngập mặn như “lá chắn xanh của vùng ven biển”? Cách ví ấy cho thấy thái độ gì của người viết?",
+      "rubric": [
+        {
+          "y": "Rừng che chở đất liền trước sóng, gió bão",
+          "tu_khoa": [
+            "che chở",
+            "bảo vệ đất liền",
+            "bảo vệ con người",
+            "bảo vệ bờ biển",
+            "bảo vệ người dân",
+            "ngăn sóng",
+            "chắn sóng",
+            "cản sóng",
+            "chắn gió",
+            "chống bão",
+            "chống sạt lở"
+          ],
+          "goi_y": "Cái khiên dùng để làm gì? Rừng làm việc ấy cho ai?"
+        },
+        {
+          "y": "Đề cao, trân trọng vai trò của rừng",
+          "tu_khoa": [
+            "trân trọng",
+            "đề cao",
+            "ca ngợi",
+            "yêu quý",
+            "quan trọng",
+            "biết ơn",
+            "tự hào",
+            "coi trọng",
+            "khâm phục"
+          ],
+          "goi_y": "Người viết nhìn rừng như một bãi cây thường hay như điều gì hơn thế?"
+        }
+      ],
+      "evidence": [
+        "Rừng ngập mặn được ví như lá chắn xanh của vùng ven biển"
+      ],
+      "explanation": "“Lá chắn” gợi sự che chở trước sóng gió, “xanh” là màu của rừng; cách ví đề cao vai trò của rừng ngập mặn."
+    },
+    {
       "id": "1f66ef41-63df-5b40-856e-d05284079243",
       "origin": "ai",
       "kind": "short",
@@ -216,6 +138,51 @@
         "Rễ mắm lại nhô lên khỏi mặt bùn như những chiếc bút chì, giúp cây hô hấp khi đất ngập nước"
       ],
       "explanation": "Hai hình ảnh quen thuộc giúp dễ hình dung hình dáng và công dụng của từng loại rễ."
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Nếu được đề xuất một việc làm để bảo vệ rừng ngập mặn ở một địa phương ven biển, em sẽ đề xuất gì và vì sao? (5–7 dòng)",
+      "rubric": [
+        {
+          "y": "Đề xuất cụ thể",
+          "tu_khoa": [
+            "trồng thêm",
+            "trồng lại rừng",
+            "trồng rừng",
+            "trồng cây",
+            "không chặt",
+            "ngừng chặt",
+            "cấm chặt",
+            "tuyên truyền",
+            "xử phạt",
+            "vận động",
+            "dọn rác",
+            "giữ gìn"
+          ],
+          "goi_y": "Văn bản nêu những nguyên nhân làm rừng bị thu hẹp. Việc làm của em ngăn được nguyên nhân nào?"
+        },
+        {
+          "y": "Lí do gắn với lợi ích của rừng",
+          "tu_khoa": [
+            "chắn sóng",
+            "chống bão",
+            "chống sạt lở",
+            "bảo vệ đất liền",
+            "giữ được đất",
+            "nơi ở của tôm",
+            "có tôm cá",
+            "nguồn sống",
+            "sinh kế",
+            "khí hậu",
+            "hấp thụ"
+          ],
+          "goi_y": "Việc ấy giữ được điều tốt đẹp nào mà văn bản đã nêu?"
+        }
+      ],
+      "evidence": [
+        "bị thu hẹp do chặt phá"
+      ]
     }
   ]
 }

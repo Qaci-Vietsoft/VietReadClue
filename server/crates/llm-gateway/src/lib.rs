@@ -19,9 +19,11 @@ mod gateway;
 mod local_model;
 mod provider;
 mod sealed;
+mod vendor;
 
 pub use fake::{DeterministicFakeProvider, NOT_FOUND};
 pub use gateway::{Completion, Gateway, GatewayError};
-pub use local_model::{LocalModelProvider, MAX_INPUT_CHARS};
+pub use local_model::{system_prompt, LocalModelProvider, MAX_INPUT_CHARS};
 pub use provider::{ModelProvider, ProviderError, RealModelProvider};
 pub use sealed::{ModelReply, SealedPrompt, Task};
+pub use vendor::Vendor;

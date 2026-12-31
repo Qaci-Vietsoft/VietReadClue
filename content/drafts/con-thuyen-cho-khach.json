@@ -1,0 +1,205 @@
+{
+  "slug": "con-thuyen-cho-khach",
+  "title": "Con thuyền chở khách",
+  "author": "Nhóm ReadClue",
+  "source": "Truyện ngắn viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 6,
+  "body": "Mưa tạnh, con mương trước nhà đầy ăm ắp. Tôi gấp thuyền giấy, thằng Bin em tôi cũng gấp. Luật chơi rất đơn giản: thả cùng lúc ở gốc cau, thuyền nào tới cống trước thì thắng.\nVán đầu, thuyền tôi lướt vèo vèo. Thuyền của Bin đi được một đoạn thì nghiêng, quay tròn, rồi chìm nghỉm. Ván thứ hai cũng thế. Đến ván thứ năm thì tôi bắt đầu chán, vì thắng mãi cũng buồn.\n“Em gấp sai rồi,” tôi bảo. “Đưa đây anh xem.”\nTôi mở con thuyền ướt của nó ra. Gấp đúng, không sai nếp nào. Nhưng trong lòng thuyền có một viên sỏi, một cọng cỏ và một con kiến đang bò cuống lên.\n“Em chở khách mà,” Bin nói. “Anh kiến muốn sang bên kia. Viên sỏi là cái va li.”\nTôi định cười, nhưng nhìn mặt nó thì thôi. Suốt năm ván, nó chẳng hề đua với tôi. Nó đang làm một việc khác, và lần nào thuyền chìm nó cũng lội xuống vớt anh kiến lên trước, rồi mới nhặt thuyền.\nVán thứ sáu, tôi gấp một con thuyền thật to bằng cả tờ báo, đáy lót lá chuối. Hai anh em không thả cho nó trôi. Chúng tôi lội hai bên, tay vịn mạn thuyền, đưa anh kiến và cái va li sang tận bờ bên kia.\nHôm đó không ai tới cống trước.",
+  "questions": [
+    {
+      "id": "f141317e-22b8-5621-bbda-da4d61a43d12",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Truyện được kể theo ngôi thứ mấy? Dấu hiệu nào giúp em nhận ra?",
+      "rubric": [
+        {
+          "y": "Ngôi thứ nhất",
+          "tu_khoa": [
+            "ngôi thứ nhất",
+            "ngôi thứ 1",
+            "ngôi một",
+            "ngôi 1"
+          ],
+          "goi_y": "Người kể có mặt trong truyện không?"
+        },
+        {
+          "y": "Người kể xưng “tôi”",
+          "tu_khoa": [
+            "xưng tôi",
+            "xưng là tôi",
+            "từ tôi",
+            "chữ tôi",
+            "tự xưng",
+            "là nhân vật"
+          ],
+          "goi_y": "Người kể gọi mình bằng từ nào?"
+        }
+      ],
+      "evidence": [
+        "Tôi gấp thuyền giấy, thằng Bin em tôi cũng gấp."
+      ],
+      "explanation": "Người kể xưng “tôi”, là người anh trong truyện."
+    },
+    {
+      "id": "a9861312-a27d-5691-88f1-e91a5264ba95",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Trong con thuyền của Bin có những gì? Ghi lại hai thứ.",
+      "rubric": [
+        {
+          "y": "Hai trong ba thứ",
+          "tu_khoa": [
+            "viên sỏi",
+            "cọng cỏ",
+            "con kiến"
+          ],
+          "goi_y": "Đọc đoạn người anh mở con thuyền ướt ra xem.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Nhưng trong lòng thuyền có một viên sỏi, một cọng cỏ và một con kiến đang bò cuống lên."
+      ],
+      "explanation": "Trong thuyền có viên sỏi, cọng cỏ và con kiến."
+    },
+    {
+      "id": "473a78ef-92ab-5c9c-85d2-ec7036eb44a9",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chi tiết “lần nào thuyền chìm nó cũng lội xuống vớt anh kiến lên trước, rồi mới nhặt thuyền” cho em biết điều gì về Bin?",
+      "rubric": [
+        {
+          "y": "Bin nhân hậu, thương cả con vật nhỏ",
+          "tu_khoa": [
+            "nhân hậu",
+            "tốt bụng",
+            "thương con vật",
+            "yêu động vật",
+            "yêu thương",
+            "hiền lành",
+            "giàu tình thương",
+            "biết quan tâm",
+            "thương con kiến"
+          ],
+          "goi_y": "Bin lo cho ai trước tiên? Người như thế có tấm lòng ra sao?"
+        },
+        {
+          "y": "Với Bin, giữ lời, cứu “khách” quan trọng hơn thắng thua",
+          "tu_khoa": [
+            "quan trọng hơn",
+            "không cần thắng",
+            "không màng",
+            "không để ý thắng",
+            "không ham thắng",
+            "có trách nhiệm",
+            "coi trọng",
+            "trò chơi",
+            "tưởng tượng",
+            "không quan tâm thắng"
+          ],
+          "goi_y": "Thuyền chìm nghĩa là thua. Bin có buồn vì điều đó không? Em ấy nghĩ tới việc gì?"
+        }
+      ],
+      "evidence": [
+        "Nó đang làm một việc khác, và lần nào thuyền chìm nó cũng lội xuống vớt anh kiến lên trước, rồi mới nhặt thuyền."
+      ],
+      "explanation": "Bin lo cho “anh kiến” trước con thuyền: em nhân hậu và coi việc giúp khách hơn chuyện thắng thua."
+    },
+    {
+      "id": "f8d9ccd6-a7a8-5341-8045-de0292477d4a",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về câu kết “Hôm đó không ai tới cống trước”?",
+      "rubric": [
+        {
+          "y": "Hai anh em không còn đua nữa mà cùng làm một việc",
+          "tu_khoa": [
+            "không đua",
+            "không còn đua",
+            "không thi",
+            "cùng nhau",
+            "cùng làm",
+            "hợp sức",
+            "chung sức",
+            "chơi chung",
+            "cùng giúp"
+          ],
+          "goi_y": "Ở ván cuối, hai anh em làm gì với con thuyền to?"
+        },
+        {
+          "y": "Niềm vui nằm ở tình cảm anh em, không ở thắng thua",
+          "tu_khoa": [
+            "tình anh em",
+            "tình cảm anh em",
+            "gắn bó",
+            "vui hơn",
+            "niềm vui",
+            "hiểu em",
+            "không quan trọng",
+            "thương em",
+            "thắng thua"
+          ],
+          "goi_y": "Không có người về đích, vậy hai anh em được gì?"
+        }
+      ],
+      "evidence": [
+        "Hôm đó không ai tới cống trước."
+      ],
+      "explanation": "Cuộc đua kết thúc vì hai anh em cùng đưa “khách” sang bờ: người anh đã hiểu em, và niềm vui ấy hơn chuyện thắng."
+    },
+    {
+      "id": "15e1b687-1035-5564-89a9-8dfd6d3bdbde",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Em đã bao giờ hiểu lầm một em nhỏ hay một người bạn, rồi sau mới hiểu ra chưa? Kể lại trong 5–7 dòng và nêu điều em rút ra.",
+      "rubric": [
+        {
+          "y": "Kể tình huống hiểu lầm cụ thể",
+          "tu_khoa": [
+            "có lần",
+            "hôm ấy",
+            "hôm đó",
+            "lần đó",
+            "một lần",
+            "tưởng rằng",
+            "em tưởng",
+            "hiểu lầm",
+            "em nghĩ là",
+            "em trách",
+            "em mắng"
+          ],
+          "goi_y": "Lúc đầu em đã nghĩ sai về người ấy như thế nào?"
+        },
+        {
+          "y": "Nêu điều rút ra",
+          "tu_khoa": [
+            "rút ra",
+            "hiểu ra",
+            "nhận ra",
+            "bài học",
+            "lắng nghe",
+            "hỏi trước",
+            "không vội",
+            "đừng vội",
+            "lần sau",
+            "xin lỗi"
+          ],
+          "goi_y": "Nếu được quay lại, em sẽ làm gì trước khi kết luận?"
+        }
+      ],
+      "evidence": [
+        "Tôi định cười, nhưng nhìn mặt nó thì thôi."
+      ],
+      "explanation": "Đoạn viết cần một chuyện hiểu lầm có thật và điều em rút ra."
+    }
+  ]
+}

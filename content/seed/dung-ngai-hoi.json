@@ -11,144 +11,6 @@
   "body": "Trong lớp, có những bạn không hiểu bài nhưng vẫn ngồi im. Các bạn sợ hỏi thì bị cho là kém, sợ làm phiền thầy cô và các bạn. Theo em, chúng ta đừng ngại hỏi.\nTrước hết, hỏi là cách nhanh nhất để hiểu điều mình chưa biết. Một câu hỏi đúng lúc có thể giúp em gỡ ngay chỗ vướng, thay vì mang nó về nhà rồi loay hoay cả buổi tối.\nThứ hai, câu hỏi của em có thể giúp cả lớp. Rất có thể nhiều bạn khác cũng đang thắc mắc giống em mà chưa dám nói ra.\nThứ ba, đặt câu hỏi cho thấy em đang suy nghĩ. Nhà bác học An-be Anh-xtanh từng nói ông không có tài năng gì đặc biệt, ông chỉ rất tò mò. Người biết hỏi là người không chịu dừng lại ở chỗ chưa hiểu.\nTuy vậy, hỏi cũng cần đúng cách. Em nên tự suy nghĩ trước, đọc lại sách, rồi mới hỏi điều mình thật sự chưa rõ. Hỏi lễ phép, đúng lúc, không cắt ngang lời người khác.\nKhông ai sinh ra đã biết mọi điều. Một câu hỏi chỉ khiến em ngượng trong vài giây, còn không hỏi có thể khiến em không hiểu mãi mãi.",
   "questions": [
     {
-      "kind": "mcq",
-      "skill": "nhan_biet",
-      "prompt": "Ý kiến chính của văn bản là gì?",
-      "choices": [
-        "Chúng ta đừng ngại hỏi",
-        "Hỏi nhiều sẽ làm phiền thầy cô",
-        "Chỉ nên hỏi bạn, không nên hỏi thầy cô",
-        "Học sinh giỏi thì không cần hỏi"
-      ],
-      "answer_index": 0,
-      "choice_explanations": [
-        null,
-        "Đó là nỗi sợ của một số bạn mà người viết muốn gỡ bỏ.",
-        "Văn bản không chia ra nên hỏi ai, không nên hỏi ai.",
-        "Văn bản nói ai cũng có điều chưa biết, kể cả người giỏi."
-      ],
-      "evidence": [
-        "Theo em, chúng ta đừng ngại hỏi"
-      ],
-      "explanation": "Câu cuối đoạn đầu nêu thẳng ý kiến của người viết."
-    },
-    {
-      "kind": "mcq",
-      "skill": "nhan_biet",
-      "prompt": "Người viết đưa ra mấy lí lẽ để giải thích vì sao nên hỏi?",
-      "choices": [
-        "Ba lí lẽ",
-        "Một lí lẽ",
-        "Hai lí lẽ",
-        "Năm lí lẽ"
-      ],
-      "answer_index": 0,
-      "choice_explanations": [
-        null,
-        "Có nhiều hơn một: các đoạn bắt đầu bằng “Trước hết”, “Thứ hai”, “Thứ ba”.",
-        "Đếm lại các từ “Trước hết”, “Thứ hai”, “Thứ ba”.",
-        "Đoạn “Tuy vậy” bàn cách hỏi, không phải lí do nên hỏi."
-      ],
-      "evidence": [
-        "Trước hết, hỏi là cách nhanh nhất để hiểu điều mình chưa biết",
-        "Thứ hai, câu hỏi của em có thể giúp cả lớp",
-        "Thứ ba, đặt câu hỏi cho thấy em đang suy nghĩ"
-      ],
-      "explanation": "Các từ “Trước hết”, “Thứ hai”, “Thứ ba” đánh dấu từng lí lẽ."
-    },
-    {
-      "kind": "mcq",
-      "skill": "thong_hieu",
-      "prompt": "Người viết nhắc tới lời nhà bác học Anh-xtanh để làm gì?",
-      "choices": [
-        "Làm bằng chứng cho lí lẽ: biết hỏi là biết suy nghĩ",
-        "Giới thiệu tiểu sử nhà bác học",
-        "Khuyên học sinh học giỏi môn Vật lí",
-        "Cho thấy nhà bác học không có tài năng"
-      ],
-      "answer_index": 0,
-      "choice_explanations": [
-        null,
-        "Văn bản không kể gì về cuộc đời nhà bác học.",
-        "Văn bản không nhắc tới môn học nào.",
-        "Đó là lời khiêm tốn của ông; người viết dùng nó để đề cao sự tò mò."
-      ],
-      "evidence": [
-        "ông chỉ rất tò mò"
-      ],
-      "explanation": "Lời của một người nổi tiếng làm lí lẽ “đặt câu hỏi là đang suy nghĩ” thêm thuyết phục."
-    },
-    {
-      "kind": "short",
-      "skill": "thong_hieu",
-      "prompt": "Theo văn bản, hỏi thế nào là “đúng cách”?",
-      "rubric": [
-        {
-          "y": "Tự suy nghĩ, đọc lại sách trước khi hỏi",
-          "tu_khoa": [
-            "tự suy nghĩ",
-            "suy nghĩ trước",
-            "đọc lại sách",
-            "đọc lại",
-            "tự tìm"
-          ],
-          "goi_y": "Trước khi hỏi, em nên tự làm gì?"
-        },
-        {
-          "y": "Hỏi lễ phép, đúng lúc, không cắt ngang",
-          "tu_khoa": [
-            "lễ phép",
-            "đúng lúc",
-            "không cắt ngang",
-            "lịch sự",
-            "không ngắt lời"
-          ],
-          "goi_y": "Khi hỏi, thái độ và thời điểm cần thế nào?"
-        }
-      ],
-      "evidence": [
-        "Em nên tự suy nghĩ trước, đọc lại sách",
-        "Hỏi lễ phép, đúng lúc"
-      ]
-    },
-    {
-      "kind": "short",
-      "skill": "van_dung",
-      "prompt": "Kể một lần em đã hỏi (hoặc không dám hỏi) và điều xảy ra sau đó. Em rút ra bài học gì? Viết 3–5 câu.",
-      "rubric": [
-        {
-          "y": "Kể tình huống cụ thể",
-          "tu_khoa": [
-            "hỏi",
-            "không dám",
-            "thầy",
-            "cô",
-            "bạn",
-            "bài",
-            "lần",
-            "hôm"
-          ],
-          "goi_y": "Kể lại tình huống cụ thể."
-        },
-        {
-          "y": "Bài học rút ra",
-          "tu_khoa": [
-            "bài học",
-            "hiểu ra",
-            "nên",
-            "từ đó",
-            "rút ra",
-            "biết",
-            "sau này"
-          ],
-          "goi_y": "Sau chuyện đó em nghĩ gì?"
-        }
-      ],
-      "evidence": [
-        "chúng ta đừng ngại hỏi"
-      ]
-    },
-    {
       "id": "abfbec2d-e7fa-5fa4-846b-9fc8b23dbfbf",
       "origin": "ai",
       "kind": "short",
@@ -176,19 +38,83 @@
       "prompt": "Theo đoạn đầu, vì sao có những bạn không hiểu bài mà vẫn ngồi im? Nêu hai lí do.",
       "rubric": [
         {
-          "y": "Nêu đúng hai lí do",
+          "y": "Sợ bị cho là học kém",
           "tu_khoa": [
-            "kém",
-            "phiền"
+            "học kém",
+            "là kém",
+            "kém cỏi",
+            "là dốt",
+            "mình dốt",
+            "bị cười",
+            "bị chê",
+            "xấu hổ"
           ],
-          "goi_y": "Em tìm câu văn có từ “sợ”.",
-          "so_can": 2
+          "goi_y": "Các bạn ấy lo người khác nghĩ gì về mình?"
+        },
+        {
+          "y": "Sợ làm phiền người khác",
+          "tu_khoa": [
+            "làm phiền",
+            "phiền thầy",
+            "phiền cô",
+            "mất thời gian",
+            "mất giờ",
+            "cản trở"
+          ],
+          "goi_y": "Câu văn có từ “sợ” còn nhắc tới ai ngoài chính các bạn ấy?"
         }
       ],
       "evidence": [
         "Các bạn sợ hỏi thì bị cho là kém, sợ làm phiền thầy cô và các bạn"
       ],
       "explanation": "Các bạn sợ bị cho là kém và sợ làm phiền thầy cô, bạn bè."
+    },
+    {
+      "id": "6a56c841-1b41-5f1f-8139-39b2c9fd19d6",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Đã khuyên “đừng ngại hỏi”, vì sao tác giả còn dặn: “Hỏi lễ phép, đúng lúc, không cắt ngang lời người khác”?",
+      "rubric": [
+        {
+          "y": "Để người đọc không hiểu lầm là hỏi tuỳ tiện, hỏi bừa",
+          "tu_khoa": [
+            "tuỳ tiện",
+            "tùy tiện",
+            "hỏi bừa",
+            "hỏi lung tung",
+            "hỏi cho có",
+            "gì cũng hỏi",
+            "ỷ lại",
+            "lười suy nghĩ",
+            "mất trật tự",
+            "ảnh hưởng người khác",
+            "ảnh hưởng đến lớp",
+            "gây phiền"
+          ],
+          "goi_y": "Nếu ai nghĩ gì cũng nói ra ngay thì lớp học sẽ ra sao?"
+        },
+        {
+          "y": "Hỏi đúng mực thể hiện tôn trọng và giúp câu hỏi có ích",
+          "tu_khoa": [
+            "tôn trọng",
+            "lịch sự",
+            "hiệu quả",
+            "có ích",
+            "được lắng nghe",
+            "dễ được trả lời",
+            "sẵn lòng giải đáp",
+            "có văn hoá",
+            "có văn hóa",
+            "thiện cảm"
+          ],
+          "goi_y": "Thái độ của em ảnh hưởng thế nào tới người nghe và tới điều em nhận lại?"
+        }
+      ],
+      "evidence": [
+        "Hỏi lễ phép, đúng lúc, không cắt ngang lời người khác"
+      ],
+      "explanation": "Lời dặn làm rõ “đừng ngại hỏi” không phải là hỏi tuỳ tiện: hỏi có suy nghĩ, có thái độ đúng thì câu hỏi mới có ích."
     },
     {
       "id": "26c081ea-7e5c-52d3-b4c9-e6cb68fb1b86",
@@ -207,7 +133,11 @@
             "qua nhanh",
             "tạm thời",
             "một lúc",
-            "không đáng kể"
+            "không đáng kể",
+            "một chút",
+            "một tí",
+            "một lát",
+            "chút xíu"
           ],
           "goi_y": "Cảm giác ngượng ấy kéo dài bao lâu?"
         },
@@ -222,7 +152,11 @@
             "thiệt thòi",
             "không tiến bộ",
             "tụt lại",
-            "hậu quả"
+            "hậu quả",
+            "suốt đời",
+            "cả đời",
+            "dốt mãi",
+            "hổng bài"
           ],
           "goi_y": "Nếu cứ giấu chỗ chưa rõ, việc học về sau sẽ ra sao?"
         }
@@ -231,6 +165,51 @@
         "Một câu hỏi chỉ khiến em ngượng trong vài giây, còn không hỏi có thể khiến em không hiểu mãi mãi"
       ],
       "explanation": "Ngượng khi hỏi chỉ thoáng qua, còn giấu điều chưa hiểu thì thiệt thòi lâu dài."
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Kể một lần em đã hỏi (hoặc không dám hỏi) và điều xảy ra sau đó. Em rút ra bài học gì? Viết 3–5 câu.",
+      "rubric": [
+        {
+          "y": "Kể tình huống cụ thể",
+          "tu_khoa": [
+            "có lần",
+            "một lần",
+            "hôm ấy",
+            "hôm đó",
+            "lần đó",
+            "lần ấy",
+            "giờ toán",
+            "giờ văn",
+            "tiết",
+            "năm ngoái",
+            "tuần trước",
+            "em đã hỏi",
+            "em không dám",
+            "em giơ tay"
+          ],
+          "goi_y": "Chuyện ấy xảy ra lúc nào, em đã nói gì với ai?"
+        },
+        {
+          "y": "Bài học rút ra",
+          "tu_khoa": [
+            "bài học",
+            "hiểu ra",
+            "em nhận ra",
+            "rút ra",
+            "từ đó",
+            "lần sau",
+            "sau này",
+            "em sẽ",
+            "mạnh dạn"
+          ],
+          "goi_y": "Nếu gặp lại chuyện như thế, em làm khác đi điều gì?"
+        }
+      ],
+      "evidence": [
+        "chúng ta đừng ngại hỏi"
+      ]
     }
   ]
 }

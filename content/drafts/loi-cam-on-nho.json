@@ -1,0 +1,206 @@
+{
+  "slug": "loi-cam-on-nho",
+  "title": "Hai tiếng cảm ơn",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản nghị luận viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "nghi_luan",
+  "grade": 6,
+  "body": "Bạn đã bao giờ cảm ơn người phát cơm ở trường chưa? Nhiều bạn trả lời là chưa, và giải thích: “Đó là việc của cô ấy mà.”\nTôi nghĩ khác. Tôi cho rằng ta nên cảm ơn cả những người đang làm đúng việc của họ.\nTrước hết, làm đúng việc không có nghĩa là dễ. Cô phát cơm đứng suốt buổi trưa, tay múc hàng trăm suất, vẫn nhớ bạn nào không ăn được tôm. Bác bảo vệ dầm mưa dắt từng em nhỏ qua đường. Họ được trả lương, đúng. Nhưng tiền lương trả cho công việc, còn sự tận tâm thì không ai bắt họ phải có. Lời cảm ơn là dành cho phần ấy.\nHơn nữa, lời cảm ơn làm thay đổi chính người nói. Muốn cảm ơn, ta phải nhìn thấy người khác đã làm gì cho mình. Lớp tôi từng thử một tuần: mỗi ngày, mỗi bạn cảm ơn một người chưa từng cảm ơn. Đến ngày thứ tư, có bạn kêu hết người để cảm ơn. Đến ngày thứ năm, bạn ấy phát hiện ra bác lao công mà bạn đi ngang qua suốt hai năm.\nCó người lo rằng nói nhiều quá thì lời cảm ơn thành câu cửa miệng, mất ý nghĩa. Điều đó có thể xảy ra, nếu ta nói mà mắt vẫn dán vào điện thoại. Cách chữa không phải là nói ít đi, mà là nói cho thật: dừng lại, nhìn vào người ấy, và nói rõ mình cảm ơn vì điều gì.\nTrưa mai, khi nhận khay cơm, bạn thử nhé. Chỉ mất hai giây.",
+  "questions": [
+    {
+      "id": "f24c5af4-339e-5954-a230-ecc0e7f11ea8",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Người viết nêu ý kiến gì về lời cảm ơn?",
+      "rubric": [
+        {
+          "y": "Nên cảm ơn cả những người đang làm đúng việc của họ",
+          "tu_khoa": [
+            "đúng việc",
+            "việc của họ",
+            "làm đúng",
+            "nên cảm ơn cả"
+          ],
+          "goi_y": "Đọc câu bắt đầu bằng “Tôi cho rằng”."
+        }
+      ],
+      "evidence": [
+        "Tôi cho rằng ta nên cảm ơn cả những người đang làm đúng việc của họ."
+      ],
+      "explanation": "Ta nên cảm ơn cả những người đang làm đúng việc của họ."
+    },
+    {
+      "id": "3c892825-201c-5556-9d40-bb808ea4dd82",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Người viết nhắc tới những ai đáng được cảm ơn ở trường? Ghi lại hai người.",
+      "rubric": [
+        {
+          "y": "Hai người được nhắc tới",
+          "tu_khoa": [
+            "phát cơm",
+            "bảo vệ",
+            "lao công"
+          ],
+          "goi_y": "Tìm các từ chỉ công việc trong đoạn ba và đoạn bốn.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Cô phát cơm đứng suốt buổi trưa, tay múc hàng trăm suất, vẫn nhớ bạn nào không ăn được tôm.",
+        "Bác bảo vệ dầm mưa dắt từng em nhỏ qua đường."
+      ],
+      "explanation": "Đó là cô phát cơm, bác bảo vệ và bác lao công."
+    },
+    {
+      "id": "f1f356b7-9c03-5ca3-b5a2-1619da7eb760",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Câu chuyện lớp học thử cảm ơn trong một tuần được đưa vào bài để làm gì?",
+      "rubric": [
+        {
+          "y": "Làm dẫn chứng cho ý: lời cảm ơn thay đổi chính người nói",
+          "tu_khoa": [
+            "dẫn chứng",
+            "bằng chứng",
+            "ví dụ",
+            "chứng minh",
+            "minh hoạ",
+            "minh họa",
+            "làm rõ",
+            "thuyết phục",
+            "đáng tin"
+          ],
+          "goi_y": "Trong một bài nêu ý kiến, chuyện có thật được kể ra nhằm mục đích gì?"
+        },
+        {
+          "y": "Cho thấy nhờ tập cảm ơn, ta để ý những người trước đây bị bỏ quên",
+          "tu_khoa": [
+            "để ý",
+            "chú ý",
+            "quan tâm",
+            "nhận ra",
+            "bỏ quên",
+            "không để ý",
+            "vô tình",
+            "thờ ơ",
+            "biết quan sát",
+            "trân trọng"
+          ],
+          "goi_y": "Bạn học sinh kia có gì khác trước sau năm ngày?"
+        }
+      ],
+      "evidence": [
+        "Đến ngày thứ năm, bạn ấy phát hiện ra bác lao công mà bạn đi ngang qua suốt hai năm."
+      ],
+      "explanation": "Đó là dẫn chứng: tập cảm ơn giúp người ta biết để ý tới những người mình từng bỏ quên."
+    },
+    {
+      "id": "4701d4df-19c7-535d-8179-3ad1ed2b636e",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Người viết trả lời thế nào với nỗi lo “lời cảm ơn thành câu cửa miệng, mất ý nghĩa”? Cách trả lời ấy có làm em bị thuyết phục không, vì sao?",
+      "rubric": [
+        {
+          "y": "Thừa nhận nỗi lo nhưng cho rằng cần cảm ơn chân thành hơn, không phải ít đi",
+          "tu_khoa": [
+            "chân thành",
+            "thật lòng",
+            "thành thật",
+            "thật tâm",
+            "thừa nhận",
+            "đồng ý một phần",
+            "công nhận",
+            "không phải nói ít",
+            "có tấm lòng",
+            "xuất phát từ"
+          ],
+          "goi_y": "Người viết có gạt bỏ nỗi lo ấy không? Cách sửa mà bài đề nghị là gì?"
+        },
+        {
+          "y": "Nêu nhận xét của em kèm lí do",
+          "tu_khoa": [
+            "thuyết phục",
+            "chưa thuyết phục",
+            "hợp lí",
+            "hợp lý",
+            "em đồng ý",
+            "em không đồng ý",
+            "em thấy đúng",
+            "theo em",
+            "em nghĩ"
+          ],
+          "goi_y": "Em thấy cách trả lời ấy ổn hay còn thiếu điều gì?"
+        }
+      ],
+      "evidence": [
+        "Điều đó có thể xảy ra, nếu ta nói mà mắt vẫn dán vào điện thoại.",
+        "Cách chữa không phải là nói ít đi, mà là nói cho thật: dừng lại, nhìn vào người ấy, và nói rõ mình cảm ơn vì điều gì."
+      ],
+      "explanation": "Người viết thừa nhận nỗi lo rồi chỉ ra cách khắc phục là cảm ơn thật lòng; em cần nêu nhận xét của mình."
+    },
+    {
+      "id": "868b6fa0-9364-5d0c-8a8c-d760f921542f",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Hãy viết 5–7 dòng cảm ơn một người em chưa từng cảm ơn. Nói rõ người ấy đã làm gì và điều đó có ý nghĩa thế nào với em.",
+      "rubric": [
+        {
+          "y": "Nói rõ người ấy là ai, đã làm việc gì",
+          "tu_khoa": [
+            "cháu cảm ơn",
+            "em cảm ơn",
+            "con cảm ơn",
+            "cảm ơn bác",
+            "cảm ơn cô",
+            "cảm ơn chú",
+            "cảm ơn bạn",
+            "cảm ơn mẹ",
+            "cảm ơn bố",
+            "cảm ơn anh",
+            "cảm ơn chị",
+            "cảm ơn thầy",
+            "cảm ơn ông",
+            "cảm ơn bà"
+          ],
+          "goi_y": "Người em chọn là ai? Việc nào của người ấy khiến em nhớ?"
+        },
+        {
+          "y": "Nêu ý nghĩa của việc ấy với em",
+          "tu_khoa": [
+            "nhờ có",
+            "nhờ đó",
+            "nhờ vậy",
+            "em thấy",
+            "em cảm thấy",
+            "em vui",
+            "ấm lòng",
+            "yên tâm",
+            "an toàn",
+            "giúp em",
+            "giúp con",
+            "giúp cháu",
+            "đỡ vất vả",
+            "đỡ mệt",
+            "đỡ sợ",
+            "đỡ lo",
+            "hạnh phúc"
+          ],
+          "goi_y": "Nếu không có việc làm ấy thì ngày hôm đó của em sẽ ra sao?"
+        }
+      ],
+      "evidence": [
+        "Cách chữa không phải là nói ít đi, mà là nói cho thật: dừng lại, nhìn vào người ấy, và nói rõ mình cảm ơn vì điều gì."
+      ],
+      "explanation": "Lời cảm ơn cần nói rõ việc làm cụ thể và ý nghĩa của nó với em."
+    }
+  ]
+}

@@ -119,7 +119,7 @@ async fn tc_032_2_cau_moi_nam_o_hang_cho_duyet_hoc_sinh_khong_thay() {
     let list = list.as_array().unwrap();
     assert_eq!(list.len(), 5);
     assert!(list.iter().all(|q| q["origin"] == "ai" && !q["evidence"].as_array().unwrap().is_empty()));
-    assert!(list.iter().filter(|q| q["kind"] == "short").all(|q| q["rubric"].as_array().unwrap().len() >= 2));
+    assert!(list.iter().all(|q| q["kind"] == "short" && !q["rubric"].as_array().unwrap().is_empty()));
 
     // Học sinh không thấy câu nào.
     let (_, p) = call(&db.pool, "GET", &format!("/api/passages/{pid}"), None, false).await;
@@ -134,14 +134,14 @@ async fn nap_tep_nhap_khong_xoa_cau_mau_san_co_cua_cung_van_ban() {
     let Some(db) = TestDb::new(true).await else { return };
     let pid = upsert(&db.pool, &drafted().await, true).await.unwrap();
     let (_, p) = call(&db.pool, "GET", &format!("/api/passages/{pid}"), None, false).await;
-    assert_eq!(p["questions"].as_array().unwrap().len(), 5, "5 câu mẫu đã duyệt sẵn vẫn còn");
+    assert_eq!(p["questions"].as_array().unwrap().len(), 1, "câu mẫu đã duyệt sẵn vẫn còn");
     let counts: (i64, i64) = sqlx::query_as("SELECT count(*) FILTER (WHERE origin = 'seed'), count(*) FILTER (WHERE origin = 'ai' AND status = 'draft') FROM questions WHERE passage_id = $1")
         .bind(pid)
         .fetch_one(&db.pool)
         .await
         .unwrap();
-    // 5 câu nháp vừa nạp + 3 câu tự luận nháp có sẵn trong tệp mẫu (add-exam-style).
-    assert_eq!(counts, (5, 8));
+    // 5 câu nháp vừa nạp + 4 câu tự luận nháp có sẵn trong tệp mẫu (add-exam-style).
+    assert_eq!(counts, (1, 9));
     db.drop().await;
 }
 
@@ -197,9 +197,6 @@ async fn tc_033_2_xuat_roi_nap_vao_may_moi() {
         assert_eq!(q.origin(), "ai");
         assert!(!q.evidence.is_empty());
     }
-    // Giải thích phương án được nạp vào cột `choice_explanations` rồi xuất lại nguyên vẹn.
-    assert_eq!(exported.questions[0].choice_explanations, draft.questions[0].choice_explanations);
-    assert!(exported.questions[0].choice_explanations.is_some());
     // Siêu dữ liệu văn bản giữ nguyên.
     assert_eq!((exported.slug.as_str(), exported.title.as_str(), exported.body.as_str()), (draft.slug.as_str(), draft.title.as_str(), draft.body.as_str()));
 
@@ -230,18 +227,18 @@ async fn tc_033_2_xuat_roi_nap_vao_may_moi() {
 #[tokio::test]
 async fn xuat_khong_ghi_duyet_san_demo_va_bo_qua_van_ban_chua_co() {
     let Some(db) = TestDb::new(true).await else { return };
-    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../content/seed/thu-dieu.json");
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../content/seed/qua-deo-ngang.json");
     let file: SeedPassage = serde_json::from_str(&std::fs::read_to_string(dir).unwrap()).unwrap();
     let e = export_approved(&db.pool, &file).await.unwrap().unwrap();
-    assert_eq!(e.passage.questions.len(), 5);
+    assert_eq!(e.passage.questions.len(), 2);
     assert!(e.passage.questions.iter().all(|q| q.id.is_some() && q.review.is_none() && q.origin() == "seed"), "duyệt sẵn demo-seed không thành bản ghi duyệt thật");
     // Nạp lại tệp đã có mã (cờ duyệt sẵn) không sinh câu trùng.
     upsert(&db.pool, &e.passage, true).await.unwrap();
-    let n: i64 = sqlx::query_scalar("SELECT count(*) FROM questions q JOIN passages p ON p.id = q.passage_id WHERE p.slug = 'thu-dieu'")
+    let n: i64 = sqlx::query_scalar("SELECT count(*) FROM questions q JOIN passages p ON p.id = q.passage_id WHERE p.slug = 'qua-deo-ngang'")
         .fetch_one(&db.pool)
         .await
         .unwrap();
-    assert_eq!(n, 8, "5 câu mẫu + 3 câu tự luận còn nháp, không câu nào bị nhân đôi");
+    assert_eq!(n, 5, "2 câu mẫu + 3 câu còn nháp, không câu nào bị nhân đôi");
 
     let mut missing = file.clone();
     missing.slug = "chua-co-trong-kho".into();
@@ -282,8 +279,7 @@ async fn migration_0002_chay_sau_0003_0005_tren_kho_cu() {
     }
     assert_eq!(sqlx::query_scalar::<_, i64>("SELECT count(*) FROM passages").fetch_one(&db.pool).await.unwrap(), before);
     upsert(&db.pool, &p, true).await.unwrap();
-    let banh: SeedPassage = serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../content/seed/banh-troi-nuoc.json")).unwrap()).unwrap();
-    upsert(&db.pool, &banh, true).await.unwrap();
+    support::banh_troi_cu(&db.pool).await;
     let with_ex: i64 = sqlx::query_scalar("SELECT count(*) FROM questions WHERE choice_explanations IS NOT NULL").fetch_one(&db.pool).await.unwrap();
     assert_eq!(with_ex, 3, "ba câu trắc nghiệm Bánh trôi nước có giải thích phương án");
     db.drop().await;

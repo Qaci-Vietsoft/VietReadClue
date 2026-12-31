@@ -32,7 +32,8 @@
 ## 5. Đạt mục tiêu nội dung trước demo
 
 - [ ] 5.1 (Người + agent) Chọn và chuẩn bị 60 văn bản (15 mỗi thể loại, rải lớp 6–9, ưu tiên ngoài SGK) theo `sources.json`; văn bản nhóm tự viết qua người biên tập. Kiểm: `seed --check` báo đủ 15 mỗi thể loại, không cảnh báo nguồn.
-- 28/12/2026: lô nháp đầu 12 văn bản, 60 câu ở `content/drafts/` (mỗi thể loại 3 bài), agent soạn trực tiếp, chưa qua `draft-content`. Kho còn thiếu 33 văn bản ngoài SGK; chờ góp ý về giọng văn của lô này rồi soạn tiếp.
+- 28/12/2026: lô nháp đầu 12 văn bản, 60 câu ở `content/drafts/` (mỗi thể loại 3 bài), agent soạn trực tiếp, chưa qua `draft-content`. Lúc ấy kho còn thiếu 33 văn bản ngoài SGK; chờ góp ý về giọng văn của lô này rồi soạn tiếp.
+- 31/12/2026: thêm 20 văn bản, nay `content/drafts/` có 32 văn bản, 160 câu tự luận. Kho có 47/60 văn bản ngoài SGK (truyện 11, thơ 12, nghị luận 12, thông tin 12), còn thiếu 13; agent soạn trực tiếp, chưa qua `draft-content`, chưa có người duyệt.
 - [ ] 5.2 (Agent) Chạy `draft-content` cho 60 văn bản vào `content/drafts/`. Kiểm: 60 tệp nháp qua `seed --check`.
 - [ ] 5.3 (Người, giáo viên) Duyệt, sửa hoặc loại câu trên `/duyet`, soạn bù câu bị loại; xuất về `content/seed/` sau mỗi buổi duyệt. Kiểm: báo cáo độ phủ đạt ≥ 300 câu đã duyệt, mỗi mức 2–9 có ≥ 3 câu xếp mức; ghi tỉ lệ duyệt nguyên/sửa/loại vào PR cho T29.
 - [ ] 5.4 Kiểm bản chạy: nạp `content/seed/` vào cơ sở dữ liệu trống, mở `/xep-muc` và `/thu-vien`. Kiểm: bài xếp mức đi đủ 8 câu ở nhiều mức khác nhau; thư viện lọc theo thể loại thấy ≥ 15 bài mỗi thể loại; trên 390px và 1280px.

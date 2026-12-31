@@ -1,3 +1,4 @@
+import { Tip } from "../Tip";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api, type ClassAssignment, type TeacherClass } from "../../api";
@@ -71,7 +72,7 @@ export function Assign({ token, cls, onAssigned }: { token: string; cls: Teacher
           <label htmlFor="due">Hạn nộp (không bắt buộc)</label>
           <input id="due" type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} />
         </div>
-        {source === "de" && <p className="small muted">Đề có đồng hồ. Trong lúc làm, học sinh không xem được gợi ý. Chỉ lần nộp đầu được ghi vào bảng điểm.</p>}
+        {source === "de" && <p className="small muted tip-line">Chỉ lần nộp đầu được ghi vào bảng điểm.<Tip about="giao đề thi thử">Đề có đồng hồ. Trong lúc làm, học sinh không xem được gợi ý.</Tip></p>}
         {msg && <div className="notice small" role="status">{msg}</div>}
         {err && <ErrorBox message={err} />}
         {items.error && <ErrorBox message={items.error} onRetry={items.reload} />}

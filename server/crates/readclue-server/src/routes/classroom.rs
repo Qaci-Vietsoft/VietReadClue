@@ -275,7 +275,7 @@ pub(super) async fn create_assignment(State(state): State<AppState>, headers: He
         if owner != teacher.id {
             return Err(ApiError::not_found("Không tìm thấy văn bản."));
         }
-        if approved_questions(&state, p.id).await?.is_empty() {
+        if practice_questions(&state, p.id).await?.is_empty() {
             return Err(ApiError::bad("Văn bản này chưa có câu nào được duyệt. Thầy cô duyệt ít nhất một câu rồi giao."));
         }
     }

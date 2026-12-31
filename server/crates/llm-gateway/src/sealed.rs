@@ -38,6 +38,11 @@ pub enum Task {
     /// Gợi ý bậc 2 cho câu trả lời ngắn còn thiếu ý (ReadClue). Văn bản gồm câu hỏi, ý cần gợi mở,
     /// bản nháp của học sinh và văn bản; mô hình trả đúng một câu hỏi gợi mở, không nêu đáp án.
     Hint,
+    /// Trả lời câu hỏi của học sinh về bài đang đọc (ReadClue, hỏi cô 1-1). Mô hình trả JSON
+    /// `{"loai": "...", "loi": "...", "trich": "..."}`; máy chủ kiểm trích dẫn rồi mới cho học sinh thấy.
+    Tutor,
+    /// Buổi học: em nói thử cách em hiểu, cô nghe rồi chọn đi tiếp, gợi thêm hay giảng.
+    TutorListen,
 }
 
 impl Task {
@@ -52,6 +57,8 @@ impl Task {
             Task::DraftQuestions => "draft_questions",
             Task::DraftExam => "draft_exam",
             Task::Hint => "hint",
+            Task::Tutor => "tutor",
+            Task::TutorListen => "tutor_listen",
         }
     }
 }

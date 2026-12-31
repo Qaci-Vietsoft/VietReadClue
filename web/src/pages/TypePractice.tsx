@@ -1,11 +1,12 @@
+import { Tip } from "../components/Tip";
 import { useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { BankGradeResult, BankQuestion, Genre, GradedAnswer, Question } from "../api";
 import { BottomSheet, NARROW_QUERY, useMediaQuery } from "../components/BottomSheet";
 import { BackLink } from "../components/forms";
-import { ErrorBox, GenreChip, useAsync } from "../components/common";
+import { ErrorBox, useAsync } from "../components/common";
 import { GuideItems, GuideLabel, OriginalLink } from "../components/ExamSource";
-import { ArrowLeft, Highlighter, Icon, Layers } from "../components/icons";
+import { ArrowLeft, Highlighter, Icon } from "../components/icons";
 import { PassageView } from "../components/PassageView";
 import { QuestionNav } from "../components/QuestionNav";
 import { QuestionCard, type Draft } from "../components/QuestionCard";
@@ -116,12 +117,13 @@ export function TypePractice() {
     <div className="stack type-setup">
       <BackLink to="/de-thi">Kho đề</BackLink>
       <div>
-        <h1 className="title-icon" style={{ margin: 0 }}><Icon as={Layers} size={22} /> Luyện theo dạng</h1>
-        <p className="muted" style={{ margin: 0 }}>
-          Chọn một dạng câu hỏi. ReadClue gom các câu thật thuộc dạng đó từ nhiều đề vào 10, mỗi câu kèm văn bản và nguồn đề.
+        <h1 style={{ margin: 0 }}>Luyện theo dạng</h1>
+        <p className="muted tip-line" style={{ margin: 0 }}>
+          Chọn một dạng câu hỏi em muốn luyện.
+          <Tip about="câu hỏi lấy từ đâu">ReadClue gom các câu thuộc dạng đó từ nhiều đề vào 10, mỗi câu kèm văn bản và nguồn đề.</Tip>
         </p>
       </div>
-      <form className="card stack" onSubmit={onSubmit} aria-label="Chọn dạng để luyện">
+      <form className="stack" onSubmit={onSubmit} aria-label="Chọn dạng để luyện">
         <div className="field">
           <label htmlFor="dang-cau">Dạng câu hỏi</label>
           <select id="dang-cau" value={dang} required onChange={(e) => setDang(e.target.value)}>
@@ -248,8 +250,8 @@ function QuestionStep({
 
   const source = (
     <p className="bank-q-source">
-      <span className="chip level">{questionSource(q.nguon)}</span>
-      <span className="muted small">Câu {q.so} trong đề · {formatPoints(q.diem)} điểm</span>
+      <span><b>{questionSource(q.nguon)}</b></span>
+      <span className="muted small">Câu {q.so} trong đề, {formatPoints(q.diem)} điểm</span>
     </p>
   );
 
@@ -276,6 +278,7 @@ function QuestionStep({
       <QuestionCard
         index={s.i}
         question={toQuestion(q)}
+        sentences={sentences}
         draft={draft}
         active={!result}
         result={result ? toGraded(q, draft, result) : undefined}
@@ -291,17 +294,13 @@ function QuestionStep({
     <div className="practice-page type-practice" style={{ ...scaleStyle(scale), ...splitStyle(left) }}>
       <div className="practice-tools">
         <button type="button" className="btn sm ghost" onClick={onQuit}><Icon as={ArrowLeft} size={16} /> Chọn dạng khác</button>
-        <span className="chip">{typeName(s.dang, types)}</span>
-        {s.theLoai && <span className="chip">{genreName[s.theLoai as Genre] ?? s.theLoai}</span>}
+        <span className="muted">{typeName(s.dang, types)}{s.theLoai && `, ${genreName[s.theLoai as Genre] ?? s.theLoai}`}</span>
         <span className="spacer" />
         <TextSizeControl scale={scale} onChange={setScale} />
       </div>
       <div ref={splitBox} className={`practice${narrow ? " narrow" : ""}`}>
         <article className="card reader" aria-label="Văn bản">
-          <div className="meta">
-            <GenreChip genre={q.van_ban.the_loai} />
-            <span className="chip">{questionSource(q.nguon)}</span>
-          </div>
+          <p className="reader-kind" data-genre={q.van_ban.the_loai}><span className="genre-word">{genreName[q.van_ban.the_loai]}</span> trong {questionSource(q.nguon)}</p>
           <h1>{q.van_ban.ten}</h1>
           {!q.van_ban.is_poem && <p className="muted small">{byline}</p>}
           {!result ? (
@@ -309,7 +308,7 @@ function QuestionStep({
           ) : (
             <div className="hint-bar">
               <Icon as={Highlighter} />
-              <span><span className="mark-evidence">tô vàng</span> là căn cứ đúng, <span className="mark-pick">gạch xanh</span> là phần em đã tô.</span>
+              <span><span className="mark-evidence">tô vàng</span> là căn cứ đúng, <span className="mark-pick">gạch tím</span> là phần em đã tô.</span>
             </div>
           )}
           <PassageView
@@ -343,14 +342,14 @@ function QuestionStep({
 /** Điểm của câu theo thang trong đề gốc, rồi hướng dẫn chấm kèm nhãn. */
 function ResultGuide({ q, r }: { q: BankQuestion; r: BankGradeResult }) {
   return (
-    <div className="card stack type-guide" aria-live="polite">
-      <p className="exam-score" style={{ margin: 0 }}>Em được <b>{formatPoints(r.diem)}/{formatPoints(r.toi_da)}</b> điểm</p>
-      <div className="stack" style={{ gap: "0.5rem" }}>
+    <div className="mark-box type-guide" aria-live="polite">
+      <p className="mark-score"><span className="mark-cap">Em được </span><span className="mark-num">{formatPoints(r.diem)}<small>/{formatPoints(r.toi_da)}</small></span><span> điểm</span></p>
+      <div className="mark-note">
         <h2 style={{ margin: 0 }}>Hướng dẫn chấm</h2>
         <GuideLabel loai={r.huong_dan.loai} nguon={r.huong_dan.nguon} />
         <GuideItems y={r.huong_dan.y} />
+        <div><OriginalLink url={q.nguon.nguon_url} /></div>
       </div>
-      <div className="row"><OriginalLink url={q.nguon.nguon_url} /></div>
     </div>
   );
 }
@@ -373,12 +372,12 @@ function SessionEnd({
   return (
     <div className="stack type-setup">
       <BackLink to="/de-thi">Kho đề</BackLink>
-      <div className="card stack" aria-live="polite">
+      <div className="stack" aria-live="polite">
         <h1 style={{ margin: 0 }}>{empty ? name : "Xong lượt luyện"}</h1>
         {!empty && (
           <>
             <p className="muted" style={{ margin: 0 }}>{name}{s.theLoai ? ` · ${genreName[s.theLoai as Genre] ?? s.theLoai}` : ""}</p>
-            <p className="exam-score" style={{ margin: 0 }}>Tổng: <b>{formatPoints(diem)}/{formatPoints(toiDa)}</b> điểm · {graded.length} câu</p>
+            <p className="exam-total">Tổng: <b>{formatPoints(diem)}/{formatPoints(toiDa)}</b> điểm · {graded.length} câu</p>
           </>
         )}
         {/*

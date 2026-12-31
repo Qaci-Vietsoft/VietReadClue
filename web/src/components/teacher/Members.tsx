@@ -1,3 +1,4 @@
+import { Tip } from "../Tip";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { api, type ClassConsent, type ClassMember, type FormKind, type ReportChannel, type TeacherClass } from "../../api";
@@ -100,9 +101,10 @@ function ConsentSummary({ consent }: { consent: ClassConsent }) {
     return <p className="notice warn small">Chính sách quyền riêng tư chưa được duyệt nên chưa xác nhận phiếu được. Bài của lớp vẫn được chấm, nhưng chưa lưu vào bảng điểm.</p>;
   }
   return (
-    <p className="small muted">
-      <b>{consent.da_xac_nhan}/{consent.tong}</b> em đã có phiếu đồng ý của phụ huynh. Em chưa có phiếu thì bài chỉ chấm, không lưu; quá 7 ngày em phải vào lớp lại.{" "}
-      <a href="/phieu-dong-y.html" target="_blank" rel="noopener">Mẫu phiếu để in</a>
+    <p className="small muted tip-line">
+      <span><b>{consent.da_xac_nhan}/{consent.tong}</b> em đã có phiếu đồng ý của phụ huynh. Chưa có phiếu thì bài không được lưu.{" "}
+      <a href="/phieu-dong-y.html" target="_blank" rel="noopener">Mẫu phiếu để in</a></span>
+      <Tip about="phiếu đồng ý">Em chưa có phiếu thì bài vẫn được chấm nhưng không lưu vào bảng điểm. Quá 7 ngày chưa có phiếu, em phải vào lớp lại.</Tip>
     </p>
   );
 }
@@ -160,8 +162,8 @@ function DeletionRequests({ requests, busy, onDelete, onDismiss }: {
   return (
     <section className="card stack" aria-labelledby="yeu-cau-xoa">
       <div>
-        <h2 id="yeu-cau-xoa">Yêu cầu xoá dữ liệu</h2>
-        <p className="small muted">Gửi từ trang chính sách. Thầy cô hỏi lại phụ huynh qua kênh quen thuộc trước khi xoá, vì ai có mã lớp cũng gửi được.</p>
+        <div className="tip-line"><h2 id="yeu-cau-xoa">Yêu cầu xoá dữ liệu</h2><Tip about="yêu cầu xoá">Yêu cầu gửi từ trang chính sách. Ai có mã lớp cũng gửi được nên cần hỏi lại trước.</Tip></div>
+        <p className="small muted">Thầy cô hỏi lại phụ huynh trước khi xoá.</p>
       </div>
       <ul className="assign-list">
         {requests.map((r) => (

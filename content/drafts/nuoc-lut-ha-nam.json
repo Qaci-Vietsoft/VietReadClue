@@ -1,0 +1,212 @@
+{
+  "slug": "nuoc-lut-ha-nam",
+  "title": "Nước lụt Hà Nam",
+  "author": "Nguyễn Khuyến",
+  "source": "Wikisource tiếng Việt",
+  "license": "public-domain",
+  "license_note": "Tác giả đã hết thời hạn bảo hộ (mất năm 1909). Lấy từ https://vi.wikisource.org/wiki/N%C6%B0%E1%BB%9Bc_l%E1%BB%A5t_H%C3%A0_Nam. Có chỉnh dấu câu và gạch nối theo cách viết nay; cần giáo viên đối chiếu bản in và xem bài có trong SGK đang dùng không.",
+  "genre": "tho",
+  "grade": 8,
+  "body": "Quai Mễ Thanh Liêm đã vỡ rồi,\nVùng ta thôi cũng lụt mà thôi.\nGạo dăm ba bát cơ còn kém,\nThuế một vài nguyên dáng vẫn đòi.\nTiếng sáo vo ve chiều nước vọng,\nChiếc thuyền len lỏi bóng trăng trôi.\nĐi đâu cũng thấy người ta nói,\nMười chín năm nay lại cát bồi.",
+  "questions": [
+    {
+      "id": "301dd7d2-f994-5319-9c31-4b7cf823f8f5",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ được viết theo thể thơ nào? Nêu dấu hiệu giúp em nhận ra.",
+      "rubric": [
+        {
+          "y": "Thất ngôn bát cú Đường luật",
+          "tu_khoa": [
+            "thất ngôn bát cú",
+            "thất ngôn"
+          ],
+          "goi_y": "Gọi tên thể thơ cổ có tám dòng."
+        },
+        {
+          "y": "Tám dòng, mỗi dòng bảy chữ",
+          "tu_khoa": [
+            "bảy chữ",
+            "7 chữ",
+            "bảy tiếng",
+            "7 tiếng",
+            "tám dòng",
+            "tám câu",
+            "8 dòng",
+            "8 câu"
+          ],
+          "goi_y": "Đếm số dòng của bài và số chữ ở một dòng bất kì."
+        }
+      ],
+      "evidence": [
+        "Quai Mễ Thanh Liêm đã vỡ rồi"
+      ],
+      "explanation": "Bài có tám dòng, mỗi dòng bảy chữ, theo thể thất ngôn bát cú."
+    },
+    {
+      "id": "0f0edec3-8d1b-5eca-bf5e-53e4de7743e2",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai từ láy có trong hai dòng thơ thứ năm và thứ sáu.",
+      "rubric": [
+        {
+          "y": "Hai từ láy",
+          "tu_khoa": [
+            "vo ve",
+            "len lỏi"
+          ],
+          "goi_y": "Tìm từ tả âm thanh của tiếng sáo và từ tả cách chiếc thuyền đi.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Tiếng sáo vo ve chiều nước vọng",
+        "Chiếc thuyền len lỏi bóng trăng trôi."
+      ],
+      "explanation": "Hai từ láy là “vo ve” và “len lỏi”."
+    },
+    {
+      "id": "8bedb94a-0ad6-5268-adf1-35710eacc6be",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hai dòng thơ “Gạo dăm ba bát cơ còn kém, / Thuế một vài nguyên dáng vẫn đòi” đặt hai chuyện cạnh nhau. Sự đối lập ấy cho em thấy điều gì về cuộc sống của người dân?",
+      "rubric": [
+        {
+          "y": "Dân đói khổ vì lụt mà vẫn phải nộp tiền: khổ chồng lên khổ",
+          "tu_khoa": [
+            "đói khổ",
+            "nghèo đói",
+            "cơ cực",
+            "khổ cực",
+            "khốn khổ",
+            "đói kém",
+            "túng thiếu",
+            "lầm than",
+            "vất vả",
+            "không đủ ăn",
+            "thiếu ăn"
+          ],
+          "goi_y": "Một bên là cái ăn, một bên là khoản phải nộp. Người dân lụt lội xoay xở ra sao?"
+        },
+        {
+          "y": "Phê phán kẻ cầm quyền không thương dân",
+          "tu_khoa": [
+            "phê phán",
+            "lên án",
+            "tố cáo",
+            "vô tâm",
+            "không thương dân",
+            "nhẫn tâm",
+            "bất công",
+            "thờ ơ",
+            "mỉa mai",
+            "châm biếm",
+            "chính quyền"
+          ],
+          "goi_y": "Ai là người đi đòi trong cảnh ấy? Nhà thơ có thái độ gì với họ?"
+        }
+      ],
+      "evidence": [
+        "Gạo dăm ba bát cơ còn kém",
+        "Thuế một vài nguyên dáng vẫn đòi."
+      ],
+      "explanation": "Thiếu gạo mà vẫn bị đòi thuế: sự đối lập làm nổi bật cảnh khổ của dân và sự vô tâm của kẻ cầm quyền."
+    },
+    {
+      "id": "8ab2e041-6c4e-520f-8319-ba8437e237e3",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hai dòng thơ “Tiếng sáo vo ve chiều nước vọng, / Chiếc thuyền len lỏi bóng trăng trôi” tả cảnh có vẻ thơ mộng. Đặt trong cả bài, cảnh ấy gợi tâm trạng gì?",
+      "rubric": [
+        {
+          "y": "Cảnh mênh mông, vắng lặng của vùng ngập nước",
+          "tu_khoa": [
+            "mênh mông",
+            "vắng vẻ",
+            "vắng lặng",
+            "hiu quạnh",
+            "hoang vắng",
+            "đìu hiu",
+            "heo hút",
+            "lạnh lẽo",
+            "quạnh quẽ"
+          ],
+          "goi_y": "Đồng ruộng giờ toàn là nước, chỉ còn một chiếc thuyền. Không gian ấy thế nào?"
+        },
+        {
+          "y": "Nỗi buồn, lo của nhà thơ trước cảnh dân gặp nạn",
+          "tu_khoa": [
+            "buồn",
+            "nỗi buồn",
+            "xót xa",
+            "lo lắng",
+            "lo cho dân",
+            "thương dân",
+            "đau lòng",
+            "chua xót",
+            "ngậm ngùi",
+            "trăn trở"
+          ],
+          "goi_y": "Nghe tiếng sáo trong cảnh ấy, người đứng nhìn có vui được không?"
+        }
+      ],
+      "evidence": [
+        "Tiếng sáo vo ve chiều nước vọng",
+        "Chiếc thuyền len lỏi bóng trăng trôi."
+      ],
+      "explanation": "Cảnh đẹp nhưng vắng và buồn: sau vẻ thơ mộng là nỗi xót xa trước vùng quê chìm trong nước."
+    },
+    {
+      "id": "f2ef19ac-b903-5595-a973-30f4bcf6417c",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Ngày nay, khi một vùng quê gặp bão lũ, theo em học sinh có thể làm gì để chia sẻ? Viết 5–7 dòng.",
+      "rubric": [
+        {
+          "y": "Nêu việc làm cụ thể",
+          "tu_khoa": [
+            "quyên góp",
+            "góp sách",
+            "sách vở",
+            "quần áo",
+            "tiết kiệm",
+            "tiền tiêu vặt",
+            "viết thư",
+            "gói bánh",
+            "nhu yếu phẩm",
+            "ủng hộ",
+            "trồng cây",
+            "dọn dẹp",
+            "gây quỹ"
+          ],
+          "goi_y": "Một học sinh như em có những gì để gửi tới các bạn vùng ấy?"
+        },
+        {
+          "y": "Nêu ý nghĩa của việc ấy",
+          "tu_khoa": [
+            "tương thân tương ái",
+            "lá lành đùm lá rách",
+            "chia sẻ khó khăn",
+            "đồng bào",
+            "động viên",
+            "đoàn kết",
+            "bởi vì",
+            "ấm lòng",
+            "bớt khó khăn",
+            "vượt qua"
+          ],
+          "goi_y": "Việc ấy đem lại điều gì cho người nhận và cho chính em?"
+        }
+      ],
+      "evidence": [
+        "Vùng ta thôi cũng lụt mà thôi."
+      ],
+      "explanation": "Đoạn viết cần một việc làm vừa sức học sinh và ý nghĩa của việc ấy."
+    }
+  ]
+}

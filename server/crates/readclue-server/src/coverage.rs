@@ -21,7 +21,7 @@ pub struct Coverage {
     pub textbook: usize,
     pub questions: usize,
     pub approved: usize,
-    /// Chỉ số 1–10: số câu trắc nghiệm nhận biết/thông hiểu đã duyệt của văn bản ở mức đó.
+    /// Chỉ số 1–10: số câu tự luận nhận biết/thông hiểu đã duyệt của văn bản ở mức đó.
     pub placement: [usize; 11],
 }
 
@@ -32,7 +32,7 @@ impl Coverage {
         let approved = p.questions.iter().filter(|q| q.review.is_some());
         self.approved += approved.clone().count();
         self.placement[level.clamp(1, 10) as usize] +=
-            approved.filter(|q| q.kind == "mcq" && (q.skill == "nhan_biet" || q.skill == "thong_hieu")).count();
+            approved.filter(|q| q.kind == "short" && (q.skill == "nhan_biet" || q.skill == "thong_hieu")).count();
         if p.in_textbook {
             self.textbook += 1;
         } else {
@@ -86,7 +86,7 @@ impl Coverage {
         let _ = writeln!(s, "{:>7}", self.passages);
         let _ = writeln!(s, "Câu hỏi trong tệp: {}; đã duyệt (có bản ghi duyệt): {}/{TARGET_APPROVED}", self.questions, self.approved);
         let levels: Vec<String> = (1..=10).map(|l| format!("{l}:{}", self.placement[l])).collect();
-        let _ = writeln!(s, "Câu xếp mức (trắc nghiệm NB/TH đã duyệt) theo mức: {}", levels.join("  "));
+        let _ = writeln!(s, "Câu xếp mức (tự luận NB/TH đã duyệt) theo mức: {}", levels.join("  "));
         let warnings = self.warnings();
         if warnings.is_empty() {
             let _ = writeln!(s, "Đạt mục tiêu kho.");
@@ -119,7 +119,7 @@ mod tests {
 
     fn passage(genre: &str, grade: i16, in_textbook: bool, placement_questions: usize) -> SeedPassage {
         let q: SeedQuestion = serde_json::from_value(json!({
-            "kind": "mcq", "skill": "nhan_biet", "prompt": "P?", "choices": ["a", "b"], "answer_index": 0,
+            "kind": "short", "skill": "nhan_biet", "prompt": "P?", "rubric": [{ "y": "Ý", "tu_khoa": ["a"], "goi_y": "?" }],
             "review": {"by": "reviewer:1234abcd", "at": "2026-12-20T08:00:00Z"}
         }))
         .unwrap();

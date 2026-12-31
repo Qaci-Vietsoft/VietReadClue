@@ -1,6 +1,7 @@
 use crate::fold::fold_char;
 use std::collections::HashMap;
 use std::ops::Range;
+use unicode_normalization::char::is_combining_mark;
 use unicode_normalization::UnicodeNormalization;
 
 /// Văn bản đã chuẩn hóa về dạng đối chiếu, cùng ánh xạ vị trí về văn bản gốc.
@@ -150,6 +151,18 @@ pub fn to_nfc(text: &str) -> String {
 /// Dạng đối chiếu đầy đủ của văn bản (xem [`normalize`]), không kèm ánh xạ vị trí.
 pub fn fold(text: &str) -> String {
     normalize(text).text().to_string()
+}
+
+/// Các dấu của một chữ (thanh, mũ, móc, gạch của đ), xếp thứ tự: hai chữ cùng chữ cái mà khác dấu thì
+/// khác nhau, còn "hoà" và "hòa" thì giống nhau.
+pub fn marks(text: &str) -> Vec<char> {
+    let mut out: Vec<char> = text.nfd().filter_map(|c| match c {
+        'đ' | 'Đ' => Some('đ'),
+        c if is_combining_mark(c) => Some(c),
+        _ => None,
+    }).collect();
+    out.sort_unstable();
+    out
 }
 
 /// Chỉ bỏ dấu, `đ` thành `d`, chữ thường — **không** thay số đọc bằng chữ thành chữ số.

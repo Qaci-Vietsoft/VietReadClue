@@ -1,0 +1,219 @@
+{
+  "slug": "len-lao",
+  "title": "Lên lão",
+  "author": "Nguyễn Khuyến",
+  "source": "Wikisource tiếng Việt",
+  "license": "public-domain",
+  "license_note": "Tác giả đã hết thời hạn bảo hộ (mất năm 1909). Lấy từ https://vi.wikisource.org/wiki/L%C3%AAn_l%C3%A3o. Có chỉnh dấu câu và gạch nối theo cách viết nay; cần giáo viên đối chiếu bản in và xem bài có trong SGK đang dùng không.",
+  "genre": "tho",
+  "grade": 7,
+  "body": "Ông chẳng hay ông tuổi đã già,\nNăm lăm ông cũng lão đây mà.\nAnh em làng xóm xin mời cả,\nXôi bánh, trâu heo cũng gọi là.\nChú Đáo bên làng lên với tớ,\nÔng Từ xóm chợ lại cùng ta.\nBây giờ đến bậc ăn dưng nhỉ,\nCó rượu thời ông chống gậy ra.",
+  "questions": [
+    {
+      "id": "03db0049-8d1f-5a70-8686-8cbc15d2be79",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ được viết theo thể thơ nào? Nêu dấu hiệu giúp em nhận ra.",
+      "rubric": [
+        {
+          "y": "Thất ngôn bát cú Đường luật",
+          "tu_khoa": [
+            "thất ngôn bát cú",
+            "thất ngôn"
+          ],
+          "goi_y": "Gọi tên thể thơ cổ có tám dòng."
+        },
+        {
+          "y": "Tám dòng, mỗi dòng bảy chữ",
+          "tu_khoa": [
+            "bảy chữ",
+            "7 chữ",
+            "bảy tiếng",
+            "7 tiếng",
+            "tám dòng",
+            "tám câu",
+            "8 dòng",
+            "8 câu"
+          ],
+          "goi_y": "Đếm số dòng của bài và số chữ ở một dòng bất kì."
+        }
+      ],
+      "evidence": [
+        "Ông chẳng hay ông tuổi đã già"
+      ],
+      "explanation": "Bài có tám dòng, mỗi dòng bảy chữ, theo thể thất ngôn bát cú."
+    },
+    {
+      "id": "a192463b-f7ff-5ce1-82a6-5e290266d7e7",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Nhà thơ lên lão năm bao nhiêu tuổi? Ông mời những ai tới dự?",
+      "rubric": [
+        {
+          "y": "Năm mươi lăm tuổi",
+          "tu_khoa": [
+            "năm lăm",
+            "năm mươi lăm",
+            "55"
+          ],
+          "goi_y": "Đọc dòng thơ thứ hai."
+        },
+        {
+          "y": "Anh em làng xóm, chú Đáo, ông Từ",
+          "tu_khoa": [
+            "làng xóm",
+            "chú đáo",
+            "ông từ",
+            "xóm chợ",
+            "hàng xóm"
+          ],
+          "goi_y": "Đọc dòng thứ ba, thứ năm và thứ sáu, tìm tên người."
+        }
+      ],
+      "evidence": [
+        "Năm lăm ông cũng lão đây mà.",
+        "Anh em làng xóm xin mời cả"
+      ],
+      "explanation": "Ông lên lão ở tuổi năm mươi lăm, mời anh em làng xóm, có chú Đáo, ông Từ."
+    },
+    {
+      "id": "e3cca4ca-b584-5a19-ba29-da42ff5f2936",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Trong bài, nhà thơ khi thì xưng “ông”, khi thì xưng “tớ”, xưng “ta”. Cách xưng hô “lên với tớ” cho em biết điều gì về con người ông?",
+      "rubric": [
+        {
+          "y": "Gần gũi, thân mật, không giữ khoảng cách với dân làng",
+          "tu_khoa": [
+            "gần gũi",
+            "thân mật",
+            "thân thiết",
+            "không khoảng cách",
+            "giản dị",
+            "bình dị",
+            "hoà đồng",
+            "hòa đồng",
+            "dân dã",
+            "không kiêu"
+          ],
+          "goi_y": "Một người từng đỗ đạt cao mà nói chuyện như thế với bà con thì em thấy ông ra sao?"
+        },
+        {
+          "y": "Vui tính, hóm hỉnh",
+          "tu_khoa": [
+            "hóm hỉnh",
+            "vui tính",
+            "dí dỏm",
+            "hài hước",
+            "đùa",
+            "yêu đời",
+            "trẻ trung",
+            "tếu táo"
+          ],
+          "goi_y": "Người đã lên lão mà vẫn dùng tiếng xưng hô của bạn bè. Giọng thơ vì thế thế nào?"
+        }
+      ],
+      "evidence": [
+        "Chú Đáo bên làng lên với tớ"
+      ],
+      "explanation": "Nhà thơ xưng hô như bạn bè với người làng, vừa thân mật vừa hóm hỉnh."
+    },
+    {
+      "id": "89a13edd-db6d-52b7-927a-fb2258568958",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hai dòng cuối “Bây giờ đến bậc ăn dưng nhỉ, / Có rượu thời ông chống gậy ra” thể hiện thái độ gì của nhà thơ trước tuổi già?",
+      "rubric": [
+        {
+          "y": "Vui vẻ đón nhận tuổi già",
+          "tu_khoa": [
+            "lạc quan",
+            "vui vẻ",
+            "không buồn",
+            "thoải mái",
+            "đón nhận",
+            "chấp nhận",
+            "yêu đời",
+            "không sợ già",
+            "thản nhiên",
+            "ung dung"
+          ],
+          "goi_y": "Nhà thơ than phiền vì già đi hay nói chuyện ấy bằng giọng khác?"
+        },
+        {
+          "y": "Tự đùa mình, quý những niềm vui giản dị bên bà con",
+          "tu_khoa": [
+            "tự trào",
+            "đùa mình",
+            "tự cười",
+            "cười mình",
+            "trêu mình",
+            "tự giễu",
+            "giản dị",
+            "niềm vui nhỏ",
+            "vui cùng",
+            "bạn bè"
+          ],
+          "goi_y": "Em hình dung cảnh ông đi dự cỗ. Nhà thơ kể cảnh ấy về chính mình để làm gì?"
+        }
+      ],
+      "evidence": [
+        "Bây giờ đến bậc ăn dưng nhỉ",
+        "Có rượu thời ông chống gậy ra."
+      ],
+      "explanation": "“Ăn dưng” là ăn không, không phải làm. Nhà thơ tự đùa về tuổi già bằng giọng thảnh thơi, lạc quan."
+    },
+    {
+      "id": "23d04329-8d58-5410-aa19-e3871a181bcf",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ thái độ của nhà thơ, em nghĩ người trẻ nên cư xử thế nào để người già trong nhà, trong xóm luôn thấy vui? Viết 5–7 dòng.",
+      "rubric": [
+        {
+          "y": "Nêu cách cư xử hoặc việc làm cụ thể",
+          "tu_khoa": [
+            "trò chuyện",
+            "hỏi thăm",
+            "hỏi han",
+            "lắng nghe",
+            "thăm hỏi",
+            "chào hỏi",
+            "lễ phép",
+            "mời ông",
+            "mời bà",
+            "đi dạo",
+            "ăn cơm cùng",
+            "nhường chỗ",
+            "giúp đỡ"
+          ],
+          "goi_y": "Nhớ lại lúc ông bà hay một cụ hàng xóm cười thật tươi: khi ấy em đang làm gì?"
+        },
+        {
+          "y": "Giải thích vì sao việc ấy làm người già vui",
+          "tu_khoa": [
+            "cô đơn",
+            "được quan tâm",
+            "được tôn trọng",
+            "bởi vì",
+            "có ích",
+            "ấm áp",
+            "đỡ buồn",
+            "kính trọng",
+            "sống lâu",
+            "sống vui"
+          ],
+          "goi_y": "Người già thường thiếu điều gì nhất, theo em?"
+        }
+      ],
+      "evidence": [
+        "Anh em làng xóm xin mời cả"
+      ],
+      "explanation": "Đoạn viết cần một cách cư xử cụ thể và lí do."
+    }
+  ]
+}

@@ -54,10 +54,10 @@ describe("em đọc tốt ở đâu", () => {
     await open();
     const row = (name: string) => [...host.querySelectorAll(".rating")].find((r) => r.querySelector("b")!.textContent === name)!;
     expect(row("Thơ").textContent).toContain("Cần luyện thêm");
-    expect(row("Thơ").textContent).toContain("Đạt 33% điểm · 3 câu");
+    expect(row("Thơ").textContent).toContain("Đạt 33% điểm, 3 câu");
     expect(row("Truyện").textContent).toContain("Tốt");
-    expect(row("Nhận biết").textContent).toContain("Đạt 100% điểm · 2 câu");
-    expect(row("Vận dụng").textContent).toContain("Đạt 50% điểm · 4 câu");
+    expect(row("Nhận biết").textContent).toContain("Đạt 100% điểm, 2 câu");
+    expect(row("Vận dụng").textContent).toContain("Đạt 50% điểm, 4 câu");
     expect(row("Nghị luận").textContent).toContain("Chưa làm");
     expect(row("Nghị luận").querySelector("a")!.getAttribute("href")).toBe("/thu-vien?the-loai=nghi_luan");
   });

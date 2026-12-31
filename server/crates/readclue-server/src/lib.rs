@@ -25,9 +25,11 @@ pub mod grading;
 pub mod limits;
 pub mod model_budget;
 pub mod pilot;
+pub mod probe;
 pub mod report;
 pub mod revision;
 pub mod text;
+pub mod voice;
 
 mod error;
 mod google_keys;
@@ -36,13 +38,15 @@ mod routes;
 use std::sync::Arc;
 use std::time::Duration;
 
+use anyhow::Context;
 use axum::Router;
-use llm_gateway::{Gateway, LocalModelProvider};
+use llm_gateway::{Gateway, LocalModelProvider, Vendor};
 use sqlx::PgPool;
 
 pub use error::ApiError;
 pub use grade_cache::GradeCache;
 pub use model_budget::{BudgetConfig, ModelBudget};
+pub use routes::Tutor;
 
 #[derive(Clone)]
 pub struct AppState {
@@ -78,6 +82,8 @@ pub struct AppState {
     pub consent: Arc<consent::Consent>,
     /// Khoá xem số liệu thử nghiệm (`READCLUE_PILOT_KEY`); `None` thì trang thống kê tắt.
     pub pilot_key: Option<Arc<str>>,
+    /// Hỏi cô 1-1 (`READCLUE_TUTOR=on`) và máy đọc, máy nghe. Mặc định tắt.
+    pub tutor: Arc<Tutor>,
 }
 
 impl AppState {
@@ -100,6 +106,7 @@ impl AppState {
             exam_bank_preview: false,
             consent: Arc::default(),
             pilot_key: None,
+            tutor: Arc::default(),
         }
     }
 
@@ -112,6 +119,11 @@ impl AppState {
     /// Bật trang số liệu thử nghiệm; khoá ngắn hơn 12 ký tự coi như không đặt.
     pub fn with_pilot_key(mut self, key: Option<String>) -> Self {
         self.pilot_key = key.map(|k| k.trim().to_string()).filter(|k| k.len() >= 12).map(Arc::from);
+        self
+    }
+
+    pub fn with_tutor(mut self, tutor: Tutor) -> Self {
+        self.tutor = Arc::new(tutor);
         self
     }
 
@@ -178,26 +190,116 @@ pub fn ai_grading_from_env() -> bool {
     std::env::var("READCLUE_AI_GRADING").is_ok_and(|v| v.trim().eq_ignore_ascii_case("on"))
 }
 
-/// Dựng gateway mô hình từ biến môi trường `READCLUE_LLM_URL`, `READCLUE_LLM_MODEL`,
-/// `READCLUE_LLM_API_KEY`. Thiếu địa chỉ thì không dùng mô hình.
+/// Cấu hình mô hình đọc từ biến môi trường.
+#[derive(Debug, Clone, PartialEq)]
+pub struct LlmConfig {
+    pub vendor: Vendor,
+    pub base: String,
+    pub model: String,
+    pub key: Option<String>,
+}
+
+/// Đọc cấu hình mô hình. `READCLUE_LLM_MODE`:
+/// - `local`: mô hình tự chạy ở `READCLUE_LLM_URL`; khoá không bắt buộc.
+/// - `provider`: dịch vụ của hãng `READCLUE_LLM_PROVIDER`, cần tên mô hình và khoá. Hãng có địa chỉ cố
+///   định thì `READCLUE_LLM_URL` bị bỏ qua, để khoá của hãng này không đi tới địa chỉ cũ của hãng khác.
+/// - Bỏ trống: như trước khi có chế độ. Có địa chỉ và khoá là dịch vụ chuẩn OpenAI, chỉ có địa chỉ là
+///   mô hình tự chạy, thiếu địa chỉ là không dùng mô hình.
+///
+/// Đặt chế độ mà thiếu phần bắt buộc thì báo lỗi, không lặng lẽ chạy bằng cấu hình khác.
+pub fn llm_config(env: impl Fn(&str) -> Option<String>) -> anyhow::Result<Option<LlmConfig>> {
+    let get = |name: &str| env(name).map(|v| v.trim().to_string()).filter(|v| !v.is_empty());
+    let need = |name: &str| get(name).with_context(|| format!("thiếu {name} cho chế độ mô hình đang chọn (xem server/.env.example)"));
+    let (url, model, key) = (get("READCLUE_LLM_URL"), get("READCLUE_LLM_MODEL"), get("READCLUE_LLM_API_KEY"));
+    let default_model = || "gemma-3-4b-it".to_string();
+    let config = match get("READCLUE_LLM_MODE").map(|m| m.to_lowercase()).as_deref() {
+        None => {
+            let Some(base) = url else { return Ok(None) };
+            let vendor = if key.is_some() { Vendor::Other } else { Vendor::Local };
+            LlmConfig { vendor, base, model: model.unwrap_or_else(default_model), key }
+        }
+        Some("local") => {
+            let base = need("READCLUE_LLM_URL")?;
+            let base = base.trim_end_matches('/').trim_end_matches("/v1").to_string();
+            LlmConfig { vendor: Vendor::Local, base, model: need("READCLUE_LLM_MODEL")?, key }
+        }
+        Some("provider") => {
+            let name = need("READCLUE_LLM_PROVIDER")?;
+            let vendor = Vendor::parse(&name).with_context(|| format!("READCLUE_LLM_PROVIDER={name} không có; chọn qwen, claude, gpt, gemini, grok, deepseek hoặc khac"))?;
+            let base = match vendor.fixed_base() {
+                Some(base) => base.to_string(),
+                None => need("READCLUE_LLM_URL")?,
+            };
+            LlmConfig { vendor, base, model: need("READCLUE_LLM_MODEL")?, key: Some(need("READCLUE_LLM_API_KEY")?) }
+        }
+        Some(other) => anyhow::bail!("READCLUE_LLM_MODE={other} không có; chọn local hoặc provider"),
+    };
+    Ok(Some(config))
+}
+
+/// Dựng gateway mô hình từ biến môi trường (xem [`llm_config`]). Chưa cấu hình thì không dùng mô hình.
 pub fn gateway_from_env() -> anyhow::Result<Option<Arc<Gateway>>> {
     gateway_from_env_with_timeout(Duration::from_secs(60))
 }
 
 /// Như [`gateway_from_env`] với thời gian chờ riêng (soạn 5 câu dài hơn chấm một câu).
 pub fn gateway_from_env_with_timeout(timeout: Duration) -> anyhow::Result<Option<Arc<Gateway>>> {
-    let url = std::env::var("READCLUE_LLM_URL").unwrap_or_default();
-    if url.trim().is_empty() {
-        return Ok(None);
+    let Some(config) = llm_config(|name| std::env::var(name).ok())? else { return Ok(None) };
+    let mut provider = LocalModelProvider::new(config.vendor, &config.base, &config.model).map_err(|e| anyhow::anyhow!("{e}"))?;
+    if let Some(key) = &config.key {
+        provider = provider.with_api_key(key);
     }
-    let model = std::env::var("READCLUE_LLM_MODEL").unwrap_or_else(|_| "gemma-3-4b-it".into());
-    let mut provider = LocalModelProvider::new(&url, &model).map_err(|e| anyhow::anyhow!("{e}"))?;
-    if let Ok(key) = std::env::var("READCLUE_LLM_API_KEY") {
-        provider = provider.with_api_key(&key);
-    }
+    tracing::info!(noi_chay = config.vendor.name(), model = %config.model, "mô hình ngôn ngữ");
     Ok(Some(Arc::new(Gateway::new(Arc::new(provider), timeout))))
 }
 
 pub fn router(state: AppState) -> Router {
     routes::routes().layer(axum::middleware::from_fn_with_state(state.clone(), gate::gate)).with_state(state)
+}
+
+#[cfg(test)]
+mod llm_config_tests {
+    use super::*;
+
+    fn doc(vars: &[(&str, &str)]) -> anyhow::Result<Option<LlmConfig>> {
+        llm_config(|name| vars.iter().find(|(k, _)| name == format!("READCLUE_LLM_{k}")).map(|(_, v)| v.to_string()))
+    }
+
+    #[test]
+    fn bo_trong_che_do_thi_nhu_truoc() {
+        assert_eq!(doc(&[]).unwrap(), None);
+        assert_eq!(doc(&[("MODE", ""), ("API_KEY", "k")]).unwrap(), None);
+        let c = doc(&[("URL", "https://g/v1beta/openai"), ("MODEL", "gemini-3.1-flash-lite"), ("API_KEY", "k")]).unwrap().unwrap();
+        assert_eq!((c.vendor, c.base.as_str()), (Vendor::Other, "https://g/v1beta/openai"));
+        let c = doc(&[("URL", "http://may")]).unwrap().unwrap();
+        assert_eq!((c.vendor, c.model.as_str(), c.key), (Vendor::Local, "gemma-3-4b-it", None));
+    }
+
+    #[test]
+    fn hai_che_do() {
+        let c = doc(&[("MODE", "local"), ("URL", "http://may:8000/v1/"), ("MODEL", "Qwen/Qwen3-8B-AWQ")]).unwrap().unwrap();
+        assert_eq!((c.vendor, c.base.as_str(), c.key), (Vendor::Local, "http://may:8000", None));
+        // Địa chỉ cũ của hãng khác còn sót lại: không gửi khoá Claude tới đó.
+        let c = doc(&[("MODE", "Provider"), ("PROVIDER", "claude"), ("URL", "https://generativelanguage.googleapis.com"), ("MODEL", "m"), ("API_KEY", "k")]).unwrap().unwrap();
+        assert_eq!((c.vendor, c.base.as_str()), (Vendor::Claude, "https://api.anthropic.com/v1"));
+        let c = doc(&[("MODE", "provider"), ("PROVIDER", "khac"), ("URL", "https://x/v1"), ("MODEL", "m"), ("API_KEY", "k")]).unwrap().unwrap();
+        assert_eq!((c.vendor, c.base.as_str()), (Vendor::Other, "https://x/v1"));
+    }
+
+    #[test]
+    fn thieu_cau_hinh_thi_bao_ro() {
+        for (vars, noi) in [
+            (vec![("MODE", "local"), ("MODEL", "m")], "READCLUE_LLM_URL"),
+            (vec![("MODE", "local"), ("URL", "http://may")], "READCLUE_LLM_MODEL"),
+            (vec![("MODE", "provider"), ("MODEL", "m"), ("API_KEY", "k")], "READCLUE_LLM_PROVIDER"),
+            (vec![("MODE", "provider"), ("PROVIDER", "gpt"), ("MODEL", "m")], "READCLUE_LLM_API_KEY"),
+            (vec![("MODE", "provider"), ("PROVIDER", "gpt"), ("API_KEY", "k")], "READCLUE_LLM_MODEL"),
+            (vec![("MODE", "provider"), ("PROVIDER", "khac"), ("MODEL", "m"), ("API_KEY", "k")], "READCLUE_LLM_URL"),
+            (vec![("MODE", "provider"), ("PROVIDER", "lạ"), ("MODEL", "m"), ("API_KEY", "bi-mat")], "qwen, claude, gpt"),
+            (vec![("MODE", "cloud")], "local hoặc provider"),
+        ] {
+            let loi = doc(&vars).unwrap_err().to_string();
+            assert!(loi.contains(noi) && !loi.contains("bi-mat"), "{loi}");
+        }
+    }
 }

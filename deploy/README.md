@@ -74,6 +74,13 @@ unset PROXY_SECRET
 - AI chấm cho học sinh đang tắt (`READCLUE_AI_GRADING` chưa đặt, chờ T24 đạt 85%): trả lời ngắn chấm theo từ khoá, gợi ý bậc 2 dùng gợi ý soạn sẵn.
 - Dữ liệu Neon: 21 bài thư viện (`seed ../content/seed --approve-demo`), 101 đề thật (`seed ../corpus/private/exams`, văn bản quyền "chưa rõ" nên chỉ hiện thẻ thông tin).
 
+### Khi đưa bản bài luyện toàn tự luận lên
+
+1. Đưa máy chủ và giao diện mới lên cùng lúc: giao diện cũ gửi `choice` ở bài xếp mức, máy chủ mới từ chối `choice` cho câu tự luận.
+2. Nạp ngữ liệu: `seed ../content/seed --approve-demo`, rồi `seed ../content/drafts` và `seed ../content/exams` (không thêm cờ). Câu trắc nghiệm cũ được cất đi, không xoá; bài học sinh đã nộp vẫn đọc lại được.
+3. Giáo viên duyệt phần 1 của `content/PHIEU-DUYET.md` trên `/duyet` ngay sau khi nạp. Trước lúc đó mỗi bài chỉ có 1 hoặc 2 câu.
+4. Kiểm: mở vài bài thấy câu xếp nhận biết, thông hiểu, vận dụng và không còn trắc nghiệm; bài xếp mức nhận câu trả lời gõ.
+
 ### Trước khi đưa bản có migration 0007–0011 lên
 
 - Migration chỉ thêm bảng và cột; đã chạy thử trên bản sao dữ liệu máy phát triển, số lớp, học sinh và bài nộp không đổi. Vẫn nên tạo nhánh Neon để có đường lùi.

@@ -1,0 +1,210 @@
+{
+  "slug": "ao-bong-che-ban",
+  "title": "Áo bông che bạn",
+  "author": "Trần Tế Xương",
+  "source": "Wikisource tiếng Việt",
+  "license": "public-domain",
+  "license_note": "Tác giả đã hết thời hạn bảo hộ (mất năm 1907). Lấy từ https://vi.wikisource.org/wiki/%C3%81o_b%C3%B4ng_che_b%E1%BA%A1n. Có chỉnh dấu câu và gạch nối theo cách viết nay; cần giáo viên đối chiếu bản in và xem bài có trong SGK đang dùng không.",
+  "genre": "tho",
+  "grade": 7,
+  "body": "Ai ơi, còn nhớ ai không?\nTrời mưa một mảnh áo bông che đầu\nNào ai có tiếc ai đâu?\nÁo bông ai ướt, khăn đầu ai khô?\nNgười đi Tam Đảo, Ngũ Hồ\nKẻ về khóc trúc than ngô một mình\nNon non nước nước tình tình\nVì ai ngơ ngẩn cho mình ngẩn ngơ…",
+  "questions": [
+    {
+      "id": "502cacbe-ae1f-50eb-b98c-8483763436b3",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ được viết theo thể thơ nào? Nêu dấu hiệu giúp em nhận ra.",
+      "rubric": [
+        {
+          "y": "Lục bát",
+          "tu_khoa": [
+            "lục bát"
+          ],
+          "goi_y": "Đây là thể thơ quen thuộc của ca dao."
+        },
+        {
+          "y": "Dòng sáu chữ xen dòng tám chữ",
+          "tu_khoa": [
+            "sáu chữ",
+            "6 chữ",
+            "sáu tiếng",
+            "6 tiếng",
+            "tám chữ",
+            "8 chữ",
+            "tám tiếng",
+            "8 tiếng"
+          ],
+          "goi_y": "Đếm số chữ của dòng một và dòng hai."
+        }
+      ],
+      "evidence": [
+        "Ai ơi, còn nhớ ai không?",
+        "Trời mưa một mảnh áo bông che đầu"
+      ],
+      "explanation": "Một dòng sáu chữ đi với một dòng tám chữ, đúng thể lục bát."
+    },
+    {
+      "id": "c7a14e39-918f-5e0d-a8e5-a761a0396165",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Kỉ niệm nào giữa hai người bạn được nhắc lại trong hai dòng đầu?",
+      "rubric": [
+        {
+          "y": "Cùng che chung một mảnh áo bông khi trời mưa",
+          "tu_khoa": [
+            "áo bông",
+            "che chung",
+            "che đầu",
+            "trời mưa",
+            "che mưa"
+          ],
+          "goi_y": "Đọc dòng thơ thứ hai: hôm ấy thời tiết ra sao, họ dùng vật gì?"
+        }
+      ],
+      "evidence": [
+        "Trời mưa một mảnh áo bông che đầu"
+      ],
+      "explanation": "Kỉ niệm trời mưa, hai người che chung một mảnh áo bông."
+    },
+    {
+      "id": "da364ae4-4335-5981-90ea-bb1877d4954d",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Dòng thơ “Áo bông ai ướt, khăn đầu ai khô?” cho em hiểu điều gì về tình bạn của hai người?",
+      "rubric": [
+        {
+          "y": "Một người chịu ướt để bạn được khô: nhường nhịn, che chở",
+          "tu_khoa": [
+            "nhường",
+            "che chở",
+            "chịu ướt",
+            "hi sinh",
+            "hy sinh",
+            "lo cho bạn",
+            "quan tâm",
+            "giúp bạn",
+            "sẵn sàng chịu"
+          ],
+          "goi_y": "Hai người cùng che mà người ướt, người khô. Vì sao lại như thế?"
+        },
+        {
+          "y": "Tình bạn chân thành, không tính toán hơn thiệt",
+          "tu_khoa": [
+            "chân thành",
+            "không tính toán",
+            "không so đo",
+            "vô tư",
+            "sâu nặng",
+            "sâu sắc",
+            "thắm thiết",
+            "gắn bó",
+            "hết lòng",
+            "không vụ lợi"
+          ],
+          "goi_y": "Dòng thơ ngay trước nói họ có ân hận vì việc đó không? Tình cảm ấy đáng quý ở chỗ nào?"
+        }
+      ],
+      "evidence": [
+        "Áo bông ai ướt, khăn đầu ai khô?",
+        "Nào ai có tiếc ai đâu?"
+      ],
+      "explanation": "Người này chịu ướt cho người kia được khô mà không ai tiếc: tình bạn chân thành, biết che chở nhau."
+    },
+    {
+      "id": "374a5f6d-f897-5496-985d-77f73dd36999",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Từ “ai” được nhắc lại nhiều lần trong bài. Cách dùng từ ấy có tác dụng gì?",
+      "rubric": [
+        {
+          "y": "Vừa chỉ bạn vừa chỉ mình, làm hai người như hoà vào nhau, lời hỏi kín đáo",
+          "tu_khoa": [
+            "vừa chỉ",
+            "cả hai",
+            "hai người",
+            "kín đáo",
+            "không nói rõ",
+            "không gọi tên",
+            "úp mở",
+            "hoà vào nhau",
+            "hòa vào nhau",
+            "mình và bạn"
+          ],
+          "goi_y": "Thử thay mỗi từ ấy bằng tên gọi cụ thể. Có phải lúc nào nó cũng chỉ một người?"
+        },
+        {
+          "y": "Tạo âm điệu da diết, nhấn mạnh nỗi nhớ bạn",
+          "tu_khoa": [
+            "da diết",
+            "tha thiết",
+            "nhấn mạnh",
+            "nỗi nhớ",
+            "nhớ nhung",
+            "nhớ bạn",
+            "nhịp điệu",
+            "nhạc điệu",
+            "giống ca dao",
+            "khắc khoải",
+            "bâng khuâng"
+          ],
+          "goi_y": "Đọc to bài thơ: chữ ấy cứ trở lại khiến giọng đọc và lòng người thế nào?"
+        }
+      ],
+      "evidence": [
+        "Ai ơi, còn nhớ ai không?",
+        "Vì ai ngơ ngẩn cho mình ngẩn ngơ…"
+      ],
+      "explanation": "Điệp từ “ai” kín đáo gọi cả bạn lẫn mình, tạo giọng thơ da diết như ca dao."
+    },
+    {
+      "id": "3a738cee-ed47-5d83-a747-748cecf43e55",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Bài thơ giúp em nghĩ gì về một người bạn thật sự? Hãy viết 5–7 dòng, có nhắc tới một kỉ niệm của em.",
+      "rubric": [
+        {
+          "y": "Nêu suy nghĩ về bạn thật sự",
+          "tu_khoa": [
+            "chia sẻ",
+            "giúp đỡ",
+            "bên cạnh",
+            "không bỏ rơi",
+            "tin tưởng",
+            "thông cảm",
+            "nhường nhịn",
+            "động viên",
+            "lắng nghe",
+            "chân thành",
+            "không vụ lợi"
+          ],
+          "goi_y": "Theo em, bạn thật sự khác bạn bình thường ở điều gì?"
+        },
+        {
+          "y": "Nhắc tới một kỉ niệm cụ thể",
+          "tu_khoa": [
+            "có lần",
+            "hôm ấy",
+            "hôm đó",
+            "lần ấy",
+            "lần đó",
+            "một lần",
+            "năm lớp",
+            "bạn em",
+            "giờ ra chơi",
+            "tan học"
+          ],
+          "goi_y": "Chuyện gì đã xảy ra giữa em và bạn, vào lúc nào?"
+        }
+      ],
+      "evidence": [
+        "Trời mưa một mảnh áo bông che đầu"
+      ],
+      "explanation": "Đoạn viết cần suy nghĩ về tình bạn và một kỉ niệm thật."
+    }
+  ]
+}

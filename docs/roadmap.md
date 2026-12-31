@@ -87,7 +87,7 @@ Spec chính ở `openspec/specs/` đã được sync từ `add-baseline-specs` (
 
 **A3. Gợi ý từng bước (Socratic).** Endpoint `POST /api/questions/:id/hint {level, draft}` với 3 bậc: (1) chỉ đoạn cần đọc lại, (2) một câu hỏi gợi mở dựa trên bài làm hiện tại, (3) tô câu căn cứ. Không bậc nào đưa đáp án. Tham khảo prompt trong `27.VietNotion/.claude/skills/socratic-tutor/`. Thêm `Task::Hint` vào `sealed.rs` (gateway vẫn là đường gọi mô hình duy nhất, `no_bypass.rs` giữ nguyên).
 
-**A4. Giải thích từng phương án sai** cho câu trắc nghiệm: cột mới `choice_explanations jsonb` (migration `0002`), hiện khi học sinh chọn sai đúng phương án đó.
+**A4. Giải thích từng phương án sai** cho câu trắc nghiệm: cột mới `choice_explanations jsonb` (migration `0002`), hiện khi học sinh chọn sai đúng phương án đó. Từ 12/2026 chỉ còn áp cho đề thật có trắc nghiệm và bài đã nộp trước đây.
 
 **A5. Bộ đo chất lượng chấm** (như T14 của VietNotion): `content/eval/grading.jsonl` gồm ≥ 80 bài làm thật/giả lập có điểm giáo viên chấm (đủ 3 mức, có bài lạc đề, bài gõ không dấu, bài chép nguyên văn). Lệnh `cargo run --bin eval-grading` in độ khớp đạt/không đạt và sai số trung bình. **Ngưỡng để bật AI chấm cho học sinh: khớp đạt/không đạt ≥ 85%, sai số tuyệt đối trung bình ≤ 0,2.**
 
@@ -97,7 +97,7 @@ Spec chính ở `openspec/specs/` đã được sync từ `add-baseline-specs` (
 
 **B1. Nguồn văn bản hợp lệ (việc của người, T02).** Danh sách nguồn: văn học dân gian (ca dao, tục ngữ, truyện cổ); tác giả mất trước năm 1976 (bảo hộ là suốt đời + 50 năm, cần kiểm từng tác giả: Thạch Lam, Nam Cao, Vũ Trọng Phụng, Hàn Mặc Tử, Tản Đà, Ngô Tất Tố…); văn bản nghị luận/thông tin nhóm tự viết (AI viết nháp, người biên tập). Ưu tiên văn bản **không có trong SGK**. Mỗi bài ghi giấy phép như `content/seed/*.json` hiện nay.
 
-**B2. Dây chuyền soạn nội dung.** Lệnh `cargo run --bin draft-content -- <file.txt>`: dùng `Task::DraftQuestions` (đã có prompt trong `local_model.rs`) sinh 5 câu theo cấu trúc đề (2 NB trắc nghiệm, 1 TH trắc nghiệm, 1 TH trả lời ngắn, 1 VD 5–7 dòng) kèm rubric, căn cứ, giải thích từng phương án. Ghi ra JSON đúng định dạng `content/seed/`, qua `content::check` (đã có), rồi nạp ở trạng thái `draft` để duyệt trên `/duyet`. Mục tiêu: **60 bài, 300 câu đã duyệt** trước demo; 120 bài trước thử nghiệm nếu kịp.
+**B2. Dây chuyền soạn nội dung.** Lệnh `cargo run --bin draft-content -- <file.txt>`: dùng `Task::DraftQuestions` (đã có prompt trong `local_model.rs`) sinh 5 câu theo cấu trúc đề (2 nhận biết, 2 thông hiểu, 1 vận dụng 5–7 dòng, tất cả là tự luận) kèm rubric và căn cứ. Ghi ra JSON đúng định dạng `content/seed/`, qua `content::check` (đã có), rồi nạp ở trạng thái `draft` để duyệt trên `/duyet`. Mục tiêu: **60 bài, 300 câu đã duyệt** trước demo; 120 bài trước thử nghiệm nếu kịp.
 
 **B3. Hiệu chỉnh độ khó (T04).** Thay `common_syllables.txt` bằng bảng tần suất âm tiết lấy từ ViMMRC 2.0 hoặc một kho tiếng Việt mở; khớp lại hệ số trong `text.rs::features` bằng hồi quy tuyến tính theo nhãn lớp của ViMMRC + 60 bài của ta. Kiểm: tương quan hạng giữa mức tính ra và lớp ≥ 0,6. Xếp mức dùng tối thiểu 3 câu ở mỗi mức 2–9.
 

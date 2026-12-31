@@ -51,6 +51,12 @@ pub fn split_sentences(body: &str, is_poem: bool) -> Vec<Sentence> {
     out
 }
 
+/// Lời mở đầu của văn bản: câu đầu của văn xuôi, hoặc hai dòng đầu của thơ ngăn bằng ` / `.
+pub fn opening(body: &str, is_poem: bool) -> Option<String> {
+    let lines: Vec<String> = split_sentences(body, is_poem).into_iter().take(if is_poem { 2 } else { 1 }).map(|s| s.text).collect();
+    (!lines.is_empty()).then(|| lines.join(" / "))
+}
+
 fn split_prose_line(line: &str) -> Vec<String> {
     let chars: Vec<char> = line.chars().collect();
     let mut out = Vec::new();
@@ -319,6 +325,14 @@ fn common_syllables() -> &'static HashSet<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn loi_mo_dau_mot_cau_van_hoac_hai_dong_tho() {
+        assert_eq!(opening("\nTrời mưa. Em đi học!\nĐoạn hai.", false).as_deref(), Some("Trời mưa."));
+        assert_eq!(opening("Ao thu lạnh lẽo nước trong veo,\nMột chiếc thuyền câu bé tẻo teo.\n\nSóng biếc", true).as_deref(), Some("Ao thu lạnh lẽo nước trong veo, / Một chiếc thuyền câu bé tẻo teo."));
+        assert_eq!(opening("Một dòng", true).as_deref(), Some("Một dòng"));
+        assert_eq!(opening(" \n", false), None);
+    }
 
     #[test]
     fn tach_van_xuoi_theo_dau_ket_cau() {

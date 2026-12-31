@@ -5,7 +5,7 @@
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use llm_gateway::{Gateway, GatewayError, LocalModelProvider, ProviderError, Task};
+use llm_gateway::{Gateway, GatewayError, LocalModelProvider, ProviderError, Task, Vendor};
 use pii_shield::ShieldSession;
 use serde_json::{json, Value};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -16,6 +16,8 @@ use tokio::net::TcpListener;
 struct Seen {
     path: String,
     authorization: String,
+    /// Phần đầu yêu cầu, chữ thường.
+    head: String,
     body: Value,
 }
 
@@ -53,7 +55,7 @@ async fn fake_endpoint(replies: Vec<(u16, Value)>) -> (String, Arc<Mutex<Vec<See
                 .find_map(|line| line.to_lowercase().starts_with("authorization:").then(|| line[14..].trim().to_string()))
                 .unwrap_or_default();
             let body = serde_json::from_slice(&raw[head_len..head_len + content_length]).unwrap_or(Value::Null);
-            log.lock().unwrap().push(Seen { path, authorization, body });
+            log.lock().unwrap().push(Seen { path, authorization, head: head.to_lowercase(), body });
             let text = reply.to_string();
             let response = format!(
                 "HTTP/1.1 {status} X\r\ncontent-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n{text}",
@@ -77,7 +79,11 @@ fn gemini_reply(content: &str) -> Value {
 }
 
 fn gateway(base: &str) -> Gateway {
-    let provider = LocalModelProvider::new(base, "gemini-3.1-flash-lite").unwrap().with_api_key("khoa-thu");
+    vendor_gateway(Vendor::Other, base)
+}
+
+fn vendor_gateway(vendor: Vendor, base: &str) -> Gateway {
+    let provider = LocalModelProvider::new(vendor, base, "gemini-3.1-flash-lite").unwrap().with_api_key("khoa-thu");
     Gateway::new(Arc::new(provider), Duration::from_secs(10))
 }
 
@@ -161,4 +167,38 @@ async fn phan_hoi_rong_la_loi_mo_hinh() {
     let mut session = ShieldSession::new();
     let error = gateway(&base).send(&mut session, Task::Grade, GRADE_PROMPT).await.unwrap_err();
     assert!(!error.is_temporary());
+}
+
+#[tokio::test]
+async fn moi_hang_goi_dung_duong_va_dung_khoa() {
+    let claude = json!({"content": [{"type": "thinking", "thinking": ""}, {"type": "text", "text": "{}"}], "stop_reason": "end_turn"});
+    for (vendor, path) in [
+        (Vendor::Local, "/v1beta/openai/v1/chat/completions"),
+        (Vendor::Claude, "/v1beta/openai/messages"),
+        (Vendor::Gpt, "/v1beta/openai/chat/completions"),
+        (Vendor::Gemini, "/v1beta/openai/chat/completions"),
+        (Vendor::Grok, "/v1beta/openai/chat/completions"),
+        (Vendor::DeepSeek, "/v1beta/openai/chat/completions"),
+        (Vendor::Qwen, "/v1beta/openai/chat/completions"),
+    ] {
+        let is_claude = vendor == Vendor::Claude;
+        let (base, seen) = fake_endpoint(vec![(200, if is_claude { claude.clone() } else { gemini_reply("{}") })]).await;
+        let done = vendor_gateway(vendor, &base).send(&mut ShieldSession::new(), Task::Grade, GRADE_PROMPT).await.unwrap();
+        assert_eq!(done.text, "{}", "{vendor:?}");
+        let seen = seen.lock().unwrap()[0].clone();
+        assert_eq!(seen.path, path, "{vendor:?}");
+        assert_eq!(seen.authorization, if is_claude { "" } else { "Bearer khoa-thu" }, "{vendor:?}");
+        assert_eq!(seen.head.contains("x-api-key: khoa-thu") && seen.head.contains("anthropic-version: 2023-06-01"), is_claude, "{vendor:?}");
+        let body = seen.body.to_string();
+        assert!(body.contains("[SDT_1]") && !body.contains("0912345678"), "{vendor:?}: chỉ chỗ giữ rời hệ thống");
+    }
+}
+
+#[tokio::test]
+async fn mo_hinh_khong_nhan_muc_suy_nghi_thi_gui_lai_mot_lan() {
+    let (base, seen) = fake_endpoint(vec![(400, json!({})), (200, gemini_reply("- Ý chính"))]).await;
+    vendor_gateway(Vendor::Gpt, &base).send(&mut ShieldSession::new(), Task::Summarize, "Một đoạn.").await.unwrap();
+    let seen = seen.lock().unwrap().clone();
+    assert!(seen[0].body.get("reasoning_effort").is_some() && seen[1].body.get("reasoning_effort").is_none());
+    assert_eq!(seen[0].body["messages"], seen[1].body["messages"]);
 }

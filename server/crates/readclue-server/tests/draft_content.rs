@@ -56,24 +56,22 @@ fn scripted(replies: Vec<String>) -> (Gateway, Arc<AtomicUsize>, Arc<Mutex<Vec<S
 
 /// 5 câu đúng cấu trúc cho văn bản rừng ngập mặn (14 câu).
 fn five() -> Vec<Value> {
-    let mcq = |skill: &str, prompt: &str, choices: [&str; 4], answer: usize, ev: usize| {
-        let mut ex: Vec<Value> = vec![json!("Văn bản không nói như vậy."); 4];
-        ex[answer] = Value::Null;
-        json!({"kind": "mcq", "skill": skill, "prompt": prompt, "choices": choices, "answer_index": answer,
-               "choice_explanations": ex, "evidence": [ev], "explanation": "Câu căn cứ nêu rõ điều này."})
-    };
+    let q = |skill: &str, prompt: &str, evidence: Value, rubric: Value| json!({"kind": "short", "skill": skill, "prompt": prompt, "evidence": evidence, "rubric": rubric, "explanation": "Câu căn cứ nêu rõ điều này."});
     vec![
-        mcq("nhan_biet", "Rừng ngập mặn mọc ở đâu?", ["Vùng đất bùn ven biển", "Trên núi cao", "Giữa sa mạc", "Ven hồ trên núi"], 0, 0),
-        mcq("nhan_biet", "Rễ mắm giúp cây làm gì?", ["Giữ cây khỏi đổ", "Hô hấp khi đất ngập nước", "Hút nước ngọt", "Làm tổ cho chim"], 1, 4),
-        mcq("thong_hieu", "Vì sao rừng được ví như lá chắn xanh?", ["Vì lá rất to", "Vì xanh quanh năm", "Vì giảm sức sóng và gió bão", "Vì ngăn người ra biển"], 2, 6),
-        json!({"kind": "short", "skill": "thong_hieu", "prompt": "Nêu hai lợi ích của rừng ngập mặn.", "evidence": [6, 9], "rubric": [
-            {"y": "Chắn sóng, bão", "tu_khoa": ["chắn sóng", "bão"], "goi_y": "Đoạn ba nói rừng che chắn đất liền trước điều gì?", "trong_so": 1},
-            {"y": "Nguồn sống thủy sản", "tu_khoa": ["tôm", "cua", "sinh kế"], "goi_y": "Các gia đình ven biển sống nhờ gì?", "trong_so": 1}
-        ]}),
-        json!({"kind": "short", "skill": "van_dung", "prompt": "Em sẽ làm gì để bảo vệ rừng ngập mặn? Viết đoạn văn 5–7 dòng.", "evidence": [12], "rubric": [
-            {"y": "Đề xuất cụ thể", "tu_khoa": ["trồng", "không chặt"], "goi_y": "Văn bản nêu nguyên nhân nào làm rừng bị thu hẹp?", "trong_so": 2},
-            {"y": "Lí do gắn với văn bản", "tu_khoa": ["vì", "bởi"], "goi_y": "Việc đó quan trọng ra sao, dựa vào lợi ích của rừng?", "trong_so": 1}
-        ]}),
+        q("nhan_biet", "Rừng ngập mặn mọc ở đâu?", json!([0]), json!([{"y": "Vùng đất bùn ven biển, cửa sông", "tu_khoa": ["đất bùn", "cửa sông"], "goi_y": "Đọc câu đầu tiên.", "trong_so": 1}])),
+        q("nhan_biet", "Rễ mắm giúp cây làm gì khi đất ngập nước?", json!([4]), json!([{"y": "Hô hấp", "tu_khoa": ["hô hấp", "lấy không khí"], "goi_y": "Đọc câu cuối đoạn hai.", "trong_so": 1}])),
+        q("thong_hieu", "Vì sao rừng ngập mặn được ví như “lá chắn xanh của vùng ven biển”?", json!([5, 6]), json!([
+            {"y": "Che chở đất liền", "tu_khoa": ["che chở", "ngăn sóng"], "goi_y": "Cái khiên dùng để làm gì?", "trong_so": 1},
+            {"y": "Đề cao vai trò của rừng", "tu_khoa": ["trân trọng", "đề cao"], "goi_y": "Người viết có thái độ gì với rừng?", "trong_so": 1}
+        ])),
+        q("thong_hieu", "Chi tiết “sinh kế của nhiều gia đình ven biển gắn chặt với rừng” cho em hiểu điều gì?", json!([9]), json!([
+            {"y": "Rừng nuôi sống con người", "tu_khoa": ["nuôi sống", "kiếm sống"], "goi_y": "Các gia đình ấy lấy gì làm ăn?", "trong_so": 1},
+            {"y": "Mất rừng thì họ khổ", "tu_khoa": ["mất rừng", "nghèo đi"], "goi_y": "Nếu không còn cây thì họ ra sao?", "trong_so": 1}
+        ])),
+        q("van_dung", "Em sẽ làm gì để bảo vệ rừng ngập mặn? Viết đoạn văn 5–7 dòng.", json!([12]), json!([
+            {"y": "Đề xuất cụ thể", "tu_khoa": ["trồng thêm", "không chặt"], "goi_y": "Văn bản nêu nguyên nhân nào làm rừng bị thu hẹp?", "trong_so": 2},
+            {"y": "Lí do", "tu_khoa": ["bởi vì", "để giữ"], "goi_y": "Việc đó quan trọng ra sao?", "trong_so": 1}
+        ])),
     ]
 }
 
@@ -87,24 +85,13 @@ async fn tc_032_1_dung_cau_truc_5_cau_va_qua_buoc_kiem() {
 
     let p: SeedPassage = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
     let shape: Vec<(&str, &str)> = p.questions.iter().map(|q| (q.skill.as_str(), q.kind.as_str())).collect();
-    assert_eq!(shape, SLOTS.iter().map(|s| (s.0, s.1)).collect::<Vec<_>>(), "đúng 5 câu, đúng thứ tự");
+    assert_eq!(shape, SLOTS.iter().map(|s| (s.0, "short")).collect::<Vec<_>>(), "đúng 5 câu, đúng thứ tự");
     for q in &p.questions {
         assert_eq!(q.origin(), "ai");
         assert!(q.id.is_some() && q.review.is_none(), "có mã, chưa duyệt");
         assert!(!q.evidence.is_empty());
-        match q.kind.as_str() {
-            "mcq" => {
-                let choices = q.choices.as_ref().unwrap();
-                let ex = q.choice_explanations.as_ref().unwrap();
-                let answer = q.answer_index.unwrap() as usize;
-                assert_eq!(choices.len(), 4);
-                assert!(q.explanation.is_some());
-                for (j, e) in ex.iter().enumerate() {
-                    assert_eq!(e.is_none(), j == answer, "giải thích cho từng đáp án sai, đáp án để trống");
-                }
-            }
-            _ => assert!(q.rubric.as_ref().unwrap().len() >= 2, "ít nhất 2 ý barem"),
-        }
+        assert_eq!((q.kind.as_str(), &q.choices), ("short", &None), "bài luyện chỉ có tự luận");
+        assert!(q.rubric.as_ref().unwrap().len() >= if q.skill == "nhan_biet" { 1 } else { 2 });
     }
     assert!(p.questions[4].prompt.contains("5–7 dòng"));
     let ids: std::collections::HashSet<_> = p.questions.iter().map(|q| q.id).collect();
@@ -123,11 +110,11 @@ async fn tc_032_1_dung_cau_truc_5_cau_va_qua_buoc_kiem() {
 #[tokio::test]
 async fn tc_032_3_may_tra_4_cau_thi_bao_loi_va_khong_ghi_tep() {
     let mut four = five();
-    four.remove(3); // không có câu thông hiểu trả lời ngắn
+    four.remove(3); // chỉ còn một câu thông hiểu
     let (gateway, calls, seen) = scripted(vec![json!({ "cau": four }).to_string()]);
     let out = temp_dir();
     let err = draft_file(Some(&gateway), &fixture(), &out, false).await.unwrap_err().to_string();
-    assert!(err.contains("thiếu: thông hiểu, trả lời ngắn"), "{err}");
+    assert!(err.contains("thiếu: thông hiểu"), "{err}");
     assert_eq!(calls.load(Ordering::SeqCst), 2, "thử lại đúng 1 lần");
     assert!(seen.lock().unwrap()[1].contains("LẦN TRƯỚC CÒN THIẾU HOẶC SAI"), "lần hai gửi kèm ô còn thiếu");
     assert!(!out.join("rung-ngap-man.json").exists(), "không ghi tệp");
@@ -142,7 +129,7 @@ async fn thu_lai_mot_lan_kem_o_thieu_roi_thanh_cong() {
     let out = temp_dir();
     let (_, d) = draft_file(Some(&gateway), &fixture(), &out, false).await.unwrap();
     assert_eq!((d.attempts, calls.load(Ordering::SeqCst)), (2, 2));
-    assert!(seen.lock().unwrap()[1].contains("thiếu: vận dụng, trả lời ngắn"));
+    assert!(seen.lock().unwrap()[1].contains("thiếu: vận dụng"));
     // Căn cứ đổi từ số câu thành trích dẫn của chính câu đó.
     assert_eq!(d.passage.questions[0].evidence[0], "Rừng ngập mặn là kiểu rừng mọc ở vùng đất bùn ven biển và cửa sông, nơi nước triều lên xuống mỗi ngày.");
     std::fs::remove_dir_all(out).ok();
@@ -255,7 +242,7 @@ async fn de_thieu_cau_thi_thu_lai_roi_bao_loi_va_khong_ghi_tep() {
     let (gateway, calls, seen) = scripted(vec![json!({ "cau": [] }).to_string()]);
     let err = draft_exam_file(Some(&gateway), &t, &tax, &input, &out, false).await.unwrap_err().to_string();
     assert!(err.contains("thiếu câu 5 (vận dụng)"), "{err}");
-    assert_eq!(calls.load(Ordering::SeqCst), 2, "thử lại đúng 1 lần");
+    assert_eq!(calls.load(Ordering::SeqCst), 3, "thử lại đúng 2 lần");
     let seen = seen.lock().unwrap();
     assert!(seen[0].contains("KHUNG ĐỀ") && seen[0].contains("câu 1 | nhận biết |"), "{}", seen[0]);
     assert!(seen[1].contains("LẦN TRƯỚC CÒN SAI"), "lần hai gửi kèm chỗ sai");

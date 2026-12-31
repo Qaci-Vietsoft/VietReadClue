@@ -1,3 +1,4 @@
+import { Sec } from "./Sec";
 import { useProgress } from "../store";
 import { summaryLines, weeklySummary } from "../weekly";
 
@@ -7,11 +8,10 @@ export function WeekSummary() {
   const s = weeklySummary(progress);
   if (!s || progress.summarySeen === s.week) return null;
   return (
-    <section className="card stack week-summary" aria-labelledby="tuan-truoc">
-      <h2 id="tuan-truoc">Tuần trước của em</h2>
+    <Sec id="tuan-truoc" title="Tuần trước của em" panel>
       <Lines lines={summaryLines(s)} />
       <div><button type="button" className="btn sm" onClick={() => update((p) => ({ ...p, summarySeen: s.week }))}>Em đã xem</button></div>
-    </section>
+    </Sec>
   );
 }
 
@@ -21,10 +21,9 @@ export function LastWeek() {
   const s = weeklySummary(progress);
   if (!s) return null;
   return (
-    <section className="card" aria-labelledby="tuan-truoc">
-      <h2 id="tuan-truoc">Tuần trước</h2>
+    <Sec id="tuan-truoc" title="Tuần trước" panel>
       <Lines lines={summaryLines(s)} />
-    </section>
+    </Sec>
   );
 }
 

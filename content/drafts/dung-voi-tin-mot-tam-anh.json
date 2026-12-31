@@ -11,76 +11,121 @@
   "body": "Người ta thường nói “trăm nghe không bằng một thấy”. Nhưng ở thời điện thoại nào cũng chụp và sửa được ảnh, câu nói ấy cần thêm một vế: thấy rồi vẫn phải hỏi.\nMột tấm ảnh có thể đánh lừa ta mà không cần cắt ghép. Chỉ cần chụp từ góc thấp, vài chục người trông như một đám đông. Chỉ cần bỏ đi phần rìa, một cái bắt tay có thể thành một cú đẩy. Ảnh thật nhưng lời chú thích sai thì câu chuyện cũng sai: cảnh ngập của nhiều năm trước được đăng lại như chuyện sáng nay.\nKhó hơn nữa là những ảnh do máy tạo ra. Có những khuôn mặt chưa từng tồn tại, có những sự việc chưa từng xảy ra. Mắt thường ngày càng khó phân biệt.\nVậy có nên nghi ngờ tất cả? Tôi cho rằng không. Nghi ngờ tất cả cũng nguy hiểm như tin tất cả, vì khi ấy sự thật cũng bị gạt đi. Điều ta cần là một thói quen: dừng lại vài giây trước khi bấm chia sẻ và hỏi ba câu. Ai đăng tấm ảnh này? Ảnh được chụp ở đâu, khi nào? Có nơi đáng tin cậy nào khác cũng đưa tin không?\nBa câu hỏi ấy không mất nhiều thời gian. Nhưng một tấm ảnh sai được chia sẻ có thể làm một người vô tội bị cả nghìn người xa lạ mắng chửi. Mỗi lần dừng lại, ta không chỉ bảo vệ mình khỏi bị lừa, mà còn bảo vệ một người mình chưa hề quen.",
   "questions": [
     {
-      "id": "ad5a2406-ea67-553e-ad45-ab50754a7a5c",
+      "id": "74b48383-8c87-5301-8c3c-6f62f6bf5710",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
-      "prompt": "Theo văn bản, ảnh thật vẫn có thể kể một câu chuyện sai trong trường hợp nào?",
-      "choices": [
-        "Khi ảnh có màu đẹp",
-        "Khi lời chú thích sai",
-        "Khi ảnh được in ra giấy",
-        "Khi ảnh có nhiều người"
+      "prompt": "Tác giả khuyên ta tự hỏi ba câu nào trước khi bấm chia sẻ một tấm ảnh?",
+      "rubric": [
+        {
+          "y": "Ai đăng ảnh",
+          "tu_khoa": [
+            "ai đăng",
+            "người đăng",
+            "đăng bởi ai",
+            "do ai đăng"
+          ],
+          "goi_y": "Câu thứ nhất hỏi về con người."
+        },
+        {
+          "y": "Ảnh chụp ở đâu, khi nào",
+          "tu_khoa": [
+            "ở đâu",
+            "khi nào",
+            "lúc nào",
+            "chỗ nào"
+          ],
+          "goi_y": "Câu thứ hai hỏi về hoàn cảnh của tấm ảnh."
+        },
+        {
+          "y": "Có nơi đáng tin cậy nào khác đưa tin không",
+          "tu_khoa": [
+            "tin cậy",
+            "nơi khác",
+            "báo khác",
+            "nguồn khác",
+            "đáng tin",
+            "chỗ khác"
+          ],
+          "goi_y": "Câu thứ ba khuyên ta đối chiếu với ai?"
+        }
       ],
-      "answer_index": 1,
       "evidence": [
+        "Ai đăng tấm ảnh này?",
+        "Ảnh được chụp ở đâu, khi nào?",
+        "Có nơi đáng tin cậy nào khác cũng đưa tin không?"
+      ],
+      "explanation": "Ba câu hỏi nằm ở cuối đoạn bốn: người đăng, nơi và lúc chụp, nguồn tin đáng tin cậy khác."
+    },
+    {
+      "id": "0d19ccb8-fe9f-5bd7-b349-0fa276455cdc",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Theo văn bản, vì sao một tấm ảnh không cắt ghép vẫn có thể đánh lừa người xem? Nêu hai cách.",
+      "rubric": [
+        {
+          "y": "Hai cách được nêu ở đoạn hai",
+          "tu_khoa": [
+            "góc thấp",
+            "phần rìa",
+            "chú thích sai",
+            "nhiều năm trước"
+          ],
+          "goi_y": "Đọc đoạn hai, chú ý những câu bắt đầu bằng “Chỉ cần”.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Chỉ cần chụp từ góc thấp, vài chục người trông như một đám đông",
         "Ảnh thật nhưng lời chú thích sai thì câu chuyện cũng sai"
       ],
-      "explanation": "Đoạn hai nêu ví dụ cảnh ngập cũ được đăng lại như chuyện mới.",
-      "choice_explanations": [
-        "Bài không bàn tới màu sắc.",
-        null,
-        "Bài không nói tới việc in ảnh.",
-        "Vấn đề là góc chụp làm ít người trông như đông."
-      ]
+      "explanation": "Đoạn hai nêu: chụp từ góc thấp, bỏ đi phần rìa, ghi chú thích sai, đăng lại ảnh của nhiều năm trước."
     },
     {
-      "id": "2d00e52d-c4a8-5d60-a2c6-9e858afd61f5",
+      "id": "3ad1ff25-84d1-5612-92ee-a8b324473892",
       "origin": "ai",
-      "kind": "mcq",
-      "skill": "nhan_biet",
-      "prompt": "Tác giả khuyên nên làm gì trước khi bấm chia sẻ?",
-      "choices": [
-        "Sửa lại tấm ảnh",
-        "Hỏi ý kiến bạn bè rồi đăng ngay",
-        "Dừng lại vài giây và hỏi ba câu",
-        "Xoá hết ảnh trong máy"
-      ],
-      "answer_index": 2,
-      "evidence": [
-        "dừng lại vài giây trước khi bấm chia sẻ và hỏi ba câu"
-      ],
-      "explanation": "Đoạn bốn nêu thói quen này cùng ba câu hỏi cụ thể.",
-      "choice_explanations": [
-        "Sửa ảnh là một nguyên nhân khiến ảnh khó tin.",
-        "Tác giả không khuyên đăng ngay.",
-        null,
-        "Bài không yêu cầu xoá ảnh."
-      ]
-    },
-    {
-      "id": "363f2124-d7db-5d52-945e-b7bcae032d46",
-      "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "thong_hieu",
-      "prompt": "Vì sao tác giả cho rằng nghi ngờ tất cả cũng nguy hiểm?",
-      "choices": [
-        "Vì khi đó sự thật cũng bị gạt đi",
-        "Vì sẽ mất nhiều bạn bè",
-        "Vì ảnh nào cũng là ảnh thật",
-        "Vì tốn nhiều tiền"
+      "prompt": "Em hiểu thế nào về ý kiến “Nghi ngờ tất cả cũng nguy hiểm như tin tất cả”?",
+      "rubric": [
+        {
+          "y": "Nghi ngờ hết thì mất niềm tin, bỏ qua cả điều đúng",
+          "tu_khoa": [
+            "mất niềm tin",
+            "mất lòng tin",
+            "không còn tin ai",
+            "không tin ai",
+            "bỏ qua điều đúng",
+            "bỏ qua sự thật",
+            "bỏ lỡ",
+            "thờ ơ",
+            "người nói thật",
+            "điều đúng cũng"
+          ],
+          "goi_y": "Nếu một người đang cần giúp thật mà ai cũng cho là lừa đảo thì sao?"
+        },
+        {
+          "y": "Cả hai đều là không chịu kiểm tra, suy xét",
+          "tu_khoa": [
+            "không kiểm tra",
+            "không kiểm chứng",
+            "không suy nghĩ",
+            "không suy xét",
+            "lười suy nghĩ",
+            "không tìm hiểu",
+            "cực đoan",
+            "không phân biệt",
+            "cần kiểm tra",
+            "cần kiểm chứng"
+          ],
+          "goi_y": "Người tin hết và người ngờ hết giống nhau ở chỗ bỏ qua bước nào?"
+        }
       ],
-      "answer_index": 0,
       "evidence": [
         "Nghi ngờ tất cả cũng nguy hiểm như tin tất cả, vì khi ấy sự thật cũng bị gạt đi"
       ],
-      "explanation": "Tác giả chọn cách ở giữa: kiểm chứng, không tin hết cũng không bác hết.",
-      "choice_explanations": [
-        null,
-        "Bài không nhắc tới tình bạn.",
-        "Bài nêu nhiều ảnh sai hoặc do máy tạo ra.",
-        "Bài không nói tới tiền."
-      ]
+      "explanation": "Tin hết hay ngờ hết đều bỏ qua bước kiểm chứng; ngờ hết còn khiến ta gạt đi cả điều có thật."
     },
     {
       "id": "e94913b9-d75f-51de-b630-fc7e64b58efc",
@@ -139,7 +184,10 @@
             "nhóm lớp",
             "tin nhắn",
             "bài đăng",
-            "hình ảnh"
+            "có lần",
+            "một lần",
+            "hôm đó",
+            "youtube"
           ],
           "goi_y": "Em thấy thông tin ấy ở đâu, nói về chuyện gì?"
         },
@@ -148,11 +196,16 @@
           "tu_khoa": [
             "kiểm tra",
             "kiểm chứng",
-            "nguồn",
+            "tìm nguồn",
+            "xem nguồn",
+            "nguồn tin",
             "không chia sẻ",
             "hỏi người lớn",
+            "hỏi bố mẹ",
+            "hỏi thầy cô",
             "tìm hiểu",
-            "báo cáo"
+            "báo cáo",
+            "tra lại"
           ],
           "goi_y": "Ba câu hỏi trong bài giúp em làm gì trong lúc đó?"
         }

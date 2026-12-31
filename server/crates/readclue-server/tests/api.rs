@@ -4,6 +4,8 @@
 //! `postgres://readclue:change-me@127.0.0.1:5433/readclue`). Mỗi test tạo một cơ sở dữ liệu tạm,
 //! nạp ngữ liệu mẫu, rồi xoá khi xong. Không đặt biến này thì test bỏ qua (in ra lý do).
 
+mod support;
+
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Once};
 use std::time::Duration;
@@ -396,7 +398,7 @@ async fn luong_lop_hoc_tu_dau_den_cuoi() {
 
     let (_, p) = app.call("GET", &format!("/api/passages/{pid}"), None, &[]).await;
     let answers: Vec<Value> = p["questions"].as_array().unwrap().iter().map(|q| json!({"question_id": q["id"], "choice": 0, "text": "mười lăm phút mỗi ngày", "evidence": [0]})).collect();
-    let (status, _) = app.call("POST", &format!("/api/passages/{pid}/grade"), Some(json!({"answers": answers, "assignment_id": a["id"]})), &member).await;
+    let (status, _) = app.call("POST", &format!("/api/passages/{pid}/grade"), Some(json!({"answers": &answers, "assignment_id": a["id"]})), &member).await;
     assert_eq!(status, StatusCode::OK);
 
     let (status, _) = app.call("GET", &class.path("/gradebook"), None, &[]).await;
@@ -406,7 +408,8 @@ async fn luong_lop_hoc_tu_dau_den_cuoi() {
     assert_eq!(book["submissions"].as_array().unwrap().len(), 1);
     let sid = book["submissions"][0]["id"].as_str().unwrap();
     let (_, detail) = app.call("GET", &class.path(&format!("/submissions/{sid}")), None, &teacher).await;
-    assert_eq!(detail["answers"].as_array().unwrap().len(), 5);
+    assert_eq!(detail["answers"].as_array().unwrap().len(), answers.len(), "đủ các câu tự luận đã duyệt");
+    assert!(!answers.is_empty());
 
     // Lớp khác (của giáo viên khác) không xem được bài làm của lớp này, kể cả qua đường lớp mình.
     let other = teacher_class(&app, "Thầy Minh", "9B").await;
@@ -499,19 +502,19 @@ async fn the_can_chu_y_tren_lop_mau() {
     }
     sqlx::query("UPDATE assignments SET due_at = now() - interval '1 hour' WHERE id = $1").bind(a[3]).execute(pool).await.unwrap();
 
-    // Câu theo vị trí (đếm từ 1): bài 1 [NB, NB, TH, TH, VD], bài 2 [NB, TH, TH, TH, VD], bài 3 và 4 [NB, NB, TH, TH, VD].
+    // Câu theo vị trí (đếm từ 1): mỗi bài [NB, NB, TH, TH, VD].
     // Ô thông hiểu (suy luận) × nghị luận: 6 câu của Minh, An, Bình, trung bình 40%.
     let (lan, minh, an, binh, chi) = (ids["Lan"], ids["Minh"], ids["An"], ids["Bình"], ids["Chi"]);
     // Minh: 80% ở 2 bài đầu, 50% ở 2 bài gần nhất → tụt 30 điểm.
     insert_submission(pool, minh, a[0], 13, 0.8, &[(1, 0.75), (2, 0.75), (3, 0.5)]).await;
-    insert_submission(pool, minh, a[1], 9, 0.8, &[(1, 0.9), (2, 0.25)]).await;
+    insert_submission(pool, minh, a[1], 9, 0.8, &[(1, 0.9), (3, 0.25)]).await;
     insert_submission(pool, minh, a[2], 5, 0.5, &[(1, 0.9)]).await;
     insert_submission(pool, minh, a[3], 1, 0.5, &[(1, 0.8)]).await;
     // Minh làm lại bài 4 được 100%: thẻ tụt điểm chỉ lấy bài nộp đầu tiên của mỗi bài giao.
     insert_submission(pool, minh, a[3], 0, 1.0, &[]).await;
     for (m, th1, th2) in [(an, 0.25, 0.5), (binh, 0.5, 0.4)] {
         insert_submission(pool, m, a[0], 13, 0.7, &[(1, 0.75), (2, 0.75), (3, th1)]).await;
-        insert_submission(pool, m, a[1], 9, 0.7, &[(1, 0.9), (2, th2)]).await;
+        insert_submission(pool, m, a[1], 9, 0.7, &[(1, 0.9), (3, th2)]).await;
         insert_submission(pool, m, a[2], 5, 0.7, &[(1, 0.9)]).await;
         insert_submission(pool, m, a[3], 1, 0.7, &[(1, 0.8)]).await;
     }
@@ -697,7 +700,7 @@ async fn bai_giao_luu_cau_can_cu_da_quy_tu_cum() {
     let q = &p["questions"][0];
     let (status, _) = app
         .call("POST", &format!("/api/passages/{pid}/grade"), Some(json!({"assignment_id": a["id"], "answers": [
-            {"question_id": q["id"], "choice": 3, "highlights": [{"i": 0, "start": 0, "end": 7, "quote": "than em"}]}
+            {"question_id": q["id"], "text": BAI_B, "highlights": [{"i": 3, "start": 14, "end": 26, "quote": "tam long son"}]}
         ]})), &[("x-member-token", token.as_str())])
         .await;
     assert_eq!(status, StatusCode::OK);
@@ -705,7 +708,7 @@ async fn bai_giao_luu_cau_can_cu_da_quy_tu_cum() {
     let sid = book["submissions"][0]["id"].as_str().unwrap();
     let (_, detail) = app.call("GET", &class.path(&format!("/submissions/{sid}")), None, &teacher).await;
     // Cột `evidence` sẵn có lưu số câu đã quy từ cụm (lưu bản thân cụm là việc của T26-2).
-    assert_eq!(detail["answers"][0]["evidence"], json!([0]));
+    assert_eq!(detail["answers"][0]["evidence"], json!([3]));
     assert_eq!(detail["answers"][0]["evidence_ok"], true);
     db.drop().await;
 }
@@ -764,6 +767,7 @@ async fn nap_lai_thay_cau_seed_nhung_giu_cau_ai() {
 #[tokio::test]
 async fn duyet_cau_hoi_kiem_hop_le() {
     let Some(db) = TestDb::new().await else { return };
+    support::banh_troi_cu(&db.pool).await;
     let app = App::new(db.pool.clone());
     let key = reviewer();
 
@@ -786,12 +790,19 @@ async fn duyet_cau_hoi_kiem_hop_le() {
     let (status, _) = app.call("PATCH", &format!("/api/review/questions/{mcq_id}"), Some(json!({"evidence": [999]})), &key).await;
     assert_eq!(status, StatusCode::BAD_REQUEST, "căn cứ ngoài văn bản");
 
+    // Bài luyện chỉ có tự luận: câu trắc nghiệm cũ gỡ xuống được nhưng không duyệt lại được.
+    let mcq_path = format!("/api/review/questions/{mcq_id}");
+    assert_eq!(app.call("PATCH", &mcq_path, Some(json!({"status": "draft"})), &key).await.0, StatusCode::OK);
+    let (status, body) = app.call("PATCH", &mcq_path, Some(json!({"status": "approved"})), &key).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert!(body["error"].as_str().unwrap().contains("Tự luận"), "{body}");
+
     // Chuyển về nháp thì biến mất khỏi bài luyện.
-    let pid = mcq["passage_id"].as_str().unwrap();
-    let (status, _) = app.call("PATCH", &format!("/api/review/questions/{mcq_id}"), Some(json!({"status": "draft"})), &key).await;
+    let pid = short["passage_id"].as_str().unwrap();
+    let (status, _) = app.call("PATCH", &format!("/api/review/questions/{short_id}"), Some(json!({"status": "draft"})), &key).await;
     assert_eq!(status, StatusCode::OK);
     let (_, p) = app.call("GET", &format!("/api/passages/{pid}"), None, &[]).await;
-    assert!(p["questions"].as_array().unwrap().iter().all(|q| q["id"] != mcq["id"]), "câu nháp vẫn hiện cho học sinh");
+    assert!(p["questions"].as_array().unwrap().iter().all(|q| q["id"] != short["id"]), "câu nháp vẫn hiện cho học sinh");
 
     // Chưa có mô hình thì AI soạn nháp trả 503.
     let (status, _) = app.call("POST", &format!("/api/review/passages/{pid}/draft-questions"), None, &key).await;
@@ -802,11 +813,9 @@ async fn duyet_cau_hoi_kiem_hop_le() {
 // ---------- Giải thích phương án sai (FR-014) và kết quả theo ý (FR-015) ----------
 
 /// Câu 1 "Bánh trôi nước": đáp án D "Thất ngôn tứ tuyệt", có giải thích cho A, B, C.
-async fn cau_the_tho(app: &App) -> (String, Value) {
-    let id = passage_id(app, "banh-troi-nuoc").await;
-    let (_, p) = app.call("GET", &format!("/api/passages/{id}"), None, &[]).await;
-    let q = p["questions"].as_array().unwrap().iter().find(|q| q["prompt"].as_str().unwrap().contains("thể thơ")).unwrap().clone();
-    (id, q)
+async fn cau_the_tho(pool: &PgPool) -> (String, Value) {
+    let (id, q) = support::banh_troi_cu(pool).await;
+    (id, json!({ "id": q[0] }))
 }
 
 async fn chon(app: &App, id: &str, q: &Value, choice: i64) -> Value {
@@ -821,7 +830,7 @@ async fn chon(app: &App, id: &str, q: &Value, choice: i64) -> Value {
 async fn tc_014_1_chon_sai_c_nhan_dung_giai_thich_cua_c() {
     let Some(db) = TestDb::new().await else { return };
     let app = App::new(db.pool.clone());
-    let (id, q) = cau_the_tho(&app).await;
+    let (id, q) = cau_the_tho(&db.pool).await;
 
     // Trước khi nộp, học sinh không nhận giải thích phương án nào.
     let (_, p) = app.call("GET", &format!("/api/passages/{id}"), None, &[]).await;
@@ -845,12 +854,9 @@ async fn tc_014_1_chon_sai_c_nhan_dung_giai_thich_cua_c() {
     let (_, r) = app.call("POST", &format!("/api/passages/{id}/grade"), Some(json!({"answers": [{"question_id": q["id"]}]})), &[]).await;
     assert_eq!(r["results"][0]["choice_explanation"], Value::Null);
 
-    // Câu trắc nghiệm không có giải thích phương án: chỉ góp ý chung.
-    let tid = passage_id(&app, "thu-dieu").await;
-    let (_, tp) = app.call("GET", &format!("/api/passages/{tid}"), None, &[]).await;
-    let mcq = tp["questions"].as_array().unwrap().iter().find(|q| q["kind"] == "mcq").unwrap().clone();
-    let res = chon(&app, &tid, &mcq, 0).await;
-    let res = if res["correct"] == true { chon(&app, &tid, &mcq, 1).await } else { res };
+    // Câu trắc nghiệm cũ không có giải thích phương án: chỉ góp ý chung.
+    sqlx::query("UPDATE questions SET choice_explanations = NULL WHERE id = $1::uuid").bind(q["id"].as_str().unwrap()).execute(&db.pool).await.unwrap();
+    let res = chon(&app, &id, &q, 1).await;
     assert_eq!(res["choice_explanation"], Value::Null);
     assert!(!res["feedback"].as_array().unwrap().is_empty());
     db.drop().await;
@@ -859,6 +865,7 @@ async fn tc_014_1_chon_sai_c_nhan_dung_giai_thich_cua_c() {
 #[tokio::test]
 async fn giai_thich_lo_dap_an_bi_tu_choi_khi_duyet() {
     let Some(db) = TestDb::new().await else { return };
+    let (id, sq) = cau_the_tho(&db.pool).await;
     let app = App::new(db.pool.clone());
     let key = reviewer();
     let (_, list) = app.call("GET", "/api/review/questions?status=approved", None, &key).await;
@@ -898,7 +905,6 @@ async fn giai_thich_lo_dap_an_bi_tu_choi_khi_duyet() {
     assert_eq!(status, StatusCode::OK);
     let stored: Value = sqlx::query_scalar("SELECT choice_explanations FROM questions WHERE id = $1::uuid").bind(qid).fetch_one(&db.pool).await.unwrap();
     assert_eq!(stored, json!(["Bài chỉ có bốn câu.", "Câu nào cũng bảy chữ.", "Không có câu sáu chữ.", null]));
-    let (id, sq) = cau_the_tho(&app).await;
     assert_eq!(chon(&app, &id, &sq, 0).await["choice_explanation"], "Bài chỉ có bốn câu.");
 
     // Gửi null thì xoá giải thích; câu trả lời ngắn không nhận giải thích phương án.
@@ -991,14 +997,26 @@ async fn de_xep_muc_khong_lo_dap_an() {
     let mut seen = std::collections::HashSet::new();
     for it in items {
         assert!(seen.insert(it["id"].as_str().unwrap().to_string()), "một văn bản xuất hiện hai lần");
-        assert_eq!(it["question"]["kind"], "mcq");
+        assert_eq!((&it["question"]["kind"], &it["question"]["choices"]), (&json!("short"), &Value::Null));
         assert_ne!(it["question"]["skill"], "van_dung");
     }
-    let qid = items[0]["question"]["id"].as_str().unwrap();
-    let (status, r) = app.call("POST", &format!("/api/questions/{qid}/check"), Some(json!({"choice": 0})), &[]).await;
-    assert_eq!(status, StatusCode::OK);
-    let keys: Vec<&String> = r.as_object().unwrap().keys().collect();
-    assert_eq!(keys, vec!["correct"], "kiểm lựa chọn chỉ được trả `correct`");
+    // Kiểm một câu: chấm bằng từ khoá, chỉ trả `correct`; trống thì 400; câu tự luận không nhận `choice`.
+    sqlx::query("UPDATE questions SET status = 'approved' WHERE origin = 'ai'").execute(&db.pool).await.unwrap();
+    let (_, items) = app.call("GET", "/api/placement/items", None, &[]).await;
+    let items = items.as_array().unwrap();
+    assert!(items.iter().all(|i| i["question"]["skill"] == "nhan_biet"), "có câu nhận biết đã duyệt thì hỏi câu ấy");
+    let q = &items.iter().find(|i| i["slug"] == "banh-troi-nuoc").unwrap()["question"];
+    let check = format!("/api/questions/{}/check", q["id"].as_str().unwrap());
+    for (text, dung) in [("Thất ngôn tứ tuyệt", true), ("that ngon tu tuyet", true), ("Lục bát", false)] {
+        assert_eq!(app.call("POST", &check, Some(json!({ "text": text })), &[]).await, (StatusCode::OK, json!({ "correct": dung })), "{text}");
+    }
+    for body in [json!({ "text": "  " }), json!({}), json!({ "choice": 0 })] {
+        assert_eq!(app.call("POST", &check, Some(body.clone()), &[]).await.0, StatusCode::BAD_REQUEST, "{body}");
+    }
+    // Trang cũ còn mở gửi `choice` cho câu trắc nghiệm cũ thì vẫn trả lời.
+    let (_, cu) = support::banh_troi_cu(&db.pool).await;
+    let (status, r) = app.call("POST", &format!("/api/questions/{}/check", cu[0]), Some(json!({ "choice": 3 })), &[]).await;
+    assert_eq!((status, r), (StatusCode::OK, json!({ "correct": true })));
     db.drop().await;
 }
 
@@ -1269,7 +1287,7 @@ fn test_db_url(db: &TestDb) -> String {
 async fn health_binh_thuong_khong_lo_bi_mat() {
     let Some(db) = TestDb::new().await else { return };
     let llm_key = "AIzaSyKHOA-MO-HINH-TRONG-TEST-health-000";
-    let provider = llm_gateway::LocalModelProvider::new("http://may-mo-hinh-noi-bo.internal:8080", "gemini-test").unwrap().with_api_key(llm_key);
+    let provider = llm_gateway::LocalModelProvider::new(llm_gateway::Vendor::Other, "http://may-mo-hinh-noi-bo.internal:8080", "gemini-test").unwrap().with_api_key(llm_key);
     let gateway = Arc::new(Gateway::new(Arc::new(provider), Duration::from_secs(5)));
     let app = App(router(AppState::new(db.pool.clone(), Some(gateway)).with_version("abc1234").with_proxy_secret(ProxySecret::new(PROXY_KEY))));
 
@@ -1443,33 +1461,120 @@ async fn di_tru_loi_tien_trinh_thoat_khac_0() {
     db.drop().await;
 }
 
-/// add-exam-style: duyệt câu tự luận nhận biết rồi thì bài luyện thành tự luận khi AI chấm bật; AI
-/// chấm tắt thì học sinh thấy bài như cũ. Xếp mức vẫn dùng câu trắc nghiệm.
+/// Bài luyện chỉ có tự luận, dù AI chấm bật hay tắt: có bao nhiêu câu đã duyệt thì hiện bấy nhiêu, xếp
+/// nhận biết, thông hiểu, vận dụng.
 #[tokio::test]
-async fn bai_luyen_chuyen_sang_tu_luan_khi_ai_cham_bat() {
+async fn bai_luyen_chi_co_tu_luan_du_ai_cham_bat_hay_tat() {
     let Some(db) = TestDb::new().await else { return };
     let on = app_with_model(db.pool.clone(), Arc::new(DeterministicFakeProvider), true);
     let off = App::new(db.pool.clone());
-    let pid: uuid::Uuid = sqlx::query_scalar("SELECT id FROM passages WHERE slug = 'thu-dieu'").fetch_one(&db.pool).await.unwrap();
-    let path = format!("/api/passages/{pid}");
-    let kinds = |v: &Value| -> Vec<String> {
-        v["questions"].as_array().unwrap().iter().map(|q| format!("{}:{}", q["kind"].as_str().unwrap(), q["skill"].as_str().unwrap())).collect()
-    };
-    let cu = ["mcq:nhan_biet", "mcq:nhan_biet", "mcq:thong_hieu", "short:thong_hieu", "short:van_dung"];
-    assert_eq!(kinds(&on.call("GET", &path, None, &[]).await.1), cu, "câu tự luận mới còn là nháp: chưa hiện");
-
-    sqlx::query("UPDATE questions SET status = 'approved', reviewed_by = 'reviewer:1234abcd', reviewed_at = now() WHERE passage_id = $1 AND origin = 'ai'")
+    let pid: uuid::Uuid = sqlx::query_scalar("SELECT id FROM passages WHERE slug = 'qua-deo-ngang'").fetch_one(&db.pool).await.unwrap();
+    // Câu trắc nghiệm đã duyệt còn sót trong kho cũng không tới học sinh.
+    sqlx::query("INSERT INTO questions (passage_id, position, kind, skill, prompt, choices, answer_index, evidence, status, origin) VALUES ($1, 0, 'mcq', 'nhan_biet', 'Câu cũ', '[\"A\",\"B\"]', 0, '[]', 'approved', 'teacher')")
         .bind(pid).execute(&db.pool).await.unwrap();
-    let tu_luan = ["short:nhan_biet", "short:nhan_biet", "short:thong_hieu", "short:thong_hieu", "short:van_dung"];
-    assert_eq!(kinds(&on.call("GET", &path, None, &[]).await.1), tu_luan);
-    assert_eq!(kinds(&off.call("GET", &path, None, &[]).await.1), cu);
-    for app in [&on, &off] {
-        let (_, list) = app.call("GET", "/api/passages", None, &[]).await;
-        let row = list.as_array().unwrap().iter().find(|p| p["slug"] == "thu-dieu").unwrap().clone();
-        assert_eq!(row["question_count"], 5, "số câu trên thẻ khớp số câu học sinh làm");
-        let (_, items) = app.call("GET", "/api/placement/items", None, &[]).await;
-        assert!(items.as_array().unwrap().iter().any(|i| i["slug"] == "thu-dieu" && i["question"]["kind"] == "mcq"));
+    let path = format!("/api/passages/{pid}");
+    let skills = |v: &Value| -> Vec<String> {
+        v["questions"].as_array().unwrap().iter().map(|q| { assert_eq!(q["kind"], "short"); q["skill"].as_str().unwrap().to_string() }).collect()
+    };
+    for (duyet, muc) in [(false, vec!["thong_hieu", "van_dung"]), (true, vec!["nhan_biet", "nhan_biet", "thong_hieu", "thong_hieu", "van_dung"])] {
+        if duyet {
+            sqlx::query("UPDATE questions SET status = 'approved', reviewed_by = 'reviewer:1234abcd', reviewed_at = now() WHERE passage_id = $1 AND origin = 'ai'")
+                .bind(pid).execute(&db.pool).await.unwrap();
+        }
+        for app in [&on, &off] {
+            assert_eq!(skills(&app.call("GET", &path, None, &[]).await.1), muc);
+            let (_, list) = app.call("GET", "/api/passages", None, &[]).await;
+            let row = list.as_array().unwrap().iter().find(|p| p["slug"] == "qua-deo-ngang").unwrap().clone();
+            assert_eq!(row["question_count"], muc.len(), "số câu trên thẻ khớp số câu học sinh làm");
+        }
     }
+    db.drop().await;
+}
+
+/// Danh sách bài có sẵn lời mở đầu (câu đầu của văn xuôi, hai dòng đầu của thơ), web khỏi tải từng văn bản.
+#[tokio::test]
+async fn danh_sach_bai_co_loi_mo_dau() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let (_, list) = app.call("GET", "/api/passages", None, &[]).await;
+    let list = list.as_array().unwrap();
+    assert!(!list.is_empty());
+    for p in list {
+        let (_, bai) = app.call("GET", &format!("/api/passages/{}", p["id"].as_str().unwrap()), None, &[]).await;
+        let cau: Vec<&str> = bai["sentences"].as_array().unwrap().iter().map(|s| s["text"].as_str().unwrap()).collect();
+        let mong = if p["genre"] == "tho" { cau[..2].join(" / ") } else { cau[0].to_string() };
+        assert_eq!(p["opening"], json!(mong), "{}", p["slug"]);
+    }
+    assert!(list.iter().any(|p| p["genre"] == "tho") && list.iter().any(|p| p["genre"] != "tho"));
+    db.drop().await;
+}
+
+/// Bài giao xếp nhận biết, thông hiểu, vận dụng cho cả học sinh lẫn giáo viên dù `position` trong kho lộn
+/// xộn; đề thi giữ thứ tự câu của đề (đề TP.HCM có câu vận dụng trước câu thông hiểu).
+#[tokio::test]
+async fn bai_giao_xep_theo_muc_con_de_giu_thu_tu_cua_de() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let pid = passage_id(&app, "thu-dieu").await;
+    sqlx::query("UPDATE questions SET status = 'approved', reviewed_by = 'reviewer:1234abcd', reviewed_at = now(), position = 100 - position WHERE passage_id = $1::uuid AND kind = 'short'")
+        .bind(&pid).execute(&db.pool).await.unwrap();
+    let class = teacher_class(&app, "Cô Lan", "7A").await;
+    let (_, joined) = app.call("POST", "/api/join", Some(json!({"code": class.code, "nickname": "Sẻ", "parent_consent": true})), &[]).await;
+    let token = joined["member_token"].as_str().unwrap().to_string();
+    let hs = [("x-member-token", token.as_str())];
+    let (_, a) = app.call("POST", &class.path("/assignments"), Some(json!({"passage_id": pid})), &class.auth()).await;
+    let muc = |v: &Value| -> Vec<String> { v.as_array().unwrap().iter().map(|q| q["skill"].as_str().unwrap().to_string()).collect() };
+    let mong = ["nhan_biet", "nhan_biet", "thong_hieu", "thong_hieu", "van_dung"];
+
+    let (_, bai) = app.call("GET", &format!("/api/passages/{pid}"), None, &hs).await;
+    assert_eq!(muc(&bai["questions"]), mong);
+    let answers: Vec<Value> = bai["questions"].as_array().unwrap().iter().rev().map(|q| json!({ "question_id": q["id"], "text": "Em chưa rõ" })).collect();
+    let (status, _) = app.call("POST", &format!("/api/passages/{pid}/grade"), Some(json!({ "assignment_id": a["id"], "answers": answers })), &hs).await;
+    assert_eq!(status, StatusCode::OK);
+    let (_, book) = app.call("GET", &class.path("/gradebook"), None, &class.auth()).await;
+    let (_, d) = app.call("GET", &class.path(&format!("/submissions/{}", book["submissions"][0]["id"].as_str().unwrap())), None, &class.auth()).await;
+    assert_eq!(muc(&d["answers"]), mong, "giáo viên đọc theo đúng thứ tự học sinh làm");
+
+    upsert_template(&db.pool, &ExamTemplate::parse(&fixture!("templates/tp-hcm-2026.json")).unwrap()).await.unwrap();
+    let mut f: ExamFile = serde_json::from_str(&fixture!("tp-hcm-2026-de-thu.json")).unwrap();
+    for q in &mut f.cau {
+        q.review = Some(Review { by: "reviewer:test".into(), at: chrono::Utc::now() });
+    }
+    let exam = upsert_exam(&db.pool, &f, false).await.unwrap();
+    let (_, de) = app.call("GET", &format!("/api/exams/{exam}"), None, &[]).await;
+    let de: Vec<(i64, &str)> = de["cau"].as_array().unwrap().iter().map(|c| (c["so"].as_i64().unwrap(), c["muc"].as_str().unwrap())).collect();
+    assert_eq!(de, [(1, "nhan_biet"), (2, "nhan_biet"), (3, "thong_hieu"), (4, "van_dung"), (5, "thong_hieu")]);
+    db.drop().await;
+}
+
+/// Kho đang chạy còn câu trắc nghiệm và bài đã nộp: nạp tệp mới thì câu cũ rút khỏi bài luyện mà bài
+/// nộp vẫn đủ câu, giáo viên vẫn đọc được; câu tự luận giữ nguyên mã.
+#[tokio::test]
+async fn nap_tep_moi_rut_trac_nghiem_ma_khong_mat_bai_da_nop() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::new(db.pool.clone());
+    let (pid, cu) = support::banh_troi_cu(&db.pool).await;
+    let class = teacher_class(&app, "Cô Lan", "7A").await;
+    let (_, joined) = app.call("POST", "/api/join", Some(json!({"code": class.code, "nickname": "Sẻ", "parent_consent": true})), &[]).await;
+    let token = joined["member_token"].as_str().unwrap().to_string();
+    let (_, a) = app.call("POST", &class.path("/assignments"), Some(json!({"passage_id": pid})), &class.auth()).await;
+    let answers: Vec<Value> = cu.iter().map(|q| json!({ "question_id": q, "choice": 3, "text": BAI_B })).collect();
+    let (status, _) = app.call("POST", &format!("/api/passages/{pid}/grade"), Some(json!({ "assignment_id": a["id"], "answers": answers })), &[("x-member-token", token.as_str())]).await;
+    assert_eq!(status, StatusCode::OK);
+
+    for _ in 0..2 {
+        upsert(&db.pool, &seed_file("banh-troi-nuoc"), true).await.unwrap();
+    }
+    let (_, p) = app.call("GET", &format!("/api/passages/{pid}"), None, &[]).await;
+    let nay: Vec<&str> = p["questions"].as_array().unwrap().iter().map(|q| q["id"].as_str().unwrap()).collect();
+    assert_eq!(nay, [&cu[3], &cu[4]], "hai câu tự luận giữ mã, trắc nghiệm không còn");
+    assert_eq!(count(&db.pool, &format!("SELECT count(*) FROM questions WHERE passage_id = '{pid}' AND kind = 'mcq' AND status = 'rejected'")).await, 3);
+
+    let (_, book) = app.call("GET", &class.path("/gradebook"), None, &class.auth()).await;
+    let sid = book["submissions"][0]["id"].as_str().unwrap();
+    let (_, d) = app.call("GET", &class.path(&format!("/submissions/{sid}")), None, &class.auth()).await;
+    let d = d["answers"].as_array().unwrap();
+    assert_eq!((d.len(), d.iter().filter(|a| a["kind"] == "mcq").count()), (5, 3), "bài nộp cũ còn đủ câu");
     db.drop().await;
 }
 

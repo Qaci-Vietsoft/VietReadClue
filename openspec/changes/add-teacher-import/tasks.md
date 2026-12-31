@@ -8,7 +8,7 @@
 
 - [x] 2.1 Thêm lọc kho chung (`owner_teacher_id IS NULL`) vào `list_passages`, `placement_items` (`routes/practice.rs`) và `review_questions` (`routes/review.rs`); kiểm: test API văn bản riêng đã có câu duyệt không có trong `/api/passages`, `/api/placement/items`, `/api/review/questions?status=approved`
 - [x] 2.2 Viết `passage_access` (design D2) và áp vào `get_passage`, `grade`, `check_choice`; kiểm: test API người không thẻ, học sinh lớp khác, giáo viên khác đều nhận 404 ở cả ba đường; học sinh lớp được giao mở, nộp và kiểm đáp án được; dữ liệu trả cho học sinh không có `answer_index`, `rubric`, `evidence`
-- [ ] 2.3 Rà mọi truy vấn `FROM passages` còn lại (`grep -rn "FROM passages" server/crates`) và ghi kết quả rà vào mô tả PR; kiểm: không còn đường đọc nào trả văn bản riêng mà không qua lọc hoặc `passage_access`
+- [x] 2.3 Rà mọi truy vấn `FROM passages` còn lại (`grep -rn "FROM passages" server/crates`) và ghi kết quả rà vào mô tả PR; kiểm: không còn đường đọc nào trả văn bản riêng mà không qua lọc hoặc `passage_access` Kết quả rà ngày 31/12/2026 ở [design.md](design.md#rà-truy-vấn-văn-bản-riêng).
 
 ## 3. Nhập văn bản và soạn nháp
 

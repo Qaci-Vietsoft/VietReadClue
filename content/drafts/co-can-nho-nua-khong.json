@@ -1,0 +1,204 @@
+{
+  "slug": "co-can-nho-nua-khong",
+  "title": "Có máy tìm kiếm rồi, cần gì phải nhớ?",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản nghị luận viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "nghi_luan",
+  "grade": 8,
+  "body": "“Cái gì cũng tra được, học thuộc làm gì cho mệt?” Câu hỏi ấy không ngớ ngẩn. Ngày trước, muốn biết một sự kiện, người ta phải tới thư viện; nay chỉ cần vài giây. Nếu học chỉ để chứa thông tin thì đúng là chiếc điện thoại chứa giỏi hơn ta.\nNhưng tôi cho rằng càng có nhiều thứ để tra, ta càng cần có sẵn hiểu biết trong đầu.\nLí do thứ nhất: phải biết một ít thì mới biết cách hỏi. Người chưa nghe nói tới thuỷ triều sẽ không gõ được hai chữ “thuỷ triều”; người ấy chỉ thấy nước biển lạ quá mà thôi. Máy trả lời câu hỏi, nó không đặt câu hỏi thay ta.\nLí do thứ hai: phải biết một ít thì mới biết mình đang bị lừa. Trên mạng, câu sai và câu đúng trông giống hệt nhau, cùng phông chữ, cùng vẻ tự tin. Thứ giúp ta khựng lại, “khoan, sao lạ thế nhỉ?”, chính là những điều đã nằm sẵn trong đầu.\nLí do thứ ba: suy nghĩ cần nguyên liệu ở ngay trong tay. Người đầu bếp giỏi không dừng lại giữa chừng để tra xem muối mặn hay ngọt. Khi viết một bài văn, giải một bài toán, ta phải nối nhiều điều với nhau cùng lúc; điều nào còn nằm trong máy thì chưa nối được.\nNói thế không có nghĩa là phải thuộc lòng tất cả. Số điện thoại của cửa hàng, ngày sinh của một ca sĩ, cứ để máy giữ. Điều đáng nhớ là những điều làm nền: nghĩa của từ, cách một sự việc dẫn tới sự việc khác, vài câu thơ khiến ta thấy mình bớt cô đơn.\nChiếc điện thoại là một thư viện tuyệt vời. Có điều, thư viện chỉ có ích với người biết mình đang tìm gì.",
+  "questions": [
+    {
+      "id": "9174fc46-3b73-5609-b431-6d27d6e51fb7",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Người viết đưa ra ý kiến gì trước câu hỏi “học thuộc làm gì cho mệt?”?",
+      "rubric": [
+        {
+          "y": "Càng có nhiều thứ để tra, càng cần có sẵn hiểu biết trong đầu",
+          "tu_khoa": [
+            "hiểu biết trong đầu",
+            "có sẵn hiểu biết",
+            "càng cần",
+            "cần hiểu biết",
+            "sẵn hiểu biết"
+          ],
+          "goi_y": "Đọc câu có cụm “tôi cho rằng”."
+        }
+      ],
+      "evidence": [
+        "Nhưng tôi cho rằng càng có nhiều thứ để tra, ta càng cần có sẵn hiểu biết trong đầu."
+      ],
+      "explanation": "Càng có nhiều thứ để tra, ta càng cần có sẵn hiểu biết trong đầu."
+    },
+    {
+      "id": "f4619f04-6497-56cb-9fa0-e2efa5387856",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Theo người viết, những điều nào cứ để máy giữ, không cần nhớ? Ghi lại hai điều.",
+      "rubric": [
+        {
+          "y": "Hai điều không cần nhớ",
+          "tu_khoa": [
+            "số điện thoại",
+            "ngày sinh"
+          ],
+          "goi_y": "Đọc đoạn bắt đầu bằng “Nói thế không có nghĩa là”.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Số điện thoại của cửa hàng, ngày sinh của một ca sĩ, cứ để máy giữ."
+      ],
+      "explanation": "Số điện thoại của cửa hàng và ngày sinh của một ca sĩ."
+    },
+    {
+      "id": "f108dc96-d12b-55b6-a04d-c8a9f0d9d5a8",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Ngay ở đoạn đầu, người viết thừa nhận câu hỏi kia “không ngớ ngẩn” và “chiếc điện thoại chứa giỏi hơn ta”. Cách mở bài ấy có tác dụng gì?",
+      "rubric": [
+        {
+          "y": "Tỏ ra tôn trọng, công bằng với người nghĩ khác",
+          "tu_khoa": [
+            "tôn trọng",
+            "công bằng",
+            "khách quan",
+            "lắng nghe",
+            "không coi thường",
+            "không chê",
+            "thấu hiểu",
+            "thông cảm",
+            "nhìn hai phía",
+            "hai mặt"
+          ],
+          "goi_y": "Nếu bị chê ngay từ đầu, người đang nghĩ như thế có muốn đọc tiếp không?"
+        },
+        {
+          "y": "Làm ý kiến nêu sau đó dễ được chấp nhận, thu hút người đọc",
+          "tu_khoa": [
+            "thuyết phục",
+            "dễ chấp nhận",
+            "dễ đồng ý",
+            "thu hút",
+            "lôi cuốn",
+            "gây chú ý",
+            "tò mò",
+            "tạo bất ngờ",
+            "đáng tin",
+            "dẫn dắt",
+            "làm nổi bật"
+          ],
+          "goi_y": "Sau khi đồng ý một phần, người viết chuyển sang nói điều gì? Nhờ thế lời nói có thêm sức nặng ra sao?"
+        }
+      ],
+      "evidence": [
+        "Câu hỏi ấy không ngớ ngẩn.",
+        "Nếu học chỉ để chứa thông tin thì đúng là chiếc điện thoại chứa giỏi hơn ta."
+      ],
+      "explanation": "Cách mở bài công bằng với người nghĩ khác, nhờ đó ý kiến nêu sau dễ được đón nhận hơn."
+    },
+    {
+      "id": "27ce2396-58bf-5ddd-a1a2-ce238664aa8b",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hình ảnh người đầu bếp “không dừng lại giữa chừng để tra xem muối mặn hay ngọt” giúp làm rõ lí lẽ nào của người viết?",
+      "rubric": [
+        {
+          "y": "Kiến thức nền phải có sẵn thì mới suy nghĩ, làm việc trôi chảy",
+          "tu_khoa": [
+            "có sẵn",
+            "nhớ sẵn",
+            "thuộc sẵn",
+            "nằm lòng",
+            "kiến thức nền",
+            "kiến thức cơ bản",
+            "trong đầu",
+            "nắm vững",
+            "trôi chảy",
+            "không bị ngắt",
+            "liền mạch",
+            "nhanh hơn"
+          ],
+          "goi_y": "Nếu cứ vài phút lại dừng để tra điều đơn giản nhất thì việc nấu ăn, việc nghĩ sẽ ra sao?"
+        },
+        {
+          "y": "Đó là cách so sánh gần gũi khiến lí lẽ dễ hiểu",
+          "tu_khoa": [
+            "so sánh",
+            "gần gũi",
+            "dễ hiểu",
+            "dễ hình dung",
+            "cụ thể",
+            "sinh động",
+            "đời thường",
+            "quen thuộc",
+            "hình ảnh",
+            "thú vị"
+          ],
+          "goi_y": "Người viết lấy chuyện trong bếp để nói về chuyện gì? Chọn cách nói ấy có lợi gì?"
+        }
+      ],
+      "evidence": [
+        "Lí do thứ ba: suy nghĩ cần nguyên liệu ở ngay trong tay.",
+        "Người đầu bếp giỏi không dừng lại giữa chừng để tra xem muối mặn hay ngọt."
+      ],
+      "explanation": "Người đầu bếp là hình ảnh gần gũi cho thấy kiến thức nền phải có sẵn thì việc nghĩ mới trôi chảy."
+    },
+    {
+      "id": "9ff12702-d9a3-53d7-b283-181195ef7774",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Em có dùng máy tìm kiếm hoặc trợ lí AI khi học không? Theo em, việc gì nên để máy làm, việc gì nên tự mình làm? Viết 5–7 dòng, có ví dụ.",
+      "rubric": [
+        {
+          "y": "Phân biệt việc nên nhờ máy và việc nên tự làm",
+          "tu_khoa": [
+            "tự làm",
+            "tự nghĩ",
+            "tự viết",
+            "tự mình",
+            "tự giải",
+            "nhờ máy",
+            "để máy",
+            "máy giúp",
+            "tra cứu",
+            "tra nghĩa",
+            "tra từ",
+            "kiểm tra lại"
+          ],
+          "goi_y": "Việc nào nếu máy làm hộ thì em mất đi cơ hội học được điều gì?"
+        },
+        {
+          "y": "Có ví dụ và lí do",
+          "tu_khoa": [
+            "ví dụ",
+            "chẳng hạn",
+            "có lần",
+            "bởi vì",
+            "vì nếu",
+            "vì như thế",
+            "khi làm văn",
+            "khi giải toán",
+            "môn toán",
+            "môn văn",
+            "tiếng anh",
+            "như khi"
+          ],
+          "goi_y": "Hãy nhớ lại một buổi học gần đây của em có dùng máy."
+        }
+      ],
+      "evidence": [
+        "Máy trả lời câu hỏi, nó không đặt câu hỏi thay ta."
+      ],
+      "explanation": "Đoạn viết cần phân biệt hai loại việc, có ví dụ và lí do."
+    }
+  ]
+}

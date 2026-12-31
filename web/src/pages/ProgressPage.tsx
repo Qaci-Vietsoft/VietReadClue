@@ -1,10 +1,11 @@
+import { MonthCard } from "../components/MonthCard";
 import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { Skill } from "../api";
-import { GenreTile } from "../components/common";
+import type { Genre, Skill } from "../api";
 import {
   clearAll, defaultProfile, dueReviews, empty, GRADES, lowKeyExams, mastery, MIN_OBS, MINUTES, streak, weakestGenre,
-  type DailyMinutes, type Goal, type Grade, type Profile,
+  type Attempt, type DailyMinutes, type Goal, type Grade, type Profile,
 } from "../progress";
 import { GENRES, GOAL_NAME, genreName, pct, scoreTone, skillName, SKILLS } from "../labels";
 import { genreInText } from "../mission";
@@ -12,7 +13,10 @@ import { useProgress } from "../store";
 import { clearAll as clearExams, formatPoints } from "../exam";
 import { typeName, weakTypes } from "../examBank";
 import { LastWeek } from "../components/WeekSummary";
-import { Icon, Layers } from "../components/icons";
+import { GenreTile } from "../components/GenreIcon";
+import { BookOpen, Flame, Gauge, Icon, RotateCcw } from "../components/icons";
+import { Ring } from "../components/Ring";
+import { Sec } from "../components/Sec";
 
 /** Điểm trung bình thành chữ em hiểu ngay; màu đi kèm chữ, không dùng đỏ cho phần còn yếu. */
 function rating(avg: number) {
@@ -47,62 +51,61 @@ export function ProgressPage() {
   const run = streak(progress);
 
   return (
-    <div className="stack progress-page">
+    <div className="page progress-page">
       <h1>Tiến độ của em</h1>
-      <dl className="card stats">
-        <div className="stat"><dt>Bài đã làm</dt><dd>{progress.attempts.length}</dd></div>
-        <div className="stat"><dt>Số ngày học liền</dt><dd>{run}</dd></div>
-        <div className="stat"><dt>Mức đọc</dt><dd>{progress.level !== null ? <>{progress.level}<small> trên 10</small></> : <Link className="stat-link" to="/xep-muc">Xếp mức</Link>}</dd></div>
-        <div className="stat"><dt>Câu cần ôn hôm nay</dt><dd>{due}{due > 0 && <Link className="stat-link" to="/on-tap">Ôn ngay</Link>}</dd></div>
+      <dl className="stats">
+        <div data-genre="truyen"><dt>Bài đã làm</dt><dd>{progress.attempts.length}<StatIcon as={BookOpen} /></dd></div>
+        <div data-genre="nghi_luan"><dt>Số ngày học liền</dt><dd>{run}<StatIcon as={Flame} /></dd></div>
+        <div data-genre="de"><dt>Mức đọc</dt><dd>{progress.level !== null ? <>{progress.level}<small> trên 10</small></> : <Link to="/xep-muc">Xếp mức</Link>}<StatIcon as={Gauge} /></dd></div>
+        <div data-genre="tho"><dt>Câu cần ôn hôm nay</dt><dd>{due}{due > 0 && <Link className="stat-link" to="/on-tap">Ôn ngay</Link>}<StatIcon as={RotateCcw} /></dd></div>
       </dl>
 
       {progress.attempts.length === 0 ? (
-        <div className="card stack progress-empty">
-          <h2>Em chưa làm bài nào</h2>
+        <Sec id="chua-co-bai" title="Em chưa làm bài nào" panel>
           <p>Làm xong bài đầu tiên, em sẽ thấy mình đọc tốt thể loại nào và nên luyện thêm gì.</p>
-          <Link className="btn primary" to="/thu-vien">Chọn bài đầu tiên</Link>
-        </div>
+          <div><Link className="btn primary" to="/thu-vien">Chọn bài đầu tiên</Link></div>
+        </Sec>
       ) : (
         <>
-          {weak && (
-            <div className="notice next-step">
-              <span>Tiếp theo, em nên đọc thêm <b>{genreInText[weak]}</b>.</span>
-              <Link className="btn primary" to={`/thu-vien?the-loai=${weak}`}>Chọn bài</Link>
-            </div>
-          )}
-          <div className="ratings-grid">
-            <section className="card" aria-labelledby="theo-the-loai">
-              <h2 id="theo-the-loai">Em đọc tốt thể loại nào?</h2>
-              <ul className="ratings">
-                {GENRES.map((g) => (
-                  <Rating key={g} lead={<GenreTile genre={g} />} name={genreName[g]} data={summarize(cells, (_, x) => x === g)}
-                    empty={<Link to={`/thu-vien?the-loai=${g}`} aria-label={`Đọc thử ${genreInText[g]}`}>Đọc thử</Link>} />
-                ))}
-              </ul>
-            </section>
-            <section className="card" aria-labelledby="theo-ky-nang">
-              <h2 id="theo-ky-nang">Em trả lời tốt loại câu nào?</h2>
-              <ul className="ratings">
-                {SKILLS.map((k) => (
-                  <Rating key={k} name={skillName[k]} hint={SKILL_HINT[k]} data={summarize(cells, (x) => x === k)} />
-                ))}
-              </ul>
-            </section>
+          <div className="progress-grid">
+          <Overall attempts={progress.attempts} avg={summarize(cells, () => true)} />
+          <Recent attempts={progress.attempts} />
+          <MonthCard progress={progress} />
+          <Sec id="theo-the-loai" title="Em đọc tốt thể loại nào?" panel>
+            <ul className="ratings">
+              {GENRES.map((g) => (
+                <Rating key={g} genre={g} name={genreName[g]} data={summarize(cells, (_, x) => x === g)}
+                  empty={<Link to={`/thu-vien?the-loai=${g}`} aria-label={`Đọc thử ${genreInText[g]}`}>Đọc thử</Link>} />
+              ))}
+            </ul>
+            {weak && (
+              <div className="notice next-step">
+                <span>Tiếp theo, em nên đọc thêm <b>{genreInText[weak]}</b>.</span>
+                <Link className="btn primary" to={`/thu-vien?the-loai=${weak}`}>Chọn bài</Link>
+              </div>
+            )}
+          </Sec>
+          <Sec id="theo-ky-nang" title="Em trả lời tốt loại câu nào?" panel>
+            <ul className="ratings">
+              {SKILLS.map((k) => (
+                <Rating key={k} name={skillName[k]} hint={SKILL_HINT[k]} data={summarize(cells, (x) => x === k)} />
+              ))}
+            </ul>
+          </Sec>
           </div>
 
           <LastWeek />
 
-          <section className="card" aria-labelledby="bai-gan-day">
-            <h2 id="bai-gan-day">Bài gần đây</h2>
+          <Sec id="bai-gan-day" title="Bài gần đây" panel>
             <ul className="recent">
               {[...progress.attempts].reverse().slice(0, 8).map((a, i) => {
                 const m = rating(a.score);
                 return (
-                  <li key={i}>
+                  <li key={i} data-genre={a.genre}>
                     <GenreTile genre={a.genre} />
                     <span className="recent-body">
                       <b>{a.title}</b>
-                      <span className="muted small">{genreName[a.genre]} · {new Date(a.at).toLocaleDateString("vi-VN", { day: "numeric", month: "numeric" })}</span>
+                      <span className="muted small"><span className="genre-word">{genreName[a.genre]}</span>, ngày {new Date(a.at).toLocaleDateString("vi-VN", { day: "numeric", month: "numeric" })}</span>
                     </span>
                     <span className={`tone ${m.tone}`}>Đạt {pct(a.score)}</span>
                     <Link className="btn sm" to={`/luyen/${a.passageId}`} aria-label={`Làm lại bài ${a.title}`}>Làm lại</Link>
@@ -110,7 +113,7 @@ export function ProgressPage() {
                 );
               })}
             </ul>
-          </section>
+          </Sec>
         </>
       )}
 
@@ -142,21 +145,56 @@ export function ProgressPage() {
   );
 }
 
-/** Một dòng: tên, thanh và chữ đánh giá. Chưa có câu nào thì ghi "Chưa làm" kèm lối vào. */
-function Rating({ lead, name, hint, data, empty }: { lead?: ReactNode; name: string; hint?: string; data: { avg: number; n: number } | null; empty?: ReactNode }) {
+/** Biểu tượng của ô số liệu, đặt trong <dd> để danh sách vẫn đúng cấu trúc dt/dd. */
+const StatIcon = ({ as }: { as: LucideIcon }) => <span className="tile-icon"><Icon as={as} size={22} /></span>;
+
+/** Điểm trung bình mọi câu đã làm, kèm chữ đánh giá. */
+function Overall({ attempts, avg }: { attempts: Attempt[]; avg: { avg: number; n: number } | null }) {
+  if (!avg) return null;
+  const m = rating(avg.avg);
+  return (
+    <Sec id="diem-chung" title="Điểm chung" tip="Trung bình mọi câu em đã làm. Điểm do máy chấm, chỉ là ước tính." panel>
+      <div className="overall">
+        <Ring value={avg.avg} size={128}><b>{pct(avg.avg)}</b>trung bình</Ring>
+        <div className="overall-say">
+          <p className={`tone ${m.tone}`}>{m.text}</p>
+          <p className="muted">{avg.n} câu, {attempts.length} lần làm bài.</p>
+        </div>
+      </div>
+    </Sec>
+  );
+}
+
+/** Điểm tám bài làm gần nhất, bài mới nhất ở bên phải. */
+function Recent({ attempts }: { attempts: Attempt[] }) {
+  return (
+    <Sec id="diem-gan-day" title="Điểm các bài gần đây" panel>
+      <ol className="columns">
+        {attempts.slice(-8).map((a, i) => (
+          <li key={i}>
+            <span className="sr-only">{a.title}: </span>
+            <b>{pct(a.score)}</b>
+            <span className="columns-track" aria-hidden="true"><span style={{ height: `${Math.max(6, a.score * 100)}%` }} /></span>
+            <span>{new Date(a.at).toLocaleDateString("vi-VN", { day: "numeric", month: "numeric" })}</span>
+          </li>
+        ))}
+      </ol>
+    </Sec>
+  );
+}
+
+/** Một dòng: tên, thước đo và chữ đánh giá. Chưa có câu nào thì ghi "Chưa làm" kèm lối vào. */
+function Rating({ genre, name, hint, data, empty }: { genre?: Genre; name: string; hint?: string; data: { avg: number; n: number } | null; empty?: ReactNode }) {
   const m = data && rating(data.avg);
   return (
-    <li className="rating">
-      {lead}
-      <div className="rating-body">
-        <div className="rating-head">
-          <b>{name}</b>
-          {m ? <span className={`tone ${m.tone}`}>{m.text}</span> : <span className="muted">Chưa làm{empty && <> · {empty}</>}</span>}
-        </div>
-        {hint && <span className="muted small">{hint}</span>}
-        <div className="rating-bar" aria-hidden="true">{data && m && <span className={m.tone} style={{ width: `${Math.max(4, data.avg * 100)}%` }} />}</div>
-        {data && <span className="muted small">Đạt {pct(data.avg)} điểm · {data.n} câu</span>}
-      </div>
+    <li className="rating" data-genre={genre}>
+      {genre && <GenreTile genre={genre} />}
+      <span className="rating-name"><b className={genre && "genre-word"}>{name}</b>{hint && <small>{hint}</small>}</span>
+      <span className="rating-say">
+        {m ? <span className={`tone ${m.tone}`}>{m.text}</span> : <span className="muted">Chưa làm{empty && <>. {empty}</>}</span>}
+        {data && <small>Đạt {pct(data.avg)} điểm, {data.n} câu</small>}
+      </span>
+      <span className="bar" aria-hidden="true">{data && m && <span className={m.tone} style={{ width: `${Math.max(4, data.avg * 100)}%` }} />}</span>
     </li>
   );
 }
@@ -217,14 +255,9 @@ function WeakTypesCard() {
   const stats = weakTypes(progress);
   const total = progress.bankQuestions?.length ?? 0;
   return (
-    <div className="card stack" aria-labelledby="dang-hay-mat-diem">
-      <div className="row">
-        <h2 id="dang-hay-mat-diem" style={{ margin: 0 }}>Dạng câu hỏi em hay mất điểm</h2>
-        <span className="spacer" />
-        <Link className="btn sm" to="/luyen-dang"><Icon as={Layers} /> Luyện theo dạng</Link>
-      </div>
+    <Sec id="dang-hay-mat-diem" title="Dạng câu hỏi em hay mất điểm" panel>
       {stats.length === 0 ? (
-        <p className="muted" style={{ margin: 0 }}>
+        <p className="muted">
           {total === 0 ? "Em chưa làm câu đề thật nào." : `Chưa dạng nào đủ ${MIN_OBS} câu.`} Làm một đề trong <Link to="/de-thi">Kho đề</Link>, ReadClue sẽ chỉ ra dạng em cần luyện.
         </p>
       ) : (
@@ -234,17 +267,18 @@ function WeakTypesCard() {
             const m = rating(t.ti_le);
             return (
               <li key={t.dang} className="weak-type">
-                <span className={`weak-pct tone ${m.tone}`}>{Math.round(t.ti_le * 100)}%</span>
                 <span className="weak-body">
                   <b>{name}</b>
                   <span className="muted small">{t.n} câu · {formatPoints(t.diem)}/{formatPoints(t.toi_da)} điểm</span>
                 </span>
+                <span className={`weak-pct tone ${m.tone}`}>{Math.round(t.ti_le * 100)}%</span>
                 <Link className="btn sm" to={`/luyen-dang?dang=${encodeURIComponent(t.dang)}`} aria-label={`Luyện dạng này: ${name}`}>Luyện dạng này</Link>
               </li>
             );
           })}
         </ul>
       )}
-    </div>
+      <div><Link className="btn sm" to="/luyen-dang">Luyện theo dạng</Link></div>
+    </Sec>
   );
 }

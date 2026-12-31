@@ -95,6 +95,8 @@ impl Sender {
 pub enum Caller {
     /// Học sinh (chấm, gợi ý): cần công tắc AI chấm và chịu giới hạn người gửi.
     Student(Sender),
+    /// Học sinh hỏi cô ảo: có công tắc riêng (`READCLUE_TUTOR`, kiểm ở đường gọi), cùng giới hạn người gửi.
+    Tutor(Sender),
     /// Người duyệt, giáo viên (soạn nháp): không phụ thuộc công tắc, không giới hạn theo người gửi.
     Staff,
 }
@@ -265,8 +267,8 @@ pub fn client_ip(headers: &HeaderMap, connect: Option<SocketAddr>, proxy_secret:
 pub async fn call(state: &AppState, caller: &Caller, task: Task, prompt: &str, timeout: Option<Duration>) -> Result<Completion, ModelCallError> {
     let gateway = state.gateway.as_ref().ok_or(ModelCallError::NotConfigured)?;
     let budget = &state.budget;
-    if let Caller::Student(sender) = caller {
-        if !state.ai_grading {
+    if let Caller::Student(sender) | Caller::Tutor(sender) = caller {
+        if !state.ai_grading && matches!(caller, Caller::Student(_)) {
             return Err(ModelCallError::Disabled);
         }
         if !budget.allow(sender, Instant::now()) {

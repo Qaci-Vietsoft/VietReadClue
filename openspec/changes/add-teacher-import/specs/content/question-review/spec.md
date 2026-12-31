@@ -22,7 +22,7 @@ Người có khoá duyệt SHALL xem câu hỏi của kho dùng chung theo trạ
 - **THEN** câu đó không có trong hàng, yêu cầu sửa trả không tìm thấy
 
 ### Requirement: AI soạn nháp câu hỏi
-Khi máy chủ có cấu hình mô hình, người duyệt (với văn bản kho chung) hoặc giáo viên sở hữu (với văn bản riêng) SHALL nhờ AI soạn câu hỏi cho văn bản theo khung 3 mức (nhận biết, thông hiểu, vận dụng). Câu AI soạn MUST vào trạng thái `draft` với nguồn `ai`; câu không hợp lệ (thiếu lựa chọn, đáp án sai khoảng, kỹ năng lạ, trả lời ngắn không có rubric) bị bỏ qua. Không có mô hình thì yêu cầu trả lời là dịch vụ chưa sẵn sàng.
+Khi máy chủ có cấu hình mô hình, người duyệt (với văn bản kho chung) hoặc giáo viên sở hữu (với văn bản riêng) SHALL nhờ AI soạn câu hỏi cho văn bản theo khung 3 mức (nhận biết, thông hiểu, vận dụng). Câu AI soạn MUST vào trạng thái `draft` với nguồn `ai`; câu không hợp lệ (câu trắc nghiệm, kỹ năng lạ, câu không có rubric) bị bỏ qua. Không có mô hình thì yêu cầu trả lời là dịch vụ chưa sẵn sàng.
 
 #### Scenario: Chưa cấu hình mô hình
 - **WHEN** người duyệt yêu cầu AI soạn nháp mà máy chủ chưa cấu hình mô hình
@@ -50,11 +50,15 @@ Giáo viên sở hữu văn bản riêng SHALL xem, sửa và đổi trạng th�
 - **THEN** yêu cầu trả không tìm thấy và câu không đổi
 
 ### Requirement: Giáo viên thêm câu tự soạn cho văn bản riêng
-Giáo viên sở hữu SHALL thêm câu trắc nghiệm hoặc trả lời ngắn tự soạn cho văn bản riêng, với cùng quy tắc hợp lệ (ít nhất 2 lựa chọn, đáp án trong khoảng, mỗi ý rubric có từ khoá, căn cứ trong văn bản). Câu tự soạn có nguồn `teacher`, vào trạng thái `draft` cho tới khi giáo viên duyệt.
+Giáo viên sở hữu SHALL thêm câu tự luận tự soạn cho văn bản riêng, với cùng quy tắc hợp lệ (mỗi ý rubric có từ khoá, căn cứ trong văn bản). Hệ thống MUST từ chối câu trắc nghiệm mới, kèm lời nhắc chọn loại Tự luận; câu trắc nghiệm đã có được giữ lại nhưng không tới học sinh. Câu tự soạn có nguồn `teacher`, vào trạng thái `draft` cho tới khi giáo viên duyệt.
 
 #### Scenario: Tự thêm câu khi không có mô hình
 - **WHEN** máy chủ không có mô hình và giáo viên thêm một câu trả lời ngắn có rubric 2 ý
 - **THEN** câu được lưu ở trạng thái `draft`, nguồn `teacher`, và giáo viên duyệt được ngay
+
+#### Scenario: Thêm câu trắc nghiệm
+- **WHEN** giáo viên gửi một câu có các lựa chọn A, B
+- **THEN** yêu cầu bị từ chối với lời nhắc bài luyện chỉ dùng câu tự luận, không câu nào được lưu
 
 ### Requirement: Ghi câu AI soạn bị sửa trước khi duyệt
 Với mỗi câu nguồn `ai`, hệ thống SHALL ghi câu đã được sửa nội dung (đề, lựa chọn, đáp án, rubric, căn cứ, giải thích) trước khi duyệt hay chưa, để đếm câu duyệt nguyên, sửa rồi duyệt và bị loại. Chỉ đổi trạng thái không tính là sửa.

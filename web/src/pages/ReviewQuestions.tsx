@@ -1,10 +1,12 @@
+import { Tip } from "../components/Tip";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, type ReviewerCred } from "../api";
-import { ErrorBox, Loading, SkillChip, useAsync } from "../components/common";
+import { ErrorBox, Loading, useAsync } from "../components/common";
+import { skillName } from "../labels";
 import { ORIGIN_NAME, QuestionEditor, type Status } from "../components/QuestionEditor";
 import { Tabs } from "../components/Tabs";
-import { Icon, LogOut, Sparkles } from "../components/icons";
+import { Icon, LogOut } from "../components/icons";
 import { reviewerKey, teacherSession } from "../store";
 
 const STATUS_NAME: Record<Status, string> = { draft: "Chờ duyệt", approved: "Đã duyệt", rejected: "Đã loại" };
@@ -26,7 +28,7 @@ export function ReviewQuestions() {
   if (admin) return <Queue reviewer={{ session: admin }} />;
   if (!key) {
     return (
-      <form className="card stack" style={{ maxWidth: 480 }} onSubmit={(e) => { e.preventDefault(); reviewerKey.set(input.trim()); setKey(input.trim()); }}>
+      <form className="stack form-page" onSubmit={(e) => { e.preventDefault(); reviewerKey.set(input.trim()); setKey(input.trim()); }}>
         <h1>Duyệt câu hỏi</h1>
         <p className="muted">Câu hỏi do AI soạn chỉ đến tay học sinh sau khi giáo viên duyệt. Nhập khoá duyệt do quản trị cấp.</p>
         <div className="field"><label htmlFor="rk">Khoá duyệt</label><input id="rk" type="password" value={input} onChange={(e) => setInput(e.target.value)} required /></div>
@@ -48,7 +50,7 @@ function Queue({ reviewer, onLogout }: { reviewer: ReviewerCred; onLogout?: () =
       <div className="row">
         <h1 style={{ margin: 0 }}>Duyệt câu hỏi</h1>
         <span className="spacer" />
-        {onLogout ? <button className="btn sm ghost" onClick={onLogout}><Icon as={LogOut} />Thoát</button> : <span className="chip level">Quản trị</span>}
+        {onLogout ? <button className="btn sm ghost" onClick={onLogout}><Icon as={LogOut} />Thoát</button> : <span className="muted">Quản trị</span>}
       </div>
       <Tabs id="duyet" label="Trạng thái câu hỏi" tabs={Object.entries(STATUS_NAME) as [Status, string][]} value={status} onChange={(s) => { setStatus(s); setOpen(null); }}>
       {loading && <Loading />}
@@ -68,22 +70,39 @@ function Queue({ reviewer, onLogout }: { reviewer: ReviewerCred; onLogout?: () =
             onSave={async (patch) => { await api.updateQuestion(reviewer, q.id, patch); setOpen(null); reload(); }}
           />
         ) : (
-          <div key={q.id} className="card row" style={{ gap: "0.5rem" }}>
-            <div style={{ flex: 1, minWidth: 220 }}>
-              <div className="row" style={{ gap: "0.4rem" }}>
-                <span className="muted small">{q.passage_title} · câu {q.position + 1}</span>
-                <SkillChip skill={q.skill} />
-                <span className="chip">{ORIGIN_NAME[q.origin]}</span>
-              </div>
-              <div style={{ fontWeight: 600, marginTop: "0.3rem" }}>{q.prompt}</div>
-            </div>
-            <button className="btn sm" onClick={() => setOpen(q.id)}>Xem và sửa</button>
+          <div key={q.id} className="question-row">
+            <span className="assign-main">
+              <span className="muted small">{q.passage_title}, câu {q.position + 1}, {skillName[q.skill].toLowerCase()}, {ORIGIN_NAME[q.origin]}</span>
+              <b>{q.prompt}</b>
+            </span>
+            <button className="btn sm" aria-label={`Xem và sửa câu ${q.position + 1}, ${q.passage_title}`} onClick={() => setOpen(q.id)}>Xem và sửa</button>
           </div>
         ),
       )}
       </Tabs>
+      <TutorReports reviewer={reviewer} />
       <DraftWithAi reviewer={reviewer} onDone={() => { setStatus("draft"); reload(); }} />
     </div>
+  );
+}
+
+/** Lời thầy cô ảo mà học sinh bấm "nói chưa đúng". Không kèm tên em nào; xem xong thì cất đi. */
+function TutorReports({ reviewer }: { reviewer: ReviewerCred }) {
+  const { data, reload } = useAsync(() => api.tutorReports(reviewer).catch(() => []), [reviewer]);
+  if (!data?.length) return null;
+  return (
+    <section className="stack" aria-labelledby="bao-sai">
+      <h2 id="bao-sai" style={{ margin: 0 }}>Học sinh báo cô ảo nói chưa đúng</h2>
+      {data.map((r) => (
+        <div key={r.id} className="question-row">
+          <span className="assign-main">
+            <span className="muted small">{r.bai}. Em hỏi: {r.hoi}</span>
+            <b>{r.loi}</b>
+          </span>
+          <button className="btn sm" onClick={() => void api.tutorReportDone(reviewer, r.id).then(reload)}>Đã xem</button>
+        </div>
+      ))}
+    </section>
   );
 }
 
@@ -95,8 +114,7 @@ function DraftWithAi({ reviewer, onDone }: { reviewer: ReviewerCred; onDone: () 
   const [err, setErr] = useState<string | null>(null);
   return (
     <div className="card stack">
-      <h2 className="title-icon"><Icon as={Sparkles} size={18} />Nhờ AI soạn nháp câu hỏi</h2>
-      <p className="small muted" style={{ margin: 0 }}>Câu AI soạn vào mục “Chờ duyệt”, học sinh không thấy cho tới khi được duyệt.</p>
+      <div className="tip-line"><h2 style={{ margin: 0 }}>Nhờ AI soạn nháp câu hỏi</h2><Tip about="câu AI soạn">Câu AI soạn vào mục “Chờ duyệt”, học sinh không thấy cho tới khi được duyệt.</Tip></div>
       <div className="row">
         <select value={pid} onChange={(e) => setPid(e.target.value)} aria-label="Chọn văn bản" style={{ maxWidth: 360 }}>
           <option value="">Chọn văn bản…</option>

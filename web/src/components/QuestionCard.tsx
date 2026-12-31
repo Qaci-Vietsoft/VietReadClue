@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
-import type { ChamY, GradedAnswer, Question } from "../api";
+import type { ChamY, GradedAnswer, Question, Sentence } from "../api";
 import type { Span } from "../highlight";
 import { scoreTone, skillName } from "../labels";
+import { AnswerBox } from "./AnswerBox";
+import { EvidenceNote } from "./EvidenceNote";
 import { choiceKeys, choiceTab } from "./keys";
 import { CircleCheck, CircleDashed, Highlighter, Icon } from "./icons";
 
@@ -17,6 +19,8 @@ export interface Draft {
 interface Props {
   index: number;
   question: Question;
+  /** Các câu của bài đọc, để nhắc lại căn cứ em đã tô bằng chính lời văn. */
+  sentences?: Sentence[];
   draft: Draft;
   active: boolean;
   result?: GradedAnswer;
@@ -31,7 +35,7 @@ const KEYS = ["A", "B", "C", "D", "E", "F"];
 /** Thông báo khi AI chấm đang bật mà câu này phải chấm theo từ khoá (`cham_y.du_phong`). */
 export const FALLBACK_NOTICE = "AI chấm đang tạm nghỉ, câu này được chấm theo từ khoá.";
 
-export function QuestionCard({ index, question: q, draft, active, result, onActivate, onChange, footer }: Props) {
+export function QuestionCard({ index, question: q, sentences, draft, active, result, onActivate, onChange, footer }: Props) {
   // Câu chờ sửa (design D3) vẫn mở để em làm lại một lần; câu đã chốt thì khoá và hiện đáp án.
   const pending = result?.trang_thai === "cho_sua";
   const done = !!result && !pending;
@@ -44,7 +48,7 @@ export function QuestionCard({ index, question: q, draft, active, result, onActi
     >
       <div className="qhead">
         <strong>Câu {index + 1}</strong>
-        <span className="qmeta">{skillName[q.skill]}, {q.kind === "mcq" ? "trắc nghiệm" : "tự luận"}</span>
+        <span className="qmeta">{skillName[q.skill]}</span>
         {result && <ResultChip r={result} />}
         {pending && <span className="qmeta">Được sửa 1 lần</span>}
         {result?.trang_thai === "da_sua" && <span className="qmeta">Đã sửa</span>}
@@ -84,28 +88,21 @@ export function QuestionCard({ index, question: q, draft, active, result, onActi
           })}
         </div>
       ) : (
-        <textarea
-          aria-label={`Câu trả lời câu ${index + 1}`}
-          placeholder="Viết câu trả lời của em…"
+        <AnswerBox
+          label={`Câu trả lời câu ${index + 1}`}
           value={draft.text ?? ""}
           disabled={done}
-          maxLength={2000}
-          onChange={(e) => onChange({ ...draft, text: e.target.value })}
+          onChange={(text) => onChange({ ...draft, text })}
         />
       )}
 
       <div className="evidence-line">
         {active && !done ? (
-          draft.highlights ? (
-            // Cách tô đã ghi ngay trên văn bản: ở đây chỉ báo em đã tô hay chưa.
-            <><Icon as={Highlighter} /><span>{draft.evidence.length ? `Căn cứ em đã tô: câu ${draft.evidence.map((i) => i + 1).join(", ")}` : "Em chưa tô căn cứ cho câu này."}</span></>
-          ) : (
-            <span>Bấm vào câu trong văn bản để tô <b>câu căn cứ</b> cho câu trả lời này.</span>
-          )
+          <><Icon as={Highlighter} /><EvidenceNote picked={draft.evidence} sentences={sentences} empty="Em chưa tô căn cứ. Bấm vào câu trong bài đọc để tô." /></>
         ) : (
-          <span>Câu căn cứ đã tô: {draft.evidence.length ? draft.evidence.map((i) => i + 1).join(", ") : "chưa có"}</span>
+          <EvidenceNote picked={draft.evidence} sentences={sentences} empty="Em chưa tô căn cứ." />
         )}
-        {done && result.expected_evidence.length > 0 && <span className="muted">· Căn cứ đúng được tô vàng khi chọn câu này.</span>}
+        {done && result.expected_evidence.length > 0 && <span className="muted">Căn cứ đúng được tô vàng trong bài đọc.</span>}
       </div>
 
       {result && (

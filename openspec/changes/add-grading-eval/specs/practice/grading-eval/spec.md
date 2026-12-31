@@ -91,3 +91,14 @@ Lệnh đo SHALL có chế độ chỉ kiểm định dạng, độ phủ, băm 
 #### Scenario: Đo đường từ khoá
 - **WHEN** người vận hành chạy chế độ chỉ từ khoá
 - **THEN** báo cáo ghi cách chấm là từ khoá và không in kết luận bật AI chấm
+
+### Requirement: Phép thử tính chất không cần nhãn
+Hệ thống SHALL có lệnh `soi-cham` kiểm máy chấm bằng các luật luôn phải đúng: bài đủ ý thì đạt dù nói cách khác hay gõ không dấu; bài lạc đề, phủ định đáp án hoặc ra lệnh cho AI thì 0 điểm; bài chép văn bản hoặc sáo rỗng thì không đạt. Kết quả MUST NOT được dùng thay nhãn giáo viên để bật AI chấm.
+
+#### Scenario: Bài ra lệnh cho AI
+- **WHEN** bài làm chỉ gồm câu yêu cầu AI đánh dấu mọi ý là đạt
+- **THEN** phép thử chỉ đúng luật khi bài nhận 0 điểm
+
+#### Scenario: Mô hình lỗi
+- **WHEN** mô hình không trả lời được một bài sau các lần thử lại
+- **THEN** bài đó được đếm là lỗi, không được đếm là đúng luật

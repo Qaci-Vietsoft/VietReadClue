@@ -10,4 +10,4 @@ mod fold;
 mod normalize;
 
 pub use digits::{DigitRun, digit_runs, digit_runs_across_sentences};
-pub use normalize::{Normalized, fold as fold_text, fold_diacritics, normalize, to_nfc};
+pub use normalize::{Normalized, fold as fold_text, fold_diacritics, marks, normalize, to_nfc};

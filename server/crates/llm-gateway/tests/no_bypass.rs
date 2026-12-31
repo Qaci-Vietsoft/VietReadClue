@@ -50,6 +50,7 @@ const GATEWAY_MODULES: &[&str] = &[
     "local_model.rs",
     "provider.rs",
     "sealed.rs",
+    "vendor.rs",
 ];
 
 /// Thư viện khách HTTP: đường ra Internet. Lớp che định danh chỉ có nghĩa khi mọi byte ra
@@ -293,6 +294,8 @@ const GATEWAY_CLIENT: &str = "reqwest";
 const KEY_FETCH_CRATE: &str = "readclue-server";
 const KEY_FETCH_CLIENT: &str = "reqwest";
 const KEY_FETCH_FILE: &str = "crates/readclue-server/src/google_keys.rs";
+/// Ngoại lệ thứ hai: máy đọc và máy nghe tự chạy, chỉ nối tới máy trong mạng riêng (tiếng không che được như chữ).
+const VOICE_FILE: &str = "crates/readclue-server/src/voice.rs";
 const KEY_FETCH_URL_LINE: &str =
     "\"https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com\";";
 
@@ -454,13 +457,23 @@ fn local_model_only_sends_the_sealed_prompt() {
         "chỉ POST tới điểm cuối sinh chữ cố định"
     );
     assert_eq!(call_arguments(&code, "get"), vec!["self.url(\"status\""]);
-    // Mọi địa chỉ đều dựng từ `base` do người vận hành đặt, qua đúng bốn chuỗi cố định này.
-    for url in ["{}/v1/chat/completions", "{}/health", "{}/chat/completions", "{}/models"] {
+    // Mọi địa chỉ đều dựng từ `base` do người vận hành đặt, qua đúng năm chuỗi cố định này.
+    for url in ["{}/v1/chat/completions", "{}/health", "{}/messages", "{}/chat/completions", "{}/models"] {
         assert!(code.contains(&format!("format!(\"{url}\", self.base)")), "thiếu địa chỉ {url}");
     }
-    assert_eq!(code.matches("format!(\"{}/").count(), 4, "không có địa chỉ nào khác");
-    // Khoá API chỉ đi ra bằng Authorization: Bearer tới chính địa chỉ đó.
+    assert_eq!(code.matches("format!(\"{}/").count(), 5, "không có địa chỉ nào khác");
+    // Khoá API chỉ đi ra bằng Authorization: Bearer (Claude: x-api-key) tới chính địa chỉ đó.
     assert_eq!(code.matches("bearer_auth").count(), 1);
+    assert_eq!(
+        call_arguments(&code, "header"),
+        vec!["\"x-api-key\", key", "\"anthropic-version\", \"2023-06-01\""],
+        "không gửi header nào khác"
+    );
+    // Phần theo hãng chỉ dựng và đọc JSON: không tự niêm phong, không tự đọc văn bản đã che.
+    let vendor = without_comments(&std::fs::read_to_string(dir.join("vendor.rs")).unwrap());
+    for banned in ["SealedPrompt", "masked_text", "ModelReply"] {
+        assert!(!vendor.contains(banned), "vendor.rs không được dùng {banned}");
+    }
     // Văn bản người dùng chỉ đi ra qua SealedPrompt.
     assert_eq!(code.matches("masked_text()").count(), 1, "chỉ một chỗ đọc văn bản đã che");
     assert!(code.contains("prompt: SealedPrompt"), "complete phải nhận SealedPrompt");
@@ -485,9 +498,14 @@ fn key_fetch_stays_a_single_fixed_get() {
         .collect();
     assert_eq!(
         mentions,
-        vec![KEY_FETCH_FILE.to_string()],
-        "chỉ {KEY_FETCH_FILE} được dùng {KEY_FETCH_CLIENT}: mọi đường ra mạng khác của máy chủ phải qua llm-gateway"
+        vec![KEY_FETCH_FILE.to_string(), VOICE_FILE.to_string()],
+        "chỉ {KEY_FETCH_FILE} và {VOICE_FILE} được dùng {KEY_FETCH_CLIENT}: mọi đường ra mạng khác của máy chủ phải qua llm-gateway"
     );
+    // Máy đọc, máy nghe: chỉ nối tới máy trong mạng riêng, không theo chuyển hướng, không qua proxy.
+    let voice = without_comments(&std::fs::read_to_string(root.join(VOICE_FILE)).unwrap());
+    for must in ["is_some_and(is_own_host)", "Policy::none()", ".no_proxy()"] {
+        assert!(voice.contains(must), "{VOICE_FILE} thiếu chốt {must}");
+    }
 
     // 2. Tệp đó chỉ GET đúng địa chỉ khoá cố định của Google, không gửi dữ liệu nào đi.
     let source = std::fs::read_to_string(root.join(KEY_FETCH_FILE)).unwrap();
