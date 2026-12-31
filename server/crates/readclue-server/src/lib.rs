@@ -9,6 +9,7 @@
 
 pub mod attempt;
 pub mod auth;
+pub mod chua_bai;
 pub mod consent;
 pub mod content;
 pub mod eval;
@@ -20,6 +21,8 @@ pub mod exam;
 pub mod exam_bank;
 pub mod exam_style;
 pub mod gate;
+pub mod giai_soan;
+pub mod giai_thich;
 pub mod grade_cache;
 pub mod grading;
 pub mod limits;

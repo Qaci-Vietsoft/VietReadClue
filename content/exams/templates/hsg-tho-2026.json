@@ -1,0 +1,76 @@
+{
+  "code": "hsg-tho-2026",
+  "tinh": "Khung tổng hợp",
+  "nam_thi": 2026,
+  "nam_hoc": "2026–2027",
+  "ten": "Khung tổng hợp (tạm) · học sinh giỏi lớp 8–9, thơ, năm 2026",
+  "thoi_gian_phut": 40,
+  "tong": 4,
+  "ky_thi": "hsg",
+  "khoi": 9,
+  "van_ban": [
+    {
+      "so": 1,
+      "goi_y_the_loai": [
+        "tho"
+      ],
+      "so_chu": [
+        95,
+        165
+      ]
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "van_ban": 1,
+      "muc": "nhan_biet",
+      "loai": "short",
+      "diem": 0.5,
+      "dang": [
+        "the_loai_the_tho",
+        "chi_tiet_hinh_anh"
+      ]
+    },
+    {
+      "so": 2,
+      "van_ban": 1,
+      "muc": "thong_hieu",
+      "loai": "short",
+      "diem": 1,
+      "dang": [
+        "bien_phap_tu_tu"
+      ]
+    },
+    {
+      "so": 3,
+      "van_ban": 1,
+      "muc": "thong_hieu",
+      "loai": "short",
+      "diem": 1,
+      "dang": [
+        "nghia_tu_cau",
+        "cam_xuc_thai_do"
+      ]
+    },
+    {
+      "so": 4,
+      "van_ban": 1,
+      "muc": "van_dung",
+      "loai": "short",
+      "diem": 1.5,
+      "dang": [
+        "thong_diep_bai_hoc",
+        "lien_he_ban_than"
+      ]
+    }
+  ],
+  "phan_viet": "Đề thật còn phần Viết, ReadClue chưa chấm phần này.",
+  "nguon": null,
+  "gia_dinh": [
+    "Tạm: cỡ mẫu chỉ 4 đề học sinh giỏi cùng thể loại, mỗi đề một cách chia điểm.",
+    "Độ dài 95–165 chữ theo phân vị 20–80 của 4 đề (96–162). Bốn câu, 4 điểm là giả định, chờ giáo viên chốt.",
+    "Phần Đọc hiểu 40 phút là giả định, chờ giáo viên chốt.",
+    "Đây là khung rút từ thống kê đề thật (docs/format-de.md), không phải ma trận chính thức của sở hay trường nào."
+  ]
+}

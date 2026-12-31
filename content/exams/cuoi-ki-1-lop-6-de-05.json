@@ -1,0 +1,306 @@
+{
+  "slug": "cuoi-ki-1-lop-6-de-05",
+  "mau": "cuoi-ki-1-lop-6-2026",
+  "ten": "Cuối kì I lớp 6 · Đề luyện 5",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản và câu hỏi do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-mua-dau-ha",
+        "title": "Mưa đầu hạ",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue soạn cho đề luyện",
+        "license": "original",
+        "license_note": "Văn bản do nhóm soạn với trợ giúp của AI, không trích từ tác phẩm có sẵn.",
+        "genre": "tho",
+        "grade": 6,
+        "body": "Ve vừa gọi nắng ngoài sân,\nMây đâu đã kéo tới gần ngọn cau.\nGió lùa lá chạy theo nhau,\nThóc vàng mẹ vội quét mau vào nhà.\n\nHạt đầu gõ nhịp gần xa,\nRồi mưa ào xuống trắng nhoà lối đi.\nBé ngồi bên cửa thầm thì:\n“Cây na, cây khế uống gì mà say?”\n\nLá non xoè những bàn tay,\nHứng từng hạt ngọc rơi đầy kẽ xanh.\nMưa đi, trời lại trong lành,\nCầu vồng ai vẽ vòng quanh mái đình.\n\nNgoài đồng lúa đứng rung rinh,\nMẹ cười: “Vụ tới nhà mình ấm no.”"
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "be94f446-1330-52e1-9114-fc8a0bee5aa2",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Phương thức biểu đạt chính: biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Bài thơ có tả, có kể, nhưng tả và kể để làm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Ngoài đồng lúa đứng rung rinh,"
+      ],
+      "explanation": "Phương thức biểu đạt chính là biểu cảm. Cơn mưa được tả lần lượt từ lúc mây kéo đến khi trời tạnh, nhưng cốt để bộc lộ niềm vui của bé và của mẹ trước cơn mưa."
+    },
+    {
+      "so": 2,
+      "id": "a90354e0-1cb4-5d18-9ee0-f0aa3b076fa6",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ và chỉ ra một cặp tiếng vần với nhau trong hai dòng thơ đầu.",
+      "rubric": [
+        {
+          "y": "Thể thơ lục bát",
+          "tu_khoa": [
+            "lục bát"
+          ],
+          "goi_y": "Em đếm số tiếng của dòng thứ nhất và dòng thứ hai.",
+          "trong_so": 1
+        },
+        {
+          "y": "Cặp tiếng vần với nhau: “sân” và “gần”",
+          "tu_khoa": [
+            "sân – gần",
+            "sân - gần",
+            "sân và gần",
+            "sân với gần",
+            "sân gần",
+            "sân, gần",
+            "sân vần với gần"
+          ],
+          "goi_y": "Tiếng cuối của dòng trên vần với tiếng thứ sáu của dòng dưới.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Ve vừa gọi nắng ngoài sân,",
+        "Mây đâu đã kéo tới gần ngọn cau."
+      ],
+      "explanation": "Bài thơ viết theo thể lục bát (một dòng sáu tiếng, một dòng tám tiếng). Trong hai dòng đầu, “sân” vần với “gần”: tiếng cuối dòng sáu vần với tiếng thứ sáu của dòng tám."
+    },
+    {
+      "so": 3,
+      "id": "3a7948ad-8f58-5f51-aceb-0c1a97016949",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm hai từ láy trong bài thơ.",
+      "rubric": [
+        {
+          "y": "Hai từ láy: thầm thì, rung rinh",
+          "tu_khoa": [
+            "thầm thì",
+            "rung rinh"
+          ],
+          "goi_y": "Một từ tả giọng nói của bé, một từ tả dáng lúa ngoài đồng.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Bé ngồi bên cửa thầm thì:",
+        "Ngoài đồng lúa đứng rung rinh,"
+      ],
+      "explanation": "Hai từ láy là “thầm thì” và “rung rinh”, đều láy âm đầu. “Thầm thì” gợi giọng nói nhỏ, “rung rinh” gợi cây lúa lay nhẹ."
+    },
+    {
+      "so": 4,
+      "id": "8521d9f3-c0de-50a2-b5e5-08914618e0d6",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Từ “ngọc” trong dòng thơ “Hứng từng hạt ngọc rơi đầy kẽ xanh” chỉ sự vật nào? Từ ấy được dùng theo nghĩa gốc hay nghĩa chuyển?",
+      "rubric": [
+        {
+          "y": "“Hạt ngọc” chỉ hạt mưa",
+          "tu_khoa": [
+            "hạt mưa",
+            "giọt mưa",
+            "nước mưa"
+          ],
+          "goi_y": "Lúc ấy trời đang có gì rơi xuống lá?",
+          "trong_so": 1
+        },
+        {
+          "y": "Từ “ngọc” được dùng theo nghĩa chuyển",
+          "tu_khoa": [
+            "nghĩa chuyển"
+          ],
+          "goi_y": "Có viên đá quý thật nào rơi xuống vườn không?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Hứng từng hạt ngọc rơi đầy kẽ xanh."
+      ],
+      "explanation": "“Hạt ngọc” chỉ hạt mưa, từ “ngọc” được dùng theo nghĩa chuyển. Hạt mưa trong, tròn, lấp lánh và quý với cây nên được gọi là ngọc."
+    },
+    {
+      "so": 5,
+      "id": "5635e0de-1c3a-5831-94a9-acbf2a237d62",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của phép nhân hoá trong hai dòng thơ: “Lá non xoè những bàn tay, / Hứng từng hạt ngọc rơi đầy kẽ xanh.”",
+      "rubric": [
+        {
+          "y": "Chỉ ra: lá non có bàn tay, biết xoè tay ra hứng mưa như con người",
+          "tu_khoa": [
+            "như con người",
+            "như người",
+            "giống con người",
+            "giống người",
+            "như em bé",
+            "như trẻ nhỏ",
+            "có bàn tay",
+            "biết hứng"
+          ],
+          "goi_y": "Lá non được tả với bộ phận và hành động vốn của ai?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm cho cây lá trở nên sống động, gần gũi, đáng yêu",
+          "tu_khoa": [
+            "sống động",
+            "sinh động",
+            "gần gũi",
+            "đáng yêu",
+            "có hồn",
+            "ngộ nghĩnh"
+          ],
+          "goi_y": "So với cách nói “nước mưa đọng trên lá”, cách nói này khiến khu vườn khác đi thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Cho thấy niềm vui, sự mong đợi của cây cối khi mưa đến",
+          "tu_khoa": [
+            "vui sướng",
+            "niềm vui",
+            "vui mừng",
+            "mong đợi",
+            "háo hức",
+            "khát nước",
+            "trân trọng",
+            "nâng niu"
+          ],
+          "goi_y": "Xoè tay ra đón từng hạt thì lá đang có tâm trạng gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Lá non xoè những bàn tay,",
+        "Hứng từng hạt ngọc rơi đầy kẽ xanh."
+      ],
+      "explanation": "Phép nhân hoá: lá non có “bàn tay”, biết “xoè” ra và “hứng” mưa như con người. Nhờ đó cây lá hiện ra sống động, đáng yêu như em nhỏ, và ta thấy cây cối vui sướng, nâng niu từng hạt mưa đầu mùa."
+    },
+    {
+      "so": 6,
+      "id": "d316af70-c6c3-5aec-a17a-bc3c5a10078e",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Nêu nội dung chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Bức tranh cơn mưa đầu hạ ở làng quê, tươi mát và đầy sức sống",
+          "tu_khoa": [
+            "tươi mát",
+            "mát lành",
+            "sức sống",
+            "tươi vui",
+            "làng quê",
+            "quê hương",
+            "sinh động"
+          ],
+          "goi_y": "Mưa đến, khu vườn và cánh đồng thay đổi ra sao? Cảnh ấy ở đâu?",
+          "trong_so": 1
+        },
+        {
+          "y": "Niềm vui, tình yêu của con người với thiên nhiên và hi vọng vào mùa màng",
+          "tu_khoa": [
+            "yêu thiên nhiên",
+            "niềm vui",
+            "vui mừng",
+            "vui sướng",
+            "hi vọng",
+            "hy vọng",
+            "mùa màng",
+            "bội thu",
+            "mong ước"
+          ],
+          "goi_y": "Vì sao cuối bài mẹ cười? Bé nhìn cơn mưa bằng con mắt thế nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Rồi mưa ào xuống trắng nhoà lối đi.",
+        "Ngoài đồng lúa đứng rung rinh,"
+      ],
+      "explanation": "Bài thơ vẽ lại cơn mưa đầu hạ tươi mát ở làng quê, qua đó thể hiện tình yêu thiên nhiên hồn nhiên của bé và niềm vui, hi vọng của mẹ vào một vụ mùa ấm no."
+    },
+    {
+      "so": 7,
+      "id": "76086c5e-f3d6-5b38-b757-fc26dc0b25e8",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn ngắn (khoảng 5–7 dòng) ghi lại cảm xúc của em về bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Nêu được cảm xúc của em về bài thơ",
+          "tu_khoa": [
+            "yêu thích",
+            "rất thích",
+            "thích thú",
+            "vui tươi",
+            "xúc động",
+            "thú vị",
+            "dễ chịu"
+          ],
+          "goi_y": "Đọc xong bài thơ, em thấy trong lòng thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Chỉ ra từ ngữ, hình ảnh gợi nên cảm xúc ấy",
+          "tu_khoa": [
+            "hình ảnh",
+            "câu thơ",
+            "dòng thơ",
+            "chi tiết",
+            "nhân hoá",
+            "từ láy"
+          ],
+          "goi_y": "Chỗ nào trong bài khiến em dừng lại lâu nhất?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ với một cơn mưa hoặc cảnh thiên nhiên em từng gặp",
+          "tu_khoa": [
+            "em nhớ",
+            "em từng",
+            "quê em",
+            "nhà em",
+            "em cũng",
+            "lần ấy"
+          ],
+          "goi_y": "Bài thơ gợi lại kỉ niệm nào của chính em?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Lá non xoè những bàn tay,",
+        "Cầu vồng ai vẽ vòng quanh mái đình."
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: cảm xúc của em (ví dụ thích thú, vui tươi), hình ảnh gợi cảm xúc ấy (ví dụ “Lá non xoè những bàn tay”) và một kỉ niệm hoặc cảnh thiên nhiên của chính em."
+    }
+  ]
+}

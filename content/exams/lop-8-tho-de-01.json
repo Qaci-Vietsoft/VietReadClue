@@ -1,0 +1,225 @@
+{
+  "slug": "lop-8-tho-de-01",
+  "mau": "lop-8-tho-2026",
+  "ten": "Lớp 8, thơ · Đề luyện 1",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-dong-ho-bao-thuc",
+        "title": "Đồng hồ báo thức",
+        "author": "Phan Bội Châu",
+        "source": "Thơ Phan Bội Châu, viết năm 1934, https://vi.wikisource.org/wiki/Đồng_hồ_báo_thức",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1940, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in.",
+        "genre": "tho",
+        "grade": 8,
+        "in_textbook": false,
+        "body": "Vì sợ người ta ngủ quá say,\nLiều công đánh thức cả đêm ngày.\nGiờ trôi ghi nhớ mười hai tiếng,\nMáy thánh thiêng liêng một sợi dây.\nChuông có hồi kêu người phải tỉnh,\nPhút không khi nghỉ đất hằng xoay.\nKhen cho tài ngủ dân mình nhỉ?\nReo đã bao lâu cũng kệ thây!",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "4e9dd550-1c23-54f2-9645-a4deb92b7851",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Thất ngôn bát cú Đường luật",
+          "tu_khoa": [
+            "thất ngôn bát cú",
+            "bảy chữ tám câu",
+            "đường luật"
+          ],
+          "goi_y": "Em đếm số tiếng mỗi dòng và số dòng của cả bài.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Vì sợ người ta ngủ quá say,"
+      ],
+      "explanation": "Bài thơ có tám dòng, mỗi dòng bảy tiếng, hai cặp câu giữa đối nhau: thất ngôn bát cú Đường luật."
+    },
+    {
+      "so": 2,
+      "id": "5cdabb61-9f73-58b7-8aa2-1e2642c299cf",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai từ ngữ cho thấy chiếc đồng hồ làm việc không ngừng nghỉ.",
+      "rubric": [
+        {
+          "y": "Hai trong các từ ngữ: cả đêm ngày, mười hai tiếng, không khi nghỉ, hằng xoay",
+          "tu_khoa": [
+            "đêm ngày",
+            "mười hai tiếng",
+            "không khi nghỉ",
+            "hằng xoay"
+          ],
+          "goi_y": "Em tìm các chữ chỉ thời gian và chuyển động trong sáu dòng thơ đầu.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Liều công đánh thức cả đêm ngày.",
+        "Phút không khi nghỉ đất hằng xoay."
+      ],
+      "explanation": "Các từ ngữ: “cả đêm ngày”, “mười hai tiếng”, “không khi nghỉ”, “hằng xoay”."
+    },
+    {
+      "so": 3,
+      "id": "28abe9b1-35fc-595e-b24a-74a869e7a222",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ trong hai dòng thơ “Vì sợ người ta ngủ quá say, / Liều công đánh thức cả đêm ngày.”",
+      "rubric": [
+        {
+          "y": "Nhân hoá: đồng hồ biết sợ, biết gắng công đánh thức người",
+          "tu_khoa": [
+            "nhân hoá",
+            "nhân hóa"
+          ],
+          "goi_y": "Đồ vật có biết “sợ”, biết “liều công” không?",
+          "trong_so": 1
+        },
+        {
+          "y": "Đồng hồ hiện lên như người tận tuỵ, lo cho dân, gợi hình ảnh nhà yêu nước thức tỉnh đồng bào",
+          "tu_khoa": [
+            "tận tuỵ",
+            "tận tụy",
+            "lo cho dân",
+            "lo lắng",
+            "nhà yêu nước",
+            "thức tỉnh",
+            "kiên trì",
+            "bền bỉ",
+            "trách nhiệm"
+          ],
+          "goi_y": "Tác giả Phan Bội Châu cả đời cũng làm một việc giống chiếc đồng hồ. Đó là việc gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Vì sợ người ta ngủ quá say,",
+        "Liều công đánh thức cả đêm ngày."
+      ],
+      "explanation": "Đồng hồ được nhân hoá thành người biết lo, bền bỉ gọi mọi người dậy. Đằng sau nó là hình ảnh người yêu nước muốn thức tỉnh đồng bào."
+    },
+    {
+      "so": 4,
+      "id": "85e2f5d2-17fb-566b-97cd-9be89ff78347",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hai dòng thơ cuối “Khen cho tài ngủ dân mình nhỉ? / Reo đã bao lâu cũng kệ thây!” thể hiện giọng điệu và nỗi lòng gì của tác giả?",
+      "rubric": [
+        {
+          "y": "Giọng mỉa mai, châm biếm: khen mà là chê",
+          "tu_khoa": [
+            "mỉa mai",
+            "châm biếm",
+            "giễu",
+            "trào phúng",
+            "khen mà chê",
+            "chê",
+            "phê phán"
+          ],
+          "goi_y": "Có ai thật lòng khen “tài ngủ” không?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nỗi đau xót, sốt ruột vì dân mình chưa tỉnh ra",
+          "tu_khoa": [
+            "đau xót",
+            "xót xa",
+            "sốt ruột",
+            "lo lắng",
+            "buồn",
+            "trăn trở",
+            "thất vọng",
+            "chưa thức tỉnh"
+          ],
+          "goi_y": "Người gọi mãi mà không ai dậy, trong lòng sẽ thế nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Khen cho tài ngủ dân mình nhỉ?",
+        "Reo đã bao lâu cũng kệ thây!"
+      ],
+      "explanation": "Lời khen là khen ngược, để châm biếm sự thờ ơ trước tiếng gọi thức tỉnh. Bên trong tiếng cười là nỗi đau và sự sốt ruột của người yêu nước."
+    },
+    {
+      "so": 5,
+      "id": "e36318bb-9de7-5d42-958f-84f11789b392",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "“Ngủ” trong bài thơ không chỉ là giấc ngủ. Hãy viết khoảng 5–7 dòng nêu suy nghĩ của em về sự thờ ơ với việc chung ở người trẻ hiện nay và cách để “thức dậy”.",
+      "rubric": [
+        {
+          "y": "Hiểu “ngủ” là thờ ơ, không quan tâm việc chung",
+          "tu_khoa": [
+            "vô cảm",
+            "không quan tâm",
+            "mặc kệ",
+            "lười biếng",
+            "thụ động",
+            "bàng quan"
+          ],
+          "goi_y": "Người mở mắt mà vẫn “ngủ” là người sống thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu biểu hiện hoặc tác hại",
+          "tu_khoa": [
+            "ví dụ",
+            "chẳng hạn",
+            "điện thoại",
+            "mạng xã hội",
+            "hậu quả",
+            "tụt hậu",
+            "xả rác",
+            "việc lớp"
+          ],
+          "goi_y": "Em thấy điều ấy ở đâu quanh mình?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu cách “thức dậy” của bản thân",
+          "tu_khoa": [
+            "em sẽ",
+            "tham gia",
+            "học tập",
+            "tìm hiểu",
+            "hành động",
+            "góp sức",
+            "quan tâm",
+            "thay đổi"
+          ],
+          "goi_y": "Việc chung nào em có thể góp tay ngay tuần này?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Vì sợ người ta ngủ quá say,",
+        "Reo đã bao lâu cũng kệ thây!"
+      ],
+      "explanation": "Đoạn viết cần giải thích nghĩa bóng của “ngủ”, nêu ví dụ thật và một việc em sẽ làm."
+    }
+  ]
+}

@@ -6,9 +6,9 @@ Dành cho giáo viên Ngữ văn. Mọi câu dưới đây do AI soạn và **h�
 
 | Phần | Văn bản | Câu chờ duyệt | Vì sao nên làm theo thứ tự này |
 |---|---|---|---|
-| 1. Bài đang mở | 21 | 73 | Mỗi bài mới mở được 1 hoặc 2 câu. Duyệt xong thì học sinh có đủ 5 câu. |
-| 2. Bài mới | 32 | 160 | Duyệt cả văn bản lẫn câu hỏi thì thư viện có thêm bài. |
-| 3. Đề thi thử | 10 | 62 | Phiếu riêng: [exams/PHIEU-DUYET.md](exams/PHIEU-DUYET.md). |
+| 1. Bài đang mở | 27 | 73 | Mỗi bài mới mở được 1 hoặc 2 câu. Duyệt xong thì học sinh có đủ 5 câu. |
+| 2. Bài mới | 46 | 230 | Duyệt cả văn bản lẫn câu hỏi thì thư viện có thêm bài. |
+| 3. Đề thi thử | 38 | 219 | Phiếu riêng: [exams/PHIEU-DUYET.md](exams/PHIEU-DUYET.md). |
 
 ## Xem gì ở mỗi câu
 
@@ -682,6 +682,166 @@ Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ………�
 
 ☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
 
+## Cây khế
+
+Lớp 6 · Truyện · Truyện cổ tích, nhóm ReadClue kể lại · `drafts/cay-khe.json`
+
+Nguồn: AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Cốt truyện là truyện cổ tích dân gian, lời kể do nhóm viết mới. Không chép bản kể trong sách giáo khoa.
+
+> Nhà nọ có hai anh em. Cha mẹ mất, người anh giữ hết ruộng tốt và ngôi nhà ngói, chỉ để cho em một túp lều cùng cây khế ở góc vườn. Người em không so đo. Ngày ngày anh đi làm thuê, chiều về gánh nước tưới cây.  
+> Mùa ấy khế sai trĩu cành. Bỗng có con chim lớn, lông óng ánh nhiều màu, sáng nào cũng sà xuống ăn. Vợ người em nhìn mà xót: “Chim ơi, nhà tôi chỉ trông vào cây khế này thôi.” Chim đáp: “Ăn một quả, trả một cục vàng. May túi ba gang, mang đi mà đựng.”  
+> Người em làm đúng lời, may chiếc túi vừa ba gang. Chim chở anh qua biển, đến một hòn đảo lấp lánh vàng bạc. Anh nhặt đầy chiếc túi nhỏ rồi ra hiệu xin về. Từ đó nhà anh đủ ăn, trong làng ai thiếu thốn anh đều giúp.  
+> Người anh nghe chuyện, nằng nặc đòi đổi cả gia tài lấy túp lều và cây khế. Người em bằng lòng. Mùa khế sau, chim lại đến và lại hứa như lần trước. Người anh mừng quá, giục vợ may chiếc túi thật to, gấp mấy lần ba gang.  
+> Tới đảo, anh ta hoa cả mắt, nhét vàng chật túi rồi còn giắt thêm quanh người, dồn cả vào ống tay áo. Chim giục mãi mới chịu leo lên lưng. Ra giữa biển, gió ngược thổi mạnh, chim oằn mình vì nặng. Chim bảo: “Bỏ bớt vàng xuống đi!” Người anh càng ôm chặt chiếc túi. Chim nghiêng cánh. Cả người lẫn vàng rơi xuống biển sâu.  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Khi chia gia tài, người anh giữ những gì và để cho người em những gì?
+
+- Ý chấm: Người anh giữ hết ruộng tốt và ngôi nhà ngói
+- Ý chấm: Người em chỉ được một túp lều và cây khế
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Chim dặn may túi bao nhiêu gang? Người anh đã may túi như thế nào?
+
+- Ý chấm: Chim dặn may túi ba gang
+- Ý chấm: Người anh may túi thật to, gấp mấy lần lời dặn
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Cùng được chim chở ra đảo vàng, hai anh em cư xử khác nhau thế nào? Chi tiết ấy cho em hiểu gì về tính cách mỗi người?
+
+- Ý chấm: Người em lấy vừa đủ, giữ đúng lời dặn; người anh nhét đầy túi, giắt thêm quanh người
+- Ý chấm: Người em biết đủ, trung thực, giữ lời
+- Ý chấm: Người anh tham lam, ích kỉ
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Theo em, vì sao người anh rơi xuống biển? Kết cục ấy gửi gắm điều gì?
+
+- Ý chấm: Vì lòng tham: mang quá nhiều vàng, được nhắc vẫn không chịu bỏ
+- Ý chấm: Lời khuyên: kẻ tham sẽ phải trả giá, có thể mất tất cả
+- Ý chấm: Niềm tin của nhân dân: ở hiền gặp lành, sống phải biết đủ, trọng tình anh em
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Viết đoạn văn (khoảng 5–7 dòng) nêu suy nghĩ của em về cách anh chị em trong nhà nên đối xử với nhau.
+
+- Ý chấm: Nêu cách đối xử em cho là đúng
+- Ý chấm: Giải thích vì sao, có thể lấy câu chuyện làm dẫn chứng
+- Ý chấm: Nêu việc em làm với anh chị em, họ hàng của mình
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+## Cô bé bán diêm
+
+Lớp 6 · Truyện · Phỏng theo H. C. An-đéc-xen, nhóm ReadClue kể lại · `drafts/co-be-ban-diem.json`
+
+Nguồn: AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Nguyên tác tiếng Đan Mạch của H. C. Andersen (mất năm 1875) đã hết thời hạn bảo hộ. Nhóm kể lại và rút gọn bằng lời của mình, không chép bản dịch nào. Không chép bản kể trong sách giáo khoa.
+
+> Đêm cuối năm, tuyết rơi dày. Trên phố có một cô bé đầu trần, chân đất, túi áo đựng đầy những bao diêm. Cả ngày không ai mua cho em lấy một bao. Em không dám về, vì về tay không thì bố sẽ đánh, mà nhà cũng lạnh chẳng kém ngoài đường.  
+> Em ngồi nép vào góc tường giữa hai ngôi nhà. Các ô cửa sáng đèn, mùi ngỗng quay bay ra thơm phức. Tay em cứng lại vì rét. Em đánh liều quẹt một que diêm.  
+> Ngọn lửa bùng lên. Em thấy mình ngồi trước một lò sưởi lớn. Vừa duỗi chân ra sưởi thì diêm tắt, trước mặt chỉ còn bức tường lạnh.  
+> Que thứ hai cháy, em thấy bàn ăn trải khăn trắng, có con ngỗng quay vàng ruộm. Que thứ ba, em thấy cây thông Nô-en lấp lánh nghìn ngọn nến. Diêm tắt, những ngọn nến bay lên cao, hoá thành sao trên trời. Một ngôi sao rơi. “Có ai vừa qua đời”, em thì thầm, vì bà em từng nói thế. Bà là người duy nhất yêu thương em, nhưng bà đã mất.  
+> Em quẹt que nữa. Trong quầng sáng, bà hiện ra, hiền từ và ấm áp. “Bà ơi, cho cháu đi với!” Sợ bà biến mất như lò sưởi, như bàn ăn, em vội quẹt hết số diêm còn lại. Trời sáng như ban ngày. Bà bế em lên, hai bà cháu bay tới nơi không còn đói rét.  
+> Sáng mồng Một, người ta thấy em ngồi ở góc tường, má vẫn hồng, môi như đang cười. Em đã chết cóng trong đêm. “Chắc nó muốn sưởi cho ấm”, ai đó nói. Không ai biết em đã nhìn thấy những gì.  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Vì sao cô bé không dám về nhà? Nêu hai lí do.
+
+- Ý chấm: Vì không bán được bao diêm nào, về tay không sẽ bị bố đánh
+- Ý chấm: Vì ở nhà cũng lạnh chẳng kém ngoài đường
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Ghi lại ba hình ảnh hiện ra trong những lần cô bé quẹt diêm.
+
+- Ý chấm: Ba trong các hình ảnh: lò sưởi lớn, bàn ăn có ngỗng quay, cây thông Nô-en, người bà (cần 3)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Những hình ảnh hiện ra khi que diêm cháy nói lên điều gì về hoàn cảnh và mong ước của cô bé?
+
+- Ý chấm: Cho thấy em đang thiếu thốn: rét, đói, cô đơn
+- Ý chấm: Mong ước rất bình thường: được ấm, được no, được vui Tết
+- Ý chấm: Khao khát lớn nhất là được yêu thương
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Chi tiết người ta chỉ nói “Chắc nó muốn sưởi cho ấm” rồi thôi gợi cho em suy nghĩ gì về những người xung quanh?
+
+- Ý chấm: Họ thờ ơ, lạnh lùng trước cái chết của em bé
+- Ý chấm: Nhà văn xót thương em bé
+- Ý chấm: Lời nhắc: hãy quan tâm, đừng bỏ mặc những trẻ em khổ cực
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Nếu gặp cô bé bán diêm trong đêm ấy, em sẽ làm gì? Viết đoạn văn (khoảng 5–7 dòng) và giải thích vì sao em làm như vậy.
+
+- Ý chấm: Nêu việc em sẽ làm, cụ thể và hợp với sức mình
+- Ý chấm: Giải thích vì sao em làm như vậy
+- Ý chấm: Nêu cảm xúc hoặc bài học về lòng yêu thương
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+## Gió lạnh đầu mùa (trích)
+
+Lớp 6 · Truyện · Thạch Lam · `drafts/gio-lanh-dau-mua.json`
+
+Nguồn: Thạch Lam mất năm 1942, tác phẩm đã hết thời hạn bảo hộ. Lấy từ https://vi.wikisource.org/wiki/Gió_lạnh_đầu_mùa (ghi năm 1937). Trích nguyên văn đoạn hai chị em gặp Hiên, không sửa chữ nào, chỉ bỏ dòng trống giữa các đoạn. Wikisource đánh dấu trang này mới soát một nửa; cần đối chiếu bản in trước khi duyệt.
+
+> Chị Lan bỗng giơ tay vẫy một con bé, từ nãy vẫn đứng dựa vào cột quán, gọi:  
+> - Sao không lại đây, Hiên? Lại đây chơi với tôi.  
+> Hiên là đứa con gái bên hàng xóm, bạn với Lan và Duyên. Sơn thấy chị gọi nó không lại, bước gần đến trông thấy con bé co ro đứng bên cột quán, chỉ mặc có manh áo rách tả tơi, hở cả lưng và tay. Chị Lan cũng đến hỏi:  
+> - Sao áo của mày rách thế, Hiên? Áo lành đâu không mặc?  
+> Con bé bịu xịu nói:  
+> - Hết áo rồi, chỉ còn cái này.  
+> - Sao không bảo u mày may cho?  
+> Sơn bây giờ mới chợt nhớ ra là mẹ cái Hiên rất nghèo, chỉ có nghề đi mò cua bắt ốc thì còn lấy đâu ra tiền mà sắm áo cho con nữa. Sơn thấy động lòng thương, cũng như ban sáng Sơn đã nhớ thương đến em Duyên ngày trước vẫn cùng nói với Hiên đùa nghịch ở vườn nhà. Một ý nghĩ tốt bỗng thoáng qua trong trí, Sơn lại gần chị thì thầm:  
+> - Hay là chúng ta đem cho nó cái áo bông cũ, chị ạ.  
+> - Ừ, phải đấy. Để chị về lấy.  
+> Với lòng ngây thơ của tuổi trẻ, chị Lan hăm hở chạy về nhà lấy áo. Sơn đứng lặng yên đợi, trong lòng tự nhiên thấy ấm áp vui vui.  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Khi Sơn bước lại gần, Hiên hiện ra trong tình cảnh thế nào? Ghi lại hai chi tiết.
+
+- Ý chấm: Hai trong các chi tiết: co ro đứng bên cột quán; mặc manh áo rách tả tơi; áo hở cả lưng và tay (cần 2)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Sơn đã nảy ra ý nghĩ gì để giúp Hiên? Chị Lan làm gì sau khi nghe em nói?
+
+- Ý chấm: Sơn muốn đem cho Hiên chiếc áo bông cũ
+- Ý chấm: Chị Lan đồng ý và hăm hở chạy về nhà lấy áo
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Chi tiết “Sơn thấy động lòng thương” cho em hiểu gì về cậu bé Sơn?
+
+- Ý chấm: Sơn nhận ra cảnh nghèo của mẹ con Hiên
+- Ý chấm: Sơn biết đặt mình vào cảnh của bạn, biết đồng cảm
+- Ý chấm: Sơn là cậu bé nhân hậu, giàu tình thương
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Trời đang lạnh, vì sao khi đứng đợi chị, Sơn lại thấy trong lòng “ấm áp vui vui”?
+
+- Ý chấm: Vì Sơn sắp làm được một việc tốt, sắp giúp được bạn
+- Ý chấm: Cái ấm ở đây đến từ tình thương và niềm vui được sẻ chia, không phải từ quần áo
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Từ việc làm của hai chị em Sơn, viết đoạn văn (khoảng 5–7 dòng) kể một lần em chia sẻ với người khác hoặc được người khác chia sẻ, và nêu cảm nghĩ của em.
+
+- Ý chấm: Kể được một việc cụ thể, có người, có lúc
+- Ý chấm: Nêu cảm nghĩ khi cho đi hoặc nhận được sự quan tâm
+- Ý chấm: Rút ra điều em nghĩ về sự sẻ chia
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
 ## Rổ khế trên bờ tường
 
 Lớp 6 · Truyện · Nhóm ReadClue · `drafts/ro-khe-tren-bo-tuong.json`
@@ -729,6 +889,215 @@ Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ………�
 
 - Ý chấm: Nêu suy nghĩ về tình làng nghĩa xóm
 - Ý chấm: Có ví dụ từ truyện hoặc đời sống
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+## Thánh Gióng
+
+Lớp 6 · Truyện · Truyền thuyết, nhóm ReadClue kể lại · `drafts/thanh-giong.json`
+
+Nguồn: AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Cốt truyện là truyền thuyết dân gian, lời kể do nhóm viết mới. Không chép bản kể trong sách giáo khoa.
+
+> Thời Hùng Vương, ở làng Gióng có hai ông bà hiền hậu, tuổi đã cao mà chưa có con. Một sớm ra đồng, bà thấy vết chân khổng lồ in trên đất, bèn đặt chân mình vào đo thử. Ít lâu sau bà mang thai rồi sinh được một cậu bé khôi ngô. Lạ thay, đã ba tuổi mà cậu chỉ nằm trong nôi, chưa cất tiếng bao giờ.  
+> Năm ấy giặc Ân kéo tới. Vua sai sứ giả đi khắp nơi tìm người cứu nước. Nghe tiếng loa ngoài ngõ, cậu bé bỗng nói câu đầu tiên trong đời: “Mẹ mời sứ giả vào đây cho con.” Rồi cậu nhờ sứ giả tâu vua đúc cho mình ngựa sắt, roi sắt và áo giáp sắt để đi đánh giặc.  
+> Từ hôm đó, cậu ăn bao nhiêu cũng chưa no, áo vừa may đã chật. Nhà hết gạo. Cả làng bảo nhau người góp thúng thóc, người góp vại cà, ai cũng mong cậu chóng lớn.  
+> Ngày giặc tràn đến chân núi, cậu bé đứng dậy, vươn mình thành một tráng sĩ cao lớn. Tráng sĩ mặc giáp, nhảy lên ngựa. Ngựa sắt phun lửa, lao thẳng vào quân giặc. Đang đánh thì roi gãy, tráng sĩ liền nhổ những bụi tre bên đường quật tới tấp. Giặc tan vỡ, giẫm lên nhau mà chạy.  
+> Dẹp giặc xong, tráng sĩ phi ngựa lên đỉnh núi Sóc, cởi áo giáp để lại rồi cùng ngựa bay lên trời. Vua nhớ ơn, cho lập đền thờ ở làng quê cậu. Người ta kể rằng khóm tre vàng óng ở vùng ấy là do bén lửa ngựa sắt, còn những ao hồ nối nhau là dấu chân ngựa năm xưa.  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Cậu bé làng Gióng cất tiếng nói đầu tiên khi nào và nói điều gì?
+
+- Ý chấm: Khi giặc Ân kéo tới, nghe tiếng loa của sứ giả đi tìm người cứu nước
+- Ý chấm: Cậu nhờ mẹ mời sứ giả vào
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Cậu bé xin vua đúc cho mình ba thứ gì để đi đánh giặc?
+
+- Ý chấm: Ngựa sắt, roi sắt, áo giáp sắt (cần 3)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Chi tiết cả làng góp thóc, góp cà nuôi cậu bé có ý nghĩa gì?
+
+- Ý chấm: Cho thấy tinh thần đoàn kết, đùm bọc của dân làng
+- Ý chấm: Sức mạnh của người anh hùng bắt nguồn từ nhân dân
+- Ý chấm: Thể hiện lòng yêu nước, mong đánh thắng giặc của mọi người
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Đánh thắng giặc, tráng sĩ để lại áo giáp rồi bay lên trời, không về nhận thưởng. Theo em, chi tiết này có ý nghĩa gì?
+
+- Ý chấm: Cho thấy người anh hùng không màng danh lợi, chỉ vì dân vì nước
+- Ý chấm: Thể hiện lòng tôn kính của nhân dân, muốn người anh hùng sống mãi
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Từ hình ảnh Thánh Gióng, viết đoạn văn (khoảng 5–7 dòng) nêu suy nghĩ của em về việc thiếu nhi có thể làm gì cho quê hương, đất nước.
+
+- Ý chấm: Nêu suy nghĩ: tuổi nhỏ cũng có trách nhiệm với quê hương
+- Ý chấm: Nêu việc làm cụ thể
+- Ý chấm: Lí giải vì sao việc ấy có ích
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+## Thạch Sanh
+
+Lớp 6 · Truyện · Truyện cổ tích, nhóm ReadClue kể lại · `drafts/thach-sanh.json`
+
+Nguồn: AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Cốt truyện là truyện cổ tích dân gian, lời kể do nhóm viết mới và rút gọn. Không chép bản kể trong sách giáo khoa.
+
+> Thạch Sanh mồ côi, sống một mình dưới gốc đa, gia tài chỉ có chiếc rìu của cha. Lý Thông, người bán rượu, thấy chàng khoẻ mạnh liền rủ kết nghĩa anh em để có thêm người làm.  
+> Trong vùng có con chằn tinh, mỗi năm dân phải nộp cho nó một mạng người. Đến lượt mình, Lý Thông nói dối là bận cất rượu, nhờ Thạch Sanh đi canh miếu thay. Đêm ấy, chàng đánh nhau với chằn tinh và hạ được nó. Lý Thông lại doạ rằng đó là con vật vua nuôi, giục chàng trốn đi, rồi đem đầu quái vật nộp vua lĩnh thưởng.  
+> Ít lâu sau, công chúa bị đại bàng bắt về hang sâu. Thạch Sanh xuống hang, giết đại bàng, cứu nàng. Công chúa vừa được kéo lên, Lý Thông liền sai lấp kín cửa hang. Chàng lần tìm lối khác, cứu được con trai vua Thuỷ Tề và được tặng một cây đàn thần.  
+> Rồi Thạch Sanh bị vu oan, phải vào ngục. Ngồi trong ngục tối, chàng gảy đàn. Công chúa từ ngày về cung không nói một lời, nghe tiếng đàn bỗng bật nói, xin vua cho gọi người gảy đàn. Nỗi oan được giải. Vua giao mẹ con Lý Thông cho chàng xét xử, chàng tha cho họ về quê, nhưng giữa đường họ bị sét đánh.  
+> Thạch Sanh cưới công chúa. Hoàng tử các nước láng giềng tức giận kéo quân sang đánh. Chàng lại gảy đàn, quân lính nghe mà rời rã chân tay, chẳng ai muốn cầm gươm nữa. Chàng dọn một niêu cơm nhỏ mời họ. Họ cười chê niêu bé, nhưng ăn mãi, ăn mãi, niêu cơm vẫn đầy. Quân lính cúi đầu cảm tạ rồi kéo nhau về nước.  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Ghi lại hai việc Lý Thông đã làm để lừa hoặc hại Thạch Sanh.
+
+- Ý chấm: Hai trong các việc: nói dối để Thạch Sanh đi canh miếu thay; doạ chằn tinh là con vật vua nuôi rồi cướp công; sai lấp kín cửa hang (cần 2)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Thạch Sanh có cây đàn thần nhờ đâu? Khi chàng gảy đàn trong ngục, điều gì đã xảy ra?
+
+- Ý chấm: Chàng được tặng đàn vì cứu con trai vua Thuỷ Tề
+- Ý chấm: Công chúa nghe đàn thì bật nói, nhờ đó nỗi oan được giải
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Tìm điểm trái ngược giữa hai nhân vật Thạch Sanh và Lý Thông. Người xưa đặt họ cạnh nhau để làm gì?
+
+- Ý chấm: Thạch Sanh thật thà, dũng cảm, giàu lòng vị tha
+- Ý chấm: Lý Thông gian xảo, ích kỉ, vong ơn
+- Ý chấm: Làm nổi bật cái thiện, gửi niềm tin ở hiền gặp lành, ác giả ác báo
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Chi tiết niêu cơm nhỏ mà quân lính “ăn mãi, ăn mãi, niêu cơm vẫn đầy” có ý nghĩa gì?
+
+- Ý chấm: Đó là chi tiết kì ảo, cho thấy sức mạnh kì lạ của người anh hùng khiến quân giặc khâm phục
+- Ý chấm: Thể hiện lòng nhân đạo: đối xử tử tế với cả quân lính bên kia
+- Ý chấm: Gửi gắm ước mơ hoà bình, no đủ của nhân dân
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Thạch Sanh tha cho mẹ con Lý Thông. Em có đồng ý với việc làm ấy không? Viết đoạn văn (khoảng 5–7 dòng) nêu ý kiến và giải thích.
+
+- Ý chấm: Nêu rõ ý kiến đồng ý, không đồng ý hoặc đồng ý một phần
+- Ý chấm: Đưa ra lí lẽ
+- Ý chấm: Liên hệ cách em cư xử khi có người làm mình tổn thương
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+## Vua chích choè
+
+Lớp 6 · Truyện · Phỏng theo truyện cổ Grimm, nhóm ReadClue kể lại · `drafts/vua-chich-choe.json`
+
+Nguồn: AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Nguyên tác tiếng Đức do anh em Grimm sưu tầm (Wilhelm mất năm 1859, Jacob mất năm 1863) đã hết thời hạn bảo hộ. Nhóm kể lại và rút gọn bằng lời của mình, không chép bản dịch nào. Không chép bản kể trong sách giáo khoa.
+
+> Một nhà vua có cô con gái rất đẹp nhưng kiêu ngạo. Hoàng tử, công tước đến cầu hôn, nàng chê hết. Người mập thì nàng bảo như thùng rượu, người gầy thì nàng bảo như que củi. Có vị vua trẻ cằm hơi cong, nàng cười phá lên: “Trông kìa, cằm như mỏ chim chích choè!” Từ đó ai cũng gọi chàng là Vua chích choè.  
+> Vua cha giận lắm, thề sẽ gả nàng cho người ăn mày đầu tiên đến cửa. Mấy hôm sau, một người hát rong tới. Công chúa đành theo anh ta đi bộ qua những khu rừng, đồng cỏ, thành phố. Hỏi của ai, nàng đều được trả lời: “Của Vua chích choè.” Nàng thở dài: “Giá ngày ấy ta đừng chê chàng!”  
+> Về túp lều nhỏ, nàng phải tự nhóm bếp, nấu ăn. Nàng tập đan sọt, nan cứa rách tay. Nàng tập kéo sợi, sợi làm ngón tay rớm máu. Nàng đem sành sứ ra chợ bán, một người lính say phóng ngựa tới làm vỡ tan tành. Cuối cùng nàng xin làm phụ bếp trong cung, hằng ngày mang chút thức ăn thừa về nhà.  
+> Một hôm trong cung mở tiệc cưới. Nàng nép sau cửa nhìn, bỗng nhà vua đến cầm tay mời nàng nhảy. Nàng nhận ra Vua chích choè, sợ hãi giằng ra, thức ăn giấu trong túi đổ tung toé. Mọi người cười ồ. Nàng xấu hổ bỏ chạy.  
+> Nhà vua đuổi theo, dịu dàng nói: “Đừng sợ. Người hát rong và người lính say cũng chính là ta. Ta làm vậy để nàng bỏ thói kiêu căng.” Công chúa bật khóc: “Thiếp đã sai nhiều quá.” Nhà vua đáp: “Những ngày cay đắng qua rồi. Tiệc cưới hôm nay là của chúng mình.”  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Ghi lại hai lời công chúa chê những người đến cầu hôn.
+
+- Ý chấm: Hai trong các lời chê: như thùng rượu, như que củi, cằm như mỏ chim chích choè (cần 2)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Về sống trong túp lều, công chúa đã phải làm những việc gì? Kể ra ba việc.
+
+- Ý chấm: Ba trong các việc: nhóm bếp nấu ăn, đan sọt, kéo sợi, bán sành sứ, làm phụ bếp (cần 3)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Câu nói “Giá ngày ấy ta đừng chê chàng!” cho thấy công chúa bắt đầu thay đổi như thế nào?
+
+- Ý chấm: Nàng hối hận vì đã chế giễu người khác
+- Ý chấm: Nàng bớt kiêu ngạo, bắt đầu nhìn lại mình
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Vua chích choè giả làm người hát rong và người lính say để làm gì? Từ nhân vật công chúa, truyện muốn nhắc ta điều gì?
+
+- Ý chấm: Để công chúa trải qua khó khăn mà bỏ tính kiêu ngạo, biết quý lao động
+- Ý chấm: Nhắc ta không chê bai, chế giễu người khác qua vẻ ngoài
+- Ý chấm: Người có lỗi biết nhận ra và sửa thì được tha thứ
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Trong lớp có bạn hay bị gọi bằng biệt danh chế giễu ngoại hình. Viết đoạn văn (khoảng 5–7 dòng) nêu suy nghĩ của em và điều em sẽ làm.
+
+- Ý chấm: Nêu suy nghĩ: việc ấy làm bạn tổn thương, là không đúng
+- Ý chấm: Giải thích lí do, có thể nhắc đến truyện
+- Ý chấm: Nêu việc em sẽ làm
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+## Ca dao về quê hương, đất nước
+
+Lớp 6 · Thơ · Ca dao · `drafts/ca-dao-que-huong-dat-nuoc.json`
+
+Nguồn: Văn học dân gian, không có quyền tác giả. Đối chiếu lời ở https://vi.wikiquote.org/wiki/Ca_dao_Việt_Nam, ngày 31/12/2026. Bài hai dùng “bao xa” (Wikiquote ghi “bao la”) vì các tài liệu soạn bài lớp 6 đều ghi “bao xa”; bài ba sửa “ngả Ba Sình” thành “ngã ba Sình”. Dị bản khác: “Trấn Võ”, “mịt mờ”. Cần đối chiếu bản in trước khi duyệt.
+
+> Gió đưa cành trúc la đà,  
+> Tiếng chuông Trấn Vũ, canh gà Thọ Xương.  
+> Mịt mù khói toả ngàn sương,  
+> Nhịp chày Yên Thái, mặt gương Tây Hồ.  
+>
+> Đường lên xứ Lạng bao xa?  
+> Cách một trái núi với ba quãng đồng.  
+> Ai ơi, đứng lại mà trông,  
+> Kìa núi thành Lạng, kìa sông Tam Cờ.  
+>
+> Đò từ Đông Ba, đò qua Đập Đá,  
+> Đò từ Vĩ Dạ thẳng ngã ba Sình.  
+> Lờ đờ bóng ngả trăng chênh,  
+> Tiếng hò xa vọng, nặng tình nước non.  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Ghi lại ba địa danh được nhắc đến trong bài ca dao thứ nhất.
+
+- Ý chấm: Ba trong các địa danh: Trấn Vũ, Thọ Xương, Yên Thái, Tây Hồ (cần 3)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Trong bài ca dao thứ hai, người nói mời gọi “ai” làm gì và ngắm những cảnh nào?
+
+- Ý chấm: Mời “ai” đứng lại mà trông
+- Ý chấm: Ngắm núi thành Lạng và sông Tam Cờ
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Chỉ ra và nêu tác dụng của biện pháp ẩn dụ “mặt gương” trong dòng thơ “Nhịp chày Yên Thái, mặt gương Tây Hồ”.
+
+- Ý chấm: Chỉ ra: “mặt gương” là mặt nước hồ phẳng, trong như tấm gương
+- Ý chấm: Gợi vẻ đẹp trong trẻo, yên tĩnh của hồ lúc sáng sớm
+- Ý chấm: Thể hiện tình yêu, niềm tự hào về cảnh đẹp kinh thành
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Hai dòng thơ “Lờ đờ bóng ngả trăng chênh, / Tiếng hò xa vọng, nặng tình nước non” gợi cho em cảnh sông nước xứ Huế và tình cảm con người ra sao?
+
+- Ý chấm: Cảnh đêm trăng trên sông mênh mang, êm đềm, vắng lặng
+- Ý chấm: Tình yêu sâu nặng của con người với quê hương, đất nước
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Viết đoạn văn (khoảng 5–7 dòng) giới thiệu một cảnh đẹp của quê hương em và nêu tình cảm của em với nơi đó.
+
+- Ý chấm: Nêu tên và vị trí của cảnh đẹp
+- Ý chấm: Tả một hai nét đẹp nổi bật
+- Ý chấm: Bộc lộ tình cảm của em
 
 ☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
 
@@ -791,6 +1160,74 @@ Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ………�
 
 - Ý chấm: Nêu việc làm cụ thể
 - Ý chấm: Nêu tình cảm hoặc lí do
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+## Mây và sóng
+
+Lớp 6 · Thơ · R. Ta-go, nhóm ReadClue dịch · `drafts/may-va-song.json`
+
+Nguồn: AI dịch nháp ngày 31/12/2026, CHƯA có người biên tập. Dịch mới từ bản tiếng Anh của chính tác giả trong The Crescent Moon, 1913 (https://www.gutenberg.org/ebooks/6520); R. Tagore mất năm 1941, nguyên tác đã hết thời hạn bảo hộ. Không chép bản dịch trong sách giáo khoa; cần người biên tập so lại để chắc không trùng lời.
+
+> Mẹ à, có những người sống trên mây cứ gọi con:  
+> “Chúng tớ chơi từ lúc mở mắt cho tới khi ngày tàn.  
+> Chúng tớ đùa với bình minh vàng óng, đùa với vầng trăng màu bạc.”  
+> Con hỏi: “Nhưng tớ làm thế nào để lên chỗ các cậu?”  
+> Họ đáp: “Cậu hãy đi tới rìa Trái Đất, giơ hai tay lên trời, mây sẽ nhấc cậu lên.”  
+> Con nói: “Mẹ tớ đang chờ ở nhà. Sao tớ nỡ bỏ mẹ mà đi?”  
+> Thế là họ cười rồi lững lờ trôi mất.  
+> Nhưng con biết một trò hay hơn, mẹ ạ.  
+> Con sẽ làm mây, còn mẹ làm trăng.  
+> Hai bàn tay con che lấy mẹ, và mái nhà mình sẽ là trời xanh.  
+>
+> Lại có những người sống trong sóng gọi con:  
+> “Chúng tớ hát từ sáng sớm đến tối mịt; chúng tớ đi, đi mãi, chẳng biết mình đang qua những đâu.”  
+> Con hỏi: “Nhưng tớ làm thế nào để nhập bọn với các cậu?”  
+> Họ bảo: “Cậu hãy ra sát mép nước, đứng nhắm nghiền mắt, sóng sẽ cuốn cậu theo.”  
+> Con nói: “Tối nào mẹ cũng muốn tớ có mặt ở nhà. Sao tớ bỏ mẹ mà đi được?”  
+> Thế là họ cười, nhảy múa rồi lướt qua.  
+> Nhưng con biết một trò còn vui hơn thế.  
+> Con sẽ làm sóng, còn mẹ làm một bến bờ xa lạ.  
+> Con lăn, lăn hoài, rồi oà vỡ trong lòng mẹ, cười giòn tan.  
+> Và khắp thế gian, chẳng ai biết hai mẹ con mình đang ở nơi nào.  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Bài thơ là lời của ai, nói với ai?
+
+- Ý chấm: Lời của em bé (người con)
+- Ý chấm: Nói với mẹ
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Vì sao em bé từ chối lời rủ của những người trên mây và trong sóng?
+
+- Ý chấm: Vì mẹ đang chờ ở nhà, tối nào mẹ cũng muốn em có mặt
+- Ý chấm: Vì em không nỡ rời mẹ
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Em bé nghĩ ra trò chơi: “Con sẽ làm mây, còn mẹ làm trăng”. Vì sao em cho rằng trò này hay hơn trò chơi của những người trên mây?
+
+- Ý chấm: Vì trong trò chơi ấy có cả mẹ, hai mẹ con được ở bên nhau
+- Ý chấm: Em vừa được vui chơi, vừa không phải xa nhà
+- Ý chấm: Cho thấy trí tưởng tượng phong phú và tình yêu mẹ của em
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Chỉ ra và nêu tác dụng của biện pháp ẩn dụ trong dòng thơ “Con sẽ làm sóng, còn mẹ làm một bến bờ xa lạ”.
+
+- Ý chấm: Chỉ ra: sóng là hình ảnh đứa con, bến bờ là hình ảnh người mẹ
+- Ý chấm: Gợi tấm lòng bao dung, luôn đón con của mẹ
+- Ý chấm: Ca ngợi tình mẹ con gắn bó, không thể tách rời
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Có khi nào em phải chọn giữa cuộc vui với bạn bè và thời gian bên gia đình? Viết đoạn văn (khoảng 5–7 dòng) nêu suy nghĩ của em.
+
+- Ý chấm: Nêu một tình huống hoặc lựa chọn cụ thể
+- Ý chấm: Giải thích lựa chọn của em
+- Ý chấm: Rút ra điều em nghĩ về gia đình hoặc cách cân bằng
 
 ☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
 
@@ -1535,6 +1972,56 @@ Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ………�
 
 ☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
 
+## Chùm truyện cười dân gian Việt Nam
+
+Lớp 8 · Truyện · Truyện cười dân gian, nhóm ReadClue kể lại · `drafts/truyen-cuoi-dan-gian.json`
+
+Nguồn: AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Ba cốt truyện là truyện cười dân gian (Lợn cưới, áo mới; Treo biển; Nói dóc gặp nhau), lời kể do nhóm viết mới và rút gọn. Các câu nói gây cười giữ ý dân gian nên gần với các bản kể khác. Bài có trong SGK Ngữ văn 8 (Kết nối tri thức): người biên tập cần so để chắc không trùng lời.
+
+> Truyện thứ nhất: Lợn cưới, áo mới.  
+> Có một anh hay khoe của, vừa may được chiếc áo mới là mặc ngay, ra cổng đứng đợi người khen. Đứng từ sáng tới chiều chẳng ai hỏi han gì, anh ta bực lắm. Bỗng có một anh khác, cũng thích khoe, hớt hải chạy tới hỏi: “Bác có thấy con lợn cưới của tôi chạy qua đây không?” Anh kia liền giơ vạt áo ra mà đáp: “Từ lúc tôi mặc chiếc áo mới này, chẳng có con lợn nào chạy qua cả.”  
+> Truyện thứ hai: Treo biển.  
+> Một cửa hàng treo tấm biển: “Ở đây có bán cá tươi”. Người khách thứ nhất nhìn biển rồi cười: “Nhà này trước nay bán cá ươn hay sao mà phải đề là cá tươi?” Chủ hàng nghe vậy, bỏ ngay chữ “tươi”. Hôm sau, người khách thứ hai bảo: “Có ai ra hàng hoa mua cá đâu mà phải đề là ở đây?” Chủ hàng bỏ luôn hai chữ “ở đây”. Người khách thứ ba lại nói: “Bày cá ra không để bán thì để ngắm chắc, mà phải đề là có bán?” Chủ hàng bỏ nốt hai chữ “có bán”, trên biển chỉ còn mỗi chữ “cá”. Rồi ông hàng xóm sang chơi, lắc đầu: “Từ đầu phố đã ngửi thấy mùi tanh, ai chẳng biết nhà này bán cá, còn treo biển làm gì?” Thế là chủ hàng cất luôn tấm biển.  
+> Truyện thứ ba: Nói dóc gặp nhau.  
+> Một anh đi xa về, khoe với cả làng rằng mình đã thấy một chiếc ghe dài không sao đo nổi. Anh kể: “Có người hai mươi tuổi bước đi từ mũi ghe, tới giữa ghe thì râu tóc đã bạc, đi hết đời vẫn chưa tới đuôi.” Một anh khác trong làng cũng có tài nói dóc, thủng thẳng kể tiếp: “Tôi vào rừng, gặp một cái cây cao lắm. Con chim trên ngọn làm rơi một hạt đa, hạt chưa tới đất đã nảy mầm, lớn thành cây rồi lại rụng hạt, cứ thế tới đời thứ bảy mới chạm đất.” Anh đi xa về cãi ngay: “Làm gì có cây nào cao đến thế!” Anh kia tủm tỉm: “Không có cây cao như thế thì lấy đâu ra gỗ mà đóng chiếc ghe của anh?”  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Trong truyện “Treo biển”, tấm biển lúc đầu ghi gì? Cuối truyện, chủ hàng làm gì với tấm biển?
+
+- Ý chấm: Ở đây có bán cá tươi
+- Ý chấm: Cất luôn tấm biển
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Trong truyện “Nói dóc gặp nhau”, anh thứ nhất khoe đã thấy vật gì? Anh thứ hai kể về vật gì?
+
+- Ý chấm: Chiếc ghe rất dài
+- Ý chấm: Cái cây rất cao
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Trong truyện “Lợn cưới, áo mới”, lời hỏi và lời đáp đều có những từ ngữ không cần thiết. Đó là những từ ngữ nào, và vì sao hai nhân vật vẫn nói ra?
+
+- Ý chấm: Từ “cưới” và “từ lúc tôi mặc chiếc áo mới này”
+- Ý chấm: Vì họ muốn khoe của
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Trong truyện “Treo biển”, chi tiết chủ hàng bốn lần nghe lời chê rồi bốn lần sửa biển cho em thấy đó là người như thế nào? Truyện muốn nhắc ta điều gì?
+
+- Ý chấm: Người không có chính kiến, ai nói gì cũng nghe
+- Ý chấm: Nghe góp ý thì phải suy xét, chọn lọc
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Có lần nào em được nhiều người góp ý mà mỗi người nói một kiểu chưa? Em đã làm thế nào, hoặc sẽ làm thế nào để không giống ông chủ hàng cá? Viết 5–7 dòng.
+
+- Ý chấm: Kể tình huống cụ thể
+- Ý chấm: Nêu cách chọn lọc ý kiến
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
 ## Chiều hôm nhớ nhà
 
 Lớp 8 · Thơ · Bà Huyện Thanh Quan · `drafts/chieu-hom-nho-nha.json`
@@ -1584,6 +2071,181 @@ Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ………�
 
 - Ý chấm: Kể thời điểm và nơi chốn cụ thể
 - Ý chấm: Nêu cảm xúc hoặc điều hiểu ra
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+## Chùm ca dao trào phúng
+
+Lớp 8 · Thơ · Ca dao · `drafts/ca-dao-trao-phung.json`
+
+Nguồn: Văn học dân gian, không có quyền tác giả. Lời theo bài giảng https://baigiang.violet.vn/present/chum-ca-dao-trao-phung-15196128.html (trang này ghi nguồn Ca dao người Việt, quyển 3, Nguyễn Xuân Kính chủ biên), ngày 31/12/2026; nhóm xếp lại thứ tự dòng bài ba theo vần lục bát và thêm dấu câu. Bài một có dị bản “Con gà trống thiến”, “Đơm vơi thì thánh nhà thầy mất thiêng”. Bài có trong SGK Ngữ văn 8 (Kết nối tri thức): giáo viên cần đối chiếu từng chữ và thứ tự dòng với bản in.
+
+> Chập chập rồi lại cheng cheng,  
+> Con gà sống lớn để riêng cho thầy.  
+> Đơm xôi thì đơm cho đầy,  
+> Đơm mà vơi đĩa thì thầy không ưa.  
+>
+> Con mèo mà trèo cây cau,  
+> Hỏi thăm chú chuột đi đâu vắng nhà.  
+> Chú chuột đi chợ đường xa,  
+> Mua mắm mua muối giỗ cha con mèo.  
+>
+> Anh là con trai học trò,  
+> Em mà thách cưới thế anh lo thế nào?  
+> Em khoe em đẹp như sao,  
+> Để anh lận đận ra vào đã lâu.  
+> Mẹ em thách cưới cho nhiều,  
+> Thử xem anh nghèo có cưới được không.  
+> Nghèo thì bán bể bán sông,  
+> Anh cũng cố cưới lấy công ra vào.  
+> Cưới em trăm tám ông sao,  
+> Trăm tấm lụa đào, mươi cót trầu cau.  
+> Cưới em một trăm con trâu,  
+> Một nghìn con lợn, bồ câu tám nghìn.  
+> Cưới em tám vạn quan tiền,  
+> Để làm tế lễ gia tiên ông bà.  
+> Cưới em một chĩnh vàng hoa,  
+> Mười chum vàng cốm, bạc là trăm nong.  
+> Cưới em ba chum mật ong,  
+> Mười thúng mỡ muỗi, ba nong quýt đầy…  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Trong bài ca dao thứ nhất, thầy cúng đòi những đồ lễ nào? Ghi lại đủ hai thứ.
+
+- Ý chấm: Con gà sống lớn và đĩa xôi đầy (cần 2)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Trong bài ca dao thứ ba, anh học trò nói sẽ bán gì để lấy tiền cưới? Kể thêm hai lễ vật anh hứa mang tới.
+
+- Ý chấm: Bán bể, bán sông
+- Ý chấm: Hai trong các lễ vật được kể (cần 2)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Trong bài ca dao thứ nhất, thầy chỉ dặn dò về gà và xôi, rồi kết bằng dòng “Đơm mà vơi đĩa thì thầy không ưa”. Lời dặn ấy cho thấy thầy là người như thế nào, và người xưa tỏ thái độ gì?
+
+- Ý chấm: Thầy tham ăn, mượn việc cúng để kiếm lợi
+- Ý chấm: Người xưa chế giễu, nhắc nhau đừng cả tin
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Trong bài ca dao thứ hai, hai dòng đầu là lời hỏi thăm của mèo, hai dòng sau là lời đáp. Lời hỏi thăm ấy có thật lòng không? Lời đáp “Mua mắm mua muối giỗ cha con mèo” hay ở chỗ nào?
+
+- Ý chấm: Mèo giả vờ tử tế, thật ra muốn bắt chuột
+- Ý chấm: Chuột khôn, bề ngoài lễ phép mà ngầm mắng lại mèo
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Ba bài ca dao cười ba chuyện khác nhau: thầy cúng tham, kẻ giả tử tế, tục thách cưới. Theo em, chuyện nào ngày nay vẫn còn đáng cười? Viết 5–7 dòng, có một ví dụ em từng thấy hoặc từng nghe.
+
+- Ý chấm: Chọn một thói xấu và nói vì sao đáng cười
+- Ý chấm: Có ví dụ trong đời sống hôm nay
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+## Lễ xướng danh khoa Đinh Dậu
+
+Lớp 8 · Thơ · Trần Tế Xương · `drafts/le-xuong-danh-khoa-dinh-dau.json`
+
+Nguồn: Tác giả đã hết thời hạn bảo hộ (mất năm 1907). Lấy từ https://vi.wikisource.org/wiki/L%E1%BB%85_x%C6%B0%E1%BB%9Bng_danh_khoa_%C4%90inh_D%E1%BA%ADu. Có thêm dấu câu cuối dòng và viết “oẹ” theo cách viết nay. Dòng 5 có dị bản “Lọng cắm rợp trời”. Bài có trong SGK Ngữ văn 8 (Kết nối tri thức), còn gọi là “Vịnh khoa thi Hương”; cần giáo viên đối chiếu từng chữ với bản in.
+
+> Nhà nước ba năm mở một khoa,  
+> Trường Nam thi lẫn với trường Hà.  
+> Lôi thôi sĩ tử vai đeo lọ,  
+> Ậm oẹ quan trường miệng thét loa.  
+> Cờ kéo rợp trời, quan sứ đến,  
+> Váy lê quét đất, mụ đầm ra.  
+> Nhân tài đất Bắc nào ai đó?  
+> Ngoảnh cổ mà trông cảnh nước nhà!  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Bài thơ được viết theo thể thơ nào? Nêu dấu hiệu giúp em nhận ra.
+
+- Ý chấm: Thất ngôn bát cú Đường luật
+- Ý chấm: Tám dòng, mỗi dòng bảy chữ
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Ghi lại hai từ ngữ trong dòng thơ thứ ba và thứ tư: một từ tả dáng vẻ của sĩ tử (người đi thi), một từ tả giọng của quan trường (người coi thi, chấm thi).
+
+- Ý chấm: Hai từ ngữ tả sĩ tử và quan trường (cần 2)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Ở hai dòng thơ “Lôi thôi sĩ tử vai đeo lọ, / Ậm oẹ quan trường miệng thét loa”, từ “lôi thôi” và từ “ậm oẹ” đứng ở vị trí khác thường. Cách viết ấy có tác dụng gì, và cho em thấy cảnh trường thi như thế nào?
+
+- Ý chấm: Đảo ngữ: đưa từ tả lên đầu dòng để nhấn mạnh
+- Ý chấm: Trường thi nhếch nhác, nhốn nháo, mất vẻ trang nghiêm
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Hai dòng thơ thứ năm và thứ sáu đặt “cờ” đối với “váy”, “quan sứ” (viên quan người Pháp đứng đầu tỉnh) đối với “mụ đầm” (người đàn bà Pháp đi cùng). Cách đối ấy gây cười ở chỗ nào, và nhà thơ tỏ thái độ gì?
+
+- Ý chấm: Đặt cái uy nghi ngang với cái tầm thường nên cảnh đón rước thành lố bịch
+- Ý chấm: Mỉa mai, khinh ghét bọn thực dân cai trị
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Đọc lại hai dòng thơ cuối: “Nhân tài đất Bắc nào ai đó? / Ngoảnh cổ mà trông cảnh nước nhà!”. Theo em, nhà thơ muốn nhắn gửi điều gì tới những người có học? Lời nhắn ấy gợi cho em nghĩ mình cần làm gì hôm nay? Viết 5–7 dòng.
+
+- Ý chấm: Thức tỉnh người có học trước nỗi nhục mất nước
+- Ý chấm: Nêu việc em cần làm, có việc cụ thể
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+## Nam quốc sơn hà (Sông núi nước Nam)
+
+Lớp 8 · Thơ · Khuyết danh, nhóm ReadClue dịch nghĩa · `drafts/nam-quoc-son-ha.json`
+
+Nguồn: Nguyên tác chữ Hán khuyết danh, tương truyền của Lý Thường Kiệt, đã hết bảo hộ. Bốn dòng đầu là phiên âm, lấy từ Việt Nam sử lược trên Wikisource (dị bản: “định phận” có sách ghi “phận định”). Bốn dòng sau là phần dịch nghĩa, AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Không chép bản dịch thơ trong sách giáo khoa. Bài có trong SGK Ngữ văn 8 (Kết nối tri thức): cần người biết chữ Hán soát phần dịch nghĩa.
+
+> Nam quốc sơn hà Nam đế cư,  
+> Tiệt nhiên định phận tại thiên thư.  
+> Như hà nghịch lỗ lai xâm phạm,  
+> Nhữ đẳng hành khan thủ bại hư.  
+>
+> Sông núi nước Nam là nơi vua nước Nam ở,  
+> Điều ấy đã định rành rành ở sách trời.  
+> Cớ sao lũ giặc ngang ngược dám sang xâm phạm?  
+> Rồi chúng bay sẽ thấy mình chuốc lấy bại vong.  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Theo phần dịch nghĩa, sông núi nước Nam là nơi ở của ai, và điều ấy được định ở đâu?
+
+- Ý chấm: Vua nước Nam
+- Ý chấm: Ở sách trời
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Hai dòng cuối nói với ai và báo trước điều gì?
+
+- Ý chấm: Nói với quân giặc xâm phạm nước Nam
+- Ý chấm: Chúng sẽ thất bại
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Ngày xưa, các triều đình phương Bắc thường chỉ coi vua nước ta là “vương”, bậc dưới của “đế” (hoàng đế). Vậy ở dòng thơ đầu, việc dùng chữ “đế” trong “Nam đế” có ý nghĩa gì?
+
+- Ý chấm: Đặt vua nước Nam ngang hàng với hoàng đế phương Bắc
+- Ý chấm: Khẳng định nước Nam độc lập, có chủ quyền; thể hiện lòng tự tôn dân tộc
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Dòng thơ “Cớ sao lũ giặc ngang ngược dám sang xâm phạm?” là một câu hỏi. Câu hỏi ấy cho thấy thái độ gì với quân giặc, và niềm tin gì của người viết?
+
+- Ý chấm: Căm giận, khinh thường kẻ làm điều phi nghĩa
+- Ý chấm: Tin mình có chính nghĩa và nhất định thắng
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Nhiều người gọi bài thơ này là bản tuyên ngôn độc lập đầu tiên của nước ta. Dựa vào bài thơ, em hãy giải thích vì sao có thể gọi như vậy, và nêu một việc em làm được để giữ gìn đất nước hôm nay. Viết 5–7 dòng.
+
+- Ý chấm: Bài thơ khẳng định chủ quyền và cảnh cáo kẻ xâm lược
+- Ý chấm: Nêu một việc làm của em
 
 ☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
 
@@ -1685,6 +2347,59 @@ Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ………�
 
 ☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
 
+## Thiên Trường vãn vọng (Buổi chiều đứng ở phủ Thiên Trường trông ra)
+
+Lớp 8 · Thơ · Trần Nhân Tông · `drafts/thien-truong-van-vong.json`
+
+Nguồn: Tác giả mất năm 1308, người dịch Ngô Tất Tố mất năm 1954: cả nguyên tác và bản dịch đã hết thời hạn bảo hộ. Lấy từ https://vi.wikisource.org/wiki/Thi%C3%AAn_Tr%C6%B0%E1%BB%9Dng_v%C3%A3n_v%E1%BB%8Dng, có chỉnh dấu câu. Bốn dòng đầu là phiên âm, bốn dòng sau là dịch thơ. Bài có trong SGK Ngữ văn 8 (Kết nối tri thức): cần giáo viên đối chiếu từng chữ và tên người dịch với bản in.
+
+> Thôn hậu, thôn tiền đạm tự yên,  
+> Bán vô bán hữu tịch dương biên.  
+> Mục đồng địch lí quy ngưu tận,  
+> Bạch lộ song song phi hạ điền.  
+>
+> Trước xóm sau thôn tựa khói lồng,  
+> Bóng chiều man mác có dường không.  
+> Mục đồng sáo vẳng, trâu về hết,  
+> Cò trắng từng đôi liệng xuống đồng.  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Theo bản dịch thơ, bài thơ tả cảnh vào lúc nào trong ngày? Ghi lại từ ngữ cho em biết điều đó.
+
+- Ý chấm: Buổi chiều, lúc sắp tối
+- Ý chấm: Từ ngữ: bóng chiều, trâu về hết
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Trong hai dòng dịch thơ cuối, nhà thơ nghe thấy âm thanh gì và nhìn thấy con vật nào đang bay?
+
+- Ý chấm: Tiếng sáo của mục đồng (trẻ chăn trâu)
+- Ý chấm: Từng đôi cò trắng liệng xuống đồng
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Dòng thơ “Bóng chiều man mác có dường không” tả cảnh nửa như có, nửa như không. Cách tả ấy gợi ra khung cảnh thế nào, và cho thấy điều gì trong lòng người đang ngắm?
+
+- Ý chấm: Cảnh mờ ảo, nhẹ nhàng, yên tĩnh
+- Ý chấm: Người ngắm say sưa, lòng lắng lại, thư thái
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Trần Nhân Tông là một vị vua. Ông không tả cung điện mà tả hình ảnh mục đồng, trâu, cò trắng. Những hình ảnh ấy cho em hiểu gì về cuộc sống ở làng quê lúc đó, và về tấm lòng nhà vua?
+
+- Ý chấm: Cuộc sống thanh bình, yên ổn
+- Ý chấm: Nhà vua gắn bó, yêu mến quê hương, gần gũi với dân
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Em hãy tả một buổi chiều ở nơi em sống bằng 5–7 dòng. Trong đó có ít nhất một âm thanh, một hình ảnh, và cảm xúc của em.
+
+- Ý chấm: Có âm thanh và hình ảnh cụ thể
+- Ý chấm: Nêu cảm xúc của em
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
 ## Có máy tìm kiếm rồi, cần gì phải nhớ?
 
 Lớp 8 · Nghị luận · Nhóm ReadClue · `drafts/co-can-nho-nua-khong.json`
@@ -1731,6 +2446,53 @@ Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ………�
 
 - Ý chấm: Phân biệt việc nên nhờ máy và việc nên tự làm
 - Ý chấm: Có ví dụ và lí do
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+## Hịch tướng sĩ (trích)
+
+Lớp 8 · Nghị luận · Trần Quốc Tuấn · `drafts/hich-tuong-si.json`
+
+Nguồn: Tác giả mất năm 1300, người dịch Trần Trọng Kim mất năm 1953: cả nguyên tác và bản dịch đã hết thời hạn bảo hộ. Lấy từ https://vi.wikisource.org/wiki/Trang:Viet_Nam_Su_Luoc_1.djvu/152 và hai trang liền kề. Trích phần giữa bài: lược phần kể gương xưa ở đầu, vế so sánh với Vương Công Kiên, và phần cuối từ lời hứa công danh. Viết lại chính tả theo cách nay (bỏ gạch nối, “xả”), tách vài câu dài, sửa “tổ phụ” thành “tể phụ” theo nguyên bản chữ Hán. SGK Ngữ văn 8 (Kết nối tri thức) có thể dùng bản dịch khác: cần giáo viên đối chiếu.
+
+> Huống chi ta cùng các ngươi sinh ở đời nhiễu nhương, gặp phải buổi gian nan này, trông thấy những nguỵ sứ đi lại rầm rập ngoài đường, uốn lưỡi cú diều mà xỉ mắng triều đình, đem thân dê chó mà bắt nạt tể phụ, lại cậy thế Hốt Tất Liệt mà đòi ngọc lụa, ỷ thế Vân Nam Vương để vét bạc vàng; của kho có hạn, lòng tham không cùng, khác nào như đem thịt mà nuôi hổ đói, giữ sao cho khỏi tai vạ về sau!  
+> Ta đây, ngày thì quên ăn, đêm thì quên ngủ, ruột đau như cắt, nước mắt đầm đìa, chỉ căm tức rằng chưa được xả thịt lột da của quân giặc, dẫu thân này phơi ngoài nội cỏ, xác này gói trong da ngựa, thì cũng đành lòng. Các ngươi ở cùng ta coi giữ binh quyền, cũng đã lâu ngày, không có áo thì ta cho áo, không có ăn thì ta cho ăn, quan còn nhỏ thì ta thăng thưởng, lương có ít thì ta tăng cấp, đi thuỷ thì ta cho thuyền, đi bộ thì ta cho ngựa, lúc hoạn nạn thì cùng nhau sống chết, lúc nhàn hạ thì cùng nhau vui cười.  
+> Nay các ngươi trông thấy chủ nhục mà không biết lo, trông thấy quốc sỉ mà không biết thẹn, thân làm tướng phải hầu giặc mà không biết tức, tai nghe nhạc để hiến nguỵ sứ mà không biết căm. Hoặc lấy việc chọi gà làm vui đùa, hoặc lấy việc đánh bạc làm tiêu khiển, hoặc vui thú về vườn ruộng, hoặc quyến luyến về vợ con, hoặc nghĩ về lợi riêng mà quên việc nước, hoặc ham về săn bắn mà quên việc binh, hoặc thích rượu ngon, hoặc mê tiếng hát.  
+> Nếu có giặc đến, thì cựa gà trống sao cho đâm thủng được áo giáp; mẹo cờ bạc sao cho dùng nổi được quân mưu; dẫu rằng ruộng lắm vườn nhiều, thân ấy nghìn vàng khôn chuộc; vả lại vợ bìu con díu, nước này trăm sự nghĩ sao; tiền của đâu mà mua cho được đầu giặc; chó săn ấy thì địch sao nổi quân thù; chén rượu ngon không làm được cho giặc say chết, tiếng hát hay không làm được cho giặc điếc tai. Khi bấy giờ chẳng những là thái ấp của ta không còn, mà bổng lộc của các ngươi cũng hết; chẳng những là gia quyến của ta bị đuổi, mà vợ con của các ngươi cũng nguy; chẳng những là ta chịu nhục bây giờ, mà trăm năm về sau, tiếng xấu hãy còn mãi mãi; mà gia thanh của các ngươi cũng chẳng khỏi mang tiếng nhục, đến lúc bấy giờ các ngươi dẫu muốn vui vẻ, phỏng có được hay không?  
+> Nay ta bảo thật các ngươi: nên cẩn thận như nơi củi lửa, nên giữ gìn như kẻ húp canh, dạy bảo quân sĩ, luyện tập cung tên, khiến cho người nào cũng có sức khoẻ như Bàng Mông và Hậu Nghệ, thì mới có thể dẹp tan được quân giặc, mà lập nên được công danh.  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Ở đoạn đầu, tác giả kể nguỵ sứ (sứ giả của giặc) đã làm những gì trên đất nước ta? Ghi lại hai việc.
+
+- Ý chấm: Hai trong các việc: nghênh ngang ngoài đường, xỉ mắng triều đình, bắt nạt tể phụ, đòi ngọc lụa, vét bạc vàng (cần 2)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Tác giả trách các tướng sĩ mải mê những thú vui nào mà quên việc nước? Ghi lại ba thú vui.
+
+- Ý chấm: Ba trong các thú vui được kể (cần 3)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Câu văn “Ta đây, ngày thì quên ăn, đêm thì quên ngủ, ruột đau như cắt, nước mắt đầm đìa” và phần tiếp theo của nó cho em hiểu gì về tấm lòng của Trần Quốc Tuấn?
+
+- Ý chấm: Đau xót, lo cho đất nước, căm thù giặc
+- Ý chấm: Sẵn sàng hi sinh thân mình
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Trước khi trách, tác giả nhắc lại cách mình đối đãi với các tướng sĩ. Khi nói về hậu quả, ông dùng nhiều lần cặp câu “chẳng những… mà…”. Cách lập luận ấy tác động thế nào tới người nghe?
+
+- Ý chấm: Khiến tướng sĩ nhớ ơn, thấy hổ thẹn, tự thấy bổn phận
+- Ý chấm: Cho thấy số phận chủ tướng và tướng sĩ gắn liền với nhau và với đất nước
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Trần Quốc Tuấn phê phán những người mải vui mà quên việc chung. Theo em, ngày nay học sinh có thể mắc lỗi tương tự như thế nào, và nên sửa ra sao? Viết 5–7 dòng.
+
+- Ý chấm: Nêu một biểu hiện mải vui, thờ ơ với việc chung
+- Ý chấm: Nêu cách sửa cụ thể
 
 ☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
 

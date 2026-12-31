@@ -1,0 +1,220 @@
+{
+  "slug": "hsg-tho-de-01",
+  "mau": "hsg-tho-2026",
+  "ten": "Học sinh giỏi, thơ · Đề luyện 1",
+  "ky_thi": "hsg",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-con-tam",
+        "title": "Con tằm (trích)",
+        "author": "Nguyễn Bính",
+        "source": "Thơ Nguyễn Bính, https://vi.wikisource.org/wiki/Con_tằm",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1966, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in. Đã sửa lỗi gõ của nguồn: \"Xin hiển trọn\" thành \"Xin hiến trọn\".",
+        "genre": "tho",
+        "grade": 9,
+        "in_textbook": false,
+        "body": "Tôi rút ruột nhả dòng tơ óng mượt\nHôm nay đây dệt áo với thêu cờ.\nCờ non sông bay lộng giữa trời thu,\nSao sáng mọc, sắc tơ vàng óng ánh,\nÁo lụa ấm những ngày đông giá lạnh.\nUốn xiêm tơ nhịp múa hội xuân lành,\nTôi âm thầm trong đống lá dâu xanh,\nNằm gọn ghẽ giữa lòng tơ vấn vít.\nTôi mải miết (cho dù tôi sẽ chết)\nTôi nhảy vào nước lửa để dâng tơ,\nNồi ươm sôi, khói nước tỏa sương mờ...\nNgười hãy gắng quay tơ và dệt lụa.\nXin hiến trọn cuộc đời tôi bé nhỏ\nCho cờ thiêng, cho áo ấm, cho người.",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "99841847-5807-5aac-8afa-5bcb2772bd5b",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của đoạn trích trên.",
+      "rubric": [
+        {
+          "y": "Thể thơ tám chữ",
+          "tu_khoa": [
+            "tám chữ",
+            "8 chữ",
+            "tám tiếng"
+          ],
+          "goi_y": "Em đếm số tiếng trong mỗi dòng thơ.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Tôi rút ruột nhả dòng tơ óng mượt"
+      ],
+      "explanation": "Mỗi dòng thơ có tám tiếng: thể thơ tám chữ."
+    },
+    {
+      "so": 2,
+      "id": "4b0c6b5c-2961-53a0-a4ea-c30a438dde38",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và phân tích tác dụng của một biện pháp tu từ trong hai dòng thơ “Xin hiến trọn cuộc đời tôi bé nhỏ / Cho cờ thiêng, cho áo ấm, cho người.”",
+      "rubric": [
+        {
+          "y": "Một trong các biện pháp: điệp từ “cho”, liệt kê, nhân hoá (ẩn dụ) con tằm xưng “tôi”",
+          "tu_khoa": [
+            "điệp",
+            "lặp",
+            "liệt kê",
+            "nhân hoá",
+            "nhân hóa",
+            "ẩn dụ"
+          ],
+          "goi_y": "Em nhìn dòng thơ sau: có chữ nào quay lại, có những gì được kể ra? Ai đang nói?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nhấn mạnh khát vọng dâng hiến trọn vẹn, tự nguyện, từ điều thiêng liêng tới điều bình dị",
+          "tu_khoa": [
+            "dâng hiến",
+            "cống hiến",
+            "tự nguyện",
+            "khát vọng",
+            "sống có ích",
+            "hi sinh",
+            "hy sinh",
+            "tha thiết",
+            "trọn vẹn"
+          ],
+          "goi_y": "Người nói muốn giữ lại gì cho riêng mình không?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Xin hiến trọn cuộc đời tôi bé nhỏ",
+        "Cho cờ thiêng, cho áo ấm, cho người."
+      ],
+      "explanation": "Chẳng hạn điệp từ “cho” kết hợp liệt kê: mỗi chữ “cho” là một lần trao đi. Nhịp thơ dồn lên, làm rõ ước nguyện dâng hiến cả đời cho Tổ quốc và con người."
+    },
+    {
+      "so": 3,
+      "id": "40bc9b33-379c-5f54-a428-658c8972a0ed",
+      "origin": "ai",
+      "dang": "nghia_tu_cau",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về dòng thơ “Tôi nhảy vào nước lửa để dâng tơ”? Hãy nêu cả nghĩa thực và nghĩa biểu tượng.",
+      "rubric": [
+        {
+          "y": "Nghĩa thực: kén tằm bị thả vào nồi nước sôi thì người ta mới kéo được sợi",
+          "tu_khoa": [
+            "kén",
+            "nước sôi",
+            "luộc",
+            "kéo sợi",
+            "kéo tơ",
+            "ươm tơ",
+            "nấu"
+          ],
+          "goi_y": "Người thợ phải làm gì để lấy được sợi từ cái tổ của con tằm?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nghĩa biểu tượng: người dám chịu gian khổ, hi sinh thân mình để cống hiến cho đời",
+          "tu_khoa": [
+            "hi sinh",
+            "hy sinh",
+            "cống hiến",
+            "gian khổ",
+            "thử thách",
+            "dấn thân",
+            "vì đất nước",
+            "vì mọi người",
+            "nghệ sĩ",
+            "chiến sĩ"
+          ],
+          "goi_y": "Chữ “nhảy vào” cho thấy bị ép buộc hay tự chọn? Hạng người nào sống như vậy?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Tôi nhảy vào nước lửa để dâng tơ,",
+        "Nồi ươm sôi, khói nước tỏa sương mờ..."
+      ],
+      "explanation": "Nghĩa thực gắn với việc ươm tơ: kén phải qua nước sôi. Từ đó con tằm thành biểu tượng cho người tự nguyện chịu đau đớn, hi sinh để làm đẹp cho đời."
+    },
+    {
+      "so": 4,
+      "id": "c050a90f-0d97-5662-91ea-13174d7a10c6",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ hình ảnh con tằm “âm thầm trong đống lá dâu xanh” mà nhả tơ cho đời, hãy viết khoảng 7–10 dòng trình bày suy nghĩ của em về vẻ đẹp của sự cống hiến thầm lặng.",
+      "rubric": [
+        {
+          "y": "Giải thích cống hiến thầm lặng",
+          "tu_khoa": [
+            "không phô trương",
+            "không khoe",
+            "không cần",
+            "lặng lẽ",
+            "góp sức",
+            "tự nguyện",
+            "không đòi hỏi"
+          ],
+          "goi_y": "Khác nhau giữa người làm để được khen và người làm vì việc cần làm là gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Bàn ý nghĩa, có dẫn chứng",
+          "tu_khoa": [
+            "ví dụ",
+            "chẳng hạn",
+            "bác sĩ",
+            "thầy cô",
+            "người lính",
+            "công nhân",
+            "ý nghĩa",
+            "xã hội",
+            "lan toả",
+            "lan tỏa"
+          ],
+          "goi_y": "Quanh ta ai đang làm như con tằm?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nhìn nhận nhiều chiều",
+          "tu_khoa": [
+            "tuy nhiên",
+            "nhưng",
+            "không có nghĩa",
+            "phê phán",
+            "ích kỉ",
+            "ích kỷ",
+            "ghi nhận",
+            "mặt khác"
+          ],
+          "goi_y": "Người thầm lặng có cần được xã hội biết tới không? Kiểu sống ngược lại là gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ bản thân",
+          "tu_khoa": [
+            "em sẽ",
+            "bản thân em",
+            "việc nhỏ",
+            "học tập",
+            "lớp em",
+            "tình nguyện",
+            "gia đình"
+          ],
+          "goi_y": "Một việc tốt em có thể làm mà không cần kể với ai?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Tôi âm thầm trong đống lá dâu xanh,",
+        "Tôi mải miết (cho dù tôi sẽ chết)"
+      ],
+      "explanation": "Bài tốt giải thích được khái niệm, có dẫn chứng cụ thể, biết nhìn hai mặt (thầm lặng nhưng cần được trân trọng) và liên hệ chân thành."
+    }
+  ]
+}

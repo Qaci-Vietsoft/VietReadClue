@@ -1,0 +1,228 @@
+{
+  "slug": "cay-khe",
+  "title": "Cây khế",
+  "author": "Truyện cổ tích, nhóm ReadClue kể lại",
+  "source": "Truyện cổ tích Việt Nam",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Cốt truyện là truyện cổ tích dân gian, lời kể do nhóm viết mới. Không chép bản kể trong sách giáo khoa.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 6,
+  "in_textbook": true,
+  "body": "Nhà nọ có hai anh em. Cha mẹ mất, người anh giữ hết ruộng tốt và ngôi nhà ngói, chỉ để cho em một túp lều cùng cây khế ở góc vườn. Người em không so đo. Ngày ngày anh đi làm thuê, chiều về gánh nước tưới cây.\nMùa ấy khế sai trĩu cành. Bỗng có con chim lớn, lông óng ánh nhiều màu, sáng nào cũng sà xuống ăn. Vợ người em nhìn mà xót: “Chim ơi, nhà tôi chỉ trông vào cây khế này thôi.” Chim đáp: “Ăn một quả, trả một cục vàng. May túi ba gang, mang đi mà đựng.”\nNgười em làm đúng lời, may chiếc túi vừa ba gang. Chim chở anh qua biển, đến một hòn đảo lấp lánh vàng bạc. Anh nhặt đầy chiếc túi nhỏ rồi ra hiệu xin về. Từ đó nhà anh đủ ăn, trong làng ai thiếu thốn anh đều giúp.\nNgười anh nghe chuyện, nằng nặc đòi đổi cả gia tài lấy túp lều và cây khế. Người em bằng lòng. Mùa khế sau, chim lại đến và lại hứa như lần trước. Người anh mừng quá, giục vợ may chiếc túi thật to, gấp mấy lần ba gang.\nTới đảo, anh ta hoa cả mắt, nhét vàng chật túi rồi còn giắt thêm quanh người, dồn cả vào ống tay áo. Chim giục mãi mới chịu leo lên lưng. Ra giữa biển, gió ngược thổi mạnh, chim oằn mình vì nặng. Chim bảo: “Bỏ bớt vàng xuống đi!” Người anh càng ôm chặt chiếc túi. Chim nghiêng cánh. Cả người lẫn vàng rơi xuống biển sâu.",
+  "questions": [
+    {
+      "id": "ba8b8231-78a9-5c27-a7e5-769bcc096de1",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Khi chia gia tài, người anh giữ những gì và để cho người em những gì?",
+      "rubric": [
+        {
+          "y": "Người anh giữ hết ruộng tốt và ngôi nhà ngói",
+          "tu_khoa": [
+            "ruộng tốt",
+            "nhà ngói"
+          ],
+          "goi_y": "Đọc câu thứ hai của truyện, phần nói về người anh."
+        },
+        {
+          "y": "Người em chỉ được một túp lều và cây khế",
+          "tu_khoa": [
+            "túp lều",
+            "cây khế"
+          ],
+          "goi_y": "Đọc tiếp phần sau của câu ấy, chú ý chữ “chỉ”."
+        }
+      ],
+      "evidence": [
+        "người anh giữ hết ruộng tốt và ngôi nhà ngói, chỉ để cho em một túp lều cùng cây khế ở góc vườn"
+      ],
+      "explanation": "Người anh giữ hết ruộng tốt và ngôi nhà ngói; người em chỉ được một túp lều cùng cây khế ở góc vườn."
+    },
+    {
+      "id": "feae5140-018d-5857-ba9b-5658d69adbc1",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Chim dặn may túi bao nhiêu gang? Người anh đã may túi như thế nào?",
+      "rubric": [
+        {
+          "y": "Chim dặn may túi ba gang",
+          "tu_khoa": [
+            "ba gang",
+            "3 gang"
+          ],
+          "goi_y": "Đọc lời hứa của chim ở đoạn hai."
+        },
+        {
+          "y": "Người anh may túi thật to, gấp mấy lần lời dặn",
+          "tu_khoa": [
+            "thật to",
+            "gấp mấy lần",
+            "to hơn",
+            "rất to",
+            "lớn hơn"
+          ],
+          "goi_y": "Đọc câu cuối đoạn bốn."
+        }
+      ],
+      "evidence": [
+        "May túi ba gang, mang đi mà đựng.",
+        "giục vợ may chiếc túi thật to, gấp mấy lần ba gang"
+      ],
+      "explanation": "Chim dặn may túi ba gang. Người anh lại may chiếc túi thật to, gấp mấy lần ba gang."
+    },
+    {
+      "id": "8f6a8509-22a8-52ff-89fd-8186ccbd7a8c",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Cùng được chim chở ra đảo vàng, hai anh em cư xử khác nhau thế nào? Chi tiết ấy cho em hiểu gì về tính cách mỗi người?",
+      "rubric": [
+        {
+          "y": "Người em lấy vừa đủ, giữ đúng lời dặn; người anh nhét đầy túi, giắt thêm quanh người",
+          "tu_khoa": [
+            "vừa đủ",
+            "đúng lời",
+            "giắt thêm",
+            "nhét vàng",
+            "chật túi",
+            "vừa phải"
+          ],
+          "goi_y": "So sánh chiếc túi và lượng vàng của từng người."
+        },
+        {
+          "y": "Người em biết đủ, trung thực, giữ lời",
+          "tu_khoa": [
+            "biết đủ",
+            "trung thực",
+            "thật thà",
+            "giữ lời",
+            "không tham",
+            "hiền lành",
+            "biết điểm dừng"
+          ],
+          "goi_y": "Đứng giữa vàng bạc mà chỉ nhặt đầy túi nhỏ rồi xin về, đó là người thế nào?"
+        },
+        {
+          "y": "Người anh tham lam, ích kỉ",
+          "tu_khoa": [
+            "tham lam",
+            "lòng tham",
+            "ích kỉ",
+            "vô độ",
+            "tham vàng"
+          ],
+          "goi_y": "Từ lúc chia gia tài đến lúc ở trên đảo, người anh lặp lại nét tính nào?"
+        }
+      ],
+      "evidence": [
+        "Anh nhặt đầy chiếc túi nhỏ rồi ra hiệu xin về.",
+        "nhét vàng chật túi rồi còn giắt thêm quanh người"
+      ],
+      "explanation": "Người em làm đúng lời dặn, chỉ lấy vừa chiếc túi nhỏ; người anh nhét chật túi lớn rồi còn giắt thêm quanh người. Người em trung thực, biết đủ; người anh tham lam, ích kỉ."
+    },
+    {
+      "id": "feeeab68-02f5-5c94-a86f-bdd610e85f6e",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Theo em, vì sao người anh rơi xuống biển? Kết cục ấy gửi gắm điều gì?",
+      "rubric": [
+        {
+          "y": "Vì lòng tham: mang quá nhiều vàng, được nhắc vẫn không chịu bỏ",
+          "tu_khoa": [
+            "lòng tham",
+            "tham lam",
+            "quá nhiều vàng",
+            "không chịu bỏ",
+            "tham vàng",
+            "quá tham"
+          ],
+          "goi_y": "Chim đã cho người anh cơ hội nào? Người anh chọn gì?"
+        },
+        {
+          "y": "Lời khuyên: kẻ tham sẽ phải trả giá, có thể mất tất cả",
+          "tu_khoa": [
+            "trả giá",
+            "mất tất cả",
+            "mất hết",
+            "bị trừng phạt",
+            "ác giả ác báo",
+            "hậu quả",
+            "tham thì thâm"
+          ],
+          "goi_y": "Cuối cùng người anh còn giữ được gì?"
+        },
+        {
+          "y": "Niềm tin của nhân dân: ở hiền gặp lành, sống phải biết đủ, trọng tình anh em",
+          "tu_khoa": [
+            "ở hiền gặp lành",
+            "biết đủ",
+            "công bằng",
+            "tình anh em",
+            "tình cảm anh em",
+            "anh em phải"
+          ],
+          "goi_y": "Đặt kết cục của người em bên cạnh, em thấy người xưa tin vào điều gì?"
+        }
+      ],
+      "evidence": [
+        "Người anh càng ôm chặt chiếc túi.",
+        "Cả người lẫn vàng rơi xuống biển sâu."
+      ],
+      "explanation": "Người anh rơi xuống biển vì lòng tham: chim đã bảo bỏ bớt vàng mà anh ta càng ôm chặt. Kết cục ấy khuyên ta sống biết đủ, vì kẻ tham có thể mất tất cả, và thể hiện niềm tin ở hiền gặp lành."
+    },
+    {
+      "id": "ab8fb6ac-19c8-5916-9972-90f9b20aac64",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn (khoảng 5–7 dòng) nêu suy nghĩ của em về cách anh chị em trong nhà nên đối xử với nhau.",
+      "rubric": [
+        {
+          "y": "Nêu cách đối xử em cho là đúng",
+          "tu_khoa": [
+            "nhường nhịn",
+            "yêu thương",
+            "chia sẻ",
+            "quan tâm",
+            "giúp đỡ",
+            "đoàn kết",
+            "công bằng"
+          ],
+          "goi_y": "Nếu người anh trong truyện là một người anh tốt, anh ta đã làm gì khi chia gia tài?"
+        },
+        {
+          "y": "Giải thích vì sao, có thể lấy câu chuyện làm dẫn chứng",
+          "tu_khoa": [
+            "vì",
+            "bởi",
+            "trong truyện",
+            "người anh",
+            "ruột thịt",
+            "như thể tay chân"
+          ],
+          "goi_y": "Của cải mất đi có thể kiếm lại, còn điều gì thì khó?"
+        },
+        {
+          "y": "Nêu việc em làm với anh chị em, họ hàng của mình",
+          "tu_khoa": [
+            "em sẽ",
+            "anh chị em",
+            "em gái",
+            "em trai",
+            "em họ",
+            "bản thân em"
+          ],
+          "goi_y": "Ở nhà, em có thể bắt đầu từ việc nhỏ nào?"
+        }
+      ],
+      "evidence": [
+        "Người em không so đo."
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: anh chị em nên nhường nhịn, yêu thương, công bằng với nhau; lí do (ruột thịt quý hơn của cải, người anh trong truyện vì tham mà mất tất cả); và việc cụ thể em sẽ làm."
+    }
+  ]
+}

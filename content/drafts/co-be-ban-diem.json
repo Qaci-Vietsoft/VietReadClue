@@ -1,0 +1,227 @@
+{
+  "slug": "co-be-ban-diem",
+  "title": "Cô bé bán diêm",
+  "author": "Phỏng theo H. C. An-đéc-xen, nhóm ReadClue kể lại",
+  "source": "Truyện của H. C. Andersen (1845)",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Nguyên tác tiếng Đan Mạch của H. C. Andersen (mất năm 1875) đã hết thời hạn bảo hộ. Nhóm kể lại và rút gọn bằng lời của mình, không chép bản dịch nào. Không chép bản kể trong sách giáo khoa.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 6,
+  "in_textbook": true,
+  "body": "Đêm cuối năm, tuyết rơi dày. Trên phố có một cô bé đầu trần, chân đất, túi áo đựng đầy những bao diêm. Cả ngày không ai mua cho em lấy một bao. Em không dám về, vì về tay không thì bố sẽ đánh, mà nhà cũng lạnh chẳng kém ngoài đường.\nEm ngồi nép vào góc tường giữa hai ngôi nhà. Các ô cửa sáng đèn, mùi ngỗng quay bay ra thơm phức. Tay em cứng lại vì rét. Em đánh liều quẹt một que diêm.\nNgọn lửa bùng lên. Em thấy mình ngồi trước một lò sưởi lớn. Vừa duỗi chân ra sưởi thì diêm tắt, trước mặt chỉ còn bức tường lạnh.\nQue thứ hai cháy, em thấy bàn ăn trải khăn trắng, có con ngỗng quay vàng ruộm. Que thứ ba, em thấy cây thông Nô-en lấp lánh nghìn ngọn nến. Diêm tắt, những ngọn nến bay lên cao, hoá thành sao trên trời. Một ngôi sao rơi. “Có ai vừa qua đời”, em thì thầm, vì bà em từng nói thế. Bà là người duy nhất yêu thương em, nhưng bà đã mất.\nEm quẹt que nữa. Trong quầng sáng, bà hiện ra, hiền từ và ấm áp. “Bà ơi, cho cháu đi với!” Sợ bà biến mất như lò sưởi, như bàn ăn, em vội quẹt hết số diêm còn lại. Trời sáng như ban ngày. Bà bế em lên, hai bà cháu bay tới nơi không còn đói rét.\nSáng mồng Một, người ta thấy em ngồi ở góc tường, má vẫn hồng, môi như đang cười. Em đã chết cóng trong đêm. “Chắc nó muốn sưởi cho ấm”, ai đó nói. Không ai biết em đã nhìn thấy những gì.",
+  "questions": [
+    {
+      "id": "774ed583-93d6-5ccc-af94-1e5e85b4ce45",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Vì sao cô bé không dám về nhà? Nêu hai lí do.",
+      "rubric": [
+        {
+          "y": "Vì không bán được bao diêm nào, về tay không sẽ bị bố đánh",
+          "tu_khoa": [
+            "bố đánh",
+            "bị đánh",
+            "bố mắng"
+          ],
+          "goi_y": "Đọc câu cuối đoạn một: điều gì chờ em nếu về tay không?"
+        },
+        {
+          "y": "Vì ở nhà cũng lạnh chẳng kém ngoài đường",
+          "tu_khoa": [
+            "nhà cũng lạnh",
+            "ở nhà lạnh",
+            "nhà lạnh"
+          ],
+          "goi_y": "Đọc tiếp nửa sau của câu ấy: chỗ em ở ra sao?"
+        }
+      ],
+      "evidence": [
+        "Em không dám về, vì về tay không thì bố sẽ đánh, mà nhà cũng lạnh chẳng kém ngoài đường."
+      ],
+      "explanation": "Có hai lí do: cả ngày không bán được bao diêm nào nên về tay không sẽ bị bố đánh; và ở nhà cũng lạnh chẳng kém ngoài đường."
+    },
+    {
+      "id": "3f5579d3-bc7e-52f7-ae66-aa2127c21ef6",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba hình ảnh hiện ra trong những lần cô bé quẹt diêm.",
+      "rubric": [
+        {
+          "y": "Ba trong các hình ảnh: lò sưởi lớn, bàn ăn có ngỗng quay, cây thông Nô-en, người bà",
+          "tu_khoa": [
+            "lò sưởi",
+            "bàn ăn",
+            "cây thông",
+            "bà hiện ra"
+          ],
+          "goi_y": "Em đọc lại từ đoạn ba đến đoạn năm, mỗi que diêm cho thấy một điều.",
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Em thấy mình ngồi trước một lò sưởi lớn.",
+        "em thấy bàn ăn trải khăn trắng",
+        "em thấy cây thông Nô-en lấp lánh nghìn ngọn nến"
+      ],
+      "explanation": "Lần lượt hiện ra: lò sưởi lớn, bàn ăn có ngỗng quay, cây thông Nô-en và người bà hiền từ. Em chỉ cần nêu ba hình ảnh."
+    },
+    {
+      "id": "ddc37910-03c1-5c11-ba4e-fa5a98f873e1",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Những hình ảnh hiện ra khi que diêm cháy nói lên điều gì về hoàn cảnh và mong ước của cô bé?",
+      "rubric": [
+        {
+          "y": "Cho thấy em đang thiếu thốn: rét, đói, cô đơn",
+          "tu_khoa": [
+            "thiếu thốn",
+            "cô đơn",
+            "nghèo khổ",
+            "khốn khổ",
+            "bất hạnh",
+            "tội nghiệp",
+            "khổ cực"
+          ],
+          "goi_y": "Người đang no ấm có mơ thấy lò sưởi, bàn ăn không?"
+        },
+        {
+          "y": "Mong ước rất bình thường: được ấm, được no, được vui Tết",
+          "tu_khoa": [
+            "được ấm",
+            "được no",
+            "ấm no",
+            "no ấm",
+            "bình dị",
+            "giản dị",
+            "đơn giản",
+            "được vui"
+          ],
+          "goi_y": "Những thứ em mơ thấy có phải điều xa xỉ không?"
+        },
+        {
+          "y": "Khao khát lớn nhất là được yêu thương",
+          "tu_khoa": [
+            "được yêu thương",
+            "tình thương",
+            "tình yêu thương",
+            "mái ấm",
+            "gia đình",
+            "được che chở",
+            "khao khát"
+          ],
+          "goi_y": "Vì sao em dành tất cả số diêm còn lại cho lần hiện ra cuối cùng?"
+        }
+      ],
+      "evidence": [
+        "Bà là người duy nhất yêu thương em, nhưng bà đã mất.",
+        "em vội quẹt hết số diêm còn lại"
+      ],
+      "explanation": "Các hình ảnh cho thấy em bé đang rét, đói và cô đơn. Em chỉ mơ những điều bình dị: được ấm, được no, có không khí lễ Tết, và khao khát nhất là được yêu thương như khi còn bà."
+    },
+    {
+      "id": "9e71f304-5e8c-5234-92d2-41e7a99919f5",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chi tiết người ta chỉ nói “Chắc nó muốn sưởi cho ấm” rồi thôi gợi cho em suy nghĩ gì về những người xung quanh?",
+      "rubric": [
+        {
+          "y": "Họ thờ ơ, lạnh lùng trước cái chết của em bé",
+          "tu_khoa": [
+            "thờ ơ",
+            "lạnh lùng",
+            "vô cảm",
+            "dửng dưng",
+            "vô tâm",
+            "hờ hững"
+          ],
+          "goi_y": "Câu nói ấy có chứa lời xót thương hay hối hận nào không?"
+        },
+        {
+          "y": "Nhà văn xót thương em bé",
+          "tu_khoa": [
+            "xót thương",
+            "thương cảm",
+            "thương xót",
+            "đau xót",
+            "đồng cảm",
+            "cảm thông"
+          ],
+          "goi_y": "Tả đôi má hồng, nụ cười của em, người viết có tình cảm gì?"
+        },
+        {
+          "y": "Lời nhắc: hãy quan tâm, đừng bỏ mặc những trẻ em khổ cực",
+          "tu_khoa": [
+            "quan tâm",
+            "đừng bỏ mặc",
+            "giúp đỡ",
+            "sẻ chia",
+            "chia sẻ",
+            "san sẻ",
+            "lòng nhân ái"
+          ],
+          "goi_y": "Nếu đêm trước có một người dừng lại, chuyện có thể khác đi. Tác giả muốn nhắc người đọc điều gì?"
+        }
+      ],
+      "evidence": [
+        "Không ai biết em đã nhìn thấy những gì."
+      ],
+      "explanation": "Chi tiết cho thấy những người xung quanh thờ ơ, không hiểu và cũng không tìm hiểu nỗi khổ của em bé. Qua đó nhà văn bộc lộ lòng xót thương và nhắc chúng ta quan tâm, sẻ chia với những trẻ em khổ cực."
+    },
+    {
+      "id": "28c12063-91e1-5065-beec-af50f9f361d6",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Nếu gặp cô bé bán diêm trong đêm ấy, em sẽ làm gì? Viết đoạn văn (khoảng 5–7 dòng) và giải thích vì sao em làm như vậy.",
+      "rubric": [
+        {
+          "y": "Nêu việc em sẽ làm, cụ thể và hợp với sức mình",
+          "tu_khoa": [
+            "em sẽ",
+            "mua diêm",
+            "khoác áo",
+            "cho mượn áo",
+            "gọi người lớn",
+            "đưa em về",
+            "mời em ăn",
+            "nắm tay"
+          ],
+          "goi_y": "Điều cô bé cần ngay lúc đó là gì? Em có thể nhờ ai?"
+        },
+        {
+          "y": "Giải thích vì sao em làm như vậy",
+          "tu_khoa": [
+            "vì",
+            "bởi",
+            "em nghĩ",
+            "em hiểu",
+            "không ai đáng"
+          ],
+          "goi_y": "Điều gì trong hoàn cảnh ấy khiến em không thể đi qua?"
+        },
+        {
+          "y": "Nêu cảm xúc hoặc bài học về lòng yêu thương",
+          "tu_khoa": [
+            "lòng yêu thương",
+            "tình yêu thương",
+            "quan tâm",
+            "sẻ chia",
+            "chia sẻ",
+            "xót xa",
+            "ấm lòng"
+          ],
+          "goi_y": "Sau khi làm xong, em nghĩ gì về cách sống với những người quanh mình?"
+        }
+      ],
+      "evidence": [
+        "Em ngồi nép vào góc tường giữa hai ngôi nhà."
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: việc em sẽ làm (ví dụ khoác áo cho bạn, mua diêm, nhờ người lớn đưa bạn vào nhà ấm); lí do (bạn đang đói rét, không ai giúp); và cảm xúc hoặc bài học về lòng yêu thương."
+    }
+  ]
+}

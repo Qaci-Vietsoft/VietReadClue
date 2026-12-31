@@ -1,0 +1,213 @@
+{
+  "slug": "thanh-giong",
+  "title": "Thánh Gióng",
+  "author": "Truyền thuyết, nhóm ReadClue kể lại",
+  "source": "Truyền thuyết dân gian Việt Nam",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Cốt truyện là truyền thuyết dân gian, lời kể do nhóm viết mới. Không chép bản kể trong sách giáo khoa.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 6,
+  "in_textbook": true,
+  "body": "Thời Hùng Vương, ở làng Gióng có hai ông bà hiền hậu, tuổi đã cao mà chưa có con. Một sớm ra đồng, bà thấy vết chân khổng lồ in trên đất, bèn đặt chân mình vào đo thử. Ít lâu sau bà mang thai rồi sinh được một cậu bé khôi ngô. Lạ thay, đã ba tuổi mà cậu chỉ nằm trong nôi, chưa cất tiếng bao giờ.\nNăm ấy giặc Ân kéo tới. Vua sai sứ giả đi khắp nơi tìm người cứu nước. Nghe tiếng loa ngoài ngõ, cậu bé bỗng nói câu đầu tiên trong đời: “Mẹ mời sứ giả vào đây cho con.” Rồi cậu nhờ sứ giả tâu vua đúc cho mình ngựa sắt, roi sắt và áo giáp sắt để đi đánh giặc.\nTừ hôm đó, cậu ăn bao nhiêu cũng chưa no, áo vừa may đã chật. Nhà hết gạo. Cả làng bảo nhau người góp thúng thóc, người góp vại cà, ai cũng mong cậu chóng lớn.\nNgày giặc tràn đến chân núi, cậu bé đứng dậy, vươn mình thành một tráng sĩ cao lớn. Tráng sĩ mặc giáp, nhảy lên ngựa. Ngựa sắt phun lửa, lao thẳng vào quân giặc. Đang đánh thì roi gãy, tráng sĩ liền nhổ những bụi tre bên đường quật tới tấp. Giặc tan vỡ, giẫm lên nhau mà chạy.\nDẹp giặc xong, tráng sĩ phi ngựa lên đỉnh núi Sóc, cởi áo giáp để lại rồi cùng ngựa bay lên trời. Vua nhớ ơn, cho lập đền thờ ở làng quê cậu. Người ta kể rằng khóm tre vàng óng ở vùng ấy là do bén lửa ngựa sắt, còn những ao hồ nối nhau là dấu chân ngựa năm xưa.",
+  "questions": [
+    {
+      "id": "0240048d-e9d8-554e-a6f4-f098b762092f",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Cậu bé làng Gióng cất tiếng nói đầu tiên khi nào và nói điều gì?",
+      "rubric": [
+        {
+          "y": "Khi giặc Ân kéo tới, nghe tiếng loa của sứ giả đi tìm người cứu nước",
+          "tu_khoa": [
+            "giặc ân",
+            "tiếng loa",
+            "sứ giả đi",
+            "tìm người cứu nước",
+            "tìm người tài"
+          ],
+          "goi_y": "Đọc đoạn hai: lúc ấy đất nước đang có chuyện gì?"
+        },
+        {
+          "y": "Cậu nhờ mẹ mời sứ giả vào",
+          "tu_khoa": [
+            "mời sứ giả",
+            "gọi sứ giả"
+          ],
+          "goi_y": "Đọc lời cậu trong dấu ngoặc kép."
+        }
+      ],
+      "evidence": [
+        "Nghe tiếng loa ngoài ngõ, cậu bé bỗng nói câu đầu tiên trong đời"
+      ],
+      "explanation": "Cậu bé cất tiếng nói đầu tiên khi giặc Ân kéo tới và nghe loa của sứ giả đi tìm người cứu nước. Cậu nói: “Mẹ mời sứ giả vào đây cho con.”"
+    },
+    {
+      "id": "5791eef2-8e18-5403-ab3f-f37910e6a264",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Cậu bé xin vua đúc cho mình ba thứ gì để đi đánh giặc?",
+      "rubric": [
+        {
+          "y": "Ngựa sắt, roi sắt, áo giáp sắt",
+          "tu_khoa": [
+            "ngựa sắt",
+            "roi sắt",
+            "giáp sắt"
+          ],
+          "goi_y": "Đọc câu cuối đoạn hai: một thứ để cưỡi, một thứ để đánh, một thứ để mặc.",
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "cậu nhờ sứ giả tâu vua đúc cho mình ngựa sắt, roi sắt và áo giáp sắt để đi đánh giặc"
+      ],
+      "explanation": "Ba thứ là ngựa sắt, roi sắt và áo giáp sắt."
+    },
+    {
+      "id": "75b34f3c-f489-5fd2-a763-44a237c1c6a3",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chi tiết cả làng góp thóc, góp cà nuôi cậu bé có ý nghĩa gì?",
+      "rubric": [
+        {
+          "y": "Cho thấy tinh thần đoàn kết, đùm bọc của dân làng",
+          "tu_khoa": [
+            "đoàn kết",
+            "đùm bọc",
+            "chung sức",
+            "chung tay",
+            "đồng lòng",
+            "giúp đỡ lẫn nhau",
+            "yêu thương"
+          ],
+          "goi_y": "Một nhà không lo nổi, mọi người đã làm gì? Điều đó cho thấy tinh thần nào?"
+        },
+        {
+          "y": "Sức mạnh của người anh hùng bắt nguồn từ nhân dân",
+          "tu_khoa": [
+            "từ nhân dân",
+            "sức mạnh của nhân dân",
+            "nhân dân nuôi",
+            "của toàn dân",
+            "sức dân",
+            "từ dân làng",
+            "lớn lên từ"
+          ],
+          "goi_y": "Nhờ đâu cậu bé lớn thành tráng sĩ?"
+        },
+        {
+          "y": "Thể hiện lòng yêu nước, mong đánh thắng giặc của mọi người",
+          "tu_khoa": [
+            "yêu nước",
+            "đánh thắng",
+            "giữ nước",
+            "chống giặc",
+            "bảo vệ đất nước",
+            "đuổi giặc"
+          ],
+          "goi_y": "Vì sao ai cũng mong cậu chóng lớn?"
+        }
+      ],
+      "evidence": [
+        "Cả làng bảo nhau người góp thúng thóc, người góp vại cà, ai cũng mong cậu chóng lớn."
+      ],
+      "explanation": "Chi tiết ấy cho thấy tinh thần đoàn kết, lòng yêu nước của dân làng và ý nghĩa sâu xa: sức mạnh của người anh hùng bắt nguồn từ nhân dân. Ai góp phần nuôi Gióng cũng là góp phần đánh giặc."
+    },
+    {
+      "id": "7af2046f-0774-53ec-8782-613b4492e0d4",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Đánh thắng giặc, tráng sĩ để lại áo giáp rồi bay lên trời, không về nhận thưởng. Theo em, chi tiết này có ý nghĩa gì?",
+      "rubric": [
+        {
+          "y": "Cho thấy người anh hùng không màng danh lợi, chỉ vì dân vì nước",
+          "tu_khoa": [
+            "danh lợi",
+            "công danh",
+            "phần thưởng",
+            "vô tư",
+            "vì dân",
+            "vì nước",
+            "không cần thưởng",
+            "vua ban"
+          ],
+          "goi_y": "Người đi đánh giặc để được thưởng thì sẽ làm gì sau khi thắng? Còn tráng sĩ?"
+        },
+        {
+          "y": "Thể hiện lòng tôn kính của nhân dân, muốn người anh hùng sống mãi",
+          "tu_khoa": [
+            "sống mãi",
+            "bất tử",
+            "tôn kính",
+            "kính trọng",
+            "ngưỡng mộ",
+            "tôn vinh",
+            "biết ơn",
+            "trường tồn"
+          ],
+          "goi_y": "Vì sao người kể không để nhân vật già đi và mất như người thường?"
+        }
+      ],
+      "evidence": [
+        "cởi áo giáp để lại rồi cùng ngựa bay lên trời"
+      ],
+      "explanation": "Chi tiết cho thấy Gióng đánh giặc vì dân vì nước, không màng danh lợi. Nó cũng thể hiện lòng tôn kính của nhân dân: người anh hùng hoá thần, trở về trời nên sống mãi trong lòng mọi người."
+    },
+    {
+      "id": "c6d1ad55-4452-57e8-8c10-179e77b22fc5",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ hình ảnh Thánh Gióng, viết đoạn văn (khoảng 5–7 dòng) nêu suy nghĩ của em về việc thiếu nhi có thể làm gì cho quê hương, đất nước.",
+      "rubric": [
+        {
+          "y": "Nêu suy nghĩ: tuổi nhỏ cũng có trách nhiệm với quê hương",
+          "tu_khoa": [
+            "trách nhiệm",
+            "tuổi nhỏ",
+            "còn nhỏ",
+            "ai cũng có thể",
+            "việc nhỏ",
+            "yêu nước"
+          ],
+          "goi_y": "Gióng mới ba tuổi đã nhận việc lớn. Điều đó nhắc em điều gì?"
+        },
+        {
+          "y": "Nêu việc làm cụ thể",
+          "tu_khoa": [
+            "học tập",
+            "học tốt",
+            "trồng cây",
+            "giữ vệ sinh",
+            "nhặt rác",
+            "giúp đỡ",
+            "rèn luyện",
+            "giữ gìn"
+          ],
+          "goi_y": "Ở trường, ở xóm, em làm được việc gì?"
+        },
+        {
+          "y": "Lí giải vì sao việc ấy có ích",
+          "tu_khoa": [
+            "vì",
+            "bởi",
+            "góp phần",
+            "giúp cho",
+            "nhờ vậy",
+            "nếu mỗi"
+          ],
+          "goi_y": "Việc ấy đem lại điều gì cho mọi người?"
+        }
+      ],
+      "evidence": [
+        "ngựa sắt, roi sắt và áo giáp sắt để đi đánh giặc"
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: tuổi nhỏ cũng có trách nhiệm với quê hương; việc cụ thể em làm được (học tập, rèn luyện, giữ vệ sinh nơi ở, giúp đỡ người khác); và lí do việc nhỏ ấy có ích."
+    }
+  ]
+}

@@ -31,6 +31,15 @@ Phase 1 của kho đề. MVP: Đọc hiểu lớp 9, đề vào 10 năm 2025–2
 - [ ] 5.1 Người được giao xác nhận quyền sử dụng từng văn bản (hoặc nhóm văn bản) và ghi vào tệp đề. Kiểm: ghi chú có tên và ngày.
 - [ ] 5.2 Giáo viên duyệt dạng câu hỏi và barem (đặc biệt câu chỉ có đáp án tham khảo hoặc AI soạn). Kiểm: đề mở khi đủ câu đã duyệt.
 
+## 5b. Tổng hợp thêm đề thật (12/2026)
+
+- [x] 5b.1 `corpus/private/exams/check.py` nhận thêm giữa kỳ, cuối kỳ, HSG, thi thử. Kiểm: 0 lỗi trên toàn bộ tệp.
+- [x] 5b.2 Tổng hợp đề thật lớp 6–9, thi thử vào 10, vào 10 năm 2023, HSG 8–9 bằng `corpus/private/exams/tools/chuan_hoa_pdf.py` (chỉ tách và đối chiếu nguyên văn, không soạn thêm); thêm dòng vào `content/exams/catalog/{2023,2024,2025,2026}.csv` (cột `ky_thi`, `khoi`, `don_vi`). Kiểm: `seed --check` không lỗi.
+- [x] 5b.3 Trang Kho đề: tiêu đề "Đề thi đã công bố", ghi lớp trên thẻ, đề đúng lớp lên trước, đề vào 10 trước 2025 ghi "Chương trình cũ". API trả thêm `khoi`. Kiểm: vitest, test API, thử tay 1280px và 390px.
+- [ ] 5b.4 (Người) Xem `corpus/private/exams/DANH-SACH-QUYEN.csv`, ghi kết luận, tên và ngày cho từng tác phẩm.
+- [ ] 5b.5 (Người) Giáo viên soát từ khoá chấm, mức, dạng của các đề mới: phần này do mô hình gắn.
+- [ ] 5b.6 Vào 10 năm 2024: mới tìm sơ bộ, chưa có nguồn đủ dùng.
+
 ## 6. Kiểm tích hợp
 
 - [ ] 6.1 Chạy trên máy với `READCLUE_EXAM_BANK_PREVIEW=1`: lọc, làm một đề Hà Nội 2026, luyện 10 câu theo dạng, thấy dạng hay mất điểm. Bản mạng không đặt biến này: chỉ thấy thẻ thông tin cho đề chưa xác nhận quyền.

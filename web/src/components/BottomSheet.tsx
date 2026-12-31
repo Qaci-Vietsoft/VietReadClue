@@ -171,7 +171,7 @@ export function BottomSheet({ title, summary, defaultOpen = true, footer, childr
           </span>
         </button>
         <div id={bodyId} className="sheet-body" hidden={!open}>
-          <div className="sheet-scroll">{children}</div>
+          <div className="sheet-scroll" tabIndex={0} role="group" aria-label={title}>{children}</div>
           {footer && <div className="sheet-foot">{footer}</div>}
         </div>
       </section>

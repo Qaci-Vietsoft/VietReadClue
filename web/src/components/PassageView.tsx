@@ -1,8 +1,13 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import type { Sentence } from "../api";
 import { addSpans, coverage, MAX_SPANS, partsToSpans, removeSpan, segments, toggleSentence, type RawPart, type Span } from "../highlight";
 import { moveFocus } from "./keys";
 import { Eraser, Highlighter, Icon } from "./icons";
+import { groupsOf, PenRing } from "./PenRing";
+import { CoGiang } from "./CoGiang";
+import { useCompanion } from "../companion";
+import { calm } from "../gaze";
+import { brief, heardIn, type Lesson } from "../chuaBai";
 
 interface Props {
   /// Tên tác giả (và nguồn) của bài thơ: đứng dưới bài, lệch phải như trong sách. Văn xuôi thì ghi ở đầu bài.
@@ -15,8 +20,14 @@ interface Props {
   expected?: number[];
   /// Câu căn cứ gợi ý bậc 3 (kiểu riêng, khác căn cứ đúng và phần em tô).
   hinted?: number[];
-  /// Đoạn (khổ) gợi ý bậc 1: viền nhẹ và cuộn tới.
+  /// Đoạn (khổ) gợi ý bậc 1: cô khoanh cả đoạn và cuộn tới.
   focusPara?: number | null;
+  /// Cô đang chữa một câu: cô vào hẳn trong bài, đi tới từng câu, khoanh và nói.
+  lesson?: Lesson | null;
+  /// Lượt chữa (một bài, một đề): lời chung cô đã nói ở câu trước trong cùng lượt thì không nói lại.
+  luot?: string;
+  /// Màn một cột: đưa em từ chỗ cô về lại câu hỏi.
+  onBack?: () => void;
   /// Cách cũ: bấm vào câu để tô cả câu.
   onToggle?: (index: number) => void;
   /// Cụm học sinh đã tô (hiển thị bằng `<mark>`).
@@ -56,13 +67,36 @@ export function rangeToParts(container: Element, range: Range): RawPart[] {
 }
 
 /// Văn bản chia theo câu (văn xuôi) hoặc dòng (thơ). Học sinh tô căn cứ theo cụm từ hoặc cả câu.
-export function PassageView({ byline, sentences, isPoem, picked = [], expected = [], hinted = [], focusPara = null, onToggle, highlights = [], onHighlightsChange }: Props) {
+export function PassageView({ byline, sentences, isPoem, picked = [], expected = [], hinted = [], focusPara = null, lesson: full = null, luot = "", onBack, onToggle, highlights = [], onHighlightsChange }: Props) {
   const box = useRef<HTMLDivElement>(null);
+  // Khung hỏi đang mở thì cô nói chuyện ở đó; trong bài chỉ còn nét khoanh.
+  const pal = useCompanion();
+  // Chốt lúc cô bắt đầu một lời chữa, để lời đang nói không tự biến mất.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const said = useMemo(() => new Map(heardIn(luot)), [luot, full?.id]);
+  const lesson = full && brief(full, said);
+  const guided = !!lesson && pal.on && !pal.open;
+  const [reached, setReached] = useState({ id: "", k: -1 });
+  const now = useRef(lesson);
+  now.current = lesson;
+  const onReach = useCallback((id: string, k: number) => {
+    setReached({ id, k });
+    const chung = now.current?.id === id && now.current.steps[k]?.chung;
+    const noi = heardIn(luot);
+    if (chung && !noi.has(chung)) noi.set(chung, id);
+  }, [luot]);
+  const step = !lesson || !guided ? Infinity : reached.id === lesson.id ? reached.k : -1;
+  const last = (lesson?.steps.length ?? 0) - 1;
+  // Cô tới đâu khoanh tới đó; tới bước cuối thì đủ mọi vòng.
+  const rings = !lesson?.ring.length || step < 0 ? []
+    : lesson.one ? [lesson.ring]
+    : groupsOf(lesson.ring, (i) => sentences[i]?.para).filter((g) => step >= last || lesson.steps.slice(0, step + 1).some((s) => s.at !== null && g.includes(s.at)));
+  const pointed = guided && step >= 0 ? lesson.steps[step]?.at : null;
+  const ringAt = !guided && rings.length > 0 ? rings[0][0] : null;
   useEffect(() => {
-    if (focusPara === null) return;
-    const smooth = !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    box.current?.querySelector(`[data-para="${focusPara}"]`)?.scrollIntoView?.({ behavior: smooth ? "smooth" : "auto", block: "center" });
-  }, [focusPara]);
+    if (ringAt === null) return;
+    box.current?.querySelector(`[data-sentence="${ringAt}"]`)?.scrollIntoView?.({ behavior: calm() ? "auto" : "smooth", block: "start" });
+  }, [ringAt, lesson?.id]);
   const [tool, setTool] = useState<Tool | null>(null);
   /// Cả văn bản là một điểm dừng Tab; mũi tên lên/xuống chuyển câu, Enter hoặc phím cách để tô.
   const [cursor, setCursor] = useState(0);
@@ -202,7 +236,7 @@ export function PassageView({ byline, sentences, isPoem, picked = [], expected =
           {items.map(({ s, i }) => {
             const mine = highlights.filter((h) => h.i === i);
             const cov = editable ? coverage(sentences, highlights, i) : picked.includes(i) ? "full" : "none";
-            const cls = ["sentence", !editable && picked.includes(i) && "picked", expected.includes(i) && "expected", hinted.includes(i) && "hinted"].filter(Boolean).join(" ");
+            const cls = ["sentence", !editable && picked.includes(i) && "picked", expected.includes(i) && "expected", hinted.includes(i) && "hinted", pointed === i && "pointed"].filter(Boolean).join(" ");
             const body = (
               <span data-sentence={i}>
                 {segments(s.text, mine).map((seg, k) =>
@@ -234,6 +268,8 @@ export function PassageView({ byline, sentences, isPoem, picked = [], expected =
           })}
         </p>
       ))}
+      <PenRing box={box} groups={rings} whole={!!lesson?.whole} />
+      {guided && <CoGiang box={box} lesson={lesson} onReach={onReach} onBack={onBack} />}
       {shown && (
         <div className="passage-tool" style={{ left: shown.x, top: shown.y }} role="toolbar" aria-label="Tô căn cứ">
           {shown.kind === "add" ? (

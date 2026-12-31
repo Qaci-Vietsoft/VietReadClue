@@ -1,0 +1,307 @@
+{
+  "slug": "cuoi-ki-1-lop-7-de-06",
+  "mau": "cuoi-ki-1-lop-7-2026",
+  "ten": "Cuối kì I lớp 7 · Đề luyện 6",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản và câu hỏi do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-cho-ngoi-ben-cua-so",
+        "title": "Chỗ ngồi bên cửa sổ",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue soạn cho đề luyện",
+        "license": "original",
+        "license_note": "Văn bản do nhóm soạn với trợ giúp của AI, không trích từ tác phẩm có sẵn.",
+        "genre": "tho",
+        "grade": 7,
+        "body": "Bạn chuyển về quê ngoại\nVào một sớm cuối thu\nChiếc ghế bên cửa sổ\nNgồi một mình, im ru.\n\nNắng vào tìm bạn đấy\nNằm nghiêng trên mặt bàn\nGặp dòng tên bạn viết\nNét mực tím chưa tan.\n\nGiờ ra chơi tiếng trống\nVẫn giục giã như xưa\nChỉ thiếu người cùng tớ\nĐuổi bóng dưới nắng trưa.\n\nRồi một hôm thư đến\nPhong bì vương đất đồng\nBạn kể mùa nước nổi\nLớp học ở ven sông.\n\nBạn bảo ngoài cửa lớp\nCũng có một khoảng trời\nCũng mây bay, chim hót\nChỉ vắng tiếng tớ cười.\n\nTớ gấp thư cẩn thận\nĐặt lên ghế cạnh mình\nCửa sổ đầy gió mới\nHai đứa ngồi lặng thinh."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "48eaec7d-7a55-5eca-b615-c48d4bf73842",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Thể thơ năm chữ",
+          "tu_khoa": [
+            "năm chữ",
+            "5 chữ",
+            "năm tiếng",
+            "5 tiếng",
+            "ngũ ngôn"
+          ],
+          "goi_y": "Em đếm số chữ trong mỗi dòng thơ.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Bạn chuyển về quê ngoại"
+      ],
+      "explanation": "Bài thơ viết theo thể thơ năm chữ: dòng nào cũng có đúng năm chữ."
+    },
+    {
+      "so": 2,
+      "id": "a7a1af21-2580-5010-a79c-0e39f65ae9eb",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Phương thức biểu đạt chính: biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Bài thơ có tả, có kể, nhưng tả và kể để làm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chỉ vắng tiếng tớ cười."
+      ],
+      "explanation": "Phương thức biểu đạt chính là biểu cảm. Chuyện bạn chuyển trường, gửi thư được kể lại để bộc lộ nỗi nhớ bạn."
+    },
+    {
+      "so": 3,
+      "id": "96e6bb78-0ac5-5ddb-ba0a-b879dbff1b1f",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm một từ láy ở khổ thơ thứ ba và một phó từ ở khổ thơ thứ năm.",
+      "rubric": [
+        {
+          "y": "Từ láy: “giục giã”",
+          "tu_khoa": [
+            "giục giã"
+          ],
+          "goi_y": "Tiếng trống trường được tả bằng từ nào có hai tiếng giống âm đầu?",
+          "trong_so": 1
+        },
+        {
+          "y": "Phó từ: “cũng” (hoặc “chỉ”)",
+          "tu_khoa": [
+            "cũng",
+            "chỉ"
+          ],
+          "goi_y": "Từ nào được lặp ở đầu hai dòng thơ, cho biết nơi bạn ở giống nơi này?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Vẫn giục giã như xưa",
+        "Cũng có một khoảng trời"
+      ],
+      "explanation": "Từ láy ở khổ ba là “giục giã”, tả tiếng trống dồn dập. Phó từ ở khổ năm là “cũng”, chỉ sự tương tự: nơi bạn ở cũng có trời, có mây như nơi này."
+    },
+    {
+      "so": 4,
+      "id": "bf92d36d-18bb-50a6-8746-2824790524e8",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai hình ảnh trong khổ thơ thứ nhất và thứ hai gợi sự vắng mặt của người bạn.",
+      "rubric": [
+        {
+          "y": "Hai trong các hình ảnh: chiếc ghế ngồi một mình, im ru; nắng vào tìm bạn; dòng tên bạn viết còn trên mặt bàn",
+          "tu_khoa": [
+            "một mình",
+            "tìm bạn",
+            "tên bạn"
+          ],
+          "goi_y": "Em nhìn vào chỗ ngồi, vệt nắng và mặt bàn.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Ngồi một mình, im ru.",
+        "Nắng vào tìm bạn đấy",
+        "Gặp dòng tên bạn viết"
+      ],
+      "explanation": "Các hình ảnh: chiếc ghế “ngồi một mình, im ru”; nắng “vào tìm bạn”; dòng tên bạn viết bằng mực tím còn trên mặt bàn. Em chỉ cần nêu hai hình ảnh."
+    },
+    {
+      "so": 5,
+      "id": "f068dddd-cf7e-5c4a-a291-d68443ccd668",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ nhân hoá trong hai dòng thơ: “Chiếc ghế bên cửa sổ / Ngồi một mình, im ru.”",
+      "rubric": [
+        {
+          "y": "Chỉ ra: chiếc ghế được tả biết ngồi một mình, im lặng như con người",
+          "tu_khoa": [
+            "như con người",
+            "như người",
+            "giống con người",
+            "giống người",
+            "như một người",
+            "như một người bạn"
+          ],
+          "goi_y": "Bình thường ai ngồi, còn ghế để làm gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Gợi sự trống vắng của lớp học khi thiếu bạn",
+          "tu_khoa": [
+            "trống vắng",
+            "vắng vẻ",
+            "trống trải",
+            "cô đơn",
+            "lẻ loi",
+            "lặng lẽ",
+            "buồn bã"
+          ],
+          "goi_y": "Không còn ai ngồi, chỗ ấy cho em cảm giác gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Bộc lộ nỗi nhớ, tình cảm gắn bó của nhân vật “tớ” với bạn",
+          "tu_khoa": [
+            "nhớ bạn",
+            "nỗi nhớ",
+            "nhớ nhung",
+            "gắn bó",
+            "tình bạn",
+            "quý bạn",
+            "buồn nhớ"
+          ],
+          "goi_y": "Người nhìn chiếc ghế ấy đang mang tâm trạng nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chiếc ghế bên cửa sổ",
+        "Ngồi một mình, im ru."
+      ],
+      "explanation": "Phép nhân hoá: chiếc ghế “ngồi một mình, im ru” như con người. Cách tả ấy gợi sự trống vắng, lẻ loi của chỗ ngồi thiếu bạn, và bộc lộ nỗi nhớ bạn của nhân vật “tớ”."
+    },
+    {
+      "so": 6,
+      "id": "5a5ae343-a3d4-5c51-936b-e74821188c68",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Trong dòng thơ cuối “Hai đứa ngồi lặng thinh”, người bạn ở xa mà vì sao vẫn là “hai đứa”? Từ đó, nêu nội dung chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Vì lá thư đặt trên ghế khiến “tớ” thấy như bạn đang ở bên",
+          "tu_khoa": [
+            "như có bạn",
+            "như bạn đang",
+            "bên cạnh",
+            "ở bên",
+            "lá thư",
+            "bức thư",
+            "thay cho bạn"
+          ],
+          "goi_y": "Trên chiếc ghế trống bây giờ có gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nội dung chính: nỗi nhớ khi người bạn thân chuyển đi",
+          "tu_khoa": [
+            "nỗi nhớ",
+            "nhớ bạn",
+            "xa bạn",
+            "chia xa",
+            "xa nhau",
+            "trống vắng"
+          ],
+          "goi_y": "Ba khổ thơ đầu nói về tâm trạng gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tình bạn bền chặt, không mất đi vì khoảng cách",
+          "tu_khoa": [
+            "tình bạn",
+            "gắn bó",
+            "bền chặt",
+            "khoảng cách",
+            "thân thiết",
+            "luôn nhớ",
+            "không phai"
+          ],
+          "goi_y": "Xa về đường đất, nhưng điều gì giữa hai người vẫn còn?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Đặt lên ghế cạnh mình",
+        "Hai đứa ngồi lặng thinh."
+      ],
+      "explanation": "Vẫn là “hai đứa” vì lá thư đặt trên ghế khiến “tớ” thấy như bạn đang ngồi bên cạnh. Nội dung chính: bài thơ nói về nỗi nhớ khi bạn chuyển trường và ca ngợi tình bạn gắn bó dù xa cách."
+    },
+    {
+      "so": 7,
+      "id": "83a3e671-40f4-5917-a3ac-db7a51d48efd",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn (khoảng 5–7 dòng) ghi lại cảm xúc của em sau khi đọc bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Nêu được cảm xúc của em về bài thơ",
+          "tu_khoa": [
+            "xúc động",
+            "bồi hồi",
+            "đồng cảm",
+            "ấm áp",
+            "buồn man mác",
+            "yêu thích",
+            "thấm thía",
+            "rất thích"
+          ],
+          "goi_y": "Đọc xong, em thấy vui hay buồn, hay cả hai?",
+          "trong_so": 1
+        },
+        {
+          "y": "Chỉ ra từ ngữ, hình ảnh gợi nên cảm xúc ấy",
+          "tu_khoa": [
+            "hình ảnh",
+            "câu thơ",
+            "dòng thơ",
+            "chi tiết",
+            "nhân hoá"
+          ],
+          "goi_y": "Chiếc ghế, vệt nắng hay phong thư khiến em nhớ nhất? Vì sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ với một người bạn hoặc cách em giữ gìn tình bạn",
+          "tu_khoa": [
+            "bạn em",
+            "bạn của em",
+            "người bạn",
+            "em sẽ",
+            "em từng",
+            "em cũng",
+            "trân trọng"
+          ],
+          "goi_y": "Em có ai để nhớ như thế không? Em làm gì để giữ mối thân tình ấy?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Nét mực tím chưa tan.",
+        "Tớ gấp thư cẩn thận"
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: cảm xúc của em (ví dụ bồi hồi, đồng cảm), hình ảnh gợi cảm xúc ấy (ví dụ chiếc ghế “ngồi một mình”) và một liên hệ với người bạn của em."
+    }
+  ]
+}

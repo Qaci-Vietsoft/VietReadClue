@@ -12,6 +12,9 @@
 //!   hỏi điều có sẵn trong bài, là câu nhận biết đội lốt;
 //! - câu thông hiểu hỏi chung chung, không chỉ vào khổ, dòng, hình ảnh hay chi tiết nào.
 
+use std::collections::{BTreeSet, HashMap};
+use std::path::Path;
+
 use crate::exam::{fmt_diem, to_hundredths, ExamFile, ExamFileQuestion, ExamTemplate, TemplatePart};
 use crate::grading::{contains_seq, rule_items, RubricPoint};
 use crate::text::syllables;
@@ -25,6 +28,101 @@ const CHO_CU_THE: [&str; 14] =
 
 /// Danh từ đếm được trong câu "ghi lại ba hình ảnh".
 const THU_DEM: [&str; 8] = ["từ", "hình", "chi", "cụm", "dấu", "việc", "cặp", "tiếng"];
+
+/// Số tiếng liền nhau giống một câu của đề thật thì coi là chép.
+const CUM_CHEP: usize = 10;
+
+/// Cụm có ở nhiều đề thật hơn số này là lời hỏi quen dùng ("chỉ ra và nêu tác dụng của…"), không phải chép.
+const DE_CHUNG_TOI_DA: usize = 2;
+
+/// Khuôn hỏi đề nào cũng dùng (đã bỏ dấu): cụm có khuôn này không tính là chép.
+const CONG_THUC: [&str; 4] = ["tu tu", "bien phap diep", "phuong thuc bieu dat", "neu suy nghi cua em"];
+
+/// Lời hỏi của đề thật trong `corpus/private/exams`: vài câu làm mẫu giọng cho mô hình, và để chặn đề
+/// mới chép lại câu của đề thật.
+#[derive(Debug, Default)]
+pub struct RealPrompts {
+    /// (dạng, thể loại văn bản, lời hỏi)
+    cau: Vec<(String, String, String)>,
+    /// Cụm [`CUM_CHEP`] tiếng → các đề có cụm đó.
+    cum: HashMap<String, BTreeSet<usize>>,
+}
+
+impl RealPrompts {
+    /// Đọc mọi tệp đề thật; không có thư mục (máy CI, máy không có dữ liệu riêng) thì rỗng.
+    pub fn read(dir: &Path) -> anyhow::Result<Self> {
+        let mut out = Self::default();
+        if !dir.is_dir() {
+            return Ok(out);
+        }
+        for (n, f) in crate::exam_bank::json_files_recursive(dir)?.iter().enumerate() {
+            let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(f)?)?;
+            let list = |k: &str| v[k].as_array().cloned().unwrap_or_default();
+            for q in list("cau") {
+                let the_loai = list("van_ban").iter().find(|t| t["so"] == q["van_ban"]).and_then(|t| t["the_loai"].as_str().map(String::from)).unwrap_or_default();
+                let hoi = q["de_bai"].as_str().unwrap_or("").trim();
+                out.add(n, if q["loai"] == "mcq" { "" } else { q["dang"].as_str().unwrap_or("") }, &the_loai, hoi);
+            }
+        }
+        Ok(out)
+    }
+
+    fn add(&mut self, de: usize, dang: &str, the_loai: &str, hoi: &str) {
+        for c in phrases(hoi) {
+            self.cum.entry(c).or_default().insert(de);
+        }
+        self.cau.push((dang.into(), the_loai.into(), hoi.into()));
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.cau.is_empty()
+    }
+
+    /// Mỗi dạng của khung một lời hỏi mẫu cùng thể loại, ngắn; `moc` (tên văn bản) đổi mẫu giữa các đề.
+    pub fn samples(&self, t: &ExamTemplate, the_loai: &str, moc: &str) -> Vec<&str> {
+        let moc = moc.bytes().map(usize::from).sum::<usize>();
+        let mut out: Vec<&str> = Vec::new();
+        for part in t.cau.iter().filter(|c| c.muc != "nhan_biet") {
+            let hop: Vec<&str> = self
+                .cau
+                .iter()
+                .filter(|(d, tl, h)| part.dang.contains(d) && tl == the_loai && (40..=220).contains(&h.chars().count()) && !out.contains(&h.as_str()))
+                .map(|(_, _, h)| h.as_str())
+                .collect();
+            if !hop.is_empty() {
+                out.push(hop[moc % hop.len()]);
+            }
+        }
+        out.truncate(3);
+        out
+    }
+
+    /// Cụm dài của lời hỏi trùng một, hai đề thật (đã bỏ phần trích trong ngoặc kép).
+    pub fn copied(&self, hoi: &str) -> Option<String> {
+        phrases(hoi).into_iter().find(|c| self.cum.get(c).is_some_and(|de| de.len() <= DE_CHUNG_TOI_DA))
+    }
+
+    /// Lỗi chép lời hỏi của cả đề, cùng dạng chữ với [`problems`].
+    pub fn problems(&self, file: &ExamFile) -> Vec<String> {
+        file.cau.iter().filter_map(|q| self.copied(&q.question.prompt).map(|c| format!("câu {} : lời hỏi chép của một đề thật (\"{c}\"), hãy hỏi cách khác", q.so))).collect()
+    }
+}
+
+/// Mọi cụm [`CUM_CHEP`] tiếng liền nhau, bỏ dấu, không tính chữ trích trong ngoặc kép.
+fn phrases(hoi: &str) -> Vec<String> {
+    let mut trong = false;
+    let ngoai: String = hoi
+        .chars()
+        .map(|c| match c {
+            '“' => { trong = true; '\n' }
+            '”' => { trong = false; '\n' }
+            '"' => { trong = !trong; '\n' }
+            _ if trong => ' ',
+            c => c,
+        })
+        .collect();
+    ngoai.split('\n').flat_map(|d| syllables(d).windows(CUM_CHEP).map(|w| w.join(" ")).collect::<Vec<_>>()).filter(|c| !CONG_THUC.iter().any(|k| c.contains(k))).collect()
+}
 
 /// Mẫu có dùng bộ kiểm phong cách không.
 pub fn applies(t: &ExamTemplate) -> bool {
@@ -495,5 +593,17 @@ mod tests {
         let mut t = khung();
         t.cau.iter_mut().for_each(|c| c.dang.clear());
         assert!(problems(&t, &de(|v| v["cau"][1]["prompt"] = json!("Gì?"))).is_empty());
+    }
+
+    #[test]
+    fn chep_loi_hoi_cua_de_that() {
+        let mut r = RealPrompts::default();
+        let quen = "Chỉ ra và nêu tác dụng của biện pháp tu từ so sánh trong hai dòng thơ sau.";
+        (0..3).for_each(|n| r.add(n, "bien_phap_tu_tu", "tho", quen));
+        r.add(3, "lien_he_ban_than", "tho", "Từ lời dặn của người cha, em rút ra cho mình bài học gì khi chọn một nghề nghiệp?");
+        assert!(r.copied("Từ lời dặn của người cha, em rút ra cho mình bài học gì về tình bạn?").is_some());
+        assert_eq!(r.copied(quen), None, "lời hỏi quen dùng ở nhiều đề không phải chép");
+        assert_eq!(r.copied("Câu “Từ lời dặn của người cha, em rút ra cho mình bài học gì” gợi điều gì?"), None, "chữ trích trong ngoặc không tính");
+        assert_eq!(r.copied("Em rút ra bài học gì?"), None);
     }
 }

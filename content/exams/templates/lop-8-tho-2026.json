@@ -1,0 +1,86 @@
+{
+  "code": "lop-8-tho-2026",
+  "tinh": "Khung tổng hợp",
+  "nam_thi": 2026,
+  "nam_hoc": "2026–2027",
+  "ten": "Khung tổng hợp · lớp 8, thơ, năm 2026",
+  "thoi_gian_phut": 40,
+  "tong": 5,
+  "ky_thi": "cuoi_ky",
+  "khoi": 8,
+  "van_ban": [
+    {
+      "so": 1,
+      "goi_y_the_loai": [
+        "tho"
+      ],
+      "so_chu": [
+        56,
+        170
+      ]
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "van_ban": 1,
+      "muc": "nhan_biet",
+      "loai": "short",
+      "diem": 0.5,
+      "dang": [
+        "the_loai_the_tho"
+      ]
+    },
+    {
+      "so": 2,
+      "van_ban": 1,
+      "muc": "nhan_biet",
+      "loai": "short",
+      "diem": 0.5,
+      "dang": [
+        "chi_tiet_hinh_anh"
+      ]
+    },
+    {
+      "so": 3,
+      "van_ban": 1,
+      "muc": "thong_hieu",
+      "loai": "short",
+      "diem": 1,
+      "dang": [
+        "bien_phap_tu_tu"
+      ]
+    },
+    {
+      "so": 4,
+      "van_ban": 1,
+      "muc": "thong_hieu",
+      "loai": "short",
+      "diem": 1,
+      "dang": [
+        "cam_xuc_thai_do",
+        "nghia_tu_cau"
+      ]
+    },
+    {
+      "so": 5,
+      "van_ban": 1,
+      "muc": "van_dung",
+      "loai": "short",
+      "diem": 2,
+      "dang": [
+        "thong_diep_bai_hoc",
+        "lien_he_ban_than"
+      ]
+    }
+  ],
+  "phan_viet": "Đề thật còn phần Viết, ReadClue chưa chấm phần này.",
+  "nguon": null,
+  "gia_dinh": [
+    "Cỡ mẫu nhỏ: 8 đề thơ lớp 8; độ dài 56–170 chữ theo phân vị 20–80.",
+    "Đề thật lớp này lẫn trắc nghiệm; khung chuyển hết sang tự luận theo quyết định của nhóm.",
+    "5 câu, 5 điểm là giả định, chờ giáo viên chốt.",
+    "Phần Đọc hiểu 40 phút là giả định, chờ giáo viên chốt.",
+    "Đây là khung rút từ thống kê đề thật (docs/format-de.md), không phải ma trận chính thức của sở hay trường nào."
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "slug": "lop-6-truyen-de-01",
+  "mau": "lop-6-truyen-2026",
+  "ten": "Lớp 6, truyện · Đề luyện 1",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-tieng-chim-keu",
+        "title": "Tiếng chim kêu (trích)",
+        "author": "Thạch Lam",
+        "source": "Truyện ngắn Thạch Lam, https://vi.wikisource.org/wiki/Tiếng_chim_kêu",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1942, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in. Đã sửa lỗi gõ của nguồn: \"Rét gì mà rét.\" thành \"- Rét gì mà rét.\".",
+        "genre": "truyen",
+        "grade": 6,
+        "in_textbook": false,
+        "body": "Hai chúng tôi lại chăm chú nghe: tiếng chiêm chiếp khe khẽ và yếu ớt hình như ở chiếc cửa sổ phía đầu cái màn đỏ đưa lại. Tôi hỏi anh tôi:\n- Quái, không biết con chim nó đến đây kêu làm gì nhỉ?\nAnh tôi chợt nghĩ ra:\n- Thôi phải rồi, chắc hẳn là một con chim bị mưa gió đánh bạt đến đây trú.\n- Tội nghiệp, chắc ở ngoài ấy nó rét lắm.\nChúng tôi tưởng tượng ngay ra một con chim ướt át, xù lông ra vì rét, đến chỗ cửa sổ đòi vào vì nó thấy ánh sáng trong phòng ấm áp chiếu ra. Câu chuyện con chim gáy một hôm tránh bão tuyết, đến gõ cửa vợ chồng người cày ruộng, được hai vợ chồng nâng niu và rắc bánh cho ăn, câu chuyện ấy mà hồi nhỏ chúng tôi đã đọc trong quyển \"Bài Tập Đọc\" bây giờ lại thoáng qua trong trí nhớ, làm chúng tôi đem lòng thương con chim kia vô hạn, và muốn cứu vớt nó.\nTôi bảo anh tôi:\n- Hay là chúng ta mang nó vào trong này cho nó ấm.\n- Mang thế nào được.\n- Sao lại không được! Ta cứ việc mở cửa sổ dụ nó vào có khó gì. Chứ nếu để nó ở ngoài ấy thì nó chết mất.\n- Ừ, phải đấy.\n[…]\n- Thôi, chú dậy đem con chim vào đi.\nTôi ngần ngại:\n- Dậy bây giờ rét lắm, anh ạ.\n- Rét gì mà rét. Chú cứ mạnh bạo ra thì không rét đâu.\nHình như để trái với lời anh tôi nói, một cơn gió mạnh lọt vào phòng làm lay động chiếc màn. Tôi rùng mình nói:\n- Rét lắm, ra bây giờ thì chết cóng.\nRồi tôi kéo chăn trùm kín cổ.\n[…]\nTôi lúc bấy giờ đã buồn ngủ lắm, mắt đã díp lại, bèn quay mặt vào trong rồi bảo:\n- Thôi, mặc kệ nó anh ạ.\nAnh tôi gắt:\n- Thế thì còn nói chuyện!\nRồi anh tôi quay lưng về phía tôi, kéo chăn trùm kín đầu, co chân ngủ, không nói gì nữa. Tôi còn lắng tai nghe tiếng chiêm chiếp của con chim con như thiết tha gọi. Rồi một lát tôi cũng ngủ nốt.",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "c72993cc-873b-5991-aa39-67e528ccbeb2",
+      "origin": "ai",
+      "dang": "ngoi_ke_diem_nhin",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Đoạn trích được kể theo ngôi thứ mấy?",
+      "rubric": [
+        {
+          "y": "Ngôi thứ nhất (người kể xưng “tôi”)",
+          "tu_khoa": [
+            "ngôi thứ nhất",
+            "ngôi kể thứ nhất",
+            "ngôi thứ 1",
+            "ngôi 1",
+            "ngôi nhất"
+          ],
+          "goi_y": "Người kể tự gọi mình là gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Tôi bảo anh tôi:"
+      ],
+      "explanation": "Người kể xưng “tôi” và kể chuyện của mình với anh trai: ngôi thứ nhất."
+    },
+    {
+      "so": 2,
+      "id": "672f36b5-a814-5587-b69e-0f1a65f4a044",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Theo hai anh em, vì sao con chim đến đậu bên cửa sổ?",
+      "rubric": [
+        {
+          "y": "Vì bị mưa gió đánh bạt đến, phải trú rét",
+          "tu_khoa": [
+            "mưa gió",
+            "đến đây trú",
+            "trú",
+            "rét",
+            "tránh rét"
+          ],
+          "goi_y": "Em đọc lời đoán của người anh sau câu hỏi của em.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "- Thôi phải rồi, chắc hẳn là một con chim bị mưa gió đánh bạt đến đây trú."
+      ],
+      "explanation": "Người anh đoán con chim bị mưa gió đánh bạt đến đó để trú, và ngoài trời rất rét."
+    },
+    {
+      "so": 3,
+      "id": "04b385ea-0653-5e94-a04d-708659346cb9",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm hai từ láy trong câu văn tả tiếng chim: “tiếng chiêm chiếp khe khẽ và yếu ớt hình như ở chiếc cửa sổ phía đầu cái màn đỏ đưa lại”.",
+      "rubric": [
+        {
+          "y": "Hai trong các từ láy: chiêm chiếp, khe khẽ, yếu ớt",
+          "tu_khoa": [
+            "chiêm chiếp",
+            "khe khẽ",
+            "yếu ớt"
+          ],
+          "goi_y": "Một từ bắt chước tiếng kêu, một từ tả độ to nhỏ của tiếng kêu.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "tiếng chiêm chiếp khe khẽ và yếu ớt hình như ở chiếc cửa sổ"
+      ],
+      "explanation": "Các từ láy: chiêm chiếp, khe khẽ, yếu ớt. Em chỉ cần ghi hai từ."
+    },
+    {
+      "so": 4,
+      "id": "8e6e1af5-bcff-58a0-b30c-5a732adcf948",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Lí do nào khiến hai anh em cuối cùng không ra mở cửa cho con chim?",
+      "rubric": [
+        {
+          "y": "Vì sợ rét, ngại ra khỏi chăn và buồn ngủ",
+          "tu_khoa": [
+            "rét",
+            "lạnh",
+            "buồn ngủ",
+            "chết cóng",
+            "gió"
+          ],
+          "goi_y": "Mỗi lần được giục dậy, nhân vật “tôi” trả lời thế nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "- Dậy bây giờ rét lắm, anh ạ.",
+        "Tôi lúc bấy giờ đã buồn ngủ lắm, mắt đã díp lại"
+      ],
+      "explanation": "Hai anh em sợ rét, không muốn rời chăn ấm, rồi buồn ngủ nên thôi."
+    },
+    {
+      "so": 5,
+      "id": "9dbbc40e-1be7-5b02-8758-61874114e2a6",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Trước khi ngủ, nhân vật “tôi” vẫn nghe tiếng chim “như thiết tha gọi”. Chi tiết ấy cho em hiểu gì về tâm trạng của “tôi”?",
+      "rubric": [
+        {
+          "y": "“Tôi” áy náy, không yên lòng, còn nghĩ tới con chim",
+          "tu_khoa": [
+            "áy náy",
+            "không yên",
+            "băn khoăn",
+            "day dứt",
+            "thương cảm",
+            "xót",
+            "còn nghĩ",
+            "lo cho con chim"
+          ],
+          "goi_y": "Nếu đã quên hẳn con chim, “tôi” có còn nghe ra tiếng gọi ấy không?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nhưng tình thương chưa đủ mạnh để “tôi” rời chăn ấm",
+          "tu_khoa": [
+            "chưa đủ",
+            "không đủ",
+            "lười",
+            "ích kỉ",
+            "ích kỷ",
+            "không hành động",
+            "thiếu quyết tâm",
+            "bỏ mặc"
+          ],
+          "goi_y": "Nghe thấy rồi, “tôi” có làm gì không?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Tôi còn lắng tai nghe tiếng chiêm chiếp của con chim con như thiết tha gọi.",
+        "Rồi một lát tôi cũng ngủ nốt."
+      ],
+      "explanation": "“Tôi” vẫn áy náy nên thấy tiếng chim như lời gọi, nhưng sự lười, ngại lạnh đã thắng lòng thương, và “tôi” ngủ mất."
+    },
+    {
+      "so": 6,
+      "id": "10390e34-00a4-52c9-a60d-f38e1d755859",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Qua chuyện hai anh em và con chim trong đoạn trích, theo em nhà văn muốn nhắn nhủ điều gì về lòng tốt?",
+      "rubric": [
+        {
+          "y": "Lòng tốt phải thể hiện bằng việc làm, không chỉ bằng lời nói",
+          "tu_khoa": [
+            "hành động",
+            "việc làm",
+            "bằng việc",
+            "không chỉ nói",
+            "không chỉ bằng lời",
+            "thực hiện"
+          ],
+          "goi_y": "Hai anh em nói rất nhiều. Còn điều gì họ chưa có?",
+          "trong_so": 1
+        },
+        {
+          "y": "Chần chừ thì người cần giúp chịu khổ, còn mình sẽ hối hận",
+          "tu_khoa": [
+            "chần chừ",
+            "kịp thời",
+            "hối hận",
+            "ân hận",
+            "quá muộn",
+            "trì hoãn",
+            "lần lữa",
+            "đùn đẩy"
+          ],
+          "goi_y": "Trong lúc hai anh em nhường nhau dậy thì con chim ra sao?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "- Hay là chúng ta mang nó vào trong này cho nó ấm.",
+        "- Thôi, mặc kệ nó anh ạ."
+      ],
+      "explanation": "Hai anh em thương chim thật, nhưng chỉ nói mà không làm. Nhà văn nhắc ta: lòng tốt cần đi cùng việc làm và phải kịp thời."
+    },
+    {
+      "so": 7,
+      "id": "51937823-1f00-5248-9ae4-fc846485fd1d",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Đã có lần nào em muốn giúp ai đó (hoặc một con vật) mà còn ngần ngừ chưa? Hãy viết khoảng 5–7 dòng kể lại và cho biết lần sau em sẽ làm gì.",
+      "rubric": [
+        {
+          "y": "Kể một tình huống thật hoặc có thể xảy ra",
+          "tu_khoa": [
+            "hôm ấy",
+            "hôm đó",
+            "em gặp",
+            "bạn em",
+            "con mèo",
+            "con chó",
+            "cụ già",
+            "em bé"
+          ],
+          "goi_y": "Ai hoặc con vật nào lúc ấy cần em?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu điều sẽ làm và lí do",
+          "tu_khoa": [
+            "giúp đỡ",
+            "ngay lập tức",
+            "không ngại",
+            "mạnh dạn"
+          ],
+          "goi_y": "Nếu được quay lại lúc ấy, em chọn cách nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chứ nếu để nó ở ngoài ấy thì nó chết mất."
+      ],
+      "explanation": "Đoạn viết nên kể ngắn gọn tình huống, nói thật vì sao mình ngần ngừ và nêu cách làm lần sau."
+    }
+  ]
+}

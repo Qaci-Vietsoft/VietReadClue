@@ -22,7 +22,8 @@ export function followGaze(): () => void {
       if (!r.width) return;
       // Mắt ở khoảng 28% chiều cao hình.
       const g = target ? lookAt({ x: r.left + r.width / 2, y: r.top + r.height * 0.28 }, target) : { x: 0, y: 0 };
-      el.style.setProperty("--ex", g.x.toFixed(2));
+      // Cô quay mặt sang trái là hình lật gương: hướng ngang phải đổi dấu.
+      el.style.setProperty("--ex", (el.closest(".flip") ? -g.x : g.x).toFixed(2));
       el.style.setProperty("--ey", g.y.toFixed(2));
     });
   };

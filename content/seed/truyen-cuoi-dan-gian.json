@@ -1,0 +1,271 @@
+{
+  "slug": "truyen-cuoi-dan-gian",
+  "title": "Chùm truyện cười dân gian Việt Nam",
+  "author": "Truyện cười dân gian, nhóm ReadClue kể lại",
+  "source": "Truyện cười dân gian Việt Nam",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Ba cốt truyện là truyện cười dân gian (Lợn cưới, áo mới; Treo biển; Nói dóc gặp nhau), lời kể do nhóm viết mới và rút gọn. Các câu nói gây cười giữ ý dân gian nên gần với các bản kể khác. Bài có trong SGK Ngữ văn 8 (Kết nối tri thức): người biên tập cần so để chắc không trùng lời.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 8,
+  "in_textbook": true,
+  "body": "Truyện thứ nhất: Lợn cưới, áo mới.\nCó một anh hay khoe của, vừa may được chiếc áo mới là mặc ngay, ra cổng đứng đợi người khen. Đứng từ sáng tới chiều chẳng ai hỏi han gì, anh ta bực lắm. Bỗng có một anh khác, cũng thích khoe, hớt hải chạy tới hỏi: “Bác có thấy con lợn cưới của tôi chạy qua đây không?” Anh kia liền giơ vạt áo ra mà đáp: “Từ lúc tôi mặc chiếc áo mới này, chẳng có con lợn nào chạy qua cả.”\nTruyện thứ hai: Treo biển.\nMột cửa hàng treo tấm biển: “Ở đây có bán cá tươi”. Người khách thứ nhất nhìn biển rồi cười: “Nhà này trước nay bán cá ươn hay sao mà phải đề là cá tươi?” Chủ hàng nghe vậy, bỏ ngay chữ “tươi”. Hôm sau, người khách thứ hai bảo: “Có ai ra hàng hoa mua cá đâu mà phải đề là ở đây?” Chủ hàng bỏ luôn hai chữ “ở đây”. Người khách thứ ba lại nói: “Bày cá ra không để bán thì để ngắm chắc, mà phải đề là có bán?” Chủ hàng bỏ nốt hai chữ “có bán”, trên biển chỉ còn mỗi chữ “cá”. Rồi ông hàng xóm sang chơi, lắc đầu: “Từ đầu phố đã ngửi thấy mùi tanh, ai chẳng biết nhà này bán cá, còn treo biển làm gì?” Thế là chủ hàng cất luôn tấm biển.\nTruyện thứ ba: Nói dóc gặp nhau.\nMột anh đi xa về, khoe với cả làng rằng mình đã thấy một chiếc ghe dài không sao đo nổi. Anh kể: “Có người hai mươi tuổi bước đi từ mũi ghe, tới giữa ghe thì râu tóc đã bạc, đi hết đời vẫn chưa tới đuôi.” Một anh khác trong làng cũng có tài nói dóc, thủng thẳng kể tiếp: “Tôi vào rừng, gặp một cái cây cao lắm. Con chim trên ngọn làm rơi một hạt đa, hạt chưa tới đất đã nảy mầm, lớn thành cây rồi lại rụng hạt, cứ thế tới đời thứ bảy mới chạm đất.” Anh đi xa về cãi ngay: “Làm gì có cây nào cao đến thế!” Anh kia tủm tỉm: “Không có cây cao như thế thì lấy đâu ra gỗ mà đóng chiếc ghe của anh?”",
+  "questions": [
+    {
+      "id": "0a9176aa-a920-55fe-bd60-ad1aa2fc105f",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Trong truyện “Treo biển”, tấm biển lúc đầu ghi gì? Cuối truyện, chủ hàng làm gì với tấm biển?",
+      "rubric": [
+        {
+          "y": "Ở đây có bán cá tươi",
+          "tu_khoa": [
+            "có bán cá tươi",
+            "bán cá tươi"
+          ],
+          "goi_y": "Đọc câu ngay sau tên truyện thứ hai.",
+          "trong_so": 1.0
+        },
+        {
+          "y": "Cất luôn tấm biển",
+          "tu_khoa": [
+            "cất luôn",
+            "cất biển",
+            "cất tấm biển",
+            "cất đi",
+            "cất cái biển",
+            "bỏ luôn tấm biển",
+            "gỡ biển",
+            "dẹp biển",
+            "không treo nữa"
+          ],
+          "goi_y": "Đọc câu cuối của truyện thứ hai.",
+          "trong_so": 1.0
+        }
+      ],
+      "evidence": [
+        "Ở đây có bán cá tươi",
+        "Thế là chủ hàng cất luôn tấm biển"
+      ],
+      "explanation": "Biển ghi “Ở đây có bán cá tươi”; sau bốn lần bị chê, chủ hàng cất luôn tấm biển.",
+      "review": {
+        "by": "reviewer:43a6e8ac",
+        "at": "2026-12-31T17:32:08.127021Z"
+      }
+    },
+    {
+      "id": "480c8c2f-ffa2-50ea-9852-c07e7d2c5950",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Trong truyện “Nói dóc gặp nhau”, anh thứ nhất khoe đã thấy vật gì? Anh thứ hai kể về vật gì?",
+      "rubric": [
+        {
+          "y": "Chiếc ghe rất dài",
+          "tu_khoa": [
+            "ghe",
+            "thuyền"
+          ],
+          "goi_y": "Vật này đi trên sông nước.",
+          "trong_so": 1.0
+        },
+        {
+          "y": "Cái cây rất cao",
+          "tu_khoa": [
+            "cây cao",
+            "cái cây",
+            "cây rất cao",
+            "cái cây cao",
+            "cây đa",
+            "cây trong rừng"
+          ],
+          "goi_y": "Vật này mọc trên rừng.",
+          "trong_so": 1.0
+        }
+      ],
+      "evidence": [
+        "khoe với cả làng rằng mình đã thấy một chiếc ghe dài không sao đo nổi",
+        "gặp một cái cây cao lắm"
+      ],
+      "explanation": "Anh thứ nhất khoe chiếc ghe dài không đo nổi, anh thứ hai kể về cái cây cao tới mức hạt rơi bảy đời mới chạm đất.",
+      "review": {
+        "by": "reviewer:43a6e8ac",
+        "at": "2026-12-31T17:32:08.132208Z"
+      }
+    },
+    {
+      "id": "148b5886-9707-56a3-aac8-2486a06a43c3",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Trong truyện “Lợn cưới, áo mới”, lời hỏi và lời đáp đều có những từ ngữ không cần thiết. Đó là những từ ngữ nào, và vì sao hai nhân vật vẫn nói ra?",
+      "rubric": [
+        {
+          "y": "Từ “cưới” và “từ lúc tôi mặc chiếc áo mới này”",
+          "tu_khoa": [
+            "lợn cưới",
+            "cưới",
+            "áo mới"
+          ],
+          "goi_y": "Thử bỏ từng từ ngữ đi. Bỏ từ nào thì người nghe vẫn hiểu câu hỏi, câu đáp?",
+          "trong_so": 1.0
+        },
+        {
+          "y": "Vì họ muốn khoe của",
+          "tu_khoa": [
+            "muốn khoe",
+            "để khoe",
+            "cố khoe",
+            "khoe khoang",
+            "khoe mẽ",
+            "tính khoe",
+            "thói khoe",
+            "hợm của",
+            "cho người khác biết",
+            "được khen"
+          ],
+          "goi_y": "Nói thừa ra như vậy thì người khác biết thêm điều gì về nhà họ?",
+          "trong_so": 1.0
+        }
+      ],
+      "evidence": [
+        "Có một anh hay khoe của, vừa may được chiếc áo mới là mặc ngay, ra cổng đứng đợi người khen.",
+        "Bỗng có một anh khác, cũng thích khoe, hớt hải chạy tới hỏi: “Bác có thấy con lợn cưới của tôi chạy qua đây không?”",
+        "Anh kia liền giơ vạt áo ra mà đáp: “Từ lúc tôi mặc chiếc áo mới này, chẳng có con lợn nào chạy qua cả.”"
+      ],
+      "explanation": "Tìm lợn chỉ cần tả con lợn, đáp chỉ cần nói có thấy hay không. Hai anh nhét thêm “cưới” và “áo mới” vì muốn khoe.",
+      "review": {
+        "by": "reviewer:43a6e8ac",
+        "at": "2026-12-31T17:32:08.137160Z"
+      }
+    },
+    {
+      "id": "a3102df1-3f13-53db-b981-fd52243a0f66",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Trong truyện “Treo biển”, chi tiết chủ hàng bốn lần nghe lời chê rồi bốn lần sửa biển cho em thấy đó là người như thế nào? Truyện muốn nhắc ta điều gì?",
+      "rubric": [
+        {
+          "y": "Người không có chính kiến, ai nói gì cũng nghe",
+          "tu_khoa": [
+            "không có chính kiến",
+            "thiếu chính kiến",
+            "không có ý kiến riêng",
+            "không có lập trường",
+            "thiếu lập trường",
+            "ba phải",
+            "dễ dãi",
+            "ai nói gì cũng nghe",
+            "ai bảo gì cũng nghe",
+            "ai nói cũng nghe",
+            "không biết suy nghĩ",
+            "thiếu suy nghĩ",
+            "không tự quyết",
+            "thiếu tự tin",
+            "nghe theo người khác"
+          ],
+          "goi_y": "Trước khi sửa, người ấy có lần nào dừng lại cân nhắc không?",
+          "trong_so": 1.0
+        },
+        {
+          "y": "Nghe góp ý thì phải suy xét, chọn lọc",
+          "tu_khoa": [
+            "suy xét",
+            "cân nhắc",
+            "chọn lọc",
+            "suy nghĩ kĩ",
+            "suy nghĩ kỹ",
+            "nghĩ kĩ",
+            "nghĩ kỹ",
+            "giữ vững",
+            "có chính kiến",
+            "ý kiến riêng",
+            "biết đúng sai",
+            "không phải ai nói cũng"
+          ],
+          "goi_y": "Nếu là em, em sẽ làm gì giữa lúc nghe chê và lúc cầm bút sửa?",
+          "trong_so": 1.0
+        }
+      ],
+      "evidence": [
+        "Chủ hàng nghe vậy, bỏ ngay chữ “tươi”.",
+        "Chủ hàng bỏ luôn hai chữ “ở đây”.",
+        "Chủ hàng bỏ nốt hai chữ “có bán”, trên biển chỉ còn mỗi chữ “cá”.",
+        "Thế là chủ hàng cất luôn tấm biển."
+      ],
+      "explanation": "Lần nào chủ hàng cũng sửa ngay mà không nghĩ, đến mức mất cả tấm biển. Truyện nhắc ta nghe góp ý thì phải suy xét.",
+      "review": {
+        "by": "reviewer:43a6e8ac",
+        "at": "2026-12-31T17:32:08.141228Z"
+      }
+    },
+    {
+      "id": "50b475fc-43df-51cf-90f4-de7e689a7505",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Có lần nào em được nhiều người góp ý mà mỗi người nói một kiểu chưa? Em đã làm thế nào, hoặc sẽ làm thế nào để không giống ông chủ hàng cá? Viết 5–7 dòng.",
+      "rubric": [
+        {
+          "y": "Kể tình huống cụ thể",
+          "tu_khoa": [
+            "có lần",
+            "lần đó",
+            "hôm đó",
+            "một lần",
+            "bài văn",
+            "bài vẽ",
+            "bài thuyết trình",
+            "chọn áo",
+            "kiểu tóc",
+            "bạn em",
+            "bạn bè",
+            "bố mẹ",
+            "mẹ em",
+            "bố em",
+            "thầy cô",
+            "cô giáo",
+            "nhóm em",
+            "lớp em"
+          ],
+          "goi_y": "Ai góp ý cho em, về việc gì?",
+          "trong_so": 1.0
+        },
+        {
+          "y": "Nêu cách chọn lọc ý kiến",
+          "tu_khoa": [
+            "suy nghĩ",
+            "cân nhắc",
+            "chọn lọc",
+            "lắng nghe",
+            "hỏi lại",
+            "lí do",
+            "lý do",
+            "xem ý nào",
+            "ý hợp lí",
+            "ý hợp lý",
+            "giữ ý kiến",
+            "giữ lại",
+            "tự quyết định",
+            "mục đích"
+          ],
+          "goi_y": "Em dựa vào đâu để biết nên theo ý nào, bỏ ý nào?",
+          "trong_so": 1.0
+        }
+      ],
+      "evidence": [
+        "Chủ hàng nghe vậy, bỏ ngay chữ “tươi”.",
+        "Chủ hàng bỏ luôn hai chữ “ở đây”.",
+        "Chủ hàng bỏ nốt hai chữ “có bán”, trên biển chỉ còn mỗi chữ “cá”.",
+        "Thế là chủ hàng cất luôn tấm biển."
+      ],
+      "explanation": "Bài viết cần một tình huống thật và cách em chọn lọc lời góp ý.",
+      "review": {
+        "by": "reviewer:43a6e8ac",
+        "at": "2026-12-31T17:32:08.145734Z"
+      }
+    }
+  ]
+}

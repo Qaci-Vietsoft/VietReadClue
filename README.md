@@ -69,6 +69,7 @@ cd server && cargo test              # tách câu, độ khó, chấm theo rubri
 # test API với Postgres thật (mỗi test tạo cơ sở dữ liệu tạm):
 READCLUE_TEST_DATABASE_URL=postgres://readclue:change-me@127.0.0.1:5433/readclue cargo test --test api
 cd server && cargo run --bin seed -- ../content/seed --check   # kiểm ngữ liệu: giấy phép, đáp án, neo căn cứ
+cd server && cargo run --bin seed -- ../content/exams --check   # kiểm đề; thư mục đề khác thì thêm --templates ../content/exams/templates
 cd web && npm test                   # xếp mức, lên/xuống cấp, ôn 1-3-7 ngày, kỹ năng × thể loại
 ```
 
@@ -85,6 +86,7 @@ cd web && npm test                   # xếp mức, lên/xuống cấp, ôn 1-3-
 | `READCLUE_REVIEWER_KEY` | Khoá vào trang duyệt kho câu hỏi (≥ 12 ký tự). Bỏ trống: tắt trang duyệt |
 | `READCLUE_FIREBASE_PROJECT_ID` | Đăng nhập giáo viên bằng Google. Dự án ReadClue: `vietreadclue`. Đặt biến này thì chỉ nhận đăng nhập Google |
 | `READCLUE_DEV_AUTH` | `1`: đăng nhập thử theo tên, không kiểm Google. Chỉ dùng trên máy phát triển, bị bỏ qua khi đã có Firebase |
+| `READCLUE_EXPLAIN` | Cho AI sinh thêm lời giải khi học sinh nghe hết kho mà vẫn "Chưa hiểu" (mặc định tắt, kho dùng lời soạn sẵn đã duyệt; chưa bật trên trang thật với Gemini, điều khoản cấm dịch vụ hướng tới người dưới 18 tuổi) |
 | `READCLUE_TUTOR`, `READCLUE_VOICE_URL` | Hỏi cô ảo 1-1 (mặc định tắt) và địa chỉ máy đọc, máy nghe trong mạng riêng. Xem [docs/huong-thay-co-ao.md](docs/huong-thay-co-ao.md) |
 | `READCLUE_ATTEMPT_SECRET` | Khoá ký mã lần làm của vòng sửa (≥ 32 byte). Bỏ trống: khoá ngẫu nhiên, khởi động lại thì học sinh mất quyền sửa bài đang làm dở |
 

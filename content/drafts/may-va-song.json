@@ -1,0 +1,240 @@
+{
+  "slug": "may-va-song",
+  "title": "Mây và sóng",
+  "author": "R. Ta-go, nhóm ReadClue dịch",
+  "source": "Dịch từ “Clouds and Waves”, tập The Crescent Moon (1913)",
+  "license": "original",
+  "license_note": "AI dịch nháp ngày 31/12/2026, CHƯA có người biên tập. Dịch mới từ bản tiếng Anh của chính tác giả trong The Crescent Moon, 1913 (https://www.gutenberg.org/ebooks/6520); R. Tagore mất năm 1941, nguyên tác đã hết thời hạn bảo hộ. Không chép bản dịch trong sách giáo khoa; cần người biên tập so lại để chắc không trùng lời.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "tho",
+  "grade": 6,
+  "in_textbook": true,
+  "body": "Mẹ à, có những người sống trên mây cứ gọi con:\n“Chúng tớ chơi từ lúc mở mắt cho tới khi ngày tàn.\nChúng tớ đùa với bình minh vàng óng, đùa với vầng trăng màu bạc.”\nCon hỏi: “Nhưng tớ làm thế nào để lên chỗ các cậu?”\nHọ đáp: “Cậu hãy đi tới rìa Trái Đất, giơ hai tay lên trời, mây sẽ nhấc cậu lên.”\nCon nói: “Mẹ tớ đang chờ ở nhà. Sao tớ nỡ bỏ mẹ mà đi?”\nThế là họ cười rồi lững lờ trôi mất.\nNhưng con biết một trò hay hơn, mẹ ạ.\nCon sẽ làm mây, còn mẹ làm trăng.\nHai bàn tay con che lấy mẹ, và mái nhà mình sẽ là trời xanh.\n\nLại có những người sống trong sóng gọi con:\n“Chúng tớ hát từ sáng sớm đến tối mịt; chúng tớ đi, đi mãi, chẳng biết mình đang qua những đâu.”\nCon hỏi: “Nhưng tớ làm thế nào để nhập bọn với các cậu?”\nHọ bảo: “Cậu hãy ra sát mép nước, đứng nhắm nghiền mắt, sóng sẽ cuốn cậu theo.”\nCon nói: “Tối nào mẹ cũng muốn tớ có mặt ở nhà. Sao tớ bỏ mẹ mà đi được?”\nThế là họ cười, nhảy múa rồi lướt qua.\nNhưng con biết một trò còn vui hơn thế.\nCon sẽ làm sóng, còn mẹ làm một bến bờ xa lạ.\nCon lăn, lăn hoài, rồi oà vỡ trong lòng mẹ, cười giòn tan.\nVà khắp thế gian, chẳng ai biết hai mẹ con mình đang ở nơi nào.",
+  "questions": [
+    {
+      "id": "df8d4761-f02f-51bb-b23e-55c0c4bd325e",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ là lời của ai, nói với ai?",
+      "rubric": [
+        {
+          "y": "Lời của em bé (người con)",
+          "tu_khoa": [
+            "em bé",
+            "người con",
+            "đứa con",
+            "đứa trẻ",
+            "cậu bé"
+          ],
+          "goi_y": "Ai xưng “con” trong bài?"
+        },
+        {
+          "y": "Nói với mẹ",
+          "tu_khoa": [
+            "với mẹ",
+            "mẹ nghe",
+            "cho mẹ"
+          ],
+          "goi_y": "Đọc tiếng gọi mở đầu bài thơ."
+        }
+      ],
+      "evidence": [
+        "Mẹ à, có những người sống trên mây cứ gọi con:"
+      ],
+      "explanation": "Bài thơ là lời của em bé nói với mẹ: em xưng “con” và mở đầu bằng tiếng gọi “Mẹ à”."
+    },
+    {
+      "id": "a94a9376-337a-5ad0-90c0-c84f64ed21dc",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Vì sao em bé từ chối lời rủ của những người trên mây và trong sóng?",
+      "rubric": [
+        {
+          "y": "Vì mẹ đang chờ ở nhà, tối nào mẹ cũng muốn em có mặt",
+          "tu_khoa": [
+            "chờ ở nhà",
+            "đợi ở nhà",
+            "mẹ đang chờ",
+            "mẹ đang đợi",
+            "muốn tớ có mặt",
+            "muốn em ở nhà"
+          ],
+          "goi_y": "Đọc hai câu trả lời của em bé: em nhắc tới ai?"
+        },
+        {
+          "y": "Vì em không nỡ rời mẹ",
+          "tu_khoa": [
+            "bỏ mẹ",
+            "xa mẹ",
+            "rời mẹ"
+          ],
+          "goi_y": "Trong cả hai câu trả lời đều có tiếng “Sao tớ…”. Em không làm được việc gì?"
+        }
+      ],
+      "evidence": [
+        "Mẹ tớ đang chờ ở nhà.",
+        "Sao tớ nỡ bỏ mẹ mà đi?"
+      ],
+      "explanation": "Em bé từ chối vì mẹ đang chờ ở nhà và em không nỡ bỏ mẹ mà đi. Dù trò chơi hấp dẫn, em vẫn chọn ở bên mẹ."
+    },
+    {
+      "id": "8a2b9ea3-d566-59f6-9b3d-aaf32522f9bc",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em bé nghĩ ra trò chơi: “Con sẽ làm mây, còn mẹ làm trăng”. Vì sao em cho rằng trò này hay hơn trò chơi của những người trên mây?",
+      "rubric": [
+        {
+          "y": "Vì trong trò chơi ấy có cả mẹ, hai mẹ con được ở bên nhau",
+          "tu_khoa": [
+            "có mẹ",
+            "ở bên mẹ",
+            "bên mẹ",
+            "bên nhau",
+            "cùng mẹ",
+            "với mẹ",
+            "gần mẹ"
+          ],
+          "goi_y": "Trò của những người trên mây thiếu ai?"
+        },
+        {
+          "y": "Em vừa được vui chơi, vừa không phải xa nhà",
+          "tu_khoa": [
+            "vừa được chơi",
+            "vừa được",
+            "không phải xa",
+            "không phải rời",
+            "vẫn được chơi",
+            "vẫn được"
+          ],
+          "goi_y": "Trò chơi mới giải quyết điều khó xử nào của em?"
+        },
+        {
+          "y": "Cho thấy trí tưởng tượng phong phú và tình yêu mẹ của em",
+          "tu_khoa": [
+            "tưởng tượng",
+            "sáng tạo",
+            "yêu mẹ",
+            "thương mẹ",
+            "tình yêu",
+            "thông minh"
+          ],
+          "goi_y": "Nghĩ ra được trò ấy, em bé là người thế nào?"
+        }
+      ],
+      "evidence": [
+        "Con sẽ làm mây, còn mẹ làm trăng.",
+        "Hai bàn tay con che lấy mẹ, và mái nhà mình sẽ là trời xanh."
+      ],
+      "explanation": "Trò chơi của em bé hay hơn vì có mẹ: con là mây, mẹ là trăng, hai mẹ con ở bên nhau dưới mái nhà. Em vừa được chơi vừa không phải xa mẹ. Điều đó cho thấy trí tưởng tượng và tình yêu mẹ của em."
+    },
+    {
+      "id": "73420082-41e0-598d-8bb7-17732209e220",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp ẩn dụ trong dòng thơ “Con sẽ làm sóng, còn mẹ làm một bến bờ xa lạ”.",
+      "rubric": [
+        {
+          "y": "Chỉ ra: sóng là hình ảnh đứa con, bến bờ là hình ảnh người mẹ",
+          "tu_khoa": [
+            "sóng là con",
+            "sóng chỉ con",
+            "con là sóng",
+            "mẹ là bờ",
+            "mẹ là bến",
+            "bến bờ là mẹ",
+            "người mẹ",
+            "đứa con"
+          ],
+          "goi_y": "Hai hình ảnh thiên nhiên ấy thay cho ai?"
+        },
+        {
+          "y": "Gợi tấm lòng bao dung, luôn đón con của mẹ",
+          "tu_khoa": [
+            "bao dung",
+            "che chở",
+            "chở che",
+            "rộng lớn",
+            "bao la",
+            "đón con",
+            "chờ đón",
+            "dịu dàng"
+          ],
+          "goi_y": "Sóng chạy bao xa rồi cũng về đâu? Nơi ấy đón sóng thế nào?"
+        },
+        {
+          "y": "Ca ngợi tình mẹ con gắn bó, không thể tách rời",
+          "tu_khoa": [
+            "gắn bó",
+            "không thể tách rời",
+            "tình mẹ con",
+            "tình mẫu tử",
+            "thiêng liêng",
+            "bất diệt",
+            "vĩnh cửu"
+          ],
+          "goi_y": "Có bao giờ sóng thiếu bờ không? Điều đó nói gì về hai mẹ con?"
+        }
+      ],
+      "evidence": [
+        "Con sẽ làm sóng, còn mẹ làm một bến bờ xa lạ.",
+        "Con lăn, lăn hoài, rồi oà vỡ trong lòng mẹ, cười giòn tan."
+      ],
+      "explanation": "Đây là phép ẩn dụ: sóng chỉ đứa con hiếu động, bến bờ chỉ người mẹ bao dung luôn đón con về. Sóng và bờ không tách rời nhau, nên hình ảnh ấy ca ngợi tình mẹ con gắn bó, thiêng liêng."
+    },
+    {
+      "id": "57c8d819-20d5-5688-ae8d-8cf953aa8afa",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Có khi nào em phải chọn giữa cuộc vui với bạn bè và thời gian bên gia đình? Viết đoạn văn (khoảng 5–7 dòng) nêu suy nghĩ của em.",
+      "rubric": [
+        {
+          "y": "Nêu một tình huống hoặc lựa chọn cụ thể",
+          "tu_khoa": [
+            "có lần",
+            "một lần",
+            "hôm ấy",
+            "hôm đó",
+            "bạn rủ",
+            "cuối tuần",
+            "sinh nhật"
+          ],
+          "goi_y": "Chuyện ấy xảy ra khi nào? Hai bên là gì?"
+        },
+        {
+          "y": "Giải thích lựa chọn của em",
+          "tu_khoa": [
+            "vì",
+            "bởi",
+            "em chọn",
+            "em quyết định",
+            "em nghĩ",
+            "theo em"
+          ],
+          "goi_y": "Điều gì khiến em nghiêng về một phía?"
+        },
+        {
+          "y": "Rút ra điều em nghĩ về gia đình hoặc cách cân bằng",
+          "tu_khoa": [
+            "gia đình",
+            "cân bằng",
+            "bố mẹ",
+            "yêu thương",
+            "quan trọng",
+            "sắp xếp",
+            "dành thời gian"
+          ],
+          "goi_y": "Em bé trong thơ tìm ra cách để không mất bên nào. Còn em?"
+        }
+      ],
+      "evidence": [
+        "Nhưng con biết một trò hay hơn, mẹ ạ."
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: một tình huống cụ thể, lựa chọn của em kèm lí do, và điều em rút ra, ví dụ có thể sắp xếp để vừa vui với bạn vừa dành thời gian cho gia đình, như em bé nghĩ ra trò chơi có mẹ."
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "slug": "cuoi-ki-1-lop-6-de-06",
+  "mau": "cuoi-ki-1-lop-6-2026",
+  "ten": "Cuối kì I lớp 6 · Đề luyện 6",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản và câu hỏi do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-vuon-cua-ong",
+        "title": "Vườn của ông",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue soạn cho đề luyện",
+        "license": "original",
+        "license_note": "Văn bản do nhóm soạn với trợ giúp của AI, không trích từ tác phẩm có sẵn.",
+        "genre": "tho",
+        "grade": 6,
+        "body": "Vườn ông rộng có bao nhiêu,\nMà ôm đủ cả nắng chiều, gió mai.\nHàng cau đứng thẳng vươn vai,\nGiàn trầu bám lấy tường dài quanh sân.\n\nÔng đi khẽ nhón bàn chân,\nNghe trong đất ấm, hạt dần cựa ra.\nBàn tay sần tựa vỏ na,\nMà nâng nụ bưởi như là nâng em.\n\nTrái na mở mắt hé xem,\nChim sâu ríu rít gọi thêm bạn về.\nÔng ngồi kể chuyện đồng quê,\nCây nghiêng tán lá, ghé kề tai nghe.\n\nMai này khôn lớn, mùa hè,\nEm về tưới gốc cây che ông ngồi."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "e63884a9-98fb-58d0-9154-735af361e90d",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Phương thức biểu đạt chính: biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Bài thơ có tả, có kể, nhưng tả và kể để làm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Mà nâng nụ bưởi như là nâng em."
+      ],
+      "explanation": "Phương thức biểu đạt chính là biểu cảm. Khu vườn và việc làm của ông được tả, được kể để bộc lộ tình yêu quý của người cháu dành cho ông."
+    },
+    {
+      "so": 2,
+      "id": "9afaab32-45c3-533a-b3ca-5a8cb2ae395f",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ và chỉ ra cách ngắt nhịp của dòng thơ “Hàng cau đứng thẳng vươn vai”.",
+      "rubric": [
+        {
+          "y": "Thể thơ lục bát",
+          "tu_khoa": [
+            "lục bát"
+          ],
+          "goi_y": "Em đếm số tiếng của từng cặp dòng thơ.",
+          "trong_so": 1
+        },
+        {
+          "y": "Ngắt nhịp 2/2/2",
+          "tu_khoa": [
+            "2/2/2",
+            "hàng cau / đứng thẳng / vươn vai",
+            "hàng cau/đứng thẳng/vươn vai",
+            "nhịp chẵn",
+            "hai hai hai",
+            "4/2",
+            "2/4"
+          ],
+          "goi_y": "Đọc chậm dòng thơ và gạch chéo ở chỗ em nghỉ hơi.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Hàng cau đứng thẳng vươn vai,"
+      ],
+      "explanation": "Bài thơ viết theo thể lục bát. Dòng “Hàng cau / đứng thẳng / vươn vai” ngắt nhịp 2/2/2, nhịp chẵn quen thuộc của lục bát."
+    },
+    {
+      "so": 3,
+      "id": "73276338-c892-5e78-8e0c-910ec2880447",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm từ láy trong dòng thơ “Chim sâu ríu rít gọi thêm bạn về” và cho biết từ ấy gợi tả điều gì.",
+      "rubric": [
+        {
+          "y": "Từ láy: “ríu rít”",
+          "tu_khoa": [
+            "ríu rít"
+          ],
+          "goi_y": "Hai tiếng nào đứng cạnh nhau có âm đầu giống nhau?",
+          "trong_so": 1
+        },
+        {
+          "y": "Gợi tả tiếng chim trong, vui, liên tiếp không dứt",
+          "tu_khoa": [
+            "tiếng chim",
+            "âm thanh",
+            "tiếng hót",
+            "tiếng kêu",
+            "vui tai",
+            "rộn ràng",
+            "vui vẻ",
+            "liên tiếp"
+          ],
+          "goi_y": "Từ ấy giúp em nhìn thấy hay nghe thấy? Nghe như thế nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chim sâu ríu rít gọi thêm bạn về."
+      ],
+      "explanation": "Từ láy là “ríu rít”. Từ này gợi tả âm thanh: tiếng chim trong, vui, nối tiếp nhau, làm khu vườn rộn ràng."
+    },
+    {
+      "so": 4,
+      "id": "9170a462-4b0d-5ba6-b995-6667a2a35249",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Giải thích nghĩa của từ “sần” trong dòng thơ “Bàn tay sần tựa vỏ na”.",
+      "rubric": [
+        {
+          "y": "“Sần”: bề mặt nổi nhiều nốt nhỏ, thô ráp, không nhẵn",
+          "tu_khoa": [
+            "thô ráp",
+            "ráp",
+            "không nhẵn",
+            "không mịn",
+            "xù xì",
+            "gồ ghề",
+            "nổi nốt",
+            "nổi cục",
+            "chai sạn"
+          ],
+          "goi_y": "Em hình dung sờ tay lên vỏ một quả na: cảm giác thế nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Bàn tay sần tựa vỏ na,"
+      ],
+      "explanation": "“Sần” nghĩa là bề mặt thô ráp, nổi nhiều nốt nhỏ, không nhẵn. Vỏ na chính là gợi ý để hiểu nghĩa từ này: bàn tay ông thô ráp vì làm vườn lâu năm."
+    },
+    {
+      "so": 5,
+      "id": "ee54aa2e-1127-5774-9c9f-cf286ff0f47d",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp so sánh trong hai dòng thơ: “Bàn tay sần tựa vỏ na, / Mà nâng nụ bưởi như là nâng em.”",
+      "rubric": [
+        {
+          "y": "Chỉ ra: bàn tay ông được ví với vỏ na; nâng nụ bưởi được ví với nâng em (cháu)",
+          "tu_khoa": [
+            "ví với",
+            "ví như",
+            "so sánh bàn tay",
+            "so sánh với",
+            "được so sánh",
+            "giống như"
+          ],
+          "goi_y": "Tìm các từ “tựa”, “như là” rồi xem mỗi từ nối hai điều gì.",
+          "trong_so": 1
+        },
+        {
+          "y": "Cho thấy bàn tay ông thô ráp vì một đời lao động vất vả",
+          "tu_khoa": [
+            "vất vả",
+            "lao động",
+            "chai sạn",
+            "thô ráp",
+            "chăm chỉ",
+            "cần cù",
+            "lam lũ",
+            "chịu khó"
+          ],
+          "goi_y": "Vì sao tay ông lại sần như thế?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm nổi bật sự dịu dàng, tình yêu thương của ông với cây và với cháu",
+          "tu_khoa": [
+            "yêu thương",
+            "dịu dàng",
+            "nhẹ nhàng",
+            "nâng niu",
+            "trìu mến",
+            "thương cháu",
+            "yêu cháu"
+          ],
+          "goi_y": "Bàn tay ấy chạm vào nụ hoa bằng thái độ nào? Thái độ ấy ông còn dành cho ai?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Bàn tay sần tựa vỏ na,",
+        "Mà nâng nụ bưởi như là nâng em."
+      ],
+      "explanation": "Có hai so sánh: bàn tay ông sần “tựa vỏ na”, và ông nâng nụ bưởi “như là nâng em”. So sánh thứ nhất cho thấy bàn tay thô ráp vì lao động vất vả; so sánh thứ hai làm nổi bật sự dịu dàng, yêu thương ông dành cho cây và cho cháu."
+    },
+    {
+      "so": 6,
+      "id": "99537ae6-52bd-5525-82bd-94ee7091b2ac",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Nêu nội dung chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Hình ảnh khu vườn đầy sức sống dưới bàn tay chăm sóc của ông",
+          "tu_khoa": [
+            "chăm sóc",
+            "chăm chút",
+            "chăm bón",
+            "sức sống",
+            "tươi tốt",
+            "yêu cây",
+            "yêu thiên nhiên",
+            "vun trồng"
+          ],
+          "goi_y": "Nhờ ai mà khu vườn có đủ cau, trầu, na, bưởi như vậy?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tình yêu thương, gắn bó giữa ông và cháu",
+          "tu_khoa": [
+            "tình ông cháu",
+            "ông và cháu",
+            "yêu ông",
+            "thương ông",
+            "kính yêu",
+            "biết ơn",
+            "yêu thương",
+            "gắn bó"
+          ],
+          "goi_y": "Hai dòng cuối cho thấy người cháu muốn làm gì cho ông?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Ông ngồi kể chuyện đồng quê,",
+        "Em về tưới gốc cây che ông ngồi."
+      ],
+      "explanation": "Bài thơ tả khu vườn đầy sức sống nhờ ông chăm sóc, qua đó ca ngợi người ông cần cù, dịu dàng và thể hiện tình ông cháu gắn bó."
+    },
+    {
+      "so": 7,
+      "id": "33846853-435d-5565-b14a-5c123a9579ed",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn ngắn (khoảng 5–7 dòng) ghi lại cảm xúc của em về bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Nêu được cảm xúc của em về bài thơ",
+          "tu_khoa": [
+            "xúc động",
+            "yêu thích",
+            "rất thích",
+            "ấm áp",
+            "bồi hồi",
+            "thấm thía",
+            "thương ông",
+            "kính yêu"
+          ],
+          "goi_y": "Người ông trong bài để lại trong em tình cảm gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Chỉ ra từ ngữ, hình ảnh gợi nên cảm xúc ấy",
+          "tu_khoa": [
+            "hình ảnh",
+            "câu thơ",
+            "dòng thơ",
+            "chi tiết",
+            "so sánh",
+            "nhân hoá"
+          ],
+          "goi_y": "Em ấn tượng nhất chỗ nào? Hãy nêu ra và nói vì sao.",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ với ông bà, người thân hoặc việc làm của em",
+          "tu_khoa": [
+            "ông em",
+            "ông của em",
+            "ông bà",
+            "bà em",
+            "em sẽ",
+            "giúp ông",
+            "ông nội",
+            "ông ngoại"
+          ],
+          "goi_y": "Bài thơ làm em nghĩ đến ai trong nhà, muốn làm gì cho người ấy?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Mà nâng nụ bưởi như là nâng em.",
+        "Em về tưới gốc cây che ông ngồi."
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: cảm xúc của em (ví dụ xúc động, kính yêu ông), hình ảnh gợi cảm xúc ấy (ví dụ bàn tay sần mà “nâng nụ bưởi như là nâng em”) và một liên hệ với người thân hay việc em sẽ làm."
+    }
+  ]
+}

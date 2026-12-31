@@ -3,13 +3,15 @@ import { api, type Genre, type PassageSummary } from "../api";
 import { ErrorBox, Loading, useAsync } from "../components/common";
 import { Books } from "../components/Books";
 import { GenreIcon } from "../components/GenreIcon";
-import { Icon, Search } from "../components/icons";
+import { ArrowRight, BookOpenCheck, Icon, Search } from "../components/icons";
 import { PassageRow, realAuthor, useOpening } from "../components/PassageRow";
 import { Sec } from "../components/Sec";
 import { fold } from "../examBank";
 import { GENRES, genreName } from "../labels";
 import { currentLevel, lowKeyExams, recommend } from "../progress";
 import { useProgress } from "../store";
+import { TEXTBOOK_APPROVED } from "../giang";
+import { useServerStatus } from "../serverStatus";
 
 /**
  * Thư viện chia theo độ khó so với chính em (vừa sức, khó hơn, dễ hơn) thay cho con số "Mức 3".
@@ -17,6 +19,7 @@ import { useProgress } from "../store";
  */
 export function Library() {
   const { progress } = useProgress();
+  const { demo } = useServerStatus();
   const [search, setSearch] = useSearchParams();
   const genre = GENRES.find((g) => g === search.get("the-loai")) ?? null;
   const grade = [6, 7, 8, 9].find((g) => String(g) === search.get("lop")) ?? null;
@@ -88,6 +91,13 @@ export function Library() {
           ))}
         </div>
       </div>
+      {(demo || TEXTBOOK_APPROVED) && !text.trim() && (grade ?? progress.profile?.grade ?? 6) === 6 && (
+        <Link className="textbook-link" to="/thu-vien/sach-lop-6">
+          <span className="tile-icon"><Icon as={BookOpenCheck} size={22} /></span>
+          <span><b>Theo sách Ngữ văn 6</b><span className="muted">Chọn bài theo đúng thứ tự học trên lớp</span></span>
+          <Icon as={ArrowRight} size={20} />
+        </Link>
+      )}
       {loading && <Loading />}
       {error && <ErrorBox message={error} onRetry={reload} />}
       {data && list.length === 0 && <p className="muted">Chưa có bài nào khớp. Em thử từ khác, thể loại hoặc lớp khác nhé.</p>}

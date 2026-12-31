@@ -3,11 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, type AnswerIn, type GradedAnswer, type GradeResult, type HintResult } from "../api";
 import { ErrorBox, Loading, useAsync } from "../components/common";
-import { NO_HINT, type HintState } from "../components/HintPanel";
+import { NO_HINT, withHint, type HintState } from "../components/HintPanel";
 import { ReviseFooter } from "../components/ReviseFooter";
 import { LiveInvite } from "../components/LiveInvite";
 import { CountUp } from "../components/CountUp";
 import { ScoreTeacher } from "../components/ScoreTeacher";
+import { useExplain } from "../useExplain";
+import { hintMarks, lessonOf } from "../chuaBai";
 import { momentOf, useCompanion, useCompanionPlace } from "../companion";
 import { BottomSheet, NARROW_QUERY, useMediaQuery } from "../components/BottomSheet";
 import { PassageView } from "../components/PassageView";
@@ -111,8 +113,11 @@ export function Practice() {
   const [firstScores, setFirstScores] = useState<Record<string, number>>({});
   const [firstDrafts, setFirstDrafts] = useState<Record<string, Draft>>({});
   const [hints, setHints] = useState<Record<string, HintState>>({});
+  /** Em đã bắt đầu để cô chữa từng câu: cô rời thẻ điểm, tới đứng ở câu đang mở. */
+  const [walk, setWalk] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [cardError, setCardError] = useState<Record<string, string | null>>({});
+  const told = useExplain(lanLam, member?.token);
   const narrow = useMediaQuery(NARROW_QUERY);
   const panelHeading = useRef<HTMLHeadingElement>(null);
   const [scale, setScale] = useTextScale();
@@ -134,6 +139,7 @@ export function Practice() {
     setCardError({});
     setActive(0);
     setChange(null);
+    setWalk(!!saved);
   }, [id]);
 
   // Ghi lại bài đang sửa sau mỗi thay đổi; hết câu chờ sửa thì xoá.
@@ -199,6 +205,7 @@ export function Practice() {
       justGraded.current = true;
       react(momentOf(r.score));
       setResult(r);
+      setWalk(false);
       // Mở sẵn câu đầu tiên còn được sửa; đúng hết thì về câu 1.
       setActive(Math.max(0, questions.findIndex((q) => r.results.some((x) => x.question_id === q.id && x.trang_thai === "cho_sua"))));
       setLanLam(r.lan_lam ?? null);
@@ -236,7 +243,7 @@ export function Practice() {
       const got = r.results.find((x) => x.question_id === qid);
       if (got) {
         replaceResult(qid, () => ({ ...got.lan_sua, trang_thai: "da_sua" }));
-        react(scoreTone(got.lan_sua.score) === "good" ? "sua-dung" : "sua-chua");
+        setWalk(true);
         update((pr) => recordRevision(pr, p.id, qid, got.lan_sua.score));
       }
       setLanLam(r.lan_lam);
@@ -262,10 +269,14 @@ export function Practice() {
           trang_thai: "bo_sua",
           correct_index: got.correct_index,
           explanation: got.explanation,
+          dap_an: got.dap_an,
+          loi_co: got.loi_co,
+          giai: got.giai,
           expected_evidence: got.expected_evidence,
           cham_y: old.cham_y ?? got.cham_y_day_du,
         }));
         setDrafts((m) => ({ ...m, [qid]: firstDrafts[qid] ?? m[qid] }));
+        setWalk(true);
       }
       setLanLam(r.lan_lam);
       setScoreAfter(r.score_sau_sua);
@@ -279,6 +290,8 @@ export function Practice() {
   /** Xin gợi ý bậc `level` cho câu chờ sửa. Bậc 2 gửi kèm bản nháp hiện tại (máy chủ không lưu). */
   const askHint = async (qid: string, level: 1 | 2 | 3) => {
     if (!lanLam) return;
+    // Bậc đã xem: cô khoanh lại chỗ đó, không hỏi máy chủ lần nữa.
+    if (hints[qid]?.byLevel[level]) return setHints((m) => ({ ...m, [qid]: { ...m[qid], now: level } }));
     setBusy(qid);
     setCardError((m) => ({ ...m, [qid]: null }));
     try {
@@ -286,13 +299,23 @@ export function Practice() {
       const h: HintResult = await api.hint(qid, body, member?.token);
       setHints((m) => {
         const old = m[qid] ?? NO_HINT;
-        return { ...m, [qid]: { seen: Math.max(old.seen, level), byLevel: { ...old.byLevel, [level]: h } } };
+        return { ...m, [qid]: withHint(old, level, h) };
       });
     } catch (e) {
       failCard(qid, e);
     } finally {
       setBusy(null);
     }
+  };
+
+  /** Lượt sửa không dùng được nữa: về lúc chưa nộp, giữ nguyên câu trả lời đã viết. */
+  const redo = () => {
+    writeSaved(id, null);
+    setResult(null);
+    setLanLam(null);
+    setHints({});
+    setCardError({});
+    setWalk(false);
   };
 
   const finishReading = () => {
@@ -310,6 +333,7 @@ export function Practice() {
   const goTo = (i: number) => {
     if (i < 0 || i >= questions.length) return;
     setActive(i);
+    if (result) setWalk(true);
     const smooth = !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     requestAnimationFrame(() =>
       document.getElementById(`cau-${questions[i].id}`)?.scrollIntoView?.({ behavior: smooth ? "smooth" : "auto", block: "start" }),
@@ -343,12 +367,13 @@ export function Practice() {
         draft={draftOf(q.id)}
         active={i === active}
         result={resultOf(q.id)}
-        onActivate={() => setActive(i)}
+        onActivate={() => { if (i !== active && result) setWalk(true); setActive(i); }}
         onChange={(d) => onDraftChange(i, d)}
         footer={<ReviseFooter
           r={resultOf(q.id)}
           first={firstScores[q.id]}
           canRevise={!!lanLam}
+          explain={resultOf(q.id) && told(resultOf(q.id)!).explain}
           isPoem={p.genre === "tho"}
           hint={hints[q.id] ?? NO_HINT}
           busy={busy === q.id}
@@ -357,7 +382,12 @@ export function Practice() {
           changed={isAnswered(q.id)}
           onRevise={() => revise(q.id)}
           onSkip={() => skip(q.id)}
-          onHint={(l) => { setActive(i); askHint(q.id, l); }}
+          sentences={p.sentences}
+          prompt={q.prompt}
+          here={walk && i === active}
+          onNext={i < questions.length - 1 ? () => goTo(i + 1) : undefined}
+          onRedo={redo}
+          onHint={(l) => { setActive(i); setWalk(true); void askHint(q.id, l); }}
         />}
       />
     </div>
@@ -406,9 +436,15 @@ export function Practice() {
       inClass={!!member}
       stored={result.stored !== false}
       fallback={result.results.some((r) => r.cham_y?.du_phong)}
+      onWalk={walk || !result.results.some((r) => r.trang_thai) ? undefined : () => goTo(0)}
     />
   );
   const currentHint = current ? hints[current.id] : undefined;
+  const lesson = walk && current && currentResult?.trang_thai
+    ? lessonOf({
+      ...told(currentResult), hint: currentHint, sentences: p.sentences, isPoem: p.genre === "tho", prompt: current.prompt,
+    })
+    : null;
 
   return (
     <div className="practice-page" style={{ ...scaleStyle(scale), ...splitStyle(left) }}>
@@ -419,7 +455,7 @@ export function Practice() {
       </div>
       {narrow && summaryCard}
       <div ref={splitBox} className={`practice${phase === "doc" ? " reading" : ""}${narrow ? " narrow" : ""}`}>
-        <article className="card reader" aria-label="Văn bản">
+        <article className="card reader" aria-label="Văn bản" tabIndex={canEdit ? undefined : 0}>
           <p className="reader-kind" data-genre={p.genre}><span className="genre-word">{genreName[p.genre]}</span> lớp {p.grade}, mức {p.level}</p>
           <h1>{p.title}</h1>
           {p.genre !== "tho" && byline && <p className="muted small">{byline}</p>}
@@ -439,13 +475,15 @@ export function Practice() {
             </div>
           )}
           <PassageView
+            luot={`bai|${p.id}`}
             sentences={p.sentences}
             isPoem={p.genre === "tho"}
             byline={byline}
             highlights={current ? draftOf(current.id).highlights : []}
             expected={currentResult?.expected_evidence ?? []}
-            hinted={currentPending ? currentHint?.byLevel[3]?.can_cu ?? [] : []}
-            focusPara={currentPending ? currentHint?.byLevel[1]?.doan ?? null : null}
+            {...hintMarks(currentPending ? currentHint : null)}
+            lesson={lesson}
+            onBack={narrow ? undefined : () => goTo(active)}
             onHighlightsChange={canEdit ? setHighlights : undefined}
           />
           {phase === "doc" && (
@@ -493,11 +531,11 @@ export function Practice() {
 const cheer = (score: number) =>
   ({ good: "Tuyệt vời! Em đọc rất chắc bài này.", mid: "Tốt lắm! Em đã nắm được phần lớn bài.", low: "Em đã làm xong bài. Mình xem lại từng câu nhé." })[scoreTone(score)];
 
-function ResultSummary({ score, after, pending, change, inClass, stored, fallback }: { score: number; after: number | null; pending: number; change: LevelChange; inClass: boolean; stored: boolean; fallback: boolean }) {
+function ResultSummary({ score, after, pending, change, inClass, stored, fallback, onWalk }: { score: number; after: number | null; pending: number; change: LevelChange; inClass: boolean; stored: boolean; fallback: boolean; /** Mời cô chữa từng câu; đã chữa rồi thì thôi. */ onWalk?: () => void }) {
   return (
     <div className="card mark-box" id="ket-qua" aria-live="polite">
       <h2 className="mark-score">
-        <ScoreTeacher score={after ?? score} />
+        {onWalk && <ScoreTeacher score={after ?? score} />}
         {after !== null
           ? <><span className="mark-cap">Lần đầu {pctFine(score)} → sau sửa </span><span className="mark-num"><CountUp value={after} format={pctFine} /></span></>
           : <><span className="mark-cap">Kết quả: </span><span className="mark-num"><CountUp value={score} format={pct} /></span></>}
@@ -509,6 +547,7 @@ function ResultSummary({ score, after, pending, change, inClass, stored, fallbac
         ) : (
           <p>Chọn từng câu để xem căn cứ đúng được tô vàng trong bài đọc.</p>
         )}
+        {onWalk && <div><button type="button" className="btn primary" onClick={onWalk}>Chữa từng câu</button></div>}
         {change && change.to > change.from && <p><b>Lên mức {change.to}!</b> Bài tiếp theo sẽ khó hơn một chút.</p>}
         {change && change.to < change.from && <p>Mình củng cố lại ở mức {change.to} vài bài nhé. Đọc chắc ở mức này sẽ giúp em lên lại nhanh hơn.</p>}
         <p className="small muted">Điểm ước tính, do máy chấm.</p>

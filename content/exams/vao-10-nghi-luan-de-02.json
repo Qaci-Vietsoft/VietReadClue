@@ -1,0 +1,227 @@
+{
+  "slug": "vao-10-nghi-luan-de-02",
+  "mau": "vao-10-nghi-luan-2026",
+  "ten": "Vào 10, nghị luận · Đề luyện 2",
+  "ky_thi": "vao_10",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-cai-dong-ho",
+        "title": "Cái đồng hồ của người Việt Nam (trích)",
+        "author": "Phan Khôi",
+        "source": "Phụ nữ tân văn, 1931, https://vi.wikisource.org/wiki/Cái_đồng_hồ_của_người_Việt_Nam",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1959, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in. Đã sửa lỗi gõ của nguồn: \"ấy là cái đồng hồ\" thành \"Ấy là cái đồng hồ\".",
+        "genre": "nghi_luan",
+        "grade": 9,
+        "in_textbook": false,
+        "body": "Người nước Mỹ nước Anh có chung một câu tục ngữ rằng: Thì giờ tức là tiền bạc. Câu ấy có lắm ý hay. Nói chính cái thì giờ ấy là vật làm ra tiền bạc, phí thì giờ không khác gì phí tiền bạc, một cái ý hay; hoặc nói cái giá trị của thì giờ cũng bằng của tiền bạc, tiếc thì giờ như tiếc tiền bạc, ấy lại một cái ý hay nữa. Tổng chi đàng nào cũng là khuyên người ta phải coi thì giờ là quý, như ta nói: Một tấc bóng, một tấc vàng.\nĐã coi thì giờ quý như tiền bạc, cho nên dùng thì giờ cũng phải như dùng tiền bạc. Nghĩa là dùng tiền bạc phải có mực nhứt định, phải biết hạn chế, thì dùng thì giờ cũng phải có mực nhứt định, cũng phải biết hạn chế. Đó lại là một ý hay hiểu bên ngoài lời nói nữa vậy.\nPhàm vật trời sanh ra hay người chế tạo ra, đều có chỗ dùng của nó. Con heo để ăn thịt cũng như con ngựa để cỡi; cây bút để viết cũng như cây dù để che mưa. Phàm vật, hễ ta dùng không trúng chỗ dùng của nó thì tự nó thành ra vô ý nghĩa, mà ta cũng không nhận lãnh được sự ích lợi bởi nó mà ra.\nDo hai nghĩa trên đó: một nghĩa tiếc thì giờ, một nghĩa sắm vật ra để lợi dụng, mà người Tây mới chế ra cái đồng hồ.\nCái đồng hồ trong tay người Âu Mỹ là để làm mực thước cho sự dùng thì giờ, cũng như cuốn sổ dự toán, cuốn sổ lưu thủy để làm mực thước cho sự dùng tiền bạc. Trong nhà nào đã sắm ra sổ dự toán và sổ lưu thủy thì mọi sự tiêu dùng hằng năm hằng ngày của nhà ấy không bỏ lọt ra ngoài sổ được; nghĩa là đã có sổ thì sổ phải cho đúng. Đằng nầy, không có đồng hồ thì thôi; đã có đồng hồ thì cũng phải cho đúng. Ấy là cái đồng hồ của người Tây.",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "e64e41f1-764b-5063-8f90-2dd50266c427",
+      "origin": "ai",
+      "dang": "luan_de_luan_diem",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Đoạn trích bàn về vấn đề gì?",
+      "rubric": [
+        {
+          "y": "Bàn về việc quý và dùng thì giờ có chừng mực, qua cái đồng hồ",
+          "tu_khoa": [
+            "thì giờ",
+            "thời gian",
+            "giờ giấc"
+          ],
+          "goi_y": "Đồng hồ được làm ra để đo cái gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Đã coi thì giờ quý như tiền bạc, cho nên dùng thì giờ cũng phải như dùng tiền bạc."
+      ],
+      "explanation": "Từ tục ngữ và cái đồng hồ, tác giả bàn về cách coi trọng và sử dụng thì giờ."
+    },
+    {
+      "so": 2,
+      "id": "b8b045de-e81f-53a0-b72e-cf0f61903fcf",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai câu nói quen thuộc về giá trị của thì giờ được dẫn trong đoạn trích.",
+      "rubric": [
+        {
+          "y": "“Thì giờ tức là tiền bạc” và “Một tấc bóng, một tấc vàng”",
+          "tu_khoa": [
+            "tức là tiền bạc",
+            "một tấc bóng"
+          ],
+          "goi_y": "Một câu của người Mỹ, người Anh; một câu là của ta.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Người nước Mỹ nước Anh có chung một câu tục ngữ rằng: Thì giờ tức là tiền bạc.",
+        "Một tấc bóng, một tấc vàng."
+      ],
+      "explanation": "Đó là câu “Thì giờ tức là tiền bạc” và câu “Một tấc bóng, một tấc vàng”."
+    },
+    {
+      "so": 3,
+      "id": "3def320f-ff50-5bc3-bfb8-bd9c91e06d0d",
+      "origin": "ai",
+      "dang": "luan_de_luan_diem",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Tác giả nêu các ví dụ “Con heo để ăn thịt cũng như con ngựa để cỡi; cây bút để viết cũng như cây dù để che mưa” để làm gì?",
+      "rubric": [
+        {
+          "y": "Làm bằng chứng cho lí lẽ: vật nào cũng có công dụng riêng, phải dùng cho đúng",
+          "tu_khoa": [
+            "bằng chứng",
+            "dẫn chứng",
+            "chứng minh",
+            "làm rõ",
+            "làm sáng tỏ",
+            "minh hoạ",
+            "minh họa",
+            "công dụng riêng"
+          ],
+          "goi_y": "Câu văn đứng ngay trước nêu nhận xét gì về mọi vật?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lập luận gần gũi, dễ hiểu, dẫn dắt tới công dụng của cái đồng hồ",
+          "tu_khoa": [
+            "gần gũi",
+            "dễ hiểu",
+            "thuyết phục",
+            "cụ thể",
+            "dẫn dắt",
+            "chặt chẽ",
+            "quen thuộc"
+          ],
+          "goi_y": "Con heo, cây bút là những thứ xa lạ hay ai cũng biết? Điều đó có lợi gì cho người viết?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Phàm vật trời sanh ra hay người chế tạo ra, đều có chỗ dùng của nó."
+      ],
+      "explanation": "Các ví dụ quen thuộc làm sáng tỏ lí lẽ “vật nào cũng có chỗ dùng”, từ đó người đọc dễ chấp nhận ý tiếp theo về cái đồng hồ."
+    },
+    {
+      "so": 4,
+      "id": "60c92555-197c-54ea-9adf-6ade32bd9e6b",
+      "origin": "ai",
+      "dang": "nghia_tu_cau",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về ý kiến: “Cái đồng hồ trong tay người Âu Mỹ là để làm mực thước cho sự dùng thì giờ”?",
+      "rubric": [
+        {
+          "y": "Đồng hồ là căn cứ để sắp xếp, đo đếm việc dùng thời gian",
+          "tu_khoa": [
+            "căn cứ",
+            "thước đo",
+            "sắp xếp",
+            "kế hoạch",
+            "đo đếm",
+            "chuẩn mực",
+            "kiểm soát",
+            "tính toán",
+            "chuẩn để đo",
+            "giữ đúng giờ",
+            "đúng giờ"
+          ],
+          "goi_y": "Thợ mộc dùng thước để làm gì? Hãy chuyển ý ấy sang việc trong ngày.",
+          "trong_so": 1
+        },
+        {
+          "y": "Có đồng hồ thì phải sống đúng giờ, có kỉ luật, không phải đeo cho đẹp",
+          "tu_khoa": [
+            "đúng giờ",
+            "kỉ luật",
+            "kỷ luật",
+            "nguyên tắc",
+            "trang sức",
+            "làm đẹp",
+            "không lãng phí",
+            "nghiêm túc"
+          ],
+          "goi_y": "Nếu đeo đồng hồ mà vẫn trễ hẹn thì món đồ ấy còn đúng nghĩa không?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Cái đồng hồ trong tay người Âu Mỹ là để làm mực thước cho sự dùng thì giờ"
+      ],
+      "explanation": "“Mực thước” là chuẩn để đo. Đồng hồ giúp người ta tính và giữ đúng giờ, giống sổ sách giúp giữ tiền. Đeo đồng hồ mà không trọng giờ giấc thì uổng món đồ ấy."
+    },
+    {
+      "so": 5,
+      "id": "b3131aca-cfb7-5480-876d-cb849beb4921",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ đoạn trích, hãy viết khoảng 5–7 dòng về cách em sử dụng thời gian mỗi ngày và một điều em muốn thay đổi.",
+      "rubric": [
+        {
+          "y": "Kể thật cách mình đang dùng thời gian",
+          "tu_khoa": [
+            "buổi tối",
+            "buổi sáng",
+            "sau giờ học",
+            "điện thoại",
+            "chơi game",
+            "em thường"
+          ],
+          "goi_y": "Tối qua em đã làm những gì từ lúc ăn cơm xong?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu điều muốn thay đổi",
+          "tu_khoa": [
+            "em sẽ",
+            "lập kế hoạch",
+            "thời gian biểu",
+            "bớt",
+            "giảm",
+            "đúng giờ",
+            "dậy sớm"
+          ],
+          "goi_y": "Khoảng nào trong ngày trôi qua mà em thấy tiếc nhất?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lí giải vì sao cần thay đổi",
+          "tu_khoa": [
+            "vì",
+            "bởi",
+            "lãng phí",
+            "không lấy lại",
+            "hiệu quả",
+            "sức khoẻ",
+            "sức khỏe",
+            "ước mơ"
+          ],
+          "goi_y": "Nếu giữ nguyên thói quen cũ một năm nữa thì sao?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Tổng chi đàng nào cũng là khuyên người ta phải coi thì giờ là quý"
+      ],
+      "explanation": "Đoạn viết nên thành thật, nêu một thay đổi nhỏ làm được ngay và lí do."
+    }
+  ]
+}

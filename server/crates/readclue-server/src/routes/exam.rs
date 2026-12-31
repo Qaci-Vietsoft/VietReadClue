@@ -28,6 +28,8 @@ pub(super) struct ExamRow {
     pub answer_note: Option<String>,
     pub writing_note: Option<String>,
     pub unverified: bool,
+    /// Tác giả của các văn bản không do nhóm tự viết, để ghi đúng công khi câu hỏi do AI soạn.
+    pub real_authors: Option<String>,
     /// Lớp của đề (đề vào 10 là lớp 9); đề nạp trước khi có cột này thì trống.
     pub grade: Option<i16>,
 }
@@ -91,6 +93,7 @@ impl ExamState {
             },
             "nguon": self.nguon(),
             "khoi": self.row.grade, "ky_thi": self.row.exam_kind, "loai": self.row.exam_source,
+            "tac_gia_that": self.row.real_authors,
         })
     }
 
@@ -108,7 +111,8 @@ impl ExamState {
 
 const EXAM_COLS: &str = "e.id, e.slug, e.title, e.template_id, e.exam_kind, e.exam_source, e.exam_year, e.region, e.issuer, e.source_url,
     e.cross_check_url, e.verification, e.answer_source, e.answer_note, e.writing_note, e.grade,
-    EXISTS (SELECT 1 FROM exam_passages ep JOIN passages p ON p.id = ep.passage_id WHERE ep.exam_id = e.id AND p.license = 'unverified') AS unverified";
+    EXISTS (SELECT 1 FROM exam_passages ep JOIN passages p ON p.id = ep.passage_id WHERE ep.exam_id = e.id AND p.license = 'unverified') AS unverified,
+    (SELECT string_agg(DISTINCT p.author, ', ') FROM exam_passages ep JOIN passages p ON p.id = ep.passage_id WHERE ep.exam_id = e.id AND p.license <> 'original') AS real_authors";
 
 /// Đọc mọi đề (hoặc một đề) và tính trạng thái mở theo câu đã duyệt hiện có trong kho.
 pub(super) async fn load_exams(state: &AppState, only: Option<Uuid>) -> Result<Vec<ExamState>, ApiError> {
@@ -294,9 +298,10 @@ pub(super) async fn submit_exam(
         .filter_map(|c| {
             let (_, _, r) = done.iter().find(|d| d.0 == c.so)?;
             // Phần chữa bài: cùng hình dạng với một câu của bài luyện, câu chờ sửa không lộ đáp án.
-            let review = (!e.is_bank()).then(|| {
+            let p = passages.iter().map(|(_, p)| p).find(|p| rows.iter().any(|q| q.id == r.question_id && q.passage_id == p.id));
+            let review = p.filter(|_| !e.is_bank()).map(|p| {
                 let mut r = r.clone();
-                r.finish(revision::initial_state(r.score), r.score, None);
+                r.finish(revision::initial_state(r.score), p);
                 r
             });
             Some(json!({

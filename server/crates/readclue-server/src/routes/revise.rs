@@ -6,6 +6,8 @@
 
 use std::net::SocketAddr;
 
+use axum::response::Response;
+
 use super::*;
 
 use crate::attempt::Attempt;
@@ -165,11 +167,13 @@ pub(super) async fn revise_in(state: &AppState, scope: Scope, peer: Option<Socke
     let graded = with_claim(state, &attempt, &ids, async {
         let mut graded = Vec::new();
         for (a, q) in input.answers.iter().zip(&matched) {
-            let first = pending(&attempt, q.id)?.d;
             let p = scope.passage_of(q)?;
             let mut r = grade_answer(state, &sender, p, &p.sentences(), q, a).await?;
-            let score = r.score;
-            r.finish(TrangThai::DaSua, first, Some(score));
+            r.finish(TrangThai::DaSua, p);
+            if !revision::is_full(r.score) {
+                let st = QuestionState { t: TrangThai::DaSua, r: Some(r.score), ..pending(&attempt, q.id)?.clone() };
+                (r.giai, r.loi_co) = explain::first_of(state, &attempt, p, q, &st).await?;
+            }
             graded.push((a, r));
         }
         if let Some(sid) = attempt.s {
@@ -263,17 +267,23 @@ pub(super) async fn reveal_in(state: &AppState, scope: Scope, headers: &HeaderMa
 
     let mut results = Vec::new();
     for q in picked {
-        let sentences = scope.passage_of(q)?.sentences();
+        let p = scope.passage_of(q)?;
+        let sentences = p.sentences();
         let st = attempt.question_mut(q.id).expect("đã kiểm câu có trong lần làm");
         st.t = TrangThai::BoSua;
         let kind = revision::Kind::from_db(&q.kind);
-        let show = revision::disclosure(kind, TrangThai::BoSua, st.d, None);
+        let show = revision::disclosure(kind, TrangThai::BoSua);
         let full = (kind == revision::Kind::Short).then(|| full_items(q, st));
+        let st = st.clone();
+        let (giai, loi_co) = explain::first_of(state, &attempt, p, q, &st).await?;
         results.push(json!({
             "question_id": q.id,
             "trang_thai": TrangThai::BoSua,
+            "loi_co": loi_co,
+            "giai": giai,
             "correct_index": if show.correct_index { q.answer_index } else { None },
             "explanation": if show.explanation { q.explanation.clone() } else { None },
+            "dap_an": answer_points(q),
             "expected_evidence": if show.expected_evidence { q.evidence_indices(&sentences) } else { Vec::new() },
             "cham_y_day_du": full,
         }));
@@ -293,4 +303,64 @@ fn full_items(q: &QuestionRow, st: &QuestionState) -> Value {
         .map(|(i, point)| json!({ "i": i, "goi_y": point.goi_y, "dat": verdicts.get(i).copied().unwrap_or(false), "trich": "" }))
         .collect();
     json!({ "y": items, "diem": st.d, "nhan_xet": "", "goi_y": "", "cach_cham": null, "du_phong": null })
+}
+
+/// Các ý để đọc thành lời. Ý đếm số lượng ("Ghi đúng hai từ ngữ") là lời dặn người chấm: đã có lời giải thì bỏ.
+fn spoken_points(q: &QuestionRow) -> Vec<String> {
+    if q.kind == "mcq" {
+        return Vec::new();
+    }
+    q.rubric().into_iter().filter(|p| p.so_can.is_none() || q.explanation.is_none()).map(|p| p.y).collect()
+}
+
+/// Lời cô cho câu ở trạng thái ghi trong mã lần làm. Cùng nội dung với `loi_co` của [`GradedAnswer`].
+pub(super) fn settled_script(p: &PassageRow, q: &QuestionRow, st: &QuestionState) -> Vec<Loi> {
+    let sentences = p.sentences();
+    let points = if matches!(st.t, TrangThai::DaSua | TrangThai::BoSua) { spoken_points(q) } else { Vec::new() };
+    chua_bai::script(st.t, revision::is_full(st.r.unwrap_or(st.d)), p.genre == "tho", &sentences, &q.evidence_indices(&sentences), &points, q.explanation.as_deref())
+}
+
+#[derive(Deserialize)]
+pub(super) struct ReadIn {
+    #[serde(default)]
+    lan_lam: Option<String>,
+    giong: String,
+    /// Câu đã chốt: lời thứ mấy trong `loi_co`, tính từ 0.
+    #[serde(default)]
+    doan: Option<usize>,
+    /// Lời giải nào trong kho (`explain`), và em đã nghe mấy cách trước đó.
+    #[serde(default)]
+    giai: i16,
+    #[serde(default)]
+    lan: usize,
+    /// Câu còn chờ sửa: lời mở đầu hay gợi ý đang hiện trên màn, phải qua [`chua_bai::may_say`].
+    #[serde(default)]
+    loi: Option<String>,
+}
+
+/// Câu hỏi của một lần làm, sau khi kiểm mã lần làm và quyền xem bài.
+pub(super) async fn settled_question(state: &AppState, headers: &HeaderMap, id: Uuid, token: Option<&str>) -> Result<(QuestionRow, PassageRow, Attempt, Option<Member>), ApiError> {
+    let q = load_question(state, id).await?;
+    let member = request_member(state, headers).await?;
+    let exam: Option<Uuid> = sqlx::query_scalar("SELECT exam_id FROM questions WHERE id = $1").bind(q.id).fetch_one(&state.pool).await?;
+    let attempt = open_attempt(state, token, exam.unwrap_or(q.passage_id), member.as_ref()).await?;
+    attempt.question(q.id).ok_or_else(|| ApiError::bad("Câu hỏi không có trong lần làm này."))?;
+    let p = load_passage(state, q.passage_id).await?;
+    passage_access(state, headers, &p).await?;
+    Ok((q, p, attempt, member))
+}
+
+/// Đọc thành tiếng một lời cô: lời giải của câu đã chốt theo số thứ tự, hoặc lời gợi ý của câu chờ sửa. Chữ gửi lên chỉ
+/// được đọc khi trùng lời soạn sẵn trong kho, nên không đọc được chữ bất kỳ.
+pub(super) async fn read_aloud(State(state): State<AppState>, Path(id): Path<Uuid>, headers: HeaderMap, Json(input): Json<ReadIn>) -> Result<Response, ApiError> {
+    let voice = state.tutor.voice.as_ref().ok_or_else(|| ApiError::unavailable("Máy chủ chưa bật giọng nói."))?;
+    let (q, p, attempt, _) = settled_question(&state, &headers, id, input.lan_lam.as_deref()).await?;
+    let st = attempt.question(q.id).expect("đã kiểm câu có trong lần làm");
+    let loi = match (input.doan, input.loi) {
+        (Some(i), _) => explain::spoken(&state, &p, &q, st, input.giai, input.lan).await?.and_then(|s| s.into_iter().nth(i)).map(|l| l.loi),
+        (None, Some(loi)) => chua_bai::may_say(&loi, &q.rubric().into_iter().map(|r| r.goi_y).collect::<Vec<_>>()).then_some(loi),
+        _ => None,
+    };
+    let loi = loi.ok_or_else(|| ApiError::not_found("Không có lời này."))?;
+    tutor::mp3_kept(&state, voice, &input.giong, &loi).await
 }

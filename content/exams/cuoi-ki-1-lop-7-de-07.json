@@ -1,0 +1,277 @@
+{
+  "slug": "cuoi-ki-1-lop-7-de-07",
+  "mau": "cuoi-ki-1-lop-7-2026",
+  "ten": "Cuối kì I lớp 7 · Đề luyện 7",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-may",
+        "title": "Mây",
+        "author": "Nguyễn Nhược Pháp",
+        "source": "Ngày xưa, https://vi.wikisource.org/wiki/Mây",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1938, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in.",
+        "genre": "tho",
+        "grade": 7,
+        "in_textbook": false,
+        "body": "Người xưa mơ, nhìn mây\nĐen, đỏ, vàng đua bay,\nKhi thấy nhiều ma quỷ,\nLời than giời lung lay;\n\nKhi thấy hồn người thân\n— Nhìn mây lệ khôn cầm! —\nTrên bầy xe tứ mã,\nTiếng bánh lăn âm thầm;\n\nKhi thấy muôn nàng tiên\n— Lồng lộng mầu thanh thiên! —\nVéo von trầm tiếng địch,\nLửa hồng vờn áo xiêm.\n\nNgày nay ta nhìn mây,\nMây đen luồng gió lay,\nHồn xưa tìm chẳng thấy\nTóc theo luồng gió bay...",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "1c684440-d13d-5c9c-949e-4989e56b1bb7",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ trên được viết theo thể thơ nào?",
+      "rubric": [
+        {
+          "y": "Thể thơ năm chữ",
+          "tu_khoa": [
+            "năm chữ",
+            "5 chữ",
+            "ngũ ngôn",
+            "năm tiếng"
+          ],
+          "goi_y": "Em đếm số tiếng trong mỗi dòng thơ.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Người xưa mơ, nhìn mây"
+      ],
+      "explanation": "Mỗi dòng thơ có năm tiếng: thể thơ năm chữ."
+    },
+    {
+      "so": 2,
+      "id": "9a10c7d6-1f14-5d58-83d1-d3b40730703e",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Phương thức biểu đạt chính của bài thơ là gì?",
+      "rubric": [
+        {
+          "y": "Biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Nhà thơ tả mây để làm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Hồn xưa tìm chẳng thấy"
+      ],
+      "explanation": "Mây được tả để bộc lộ nỗi tiếc nhớ của nhà thơ: biểu cảm."
+    },
+    {
+      "so": 3,
+      "id": "14fa11dc-86f7-5b36-b152-a7c217a2b95d",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm hai từ láy có trong bài thơ.",
+      "rubric": [
+        {
+          "y": "Hai trong các từ láy: lung lay, âm thầm, lồng lộng, véo von",
+          "tu_khoa": [
+            "lung lay",
+            "âm thầm",
+            "lồng lộng",
+            "véo von"
+          ],
+          "goi_y": "Em tìm ở cuối ba khổ thơ đầu và ở dòng tả màu trời.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Lời than giời lung lay;",
+        "Véo von trầm tiếng địch,"
+      ],
+      "explanation": "Các từ láy: lung lay, âm thầm, lồng lộng, véo von."
+    },
+    {
+      "so": 4,
+      "id": "0144b614-62ae-542d-ac1d-b0511f2554be",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Khi nhìn mây, người xưa tưởng thấy những ai? Ghi lại hai hình ảnh.",
+      "rubric": [
+        {
+          "y": "Hai trong các hình ảnh: ma quỷ, hồn người thân (trên xe tứ mã), nàng tiên",
+          "tu_khoa": [
+            "ma quỷ",
+            "người thân",
+            "nàng tiên"
+          ],
+          "goi_y": "Em đọc những dòng thơ mở đầu bằng “Khi thấy”.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Khi thấy nhiều ma quỷ,",
+        "Khi thấy hồn người thân",
+        "Khi thấy muôn nàng tiên"
+      ],
+      "explanation": "Người xưa thấy ma quỷ, thấy hồn người thân trên xe tứ mã, thấy muôn nàng tiên."
+    },
+    {
+      "so": 5,
+      "id": "5837f137-19df-56d1-aff5-9904c8baf93d",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Cụm từ “Khi thấy” mở đầu nhiều dòng thơ trong bài. Chỉ ra và nêu tác dụng của biện pháp tu từ ấy.",
+      "rubric": [
+        {
+          "y": "Điệp ngữ “Khi thấy”",
+          "tu_khoa": [
+            "điệp",
+            "lặp lại",
+            "lặp từ",
+            "nhắc lại"
+          ],
+          "goi_y": "Một cụm từ quay lại nhiều lần thì gọi là phép gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nhấn mạnh trí tưởng tượng phong phú của người xưa, mở ra nhiều cảnh kì ảo nối tiếp nhau",
+          "tu_khoa": [
+            "tưởng tượng",
+            "phong phú",
+            "kì ảo",
+            "kỳ ảo",
+            "huyền ảo",
+            "nhiều cảnh",
+            "nối tiếp",
+            "nhịp nhàng",
+            "mơ mộng"
+          ],
+          "goi_y": "Mỗi lần cụm từ ấy xuất hiện thì có gì mới hiện ra trên trời?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Khi thấy nhiều ma quỷ,",
+        "Khi thấy muôn nàng tiên"
+      ],
+      "explanation": "Điệp ngữ “Khi thấy” mở ra lần lượt từng cảnh tưởng tượng trong mây, cho thấy tâm hồn giàu mơ mộng của người xưa và tạo nhịp thơ đều, ngân nga."
+    },
+    {
+      "so": 6,
+      "id": "fde2f810-ae38-5cf3-bdfa-59be0ad81f08",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Nêu nội dung chính của bài thơ qua sự khác nhau giữa người xưa và “ta” ngày nay khi cùng nhìn mây.",
+      "rubric": [
+        {
+          "y": "Người xưa nhìn mây mà tưởng tượng ra cả một thế giới thần tiên, linh thiêng",
+          "tu_khoa": [
+            "tưởng tượng",
+            "thần tiên",
+            "kì ảo",
+            "kỳ ảo",
+            "huyền ảo",
+            "mơ mộng",
+            "linh thiêng",
+            "thế giới khác"
+          ],
+          "goi_y": "Với người xưa, đám mây có chỉ là đám mây không?",
+          "trong_so": 1
+        },
+        {
+          "y": "Người nay chỉ thấy mây và gió, lòng tiếc nuối vẻ đẹp đã mất",
+          "tu_khoa": [
+            "tiếc nuối",
+            "nuối tiếc",
+            "tiếc nhớ",
+            "hụt hẫng",
+            "trống vắng",
+            "đã mất",
+            "không còn mơ",
+            "buồn"
+          ],
+          "goi_y": "“Hồn xưa tìm chẳng thấy”: đọc câu ấy em nghe ra giọng vui hay giọng gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Người xưa mơ, nhìn mây",
+        "Hồn xưa tìm chẳng thấy"
+      ],
+      "explanation": "Người xưa nhìn mây thấy cả thế giới kì ảo; người nay chỉ thấy mây đen và gió. Bài thơ là lời tiếc nuối thế giới mơ mộng đã mất."
+    },
+    {
+      "so": 7,
+      "id": "de6f7b1d-ed45-5ec9-9045-ce422ded6d05",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Hãy viết khoảng 5–7 dòng kể lại một lần em ngắm mây (hoặc trăng, sao, mưa): em đã tưởng tượng ra điều gì và cảm thấy thế nào?",
+      "rubric": [
+        {
+          "y": "Nêu hoàn cảnh và điều nhìn thấy",
+          "tu_khoa": [
+            "hôm",
+            "buổi",
+            "đám mây",
+            "vầng trăng",
+            "cơn mưa",
+            "ngôi sao",
+            "bầu trời"
+          ],
+          "goi_y": "Lúc ấy em đang ở đâu, trời thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Kể điều em tưởng tượng",
+          "tu_khoa": [
+            "giống như",
+            "như một",
+            "giống",
+            "hình dáng",
+            "em nghĩ"
+          ],
+          "goi_y": "Vẻ ngoài ấy gợi cho em con vật, đồ vật hay chuyện gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu cảm xúc",
+          "tu_khoa": [
+            "vui",
+            "thích thú",
+            "bình yên",
+            "nhẹ nhõm",
+            "thư thái",
+            "ngạc nhiên",
+            "nhớ",
+            "hạnh phúc"
+          ],
+          "goi_y": "Ngắm xong, trong lòng em có gì khác trước?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Ngày nay ta nhìn mây,"
+      ],
+      "explanation": "Đoạn viết nên có một lần ngắm trời thật, một hình ảnh tưởng tượng riêng của em và cảm xúc lúc đó."
+    }
+  ]
+}

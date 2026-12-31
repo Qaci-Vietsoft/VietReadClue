@@ -1,0 +1,225 @@
+{
+  "slug": "lop-9-tho-de-01",
+  "mau": "lop-9-tho-2026",
+  "ten": "Lớp 9, thơ · Đề luyện 1",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-chieu-thu",
+        "title": "Chiều thu",
+        "author": "Nguyễn Bính",
+        "source": "Thơ Nguyễn Bính, https://vi.wikisource.org/wiki/Chiều_thu_(Nguyễn_Bính)",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1966, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in. Đã sửa lỗi gõ của nguồn: \"Biấc trẻ\" thành \"Giấc trẻ\".",
+        "genre": "tho",
+        "grade": 9,
+        "in_textbook": false,
+        "body": "Thăm thẳm trời xanh lộng đáy hồ,\nMùi hoa thiên lý thoảng chiều thu.\nCon cò bay lả trong câu hát,\nGiấc trẻ say dài nhịp võng ru.\n\nLá thấp cành cao gió đuổi nhau,\nGóc vườn rụng vội chiếc mo cau.\nTrái na mở mắt, nhìn ngơ ngác,\nĐàn kiến trường chinh tự thủa nào.\n\nLúa trổ đòng tơ, ngậm cốm non,\nLá dài vươn sắc lưỡi gươm con.\nTiếng chim mách lẻo cây hồng chín,\nĐiểm nhạt da trời những chấm son.\n\nHai cánh chia quân chiếm mặt gò,\nBê con đùa mẹ bú chưa no.\nCờ lau súng sậy giam chân địch,\nTrận Điện Biên này lại thắng to.\n\nSông đỏ phù sa, nước lớn rồi,\nNhà bè khói bếp lững lờ trôi.\nĐường mòn rộn bước chân về chợ,\nVú sữa đẫy căng mặt yếm sồi.\n\nThong thả trăng non dựng cuối làng,\nGiữa nhà cây lá bóng xiên ngang.\nChiều con, cặm cụi đôi ngày phép,\nNgồi bẻ đèn sao, phất giấy vàng.",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "1f163145-05ba-5ae3-b493-3a7db24dc288",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Thể thơ bảy chữ (thất ngôn)",
+          "tu_khoa": [
+            "bảy chữ",
+            "7 chữ",
+            "thất ngôn"
+          ],
+          "goi_y": "Em đếm số tiếng trong mỗi dòng thơ.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Thăm thẳm trời xanh lộng đáy hồ,"
+      ],
+      "explanation": "Mỗi dòng thơ có bảy tiếng: thể bảy chữ."
+    },
+    {
+      "so": 2,
+      "id": "dfd03af3-216a-530f-9d0b-dcdcf03be878",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm hai từ láy có trong bài thơ.",
+      "rubric": [
+        {
+          "y": "Hai trong các từ láy: thăm thẳm, ngơ ngác, lững lờ, thong thả, cặm cụi",
+          "tu_khoa": [
+            "thăm thẳm",
+            "ngơ ngác",
+            "lững lờ",
+            "thong thả",
+            "cặm cụi"
+          ],
+          "goi_y": "Em tìm từ hai tiếng giống nhau âm đầu, ở khổ một, khổ hai, khổ năm và khổ cuối.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Thăm thẳm trời xanh lộng đáy hồ,",
+        "Nhà bè khói bếp lững lờ trôi."
+      ],
+      "explanation": "Các từ láy: thăm thẳm, ngơ ngác, lững lờ, thong thả, cặm cụi."
+    },
+    {
+      "so": 3,
+      "id": "d6c596a3-c9c7-51c4-be6b-1b4393069372",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ trong hai dòng thơ “Trái na mở mắt, nhìn ngơ ngác, / Đàn kiến trường chinh tự thủa nào.”",
+      "rubric": [
+        {
+          "y": "Nhân hoá: trái na biết mở mắt nhìn, đàn kiến hành quân đường dài",
+          "tu_khoa": [
+            "nhân hoá",
+            "nhân hóa"
+          ],
+          "goi_y": "Trái na và đàn kiến được tả bằng những từ ngữ vốn dùng cho ai?",
+          "trong_so": 1
+        },
+        {
+          "y": "Khu vườn thu hiện lên sống động, ngộ nghĩnh; nhà thơ quan sát tinh tế, yêu cảnh quê",
+          "tu_khoa": [
+            "sống động",
+            "sinh động",
+            "ngộ nghĩnh",
+            "có hồn",
+            "gần gũi",
+            "tinh tế",
+            "yêu thiên nhiên",
+            "yêu quê"
+          ],
+          "goi_y": "Nhờ cách tả ấy, khu vườn yên lặng bỗng trở nên thế nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Trái na mở mắt, nhìn ngơ ngác,",
+        "Đàn kiến trường chinh tự thủa nào."
+      ],
+      "explanation": "Trái na “mở mắt”, “ngơ ngác”, đàn kiến “trường chinh” là những hình ảnh nhân hoá. Cảnh vườn nhỏ trở nên sống động, cho thấy cái nhìn tinh tế và hóm hỉnh của nhà thơ."
+    },
+    {
+      "so": 4,
+      "id": "e668aa61-31d0-50f1-8b1d-d8db00f1aa87",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hai dòng thơ “Chiều con, cặm cụi đôi ngày phép, / Ngồi bẻ đèn sao, phất giấy vàng” cho em cảm nhận gì về nhân vật trong bài thơ?",
+      "rubric": [
+        {
+          "y": "Người cha yêu con, dành thời gian nghỉ phép ít ỏi làm đèn cho con",
+          "tu_khoa": [
+            "yêu con",
+            "thương con",
+            "tình cha",
+            "quan tâm",
+            "chăm chút",
+            "tình phụ tử",
+            "dành thời gian"
+          ],
+          "goi_y": "“Đôi ngày phép” rất ngắn. Người ấy dùng nó vào việc gì, cho ai?",
+          "trong_so": 1
+        },
+        {
+          "y": "Niềm vui bình dị, ấm áp bên gia đình trong cảnh quê thanh bình",
+          "tu_khoa": [
+            "bình dị",
+            "giản dị",
+            "ấm áp",
+            "bình yên",
+            "thanh bình",
+            "hạnh phúc",
+            "sum họp",
+            "đầm ấm"
+          ],
+          "goi_y": "Khung cảnh trăng non, cây lá và chiếc đèn sao gợi không khí thế nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chiều con, cặm cụi đôi ngày phép,",
+        "Ngồi bẻ đèn sao, phất giấy vàng."
+      ],
+      "explanation": "Người cha về phép ngắn ngày vẫn tỉ mỉ làm đèn sao cho con. Câu thơ gợi tình cha ấm áp và hạnh phúc bình dị của gia đình."
+    },
+    {
+      "so": 5,
+      "id": "1b5279fe-c454-5dc0-b004-b1cc4d936800",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Bài thơ tìm thấy vẻ đẹp ở trái na, đàn kiến, chiếc mo cau. Hãy viết khoảng 5–7 dòng nêu suy nghĩ của em về việc biết nhận ra vẻ đẹp trong những điều bình thường quanh mình.",
+      "rubric": [
+        {
+          "y": "Nêu ý nghĩa: làm cuộc sống phong phú, tâm hồn nhạy cảm, biết yêu nơi mình sống",
+          "tu_khoa": [
+            "phong phú",
+            "tâm hồn",
+            "yêu đời",
+            "yêu quê hương",
+            "hạnh phúc",
+            "thư thái",
+            "vui hơn",
+            "ý nghĩa"
+          ],
+          "goi_y": "Người thấy được cái đẹp nhỏ bé và người không thấy sống khác nhau ra sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu ví dụ về một vẻ đẹp em nhận ra",
+          "tu_khoa": [
+            "ví dụ",
+            "chẳng hạn",
+            "có lần",
+            "buổi sáng",
+            "con đường",
+            "khu vườn",
+            "em thấy"
+          ],
+          "goi_y": "Trên đường đi học hôm nay có gì đáng dừng lại nhìn?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu cách rèn cho mình thói quen ấy",
+          "tu_khoa": [
+            "em sẽ",
+            "quan sát",
+            "sống chậm",
+            "bỏ điện thoại",
+            "ghi lại",
+            "chụp",
+            "lắng nghe"
+          ],
+          "goi_y": "Điều gì hay làm em bỏ lỡ những vẻ đẹp đó?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Góc vườn rụng vội chiếc mo cau.",
+        "Trái na mở mắt, nhìn ngơ ngác,"
+      ],
+      "explanation": "Đoạn viết cần nêu ý nghĩa, có một ví dụ thật từ mắt em nhìn thấy và cách tập quan sát."
+    }
+  ]
+}

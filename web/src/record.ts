@@ -20,9 +20,9 @@ export function beatOf(samples: Float32Array, rate: number): Beat {
 export const toPcm16 = (samples: Float32Array) => Int16Array.from(samples, (v) => Math.max(-1, Math.min(1, v)) * 32767);
 
 /** Tải lời vừa trả lời thành tiếng, kèm nhịp miệng. Không có tiếng thì trả `null`, em vẫn đọc được chữ. */
-export async function loadVoice(url: string): Promise<{ url: string; beat: Beat } | null> {
+export async function loadVoice(from: string | (() => Promise<Response>)): Promise<{ url: string; beat: Beat } | null> {
   try {
-    const r = await fetch(url);
+    const r = await (typeof from === "string" ? fetch(from) : from());
     if (!r.ok) return null;
     const bytes = await r.arrayBuffer();
     const blob = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));

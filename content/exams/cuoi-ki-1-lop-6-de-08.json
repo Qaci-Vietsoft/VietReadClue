@@ -1,0 +1,266 @@
+{
+  "slug": "cuoi-ki-1-lop-6-de-08",
+  "mau": "cuoi-ki-1-lop-6-2026",
+  "ten": "Cuối kì I lớp 6 · Đề luyện 8",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-chuyen-tieng-sao-dieu",
+        "title": "Chuyện tiếng sáo diều (trích)",
+        "author": "Nguyễn Bính",
+        "source": "Thơ Nguyễn Bính, viết tháng 9-1957, https://vi.wikisource.org/wiki/Chuyện_tiếng_sáo_diều",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1966, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in. Đã sửa lỗi gõ của nguồn: \"Trăn sao\" thành \"Trăng sao\"; \"đơn vi\" thành \"đơn vị\".",
+        "genre": "tho",
+        "grade": 6,
+        "in_textbook": false,
+        "body": "Quê giờ tiếng sáo lại trong,\nTrăng sao lại tỏ, ruộng đồng lại tươi\nCha tôi lại được phục hồi.\nLại mê công tác, lại chơi thả diều.\nLại ngồi gọt sáo cho kêu,\nĐẵn cây tre đực, làm diều ba gian.\nDiều kêu tiếng sắt tiếng vàng,\nThâu đêm réo rắt, cả làng vui chung...\n\nTôi theo đơn vị biên phòng,\nHôm qua mừng được mấy dòng thư quê.\nĐào cao đổi gác, ra về,\nNghe chim rừng hót, tưởng nghe sáo diều.",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "785ec8e1-f302-5f7d-bc14-d4c4a3b8e115",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của đoạn trích.",
+      "rubric": [
+        {
+          "y": "Biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Người lính kể chuyện diều sáo để làm gì: thuật lại sự việc hay bày tỏ lòng mình?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Nghe chim rừng hót, tưởng nghe sáo diều."
+      ],
+      "explanation": "Đoạn thơ có kể chuyện cha làm diều, nhưng chủ yếu để bộc lộ niềm vui và nỗi nhớ quê: biểu cảm."
+    },
+    {
+      "so": 2,
+      "id": "d6b9fa5e-50c5-5267-abce-514f805bddd5",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Đoạn trích được viết theo thể thơ nào?",
+      "rubric": [
+        {
+          "y": "Thể thơ lục bát",
+          "tu_khoa": [
+            "lục bát",
+            "sáu tám",
+            "6 8"
+          ],
+          "goi_y": "Em đếm số tiếng của hai dòng thơ liền nhau.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Lại ngồi gọt sáo cho kêu,",
+        "Đẵn cây tre đực, làm diều ba gian."
+      ],
+      "explanation": "Dòng sáu tiếng và dòng tám tiếng xen nhau: thể lục bát."
+    },
+    {
+      "so": 3,
+      "id": "2d26af25-a32d-5c02-9fa3-7a90a39a6c8b",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm một từ láy tả tiếng sáo diều trong khổ thơ thứ nhất.",
+      "rubric": [
+        {
+          "y": "Réo rắt",
+          "tu_khoa": [
+            "réo rắt"
+          ],
+          "goi_y": "Em đọc hai dòng thơ cuối của khổ này.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Thâu đêm réo rắt, cả làng vui chung..."
+      ],
+      "explanation": "Từ láy “réo rắt” gợi tiếng sáo trong, vang, ngân không dứt."
+    },
+    {
+      "so": 4,
+      "id": "d72a6ffe-601e-52c4-862d-24faeeefcd50",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Em hiểu từ “thâu đêm” trong dòng thơ “Thâu đêm réo rắt, cả làng vui chung...” nghĩa là gì?",
+      "rubric": [
+        {
+          "y": "Suốt cả đêm",
+          "tu_khoa": [
+            "suốt đêm",
+            "cả đêm",
+            "trọn đêm",
+            "hết đêm",
+            "suốt cả đêm",
+            "từ tối đến sáng"
+          ],
+          "goi_y": "Tiếng sáo kêu trong khoảng thời gian dài bao lâu?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Thâu đêm réo rắt, cả làng vui chung..."
+      ],
+      "explanation": "“Thâu đêm” nghĩa là suốt cả đêm, từ tối tới sáng."
+    },
+    {
+      "so": 5,
+      "id": "c445d211-a3f2-5172-9273-a4b52d2aa304",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp điệp ngữ trong hai dòng thơ “Quê giờ tiếng sáo lại trong, / Trăng sao lại tỏ, ruộng đồng lại tươi”.",
+      "rubric": [
+        {
+          "y": "Từ “lại” được lặp ba lần",
+          "tu_khoa": [
+            "ba lần",
+            "3 lần",
+            "từ lại",
+            "chữ lại",
+            "lặp từ"
+          ],
+          "goi_y": "Trong hai dòng ấy, tiếng nào có mặt nhiều hơn một lần?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nhấn mạnh niềm vui khi những điều tốt đẹp của quê hương trở về như trước",
+          "tu_khoa": [
+            "trở về",
+            "trở lại",
+            "niềm vui",
+            "vui mừng",
+            "hồi sinh",
+            "như xưa",
+            "như trước",
+            "yên bình"
+          ],
+          "goi_y": "Tiếng sáo, trăng sao, ruộng đồng đã từng thế nào, và nay ra sao?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Quê giờ tiếng sáo lại trong,",
+        "Trăng sao lại tỏ, ruộng đồng lại tươi"
+      ],
+      "explanation": "Điệp từ “lại” cho thấy mọi điều đẹp đẽ đang trở về với làng quê và niềm vui của người viết."
+    },
+    {
+      "so": 6,
+      "id": "bbfe183c-966f-5fe3-a96b-666202d8be3d",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Nêu nội dung chính của đoạn thơ.",
+      "rubric": [
+        {
+          "y": "Làng quê và người cha vui trở lại với cánh diều, tiếng sáo",
+          "tu_khoa": [
+            "làng quê",
+            "quê hương",
+            "người cha",
+            "cánh diều",
+            "thả diều",
+            "cuộc sống yên vui"
+          ],
+          "goi_y": "Khổ thơ đầu kể chuyện gì ở nhà?",
+          "trong_so": 1
+        },
+        {
+          "y": "Người lính biên phòng yêu quê, nhớ nhà",
+          "tu_khoa": [
+            "nhớ quê",
+            "nhớ nhà",
+            "nhớ cha",
+            "yêu quê",
+            "gắn bó",
+            "hướng về"
+          ],
+          "goi_y": "Đang gác nơi xa, nghe chim hót mà ngỡ tiếng sáo diều thì người lính mang tình cảm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Thâu đêm réo rắt, cả làng vui chung...",
+        "Nghe chim rừng hót, tưởng nghe sáo diều."
+      ],
+      "explanation": "Đoạn thơ kể niềm vui của làng quê và người cha khi tiếng sáo diều vang lên trở lại, qua đó bày tỏ nỗi nhớ quê của người lính ở biên phòng."
+    },
+    {
+      "so": 7,
+      "id": "cedb200c-1933-50be-ae26-daaf6fba3dc4",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Người lính nghe chim hót mà nhớ tiếng sáo diều. Hãy viết khoảng 5–7 dòng về một âm thanh quen thuộc ở nơi em sống và cảm xúc của em khi nghe âm thanh ấy.",
+      "rubric": [
+        {
+          "y": "Giới thiệu một âm thanh cụ thể",
+          "tu_khoa": [
+            "tiếng rao",
+            "tiếng gà",
+            "tiếng chim",
+            "tiếng mưa",
+            "tiếng trống",
+            "tiếng ve",
+            "tiếng còi",
+            "tiếng xe",
+            "tiếng chuông",
+            "tiếng hát",
+            "tiếng ru",
+            "tiếng sóng",
+            "tiếng gió",
+            "tiếng chổi"
+          ],
+          "goi_y": "Nhắm mắt lại, em nghe thấy gì vào sáng sớm hoặc buổi tối?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu cảm xúc hoặc kỉ niệm gắn với âm thanh đó",
+          "tu_khoa": [
+            "yêu mến",
+            "nhớ mãi",
+            "nhớ nhà",
+            "bình yên",
+            "thân thương",
+            "ấm áp",
+            "kỉ niệm",
+            "gần gũi",
+            "thích thú",
+            "vui vẻ",
+            "hạnh phúc"
+          ],
+          "goi_y": "Âm thanh ấy làm em nghĩ tới ai, tới chuyện gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Nghe chim rừng hót, tưởng nghe sáo diều."
+      ],
+      "explanation": "Đoạn viết cần gọi tên một âm thanh thật, tả vài nét và nói được vì sao em yêu hoặc nhớ nó."
+    }
+  ]
+}

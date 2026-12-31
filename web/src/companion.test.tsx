@@ -96,7 +96,7 @@ describe("người đi cùng", () => {
     const q = script.loi.find((l: { o?: string }) => l.o === "sua");
     await click(btn(q.hoi));
     await act(async () => { await new Promise((r) => setTimeout(r, 10)); });
-    expect(players[0].src).toBe(`/giang/dong-hanh/bac-nu/${q.id}.m4a`);
+    expect(players[0].src).toContain(`/giang/dong-hanh/bac-nu/${q.id}.m4a?v=`);
   });
 
   it("bấm lại câu hỏi nhanh thì nghe lời khác; hết lời soạn sẵn thì AI trả lời, kèm những lời đã nghe", async () => {

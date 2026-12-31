@@ -1,0 +1,218 @@
+{
+  "slug": "hsg-nghi-luan-de-02",
+  "mau": "hsg-nghi-luan-2026",
+  "ten": "Học sinh giỏi, nghị luận · Đề luyện 2",
+  "ky_thi": "hsg",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-con-nguoi-voi-loi-noi",
+        "title": "Con người với lời nói (trích)",
+        "author": "Phan Khôi",
+        "source": "Trung lập, 1931, https://vi.wikisource.org/wiki/Con_người_với_lời_nói",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1959, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in.",
+        "genre": "nghi_luan",
+        "grade": 9,
+        "in_textbook": false,
+        "body": "Đọc một bài báo thấy bàn về cái gì đó, ta chỉ nên nghĩ, xem lời bàn ấy phải trái ra sao, chớ lọ là phải hỏi cho được người nào viết bài ấy làm chi? Vậy mà nhiều khi ta chỉ chăm vào người nào viết, chớ không kể gì cái bài.\nCái cách ấy đôi khi có thể làm hại cho ta được, là vì gặp người nào ta yêu ta kính thuở nay, mà rủi họ nói sai nói bậy, ta cũng vì cái thành kiến (préjugé) mà cho phải nhầu đi. Lấy trái làm phải như vậy, ai dám bảo là không có hại?\n[…]\nVề lời nói với con người, tôi thấy có đức Khổng phân biệt rõ ràng lắm. Ngài chia ra hai cái ca: một là một người nào tự đối với lời nói và con người của mình; một là một người nào đối với lời nói và con người của kẻ khác.\n[…]\nCái ca sau, đối với kẻ khác, ngài dạy rằng: Chẳng vì lời nói mà cất người lên, cũng chẳng vì con người mà bỏ lời nói đi. Theo nguyên văn là: Bất dĩ ngôn cử nhân, bất dĩ nhân phế ngôn. Câu ấy tỏ ra rằng: Một lời nói phải, chưa chắc làm chứng cho người ấy là người phải; và người dẫu bậy chăng nữa, lời nói phải của họ cũng có ích cho đời.\n[…]\nMỗi khi ta đọc báo, chỉ coi lời nói mà phán đoán phải hay quấy mà thôi, chớ đừng kể đến người. Có vậy thì chơn lý mới phơi bày ra được.",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "aea071bb-b23c-5fef-8359-dd7de0511011",
+      "origin": "ai",
+      "dang": "luan_de_luan_diem",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định vấn đề nghị luận của đoạn trích.",
+      "rubric": [
+        {
+          "y": "Cách nhìn nhận, đánh giá lời nói tách khỏi con người nói ra nó",
+          "tu_khoa": [
+            "lời nói",
+            "con người",
+            "người nói",
+            "người viết",
+            "đánh giá lời"
+          ],
+          "goi_y": "Hai từ nào được nhắc đi nhắc lại và đặt cạnh nhau trong đoạn trích?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Về lời nói với con người, tôi thấy có đức Khổng phân biệt rõ ràng lắm."
+      ],
+      "explanation": "Đoạn trích bàn về việc nên xét lời nói đúng hay sai, không nên chỉ nhìn vào người nói."
+    },
+    {
+      "so": 2,
+      "id": "9367dbed-3c6e-5930-a703-3e03e2de286f",
+      "origin": "ai",
+      "dang": "luan_de_luan_diem",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Việc tác giả dẫn lời đức Khổng “Chẳng vì lời nói mà cất người lên, cũng chẳng vì con người mà bỏ lời nói đi” có vai trò gì trong lập luận?",
+      "rubric": [
+        {
+          "y": "Đó là bằng chứng (lời người xưa có uy tín) củng cố cho ý kiến của tác giả",
+          "tu_khoa": [
+            "bằng chứng",
+            "dẫn chứng",
+            "uy tín",
+            "củng cố",
+            "làm rõ",
+            "làm sáng tỏ",
+            "chứng minh",
+            "danh ngôn"
+          ],
+          "goi_y": "Lời một bậc thầy được kính trọng đứng về phía tác giả thì ý kiến của tác giả ra sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tăng sức thuyết phục, giúp nhìn vấn đề đủ hai mặt",
+          "tu_khoa": [
+            "thuyết phục",
+            "hai mặt",
+            "hai chiều",
+            "toàn diện",
+            "đáng tin",
+            "chặt chẽ",
+            "sâu sắc"
+          ],
+          "goi_y": "Lời dẫn có hai vế. Mỗi vế ngăn ta mắc một sai lầm nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chẳng vì lời nói mà cất người lên, cũng chẳng vì con người mà bỏ lời nói đi."
+      ],
+      "explanation": "Lời dẫn là bằng chứng có uy tín, làm ý kiến của tác giả đáng tin hơn và cho thấy vấn đề ở cả hai chiều: đừng quá tin người vì lời hay, đừng bỏ lời đúng vì ghét người."
+    },
+    {
+      "so": 3,
+      "id": "986d1dac-2306-5362-b2d9-eff4efbd65d6",
+      "origin": "ai",
+      "dang": "nghia_tu_cau",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về ý kiến: “người dẫu bậy chăng nữa, lời nói phải của họ cũng có ích cho đời”?",
+      "rubric": [
+        {
+          "y": "Lời đúng tự nó có giá trị, dù người nói có khuyết điểm",
+          "tu_khoa": [
+            "tự nó",
+            "vẫn có giá trị",
+            "vẫn đúng",
+            "giá trị riêng",
+            "không phụ thuộc",
+            "khuyết điểm",
+            "chưa tốt",
+            "vẫn có thể nói điều đúng",
+            "điều đúng",
+            "không thuộc riêng ai"
+          ],
+          "goi_y": "Một lời khuyên đúng có hoá thành sai vì người nói từng mắc lỗi không?",
+          "trong_so": 1
+        },
+        {
+          "y": "Cần công bằng, khách quan khi tiếp nhận, không để ác cảm che mắt",
+          "tu_khoa": [
+            "công bằng",
+            "khách quan",
+            "định kiến",
+            "ác cảm",
+            "cảm tính",
+            "tỉnh táo",
+            "tiếp thu",
+            "cởi mở",
+            "lắng nghe"
+          ],
+          "goi_y": "Muốn nhận ra điều hay từ một người mình không thích thì ta cần thái độ gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "và người dẫu bậy chăng nữa, lời nói phải của họ cũng có ích cho đời."
+      ],
+      "explanation": "Lẽ phải không thuộc riêng ai. Người có lỗi vẫn có thể nói điều đúng; ta nên công bằng tiếp nhận điều đúng ấy thay vì gạt đi vì ghét người."
+    },
+    {
+      "so": 4,
+      "id": "896003f5-ed69-50cb-ae7b-1e54e47e224e",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Trên mạng xã hội, nhiều người khen hay chê một ý kiến chỉ vì người đăng là ai. Từ đoạn trích, hãy viết khoảng 7–10 dòng trình bày suy nghĩ của em về hiện tượng này.",
+      "rubric": [
+        {
+          "y": "Nêu, nhận xét hiện tượng",
+          "tu_khoa": [
+            "thần tượng",
+            "người nổi tiếng",
+            "hùa theo",
+            "đám đông",
+            "theo phong trào",
+            "a dua",
+            "bênh vực",
+            "tấn công"
+          ],
+          "goi_y": "Em đã thấy kiểu bình luận nào như thế?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lí giải tác hại hoặc nguyên nhân",
+          "tu_khoa": [
+            "sai lệch",
+            "tin giả",
+            "bất công",
+            "tổn thương",
+            "mất khả năng",
+            "cảm tính",
+            "định kiến",
+            "hậu quả"
+          ],
+          "goi_y": "Nếu ai cũng làm vậy thì sự thật sẽ ra sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nhìn nhận nhiều chiều",
+          "tu_khoa": [
+            "tuy nhiên",
+            "nhưng",
+            "uy tín",
+            "chuyên gia",
+            "chuyên môn",
+            "mặt khác",
+            "cũng cần"
+          ],
+          "goi_y": "Có khi nào việc người nói là ai cũng đáng để cân nhắc không?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ bản thân",
+          "tu_khoa": [
+            "em sẽ",
+            "bản thân em",
+            "kiểm chứng",
+            "đọc kĩ",
+            "nguồn",
+            "trước khi"
+          ],
+          "goi_y": "Lúc sắp bấm thích hoặc chia sẻ, em nên tự hỏi điều gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "ta chỉ nên nghĩ, xem lời bàn ấy phải trái ra sao"
+      ],
+      "explanation": "Bài tốt nêu được hiện tượng thật, chỉ ra tác hại, biết rằng uy tín của người nói cũng đáng tham khảo nhưng không thay được việc xét đúng sai, và liên hệ cách mình dùng mạng."
+    }
+  ]
+}

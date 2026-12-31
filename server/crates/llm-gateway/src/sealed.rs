@@ -43,6 +43,9 @@ pub enum Task {
     Tutor,
     /// Buổi học: em nói thử cách em hiểu, cô nghe rồi chọn đi tiếp, gợi thêm hay giảng.
     TutorListen,
+    /// Giải thích lại một câu hỏi đã chốt theo cách khác những cách đã có (ReadClue, kho lời giải). Đầu vào chỉ có văn
+    /// bản, câu hỏi và đáp án đã duyệt, không có chữ nào của học sinh. Mô hình trả JSON `{"loi": ["...", "..."]}`.
+    Explain,
 }
 
 impl Task {
@@ -59,6 +62,7 @@ impl Task {
             Task::Hint => "hint",
             Task::Tutor => "tutor",
             Task::TutorListen => "tutor_listen",
+            Task::Explain => "explain",
         }
     }
 }

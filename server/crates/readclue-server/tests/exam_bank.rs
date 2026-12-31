@@ -272,6 +272,8 @@ fn toan_van_de_that_khong_nam_trong_repo() {
         return;
     }
     let mut lines: Vec<String> = Vec::new();
+    // Nhan đề là thông tin công khai, kể cả khi trùng một câu thơ trong bài.
+    let mut titles: Vec<String> = Vec::new();
     let mut stack = vec![private];
     while let Some(d) = stack.pop() {
         for e in std::fs::read_dir(&d).unwrap().flatten() {
@@ -284,6 +286,7 @@ fn toan_van_de_that_khong_nam_trong_repo() {
             if p.extension().is_some_and(|x| x == "json") {
                 if let Ok(v) = serde_json::from_str::<Value>(&text) {
                     for vb in v["van_ban"].as_array().into_iter().flatten() {
+                        titles.extend(vb["ten"].as_str().map(str::to_lowercase));
                         lines.extend(vb["noi_dung"].as_str().unwrap_or("").lines().map(str::trim).filter(|l| l.chars().count() >= 25).map(String::from));
                     }
                 }
@@ -293,7 +296,7 @@ fn toan_van_de_that_khong_nam_trong_repo() {
         }
     }
     // Dòng xuất xứ "(Tác giả, tác phẩm, NXB…, năm)" là thông tin nguồn công khai, danh mục cố ý ghi.
-    lines.retain(|l| !l.starts_with('('));
+    lines.retain(|l| !l.starts_with('(') && !titles.contains(&l.to_lowercase()));
     lines.sort();
     lines.dedup();
     for f in &files {
@@ -347,6 +350,7 @@ async fn loc_tho_2026_va_tim_khong_dau() {
     assert_eq!(got, ["vao-10-ha-noi-2026-chinh-thuc", "vao-10-ninh-binh-2026-chinh-thuc"]);
     for d in list["de"].as_array().unwrap() {
         assert_eq!((d["loai"].as_str(), d["ky_thi"].as_str(), d["nam"].as_i64()), (Some("chinh_thuc"), Some("vao_10"), Some(2026)));
+        assert_eq!(d["khoi"].as_i64(), Some(9));
         assert!(d["van_ban"].as_array().unwrap().iter().any(|v| v["the_loai"] == "tho"));
         for key in ["ma", "exam_id", "dia_phuong", "don_vi", "nguon_url", "dap_an_loai", "dap_an_nguon", "so_cau", "tong_diem", "dang", "co_the_lam", "ly_do"] {
             assert!(d.get(key).is_some(), "thiếu {key}");

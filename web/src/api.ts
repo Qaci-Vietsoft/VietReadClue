@@ -68,6 +68,12 @@ export interface GradedAnswer {
   highlights: HighlightIn[];
   expected_evidence: number[];
   explanation: string | null;
+  /** Các ý cần có của câu trả lời ngắn; chỉ có khi câu đã sửa xong hoặc bỏ sửa. */
+  dap_an?: string[] | null;
+  /** Lời cô chữa câu đã chốt, kèm câu trong bài cô chỉ vào. */
+  loi_co?: SpokenLine[];
+  /** `loi_co` là lời giải thứ mấy trong kho của câu (0, 1: lời gốc; từ 2: AI sinh thêm). */
+  giai?: number;
   correct_index: number | null;
   graded_by: "rule" | "model";
   /** Chỉ trắc nghiệm: giải thích của phương án đã chọn khi chọn sai (design D9). */
@@ -77,6 +83,8 @@ export interface GradedAnswer {
   /** Vòng sửa (design D3 của add-revise-loop). Câu `cho_sua` không kèm đáp án, giải thích, căn cứ đúng. */
   trang_thai?: TrangThai;
 }
+
+export interface SpokenLine { loi: string; cau: number | null }
 
 /** `chot`: xong ngay lần đầu; `cho_sua`: được sửa một lần; `da_sua`: đã sửa; `bo_sua`: bỏ sửa, xem đáp án. */
 export type TrangThai = "chot" | "cho_sua" | "da_sua" | "bo_sua";
@@ -94,6 +102,9 @@ export interface RevealResult {
     trang_thai: "bo_sua";
     correct_index: number | null;
     explanation: string | null;
+    dap_an?: string[] | null;
+    loi_co?: SpokenLine[];
+    giai?: number;
     expected_evidence: number[];
     cham_y_day_du: ChamY | null;
   }[];
@@ -172,19 +183,22 @@ export interface TeacherAsk {
   da_noi: string[];
   /** Em chọn giọng thầy. */
   thay: boolean;
-  /** Buổi học: `hoi` là lời em nói thử cho câu cô vừa hỏi; `y` là lời giảng của chỗ đó. */
-  thu?: { cau_hoi: string; y: string };
 }
 /** `cau`: số thứ tự câu trong bài làm chỗ dựa, máy chủ đã kiểm là có thật. */
 export interface TeacherReply {
   id: string;
-  loai: "tra_loi" | "goi_mo" | "ngoai_bai" | "khong_chac" | "nghe_em";
-  /** Khi em nói thử: em hiểu tới đâu, để buổi học rẽ nhánh. Không phải điểm. */
-  muc?: "dung" | "gan" | "chua" | "khac";
+  loai: "tra_loi" | "goi_mo" | "ngoai_bai" | "khong_chac";
   loi: string;
   cau: number | null;
   /** Lời chia thành mấy đoạn để đọc: đoạn nào xong thì phát trước. */
   so_doan: number;
+}
+/** Một lời giải AI đã sinh, kèm số lần hiện và số lần học sinh bấm "Chưa hiểu". */
+export type VariantStatus = "cho_duyet" | "dung" | "an";
+/** Một cách giải thích ngoài hai lời gốc, cho người duyệt. `doi_dap_an`: đã duyệt nhưng đáp án của câu đổi sau đó. */
+export interface ExplainVariant {
+  id: string; bai_id: string; bai: string; lop: number; cau_id: string; cau_so: number; cau: string; dap_an: string[]; loi_giai: string | null;
+  loi: string[]; ai_sinh: boolean; hien: number; chua_hieu: number; trang_thai: VariantStatus; doi_dap_an: boolean;
 }
 export interface TutorReport { id: string; bai: string; hoi: string; loi: string; luc: string }
 
@@ -195,13 +209,14 @@ export class ApiError extends Error {
 }
 
 /** Gửi yêu cầu và trả phản hồi thành công; lỗi mạng hay mã lỗi đều thành `ApiError` tiếng Việt. */
-async function send(method: string, path: string, body?: unknown, headers: Record<string, string> = {}): Promise<Response> {
+async function send(method: string, path: string, body?: unknown, headers: Record<string, string> = {}, signal?: AbortSignal): Promise<Response> {
   let res: Response;
   try {
     res = await fetch(path, {
       method,
       headers: { ...(body !== undefined ? { "content-type": "application/json" } : {}), ...headers },
       body: body !== undefined ? JSON.stringify(body) : undefined,
+      signal,
     });
   } catch {
     throw new ApiError(0, "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.");
@@ -249,6 +264,8 @@ export const api = {
     return d;
   },
   tutorReports: (c: ReviewerCred) => request<TutorReport[]>("GET", "/api/review/tutor-reports", undefined, reviewer(c)),
+  explainVariants: (c: ReviewerCred) => request<ExplainVariant[]>("GET", "/api/review/giai-thich", undefined, reviewer(c)),
+  reviewVariants: (c: ReviewerCred, ids: string[], dung: boolean, loi?: string[]) => request<{ ok: boolean }>("PATCH", "/api/review/giai-thich", { ids, dung, loi }, reviewer(c)),
   tutorReportDone: (c: ReviewerCred, id: string) => request<{ ok: boolean }>("POST", `/api/review/tutor-reports/${id}/done`, undefined, reviewer(c)),
   passages: (q: { genre?: Genre; grade?: number } = {}) => {
     const params = new URLSearchParams();
@@ -267,6 +284,12 @@ export const api = {
     request<RevealResult>("POST", `/api/passages/${id}/reveal`, { lan_lam: lanLam, question_ids: questionIds }, member(memberToken)),
   hint: (questionId: string, body: { lan_lam: string; level: number; draft?: string }, memberToken?: string | null) =>
     request<HintResult>("POST", `/api/questions/${questionId}/hint`, body, member(memberToken)),
+  /** Tiếng cô đọc một lời: lời thứ mấy của câu đã chốt, hoặc chính lời gợi ý đang hiện của câu chờ sửa. */
+  readSolution: (questionId: string, lanLam: string, what: number | string, giong: string, memberToken?: string | null, signal?: AbortSignal, giai?: { giai: number; lan: number }) =>
+    send("POST", `/api/questions/${questionId}/co-doc`, { lan_lam: lanLam, giong, ...giai, ...(typeof what === "number" ? { doan: what } : { loi: what }) }, member(memberToken), signal),
+  /** Em bấm "Chưa hiểu": `daNghe` là những lời giải đã nghe, lời cuối là lời vừa nghe. */
+  explainAgain: (questionId: string, lanLam: string, daNghe: number[], memberToken?: string | null) =>
+    request<{ het: true } | { het: false; giai: number; loi_co: SpokenLine[] }>("POST", `/api/questions/${questionId}/giai-thich`, { lan_lam: lanLam, da_nghe: daNghe }, member(memberToken)),
   placementItems: () => request<PlacementItem[]>("GET", "/api/placement/items"),
   /** Bài xếp mức: chấm một câu tự luận ngắn, chỉ trả đạt hay chưa. */
   check: (questionId: string, text: string) => request<{ correct: boolean }>("POST", `/api/questions/${questionId}/check`, { text }),
@@ -418,6 +441,8 @@ export interface ExamSummary {
   loai?: ExamKind;
   /** Nguồn của đề thật trong kho đề; `null` (hoặc không có) với đề tự soạn. */
   nguon?: ExamSourceInfo | null;
+  /** Tác giả của bài đọc có thật (không phải văn bản do nhóm hay AI viết). Không có thì coi như bài đọc tự soạn. */
+  tac_gia_that?: string | null;
 }
 
 export interface ExamPassage {
@@ -505,6 +530,8 @@ export interface ExamSourceInfo {
 /** Một thẻ đề trong kho. `co_the_lam = false`: chỉ có thông tin, kèm `ly_do`. */
 export interface BankExam extends ExamSourceInfo {
   exam_id: string | null;
+  /** Lớp của đề; máy chủ cũ chưa trả thì bỏ trống. */
+  khoi?: number | null;
   van_ban: { ten: string; tac_gia: string | null; the_loai: Genre }[];
   so_cau: number;
   tong_diem: number;

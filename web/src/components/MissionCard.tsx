@@ -101,7 +101,7 @@ export function MissionCard({ passages, error, onRetry }: { passages: PassageSum
                   {m && status.reviews.length > 0 && `, khoảng ${m.read + m.questions} phút`}
                 </span>
                 <h3 className="opener-title">{summary.title}</h3>
-                {lines.length > 0 && <p className="opener-text">{lines.map((l, i) => <span key={i}>{l}</span>)}</p>}
+                {lines.length > 0 && <p className={summary.genre === "tho" ? "opener-text verse" : "opener-text"}>{lines.map((l, i) => <span key={i}>{l}</span>)}</p>}
                 <p className="opener-why">{reasonText(mission.reason)}</p>
                 <Link className="btn big" to={`/luyen/${summary.id}`} aria-label={`${T.start} bài ${summary.title}`}>{T.start}</Link>
                 </div>
