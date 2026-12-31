@@ -53,3 +53,18 @@ cargo run --bin seed -- ../content/drafts           # nạp vào kho ở trạng
 # giáo viên duyệt từng câu ở trang /duyet
 cargo run --bin seed -- --export-approved ../content/drafts --to ../content/seed
 ```
+
+## Văn bản trong SGK Ngữ văn 7
+
+Sáu bài có `in_textbook: true`, bộ Kết nối tri thức, tính thêm ngoài số ở đầu trang. Mục lục cả sách ở [../sgk/lop-7.json](../sgk/lop-7.json): 23 bài còn bản quyền chỉ có tên, tác giả và ba câu gợi mở, không có toàn văn.
+
+| Bài | Nguồn | Người duyệt cần xem |
+|---|---|---|
+| Đẽo cày giữa đường | Truyện dân gian, kể lại | Câu kết là phần nhóm thêm |
+| Ếch ngồi đáy giếng | Trang Tử, kể lại | So với bản dịch trong SGK, tránh trùng lời |
+| Con mối và con kiến | Nam Hương (1899–1960), nguyên văn | “Kiến ở các chú” có thể in nhầm chữ “ơi” |
+| Tục ngữ về thiên nhiên, lao động và con người | Dân gian, chọn 12 câu | Lời từng câu so với bản in |
+| Con hổ có nghĩa | Vũ Trinh, kể lại | So với bản dịch trong SGK, tránh trùng lời |
+| Cuộc chạm trán trên đại dương (trích) | Giuyn Véc-nơ, dịch mới từ tiếng Pháp và rút gọn | Bản dịch, tên phiên âm |
+
+“Gò Me” (Hoàng Tố Nguyên) có thể đã hết thời hạn bảo hộ từ đầu năm 2026, cần xác nhận năm mất của tác giả trước khi đưa toàn văn.

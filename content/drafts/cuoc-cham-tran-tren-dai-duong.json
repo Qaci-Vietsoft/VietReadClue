@@ -1,0 +1,232 @@
+{
+  "slug": "cuoc-cham-tran-tren-dai-duong",
+  "title": "Cuộc chạm trán trên đại dương (trích)",
+  "author": "Giuyn Véc-nơ, nhóm ReadClue dịch và rút gọn",
+  "source": "Hai vạn dặm dưới biển (Vingt mille lieues sous les mers, 1870), phần một, chương 6–7",
+  "license": "original",
+  "license_note": "AI dịch nháp ngày 31/12/2026, CHƯA có người biên tập. Dịch mới và rút gọn từ nguyên bản tiếng Pháp (https://www.gutenberg.org/ebooks/5097); Jules Verne mất năm 1905, nguyên tác đã hết thời hạn bảo hộ. Tên nhân vật phiên âm theo cách quen thuộc với học sinh. Không chép bản dịch trong sách giáo khoa; cần người biên tập so lại để chắc không trùng lời.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 7,
+  "in_textbook": true,
+  "body": "Tám giờ sáng, màn sương trên biển cuộn lên rồi tan dần. Bỗng tiếng Nét Len, tay săn cá voi cừ nhất tàu, vang lên:\n- Con vật kia rồi! Bên trái, phía sau tàu!\nCách chúng tôi hơn một dặm, một thân hình dài, đen sẫm nhô khỏi mặt nước. Thuyền trưởng Pha-ra-gút ra lệnh mở hết tốc lực. Tàu lao thẳng tới. Con vật để tàu lại gần, rồi thản nhiên giữ nguyên khoảng cách. Tàu nhanh thêm, nó cũng nhanh thêm. Có lúc nó còn lượn một vòng quanh chúng tôi như để trêu. Phát đại bác bắn trúng nó, nhưng viên đạn trượt trên cái lưng cong rồi rơi xuống biển.\nĐến khuya, con vật nằm im giữa một vùng sáng rực. Tàu tắt máy, lặng lẽ trôi lại gần. Trên boong không ai dám thở mạnh. Nét Len vung tay phóng lao. Một tiếng vang lên như chạm phải vật cứng. Ánh sáng phụt tắt. Hai cột nước khổng lồ đổ ập xuống boong. Cú va dữ dội hất tôi văng xuống biển.\nCông-xây, người giúp việc của tôi, nhảy theo. Hai thầy trò bơi đến kiệt sức thì được một bàn tay kéo lên. Nét Len đang ở đó, trên lưng con quái vật.\n- Giờ tôi mới hiểu vì sao mũi lao của tôi bị cùn. – Anh nói. – Con vật này làm bằng thép tấm, thưa giáo sư!\nTôi lấy chân gõ thử. Cái lưng đen, nhẵn bóng, không có vảy, gõ vào nghe tiếng kim loại. Nó được ghép bằng những tấm thép bắt bu lông. Không còn nghi ngờ gì nữa. Thứ khiến cả giới khoa học đau đầu và làm thuỷ thủ khắp nơi khiếp sợ là một điều còn lạ lùng hơn cả quái vật: nó do con người làm ra. Chúng tôi đang nằm trên lưng một con tàu ngầm, hình dáng như con cá thép khổng lồ.",
+  "questions": [
+    {
+      "id": "1b54b874-cd5d-5cdf-9cf0-44a53ca8bb2f",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Truyện được kể theo ngôi thứ mấy? Dựa vào đâu em biết?",
+      "rubric": [
+        {
+          "y": "Ngôi thứ nhất",
+          "tu_khoa": [
+            "ngôi thứ nhất",
+            "ngôi 1",
+            "ngôi thứ 1",
+            "ngôi một"
+          ],
+          "goi_y": "Người kể có mặt trong câu chuyện hay đứng ngoài?"
+        },
+        {
+          "y": "Người kể xưng “tôi”, tham gia vào câu chuyện",
+          "tu_khoa": [
+            "xưng tôi",
+            "xưng “tôi”",
+            "xưng là tôi",
+            "nhân vật tôi",
+            "từ tôi",
+            "chữ tôi"
+          ],
+          "goi_y": "Người kể gọi mình bằng từ nào?"
+        }
+      ],
+      "evidence": [
+        "Cú va dữ dội hất tôi văng xuống biển.",
+        "Tôi lấy chân gõ thử."
+      ],
+      "explanation": "Truyện kể theo ngôi thứ nhất. Người kể là vị giáo sư, xưng “tôi” và trực tiếp tham gia vào câu chuyện."
+    },
+    {
+      "id": "76ffb73f-825c-5ed8-bd9d-b1a3c0e1a07c",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Khi đứng trên lưng “con quái vật”, nhân vật nhận ra nó làm bằng thép nhờ đâu? Nêu hai chi tiết.",
+      "rubric": [
+        {
+          "y": "Hai trong các chi tiết: mũi lao bị cùn; lưng nhẵn bóng, không có vảy; gõ vào nghe tiếng kim loại; ghép bằng tấm thép bắt bu lông",
+          "tu_khoa": [
+            "bị cùn",
+            "nhẵn bóng",
+            "không có vảy",
+            "tiếng kim loại",
+            "bu lông"
+          ],
+          "goi_y": "Đọc lời Nét Len và việc người kể làm ngay sau đó.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Giờ tôi mới hiểu vì sao mũi lao của tôi bị cùn.",
+        "gõ vào nghe tiếng kim loại",
+        "Nó được ghép bằng những tấm thép bắt bu lông."
+      ],
+      "explanation": "Mũi lao của Nét Len bị cùn; cái lưng nhẵn bóng, không có vảy, gõ vào nghe tiếng kim loại; nó ghép bằng tấm thép bắt bu lông. Em chỉ cần nêu hai chi tiết."
+    },
+    {
+      "id": "68145f9f-48f1-590b-af33-a1f1b3046772",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chi tiết con vật “thản nhiên giữ nguyên khoảng cách”, rồi lượn một vòng quanh tàu cho em biết gì về nó và gợi cảm giác gì cho người đọc?",
+      "rubric": [
+        {
+          "y": "Nó mạnh hơn, nhanh hơn hẳn chiếc tàu, không hề sợ",
+          "tu_khoa": [
+            "nhanh hơn",
+            "mạnh hơn",
+            "không sợ",
+            "không hề sợ",
+            "vượt xa",
+            "tốc độ rất nhanh",
+            "sức mạnh"
+          ],
+          "goi_y": "Tàu đã mở hết tốc lực mà vẫn không bắt kịp, vậy con vật thế nào?"
+        },
+        {
+          "y": "Gợi cảm giác hồi hộp, tò mò trước điều bí ẩn; hé mở rằng nó không phải con vật bình thường",
+          "tu_khoa": [
+            "hồi hộp",
+            "tò mò",
+            "bí ẩn",
+            "kì lạ",
+            "khó hiểu",
+            "gay cấn",
+            "li kì",
+            "bất thường",
+            "có trí khôn",
+            "có người điều khiển"
+          ],
+          "goi_y": "Đọc tới đây, em muốn biết điều gì tiếp theo?"
+        }
+      ],
+      "evidence": [
+        "rồi thản nhiên giữ nguyên khoảng cách",
+        "Có lúc nó còn lượn một vòng quanh chúng tôi như để trêu."
+      ],
+      "explanation": "Con vật nhanh và mạnh hơn hẳn chiếc tàu, nó đùa giỡn chứ không chạy trốn. Chi tiết ấy làm người đọc hồi hộp, tò mò và ngờ rằng đây không phải một con vật bình thường."
+    },
+    {
+      "id": "739ec7ef-89ea-53ee-974a-5999bff523cc",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Tác phẩm ra đời năm 1870, khi tàu ngầm còn rất thô sơ. Con tàu trong đoạn trích cho em hiểu gì về trí tưởng tượng của nhà văn và về truyện khoa học viễn tưởng?",
+      "rubric": [
+        {
+          "y": "Nhà văn có trí tưởng tượng phong phú, đi trước thời đại",
+          "tu_khoa": [
+            "phong phú",
+            "trước thời đại",
+            "vượt thời đại",
+            "đi trước",
+            "táo bạo",
+            "dự đoán",
+            "tiên đoán",
+            "nhìn xa"
+          ],
+          "goi_y": "Điều nhà văn viết ra ngày ấy, bây giờ đã thành sự thật chưa?"
+        },
+        {
+          "y": "Truyện khoa học viễn tưởng tưởng tượng dựa trên cơ sở khoa học",
+          "tu_khoa": [
+            "cơ sở khoa học",
+            "dựa trên khoa học",
+            "kiến thức khoa học",
+            "dựa vào khoa học",
+            "hiểu biết khoa học",
+            "có căn cứ"
+          ],
+          "goi_y": "Vì sao con tàu này không giống phép màu trong truyện cổ tích?"
+        },
+        {
+          "y": "Thể hiện niềm tin, ước mơ về khả năng sáng tạo của con người",
+          "tu_khoa": [
+            "ước mơ",
+            "khát vọng",
+            "niềm tin",
+            "sáng tạo",
+            "chinh phục",
+            "khám phá",
+            "khả năng của con người",
+            "tài năng của con người"
+          ],
+          "goi_y": "Phát hiện ấy khiến người kể kinh ngạc về ai?"
+        }
+      ],
+      "evidence": [
+        "nó do con người làm ra",
+        "Chúng tôi đang nằm trên lưng một con tàu ngầm"
+      ],
+      "explanation": "Nhà văn tưởng tượng ra một con tàu ngầm mạnh mẽ khi thực tế còn rất thô sơ, tức là đi trước thời đại. Truyện khoa học viễn tưởng tưởng tượng trên cơ sở khoa học và gửi vào đó ước mơ, niềm tin về sức sáng tạo của con người."
+    },
+    {
+      "id": "1980e8e5-5235-5916-be6c-bca7a00f7477",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Hãy tưởng tượng một phát minh sẽ có trong tương lai. Viết đoạn văn (khoảng 5–7 dòng) giới thiệu phát minh ấy và cho biết nó giúp gì cho con người.",
+      "rubric": [
+        {
+          "y": "Nêu tên và tả phát minh: hình dáng, cách hoạt động",
+          "tu_khoa": [
+            "cỗ máy",
+            "chiếc máy",
+            "thiết bị",
+            "hoạt động",
+            "phát minh",
+            "có thể",
+            "tự động",
+            "rô-bốt",
+            "năng lượng"
+          ],
+          "goi_y": "Nó trông thế nào, chạy bằng gì?"
+        },
+        {
+          "y": "Nêu ích lợi của phát minh",
+          "tu_khoa": [
+            "giúp con người",
+            "giúp mọi người",
+            "giúp chúng ta",
+            "bảo vệ",
+            "tiết kiệm",
+            "chữa bệnh",
+            "cứu người",
+            "thuận tiện",
+            "an toàn",
+            "môi trường"
+          ],
+          "goi_y": "Ai sẽ cần tới nó nhất?"
+        },
+        {
+          "y": "Nêu vì sao em mong có phát minh ấy",
+          "tu_khoa": [
+            "em mong",
+            "em ước",
+            "em muốn",
+            "em hi vọng",
+            "bởi vì",
+            "em mơ",
+            "em thích"
+          ],
+          "goi_y": "Điều gì trong đời sống khiến em nghĩ tới nó?"
+        }
+      ],
+      "evidence": [
+        "nó do con người làm ra"
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: phát minh trông thế nào và hoạt động ra sao, nó giúp gì cho con người, và vì sao em mong có nó."
+    }
+  ]
+}

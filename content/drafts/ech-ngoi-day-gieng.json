@@ -1,0 +1,215 @@
+{
+  "slug": "ech-ngoi-day-gieng",
+  "title": "Ếch ngồi đáy giếng",
+  "author": "Phỏng theo Trang Tử, nhóm ReadClue kể lại",
+  "source": "Trang Tử, thiên Thu thuỷ",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Kể lại từ đoạn con ếch giếng sụp và con rùa biển Đông trong sách Trang Tử (thời Chiến Quốc), nguyên văn chữ Hán không còn bản quyền. Không chép bản dịch trong sách giáo khoa; cần người biên tập so lại để chắc không trùng lời.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 7,
+  "in_textbook": true,
+  "body": "Trong một cái giếng sụp ngoài đồng có con ếch sống đã nhiều năm. Một hôm, thấy con rùa lớn từ biển Đông đi ngang miệng giếng, ếch gọi với lên khoe:\n- Bác xem, ở đây tôi sướng nhất đời! Lúc vui, tôi nhảy lên thành giếng chơi. Lúc mệt, tôi về nghỉ trong kẽ gạch vỡ. Xuống nước thì nước đỡ lấy nách, nâng lấy cằm. Lội bùn thì bùn chỉ ngập tới mu bàn chân. Nhìn quanh, lũ lăng quăng, cua con, nòng nọc, chẳng đứa nào bằng được tôi. Một mình làm chủ cả vũng nước này, còn gì hơn? Sao bác không ghé vào chơi cho biết?\nRùa nể lời, định bước xuống. Chân trái chưa kịp vào, đầu gối bên phải đã mắc kẹt. Nó rụt chân, lùi lại, rồi thong thả kể cho ếch nghe về biển:\n- Nói nghìn dặm vẫn chưa hết được bề rộng của biển. Nói nghìn sải vẫn chưa hết được bề sâu của biển. Đời vua Vũ, mười năm thì chín năm lụt, nước biển không vì thế mà đầy thêm. Đời vua Thang, tám năm thì bảy năm hạn, bờ biển không vì thế mà lùi ra. Tháng năm dài hay ngắn, mưa nhiều hay ít, biển vẫn không đổi. Đó là niềm vui lớn khi được sống ở biển Đông.\nẾch nghe xong, ngồi lặng, ngơ ngác, thấy mình bỗng nhỏ xíu.",
+  "questions": [
+    {
+      "id": "576622d4-deab-5c7f-9591-ef030e1dca31",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ếch khoe những thú vui nào khi sống trong giếng? Ghi lại ba chi tiết.",
+      "rubric": [
+        {
+          "y": "Ba trong các chi tiết: nhảy lên thành giếng; nghỉ trong kẽ gạch vỡ; nước đỡ nách, nâng cằm; bùn chỉ ngập mu bàn chân; làm chủ vũng nước",
+          "tu_khoa": [
+            "thành giếng",
+            "kẽ gạch",
+            "đỡ lấy nách",
+            "mu bàn chân",
+            "làm chủ"
+          ],
+          "goi_y": "Đọc lời ếch gọi rùa, từ chỗ “Lúc vui”.",
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Lúc vui, tôi nhảy lên thành giếng chơi.",
+        "Lúc mệt, tôi về nghỉ trong kẽ gạch vỡ.",
+        "Một mình làm chủ cả vũng nước này"
+      ],
+      "explanation": "Ếch nhảy lên thành giếng chơi, nghỉ trong kẽ gạch vỡ, được nước đỡ nách nâng cằm, lội bùn chỉ ngập mu bàn chân, một mình làm chủ vũng nước. Em chỉ cần nêu ba chi tiết."
+    },
+    {
+      "id": "75036db8-ba84-5f29-8282-60e89d624549",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Rùa đã nói những gì để ếch hình dung biển rộng lớn và ít thay đổi? Nêu hai chi tiết.",
+      "rubric": [
+        {
+          "y": "Hai trong các chi tiết: nghìn dặm chưa hết bề rộng; nghìn sải chưa hết bề sâu; chín năm lụt nước không đầy thêm; bảy năm hạn bờ không lùi ra",
+          "tu_khoa": [
+            "nghìn dặm",
+            "nghìn sải",
+            "chín năm lụt",
+            "bảy năm hạn"
+          ],
+          "goi_y": "Tìm những con số trong lời rùa.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Nói nghìn dặm vẫn chưa hết được bề rộng của biển.",
+        "mười năm thì chín năm lụt, nước biển không vì thế mà đầy thêm"
+      ],
+      "explanation": "Rùa nói nghìn dặm chưa hết bề rộng, nghìn sải chưa hết bề sâu của biển; chín năm lụt nước không đầy thêm, bảy năm hạn bờ không lùi ra. Em chỉ cần nêu hai chi tiết."
+    },
+    {
+      "id": "29a3afe8-c2cb-599d-abef-9ff3da0970df",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chi tiết “Chân trái chưa kịp vào, đầu gối bên phải đã mắc kẹt” cho em hiểu gì về cái giếng và về lời khoe của ếch?",
+      "rubric": [
+        {
+          "y": "Cái giếng rất chật hẹp so với rùa, so với thế giới bên ngoài",
+          "tu_khoa": [
+            "chật hẹp",
+            "nhỏ hẹp",
+            "quá nhỏ",
+            "quá hẹp",
+            "bé tí",
+            "chật chội",
+            "rất nhỏ",
+            "rất hẹp"
+          ],
+          "goi_y": "Rùa thử bước vào thì gặp chuyện gì? Vì sao?"
+        },
+        {
+          "y": "Lời khoe của ếch trở nên đáng cười, vì nơi nó cho là sướng nhất đời thật ra rất tầm thường",
+          "tu_khoa": [
+            "đáng cười",
+            "buồn cười",
+            "nực cười",
+            "khoác lác",
+            "huênh hoang",
+            "không đúng",
+            "phóng đại",
+            "tầm thường",
+            "ảo tưởng"
+          ],
+          "goi_y": "Đặt lời ếch mời mọc bên cạnh cảnh rùa phải rụt chân, em thấy thế nào?"
+        }
+      ],
+      "evidence": [
+        "Chân trái chưa kịp vào, đầu gối bên phải đã mắc kẹt."
+      ],
+      "explanation": "Rùa chưa đặt được một chân đã mắc kẹt, đủ thấy cái giếng chật hẹp thế nào. Chi tiết ấy làm lời khoe “sướng nhất đời” của ếch trở nên đáng cười."
+    },
+    {
+      "id": "95d9311e-739b-5190-a0f4-910c615cc002",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao nghe rùa kể xong, ếch lại “thấy mình bỗng nhỏ xíu”? Em rút ra bài học gì từ câu chuyện?",
+      "rubric": [
+        {
+          "y": "Ếch nhận ra ngoài cái giếng còn có thế giới rộng lớn hơn nhiều, hiểu biết của mình rất hạn hẹp",
+          "tu_khoa": [
+            "hiểu biết",
+            "hạn hẹp",
+            "rộng lớn hơn",
+            "thế giới bên ngoài",
+            "thế giới rộng",
+            "mênh mông",
+            "nông cạn",
+            "biết quá ít"
+          ],
+          "goi_y": "Trước đó ếch so mình với những con nào? Giờ nó so với cái gì?"
+        },
+        {
+          "y": "Không nên kiêu ngạo, chủ quan; cần khiêm tốn",
+          "tu_khoa": [
+            "khiêm tốn",
+            "kiêu ngạo",
+            "tự cao",
+            "tự mãn",
+            "chủ quan",
+            "huênh hoang"
+          ],
+          "goi_y": "Ếch cần bỏ thói nào?"
+        },
+        {
+          "y": "Cần mở rộng tầm nhìn, học hỏi thêm",
+          "tu_khoa": [
+            "học hỏi",
+            "mở rộng",
+            "tầm nhìn",
+            "mở mang",
+            "tìm hiểu thêm",
+            "khám phá",
+            "đi nhiều"
+          ],
+          "goi_y": "Muốn không như ếch, ta nên làm gì hằng ngày?"
+        }
+      ],
+      "evidence": [
+        "Ếch nghe xong, ngồi lặng, ngơ ngác, thấy mình bỗng nhỏ xíu."
+      ],
+      "explanation": "Ếch vốn chỉ so mình với lăng quăng, nòng nọc nên tưởng mình hơn hết. Nghe về biển, nó nhận ra hiểu biết của mình hạn hẹp. Truyện khuyên ta khiêm tốn và luôn học hỏi, mở rộng tầm nhìn."
+    },
+    {
+      "id": "5f6a27ac-99ec-54f0-8979-93f715bdfe83",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn (khoảng 5–7 dòng) kể một lần em nhận ra điều mình biết còn ít, và em đã làm gì sau đó.",
+      "rubric": [
+        {
+          "y": "Kể được một lần cụ thể: khi nào, về chuyện gì",
+          "tu_khoa": [
+            "hôm ấy",
+            "hôm đó",
+            "có lần",
+            "một lần",
+            "lần ấy",
+            "năm ngoái",
+            "khi em",
+            "bạn em"
+          ],
+          "goi_y": "Chuyện xảy ra lúc nào, ở đâu?"
+        },
+        {
+          "y": "Nêu cảm xúc hoặc suy nghĩ khi nhận ra mình biết còn ít",
+          "tu_khoa": [
+            "ngạc nhiên",
+            "xấu hổ",
+            "bất ngờ",
+            "ngượng",
+            "em nghĩ",
+            "em nhận ra",
+            "em thấy"
+          ],
+          "goi_y": "Lúc ấy trong lòng em ra sao?"
+        },
+        {
+          "y": "Nêu việc em đã làm để học thêm",
+          "tu_khoa": [
+            "đọc sách",
+            "hỏi thầy",
+            "hỏi cô",
+            "học hỏi",
+            "tìm hiểu",
+            "luyện tập",
+            "em đã học",
+            "từ đó em"
+          ],
+          "goi_y": "Sau lần ấy em thay đổi điều gì?"
+        }
+      ],
+      "evidence": [
+        "thấy mình bỗng nhỏ xíu"
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: một lần cụ thể em nhận ra mình biết còn ít, cảm nghĩ lúc ấy, và việc em đã làm để học thêm."
+    }
+  ]
+}

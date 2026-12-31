@@ -1,0 +1,235 @@
+{
+  "slug": "tuc-ngu-thien-nhien-lao-dong-con-nguoi",
+  "title": "Tục ngữ về thiên nhiên, lao động và con người",
+  "author": "Tục ngữ",
+  "source": "Tục ngữ Việt Nam",
+  "license": "public-domain",
+  "license_note": "Văn học dân gian, không có quyền tác giả. Nhóm chọn 12 câu và chia ba nhóm; các câu có trong bài “Một số câu tục ngữ Việt Nam” của SGK Ngữ văn 7. Mới đối chiếu lời với các trang soạn bài (hoatieu.vn, vietjack.com) ngày 31/12/2026, chưa đối chiếu bản in. Dị bản: “không tày”/“chẳng tày”. Để thể loại “tho” vì kho chưa có loại riêng cho tục ngữ.",
+  "genre": "tho",
+  "grade": 7,
+  "in_textbook": true,
+  "body": "Gió heo may, chuồn chuồn bay thì bão.\nĐêm tháng năm chưa nằm đã sáng, ngày tháng mười chưa cười đã tối.\nNắng chóng trưa, mưa chóng tối.\n\nNhất nước, nhì phân, tam cần, tứ giống.\nNắng tốt dưa, mưa tốt lúa.\n\nNgười sống hơn đống vàng.\nĐói cho sạch, rách cho thơm.\nKhông thầy đố mày làm nên.\nHọc thầy không tày học bạn.\nMuốn lành nghề, chớ nề học hỏi.\nĂn quả nhớ kẻ trồng cây.\nMột cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.",
+  "questions": [
+    {
+      "id": "5e060340-9b9f-5e1f-9eb5-3434cb238079",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai câu tục ngữ nói về thời tiết hoặc thời gian trong ngày.",
+      "rubric": [
+        {
+          "y": "Hai trong ba câu của nhóm đầu: gió heo may, chuồn chuồn; đêm tháng năm, ngày tháng mười; nắng chóng trưa, mưa chóng tối",
+          "tu_khoa": [
+            "chuồn chuồn",
+            "chưa nằm",
+            "chóng trưa"
+          ],
+          "goi_y": "Đọc nhóm ba câu đầu tiên.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Gió heo may, chuồn chuồn bay thì bão.",
+        "Nắng chóng trưa, mưa chóng tối."
+      ],
+      "explanation": "Ba câu ở nhóm đầu đều được: “Gió heo may, chuồn chuồn bay thì bão”; “Đêm tháng năm chưa nằm đã sáng, ngày tháng mười chưa cười đã tối”; “Nắng chóng trưa, mưa chóng tối”. Em chỉ cần ghi hai câu."
+    },
+    {
+      "id": "6fcc6fe9-2377-5297-b374-b2753b04efbb",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Câu “Nhất nước, nhì phân, tam cần, tứ giống” nói về việc gì? Những yếu tố nào được kể ra, yếu tố nào đứng đầu?",
+      "rubric": [
+        {
+          "y": "Nói về việc trồng lúa, làm ruộng",
+          "tu_khoa": [
+            "trồng lúa",
+            "làm ruộng",
+            "trồng trọt",
+            "cấy lúa",
+            "nhà nông",
+            "nghề nông",
+            "nông nghiệp"
+          ],
+          "goi_y": "Ai là người cần tới những thứ ấy?"
+        },
+        {
+          "y": "Bốn yếu tố: nước, phân, chăm sóc (cần), giống",
+          "tu_khoa": [
+            "nước",
+            "phân",
+            "giống"
+          ],
+          "goi_y": "Đọc lần lượt từ sau mỗi số đếm.",
+          "so_can": 3
+        },
+        {
+          "y": "Nước đứng đầu",
+          "tu_khoa": [
+            "nhất nước",
+            "nước đứng đầu",
+            "nước quan trọng",
+            "quan trọng nhất là nước",
+            "nhất là nước",
+            "nước là"
+          ],
+          "goi_y": "“Nhất” đi với yếu tố nào?"
+        }
+      ],
+      "evidence": [
+        "Nhất nước, nhì phân, tam cần, tứ giống."
+      ],
+      "explanation": "Câu tục ngữ nói về việc trồng lúa. Bốn yếu tố là nước, phân, sự chuyên cần và giống; nước đứng đầu."
+    },
+    {
+      "id": "cb3293b2-4875-5866-95c6-804235c3b6af",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Có bạn cho rằng hai câu “Không thầy đố mày làm nên” và “Học thầy không tày học bạn” trái ngược nhau. Em có đồng ý không? Vì sao?",
+      "rubric": [
+        {
+          "y": "Câu thứ nhất đề cao vai trò và công lao của người thầy",
+          "tu_khoa": [
+            "vai trò của thầy",
+            "vai trò của người thầy",
+            "công lao",
+            "công ơn",
+            "đề cao người thầy",
+            "thầy dẫn dắt",
+            "thầy chỉ dạy",
+            "thầy dạy dỗ"
+          ],
+          "goi_y": "Thiếu thầy thì theo câu ấy sẽ ra sao?"
+        },
+        {
+          "y": "Câu thứ hai nhắc ta học thêm ở bạn bè quanh mình",
+          "tu_khoa": [
+            "học ở bạn",
+            "học hỏi bạn",
+            "học từ bạn",
+            "học bạn bè",
+            "bạn bè",
+            "học lẫn nhau"
+          ],
+          "goi_y": "Ngoài lớp và ngoài giờ học, em còn học được từ ai?"
+        },
+        {
+          "y": "Hai câu không trái ngược mà bổ sung cho nhau",
+          "tu_khoa": [
+            "bổ sung",
+            "không trái ngược",
+            "không mâu thuẫn",
+            "hỗ trợ",
+            "cả hai",
+            "vừa học thầy"
+          ],
+          "goi_y": "Thử ghép hai lời khuyên lại, em học được theo cách nào?"
+        }
+      ],
+      "evidence": [
+        "Không thầy đố mày làm nên.",
+        "Học thầy không tày học bạn."
+      ],
+      "explanation": "Hai câu không trái ngược. Câu thứ nhất đề cao công lao người thầy; câu thứ hai nhắc ta học thêm ở bạn bè. Đặt cạnh nhau, chúng bổ sung cho nhau: học thầy và học cả bạn."
+    },
+    {
+      "id": "a95c51ff-eced-5d36-8ac1-06900a31aac3",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra biện pháp tu từ trong câu “Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao” và nêu tác dụng.",
+      "rubric": [
+        {
+          "y": "Ẩn dụ: “cây” là con người, “hòn núi cao” là việc lớn (có thể nêu thêm phép đối lập một cây, ba cây)",
+          "tu_khoa": [
+            "ẩn dụ",
+            "đối lập",
+            "tương phản"
+          ],
+          "goi_y": "Câu này có thật sự nói về cây và núi không?"
+        },
+        {
+          "y": "Khuyên con người đoàn kết: một mình khó làm, chung sức thì làm được việc lớn",
+          "tu_khoa": [
+            "đoàn kết",
+            "chung sức",
+            "đồng lòng",
+            "hợp sức",
+            "sức mạnh tập thể",
+            "cùng nhau",
+            "gắn bó"
+          ],
+          "goi_y": "“Chụm lại” gợi cho em hành động nào của con người?"
+        },
+        {
+          "y": "Làm lời khuyên cụ thể, dễ hiểu, dễ nhớ",
+          "tu_khoa": [
+            "dễ hiểu",
+            "dễ nhớ",
+            "gợi hình",
+            "sinh động",
+            "cụ thể",
+            "giàu hình ảnh",
+            "thuyết phục"
+          ],
+          "goi_y": "Nếu chỉ nói thẳng một lời khuyên, câu còn hay như vậy không? Vì sao?"
+        }
+      ],
+      "evidence": [
+        "Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao."
+      ],
+      "explanation": "Câu tục ngữ dùng ẩn dụ: “cây” chỉ con người, “hòn núi cao” chỉ việc lớn, kết hợp đối lập một cây và ba cây. Nhờ đó lời khuyên đoàn kết trở nên cụ thể, gợi hình, dễ nhớ."
+    },
+    {
+      "id": "f95ebe0d-2438-5478-9484-ff96aeaa6490",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Chọn một câu tục ngữ trong bài mà em thấy đúng với mình nhất. Viết đoạn văn (khoảng 5–7 dòng) giải thích câu ấy và kể một việc em đã làm hoặc sẽ làm theo.",
+      "rubric": [
+        {
+          "y": "Nêu câu tục ngữ đã chọn và giải thích ý nghĩa",
+          "tu_khoa": [
+            "có nghĩa là",
+            "nghĩa là",
+            "ý nói",
+            "khuyên",
+            "nhắc nhở",
+            "muốn nói"
+          ],
+          "goi_y": "Nói lại câu ấy bằng lời của em."
+        },
+        {
+          "y": "Nêu lí do câu ấy đúng với em",
+          "tu_khoa": [
+            "vì",
+            "bởi",
+            "đúng với em",
+            "em thấy",
+            "em nghĩ"
+          ],
+          "goi_y": "Điều gì ở em khiến em chọn câu này?"
+        },
+        {
+          "y": "Kể một việc cụ thể em đã làm hoặc sẽ làm",
+          "tu_khoa": [
+            "có lần",
+            "hôm ấy",
+            "lần ấy",
+            "em đã",
+            "em sẽ",
+            "từ nay",
+            "mỗi ngày"
+          ],
+          "goi_y": "Việc đó diễn ra khi nào, với ai?"
+        }
+      ],
+      "evidence": [
+        "Muốn lành nghề, chớ nề học hỏi."
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: ý nghĩa của câu tục ngữ em chọn, vì sao nó đúng với em, và một việc cụ thể em đã làm hoặc sẽ làm."
+    }
+  ]
+}

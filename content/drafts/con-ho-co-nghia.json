@@ -1,0 +1,228 @@
+{
+  "slug": "con-ho-co-nghia",
+  "title": "Con hổ có nghĩa",
+  "author": "Phỏng theo Vũ Trinh, nhóm ReadClue kể lại",
+  "source": "Vũ Trinh, Lan Trì kiến văn lục",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Nguyên tác chữ Hán của Vũ Trinh (1759–1828) đã hết thời hạn bảo hộ, nhưng các bản dịch tiếng Việt có quyền riêng. Nhóm kể lại và rút gọn cốt truyện bằng lời của mình. Không chép bản dịch trong sách giáo khoa; cần người biên tập so lại để chắc không trùng lời.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 7,
+  "in_textbook": true,
+  "body": "Bà Trần ở huyện Đông Triều làm nghề đỡ đẻ. Một đêm nghe tiếng gõ cửa, bà ra xem thì một con hổ lao tới, ôm lấy bà chạy vào rừng. Gặp bụi gai, nó đưa chân gạt lối. Bà rụng rời, nghĩ mình sắp chết. Tới nơi, bà thấy một con hổ cái đang lăn lộn, cào đất. Hổ đực cầm tay bà, nhìn bạn mình mà ứa nước mắt. Bà hiểu ra: hổ cái sắp sinh. Bà lấy thuốc mang theo hoà với nước suối cho nó uống, rồi xoa bụng cho nó. Lát sau, hổ con ra đời.\nHổ đực mừng rỡ đùa với con, rồi quỳ xuống bên một gốc cây, đào lên cục bạc tặng bà. Nó đưa bà ra tận cửa rừng, cúi đầu vẫy đuôi. Bà đi đã xa, nó mới gầm lên một tiếng rồi quay về. Năm ấy mất mùa, nhờ cục bạc mà bà sống qua nạn đói.\nỞ huyện Lạng Giang, một bác kiếm củi đang bổ củi thì thấy cây cỏ dưới thung lũng rung chuyển. Bác tới gần, gặp một con hổ trán trắng đang cào vào miệng, máu chảy ròng ròng. Một khúc xương mắc ngang họng nó. Bác uống mấy ngụm rượu lấy can đảm, trèo lên cây nói to: “Đừng cắn ta, ta gỡ cho.” Hổ nằm phục xuống, há miệng chờ. Bác thò tay lấy ra khúc xương to bằng cánh tay. Hổ nhìn bác hồi lâu rồi đi.\nÍt hôm sau, nửa đêm có tiếng gầm trước cửa. Sáng ra, bác thấy một con nai nằm đó. Hơn mười năm sau, bác mất. Lúc chôn cất, hổ bỗng tìm về trước mộ, dụi đầu vào quan tài, gầm lên rồi đi vòng quanh mấy lượt. Từ đấy, cứ đến ngày giỗ bác, trước cửa nhà lại có dê hoặc lợn rừng hổ mang tới.",
+  "questions": [
+    {
+      "id": "f52707e5-a1d1-5842-8705-7bd2af76e6bb",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Trong truyện có hai lần con người cứu hổ. Mỗi lần là ai cứu, và hổ gặp chuyện gì?",
+      "rubric": [
+        {
+          "y": "Bà Trần đỡ đẻ cho hổ cái",
+          "tu_khoa": [
+            "đỡ đẻ",
+            "sắp sinh",
+            "bà trần",
+            "khó sinh",
+            "sinh con"
+          ],
+          "goi_y": "Đọc đoạn đầu: hổ cái đang ở trong tình cảnh nào?"
+        },
+        {
+          "y": "Bác kiếm củi lấy khúc xương mắc trong họng hổ trán trắng",
+          "tu_khoa": [
+            "khúc xương",
+            "mắc ngang họng",
+            "hóc xương",
+            "kiếm củi"
+          ],
+          "goi_y": "Đọc đoạn ba: vì sao con hổ cào vào miệng?"
+        }
+      ],
+      "evidence": [
+        "Bà hiểu ra: hổ cái sắp sinh.",
+        "Một khúc xương mắc ngang họng nó."
+      ],
+      "explanation": "Lần đầu, bà Trần đỡ đẻ cho hổ cái. Lần sau, bác kiếm củi lấy khúc xương mắc ngang họng hổ trán trắng."
+    },
+    {
+      "id": "58a2cb12-9c56-5497-9fa1-cecbfa83cd81",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Con hổ trán trắng đã làm những gì để đền ơn bác kiếm củi? Nêu hai việc.",
+      "rubric": [
+        {
+          "y": "Hai trong các việc: mang nai đến; về trước mộ, dụi đầu vào quan tài khi bác mất; ngày giỗ mang dê, lợn rừng tới",
+          "tu_khoa": [
+            "nai",
+            "quan tài",
+            "ngày giỗ"
+          ],
+          "goi_y": "Đọc đoạn cuối, từ chỗ “Ít hôm sau”.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Sáng ra, bác thấy một con nai nằm đó.",
+        "cứ đến ngày giỗ bác, trước cửa nhà lại có dê hoặc lợn rừng hổ mang tới"
+      ],
+      "explanation": "Hổ mang nai đến tặng; khi bác mất, nó về trước mộ, dụi đầu vào quan tài; mỗi ngày giỗ lại mang dê hoặc lợn rừng tới. Em chỉ cần nêu hai việc."
+    },
+    {
+      "id": "1a0315d1-b686-5ca3-ab1d-cfc2e46fd6ef",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chi tiết hổ đực “nhìn bạn mình mà ứa nước mắt” cho em hiểu gì về con hổ? Cách tả ấy có gì đặc biệt?",
+      "rubric": [
+        {
+          "y": "Hổ đực biết thương, biết lo cho hổ cái",
+          "tu_khoa": [
+            "thương hổ",
+            "thương vợ",
+            "thương bạn",
+            "thương xót",
+            "yêu thương",
+            "lo lắng",
+            "lo cho",
+            "xót xa",
+            "quan tâm"
+          ],
+          "goi_y": "Nhìn bạn đau mà ứa nước mắt, lòng hổ đực lúc ấy ra sao?"
+        },
+        {
+          "y": "Con hổ được nhân hoá, có tình cảm như con người",
+          "tu_khoa": [
+            "nhân hoá",
+            "nhân hóa",
+            "như con người",
+            "như người",
+            "giống con người",
+            "có tình cảm"
+          ],
+          "goi_y": "Ngoài đời, người ta thường kể về hổ thế nào? Ở đây khác ra sao?"
+        }
+      ],
+      "evidence": [
+        "Hổ đực cầm tay bà, nhìn bạn mình mà ứa nước mắt."
+      ],
+      "explanation": "Hổ đực thương xót, lo cho hổ cái đang đau. Tác giả nhân hoá con vật vốn hung dữ, cho nó cảm xúc như con người, nên người đọc bất ngờ và cảm động."
+    },
+    {
+      "id": "3a721627-34a5-5f56-a330-63110c376b3b",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "So với con hổ thứ nhất, cách đền ơn của con hổ trán trắng có gì sâu nặng hơn? Qua hai con hổ, tác giả muốn nói gì với con người?",
+      "rubric": [
+        {
+          "y": "Hổ thứ nhất đền ơn một lần; hổ trán trắng nhớ ơn lâu dài, cả khi ân nhân đã mất",
+          "tu_khoa": [
+            "lâu dài",
+            "suốt đời",
+            "nhiều năm",
+            "mãi mãi",
+            "đã mất",
+            "đã chết",
+            "không quên",
+            "cả khi bác mất",
+            "một lần"
+          ],
+          "goi_y": "Đếm xem mỗi con hổ đền ơn bao nhiêu lần, trong bao lâu."
+        },
+        {
+          "y": "Nhắc con người sống có ơn có nghĩa, biết ơn người giúp mình",
+          "tu_khoa": [
+            "biết ơn",
+            "lòng biết ơn",
+            "ân nghĩa",
+            "có nghĩa",
+            "tình nghĩa",
+            "đền ơn",
+            "nhớ ơn",
+            "trả ơn"
+          ],
+          "goi_y": "Nhan đề truyện nhấn mạnh phẩm chất nào?"
+        },
+        {
+          "y": "Loài vật còn biết như vậy, con người càng phải biết",
+          "tu_khoa": [
+            "con vật còn",
+            "loài vật còn",
+            "hổ còn",
+            "huống chi",
+            "huống hồ",
+            "càng phải",
+            "mượn chuyện",
+            "mượn loài vật"
+          ],
+          "goi_y": "Vì sao tác giả chọn kể chuyện hổ mà không kể chuyện người?"
+        }
+      ],
+      "evidence": [
+        "đào lên cục bạc tặng bà",
+        "cứ đến ngày giỗ bác, trước cửa nhà lại có dê hoặc lợn rừng hổ mang tới"
+      ],
+      "explanation": "Hổ thứ nhất tạ ơn một lần bằng cục bạc; hổ trán trắng nhớ ơn suốt nhiều năm, cả khi bác kiếm củi đã mất. Tác giả mượn chuyện hổ để nhắc: loài vật còn trọng ân nghĩa, con người càng phải biết ơn."
+    },
+    {
+      "id": "3cbbc848-262e-583a-99df-682711732b38",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn (khoảng 5–7 dòng) về một người em biết ơn và cách em đã hoặc sẽ thể hiện lòng biết ơn ấy.",
+      "rubric": [
+        {
+          "y": "Nêu người em biết ơn và việc người ấy đã làm",
+          "tu_khoa": [
+            "bố em",
+            "mẹ em",
+            "bố mẹ",
+            "ông em",
+            "bà em",
+            "ông bà",
+            "thầy",
+            "cô giáo",
+            "bạn em",
+            "người thân",
+            "bác hàng xóm"
+          ],
+          "goi_y": "Người ấy là ai, đã giúp em lúc nào?"
+        },
+        {
+          "y": "Nêu cảm xúc của em",
+          "tu_khoa": [
+            "biết ơn",
+            "cảm động",
+            "xúc động",
+            "hạnh phúc",
+            "ấm áp",
+            "trân trọng",
+            "yêu quý"
+          ],
+          "goi_y": "Khi được giúp, em thấy thế nào?"
+        },
+        {
+          "y": "Nêu cách thể hiện lòng biết ơn bằng việc làm",
+          "tu_khoa": [
+            "em sẽ",
+            "em đã",
+            "giúp đỡ",
+            "chăm sóc",
+            "cảm ơn",
+            "cố gắng",
+            "chăm học",
+            "phụ giúp"
+          ],
+          "goi_y": "Ngoài lời nói, em có thể làm gì?"
+        }
+      ],
+      "evidence": [
+        "cứ đến ngày giỗ bác"
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: người em biết ơn và việc họ đã làm, cảm xúc của em, và cách em thể hiện lòng biết ơn bằng việc làm cụ thể."
+    }
+  ]
+}
