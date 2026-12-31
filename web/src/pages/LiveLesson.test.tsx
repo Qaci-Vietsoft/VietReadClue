@@ -6,7 +6,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { shuffled } from "../components/MatchGame";
-import { captionAt, clipOf, lessonFor, lineAt, loadTrack, LESSONS, mouthAt, type Beats, type Lesson, type Speech } from "../giang";
+import { captionAt, clipOf, lessonFor, lineAt, loadTrack, LESSONS, mouthAt, takeMark, type Beats, type Lesson, type Speech } from "../giang";
 import { CompanionProvider } from "../companion";
 import { ServerStatusProvider } from "../serverStatus";
 import { ProgressProvider } from "../store";
@@ -59,7 +59,8 @@ describe("kịch bản và tiếng nói", () => {
   it("giọng chưa dựng thì lùi về giọng Bắc của cùng người dạy", async () => {
     vi.stubGlobal("fetch", vi.fn(async (u: string) => (u.includes("/bac-nam/") ? new Response(JSON.stringify({ chao: { dai: 2, mieng: "1" } }), { headers: { "content-type": "application/json" } }) : new Response("", { status: 404 }))));
     const t = await loadTrack("thu-dieu", { id: "nam-nam", gioi: "nam" });
-    expect(clipOf("thu-dieu", t, "chao").url).toBe("/giang/thu-dieu/bac-nam/chao.m4a");
+    expect(clipOf("thu-dieu", t, "chao").url).toBe(`/giang/thu-dieu/bac-nam/chao.m4a?v=${takeMark({ dai: 2, mieng: "1" })}`);
+    expect(takeMark({ dai: 2, mieng: "2" })).not.toBe(takeMark({ dai: 2, mieng: "1" })); // thu lại thì link đổi
     expect(clipOf("thu-dieu", t, "chua-co")).toEqual({});
     vi.unstubAllGlobals();
   });
@@ -92,7 +93,7 @@ describe("buổi học", () => {
   const btn = (name: string) => [...host.querySelectorAll("button")].find((b) => b.textContent?.includes(name))!;
   const click = (el: Element) => act(async () => el.dispatchEvent(new MouseEvent("click", { bubbles: true })));
   const endClip = () => act(async () => players[0].onended?.(new Event("ended")));
-  const playing = () => players[0].src.split("/").pop();
+  const playing = () => players[0].src.split("/").pop()?.split("?")[0];
 
   let sent: { hoi: string; truoc: unknown; thu?: { cau_hoi: string; y: string } }[];
   let replies: object[];

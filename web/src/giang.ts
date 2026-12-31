@@ -87,8 +87,14 @@ export async function loadTrack(slug: string, voice: { id: string; gioi: string 
   }
   return null;
 }
+/** Dấu của bản thu: độ mở miệng đo từ chính tệp tiếng, nên thu lại thì dấu đổi và trình duyệt tải tiếng mới. */
+export function takeMark(b: Beat): string {
+  let h = 5381;
+  for (const c of `${b.dai}|${b.mieng}`) h = (Math.imul(h, 33) ^ c.charCodeAt(0)) >>> 0;
+  return h.toString(36);
+}
 /** Tiếng và nhịp của một câu; câu chưa dựng thì không có, để màn hình chạy bằng chữ. */
-export const clipOf = (slug: string, t: Track | null | undefined, id: string) => (t?.beats[id] ? { url: clipUrl(slug, t.giong, id), beat: t.beats[id] } : {});
+export const clipOf = (slug: string, t: Track | null | undefined, id: string) => (t?.beats[id] ? { url: `${clipUrl(slug, t.giong, id)}?v=${takeMark(t.beats[id])}`, beat: t.beats[id] } : {});
 
 export const mouthAt = (b: Beat | undefined, t: number) => (b ? Number(b.mieng[Math.floor(t * 20)] ?? 0) : 0);
 
