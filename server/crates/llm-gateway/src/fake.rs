@@ -47,6 +47,7 @@ fn answer(masked: &str, task: &Task) -> String {
         Task::DraftExam => draft_exam(&lines),
         Task::Hint => hint(&lines),
         Task::TutorListen => r#"{"muc": "chua", "loi": "", "trich": ""}"#.to_string(),
+        Task::Explain => r#"{"loi": []}"#.to_string(),
         Task::Tutor => r#"{"loai": "khong_chac", "loi": "", "trich": ""}"#.to_string(),
         Task::Write => {
             let seed = lines

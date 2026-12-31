@@ -298,9 +298,10 @@ pub(super) async fn submit_exam(
         .filter_map(|c| {
             let (_, _, r) = done.iter().find(|d| d.0 == c.so)?;
             // Phần chữa bài: cùng hình dạng với một câu của bài luyện, câu chờ sửa không lộ đáp án.
-            let review = (!e.is_bank()).then(|| {
+            let p = passages.iter().map(|(_, p)| p).find(|p| rows.iter().any(|q| q.id == r.question_id && q.passage_id == p.id));
+            let review = p.filter(|_| !e.is_bank()).map(|p| {
                 let mut r = r.clone();
-                r.finish(revision::initial_state(r.score), r.score, None);
+                r.finish(revision::initial_state(r.score), p);
                 r
             });
             Some(json!({

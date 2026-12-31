@@ -260,7 +260,7 @@ pub(super) async fn bank_grade(
     match_answers(std::slice::from_ref(&q), std::slice::from_ref(&answer))?;
     let mut r = grade_answer(&state, &sender, &p, &p.sentences(), &q, &answer).await?;
     let first = r.score;
-    r.finish(TrangThai::Chot, first, None);
+    r.finish(TrangThai::Chot, &p);
     let toi_da = e.template.part(part).and_then(|c| to_hundredths(c.diem)).unwrap_or(0);
     let dat = (f64::from(first.clamp(0.0, 1.0)) * toi_da as f64).round() as i64;
     Ok(Json(json!({

@@ -21,7 +21,10 @@
 //! con theo năm). Bảng dạng câu hỏi mặc định `../content/taxonomy/question-types.json`. `--check`
 //! báo mọi lỗi của từng tệp (thiếu link gốc, dạng lạ, quyền thiếu người xác nhận, câu AI trong đề
 //! chính thức...) và câu sẽ nạp ở nháp; tệp ghi `xac_minh: chua_tim_thay` được bỏ qua.
-
+//!
+//! Lời giải soạn sẵn: `cargo run --bin seed -- ../corpus/private/giai-thich [--check]`. Tệp có khoá `giai_thich`; văn bản và
+//! đáp án để kiểm lấy ở `content/seed`, `content/drafts`. Nạp vào ở trạng thái chờ duyệt (`/duyet`, thẻ Lời giải của cô),
+//! `--approve-demo` không duyệt thay; chạy lại không đè lên lời đã có người duyệt.
 //!
 //! Lớp mẫu giả lập (T28): `cargo run --bin seed -- --demo --teacher-email <email>` trên cơ sở dữ liệu demo
 //! riêng, với `READCLUE_DEMO_MODE=true`. Chạy lại thì xoá lớp mẫu và dựng lại y như cũ.
@@ -34,6 +37,7 @@ use readclue_server::coverage::Coverage;
 use readclue_server::exam::{self, ExamFile, ExamTemplate};
 use readclue_server::exam_bank::{self, BankFile, Taxonomy};
 use readclue_server::exam_style;
+use readclue_server::giai_soan::{self, Pack};
 use readclue_server::export::{approved_in_db, export_approved};
 use readclue_server::text::features;
 use sqlx::postgres::PgPoolOptions;
@@ -124,10 +128,15 @@ async fn main() -> anyhow::Result<()> {
     let mut coverage = Coverage::default();
     let mut exams: Vec<ExamFile> = Vec::new();
     let mut bank: Vec<(PathBuf, BankFile)> = Vec::new();
+    let mut packs: Vec<Pack> = Vec::new();
     for f in &files {
         let raw: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(f)?).with_context(|| format!("đọc {}", f.display()))?;
         if raw.get("ma").is_some() {
             bank.push((f.clone(), BankFile::parse(&raw.to_string()).with_context(|| format!("đọc tệp đề {}", f.display()))?));
+            continue;
+        }
+        if raw.get("giai_thich").is_some() {
+            packs.push(serde_json::from_value(raw).with_context(|| format!("đọc lời giải soạn sẵn {}", f.display()))?);
             continue;
         }
         if raw.get("mau").is_some() {
@@ -174,6 +183,7 @@ async fn main() -> anyhow::Result<()> {
         let tax = taxonomy.as_ref().context("tệp đề thật cần bảng dạng câu hỏi: không tìm thấy content/taxonomy/question-types.json (dùng --taxonomy)")?;
         check_bank(&mut bank, tax, approve)?;
     }
+    let explained = check_packs(&packs)?;
     if only_check {
         if passages.is_empty() && exams.is_empty() && templates.is_empty() {
             return Ok(());
@@ -204,6 +214,16 @@ async fn main() -> anyhow::Result<()> {
     for (_, f) in &bank {
         exam_bank::upsert(&pool, f, taxonomy.as_ref().expect("đã kiểm bảng dạng"), approve).await?;
     }
+    if !packs.is_empty() {
+        let n = giai_soan::load(&pool, &explained).await?;
+        for t in &n.thieu {
+            println!("bỏ qua, kho chưa có câu này: {t}");
+        }
+        println!("Lời giải soạn sẵn: {} lời mới, {} lời thay chữ, {} lời giữ nguyên, {} lời bỏ qua. Lời mới chờ duyệt ở /duyet, học sinh chưa nghe được.", n.moi, n.sua, n.giu, n.thieu.len());
+        if passages.is_empty() && exams.is_empty() && bank.is_empty() && templates.is_empty() {
+            return Ok(());
+        }
+    }
     if !bank.is_empty() {
         println!("Đã nạp {} đề thật (văn bản chưa ghi quyền mang quyền \"chưa rõ\", không hiện cho học sinh trên bản mạng).", bank.len());
     }
@@ -215,6 +235,35 @@ async fn main() -> anyhow::Result<()> {
         if approve { " (câu hỏi mẫu đánh dấu đã duyệt để chạy thử; câu AI soạn và câu đề nguồn ai vẫn là nháp trừ khi tệp có bản ghi duyệt)" } else { "" }
     );
     Ok(())
+}
+
+/// Kiểm lời giải soạn sẵn với văn bản và đáp án trong `content/seed`, `content/drafts`. In hết lỗi rồi mới dừng.
+fn check_packs(packs: &[Pack]) -> anyhow::Result<Vec<giai_soan::Ready>> {
+    if packs.is_empty() {
+        return Ok(Vec::new());
+    }
+    let roots = [PathBuf::from("../content"), PathBuf::from("content"), PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../content"))];
+    let root = roots.iter().find(|r| r.join("seed").is_dir()).context("không tìm thấy content/seed để kiểm lời giải")?;
+    let (mut ready, mut errors) = (Vec::new(), Vec::new());
+    for pack in packs {
+        let Some(file) = ["seed", "drafts"].iter().map(|d| root.join(d).join(format!("{}.json", pack.bai))).find(|f| f.is_file()) else {
+            errors.push(format!("{}: không có văn bản này trong content/seed hay content/drafts", pack.bai));
+            continue;
+        };
+        let p: SeedPassage = serde_json::from_str(&std::fs::read_to_string(&file)?).with_context(|| format!("đọc {}", file.display()))?;
+        match giai_soan::check(pack, &p) {
+            Ok(r) => {
+                println!("{:<28} {} câu, {} lời giải soạn sẵn", pack.bai, pack.giai_thich.len(), r.len());
+                ready.extend(r);
+            }
+            Err(e) => errors.extend(e),
+        }
+    }
+    if !errors.is_empty() {
+        eprintln!("\nLỗi lời giải soạn sẵn:\n{}", errors.join("\n"));
+        bail!("{} lỗi lời giải soạn sẵn", errors.len());
+    }
+    Ok(ready)
 }
 
 /// Kiểm phong cách ra đề: dạng câu trong mẫu có thật, và mỗi đề theo đúng khung, không quá dễ.

@@ -30,17 +30,17 @@ ReadClue hiện bắt đầu từ lúc em **làm bài**: viết, tô căn cứ, 
 
 ## Đã dựng
 
-**Sáu buổi học soạn sẵn** (`/hoc-voi-co/<slug>`): Bánh trôi nước, Công cha như núi Thái Sơn, Thu điếu, Chiếc áo len xanh rêu, Đừng ngại hỏi, Vì sao lá cây đổi màu. Chào → đọc, dòng sáng theo giọng → hỏi, em bấm câu trong bài → giảng từng chỗ → trò nối → sang phần viết. Chỗ giảng nào cũng có nút "Em chưa hiểu": ba lần bấm là ba cách giảng khác nhau, bấm nữa thì AI giảng bằng ví dụ mới, máy chủ gửi kèm những lời em đã nghe để nó không nhắc lại.
+**Sáu buổi học dẫn dắt** (`/hoc-voi-co/<slug>`): Bánh trôi nước, Công cha như núi Thái Sơn, Thu điếu, Chiếc áo len xanh rêu, Đừng ngại hỏi, Vì sao lá cây đổi màu. Chủ dự án chọn hướng này ngày 31/12/2026: vẫn học từng bài, nhưng cô dẫn em cách nghĩ chứ không giảng sẵn. Cô đọc bài, rồi cùng em đi năm bước:
 
-**Buổi học đi theo em** (từ 31/12/2026). Kịch bản chỉ là các chỗ dừng, thứ tự và độ dài tuỳ từng em:
+1. **Nhận ra điều lạ:** em bấm một câu trong bài. Câu nào cô cũng có lời đáp riêng, nhiều câu cùng được nhận nếu hợp lí.
+2. **Hỏi vì sao:** em ghi lời đoán, rồi so với cách cô nghĩ.
+3. **Tìm căn cứ:** em bấm câu đỡ cho lời đoán. Chưa ra thì cô thu lại còn hai câu, vẫn chưa ra mới chỉ.
+4. **Nối thành ý:** em viết một câu. Gợi ý từng nấc, nấc cuối là trò nối.
+5. **Soát lại:** cô hỏi hai câu, em tự nhìn câu của mình rồi sửa.
 
-- Vào học bằng ba cách: học từ đầu, "Em đọc bài rồi" (bỏ phần đọc), hoặc "Em vướng một câu" (chỉ nghe giảng đúng câu đó).
-- Trước mỗi chỗ giảng cô hỏi một câu mở (`thu` trong `bai.json`), em gõ hoặc nói. AI nghe rồi rẽ: hiểu rồi thì cô thêm một ý và đi tiếp, khỏi giảng lại; gần đúng thì cô hỏi hẹp lại; vẫn chưa ra hoặc không biết thì cô giảng theo kịch bản. Em bảo "Cô giảng luôn" hai lần liền thì cô thôi hỏi.
-- Lúc cô giảng, bấm câu nào trong bài thì cô giảng câu đó rồi quay lại chỗ đang học.
-- Cuối buổi có danh sách những chỗ em đã vướng để nghe lại.
-- Không có AI thì cô không hỏi trước, buổi học chạy theo kịch bản như cũ.
+Bảng ghi lại "Đường suy nghĩ của em" qua từng bước. Cuối buổi có bốn dòng cách nghĩ để mang sang bài khác. Em chỉ vướng một câu thì bấm "Em vướng một câu": cô hỏi trước, em nghĩ xong mới nghe cô nói, chưa hiểu thì còn ba cách nói khác.
 
-Mức hiểu (`dung`, `gan`, `chua`, `khac`) chỉ để rẽ nhánh: không hiện cho em, không thành điểm, không lưu vào tiến độ. Lời AI vẫn phải có chỗ dựa trong bài hoặc trong lời giảng; không có thì bỏ, cô giảng theo kịch bản. Thử 16 câu trả lời ngày 31/12/2026, đọc lại thấy cả 16 đều rẽ hợp lý, nhưng chưa giáo viên nào kiểm.
+**Buổi học không gọi AI.** Rẽ nhánh theo câu em bấm, mọi lời soạn trước và duyệt được từng câu. Cô không đọc câu em viết và không nói là đúng hay sai: em tự so, tự soát. Câu em viết chỉ nằm trên màn hình. Lý do: [điều khoản Gemini API](https://ai.google.dev/gemini-api/terms) không cho dùng trong dịch vụ hướng tới người dưới 18 tuổi, đổi cách dạy không thay đổi điều đó. Phần nghe em nói thử bằng AI (`thu` trong `POST /api/hoi-co`) còn ở máy chủ nhưng buổi học không dùng nữa.
 
 **Người đi cùng cả app:** mỗi màn có vài câu hỏi nhanh soạn sẵn. Nộp bài thì cô có cử chỉ và lời theo điểm. Đang làm đề thì cô vắng mặt như phòng thi, nộp xong mới quay lại cùng em chữa bài.
 
@@ -51,7 +51,7 @@ Mức hiểu (`dung`, `gan`, `chua`, `khac`) chỉ để rẽ nhánh: không hi�
 **Lời AI được đọc ngay:** máy chủ chia lời thành từng đoạn, đoạn đầu dựng xong là phát, đoạn sau dựng trong lúc em nghe. Đo trên máy M5 lúc rảnh: chữ hiện sau 1,1–1,5 giây, tiếng bắt đầu sau đó 0,8–1,4 giây. Dịch vụ AI quá tải hoặc treo quá 8 giây thì tự hỏi lại một lần.
 
 - Kịch bản, tiếng và nhịp miệng nằm trong `web/public/giang/<slug>/`. Dựng lại tiếng bằng `web/scripts/dung-giong.py`.
-- Lời do AI soạn. Chủ dự án duyệt ngày 31/12/2026 để đưa lên trang thật; **chưa có giáo viên Ngữ văn nào đọc duyệt**. Ai duyệt, ngày nào ghi ở `duyet` trong `bai.json`, và phải khớp `LESSONS`, `COMPANION_APPROVED` trong `web/src/giang.ts`.
+- Lời do AI soạn. Lời của người đi cùng: chủ dự án duyệt ngày 31/12/2026. **Sáu kịch bản dẫn dắt viết lại sau đó nên chưa ai duyệt** (`duyet: null`), chỉ hiện ở bản trình diễn. Chưa có giáo viên Ngữ văn nào đọc duyệt. Ai duyệt, ngày nào ghi ở `duyet` trong `bai.json`, và phải khớp `LESSONS`, `COMPANION_APPROVED` trong `web/src/giang.ts`.
 
 ## Cô nói sai thì sao
 

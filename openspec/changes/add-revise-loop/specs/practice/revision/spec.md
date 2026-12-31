@@ -32,7 +32,7 @@ Học sinh SHALL được nộp lại mỗi câu chờ sửa đúng một lần;
 - **THEN** yêu cầu bị từ chối với mã 409 và điểm lần sửa vẫn là điểm của lần sửa đầu
 
 ### Requirement: Đáp án chỉ hiện khi câu đã chốt
-Với câu chờ sửa, kết quả trả cho học sinh SHALL NOT chứa đáp án đúng, giải thích chung hay câu căn cứ đúng; được phép chứa điểm, danh sách ý đã nêu / còn thiếu, góp ý gợi mở, căn cứ đã tô đúng hay chưa, và giải thích của phương án sai đã chọn. Các phần bị giữ lại SHALL hiện khi câu đã sửa hoặc bỏ sửa; giải thích chung của câu trả lời ngắn chỉ hiện khi điểm cao hơn trong hai lần đạt từ 0,6.
+Với câu chờ sửa, kết quả trả cho học sinh SHALL NOT chứa đáp án đúng, giải thích chung hay câu căn cứ đúng; được phép chứa điểm, danh sách ý đã nêu / còn thiếu, góp ý gợi mở, căn cứ đã tô đúng hay chưa, và giải thích của phương án sai đã chọn. Các phần bị giữ lại SHALL hiện khi câu đã sửa hoặc bỏ sửa, kể cả câu trả lời ngắn chưa đạt.
 
 #### Scenario: Dữ liệu câu chờ sửa
 - **WHEN** công cụ bất kỳ đọc kết quả lần nộp đầu của một câu trắc nghiệm chọn sai
@@ -44,7 +44,70 @@ Với câu chờ sửa, kết quả trả cho học sinh SHALL NOT chứa đáp 
 
 #### Scenario: Trả lời ngắn vẫn dưới ngưỡng sau khi sửa
 - **WHEN** câu trả lời ngắn đạt 0,3 lần đầu và 0,5 lần sửa
-- **THEN** học sinh thấy căn cứ đúng và gợi ý của mọi ý, không thấy giải thích chung
+- **THEN** học sinh thấy căn cứ đúng, các ý cần có và giải thích chung
+
+### Requirement: Cô chữa từng câu đã chốt
+Câu đã chốt, đã sửa hoặc bỏ sửa SHALL kèm lời chữa do máy chủ soạn từ căn cứ, ý cần có và giải thích đã duyệt; mỗi lời ghi câu văn cô chỉ vào. Câu chờ sửa MUST NOT có lời chữa. Máy chủ SHALL chỉ đọc thành tiếng những lời này, cùng lời mở đầu và gợi ý soạn sẵn của câu chờ sửa; chữ khác do trình duyệt gửi lên MUST NOT được đọc.
+
+#### Scenario: Câu chờ sửa
+- **WHEN** trình duyệt xin nghe lời chữa của một câu còn chờ sửa
+- **THEN** yêu cầu bị từ chối và không lộ đáp án
+
+#### Scenario: Máy chủ không có giọng đọc
+- **WHEN** câu đã chốt nhưng máy chủ không có giọng đọc
+- **THEN** lời chữa vẫn hiện đủ bằng chữ
+
+### Requirement: Cô không nói lặp
+Trong cùng một bài hoặc một đề, lời không nói gì riêng về câu đang chữa (lời mở đầu, câu dẫn, cách làm từng dạng) SHALL chỉ nói một lần. Câu học sinh đã làm đúng, kể cả nhờ sửa, SHALL chỉ kèm một lời khen, không giảng lại; lời giải vẫn mở được ở thẻ câu.
+
+#### Scenario: Câu làm đúng
+- **WHEN** học sinh mở một câu đạt đủ điểm
+- **THEN** cô chỉ khen một lời, không khoanh và không đọc lời giải
+
+#### Scenario: Sang câu tiếp theo trong cùng đề
+- **WHEN** cô đã nói lời mở đầu ở câu 1 và học sinh mở câu 2 còn chờ sửa
+- **THEN** cô không nói gì tới khi học sinh chọn gợi ý hoặc xem đáp án, và khi đó chỉ nói phần riêng của câu 2
+
+### Requirement: Kho lời giải dùng chung
+Mỗi câu hỏi SHALL có một kho lời giải dùng chung cho mọi học sinh, gồm các lời ghép từ đáp án đã duyệt và các lời mô hình sinh thêm. Lời được chọn ngẫu nhiên có trọng số theo số lần hiện và số lần bị bấm "Chưa hiểu"; mỗi lần làm chỉ được tính một lượt cho mỗi lời. Kho MUST NOT ghi học sinh nào đã nghe hay đã bấm.
+
+#### Scenario: Bấm "Chưa hiểu" khi kho còn lời chưa nghe
+- **WHEN** học sinh bấm "Chưa hiểu" và kho còn lời em chưa nghe
+- **THEN** em nghe một lời chưa nghe, không gọi mô hình
+
+#### Scenario: Học sinh sau dùng lại lời đã sinh
+- **WHEN** một học sinh nghe hết hai lời gốc và hệ thống sinh lời thứ ba, sau đó học sinh khác tới cùng câu
+- **THEN** học sinh sau có ba lời trong kho và không phải sinh lại lời thứ ba
+
+#### Scenario: Giáo viên sửa đáp án
+- **WHEN** đáp án hoặc lời giải đã duyệt của câu thay đổi
+- **THEN** các lời sinh theo đáp án cũ thôi được dùng
+
+### Requirement: Lời giải soạn sẵn phải được duyệt
+Lời giải soạn sẵn SHALL nạp từ tệp vào kho ở trạng thái chờ duyệt. Học sinh MUST NOT nghe lời chưa được duyệt. Người duyệt duyệt, sửa rồi duyệt, hoặc ẩn từng lời. Tệp kịch bản không nằm trong repo công khai.
+
+#### Scenario: Nạp tệp lời giải
+- **WHEN** chạy `seed` với thư mục lời giải soạn sẵn
+- **THEN** mọi lời qua cùng phép kiểm với lời AI sinh, một lời sai thì không nạp lời nào, và lời mới nằm ở mục chờ duyệt
+
+#### Scenario: Nạp lại sau khi đã duyệt
+- **WHEN** tệp được nạp lại sau khi giáo viên đã duyệt, sửa hoặc ẩn một lời
+- **THEN** quyết định và chữ của giáo viên được giữ nguyên, không có bản thứ hai
+
+#### Scenario: Đáp án đổi sau khi duyệt
+- **WHEN** đáp án của câu đổi sau khi lời giải đã duyệt
+- **THEN** học sinh thôi nghe lời ấy, và lời trở lại mục chờ duyệt kèm ghi chú đáp án đã đổi
+
+### Requirement: Sinh thêm lời giải có kiểm soát
+Sinh thêm SHALL tắt mặc định và có trần số lời cho mỗi câu. Lời nhắc MUST NOT chứa chữ của học sinh. Lời mới MUST trích đúng văn bản, nêu đủ ý của đáp án đã duyệt và khác các lời đã có thì mới vào kho; người duyệt ẩn được lời sai.
+
+#### Scenario: Lời mới trích câu không có trong bài
+- **WHEN** mô hình trả lời giải có chữ trong ngoặc kép không có trong văn bản
+- **THEN** lời ấy bị loại, không tới học sinh và không vào kho
+
+#### Scenario: Hết lời và không sinh thêm được
+- **WHEN** học sinh đã nghe hết kho mà việc sinh thêm đang tắt hoặc đã tới trần
+- **THEN** màn hình mời em chọn nghe lại một trong các cách đã nghe rồi thử nói lại bằng lời của mình; bong bóng của cô có nút “Cách khác” để đi qua lại các cách ấy
 
 ### Requirement: Bỏ sửa để xem đáp án
 Học sinh SHALL bỏ sửa được một câu chờ sửa; câu chuyển sang bỏ sửa, các phần bị giữ lại hiện ra như khi đã sửa, và câu không có điểm lần sửa. Bỏ sửa MUST NOT đổi điểm lần đầu.
