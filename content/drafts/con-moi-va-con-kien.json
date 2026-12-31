@@ -1,0 +1,234 @@
+{
+  "slug": "con-moi-va-con-kien",
+  "title": "Con mối và con kiến",
+  "author": "Nam Hương",
+  "source": "Thơ ngụ ngôn Nam Hương",
+  "license": "public-domain",
+  "license_note": "Nam Hương tên thật Bùi Huy Cường (1899–1960), theo https://vi.wikisource.org/wiki/Tác_gia:Nam_Hương; tác phẩm đã hết thời hạn bảo hộ. Lời thơ chép theo https://thohay.vn/con-moi-va-con-kien.html, khớp với https://download.vn/con-moi-va-con-kien-84695, ngày 31/12/2026. Hai nguồn đều ghi “Kiến ở các chú”, có thể in nhầm chữ “ơi”: cần đối chiếu bản in trước khi duyệt.",
+  "genre": "tho",
+  "grade": 7,
+  "in_textbook": true,
+  "body": "Con mối trong nhà trông ra\nThấy một đàn kiến đang tha cái mồi\nMối gọi bảo: “Kiến ở các chú\nTội tình gì lao khổ lắm thay!\nLàm ăn tìm kiếm khắp ngày\nMà sao thân thể vẫn gầy thế kia\nChúng ta đây chẳng hề khó nhọc\nMà ồ ề béo trục béo tròn\nỞ ăn ghế chéo bàn tròn\nNhà cao cửa rộng, tủ hòm thiếu đâu?”\nKiến rằng: “Trên địa cầu muôn loại\nHễ có làm thì mới có ăn\nSinh tồn là cuộc khó khăn\nVì đàn vì tổ nên thân gầy gò\nCác anh chẳng vun thu xứ sở\nCứ đục vào chỗ ở mà xơi\nĐục cho rỗng hết mọi nơi\nNhà kia đổ xuống đi đời các anh”",
+  "questions": [
+    {
+      "id": "596db770-29c2-51a1-8bfe-16b4d1df360a",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Trong lời của mối, cuộc sống của kiến và của mối khác nhau thế nào?",
+      "rubric": [
+        {
+          "y": "Kiến lao khổ, tìm kiếm khắp ngày mà thân thể vẫn gầy",
+          "tu_khoa": [
+            "lao khổ",
+            "khắp ngày",
+            "gầy",
+            "vất vả"
+          ],
+          "goi_y": "Đọc bốn dòng đầu trong lời mối."
+        },
+        {
+          "y": "Mối không khó nhọc mà béo tròn, ở nhà cao cửa rộng",
+          "tu_khoa": [
+            "chẳng hề khó nhọc",
+            "không khó nhọc",
+            "béo tròn",
+            "béo trục",
+            "nhà cao cửa rộng"
+          ],
+          "goi_y": "Đọc tiếp từ chỗ mối nói về “chúng ta”."
+        }
+      ],
+      "evidence": [
+        "Tội tình gì lao khổ lắm thay!",
+        "Mà sao thân thể vẫn gầy thế kia",
+        "Mà ồ ề béo trục béo tròn",
+        "Nhà cao cửa rộng, tủ hòm thiếu đâu?"
+      ],
+      "explanation": "Theo lời mối, kiến lao khổ, tìm kiếm khắp ngày mà vẫn gầy; còn mối chẳng khó nhọc gì mà béo tròn, ở nhà cao cửa rộng."
+    },
+    {
+      "id": "c58ad955-f24e-53f5-bee1-b07032a1a108",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Kiến trả lời vì sao mình gầy gò? Kiến chỉ ra mối đã làm gì với chỗ mình ở?",
+      "rubric": [
+        {
+          "y": "Kiến gầy vì phải làm mới có ăn, vì lo cho đàn cho tổ",
+          "tu_khoa": [
+            "vì đàn",
+            "vì tổ",
+            "có làm thì mới có ăn",
+            "có làm mới có ăn"
+          ],
+          "goi_y": "Đọc bốn dòng đầu trong lời kiến."
+        },
+        {
+          "y": "Mối đục chỗ ở để ăn, đục rỗng mọi nơi",
+          "tu_khoa": [
+            "đục vào chỗ ở",
+            "đục chỗ ở",
+            "đục cho rỗng",
+            "đục rỗng",
+            "đục khoét"
+          ],
+          "goi_y": "Đọc bốn dòng cuối, chú ý từ được nhắc lại hai lần."
+        }
+      ],
+      "evidence": [
+        "Hễ có làm thì mới có ăn",
+        "Vì đàn vì tổ nên thân gầy gò",
+        "Cứ đục vào chỗ ở mà xơi"
+      ],
+      "explanation": "Kiến gầy vì có làm thì mới có ăn, vì lo cho đàn cho tổ. Mối thì cứ đục vào chỗ ở mà ăn, đục cho rỗng hết mọi nơi."
+    },
+    {
+      "id": "15c3574a-30e1-5601-944c-2f19754a8071",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Đọc hai dòng thơ “Chúng ta đây chẳng hề khó nhọc / Mà ồ ề béo trục béo tròn”. Em hiểu mối có thái độ và lối sống thế nào?",
+      "rubric": [
+        {
+          "y": "Mối tự mãn, coi thường người lao động vất vả",
+          "tu_khoa": [
+            "tự mãn",
+            "tự hào",
+            "khoe khoang",
+            "khoe mẽ",
+            "coi thường",
+            "kiêu ngạo",
+            "đắc ý",
+            "chế giễu"
+          ],
+          "goi_y": "Mối nói câu này để làm gì, bằng giọng thế nào?"
+        },
+        {
+          "y": "Mối lười biếng, chỉ biết hưởng thụ",
+          "tu_khoa": [
+            "lười",
+            "hưởng thụ",
+            "ăn bám",
+            "không chịu làm",
+            "ỷ lại",
+            "ham hưởng"
+          ],
+          "goi_y": "Không làm mà vẫn béo tốt, mối sống kiểu gì?"
+        }
+      ],
+      "evidence": [
+        "Chúng ta đây chẳng hề khó nhọc",
+        "Mà ồ ề béo trục béo tròn"
+      ],
+      "explanation": "Mối khoe mình không vất vả mà béo tốt, giọng tự mãn, coi thường công sức của kiến. Đó là lối sống lười biếng, chỉ biết hưởng thụ."
+    },
+    {
+      "id": "35561c78-0c04-5e51-85bd-b43f8c398875",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Lời cảnh báo “Nhà kia đổ xuống đi đời các anh” có ý nghĩa gì? Qua cuộc trò chuyện, nhà thơ phê phán và đề cao lối sống nào?",
+      "rubric": [
+        {
+          "y": "Kẻ phá hoại nơi mình sống rồi sẽ tự hại chính mình",
+          "tu_khoa": [
+            "tự hại",
+            "hại chính mình",
+            "hại mình",
+            "gánh hậu quả",
+            "chịu hậu quả",
+            "không còn chỗ ở",
+            "mất chỗ ở",
+            "phá hoại"
+          ],
+          "goi_y": "Mối đục nhà để ăn. Nhà sập thì ai ở trong đó?"
+        },
+        {
+          "y": "Phê phán lối sống ích kỉ, chỉ biết lợi trước mắt",
+          "tu_khoa": [
+            "ích kỉ",
+            "trước mắt",
+            "lợi riêng",
+            "thiếu trách nhiệm",
+            "vô trách nhiệm",
+            "lười biếng",
+            "ăn bám"
+          ],
+          "goi_y": "Mối quan tâm tới ai, và tới lúc nào?"
+        },
+        {
+          "y": "Đề cao sự chăm chỉ, sống có trách nhiệm với tập thể",
+          "tu_khoa": [
+            "chăm chỉ",
+            "cần cù",
+            "siêng năng",
+            "tập thể",
+            "cộng đồng",
+            "biết lo xa",
+            "có trách nhiệm",
+            "vì mọi người"
+          ],
+          "goi_y": "Kiến gầy đi vì lo cho những ai?"
+        }
+      ],
+      "evidence": [
+        "Đục cho rỗng hết mọi nơi",
+        "Nhà kia đổ xuống đi đời các anh"
+      ],
+      "explanation": "Mối phá chính nơi mình ở nên khi nhà đổ thì mối cũng hết đường sống: phá hoại nơi chung là tự hại mình. Bài thơ phê phán lối sống ích kỉ, chỉ biết lợi trước mắt và đề cao sự chăm chỉ, có trách nhiệm với tập thể."
+    },
+    {
+      "id": "7fbd94b4-c046-5d24-b006-1fb13867c389",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Lớp học là ngôi nhà chung của cả lớp. Viết đoạn văn (khoảng 5–7 dòng) nêu việc em có thể làm để giữ gìn ngôi nhà ấy và vì sao em nên làm.",
+      "rubric": [
+        {
+          "y": "Nêu ít nhất một việc cụ thể trong lớp",
+          "tu_khoa": [
+            "trực nhật",
+            "quét lớp",
+            "giữ vệ sinh",
+            "nhặt rác",
+            "không vẽ bậy",
+            "tắt điện",
+            "giúp bạn",
+            "trồng cây",
+            "giữ gìn bàn ghế"
+          ],
+          "goi_y": "Trong một ngày ở lớp, em làm được việc gì cho mọi người?"
+        },
+        {
+          "y": "Giải thích vì sao nên làm",
+          "tu_khoa": [
+            "vì",
+            "bởi",
+            "giúp cho",
+            "để lớp",
+            "nếu ai cũng"
+          ],
+          "goi_y": "Nếu không ai làm việc ấy thì lớp sẽ ra sao?"
+        },
+        {
+          "y": "Liên hệ trách nhiệm của mỗi người với tập thể",
+          "tu_khoa": [
+            "trách nhiệm",
+            "tập thể",
+            "cùng nhau",
+            "mọi người",
+            "cả lớp",
+            "đoàn kết",
+            "bài thơ"
+          ],
+          "goi_y": "Em học được gì từ kiến, tránh điều gì ở mối?"
+        }
+      ],
+      "evidence": [
+        "Vì đàn vì tổ nên thân gầy gò"
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: một việc cụ thể em làm ở lớp, lí do nên làm, và trách nhiệm của mỗi người với tập thể."
+    }
+  ]
+}

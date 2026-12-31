@@ -1,0 +1,240 @@
+{
+  "slug": "deo-cay-giua-duong",
+  "title": "Đẽo cày giữa đường",
+  "author": "Truyện ngụ ngôn, nhóm ReadClue kể lại",
+  "source": "Truyện ngụ ngôn Việt Nam",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Cốt truyện là truyện ngụ ngôn dân gian, lời kể do nhóm viết mới. Câu kết (bác chưa hỏi người đi cày) là phần nhóm thêm. Không chép bản kể trong sách giáo khoa.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 7,
+  "in_textbook": true,
+  "body": "Ở làng nọ có bác thợ mộc gom hết tiền dành dụm, mua một đống gỗ quý về làm nghề đẽo cày. Xưởng của bác dựng ngay cạnh con đường lớn, người qua lại suốt ngày.\nHôm đầu, một ông cụ ghé vào, nhìn chiếc cày rồi lắc đầu: “Cày phải to, phải cao thì xới đất mới khoẻ.” Bác thợ thấy có lí, từ đó chiếc nào cũng đẽo thật to.\nVài hôm sau, một anh trai làng dừng chân, cười: “To thế này ai vác cho nổi? Cày nhỏ, cày nhẹ mới dễ dùng.” Bác lại thấy có lí, bèn đẽo toàn cày nhỏ.\nCày to, cày nhỏ xếp đầy xưởng mà chưa bán được chiếc nào. Giữa lúc bác sốt ruột, một người khách lạ đến mách: “Trên miền núi người ta đang vỡ đất hoang, cày bằng voi cả. Bác cứ đẽo to gấp đôi, gấp ba thế này, bán bao nhiêu cũng hết.” Nghe tới món lãi lớn, mắt bác sáng lên. Còn bao nhiêu gỗ, bác đem đẽo hết thành những chiếc cày khổng lồ.\nNgày lại ngày, bác ngồi bên đường ngóng đợi. Chẳng thấy ai dắt voi đến mua. Cày to thì trâu không kéo nổi, cày nhỏ thì lưỡi chỉ gãi được lớp đất mặt. Gỗ quý thành đống củi. Vốn liếng đi sạch. Lúc ấy bác mới nhận ra: ai bảo gì bác cũng làm, mà chưa một lần hỏi người đi cày cần chiếc cày thế nào.",
+  "questions": [
+    {
+      "id": "024e16e7-b861-512d-8bd0-07b674c336e8",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ba người qua đường khuyên bác thợ mộc những gì?",
+      "rubric": [
+        {
+          "y": "Ông cụ khuyên đẽo cày to, cao",
+          "tu_khoa": [
+            "phải to",
+            "to, cao",
+            "cày to",
+            "to và cao",
+            "thật to"
+          ],
+          "goi_y": "Đọc lời người ghé vào hôm đầu tiên."
+        },
+        {
+          "y": "Anh trai làng khuyên đẽo cày nhỏ, nhẹ",
+          "tu_khoa": [
+            "cày nhỏ",
+            "nhỏ, nhẹ",
+            "cày nhẹ",
+            "nhỏ và nhẹ"
+          ],
+          "goi_y": "Đọc lời người cười và chê khó vác."
+        },
+        {
+          "y": "Người khách lạ khuyên đẽo cày to gấp đôi, gấp ba để cày bằng voi",
+          "tu_khoa": [
+            "bằng voi",
+            "gấp đôi",
+            "gấp ba"
+          ],
+          "goi_y": "Người thứ ba mách chuyện gì ở miền núi?"
+        }
+      ],
+      "evidence": [
+        "Cày phải to, phải cao thì xới đất mới khoẻ.",
+        "Cày nhỏ, cày nhẹ mới dễ dùng.",
+        "Bác cứ đẽo to gấp đôi, gấp ba thế này"
+      ],
+      "explanation": "Ông cụ khuyên đẽo cày to, cao; anh trai làng khuyên đẽo cày nhỏ, nhẹ; người khách lạ khuyên đẽo to gấp đôi, gấp ba để cày bằng voi."
+    },
+    {
+      "id": "00ac14e8-4de1-5f78-92df-e1efc71dc0b2",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Vì sao những chiếc cày bác đẽo ra đều không dùng được? Cuối cùng gỗ và vốn của bác ra sao?",
+      "rubric": [
+        {
+          "y": "Cày to trâu không kéo nổi, cày nhỏ chỉ gãi được lớp đất mặt",
+          "tu_khoa": [
+            "trâu không kéo",
+            "không kéo nổi",
+            "lớp đất mặt",
+            "gãi được"
+          ],
+          "goi_y": "Tìm câu nói về từng loại cày ở đoạn cuối."
+        },
+        {
+          "y": "Gỗ thành đống củi, vốn liếng mất sạch",
+          "tu_khoa": [
+            "đống củi",
+            "đi sạch",
+            "mất sạch",
+            "hết vốn",
+            "mất hết vốn"
+          ],
+          "goi_y": "Đọc hai câu ngắn ngay sau đó."
+        }
+      ],
+      "evidence": [
+        "Cày to thì trâu không kéo nổi, cày nhỏ thì lưỡi chỉ gãi được lớp đất mặt.",
+        "Gỗ quý thành đống củi.",
+        "Vốn liếng đi sạch."
+      ],
+      "explanation": "Cày to thì trâu không kéo nổi, cày nhỏ thì lưỡi chỉ gãi được lớp đất mặt. Gỗ quý thành đống củi, vốn liếng mất sạch."
+    },
+    {
+      "id": "c13b8a30-a292-592e-8903-fa8a856c5d1e",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Trong truyện, hai lần nghe góp ý bác thợ mộc đều “thấy có lí”. Chi tiết ấy cho em hiểu gì về bác?",
+      "rubric": [
+        {
+          "y": "Bác dễ tin, dễ đổi ý theo lời người khác",
+          "tu_khoa": [
+            "dễ tin",
+            "cả tin",
+            "dễ thay đổi",
+            "dễ đổi ý",
+            "ai nói cũng nghe",
+            "nghe theo người khác",
+            "dễ bị lung lay"
+          ],
+          "goi_y": "Hai lời khuyên trái ngược nhau, vậy mà bác phản ứng ra sao?"
+        },
+        {
+          "y": "Bác thiếu chủ kiến, không tự suy nghĩ và kiểm tra lại",
+          "tu_khoa": [
+            "chủ kiến",
+            "chính kiến",
+            "lập trường",
+            "không suy nghĩ",
+            "không tự suy nghĩ",
+            "không cân nhắc",
+            "không suy xét",
+            "không kiểm tra"
+          ],
+          "goi_y": "Trước khi làm theo, bác còn bỏ qua việc gì?"
+        }
+      ],
+      "evidence": [
+        "Bác thợ thấy có lí",
+        "Bác lại thấy có lí"
+      ],
+      "explanation": "Hai lời khuyên trái ngược mà lần nào bác cũng thấy có lí và làm theo ngay. Bác dễ tin, dễ đổi ý và thiếu chủ kiến, không tự cân nhắc xem lời khuyên có đúng với việc của mình không."
+    },
+    {
+      "id": "59f0e96a-d02c-5d7d-be71-74378acb0550",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Theo em, sai lầm lớn nhất của bác thợ mộc là gì? Câu chuyện khuyên người đọc điều gì?",
+      "rubric": [
+        {
+          "y": "Bác không xác định rõ làm cày cho ai, không tìm hiểu nhu cầu thật của người dùng",
+          "tu_khoa": [
+            "nhu cầu",
+            "người dùng",
+            "người mua",
+            "không tìm hiểu",
+            "không có mục đích",
+            "mục đích rõ",
+            "không có kế hoạch",
+            "người nông dân"
+          ],
+          "goi_y": "Đọc lại điều bác nhận ra ở câu cuối."
+        },
+        {
+          "y": "Biết lắng nghe nhưng phải chọn lọc",
+          "tu_khoa": [
+            "chọn lọc",
+            "cân nhắc",
+            "suy xét",
+            "suy nghĩ kĩ",
+            "xem xét",
+            "đúng sai"
+          ],
+          "goi_y": "Lời góp ý nào cũng làm theo thì hỏng việc. Vậy nên nghe thế nào?"
+        },
+        {
+          "y": "Giữ vững chủ kiến và mục tiêu của mình",
+          "tu_khoa": [
+            "chủ kiến",
+            "chính kiến",
+            "lập trường",
+            "kiên định",
+            "mục tiêu",
+            "tự quyết định",
+            "tự tin"
+          ],
+          "goi_y": "Người làm việc cần giữ điều gì để không bị kéo đi theo từng lời nói?"
+        }
+      ],
+      "evidence": [
+        "ai bảo gì bác cũng làm, mà chưa một lần hỏi người đi cày cần chiếc cày thế nào"
+      ],
+      "explanation": "Sai lầm lớn nhất là bác làm mà không tìm hiểu người dùng cần gì, chỉ chạy theo từng lời góp ý. Truyện khuyên ta biết lắng nghe nhưng phải cân nhắc, chọn lọc, giữ chủ kiến và mục tiêu của mình."
+    },
+    {
+      "id": "b6715996-3490-5990-8bba-5225be742108",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn (khoảng 5–7 dòng) nêu cách em sẽ làm khi nhận được nhiều lời khuyên trái ngược nhau về cùng một việc.",
+      "rubric": [
+        {
+          "y": "Nêu rõ cách làm của em: nghe hết, so sánh rồi mới quyết định",
+          "tu_khoa": [
+            "lắng nghe",
+            "so sánh",
+            "cân nhắc",
+            "suy nghĩ kĩ",
+            "chọn lọc",
+            "tự quyết định",
+            "tìm hiểu"
+          ],
+          "goi_y": "Em sẽ làm gì trước, làm gì sau?"
+        },
+        {
+          "y": "Giải thích vì sao nên làm như vậy",
+          "tu_khoa": [
+            "vì",
+            "bởi",
+            "nếu không",
+            "để tránh",
+            "giúp em"
+          ],
+          "goi_y": "Làm khác đi thì chuyện gì có thể xảy ra?"
+        },
+        {
+          "y": "Có ví dụ từ việc học hoặc đời sống của em",
+          "tu_khoa": [
+            "ví dụ",
+            "có lần",
+            "lần ấy",
+            "chẳng hạn",
+            "lớp em",
+            "bạn em",
+            "ở nhà",
+            "khi chọn"
+          ],
+          "goi_y": "Em đã gặp chuyện như thế bao giờ chưa?"
+        }
+      ],
+      "evidence": [
+        "ai bảo gì bác cũng làm"
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: cách em làm (nghe hết, so sánh với mục đích của mình rồi mới quyết định), lí do, và một ví dụ thật từ việc học hoặc đời sống."
+    }
+  ]
+}

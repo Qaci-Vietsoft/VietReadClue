@@ -7,7 +7,7 @@ Dành cho giáo viên Ngữ văn. Mọi câu dưới đây do AI soạn và **h�
 | Phần | Văn bản | Câu chờ duyệt | Vì sao nên làm theo thứ tự này |
 |---|---|---|---|
 | 1. Bài đang mở | 27 | 73 | Mỗi bài mới mở được 1 hoặc 2 câu. Duyệt xong thì học sinh có đủ 5 câu. |
-| 2. Bài mới | 46 | 230 | Duyệt cả văn bản lẫn câu hỏi thì thư viện có thêm bài. |
+| 2. Bài mới | 52 | 260 | Duyệt cả văn bản lẫn câu hỏi thì thư viện có thêm bài. |
 | 3. Đề thi thử | 38 | 219 | Phiếu riêng: [exams/PHIEU-DUYET.md](exams/PHIEU-DUYET.md). |
 
 ## Xem gì ở mỗi câu
@@ -1424,6 +1424,107 @@ Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ………�
 
 ☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
 
+## Con hổ có nghĩa
+
+Lớp 7 · Truyện · Phỏng theo Vũ Trinh, nhóm ReadClue kể lại · `drafts/con-ho-co-nghia.json`
+
+Nguồn: AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Nguyên tác chữ Hán của Vũ Trinh (1759–1828) đã hết thời hạn bảo hộ, nhưng các bản dịch tiếng Việt có quyền riêng. Nhóm kể lại và rút gọn cốt truyện bằng lời của mình. Không chép bản dịch trong sách giáo khoa; cần người biên tập so lại để chắc không trùng lời.
+
+> Bà Trần ở huyện Đông Triều làm nghề đỡ đẻ. Một đêm nghe tiếng gõ cửa, bà ra xem thì một con hổ lao tới, ôm lấy bà chạy vào rừng. Gặp bụi gai, nó đưa chân gạt lối. Bà rụng rời, nghĩ mình sắp chết. Tới nơi, bà thấy một con hổ cái đang lăn lộn, cào đất. Hổ đực cầm tay bà, nhìn bạn mình mà ứa nước mắt. Bà hiểu ra: hổ cái sắp sinh. Bà lấy thuốc mang theo hoà với nước suối cho nó uống, rồi xoa bụng cho nó. Lát sau, hổ con ra đời.  
+> Hổ đực mừng rỡ đùa với con, rồi quỳ xuống bên một gốc cây, đào lên cục bạc tặng bà. Nó đưa bà ra tận cửa rừng, cúi đầu vẫy đuôi. Bà đi đã xa, nó mới gầm lên một tiếng rồi quay về. Năm ấy mất mùa, nhờ cục bạc mà bà sống qua nạn đói.  
+> Ở huyện Lạng Giang, một bác kiếm củi đang bổ củi thì thấy cây cỏ dưới thung lũng rung chuyển. Bác tới gần, gặp một con hổ trán trắng đang cào vào miệng, máu chảy ròng ròng. Một khúc xương mắc ngang họng nó. Bác uống mấy ngụm rượu lấy can đảm, trèo lên cây nói to: “Đừng cắn ta, ta gỡ cho.” Hổ nằm phục xuống, há miệng chờ. Bác thò tay lấy ra khúc xương to bằng cánh tay. Hổ nhìn bác hồi lâu rồi đi.  
+> Ít hôm sau, nửa đêm có tiếng gầm trước cửa. Sáng ra, bác thấy một con nai nằm đó. Hơn mười năm sau, bác mất. Lúc chôn cất, hổ bỗng tìm về trước mộ, dụi đầu vào quan tài, gầm lên rồi đi vòng quanh mấy lượt. Từ đấy, cứ đến ngày giỗ bác, trước cửa nhà lại có dê hoặc lợn rừng hổ mang tới.  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Trong truyện có hai lần con người cứu hổ. Mỗi lần là ai cứu, và hổ gặp chuyện gì?
+
+- Ý chấm: Bà Trần đỡ đẻ cho hổ cái
+- Ý chấm: Bác kiếm củi lấy khúc xương mắc trong họng hổ trán trắng
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Con hổ trán trắng đã làm những gì để đền ơn bác kiếm củi? Nêu hai việc.
+
+- Ý chấm: Hai trong các việc: mang nai đến; về trước mộ, dụi đầu vào quan tài khi bác mất; ngày giỗ mang dê, lợn rừng tới (cần 2)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Chi tiết hổ đực “nhìn bạn mình mà ứa nước mắt” cho em hiểu gì về con hổ? Cách tả ấy có gì đặc biệt?
+
+- Ý chấm: Hổ đực biết thương, biết lo cho hổ cái
+- Ý chấm: Con hổ được nhân hoá, có tình cảm như con người
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** So với con hổ thứ nhất, cách đền ơn của con hổ trán trắng có gì sâu nặng hơn? Qua hai con hổ, tác giả muốn nói gì với con người?
+
+- Ý chấm: Hổ thứ nhất đền ơn một lần; hổ trán trắng nhớ ơn lâu dài, cả khi ân nhân đã mất
+- Ý chấm: Nhắc con người sống có ơn có nghĩa, biết ơn người giúp mình
+- Ý chấm: Loài vật còn biết như vậy, con người càng phải biết
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Viết đoạn văn (khoảng 5–7 dòng) về một người em biết ơn và cách em đã hoặc sẽ thể hiện lòng biết ơn ấy.
+
+- Ý chấm: Nêu người em biết ơn và việc người ấy đã làm
+- Ý chấm: Nêu cảm xúc của em
+- Ý chấm: Nêu cách thể hiện lòng biết ơn bằng việc làm
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+## Cuộc chạm trán trên đại dương (trích)
+
+Lớp 7 · Truyện · Giuyn Véc-nơ, nhóm ReadClue dịch và rút gọn · `drafts/cuoc-cham-tran-tren-dai-duong.json`
+
+Nguồn: AI dịch nháp ngày 31/12/2026, CHƯA có người biên tập. Dịch mới và rút gọn từ nguyên bản tiếng Pháp (https://www.gutenberg.org/ebooks/5097); Jules Verne mất năm 1905, nguyên tác đã hết thời hạn bảo hộ. Tên nhân vật phiên âm theo cách quen thuộc với học sinh. Không chép bản dịch trong sách giáo khoa; cần người biên tập so lại để chắc không trùng lời.
+
+> Tám giờ sáng, màn sương trên biển cuộn lên rồi tan dần. Bỗng tiếng Nét Len, tay săn cá voi cừ nhất tàu, vang lên:  
+> - Con vật kia rồi! Bên trái, phía sau tàu!  
+> Cách chúng tôi hơn một dặm, một thân hình dài, đen sẫm nhô khỏi mặt nước. Thuyền trưởng Pha-ra-gút ra lệnh mở hết tốc lực. Tàu lao thẳng tới. Con vật để tàu lại gần, rồi thản nhiên giữ nguyên khoảng cách. Tàu nhanh thêm, nó cũng nhanh thêm. Có lúc nó còn lượn một vòng quanh chúng tôi như để trêu. Phát đại bác bắn trúng nó, nhưng viên đạn trượt trên cái lưng cong rồi rơi xuống biển.  
+> Đến khuya, con vật nằm im giữa một vùng sáng rực. Tàu tắt máy, lặng lẽ trôi lại gần. Trên boong không ai dám thở mạnh. Nét Len vung tay phóng lao. Một tiếng vang lên như chạm phải vật cứng. Ánh sáng phụt tắt. Hai cột nước khổng lồ đổ ập xuống boong. Cú va dữ dội hất tôi văng xuống biển.  
+> Công-xây, người giúp việc của tôi, nhảy theo. Hai thầy trò bơi đến kiệt sức thì được một bàn tay kéo lên. Nét Len đang ở đó, trên lưng con quái vật.  
+> - Giờ tôi mới hiểu vì sao mũi lao của tôi bị cùn. – Anh nói. – Con vật này làm bằng thép tấm, thưa giáo sư!  
+> Tôi lấy chân gõ thử. Cái lưng đen, nhẵn bóng, không có vảy, gõ vào nghe tiếng kim loại. Nó được ghép bằng những tấm thép bắt bu lông. Không còn nghi ngờ gì nữa. Thứ khiến cả giới khoa học đau đầu và làm thuỷ thủ khắp nơi khiếp sợ là một điều còn lạ lùng hơn cả quái vật: nó do con người làm ra. Chúng tôi đang nằm trên lưng một con tàu ngầm, hình dáng như con cá thép khổng lồ.  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Truyện được kể theo ngôi thứ mấy? Dựa vào đâu em biết?
+
+- Ý chấm: Ngôi thứ nhất
+- Ý chấm: Người kể xưng “tôi”, tham gia vào câu chuyện
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Khi đứng trên lưng “con quái vật”, nhân vật nhận ra nó làm bằng thép nhờ đâu? Nêu hai chi tiết.
+
+- Ý chấm: Hai trong các chi tiết: mũi lao bị cùn; lưng nhẵn bóng, không có vảy; gõ vào nghe tiếng kim loại; ghép bằng tấm thép bắt bu lông (cần 2)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Chi tiết con vật “thản nhiên giữ nguyên khoảng cách”, rồi lượn một vòng quanh tàu cho em biết gì về nó và gợi cảm giác gì cho người đọc?
+
+- Ý chấm: Nó mạnh hơn, nhanh hơn hẳn chiếc tàu, không hề sợ
+- Ý chấm: Gợi cảm giác hồi hộp, tò mò trước điều bí ẩn; hé mở rằng nó không phải con vật bình thường
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Tác phẩm ra đời năm 1870, khi tàu ngầm còn rất thô sơ. Con tàu trong đoạn trích cho em hiểu gì về trí tưởng tượng của nhà văn và về truyện khoa học viễn tưởng?
+
+- Ý chấm: Nhà văn có trí tưởng tượng phong phú, đi trước thời đại
+- Ý chấm: Truyện khoa học viễn tưởng tưởng tượng dựa trên cơ sở khoa học
+- Ý chấm: Thể hiện niềm tin, ước mơ về khả năng sáng tạo của con người
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Hãy tưởng tượng một phát minh sẽ có trong tương lai. Viết đoạn văn (khoảng 5–7 dòng) giới thiệu phát minh ấy và cho biết nó giúp gì cho con người.
+
+- Ý chấm: Nêu tên và tả phát minh: hình dáng, cách hoạt động
+- Ý chấm: Nêu ích lợi của phát minh
+- Ý chấm: Nêu vì sao em mong có phát minh ấy
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
 ## Khung cửa có vạch
 
 Lớp 7 · Truyện · Nhóm ReadClue · `drafts/khung-cua-co-vach.json`
@@ -1524,6 +1625,107 @@ Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ………�
 
 ☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
 
+## Đẽo cày giữa đường
+
+Lớp 7 · Truyện · Truyện ngụ ngôn, nhóm ReadClue kể lại · `drafts/deo-cay-giua-duong.json`
+
+Nguồn: AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Cốt truyện là truyện ngụ ngôn dân gian, lời kể do nhóm viết mới. Câu kết (bác chưa hỏi người đi cày) là phần nhóm thêm. Không chép bản kể trong sách giáo khoa.
+
+> Ở làng nọ có bác thợ mộc gom hết tiền dành dụm, mua một đống gỗ quý về làm nghề đẽo cày. Xưởng của bác dựng ngay cạnh con đường lớn, người qua lại suốt ngày.  
+> Hôm đầu, một ông cụ ghé vào, nhìn chiếc cày rồi lắc đầu: “Cày phải to, phải cao thì xới đất mới khoẻ.” Bác thợ thấy có lí, từ đó chiếc nào cũng đẽo thật to.  
+> Vài hôm sau, một anh trai làng dừng chân, cười: “To thế này ai vác cho nổi? Cày nhỏ, cày nhẹ mới dễ dùng.” Bác lại thấy có lí, bèn đẽo toàn cày nhỏ.  
+> Cày to, cày nhỏ xếp đầy xưởng mà chưa bán được chiếc nào. Giữa lúc bác sốt ruột, một người khách lạ đến mách: “Trên miền núi người ta đang vỡ đất hoang, cày bằng voi cả. Bác cứ đẽo to gấp đôi, gấp ba thế này, bán bao nhiêu cũng hết.” Nghe tới món lãi lớn, mắt bác sáng lên. Còn bao nhiêu gỗ, bác đem đẽo hết thành những chiếc cày khổng lồ.  
+> Ngày lại ngày, bác ngồi bên đường ngóng đợi. Chẳng thấy ai dắt voi đến mua. Cày to thì trâu không kéo nổi, cày nhỏ thì lưỡi chỉ gãi được lớp đất mặt. Gỗ quý thành đống củi. Vốn liếng đi sạch. Lúc ấy bác mới nhận ra: ai bảo gì bác cũng làm, mà chưa một lần hỏi người đi cày cần chiếc cày thế nào.  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Ba người qua đường khuyên bác thợ mộc những gì?
+
+- Ý chấm: Ông cụ khuyên đẽo cày to, cao
+- Ý chấm: Anh trai làng khuyên đẽo cày nhỏ, nhẹ
+- Ý chấm: Người khách lạ khuyên đẽo cày to gấp đôi, gấp ba để cày bằng voi
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Vì sao những chiếc cày bác đẽo ra đều không dùng được? Cuối cùng gỗ và vốn của bác ra sao?
+
+- Ý chấm: Cày to trâu không kéo nổi, cày nhỏ chỉ gãi được lớp đất mặt
+- Ý chấm: Gỗ thành đống củi, vốn liếng mất sạch
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Trong truyện, hai lần nghe góp ý bác thợ mộc đều “thấy có lí”. Chi tiết ấy cho em hiểu gì về bác?
+
+- Ý chấm: Bác dễ tin, dễ đổi ý theo lời người khác
+- Ý chấm: Bác thiếu chủ kiến, không tự suy nghĩ và kiểm tra lại
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Theo em, sai lầm lớn nhất của bác thợ mộc là gì? Câu chuyện khuyên người đọc điều gì?
+
+- Ý chấm: Bác không xác định rõ làm cày cho ai, không tìm hiểu nhu cầu thật của người dùng
+- Ý chấm: Biết lắng nghe nhưng phải chọn lọc
+- Ý chấm: Giữ vững chủ kiến và mục tiêu của mình
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Viết đoạn văn (khoảng 5–7 dòng) nêu cách em sẽ làm khi nhận được nhiều lời khuyên trái ngược nhau về cùng một việc.
+
+- Ý chấm: Nêu rõ cách làm của em: nghe hết, so sánh rồi mới quyết định
+- Ý chấm: Giải thích vì sao nên làm như vậy
+- Ý chấm: Có ví dụ từ việc học hoặc đời sống của em
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+## Ếch ngồi đáy giếng
+
+Lớp 7 · Truyện · Phỏng theo Trang Tử, nhóm ReadClue kể lại · `drafts/ech-ngoi-day-gieng.json`
+
+Nguồn: AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Kể lại từ đoạn con ếch giếng sụp và con rùa biển Đông trong sách Trang Tử (thời Chiến Quốc), nguyên văn chữ Hán không còn bản quyền. Không chép bản dịch trong sách giáo khoa; cần người biên tập so lại để chắc không trùng lời.
+
+> Trong một cái giếng sụp ngoài đồng có con ếch sống đã nhiều năm. Một hôm, thấy con rùa lớn từ biển Đông đi ngang miệng giếng, ếch gọi với lên khoe:  
+> - Bác xem, ở đây tôi sướng nhất đời! Lúc vui, tôi nhảy lên thành giếng chơi. Lúc mệt, tôi về nghỉ trong kẽ gạch vỡ. Xuống nước thì nước đỡ lấy nách, nâng lấy cằm. Lội bùn thì bùn chỉ ngập tới mu bàn chân. Nhìn quanh, lũ lăng quăng, cua con, nòng nọc, chẳng đứa nào bằng được tôi. Một mình làm chủ cả vũng nước này, còn gì hơn? Sao bác không ghé vào chơi cho biết?  
+> Rùa nể lời, định bước xuống. Chân trái chưa kịp vào, đầu gối bên phải đã mắc kẹt. Nó rụt chân, lùi lại, rồi thong thả kể cho ếch nghe về biển:  
+> - Nói nghìn dặm vẫn chưa hết được bề rộng của biển. Nói nghìn sải vẫn chưa hết được bề sâu của biển. Đời vua Vũ, mười năm thì chín năm lụt, nước biển không vì thế mà đầy thêm. Đời vua Thang, tám năm thì bảy năm hạn, bờ biển không vì thế mà lùi ra. Tháng năm dài hay ngắn, mưa nhiều hay ít, biển vẫn không đổi. Đó là niềm vui lớn khi được sống ở biển Đông.  
+> Ếch nghe xong, ngồi lặng, ngơ ngác, thấy mình bỗng nhỏ xíu.  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Ếch khoe những thú vui nào khi sống trong giếng? Ghi lại ba chi tiết.
+
+- Ý chấm: Ba trong các chi tiết: nhảy lên thành giếng; nghỉ trong kẽ gạch vỡ; nước đỡ nách, nâng cằm; bùn chỉ ngập mu bàn chân; làm chủ vũng nước (cần 3)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Rùa đã nói những gì để ếch hình dung biển rộng lớn và ít thay đổi? Nêu hai chi tiết.
+
+- Ý chấm: Hai trong các chi tiết: nghìn dặm chưa hết bề rộng; nghìn sải chưa hết bề sâu; chín năm lụt nước không đầy thêm; bảy năm hạn bờ không lùi ra (cần 2)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Chi tiết “Chân trái chưa kịp vào, đầu gối bên phải đã mắc kẹt” cho em hiểu gì về cái giếng và về lời khoe của ếch?
+
+- Ý chấm: Cái giếng rất chật hẹp so với rùa, so với thế giới bên ngoài
+- Ý chấm: Lời khoe của ếch trở nên đáng cười, vì nơi nó cho là sướng nhất đời thật ra rất tầm thường
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Vì sao nghe rùa kể xong, ếch lại “thấy mình bỗng nhỏ xíu”? Em rút ra bài học gì từ câu chuyện?
+
+- Ý chấm: Ếch nhận ra ngoài cái giếng còn có thế giới rộng lớn hơn nhiều, hiểu biết của mình rất hạn hẹp
+- Ý chấm: Không nên kiêu ngạo, chủ quan; cần khiêm tốn
+- Ý chấm: Cần mở rộng tầm nhìn, học hỏi thêm
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Viết đoạn văn (khoảng 5–7 dòng) kể một lần em nhận ra điều mình biết còn ít, và em đã làm gì sau đó.
+
+- Ý chấm: Kể được một lần cụ thể: khi nào, về chuyện gì
+- Ý chấm: Nêu cảm xúc hoặc suy nghĩ khi nhận ra mình biết còn ít
+- Ý chấm: Nêu việc em đã làm để học thêm
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
 ## Chợ Đồng
 
 Lớp 7 · Thơ · Nguyễn Khuyến · `drafts/cho-dong.json`
@@ -1572,6 +1774,70 @@ Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ………�
 
 - Ý chấm: Có chi tiết cụ thể về cảnh, người, âm thanh
 - Ý chấm: Nêu cảm xúc của em
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+## Con mối và con kiến
+
+Lớp 7 · Thơ · Nam Hương · `drafts/con-moi-va-con-kien.json`
+
+Nguồn: Nam Hương tên thật Bùi Huy Cường (1899–1960), theo https://vi.wikisource.org/wiki/Tác_gia:Nam_Hương; tác phẩm đã hết thời hạn bảo hộ. Lời thơ chép theo https://thohay.vn/con-moi-va-con-kien.html, khớp với https://download.vn/con-moi-va-con-kien-84695, ngày 31/12/2026. Hai nguồn đều ghi “Kiến ở các chú”, có thể in nhầm chữ “ơi”: cần đối chiếu bản in trước khi duyệt.
+
+> Con mối trong nhà trông ra  
+> Thấy một đàn kiến đang tha cái mồi  
+> Mối gọi bảo: “Kiến ở các chú  
+> Tội tình gì lao khổ lắm thay!  
+> Làm ăn tìm kiếm khắp ngày  
+> Mà sao thân thể vẫn gầy thế kia  
+> Chúng ta đây chẳng hề khó nhọc  
+> Mà ồ ề béo trục béo tròn  
+> Ở ăn ghế chéo bàn tròn  
+> Nhà cao cửa rộng, tủ hòm thiếu đâu?”  
+> Kiến rằng: “Trên địa cầu muôn loại  
+> Hễ có làm thì mới có ăn  
+> Sinh tồn là cuộc khó khăn  
+> Vì đàn vì tổ nên thân gầy gò  
+> Các anh chẳng vun thu xứ sở  
+> Cứ đục vào chỗ ở mà xơi  
+> Đục cho rỗng hết mọi nơi  
+> Nhà kia đổ xuống đi đời các anh”  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Trong lời của mối, cuộc sống của kiến và của mối khác nhau thế nào?
+
+- Ý chấm: Kiến lao khổ, tìm kiếm khắp ngày mà thân thể vẫn gầy
+- Ý chấm: Mối không khó nhọc mà béo tròn, ở nhà cao cửa rộng
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Kiến trả lời vì sao mình gầy gò? Kiến chỉ ra mối đã làm gì với chỗ mình ở?
+
+- Ý chấm: Kiến gầy vì phải làm mới có ăn, vì lo cho đàn cho tổ
+- Ý chấm: Mối đục chỗ ở để ăn, đục rỗng mọi nơi
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Đọc hai dòng thơ “Chúng ta đây chẳng hề khó nhọc / Mà ồ ề béo trục béo tròn”. Em hiểu mối có thái độ và lối sống thế nào?
+
+- Ý chấm: Mối tự mãn, coi thường người lao động vất vả
+- Ý chấm: Mối lười biếng, chỉ biết hưởng thụ
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Lời cảnh báo “Nhà kia đổ xuống đi đời các anh” có ý nghĩa gì? Qua cuộc trò chuyện, nhà thơ phê phán và đề cao lối sống nào?
+
+- Ý chấm: Kẻ phá hoại nơi mình sống rồi sẽ tự hại chính mình
+- Ý chấm: Phê phán lối sống ích kỉ, chỉ biết lợi trước mắt
+- Ý chấm: Đề cao sự chăm chỉ, sống có trách nhiệm với tập thể
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Lớp học là ngôi nhà chung của cả lớp. Viết đoạn văn (khoảng 5–7 dòng) nêu việc em có thể làm để giữ gìn ngôi nhà ấy và vì sao em nên làm.
+
+- Ý chấm: Nêu ít nhất một việc cụ thể trong lớp
+- Ý chấm: Giải thích vì sao nên làm
+- Ý chấm: Liên hệ trách nhiệm của mỗi người với tập thể
 
 ☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
 
@@ -1624,6 +1890,67 @@ Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ………�
 
 - Ý chấm: Nêu cách cư xử hoặc việc làm cụ thể
 - Ý chấm: Giải thích vì sao việc ấy làm người già vui
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+## Tục ngữ về thiên nhiên, lao động và con người
+
+Lớp 7 · Thơ · Tục ngữ · `drafts/tuc-ngu-thien-nhien-lao-dong-con-nguoi.json`
+
+Nguồn: Văn học dân gian, không có quyền tác giả. Nhóm chọn 12 câu và chia ba nhóm; các câu có trong bài “Một số câu tục ngữ Việt Nam” của SGK Ngữ văn 7. Mới đối chiếu lời với các trang soạn bài (hoatieu.vn, vietjack.com) ngày 31/12/2026, chưa đối chiếu bản in. Dị bản: “không tày”/“chẳng tày”. Để thể loại “tho” vì kho chưa có loại riêng cho tục ngữ.
+
+> Gió heo may, chuồn chuồn bay thì bão.  
+> Đêm tháng năm chưa nằm đã sáng, ngày tháng mười chưa cười đã tối.  
+> Nắng chóng trưa, mưa chóng tối.  
+>
+> Nhất nước, nhì phân, tam cần, tứ giống.  
+> Nắng tốt dưa, mưa tốt lúa.  
+>
+> Người sống hơn đống vàng.  
+> Đói cho sạch, rách cho thơm.  
+> Không thầy đố mày làm nên.  
+> Học thầy không tày học bạn.  
+> Muốn lành nghề, chớ nề học hỏi.  
+> Ăn quả nhớ kẻ trồng cây.  
+> Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.  
+
+Văn bản: ☐ Dùng được  ☐ Cần sửa  ☐ Bỏ  Ghi chú: ……………………………………
+
+**1. Nhận biết.** Ghi lại hai câu tục ngữ nói về thời tiết hoặc thời gian trong ngày.
+
+- Ý chấm: Hai trong ba câu của nhóm đầu: gió heo may, chuồn chuồn; đêm tháng năm, ngày tháng mười; nắng chóng trưa, mưa chóng tối (cần 2)
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**2. Nhận biết.** Câu “Nhất nước, nhì phân, tam cần, tứ giống” nói về việc gì? Những yếu tố nào được kể ra, yếu tố nào đứng đầu?
+
+- Ý chấm: Nói về việc trồng lúa, làm ruộng
+- Ý chấm: Bốn yếu tố: nước, phân, chăm sóc (cần), giống (cần 3)
+- Ý chấm: Nước đứng đầu
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**3. Thông hiểu.** Có bạn cho rằng hai câu “Không thầy đố mày làm nên” và “Học thầy không tày học bạn” trái ngược nhau. Em có đồng ý không? Vì sao?
+
+- Ý chấm: Câu thứ nhất đề cao vai trò và công lao của người thầy
+- Ý chấm: Câu thứ hai nhắc ta học thêm ở bạn bè quanh mình
+- Ý chấm: Hai câu không trái ngược mà bổ sung cho nhau
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**4. Thông hiểu.** Chỉ ra biện pháp tu từ trong câu “Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao” và nêu tác dụng.
+
+- Ý chấm: Ẩn dụ: “cây” là con người, “hòn núi cao” là việc lớn (có thể nêu thêm phép đối lập một cây, ba cây)
+- Ý chấm: Khuyên con người đoàn kết: một mình khó làm, chung sức thì làm được việc lớn
+- Ý chấm: Làm lời khuyên cụ thể, dễ hiểu, dễ nhớ
+
+☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
+
+**5. Vận dụng.** Chọn một câu tục ngữ trong bài mà em thấy đúng với mình nhất. Viết đoạn văn (khoảng 5–7 dòng) giải thích câu ấy và kể một việc em đã làm hoặc sẽ làm theo.
+
+- Ý chấm: Nêu câu tục ngữ đã chọn và giải thích ý nghĩa
+- Ý chấm: Nêu lí do câu ấy đúng với em
+- Ý chấm: Kể một việc cụ thể em đã làm hoặc sẽ làm
 
 ☐ Duyệt  ☐ Sửa  ☐ Loại  Ghi chú: ……………………………………
 
