@@ -1,0 +1,224 @@
+{
+  "slug": "thang-long-thanh-hoai-co",
+  "title": "Thăng Long thành hoài cổ",
+  "author": "Bà Huyện Thanh Quan",
+  "source": "Wikisource tiếng Việt",
+  "license": "public-domain",
+  "license_note": "Tác giả đã hết thời hạn bảo hộ (mất năm 1848). Lấy từ https://vi.wikisource.org/wiki/Th%C4%83ng_Long_th%C3%A0nh_ho%C3%A0i_c%E1%BB%95. Có chỉnh dấu câu và gạch nối theo cách viết nay; cần giáo viên đối chiếu bản in và xem bài có trong SGK đang dùng không.",
+  "genre": "tho",
+  "grade": 9,
+  "body": "Tạo hoá gây chi cuộc hí trường,\nĐến nay thấm thoắt mấy tinh sương.\nLối xưa xe ngựa hồn thu thảo,\nNền cũ lâu đài bóng tịch dương.\nĐá vẫn trơ gan cùng tuế nguyệt,\nNước còn cau mặt với tang thương.\nNghìn năm gương cũ soi kim cổ,\nCảnh đấy người đây luống đoạn trường.",
+  "questions": [
+    {
+      "id": "74cba0d7-a794-5d51-926d-ca1354944ae3",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ được viết theo thể thơ nào? Nêu dấu hiệu giúp em nhận ra.",
+      "rubric": [
+        {
+          "y": "Thất ngôn bát cú Đường luật",
+          "tu_khoa": [
+            "thất ngôn bát cú",
+            "thất ngôn"
+          ],
+          "goi_y": "Gọi tên thể thơ cổ có tám dòng."
+        },
+        {
+          "y": "Tám dòng, mỗi dòng bảy chữ",
+          "tu_khoa": [
+            "bảy chữ",
+            "7 chữ",
+            "bảy tiếng",
+            "7 tiếng",
+            "tám dòng",
+            "tám câu",
+            "8 dòng",
+            "8 câu"
+          ],
+          "goi_y": "Đếm số dòng của bài và số chữ ở một dòng bất kì."
+        }
+      ],
+      "evidence": [
+        "Tạo hoá gây chi cuộc hí trường"
+      ],
+      "explanation": "Bài có tám dòng, mỗi dòng bảy chữ, theo thể thất ngôn bát cú."
+    },
+    {
+      "id": "f8a478cb-65ae-5031-9bc9-d7ca25a19816",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Dấu tích của kinh thành ngày trước hiện lên qua những hình ảnh nào ở dòng thơ thứ ba và thứ tư?",
+      "rubric": [
+        {
+          "y": "Lối xưa xe ngựa",
+          "tu_khoa": [
+            "lối xưa",
+            "xe ngựa"
+          ],
+          "goi_y": "Dòng thứ ba nhắc tới con đường và thứ từng đi trên đó."
+        },
+        {
+          "y": "Nền cũ lâu đài",
+          "tu_khoa": [
+            "nền cũ",
+            "lâu đài"
+          ],
+          "goi_y": "Dòng thứ tư nhắc tới nơi vua quan từng ở, nay chỉ còn lại phần nào?"
+        }
+      ],
+      "evidence": [
+        "Lối xưa xe ngựa hồn thu thảo",
+        "Nền cũ lâu đài bóng tịch dương."
+      ],
+      "explanation": "Lối xưa xe ngựa, nền cũ lâu đài là dấu tích của kinh thành một thời."
+    },
+    {
+      "id": "d4e4f1e2-a2aa-5857-849a-c0b813945808",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Phân tích tác dụng của phép đối trong hai dòng “Lối xưa xe ngựa hồn thu thảo, / Nền cũ lâu đài bóng tịch dương”.",
+      "rubric": [
+        {
+          "y": "Làm nổi bật sự trái ngược giữa huy hoàng ngày trước và hoang vắng hôm nay",
+          "tu_khoa": [
+            "huy hoàng",
+            "tấp nập",
+            "sầm uất",
+            "phồn hoa",
+            "hoang vắng",
+            "hoang tàn",
+            "điêu tàn",
+            "đổi thay",
+            "tàn phai",
+            "trái ngược",
+            "tiêu điều"
+          ],
+          "goi_y": "Nơi từng có xe ngựa, lâu đài, nay chỉ còn cỏ và nắng chiều. Hai cảnh ấy khác nhau ra sao?"
+        },
+        {
+          "y": "Lời thơ cân xứng, trang trọng, gợi nỗi tiếc nhớ",
+          "tu_khoa": [
+            "cân xứng",
+            "cân đối",
+            "hài hoà",
+            "hài hòa",
+            "trang trọng",
+            "nhịp nhàng",
+            "nhạc điệu",
+            "tiếc nuối",
+            "luyến tiếc",
+            "hoài niệm",
+            "nhớ tiếc",
+            "ngậm ngùi"
+          ],
+          "goi_y": "Hai dòng ứng nhau từng chữ khiến giọng thơ thế nào? Giọng ấy chứa tình cảm gì?"
+        }
+      ],
+      "evidence": [
+        "Lối xưa xe ngựa hồn thu thảo",
+        "Nền cũ lâu đài bóng tịch dương."
+      ],
+      "explanation": "Hai dòng đối nhau từng chữ, đặt cái đã mất cạnh cái còn lại, làm nỗi tiếc nhớ hiện lên trang trọng mà thấm thía."
+    },
+    {
+      "id": "38dfab65-a572-529d-9e7e-76ecd23d40b7",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Trong hai dòng “Đá vẫn trơ gan cùng tuế nguyệt, / Nước còn cau mặt với tang thương”, đá và nước hiện lên như thế nào? Cách tả ấy thể hiện tâm trạng gì của nhà thơ?",
+      "rubric": [
+        {
+          "y": "Đá, nước được nhân hoá, như chứng nhân biết buồn, biết giận",
+          "tu_khoa": [
+            "nhân hoá",
+            "nhân hóa",
+            "như con người",
+            "như người",
+            "có hồn",
+            "chứng nhân",
+            "chứng kiến",
+            "có cảm xúc",
+            "biết buồn",
+            "thi gan"
+          ],
+          "goi_y": "“Trơ gan”, “cau mặt” vốn là từ dùng để tả ai?"
+        },
+        {
+          "y": "Nỗi xót xa trước đổi thay của lịch sử",
+          "tu_khoa": [
+            "xót xa",
+            "đau xót",
+            "đau lòng",
+            "day dứt",
+            "buồn thương",
+            "nỗi buồn",
+            "trăn trở",
+            "nuối tiếc",
+            "tiếc nuối",
+            "bất lực",
+            "ngậm ngùi"
+          ],
+          "goi_y": "Nhà thơ mượn đá và nước để nói hộ lòng mình. Lòng ấy đang thế nào?"
+        }
+      ],
+      "evidence": [
+        "Đá vẫn trơ gan cùng tuế nguyệt",
+        "Nước còn cau mặt với tang thương."
+      ],
+      "explanation": "Đá, nước được nhân hoá thành chứng nhân của thời gian, nói hộ nỗi xót xa của nhà thơ."
+    },
+    {
+      "id": "864b4135-6574-5ba8-bd22-c9fe2fdb2945",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Theo em, vì sao cần giữ gìn những di tích lịch sử dù chúng đã cũ hoặc chỉ còn dấu vết? Viết 5–7 dòng.",
+      "rubric": [
+        {
+          "y": "Nêu lí do",
+          "tu_khoa": [
+            "cội nguồn",
+            "nguồn cội",
+            "lịch sử",
+            "cha ông",
+            "bài học",
+            "tự hào",
+            "biết ơn",
+            "bản sắc",
+            "văn hoá",
+            "văn hóa",
+            "thế hệ sau",
+            "nhắc nhớ"
+          ],
+          "goi_y": "Nếu dấu vết ấy mất hẳn thì người đời sau mất đi điều gì?"
+        },
+        {
+          "y": "Nêu ví dụ hoặc việc nên làm",
+          "tu_khoa": [
+            "ví dụ",
+            "chẳng hạn",
+            "hoàng thành",
+            "văn miếu",
+            "cố đô",
+            "thành nhà hồ",
+            "không vẽ bậy",
+            "không xả rác",
+            "tìm hiểu",
+            "giới thiệu",
+            "trùng tu",
+            "tham quan",
+            "ở quê em"
+          ],
+          "goi_y": "Hãy nhắc tới một nơi em biết, hoặc một việc học sinh làm được."
+        }
+      ],
+      "evidence": [
+        "Nghìn năm gương cũ soi kim cổ"
+      ],
+      "explanation": "Đoạn viết cần lí do rõ và một ví dụ hoặc việc làm cụ thể."
+    }
+  ]
+}

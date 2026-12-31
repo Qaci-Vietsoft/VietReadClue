@@ -22,8 +22,12 @@
 ## 4. Bài luyện
 
 - [x] 4.1 63 câu tự luận trong `content/seed/`, qua cùng bộ kiểm quá dễ.
-- [x] 4.2 Quy tắc chọn câu trong `routes/practice.rs`. Kiểm: test API `bai_luyen_chuyen_sang_tu_luan_khi_ai_cham_bat`.
-- [ ] 4.3 (Người) Giáo viên duyệt 63 câu trên `/duyet`.
+- [x] 4.2 Bài luyện chỉ có tự luận dù AI chấm bật hay tắt (`routes/practice.rs`). Kiểm: test API `bai_luyen_chi_co_tu_luan_du_ai_cham_bat_hay_tat`.
+- [x] 4.4 Bỏ trắc nghiệm khỏi `content/seed`, `content/drafts`; mỗi bài đủ 2 nhận biết, 2 thông hiểu, 1 vận dụng và qua bộ kiểm quá dễ. Kiểm: `seed -- ../content/seed --check`, `seed -- ../content/drafts --check`.
+- [x] 4.5 Nạp tệp mới rút câu cũ mà không mất bài đã nộp. Kiểm: test API `nap_tep_moi_rut_trac_nghiem_ma_khong_mat_bai_da_nop`.
+- [x] 4.6 Xếp mức bằng câu tự luận, `POST /api/questions/:id/check` nhận `text`. Kiểm: test API `de_xep_muc_khong_lo_dap_an`.
+- [x] 4.7 Giáo viên và người duyệt không thêm, không duyệt được câu trắc nghiệm mới. Kiểm: test API `nhap_soan_duyet_giao_va_chi_lop_duoc_giao_xem`, `duyet_cau_hoi_kiem_hop_le`.
+- [ ] 4.3 (Người) Giáo viên duyệt 73 câu của bài đang mở trên `/duyet` (phiếu: `content/PHIEU-DUYET.md`, phần 1).
 
 ## 5. Giao diện (đợt sau)
 

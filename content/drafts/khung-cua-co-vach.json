@@ -1,0 +1,216 @@
+{
+  "slug": "khung-cua-co-vach",
+  "title": "Khung cửa có vạch",
+  "author": "Nhóm ReadClue",
+  "source": "Truyện ngắn viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 7,
+  "body": "Ngày mai nhà My chuyển đi. Đồ đạc đã lên xe gần hết, căn nhà rỗng nên nói gì cũng vọng lại.\nCòn mỗi khung cửa bếp là chẳng ai biết làm thế nào. Trên thanh gỗ bên trái có mười một vạch bút chì, vạch nào cũng ghi ngày. Vạch thấp nhất đề “My, 1 tuổi, đứng chưa vững”. Vạch cao nhất mới ghi hồi Tết. Chen giữa những vạch của My có một vạch lệch hẳn sang một bên, đề chữ “Bà”. Năm ấy bà ngoại lên chơi, đòi đo cùng cháu, rồi cười mãi vì mình thấp hơn năm trước.\nBà mất mùa thu vừa rồi.\n“Chụp ảnh lại con ạ,” mẹ nói. My chụp. Trong ảnh, mấy vạch bút chì mờ tịt, nhìn như vết xước.\nTối, My nằm trên chiếu giữa phòng trống, nghe tiếng cưa. Em chạy xuống bếp. Bố đang quỳ bên khung cửa, cưa rất chậm, tay kia đỡ thanh gỗ như đỡ một người ốm. Mùn cưa rơi trắng cả gối.\n“Bố đền chủ nhà thanh khác rồi,” bố nói, không ngẩng lên. “Gỗ mới, tốt hơn thanh này nhiều.”\nSáng hôm sau, xe chạy. Bàn ghế, tủ, giường nằm phía sau thùng xe. Riêng thanh gỗ cũ được quấn trong cái chăn bông, đặt trong ca bin, gác ngang đùi ba người.",
+  "questions": [
+    {
+      "id": "0370a543-ea6a-585d-a903-c8568620c263",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Trên khung cửa bếp có những gì được ghi lại qua các năm?",
+      "rubric": [
+        {
+          "y": "Các vạch đo chiều cao của My (và một vạch của bà), có ghi ngày",
+          "tu_khoa": [
+            "chiều cao",
+            "vạch bút chì",
+            "mười một vạch",
+            "đo cao",
+            "vạch đo",
+            "các vạch"
+          ],
+          "goi_y": "Đọc câu thứ hai của đoạn hai."
+        }
+      ],
+      "evidence": [
+        "Trên thanh gỗ bên trái có mười một vạch bút chì, vạch nào cũng ghi ngày."
+      ],
+      "explanation": "Khung cửa có mười một vạch bút chì đo chiều cao, vạch nào cũng ghi ngày."
+    },
+    {
+      "id": "f9c86ed8-a364-5384-a0e4-5b175a729fab",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bố đã làm gì với thanh gỗ vào buổi tối trước hôm chuyển nhà? Bố nói gì về chủ nhà?",
+      "rubric": [
+        {
+          "y": "Bố cưa thanh gỗ để mang theo",
+          "tu_khoa": [
+            "cưa"
+          ],
+          "goi_y": "My nghe thấy tiếng gì trong bếp?"
+        },
+        {
+          "y": "Bố đã đền cho chủ nhà thanh gỗ khác",
+          "tu_khoa": [
+            "đền",
+            "thanh khác",
+            "gỗ mới"
+          ],
+          "goi_y": "Đọc lời bố nói khi không ngẩng lên."
+        }
+      ],
+      "evidence": [
+        "Bố đang quỳ bên khung cửa, cưa rất chậm, tay kia đỡ thanh gỗ như đỡ một người ốm.",
+        "“Bố đền chủ nhà thanh khác rồi,” bố nói, không ngẩng lên."
+      ],
+      "explanation": "Bố cưa thanh gỗ có các vạch và đã đền chủ nhà thanh gỗ mới."
+    },
+    {
+      "id": "8679cc88-c75e-5b80-a42b-fa14c6726ba8",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hình ảnh so sánh “tay kia đỡ thanh gỗ như đỡ một người ốm” có tác dụng gì?",
+      "rubric": [
+        {
+          "y": "Cho thấy bố nhẹ nhàng, nâng niu thanh gỗ",
+          "tu_khoa": [
+            "nhẹ nhàng",
+            "nâng niu",
+            "cẩn thận",
+            "trân trọng",
+            "giữ gìn",
+            "tỉ mỉ",
+            "âu yếm",
+            "nhẹ tay",
+            "dịu dàng",
+            "trìu mến"
+          ],
+          "goi_y": "Người ta chạm vào một người đang yếu bằng cử chỉ thế nào?"
+        },
+        {
+          "y": "Với bố, thanh gỗ quý như người thân: có kỉ niệm về bà và về con",
+          "tu_khoa": [
+            "như người thân",
+            "kỉ niệm",
+            "kỷ niệm",
+            "kí ức",
+            "ký ức",
+            "nhớ bà",
+            "thương bà",
+            "yêu con",
+            "thương con",
+            "tình cảm gia đình",
+            "có hồn",
+            "quý giá"
+          ],
+          "goi_y": "Vì sao một thanh gỗ cũ lại được đối xử như một con người?"
+        }
+      ],
+      "evidence": [
+        "Bố đang quỳ bên khung cửa, cưa rất chậm, tay kia đỡ thanh gỗ như đỡ một người ốm."
+      ],
+      "explanation": "Phép so sánh cho thấy sự nâng niu của bố: thanh gỗ giữ kỉ niệm về bà và về những năm My lớn lên."
+    },
+    {
+      "id": "2c8a428e-084a-53f1-810f-8981449d2bda",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Đồ đạc nằm sau thùng xe, “riêng thanh gỗ cũ được quấn trong cái chăn bông, đặt trong ca bin, gác ngang đùi ba người”. Cách kết truyện ấy gợi cho em điều gì?",
+      "rubric": [
+        {
+          "y": "Thanh gỗ là vật quý nhất, quý vì kỉ niệm chứ không vì giá tiền",
+          "tu_khoa": [
+            "quý nhất",
+            "quý giá",
+            "giá trị tinh thần",
+            "kỉ niệm",
+            "kỷ niệm",
+            "không phải tiền",
+            "vô giá",
+            "quan trọng nhất",
+            "đáng giá",
+            "kí ức",
+            "ký ức"
+          ],
+          "goi_y": "So chỗ đặt thanh gỗ với chỗ đặt tủ, giường. Gia đình coi thứ nào hơn?"
+        },
+        {
+          "y": "Cả nhà cùng giữ gìn tình cảm; người bà như vẫn đi cùng",
+          "tu_khoa": [
+            "cùng nhau",
+            "cả nhà",
+            "cả gia đình",
+            "gắn bó",
+            "bà vẫn",
+            "có bà",
+            "mang theo bà",
+            "yêu thương nhau",
+            "sum họp",
+            "đi cùng",
+            "tình thân",
+            "tình cảm gia đình"
+          ],
+          "goi_y": "Trên thanh gỗ, ngoài vạch của My còn có vạch của ai? Ba người cùng đỡ nó nghĩa là gì?"
+        }
+      ],
+      "evidence": [
+        "Riêng thanh gỗ cũ được quấn trong cái chăn bông, đặt trong ca bin, gác ngang đùi ba người."
+      ],
+      "explanation": "Vật cũ nhất lại được đặt ở chỗ ấm nhất: gia đình mang theo kỉ niệm và hình bóng của bà."
+    },
+    {
+      "id": "574db2f9-914c-5e08-a894-0fcac8d40966",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Gia đình em có đồ vật nào không đắt tiền nhưng không ai muốn bỏ đi? Giới thiệu đồ vật ấy và nói vì sao nó quý, viết 5–7 dòng.",
+      "rubric": [
+        {
+          "y": "Giới thiệu một đồ vật cụ thể",
+          "tu_khoa": [
+            "chiếc",
+            "cái bát",
+            "cuốn sổ",
+            "quyển sổ",
+            "tấm ảnh",
+            "bức ảnh",
+            "album",
+            "đồng hồ",
+            "xe đạp",
+            "chăn",
+            "khăn",
+            "radio",
+            "máy khâu",
+            "con gấu"
+          ],
+          "goi_y": "Đó là vật gì, có từ bao giờ, trông thế nào?"
+        },
+        {
+          "y": "Nêu lí do nó quý",
+          "tu_khoa": [
+            "kỉ niệm",
+            "kỷ niệm",
+            "của ông",
+            "của bà",
+            "tặng",
+            "nhớ tới",
+            "nhớ về",
+            "gắn với",
+            "gợi nhớ",
+            "tình cảm",
+            "từ hồi",
+            "ngày cưới",
+            "để lại"
+          ],
+          "goi_y": "Nhìn vật ấy, mọi người trong nhà lại nghĩ tới ai, tới chuyện gì?"
+        }
+      ],
+      "evidence": [
+        "Riêng thanh gỗ cũ được quấn trong cái chăn bông, đặt trong ca bin, gác ngang đùi ba người."
+      ],
+      "explanation": "Đoạn viết cần một đồ vật có thật và câu chuyện làm nó trở nên quý."
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "slug": "choi-rom-cua-ba",
+  "title": "Chổi rơm của bà",
+  "author": "Nhóm ReadClue",
+  "source": "Thơ viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "tho",
+  "grade": 6,
+  "body": "Rơm còn thơm mùi nắng\nBà bó chổi bên thềm\nSợi lạt vòng tay siết\nTừng cọng nằm êm êm.\n\nSáng ra sân đầy lá\nChổi đi trước, bà theo\nLoạt soạt như trò chuyện\nVới con gà, con mèo.\n\nChổi cùn dần theo tháng\nLưng bà cũng còng hơn\nSân thì vẫn sạch bóng\nChẳng còn vương cọng rơm.\n\nHôm nay em dậy sớm\nCầm chổi quét thay bà\nLá ơi, rơi chầm chậm\nCho bà ngồi ngắm hoa.",
+  "questions": [
+    {
+      "id": "5a82327a-0a02-5f52-b4a6-b0a4abe2b1e0",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ được viết theo thể thơ nào? Nêu dấu hiệu giúp em nhận ra.",
+      "rubric": [
+        {
+          "y": "Thơ năm chữ",
+          "tu_khoa": [
+            "năm chữ",
+            "5 chữ",
+            "năm tiếng",
+            "5 tiếng",
+            "ngũ ngôn"
+          ],
+          "goi_y": "Đếm số tiếng ở một dòng bất kì."
+        },
+        {
+          "y": "Mỗi dòng đều có số chữ như nhau, chia thành các khổ bốn dòng",
+          "tu_khoa": [
+            "mỗi dòng",
+            "mỗi câu",
+            "các dòng",
+            "bốn khổ",
+            "bốn dòng",
+            "dòng nào cũng"
+          ],
+          "goi_y": "Em đã đếm ở đâu để biết điều đó?"
+        }
+      ],
+      "evidence": [
+        "Rơm còn thơm mùi nắng"
+      ],
+      "explanation": "Dòng thơ nào cũng có năm chữ, bốn dòng làm thành một khổ."
+    },
+    {
+      "id": "ad365a3a-0981-5b78-aec2-ebddb1de1fd5",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai từ láy có trong bài thơ.",
+      "rubric": [
+        {
+          "y": "Hai từ láy",
+          "tu_khoa": [
+            "êm êm",
+            "loạt soạt",
+            "chầm chậm"
+          ],
+          "goi_y": "Đọc dòng cuối khổ đầu, dòng thứ ba khổ hai và dòng thứ ba khổ cuối.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Từng cọng nằm êm êm.",
+        "Loạt soạt như trò chuyện"
+      ],
+      "explanation": "Các từ láy trong bài: êm êm, loạt soạt, chầm chậm."
+    },
+    {
+      "id": "1118cc75-211d-5327-a4f4-f8e0ac819d2d",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hai dòng thơ “Chổi cùn dần theo tháng / Lưng bà cũng còng hơn” đặt cây chổi cạnh người bà. Cách viết ấy gợi cho em điều gì?",
+      "rubric": [
+        {
+          "y": "Bà già đi theo thời gian, như cây chổi mòn đi",
+          "tu_khoa": [
+            "già đi",
+            "già yếu",
+            "tuổi già",
+            "thời gian trôi",
+            "theo thời gian",
+            "yếu đi",
+            "mòn đi",
+            "già hơn"
+          ],
+          "goi_y": "Chổi và bà có chung một sự thay đổi. Đó là gì?"
+        },
+        {
+          "y": "Bà vất vả, tận tuỵ; người viết thương bà",
+          "tu_khoa": [
+            "vất vả",
+            "tần tảo",
+            "chăm chỉ",
+            "tận tuỵ",
+            "tận tụy",
+            "hi sinh",
+            "hy sinh",
+            "thương bà",
+            "xót xa",
+            "lặng lẽ"
+          ],
+          "goi_y": "Vì sao chổi cùn, lưng còng mà sân nhà vẫn tươm tất? Em thấy lòng mình thế nào?"
+        }
+      ],
+      "evidence": [
+        "Chổi cùn dần theo tháng",
+        "Lưng bà cũng còng hơn"
+      ],
+      "explanation": "Chổi mòn, bà già đi: hai hình ảnh song song cho thấy bà đã làm lụng bền bỉ qua năm tháng, và người cháu nhận ra điều đó."
+    },
+    {
+      "id": "05767d4d-4db7-5575-9500-22be5c4bc2b9",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao người cháu lại nói với lá: “Lá ơi, rơi chầm chậm”? Biện pháp tu từ ở đây có tác dụng gì?",
+      "rubric": [
+        {
+          "y": "Mong bà được nghỉ ngơi lâu hơn",
+          "tu_khoa": [
+            "nghỉ ngơi",
+            "được nghỉ",
+            "đỡ mệt",
+            "đỡ vất vả",
+            "thảnh thơi",
+            "thong thả",
+            "thư giãn"
+          ],
+          "goi_y": "Lá rụng ít thì sân lâu bẩn. Khi ấy bà được hưởng điều gì?"
+        },
+        {
+          "y": "Trò chuyện với lá như với bạn (nhân hoá), làm lời thơ thân thiết, trẻ thơ",
+          "tu_khoa": [
+            "nhân hoá",
+            "nhân hóa",
+            "như con người",
+            "như người bạn",
+            "trò chuyện với lá",
+            "gần gũi",
+            "thân thiết",
+            "hồn nhiên",
+            "đáng yêu",
+            "sinh động"
+          ],
+          "goi_y": "Người cháu gọi lá giống như đang gọi ai?"
+        }
+      ],
+      "evidence": [
+        "Lá ơi, rơi chầm chậm",
+        "Cho bà ngồi ngắm hoa."
+      ],
+      "explanation": "Lời gọi lá là nhân hoá, vừa hồn nhiên vừa chứa mong muốn bà được thảnh thơi."
+    },
+    {
+      "id": "cc5579ab-5d3e-5229-9fd8-ca1007ba5c57",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ bài thơ, em nghĩ mình có thể làm gì để người lớn tuổi trong gia đình bớt vất vả? Viết 5–7 dòng.",
+      "rubric": [
+        {
+          "y": "Nêu việc làm cụ thể",
+          "tu_khoa": [
+            "quét nhà",
+            "quét sân",
+            "rửa bát",
+            "nấu cơm",
+            "đấm lưng",
+            "bóp vai",
+            "xách đồ",
+            "đi chợ",
+            "dọn dẹp",
+            "tưới cây",
+            "gấp quần áo",
+            "nhặt rau"
+          ],
+          "goi_y": "Kể một việc trong nhà em làm được từ hôm nay."
+        },
+        {
+          "y": "Nêu tình cảm hoặc lí do",
+          "tu_khoa": [
+            "thương ông",
+            "thương bà",
+            "biết ơn",
+            "yêu thương",
+            "hiếu thảo",
+            "bởi vì",
+            "đỡ mệt",
+            "sức khoẻ",
+            "sức khỏe",
+            "vui lòng",
+            "quan tâm"
+          ],
+          "goi_y": "Vì sao em muốn làm việc ấy?"
+        }
+      ],
+      "evidence": [
+        "Cầm chổi quét thay bà"
+      ],
+      "explanation": "Đoạn viết cần một việc làm có thật và tình cảm của em với người thân."
+    }
+  ]
+}

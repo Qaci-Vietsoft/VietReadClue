@@ -1,0 +1,212 @@
+{
+  "slug": "ga-mai-dao-trung",
+  "title": "Vì sao gà mái đảo trứng?",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản thông tin viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm. Cần giáo viên bộ môn soát kiến thức khoa học. Ý khoa học đã đối chiếu với: thepoultrysite.com/articles/the-biology-behind-egg-turning.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "thong_tin",
+  "grade": 6,
+  "body": "Nếu có dịp ngồi thật yên gần ổ gà ấp, bạn sẽ thấy một việc lạ. Thỉnh thoảng gà mái nhổm lên, thò mỏ xuống bụng, khều cho từng quả trứng lăn đi một chút, rồi lại nằm xuống. Mỗi ngày nó làm như thế nhiều lần. Nó sốt ruột chăng?\nKhông phải. Đảo trứng là một phần của việc ấp.\nTrong quả trứng có phôi, tức là chú gà con khi còn rất bé. Phôi nằm trên mặt lòng đỏ. Nếu quả trứng cứ nằm yên một chỗ, nhất là trong tuần đầu, phôi có thể dính vào lớp màng sát vỏ và không lớn lên bình thường được. Xoay trứng giúp phôi không bị dính. Việc này còn giúp những lớp màng nuôi phôi phát triển đầy đủ, nhờ đó phôi lấy được chất dinh dưỡng từ lòng trắng và lòng đỏ.\nĐảo trứng cũng giúp hơi ấm đến đều hơn. Bụng gà mái ấm, còn đáy ổ thì mát. Quả nằm giữa ổ ấm hơn quả nằm ngoài rìa. Khi gà mẹ khều trứng, mặt dưới được lật lên, quả ngoài có lúc vào trong.\nNgười nuôi gà học theo điều đó. Máy ấp trứng có khay tự nghiêng qua nghiêng lại nhiều lần trong ngày, thay cho cái mỏ của gà mẹ.\nTrứng gà nở sau khoảng hai mươi mốt ngày. Vài ngày cuối, người ta cho máy ngừng đảo, vì gà con đã lớn, đang xoay mình tìm tư thế để mổ vỏ chui ra. Lúc ấy, nó cần được nằm yên.",
+  "questions": [
+    {
+      "id": "9c50126f-f584-5d35-ac9f-d6c3c6c60376",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Trứng gà nở sau khoảng bao nhiêu ngày?",
+      "rubric": [
+        {
+          "y": "Khoảng hai mươi mốt ngày",
+          "tu_khoa": [
+            "hai mươi mốt",
+            "21",
+            "ba tuần",
+            "3 tuần"
+          ],
+          "goi_y": "Đọc câu đầu của đoạn cuối."
+        }
+      ],
+      "evidence": [
+        "Trứng gà nở sau khoảng hai mươi mốt ngày."
+      ],
+      "explanation": "Trứng gà nở sau khoảng hai mươi mốt ngày."
+    },
+    {
+      "id": "629725d4-681e-521c-81c6-819c6b145ba6",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Theo văn bản, phôi trong quả trứng là gì và nằm ở đâu?",
+      "rubric": [
+        {
+          "y": "Là chú gà con khi còn rất bé",
+          "tu_khoa": [
+            "gà con"
+          ],
+          "goi_y": "Đọc phần giải thích ngay sau từ “phôi”."
+        },
+        {
+          "y": "Nằm trên mặt lòng đỏ",
+          "tu_khoa": [
+            "lòng đỏ"
+          ],
+          "goi_y": "Trong quả trứng có hai phần chính. Phôi ở phần nào?"
+        }
+      ],
+      "evidence": [
+        "Trong quả trứng có phôi, tức là chú gà con khi còn rất bé.",
+        "Phôi nằm trên mặt lòng đỏ."
+      ],
+      "explanation": "Phôi là chú gà con khi còn rất bé, nằm trên mặt lòng đỏ."
+    },
+    {
+      "id": "435e5d2d-61f8-53ca-8171-4d2f8d835810",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Điều gì có thể xảy ra nếu một quả trứng đang ấp không được đảo lần nào? Trả lời bằng lời của em, nêu hai ý.",
+      "rubric": [
+        {
+          "y": "Phôi dính vào màng, kém phát triển, có thể không nở",
+          "tu_khoa": [
+            "bị dính",
+            "dính vào",
+            "dính màng",
+            "không nở",
+            "khó nở",
+            "chết",
+            "yếu",
+            "chậm lớn",
+            "kém phát triển",
+            "không lớn",
+            "không phát triển",
+            "thiếu chất",
+            "thiếu dinh dưỡng"
+          ],
+          "goi_y": "Phôi nằm yên quá lâu ở một chỗ thì gặp rắc rối gì với lớp màng sát vỏ?"
+        },
+        {
+          "y": "Trứng nóng, lạnh không đều",
+          "tu_khoa": [
+            "không đều",
+            "chỗ nóng chỗ lạnh",
+            "bên nóng bên lạnh",
+            "một bên lạnh",
+            "bị lạnh",
+            "thiếu hơi ấm",
+            "không đủ ấm",
+            "chỗ ấm chỗ lạnh",
+            "một mặt"
+          ],
+          "goi_y": "So sánh nhiệt độ ở bụng gà mẹ và ở đáy ổ."
+        }
+      ],
+      "evidence": [
+        "Nếu quả trứng cứ nằm yên một chỗ, nhất là trong tuần đầu, phôi có thể dính vào lớp màng sát vỏ và không lớn lên bình thường được.",
+        "Bụng gà mái ấm, còn đáy ổ thì mát."
+      ],
+      "explanation": "Phôi dễ dính vào màng và kém phát triển; trứng cũng chỗ ấm chỗ lạnh."
+    },
+    {
+      "id": "a702fbf4-6cf0-566f-995d-e2c0bd63eb33",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao vài ngày cuối người ta lại cho máy ấp ngừng đảo trứng, trong khi trước đó phải đảo nhiều lần mỗi ngày?",
+      "rubric": [
+        {
+          "y": "Trước đó phôi còn bé, cần đảo để khỏi dính và ấm đều",
+          "tu_khoa": [
+            "còn bé",
+            "còn nhỏ",
+            "khỏi dính",
+            "tránh dính",
+            "chống dính",
+            "ấm đều",
+            "lúc đầu",
+            "ban đầu",
+            "thời gian đầu",
+            "giai đoạn đầu"
+          ],
+          "goi_y": "Những ngày đầu, đảo trứng có ích gì cho phôi?"
+        },
+        {
+          "y": "Cuối kì gà con đã lớn, đang chuẩn bị ra khỏi vỏ nên không được làm xáo trộn",
+          "tu_khoa": [
+            "sắp nở",
+            "chuẩn bị",
+            "sắp chui ra",
+            "sắp ra đời",
+            "làm phiền",
+            "xáo trộn",
+            "đảo sẽ làm",
+            "đảo nữa",
+            "mất tư thế",
+            "sai tư thế",
+            "lệch tư thế"
+          ],
+          "goi_y": "Vài ngày trước khi ra đời, gà con đang bận làm việc gì bên trong vỏ? Nếu trứng vẫn lăn thì sao?"
+        }
+      ],
+      "evidence": [
+        "Vài ngày cuối, người ta cho máy ngừng đảo, vì gà con đã lớn, đang xoay mình tìm tư thế để mổ vỏ chui ra."
+      ],
+      "explanation": "Ngày đầu cần đảo để phôi khỏi dính; cuối kì gà con đã lớn, cần nằm yên để tìm tư thế mổ vỏ."
+    },
+    {
+      "id": "ca6a9d28-a065-586a-a21d-c1ec12d99060",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Máy ấp trứng học theo cách làm của gà mẹ. Hãy kể một đồ vật hoặc việc làm khác mà con người học từ con vật, cây cối và giải thích điểm giống nhau, viết 3–5 câu.",
+      "rubric": [
+        {
+          "y": "Nêu một ví dụ cụ thể",
+          "tu_khoa": [
+            "máy bay",
+            "chim",
+            "cá",
+            "tàu ngầm",
+            "dơi",
+            "nhện",
+            "ong",
+            "lá sen",
+            "ếch",
+            "chân vịt",
+            "kiến",
+            "dù",
+            "rái cá",
+            "áo lặn",
+            "cây ngưu bàng",
+            "khoá dán",
+            "hoa bồ công anh"
+          ],
+          "goi_y": "Em từng thấy đồ vật nào có hình dáng hay cách hoạt động giống một con vật?"
+        },
+        {
+          "y": "Chỉ ra điểm giống nhau",
+          "tu_khoa": [
+            "giống như",
+            "giống nhau",
+            "cũng có",
+            "bắt chước",
+            "học theo",
+            "học từ",
+            "mô phỏng",
+            "tương tự",
+            "nhờ đó",
+            "dựa theo",
+            "lấy ý tưởng"
+          ],
+          "goi_y": "Đồ vật ấy và con vật ấy cùng làm được việc gì, bằng cách nào?"
+        }
+      ],
+      "evidence": [
+        "Người nuôi gà học theo điều đó."
+      ],
+      "explanation": "Đoạn viết cần một ví dụ cụ thể và nói rõ con người đã học điều gì."
+    }
+  ]
+}

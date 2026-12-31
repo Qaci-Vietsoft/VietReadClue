@@ -11,77 +11,102 @@
   "body": "Ai sống ở vùng biển đều biết mặt nước không đứng yên. Có lúc nước dâng ngập bãi, có lúc rút xa để lộ những vạt cát dài. Hiện tượng ấy gọi là thuỷ triều.\nNguyên nhân chính của thuỷ triều là sức hút của Mặt Trăng. Nước biển là chất lỏng nên dễ dịch chuyển, bị kéo dồn về phía Mặt Trăng và cả ở phía đối diện của Trái Đất, tạo thành hai vùng nước dâng cao. Trái Đất tự quay, từng vùng bờ biển lần lượt đi qua những vùng nước ấy, nên nước lên rồi xuống.\nMặt Trời cũng hút nước biển, nhưng ảnh hưởng yếu hơn vì ở quá xa. Vào những ngày trăng tròn và những ngày không trăng, Mặt Trời, Mặt Trăng và Trái Đất gần như thẳng hàng. Hai sức hút cộng lại làm nước lên cao nhất, gọi là triều cường.\nKhông phải nơi nào thuỷ triều cũng giống nhau. Nhiều vùng biển trên thế giới có hai lần nước lên, hai lần nước xuống mỗi ngày. Nhưng ở Hòn Dấu, Hải Phòng, phần lớn các ngày chỉ có một lần lên và một lần xuống. Hình dạng bờ biển và đáy biển đã tạo nên sự khác biệt đó.\nHiểu con nước, người xưa biết khi nào nên ra khơi, khi nào nên đóng cống. Năm 938, trên sông Bạch Đằng, Ngô Quyền cho đóng cọc nhọn dưới lòng sông, nhử thuyền giặc vào lúc nước lên rồi phản công khi nước rút. Ngày nay, bảng dự báo thuỷ triều giúp tàu thuyền ra vào cảng an toàn và giúp các thành phố ven biển chuẩn bị trước những ngày ngập.",
   "questions": [
     {
-      "id": "adf661a1-d5a9-5621-8545-9f935a37ec80",
+      "id": "96c313e2-cae9-5532-9f89-6c3df007f329",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
       "prompt": "Theo văn bản, nguyên nhân chính của thuỷ triều là gì?",
-      "choices": [
-        "Gió mùa",
-        "Sức hút của Mặt Trăng",
-        "Mưa lớn ở thượng nguồn",
-        "Tàu thuyền đi lại"
+      "rubric": [
+        {
+          "y": "Sức hút của Mặt Trăng",
+          "tu_khoa": [
+            "mặt trăng"
+          ],
+          "goi_y": "Đọc câu đầu đoạn hai: thiên thể nào tác động tới nước biển?"
+        }
       ],
-      "answer_index": 1,
       "evidence": [
         "Nguyên nhân chính của thuỷ triều là sức hút của Mặt Trăng"
       ],
-      "explanation": "Câu mở đầu đoạn hai nêu trực tiếp.",
-      "choice_explanations": [
-        "Văn bản không nhắc tới gió mùa.",
-        null,
-        "Văn bản không nhắc tới mưa.",
-        "Tàu thuyền chỉ dựa vào thuỷ triều để ra vào cảng."
-      ]
+      "explanation": "Mặt Trăng hút nước biển, tạo thành những vùng nước dâng cao."
     },
     {
-      "id": "b41bb35b-f7fd-5fde-8119-4b0c82a0724f",
+      "id": "4c31d1ae-a5d0-50a6-9d8b-0bbd399d4d6f",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
-      "prompt": "Ở Hòn Dấu, phần lớn các ngày nước lên xuống như thế nào?",
-      "choices": [
-        "Một lần lên, một lần xuống",
-        "Hai lần lên, hai lần xuống",
-        "Không lên xuống",
-        "Chỉ lên vào ngày trăng tròn"
+      "prompt": "Thuỷ triều ở Hòn Dấu, Hải Phòng khác nhiều vùng biển khác ở điểm nào? Điều gì tạo nên sự khác biệt đó?",
+      "rubric": [
+        {
+          "y": "Phần lớn các ngày chỉ có một lần lên, một lần xuống",
+          "tu_khoa": [
+            "một lần lên",
+            "một lần xuống",
+            "1 lần lên",
+            "một lần nước lên",
+            "lên một lần",
+            "một lần mỗi ngày",
+            "một lần một ngày"
+          ],
+          "goi_y": "Đếm số đợt nước dâng trong ngày ở Hòn Dấu."
+        },
+        {
+          "y": "Do hình dạng bờ biển và đáy biển",
+          "tu_khoa": [
+            "bờ biển",
+            "đáy biển"
+          ],
+          "goi_y": "Đọc câu cuối của đoạn bốn."
+        }
       ],
-      "answer_index": 0,
       "evidence": [
-        "phần lớn các ngày chỉ có một lần lên và một lần xuống"
+        "phần lớn các ngày chỉ có một lần lên và một lần xuống",
+        "Hình dạng bờ biển và đáy biển đã tạo nên sự khác biệt đó"
       ],
-      "explanation": "Đoạn bốn lấy Hòn Dấu làm ví dụ cho sự khác biệt giữa các vùng.",
-      "choice_explanations": [
-        null,
-        "Đó là đặc điểm của nhiều vùng biển khác trên thế giới.",
-        "Nơi đây vẫn có thuỷ triều.",
-        "Ngày trăng tròn chỉ làm nước lên cao hơn."
-      ]
+      "explanation": "Hòn Dấu phần lớn các ngày chỉ có một lần nước lên và một lần nước xuống, do hình dạng bờ biển và đáy biển."
     },
     {
-      "id": "7d31b884-5ee0-5231-9bae-fd61ba8c1ac8",
+      "id": "b0491252-b332-5c49-9b41-6fd43649f04a",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "thong_hieu",
-      "prompt": "Vì sao triều cường xảy ra vào những ngày trăng tròn và không trăng?",
-      "choices": [
-        "Vì những ngày ấy trời lạnh",
-        "Vì Mặt Trăng ở xa Trái Đất nhất",
-        "Vì sức hút của Mặt Trời và Mặt Trăng cộng lại",
-        "Vì Trái Đất ngừng quay"
+      "prompt": "Đoạn ba giải thích vì sao có triều cường. Từ đó, hãy suy ra vì sao vào những ngày trăng khuyết một nửa, nước không lên cao bằng ngày trăng tròn.",
+      "rubric": [
+        {
+          "y": "Khi ấy ba thiên thể không thẳng hàng",
+          "tu_khoa": [
+            "không thẳng hàng",
+            "không còn thẳng hàng",
+            "lệch nhau",
+            "lệch hướng",
+            "vuông góc",
+            "khác hướng",
+            "không cùng hướng",
+            "không nằm trên một đường"
+          ],
+          "goi_y": "Ngày trăng tròn, Mặt Trời, Mặt Trăng và Trái Đất xếp thế nào? Ngày trăng khuyết một nửa có còn như thế?"
+        },
+        {
+          "y": "Hai sức hút không cộng dồn, nước dâng ít hơn",
+          "tu_khoa": [
+            "không cộng",
+            "không còn cộng",
+            "không được cộng",
+            "trừ bớt",
+            "giảm bớt",
+            "bớt đi",
+            "phân tán",
+            "kéo về hai phía",
+            "kéo hai hướng",
+            "kéo về hai hướng"
+          ],
+          "goi_y": "Mỗi thiên thể kéo nước về một phía thì tổng tác động lên nước thay đổi ra sao?"
+        }
       ],
-      "answer_index": 2,
       "evidence": [
-        "Mặt Trời, Mặt Trăng và Trái Đất gần như thẳng hàng",
         "Hai sức hút cộng lại làm nước lên cao nhất"
       ],
-      "explanation": "Khi ba thiên thể gần thẳng hàng, hai lực cùng kéo nước nên mực nước cao nhất.",
-      "choice_explanations": [
-        "Văn bản không nói tới nhiệt độ.",
-        "Văn bản không nêu lí do này.",
-        null,
-        "Trái Đất luôn tự quay."
-      ]
+      "explanation": "Lúc trăng khuyết một nửa, Mặt Trời và Mặt Trăng kéo nước theo hai hướng gần vuông góc nên hai sức hút không cộng dồn như ngày trăng tròn."
     },
     {
       "id": "5e18de7d-9700-5938-ba55-9ca5fc391ce6",
@@ -130,33 +155,39 @@
       "prompt": "Theo em, vì sao người sống ở vùng ven biển hoặc ven sông cần hiểu quy luật của thiên nhiên nơi mình ở? (Viết 5–7 dòng.)",
       "rubric": [
         {
-          "y": "Nêu lợi ích: an toàn, thuận lợi cho sản xuất và đi lại",
+          "y": "Nêu lợi ích: an toàn, thuận lợi cho làm ăn, đi lại",
           "tu_khoa": [
-            "an toàn",
             "tránh ngập",
             "phòng tránh",
+            "tránh nguy hiểm",
+            "giữ tính mạng",
             "sản xuất",
             "đánh bắt",
-            "ra khơi",
             "trồng trọt",
+            "nuôi tôm",
             "đi lại",
-            "thiên tai"
+            "thiên tai",
+            "chủ động",
+            "đỡ thiệt hại"
           ],
           "goi_y": "Nếu biết trước nước lên hay xuống, người ta làm được những việc gì?"
         },
         {
           "y": "Có ví dụ từ văn bản hoặc đời sống",
           "tu_khoa": [
-            "bạch đằng",
-            "ngô quyền",
-            "triều cường",
             "ví dụ",
             "chẳng hạn",
-            "đóng cống",
-            "dự báo",
-            "mùa lũ"
+            "như ông em",
+            "quê em",
+            "nơi em",
+            "ở nhà em",
+            "mùa lũ",
+            "mùa nước nổi",
+            "có lần",
+            "trong bài",
+            "văn bản"
           ],
-          "goi_y": "Hãy lấy một chuyện trong bài hoặc nơi em biết để làm rõ."
+          "goi_y": "Hãy lấy một chuyện đã đọc hoặc đã gặp để làm rõ."
         }
       ],
       "evidence": [

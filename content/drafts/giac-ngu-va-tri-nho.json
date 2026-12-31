@@ -1,0 +1,206 @@
+{
+  "slug": "giac-ngu-va-tri-nho",
+  "title": "Học bài trong lúc ngủ",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản thông tin viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm. Cần giáo viên bộ môn soát kiến thức khoa học. Ý khoa học đã đối chiếu với: aasm.org (Teen Sleep Duration Health Advisory), sleepfoundation.org/teens-and-sleep.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "thong_tin",
+  "grade": 9,
+  "body": "Đêm trước ngày kiểm tra, có bạn thức đến hai giờ sáng để đọc thêm một chương. Cách làm ấy tưởng chăm mà lại thiệt, vì việc học chưa kết thúc khi ta gấp sách. Một phần quan trọng của nó diễn ra trong lúc ta ngủ.\nCó thể hình dung trí nhớ như một chiếc bàn làm việc. Ban ngày, điều mới học được đặt tạm lên mặt bàn: còn lộn xộn, dễ rơi mất. Khi ta ngủ, não lần lại những điều vừa trải qua, giữ điều quan trọng, nối nó với điều đã biết và cất vào chỗ chắc hơn. Các nhà khoa học gọi quá trình ấy là củng cố trí nhớ. Vì thế, có bài tối hôm trước đọc còn lơ mơ, sáng ra lại thấy sáng rõ.\nThiếu ngủ gây thiệt hai lần. Đêm ấy, điều vừa học không được cất giữ cẩn thận. Hôm sau, đầu óc khó tập trung nên điều mới cũng khó vào. Người thiếu ngủ còn dễ cáu và dễ sai những lỗi rất nhỏ.\nVậy bao nhiêu là đủ? Các chuyên gia y học giấc ngủ khuyên người từ 13 đến 18 tuổi ngủ 8 đến 10 giờ mỗi ngày. Nhiều học sinh không đạt mức này. Lí do không hẳn vì lười: ở tuổi dậy thì, đồng hồ sinh học thường chạy muộn hơn, khiến các bạn buồn ngủ muộn, trong khi giờ vào lớp vẫn sớm.\nKhông thể đổi đồng hồ sinh học trong một đêm, nhưng có thể giúp nó. Đi ngủ và thức dậy vào giờ gần giống nhau, kể cả cuối tuần. Cất điện thoại khỏi giường trước khi ngủ. Chia bài ra học nhiều buổi ngắn thay vì dồn vào một đêm: mỗi đêm ngủ ở giữa là một lần não được ôn lại giúp ta.\nGiấc ngủ không làm bài thay ai. Người chưa học gì thì ngủ dậy vẫn chưa biết gì. Nhưng với người đã học, ngủ đủ là bước cuối cùng của việc học, không phải phần thưởng sau khi học xong.",
+  "questions": [
+    {
+      "id": "58e32772-7348-5287-aaf2-47f40ed3063e",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Theo văn bản, người từ 13 đến 18 tuổi nên ngủ bao nhiêu giờ mỗi ngày?",
+      "rubric": [
+        {
+          "y": "8 đến 10 giờ",
+          "tu_khoa": [
+            "8 đến 10",
+            "8-10",
+            "8 – 10",
+            "8–10",
+            "tám đến mười",
+            "8 tới 10"
+          ],
+          "goi_y": "Đọc câu trả lời cho câu hỏi “Vậy bao nhiêu là đủ?”."
+        }
+      ],
+      "evidence": [
+        "Các chuyên gia y học giấc ngủ khuyên người từ 13 đến 18 tuổi ngủ 8 đến 10 giờ mỗi ngày."
+      ],
+      "explanation": "Người từ 13 đến 18 tuổi nên ngủ 8 đến 10 giờ mỗi ngày."
+    },
+    {
+      "id": "bd0808e3-4d55-5232-8598-5ab77efbc4b9",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Vì sao nhiều học sinh khó đi ngủ sớm dù không lười? Ghi lại lí do văn bản nêu.",
+      "rubric": [
+        {
+          "y": "Đồng hồ sinh học ở tuổi dậy thì chạy muộn hơn",
+          "tu_khoa": [
+            "đồng hồ sinh học",
+            "dậy thì",
+            "buồn ngủ muộn"
+          ],
+          "goi_y": "Đọc câu bắt đầu bằng “Lí do không hẳn vì lười”."
+        }
+      ],
+      "evidence": [
+        "Lí do không hẳn vì lười: ở tuổi dậy thì, đồng hồ sinh học thường chạy muộn hơn, khiến các bạn buồn ngủ muộn, trong khi giờ vào lớp vẫn sớm."
+      ],
+      "explanation": "Ở tuổi dậy thì, đồng hồ sinh học chạy muộn hơn nên các bạn buồn ngủ muộn."
+    },
+    {
+      "id": "e4f42cd5-9a7c-5c48-b8cf-6ab3b5fc8155",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Người viết so sánh trí nhớ với “một chiếc bàn làm việc”. Cách so sánh ấy giúp em hiểu điều gì?",
+      "rubric": [
+        {
+          "y": "Giúp điều trừu tượng trở nên dễ hình dung",
+          "tu_khoa": [
+            "dễ hiểu",
+            "dễ hình dung",
+            "cụ thể",
+            "sinh động",
+            "gần gũi",
+            "gợi hình",
+            "trực quan",
+            "hình dung rõ"
+          ],
+          "goi_y": "Trí nhớ có nhìn thấy, sờ thấy được không? Chiếc bàn thì sao?"
+        },
+        {
+          "y": "Điều mới học dễ quên, ngủ giúp sắp xếp và giữ lại",
+          "tu_khoa": [
+            "dễ quên",
+            "mau quên",
+            "chóng quên",
+            "sắp xếp",
+            "dọn dẹp",
+            "dọn lại",
+            "ngăn nắp",
+            "nhớ lâu",
+            "ghi nhớ",
+            "giữ lại",
+            "lưu lại",
+            "gọn gàng"
+          ],
+          "goi_y": "Đồ để tạm trên mặt bàn có số phận thế nào nếu không ai thu dọn?"
+        }
+      ],
+      "evidence": [
+        "Có thể hình dung trí nhớ như một chiếc bàn làm việc.",
+        "Ban ngày, điều mới học được đặt tạm lên mặt bàn: còn lộn xộn, dễ rơi mất."
+      ],
+      "explanation": "So sánh làm điều khó thấy trở nên cụ thể: kiến thức mới dễ mất, giấc ngủ giúp sắp xếp và giữ lại."
+    },
+    {
+      "id": "d3d92361-738e-5780-98fe-118feda40bea",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Người viết khẳng định ngủ đủ là “bước cuối cùng của việc học, không phải phần thưởng sau khi học xong”. Em hiểu ý kiến này như thế nào?",
+      "rubric": [
+        {
+          "y": "Ngủ là một phần cần thiết của việc học",
+          "tu_khoa": [
+            "một phần",
+            "cần thiết",
+            "bắt buộc",
+            "không thể thiếu",
+            "không thể bỏ",
+            "thuộc về việc học",
+            "giúp nhớ",
+            "nhớ bài",
+            "ghi nhớ",
+            "giúp não",
+            "quan trọng như"
+          ],
+          "goi_y": "Nếu bỏ giấc ngủ thì điều vừa học sẽ ra sao?"
+        },
+        {
+          "y": "Không nên coi ngủ là việc có thể cắt bớt để học thêm",
+          "tu_khoa": [
+            "không nên thức khuya",
+            "đừng thức khuya",
+            "thức khuya",
+            "cắt bớt",
+            "hi sinh",
+            "hy sinh",
+            "đánh đổi",
+            "không phải lúc nghỉ",
+            "không phải muốn thì",
+            "lãng phí",
+            "tưởng là nghỉ"
+          ],
+          "goi_y": "Người coi giấc ngủ như món quà cho thêm thì khi bận sẽ làm gì với nó?"
+        }
+      ],
+      "evidence": [
+        "Nhưng với người đã học, ngủ đủ là bước cuối cùng của việc học, không phải phần thưởng sau khi học xong."
+      ],
+      "explanation": "Ngủ là một phần cần thiết của việc học, nên không thể xem là thứ có thể cắt đi khi bận."
+    },
+    {
+      "id": "72776c19-8311-50bf-a495-a7f4c708e1e5",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Hãy lập cho mình một kế hoạch nhỏ để vừa học đủ vừa ngủ đủ trước tuần kiểm tra. Viết 5–7 dòng, giải thích vì sao em chọn như vậy.",
+      "rubric": [
+        {
+          "y": "Nêu việc làm cụ thể",
+          "tu_khoa": [
+            "mỗi tối",
+            "trước 10 giờ",
+            "trước 11 giờ",
+            "22 giờ",
+            "9 giờ",
+            "10 giờ tối",
+            "chia nhỏ",
+            "thời gian biểu",
+            "lập lịch",
+            "hẹn giờ",
+            "buổi chiều",
+            "em sẽ học",
+            "em sẽ ngủ",
+            "em sẽ chia",
+            "em sẽ cất",
+            "em sẽ đi ngủ"
+          ],
+          "goi_y": "Buổi tối của em bắt đầu và kết thúc lúc mấy giờ? Điện thoại để ở đâu?"
+        },
+        {
+          "y": "Giải thích lí do",
+          "tu_khoa": [
+            "bởi vì",
+            "vì khi",
+            "vì như thế",
+            "vì nếu",
+            "để não",
+            "để đầu óc",
+            "giúp em",
+            "nhờ vậy",
+            "như vậy em",
+            "để nhớ",
+            "tỉnh táo"
+          ],
+          "goi_y": "Việc làm ấy có ích gì cho trí nhớ hay sức khoẻ của em?"
+        }
+      ],
+      "evidence": [
+        "Chia bài ra học nhiều buổi ngắn thay vì dồn vào một đêm: mỗi đêm ngủ ở giữa là một lần não được ôn lại giúp ta."
+      ],
+      "explanation": "Kế hoạch cần việc làm cụ thể và lí do gắn với điều vừa đọc."
+    }
+  ]
+}

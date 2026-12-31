@@ -202,6 +202,6 @@ Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
 - **Lớp 7:** 1,5 điểm nhận biết chia 0,25 + 0,25 + 0,5 + 0,5; văn bản 80–140 chữ.
 - **Hà Nội 2026:** phần Đọc hiểu 40 phút; câu 1–2 nhận biết, câu 3–4 thông hiểu, câu 5 vận dụng; văn bản 95–175 chữ.
 
-## 63 câu tự luận cho 21 bài luyện
+## Câu hỏi của bài luyện
 
-Mỗi bài trong `content/seed/` có thêm ba câu tự luận (hai nhận biết, một thông hiểu) để thay ba câu trắc nghiệm. Các câu này cũng do AI soạn, đang chờ duyệt trên `/duyet`. Khi duyệt, xin duyệt đủ cả ba câu của một bài cùng lúc: bài chuyển sang tự luận ngay khi có một câu nhận biết được duyệt và AI chấm đang bật.
+Các câu này và 32 bài đọc mới nằm ở phiếu chung: [../PHIEU-DUYET.md](../PHIEU-DUYET.md).

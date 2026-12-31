@@ -10,76 +10,110 @@
   "body": "Tháng chạp hai mươi bốn chợ Đồng,\nNăm nay chợ họp có đông không?\nDở trời, mưa bụi còn hơi rét,\nNếm rượu, tường đền được mấy ông?\nHàng quán người về nghe xáo xác,\nNợ nần năm hết hỏi lung tung.\nDăm ba ngày nữa tin xuân tới,\nPháo trúc nhà ai một tiếng đùng.",
   "questions": [
     {
-      "id": "ddc92715-5dad-553c-961d-79ac91fe38bd",
+      "id": "c4ae7d5a-9e0c-5180-9e7f-b904ee953327",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
-      "prompt": "Phiên chợ trong bài thơ họp vào ngày nào?",
-      "choices": [
-        "Mười lăm tháng giêng",
-        "Mồng một tháng giêng",
-        "Hai mươi bốn tháng chạp",
-        "Mười lăm tháng tám"
+      "prompt": "Bài thơ được viết theo thể thơ nào? Nêu dấu hiệu giúp em nhận ra.",
+      "rubric": [
+        {
+          "y": "Thất ngôn bát cú Đường luật",
+          "tu_khoa": [
+            "thất ngôn bát cú",
+            "thất ngôn",
+            "bảy chữ tám câu"
+          ],
+          "goi_y": "Gọi tên thể thơ có tám dòng của thơ cổ."
+        },
+        {
+          "y": "Tám dòng, mỗi dòng bảy chữ",
+          "tu_khoa": [
+            "bảy chữ",
+            "7 chữ",
+            "bảy tiếng",
+            "7 tiếng",
+            "tám dòng",
+            "tám câu",
+            "8 câu",
+            "8 dòng"
+          ],
+          "goi_y": "Đếm số dòng của bài và số chữ ở một dòng bất kì."
+        }
       ],
-      "answer_index": 2,
       "evidence": [
         "Tháng chạp hai mươi bốn chợ Đồng"
       ],
-      "explanation": "Dòng thơ đầu nêu rõ thời gian.",
-      "choice_explanations": [
-        "Đây là thời điểm sau Tết, còn bài thơ tả những ngày trước Tết.",
-        "Bài nói dăm ba ngày nữa xuân mới tới.",
-        null,
-        "Bài tả cuối năm, trời mưa bụi và rét."
-      ]
+      "explanation": "Bài có tám dòng, mỗi dòng bảy chữ, gieo vần ở cuối các dòng 1, 2, 4, 6, 8."
     },
     {
-      "id": "c5bb4d2b-e0a3-5024-ba8b-33e9406fc78f",
+      "id": "4ceb1576-0c7a-5486-be8d-175c01d5245c",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
-      "prompt": "Thời tiết hôm họp chợ được tả như thế nào?",
-      "choices": [
-        "Mưa bụi, hơi rét",
-        "Nắng to",
-        "Gió bão",
-        "Trời trong, trăng sáng"
+      "prompt": "Ghi lại hai chi tiết cho thấy khung cảnh, không khí của phiên chợ ngày cận Tết.",
+      "rubric": [
+        {
+          "y": "Hai chi tiết trong bài",
+          "tu_khoa": [
+            "mưa bụi",
+            "hơi rét",
+            "nếm rượu",
+            "xáo xác",
+            "nợ nần",
+            "pháo trúc"
+          ],
+          "goi_y": "Đọc từ dòng thứ ba đến hết bài, tìm chi tiết về thời tiết, tiếng động, việc người ta làm.",
+          "so_can": 2
+        }
       ],
-      "answer_index": 0,
       "evidence": [
-        "Dở trời, mưa bụi còn hơi rét"
+        "Dở trời, mưa bụi còn hơi rét",
+        "Hàng quán người về nghe xáo xác"
       ],
-      "explanation": "Dòng thơ thứ ba tả tiết trời cuối năm.",
-      "choice_explanations": [
-        null,
-        "Bài không có hình ảnh nắng.",
-        "Bài chỉ có mưa bụi nhẹ.",
-        "Trời đang “dở”, có mưa bụi."
-      ]
+      "explanation": "Mưa bụi, trời rét, tiếng người xáo xác, chuyện nợ nần, tiếng pháo trúc là những chi tiết làm nên phiên chợ."
     },
     {
-      "id": "7c67e17a-f55c-541b-9bff-92acc902d292",
+      "id": "efaae6e4-e913-5bf3-828c-bc6f582e6ce2",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "thong_hieu",
-      "prompt": "Dòng thơ “Nợ nần năm hết hỏi lung tung” cho em hiểu gì về đời sống người dân lúc ấy?",
-      "choices": [
-        "Người dân rất giàu có",
-        "Người dân không quan tâm tới Tết",
-        "Người dân thích cho vay",
-        "Người dân nghèo, lo nợ nần khi Tết đến"
+      "prompt": "Dòng thơ “Nợ nần năm hết hỏi lung tung” cho em hiểu gì về đời sống người dân quê? Nhà thơ có tình cảm gì với họ?",
+      "rubric": [
+        {
+          "y": "Đời sống nghèo, thiếu thốn",
+          "tu_khoa": [
+            "nghèo",
+            "túng thiếu",
+            "khó khăn",
+            "cơ cực",
+            "thiếu thốn",
+            "vất vả",
+            "túng quẫn",
+            "khổ cực",
+            "lo trả nợ"
+          ],
+          "goi_y": "Tết sắp tới mà người ta vẫn phải bận tâm chuyện gì?"
+        },
+        {
+          "y": "Nhà thơ cảm thông, xót xa",
+          "tu_khoa": [
+            "cảm thông",
+            "thương người",
+            "thương họ",
+            "thương dân",
+            "xót xa",
+            "đồng cảm",
+            "ái ngại",
+            "chia sẻ",
+            "thấu hiểu"
+          ],
+          "goi_y": "Người ghi lại cảnh ấy đang cười chê hay có tấm lòng khác?"
+        }
       ],
-      "answer_index": 3,
       "evidence": [
         "Nợ nần năm hết hỏi lung tung"
       ],
-      "explanation": "Cuối năm là lúc bị đòi nợ; niềm vui đón Tết lẫn với nỗi lo.",
-      "choice_explanations": [
-        "Cảnh hỏi nợ cho thấy điều ngược lại.",
-        "Người ta vẫn họp chợ và đốt pháo đón xuân.",
-        "Dòng thơ nói cảnh đòi nợ, không nói sở thích ấy.",
-        null
-      ]
+      "explanation": "Cuối năm còn bị hỏi nợ khắp nơi: đời sống người dân túng thiếu, và nhà thơ nhìn cảnh ấy bằng lòng thương cảm."
     },
     {
       "id": "7c5e6e5e-157b-5975-842e-c649a2053b82",
@@ -131,26 +165,37 @@
           "tu_khoa": [
             "hoa đào",
             "hoa mai",
+            "cây quất",
             "lá dong",
             "bánh chưng",
             "bánh tét",
             "người mua",
             "người bán",
             "đông vui",
-            "tấp nập"
+            "tấp nập",
+            "đỏ rực",
+            "tiếng cười",
+            "tiếng rao",
+            "mùi hương"
           ],
-          "goi_y": "Em nhìn thấy gì, nghe thấy gì, ngửi thấy mùi gì?"
+          "goi_y": "Em nhìn thấy gì, nghe thấy gì?"
         },
         {
           "y": "Nêu cảm xúc của em",
           "tu_khoa": [
-            "vui",
+            "em vui",
+            "vui lắm",
+            "rất vui",
+            "vui sướng",
             "háo hức",
             "ấm áp",
-            "thích",
-            "mong",
-            "nhớ",
-            "rộn ràng"
+            "em thích",
+            "thích nhất",
+            "mong chờ",
+            "mong tới",
+            "nhớ mãi",
+            "rộn ràng",
+            "nôn nao"
           ],
           "goi_y": "Không khí ấy khiến em thấy thế nào?"
         }

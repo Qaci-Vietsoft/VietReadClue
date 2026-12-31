@@ -1,208 +1,146 @@
 ---
 name: ReadClue
-description: Trang sách có chú thích, nơi học sinh tô câu làm bằng chứng
+description: App luyện đọc hiểu cho học sinh lớp 6–9, nền trắng ánh tím, thẻ trắng bo tròn, mỗi thể loại một ô màu
 colors:
-  evidence-yellow: "#f7e27a"
-  sun-yellow: "#ffd452"
-  pick-blue: "#2563eb"
-  pick-blue-soft: "#e3ecfb"
-  hint-orange: "#c2680e"
-  indigo: "#4338ca"
-  indigo-tint: "#ececfb"
-  indigo-ink: "#3730a3"
-  paper: "#fffaf0"
-  paper-line: "#eadfca"
-  page: "#f6f6fb"
-  surface: "#ffffff"
-  ink: "#1d1d1f"
-  body: "#3a3a3c"
-  muted: "#626267"
-  line: "#e0e0e5"
-  field-line: "#85858f"
-  green-tint: "#e8f5ec"
-  green-ink: "#166534"
-  amber-tint: "#fdf3dc"
-  amber-ink: "#8a4b08"
-  red-tint: "#fdecec"
-  red-ink: "#991b1b"
+  primary: "#6236ea"
+  primary-hover: "#5026d0"
+  accent: "#5a2fe0"
+  tint: "#ede9ff"
+  hero-from: "#7a55f7"
+  hero-to: "#4a27c9"
+  evidence-yellow: "#ffe45c"
+  hint-orange: "#d2660a"
+  genre-tho: "#b3225f"
+  genre-truyen: "#1560b0"
+  genre-nghi-luan: "#a84a06"
+  genre-thong-tin: "#08705a"
+  page: "#f6f5fd"
+  card: "#ffffff"
+  ink: "#1b1648"
+  body: "#403b66"
+  muted: "#625d84"
+  rule-line: "#e9e6f6"
+  field-line: "#8d87ad"
+  ok-ink: "#0b6444"
+  mid-ink: "#14509c"
+  wait-ink: "#854506"
+  bad-ink: "#a81c34"
 typography:
   display:
-    fontFamily: "Be Vietnam Pro, -apple-system, sans-serif"
-    fontSize: "2.1rem"
+    fontFamily: "Plus Jakarta Sans, Be Vietnam Pro, sans-serif"
+    fontSize: "1.875rem"
     fontWeight: 800
     lineHeight: 1.3
     letterSpacing: "-0.02em"
-  headline:
-    fontFamily: "Be Vietnam Pro, -apple-system, sans-serif"
-    fontSize: "1.75rem"
-    fontWeight: 800
-    lineHeight: 1.25
   title:
-    fontFamily: "Be Vietnam Pro, -apple-system, sans-serif"
-    fontSize: "1.2rem"
+    fontFamily: "Plus Jakarta Sans, Be Vietnam Pro, sans-serif"
+    fontSize: "1.1875rem"
     fontWeight: 700
-    lineHeight: 1.25
+    lineHeight: 1.3
   body:
     fontFamily: "Be Vietnam Pro, -apple-system, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.55
   reading:
     fontFamily: "Source Serif 4, Georgia, serif"
-    fontSize: "1.125rem"
     fontWeight: 400
-    lineHeight: 1.8
-  label:
-    fontFamily: "Be Vietnam Pro, -apple-system, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 600
 rounded:
-  sm: "10px"
-  md: "14px"
-  lg: "20px"
-  pill: "999px"
-spacing:
-  sm: "8px"
-  md: "16px"
-  lg: "20px"
+  sm: "12px"
+  button: "14px"
+  card: "20px"
+  hero: "26px"
 components:
   button-primary:
-    backgroundColor: "{colors.indigo}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.sm}"
-    padding: "0.55rem 1rem"
-    height: "44px"
-  reader:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.reading}"
-    rounded: "{rounded.md}"
-    padding: "1.25rem"
-  choice:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    padding: "0.7rem 0.9rem"
-  chip-good:
-    backgroundColor: "{colors.green-tint}"
-    textColor: "{colors.green-ink}"
-    rounded: "{rounded.pill}"
-  chip-mid:
-    backgroundColor: "{colors.indigo-tint}"
-    textColor: "{colors.indigo-ink}"
-    rounded: "{rounded.pill}"
-  chip-low:
-    backgroundColor: "{colors.amber-tint}"
-    textColor: "{colors.amber-ink}"
-    rounded: "{rounded.pill}"
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.card}"
+    rounded: "{rounded.button}"
+  card:
+    backgroundColor: "{colors.card}"
+    rounded: "{rounded.card}"
+    padding: "1.5rem"
 ---
 
 # Design System: ReadClue
 
 ## Overview
 
-**Creative North Star: "Trang sách có chú thích"**
-
-Văn bản là nhân vật chính: giấy ấm, chữ có chân, một cột vừa tầm mắt. Dấu của học sinh nằm ngay trên chữ, như bút dạ trên trang sách. Mọi thứ còn lại (nút, câu hỏi, menu) là đồ dùng đặt cạnh trang, nền trắng, chữ không chân, càng lặng càng tốt.
-
-Màu tô vàng là dấu riêng của ReadClue vì nó là đúng việc em làm trong mỗi bài. "Mực tím" là hướng của VietNotion, không mang sang đây.
+Hướng này theo sáu ảnh mẫu chủ dự án chọn ngày 31/12/2026 (các app học trực tuyến tông tím): nền trắng ánh tím, thẻ trắng bo tròn có bóng nhẹ, một thẻ tím cho việc chính, ô màu rực có biểu tượng, vòng tròn và cột tiến độ, thanh mục nổi trên điện thoại.
 
 **Key Characteristics:**
-- Giấy ấm cho bài đọc, nền trắng cho công cụ.
-- Vàng nghĩa là bằng chứng.
-- Chữ thường ngày thay cho nhãn và bảng số.
-- Không nền chuyển màu, kính mờ, khung máy giả hay hiệu ứng hiện dần.
+- Mỗi màn có nhiều nhất một thẻ tím lớn, đó là việc em nên làm tiếp.
+- Màu rực gắn với thể loại hoặc lối vào, luôn đi cùng chữ.
+- Mọi con số là dữ liệu thật của em. Chưa có dữ liệu thì nói là chưa có.
+- Học sinh trả lời bằng cách viết.
 
 ## Colors
 
-Mực, giấy, một màu chàm để bấm, và một màu vàng để chỉ vào chữ. Giá trị nền tối nằm trong `web/src/styles.css`, cùng tên biến.
+Giá trị nền tối nằm trong `web/src/styles.css`, cùng tên biến. Nền tối khai báo hai lần (theo lựa chọn của em và theo máy); sửa một chỗ thì sửa cả hai.
 
-### Primary
-- **Chàm** (#4338ca): nút chính, liên kết, mục đang chọn, vòng tiêu điểm.
+- **Tím** (`--ui-primary`, `--ui-accent`, `--hero`): việc chính, chỗ bấm được, mục đang chọn, câu em tô (`--rc-pick`). Chữ trắng trên tím dùng `--hero` hoặc `--hero-flat`, vì `--ui-primary` ở nền tối quá sáng cho chữ trắng.
+- **Vàng căn cứ** (#ffe45c, `--rc-evidence`): chỉ nằm sau câu là căn cứ. Hình minh hoạ có một dòng vàng vì nó vẽ đúng việc đó.
+- **Cam gợi ý** (`--rc-hint`): viền chỗ gợi ý chỉ tới.
+- **Bốn thể loại** (`--g-*`): thơ hồng, truyện xanh dương, nghị luận cam, thông tin xanh ngọc. Mỗi thể loại có màu chữ (≥ 4.5:1 trên thẻ), cặp màu cho ô đặc và nền nhạt. Phần tử mang `data-genre` thì con của nó dùng `--g-fg`, `--g-a`, `--g-b`, `--g-bg`. Đề dùng `data-genre="de"` (tím).
 
-### Secondary
-- **Vàng căn cứ** (#f7e27a): chỉ nằm sau câu là căn cứ đúng.
-- **Vàng nắng** (#ffd452): vàng của logo. Dùng cho nét bút trong tiêu đề, lời khen, ngày đã học, số câu đến lượt.
+**The Evidence Rule.** Thấy vàng căn cứ thì phải có một câu trong văn bản nằm trên đó. Không dùng nó cho nút, nhãn, nền hay lời khen.
 
-### Tertiary
-- **Xanh em tô** (#2563eb, nền #e3ecfb): phần em tự tô và câu hỏi đang làm.
-- **Cam gợi ý** (#c2680e): viền chỗ gợi ý chỉ tới.
-
-### Neutral
-- **Giấy** (#fffaf0, đường kẻ #eadfca): mọi khung văn bản đọc.
-- **Nền trang** (#f6f6fb), **mặt thẻ** (#ffffff), **mực** (#1d1d1f), **chữ thân** (#3a3a3c), **chữ phụ** (#626267).
-- **Viền ô** (#85858f): ô nhập, đáp án, ô chọn. Đường kẻ trang trí dùng #e0e0e5.
-
-### Named Rules
-**The Evidence Rule.** Vàng căn cứ không làm nền thẻ, nút hay nhãn. Thấy nó thì phải có một câu trong văn bản nằm trên đó.
-
-**The One Scale Rule.** Điểm phần trăm chỉ có một thang (`scoreTone`): từ 80% xanh lá, 60–79% chàm nhạt, dưới 60% vàng cam. Điểm không bao giờ màu đỏ; đỏ dành cho lựa chọn sai, lỗi, quá hạn và việc xoá.
+**The One Scale Rule.** Điểm phần trăm đi qua `scoreTone`: từ 80% xanh lá, 60–79% xanh dương, dưới 60% cam. Điểm không bao giờ màu đỏ; đỏ dành cho lỗi, quá hạn, việc xoá và số đếm câu đến hạn.
 
 ## Typography
 
-**Display / Body Font:** Be Vietnam Pro. **Reading Font:** Source Serif 4.
+**Tiêu đề:** Plus Jakarta Sans 700–800. **Giao diện:** Be Vietnam Pro. **Văn bản đọc:** Source Serif 4.
 
-Hai giọng rõ ràng: chữ có chân là tác phẩm, chữ không chân là ReadClue. Bộ chữ mới phải thử với "nổi, chiếc, trễ, thẫm, Ổ Ễ Ẩ" trước khi dùng; Literata đã bị loại vì dấu chồng dính vào nhau.
+Chữ có chân chỉ dành cho lời của tác phẩm. Bộ chữ mới phải thử với "nổi, chiếc, trễ, thẫm, Ổ Ễ Ẩ" trước khi dùng.
 
-### Hierarchy
-- **Display** (800, 2.1rem; điện thoại 1.5rem): chỉ ở màn giới thiệu lần đầu.
-- **Headline** (800, 1.75rem; điện thoại 1.35rem): tên trang, mỗi trang đúng một `h1`.
-- **Title** (700, 1.2rem): phần trong trang.
-- **Reading** (400, 1.125rem, dòng 1.8, dòng dài tối đa khoảng 42rem, phần dư chia đều hai lề): văn bản đọc, nhân với cỡ chữ em chọn. Văn xuôi căn đều hai lề. Thơ để chữ đứng, cả bài nằm giữa khung (các dòng thẳng mép trái), tên tác giả dưới bài và lệch phải.
-- **Body** (400, 1rem; điện thoại 0.9375rem) và **Label** (600, 0.875rem).
+- **h1** (1.875rem): tên trang, mỗi trang đúng một. **h2** (1.1875rem): phần trong trang. **h3** (1.0625rem): tên trong danh sách.
+- **Văn bản đọc:** nhân với cỡ chữ em chọn (85–150%). Văn xuôi căn đều hai lề. Thơ để chữ đứng, cả bài nằm giữa khung với các dòng thẳng mép trái, tên tác giả dưới bài và lệch phải.
 
 ## Layout
 
-- Máy tính: thanh bên 248px (thu còn 64px), nội dung tối đa 1120px. Màn luyện và làm đề dùng hết bề ngang, hai cột, kéo được.
-- Từ 1060px trở xuống: một cột. Từ 760px trở xuống: thanh trên và thanh mục dưới đáy.
-- Đang luyện, làm đề hoặc mở app lần đầu trên điện thoại: ẩn thanh mục dưới. Làm đề ẩn cả thanh trên; chỉ còn một thanh có lối ra, tên đề, đồng hồ và một thanh số câu với nút Nộp bài.
-- Danh sách có nút hành động dùng hàng co giãn, không dùng bảng, để nút không trôi khỏi màn điện thoại.
+- **Trang** (`.page`) gồm các **phần** (`components/Sec.tsx`): tiêu đề và ghi chú trên một hàng, nội dung ở dưới. `panel` đặt cả phần vào một thẻ trắng; danh sách bài đã là các thẻ riêng nên không dùng `panel`.
+- **Hôm nay:** hai cột (việc chính bên trái, tuần này bên phải), từ 1160px trở xuống còn một cột.
+- **Màn luyện và làm đề:** văn bản bên trái, câu hỏi bên phải; từ 1060px trở xuống còn một cột. Đang đọc thì không để dải trống bên cạnh văn bản.
+- **Điện thoại (từ 760px trở xuống):** thanh mục nổi dưới đáy, ẩn khi đang luyện hoặc làm đề. Câu hỏi nằm trong ngăn kéo mở nửa màn và chỉ hiện câu đang làm.
 
-## Elevation & Depth
+## Elevation & Shapes
 
-Gần như phẳng. Thẻ có một bóng rất nhẹ (`0 1px 2px rgb(0 0 0 / 4%), 0 8px 24px rgb(0 0 0 / 6%)`); nền tối không có bóng. Thứ bậc đến từ nền giấy và nền trắng, không phải từ bóng đậm hơn.
-
-## Shapes
-
-Góc bo 14px cho thẻ, 10px cho nút và ô nhập, 20px cho ngăn kéo, tròn hẳn cho nhãn. Vệt tô trên chữ bo 4px.
+Thẻ có bóng tím nhạt (`--ui-shadow`), thẻ tím có bóng đậm hơn (`--ui-shadow-hero`), thứ nổi trên nội dung dùng `--ui-float`. Không đặt thẻ có bóng trong thẻ có bóng. Góc 20px cho thẻ, 26px cho thẻ tím, 14px cho nút, 12px cho ô nhập, tròn hẳn cho nút lọc, ô tìm và nhãn trạng thái.
 
 ## Components
 
-### Buttons
-Một nút chính màu chàm mỗi vùng. Cao 44px (loại nhỏ 38px trên máy tính, 44px khi chạm). Xoá là chữ đỏ không viền, chỉ có nền đỏ nhạt khi rê.
+- **Nút:** một nút chính (tím) mỗi vùng, cao ít nhất 44px khi chạm. Nút phụ có viền; xoá là chữ đỏ.
+- **Thẻ tím** (`.opener`, `components/Books.tsx`): bài được mời làm, có tên bài và lời mở đầu thật của văn bản. Hình chồng sách và kính lúp ẩn trên điện thoại.
+- **Thẻ bài** (`.course`, `components/PassageRow.tsx`): mảng màu thể loại, tên bài, thể loại và lớp, câu mở đầu, thước điểm nếu đã làm.
+- **Em nói thử** (`components/SayBox.tsx`, `pages/LiveLesson.tsx`): trước khi giảng, cô hỏi và ô viết nằm ngay dưới lời cô; câu hỏi đứng yên trong lúc em viết. Không hiện mức hiểu, không chấm điểm.
+- **Về ReadClue** (`pages/About.tsx`): phần giới thiệu ở trang riêng, mở từ thanh bên; điện thoại mở từ cuối trang.
+- **Tranh bài** (`components/Scene.tsx`, `components/scenes.tsx`): tranh phẳng tự vẽ theo nội dung từng bài, dùng ở thẻ buổi học và bìa trong danh sách bài; bài chưa có tranh riêng dùng tranh thể loại. Không đặt chữ lên tranh, không dùng ảnh mẫu của nơi khác.
+- **Câu thơ hôm nay** (`components/VerseCard.tsx`): hai câu mở đầu của một bài thơ có trong thư viện, mỗi ngày một bài. Chỉ thơ của tác giả thật và ca dao; khổ thơ nằm giữa, tên bài và tác giả bên phải.
+- **Vòng tròn** (`components/Ring.tsx`): mục tiêu tuần và điểm chung; con số luôn nằm giữa vòng.
+- **Cột điểm** (`.columns`): tám bài gần nhất, ghi số trên cột và ngày ở dưới.
+- **Ô viết** (`components/AnswerBox.tsx`): lúc đầu cao một dòng, giãn dần theo bài em viết. Câu hỏi của ReadClue đều là tự luận. Câu chọn đáp án chỉ còn ở bài nộp cũ và ở đề thật đã công bố có dạng câu đó.
+- **Thẻ điểm** (`.mark-box`): ô tím ghi điểm (số chạy từ 0 lên trong khoảng một giây), cô đứng cạnh, bên cạnh là nhận xét và lời nhắc điểm chỉ là ước tính.
+- **Căn cứ em đã tô** (`components/EvidenceNote.tsx`): trích chính câu đó, không gọi câu văn bằng số thứ tự.
+- **Văn bản có dấu** (`components/PassageView.tsx`): em tô là nền tím nhạt và gạch chân tím, căn cứ là nền vàng, gợi ý là viền cam. Cả bài là một điểm dừng Tab, mũi tên chuyển từng câu.
+- **Cô Mây, thầy Phong** (`components/Teacher.tsx`): thầy cô ảo vẽ phẳng bằng SVG của mình, không giả người thật. Mỗi tư thế chỉ đổi góc vai và khuỷu nên cử chỉ chuyển liền nhau: đọc, chỉ bảng, hỏi, nảy ý, khen, và nghiêng đầu động viên khi em chưa đúng (không cau mày, không chê). Miệng mở theo tiếng nói. Mắt nhìn theo con trỏ, chỗ chạm và ô em đang viết (`gaze.ts`). Cả web dùng một người, một giọng: cô Mây miền Bắc. Hình thầy Phong và các giọng khác vẫn còn trong kho mã, không hiện ra (`CHOOSE_VOICE` trong `voices.ts`).
+- **Canh lề**: khối thơ nằm giữa trang, tên tác giả ở cuối bên phải; văn xuôi và lời giảng dài của cô căn đều hai lề. Áp dụng cả ở trang luyện và buổi học.
+- **Người đi cùng** (`companion.tsx`, `components/Companion.tsx`): đứng cuối thanh bên, trên điện thoại là nút "Hỏi cô" ở thanh trên. Khung hỏi không được che bài hay ô trả lời: máy tính thì khung thay chỗ thanh bên và nội dung dồn sang phải; điện thoại thì nằm nửa trên, em chạm vào ô trả lời là tự đóng. AI trả lời xong là cô đọc luôn, có nút tắt tiếng. Cùng một câu hỏi không nhận lại cùng một lời: có vài cách nói soạn sẵn, hết thì AI trả lời theo bài đang đọc. Vắng mặt lúc đang làm đề. Không tự nói cho tới khi em mở khung lần đầu. Mỗi trang chỉ một hình thầy cô: trang đã có cô ở giữa thì thanh bên chỉ còn nút.
+- **Chú thích** (`components/Tip.tsx`): lời giải thích dài gom vào nút chữ i cạnh tiêu đề hoặc cuối dòng; rê chuột, bấm hoặc Tab tới thì hiện, Esc thì đóng. Trên trang chỉ để một câu ngắn. Cảnh báo, lỗi, điều phải biết trước khi bấm (xoá, đồng ý, đồng hồ đề) vẫn viết thẳng ra.
+- **Thẻ chào có cô** (`components/MissionCard.tsx`): cô đứng trong thẻ tím ở trang Hôm nay. Sau lưng cô là góc lớp có cửa sổ, trời ngoài cửa sổ đổi theo giờ trên máy (sáng, chiều, tối); điện thoại thì bỏ góc lớp.
+- **Thẻ buổi học** (`.lesson`): phủ màu thể loại, nút phát tròn trắng; điện thoại thì vuốt ngang.
+- **Lịch học** (`components/MonthCard.tsx`): lịch tháng tô ngày có làm bài hoặc ôn câu, ba độ đậm theo số lượt thật.
+- **Buổi học** (`pages/LiveLesson.tsx`): lời luôn có phụ đề, ý chính hiện dần trên bảng. Chuyển động nào cũng phải nói một điều: dòng đang đọc, câu vừa chọn, cặp vừa nối.
+- **Thanh bên:** trắng, mục đang mở nền tím nhạt, thu gọn được còn biểu tượng. Mục giáo viên chỉ hiện trên máy đã đăng nhập, có khoá, hoặc đang mở trang giáo viên.
 
-### Chips
-Chỉ cho điều cần liếc nhanh: thể loại, mức, trạng thái, điểm. Từ ba nhãn trở lên thì cân nhắc viết thành một câu.
+## Quyết định
 
-### Cards / Containers
-Nền trắng, viền mảnh, đệm 1.25rem (điện thoại 0.875rem). Không lồng thẻ trong thẻ.
-
-### Inputs / Choices
-Viền #85858f, ô đang chọn viền chàm và nền chàm nhạt. Nhóm đáp án là một điểm dừng Tab; mũi tên chỉ chuyển tiêu điểm, Enter hoặc phím cách mới chọn.
-
-### Tabs
-`components/Tabs.tsx`: gạch chân chàm, mũi tên trái/phải đổi thẻ.
-
-### Navigation
-Học sinh thấy mục của học sinh và một dòng "Dành cho thầy cô". Mục giáo viên chỉ hiện trên máy đã đăng nhập, có khoá, hoặc đang mở trang giáo viên.
-
-### Văn bản có dấu (signature)
-`components/PassageView.tsx`. Em tô: nền xanh nhạt và gạch chân xanh. Căn cứ đúng: nền vàng. Gợi ý: viền cam. Cả bài là một điểm dừng Tab, mũi tên chuyển từng câu.
-
-### Thử một câu (signature)
-`components/Welcome.tsx`. Người mới bấm một câu thơ và thấy ngay vệt vàng; không chấm điểm, không lưu.
+- **31/12/2026:** bỏ hướng "Vở Ngữ văn" (bìa xanh, lề đỏ, dòng kẻ) vì chủ dự án thấy xấu, chuyển sang hướng theo ảnh mẫu. Màu tím nay trùng với VietNotion, chủ dự án chọn như vậy.
+- **Không làm theo ảnh mẫu:** tên và ảnh đại diện của học sinh, chuông thông báo, huy hiệu, bảng xếp hạng. ReadClue không có dữ liệu đó và không hỏi tên học sinh.
+- **Kiểm tra đầu vào:** em được bỏ qua câu chưa biết. Câu bỏ qua tính là chưa đạt và không gửi lên máy chủ.
+- **Kho đề trống** thì nói là chưa có đề, không hiện bộ lọc.
 
 ## Do's and Don'ts
 
-### Do:
-- **Do** dùng Source Serif 4 cho văn bản đọc và chỉ cho văn bản đọc.
-- **Do** đi qua `scoreTone` khi tô màu một điểm phần trăm.
-- **Do** kèm chữ với mọi màu trạng thái.
-- **Do** thử ở 320, 390, 820 và 1280px trước khi đưa lên.
-
-### Don't:
-- **Don't** dùng vàng căn cứ để trang trí.
-- **Don't** tô đỏ điểm số của học sinh.
+- **Do** kèm chữ với mọi màu trạng thái, thể loại và biểu tượng.
+- **Do** thử ở 320, 390, 820, 1280px và nền tối trước khi đưa lên.
+- **Don't** dùng vàng căn cứ để trang trí, hay tô đỏ điểm số.
 - **Don't** in nghiêng cả bài thơ.
-- **Don't** thêm số liệu, lời khen hay tên trường không có thật vào phần giới thiệu.
-- **Don't** đưa nền mạng lưới, khung laptop, thẻ nổi hay hiệu ứng hiện dần vào ReadClue.
+- **Don't** thêm số liệu, lời khen hay tên trường không có thật.

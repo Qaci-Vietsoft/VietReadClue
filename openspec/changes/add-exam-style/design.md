@@ -12,20 +12,20 @@ Lấy toàn văn làm câu trả lời rồi chấm từ khoá. Câu thông hi�
 
 `draft-content --exam` chỉ nhận từ mô hình số câu, dạng, lời hỏi, hướng dẫn chấm, căn cứ và giải thích. Mô hình không đổi được cấu trúc đề. Sai thì thử lại một lần kèm danh sách lỗi, vẫn sai thì không ghi tệp. Hiện chỉ hỗ trợ khung một văn bản, toàn tự luận.
 
-## D4. Chọn câu cho bài luyện
+## D4. Bài luyện chỉ có tự luận
 
-Không thêm cột. Văn bản "đã chuyển" là văn bản có cả trắc nghiệm lẫn câu tự luận **nhận biết** đã duyệt.
+Quyết định cuối tháng 12/2026 của chủ dự án, thay quy tắc cũ "AI chấm tắt thì vẫn dùng trắc nghiệm". `practice_order` chỉ giữ câu `short`, xếp nhận biết → thông hiểu → vận dụng, không phụ thuộc AI chấm. Bài luyện, bài giao, xếp mức, độ phủ, dữ liệu demo và `question_count` cùng dùng quy tắc này.
 
-| | AI chấm bật | AI chấm tắt |
-|---|---|---|
-| Đã chuyển | chỉ câu tự luận, nhận biết → thông hiểu → vận dụng | trắc nghiệm + câu tự luận đầu tiên của thông hiểu và của vận dụng (như trước) |
-| Chưa chuyển | mọi câu | mọi câu |
+- **Đường chấm vẫn nhận mọi câu đã duyệt**, kể cả trắc nghiệm, nên lần làm đang dở không hỏng.
+- **Nạp tệp không xoá câu nữa.** Câu không còn trong tệp chuyển sang `rejected`. Trước đây lệnh nạp `DELETE` rồi chèn lại, kéo theo xoá `submission_answers` của bài đã nộp. Câu cùng loại, cùng đề bài giữ nguyên mã.
+- **Xếp mức chấm bằng từ khoá** ở `POST /api/questions/:id/check` với `{ "text" }`. Vẫn nhận `{ "choice" }` cho trang cũ còn mở.
+- **Câu trắc nghiệm mới bị từ chối** ở đường giáo viên tự soạn và ở nút duyệt; câu của đề thật không bị ảnh hưởng.
 
-AI chấm tắt thì không chuyển, vì chấm từ khoá chỉ đúng 17/29 bài trong lần thử. Đường chấm vẫn nhận mọi câu đã duyệt, nên bài đang làm dở không hỏng khi cấu hình đổi. `question_count` trên thẻ tính bằng cùng một hàm.
+Đánh đổi: khi AI chấm tắt, câu tự luận được chấm bằng từ khoá. Bộ chấm này đọc đúng bài thiếu ý, lạc đề, chép văn bản, phủ định, ra lệnh cho máy, nhưng vẫn báo thiếu khi học sinh diễn đạt khác hẳn (xem `soi-cham --chi-tu-khoa`). Giáo viên sửa được từng ý ở bài giao.
 
 ## D5. Câu do AI soạn có nguồn `ai`
 
-63 câu tự luận và 4 đề mang `origin: "ai"`, không có `review`. `--approve-demo` không duyệt sẵn câu `ai`, nên không câu nào tới học sinh trước khi giáo viên duyệt trên `/duyet`.
+63 câu tự luận và 4 đề mang `origin: "ai"`, không có `review`. `--approve-demo` không duyệt sẵn câu `ai`, nên không câu nào tới học sinh trước khi giáo viên duyệt trên `/duyet`. Vì vậy cho tới khi 63 câu này được duyệt, mỗi bài trong kho chỉ có 2 câu (1 thông hiểu, 1 vận dụng).
 
 ## Rủi ro
 

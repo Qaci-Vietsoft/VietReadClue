@@ -1,0 +1,227 @@
+{
+  "slug": "dong-ho-chay-cham",
+  "title": "Chiếc đồng hồ chạy chậm",
+  "author": "Nhóm ReadClue",
+  "source": "Truyện ngắn viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 8,
+  "body": "Ông Bảy sửa đồng hồ ở đầu chợ đã bốn mươi năm. Dạo này khách thưa, ông nhận cả thay pin, thay dây. Thằng Khôi, cháu ông, nghỉ hè ra ngồi phụ.\nTrưa nọ có bà cụ mang tới một chiếc đồng hồ để bàn, vỏ gỗ đã bạc. “Nó chết hẳn từ hôm qua,” bà nói. “Ông làm cho nó chạy lại giùm tôi.”\nKhôi áp tai nghe, rồi mở nắp lưng, xem rất kĩ. “Đứt dây cót bà ạ. Với lại cái cần chỉnh bị ai vặn về phía chậm hết cỡ. Bà yên tâm, cháu chỉnh luôn, đúng từng giây.”\nBà cụ vội đưa tay ra: “Đừng, cháu. Dây cót thì thay, còn cái kia để nguyên.”\nKhôi ngạc nhiên. Đồng hồ mà chạy chậm thì xem làm gì?\nBà ngập ngừng một lúc. “Ông nhà tôi vặn đấy. Tôi có tật hay cuống, đi đâu cũng sợ trễ, xuống cầu thang cứ như chạy. Ông ấy lén chỉnh cho nó chậm đi, rồi sáng nào cũng dậy sớm vặn kim lên cho gần đúng, chỉ chừa lại mười phút. Ông bảo: mười phút ấy là để bà đi từ từ.” Bà cười. “Ông ấy đi ba năm rồi. Sáng nào tôi cũng tự vặn kim, cũng chừa mười phút.”\nQuạt trần quay lạch xạch. Ông Bảy không nói gì, chỉ kéo ngăn tủ, tìm một sợi dây cót vừa cỡ.\nChiều, Khôi mang đồng hồ ra. Nó chạy êm ru, và chậm. Bà cụ hỏi tiền công. Ông Bảy bảo: “Tôi chỉ lấy tiền dây cót. Còn chỗ kia chúng tôi có sửa gì đâu.”\nBà cụ ôm đồng hồ, bước xuống bậc thềm, từng bậc một.",
+  "questions": [
+    {
+      "id": "2aff2987-4ad3-5d68-8f29-6c067816e76d",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Truyện được kể theo ngôi thứ mấy? Dấu hiệu nào giúp em nhận ra?",
+      "rubric": [
+        {
+          "y": "Ngôi thứ ba",
+          "tu_khoa": [
+            "ngôi thứ ba",
+            "ngôi thứ 3",
+            "ngôi ba",
+            "ngôi 3"
+          ],
+          "goi_y": "Người kể có mặt trong truyện không?"
+        },
+        {
+          "y": "Người kể giấu mình, gọi nhân vật bằng tên",
+          "tu_khoa": [
+            "giấu mình",
+            "không xưng",
+            "gọi tên",
+            "gọi nhân vật",
+            "bằng tên",
+            "đứng ngoài",
+            "không tham gia",
+            "không xuất hiện"
+          ],
+          "goi_y": "Người kể nhắc tới các nhân vật bằng cách nào?"
+        }
+      ],
+      "evidence": [
+        "Ông Bảy sửa đồng hồ ở đầu chợ đã bốn mươi năm."
+      ],
+      "explanation": "Người kể không xưng “tôi”, gọi nhân vật là ông Bảy, Khôi, bà cụ."
+    },
+    {
+      "id": "46d59984-30c0-5cd2-a328-d693c0f61471",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Chiếc đồng hồ của bà cụ hỏng ở đâu? Bà nhờ sửa chỗ nào và dặn để nguyên chỗ nào?",
+      "rubric": [
+        {
+          "y": "Hỏng (đứt) dây cót, bà nhờ thay",
+          "tu_khoa": [
+            "dây cót"
+          ],
+          "goi_y": "Đọc lời Khôi nói sau khi mở nắp lưng."
+        },
+        {
+          "y": "Cái cần chỉnh làm đồng hồ chạy chậm thì để nguyên",
+          "tu_khoa": [
+            "cần chỉnh",
+            "để nguyên",
+            "chạy chậm",
+            "phía chậm"
+          ],
+          "goi_y": "Bà cụ vội đưa tay ra khi Khôi định làm việc gì?"
+        }
+      ],
+      "evidence": [
+        "“Đứt dây cót bà ạ.",
+        "Dây cót thì thay, còn cái kia để nguyên.”"
+      ],
+      "explanation": "Đồng hồ đứt dây cót; bà nhờ thay dây cót nhưng để nguyên cần chỉnh cho nó chạy chậm."
+    },
+    {
+      "id": "428d195d-ee41-5aed-bbb8-5c817dddb5b7",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Người chồng “lén” chỉnh đồng hồ chậm đi và nói: “mười phút ấy là để bà đi từ từ”. Việc làm và câu nói ấy cho em hiểu gì về ông?",
+      "rubric": [
+        {
+          "y": "Ông hiểu tính vợ, lo cho sự an toàn của bà",
+          "tu_khoa": [
+            "hiểu bà",
+            "hiểu tính",
+            "hiểu vợ",
+            "lo cho",
+            "lo lắng",
+            "quan tâm",
+            "sợ bà ngã",
+            "bà bị ngã",
+            "an toàn",
+            "để ý",
+            "chăm sóc"
+          ],
+          "goi_y": "Bà có tật gì? Ông sợ chuyện gì có thể xảy ra trên cầu thang?"
+        },
+        {
+          "y": "Ông yêu thương âm thầm, tế nhị, bằng việc nhỏ mỗi ngày",
+          "tu_khoa": [
+            "yêu thương",
+            "thương vợ",
+            "thương bà",
+            "âm thầm",
+            "thầm lặng",
+            "lặng lẽ",
+            "tế nhị",
+            "tinh tế",
+            "chu đáo",
+            "kín đáo",
+            "không nói ra",
+            "kiên nhẫn"
+          ],
+          "goi_y": "Ông không khuyên răn mà chọn cách khác, lại làm sáng nào cũng vậy. Tình cảm ấy thế nào?"
+        }
+      ],
+      "evidence": [
+        "Ông bảo: mười phút ấy là để bà đi từ từ.”"
+      ],
+      "explanation": "Ông hiểu tật hay cuống của vợ và chăm bà bằng một việc nhỏ, kín đáo, bền bỉ."
+    },
+    {
+      "id": "e33ee677-bd08-5357-bf36-4df8311ea15b",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Truyện kết bằng câu: “Bà cụ ôm đồng hồ, bước xuống bậc thềm, từng bậc một.” Chi tiết ấy có ý nghĩa gì?",
+      "rubric": [
+        {
+          "y": "Bà vẫn sống theo lời chồng dặn, đi chậm lại",
+          "tu_khoa": [
+            "nghe lời",
+            "làm theo",
+            "lời dặn",
+            "vẫn nhớ",
+            "đi chậm",
+            "không vội",
+            "không cuống",
+            "không còn cuống",
+            "thong thả",
+            "chậm rãi",
+            "cẩn thận"
+          ],
+          "goi_y": "So với lúc bà “xuống cầu thang cứ như chạy”, bây giờ bà khác thế nào? Nhờ ai?"
+        },
+        {
+          "y": "Tình yêu của ông còn ở lại, vẫn che chở cho bà",
+          "tu_khoa": [
+            "tình yêu",
+            "tình thương",
+            "còn mãi",
+            "vẫn còn",
+            "ở bên",
+            "bên cạnh",
+            "che chở",
+            "sống mãi",
+            "không mất",
+            "tình cảm vợ chồng",
+            "nhớ ông",
+            "nhớ chồng"
+          ],
+          "goi_y": "Ông đã đi ba năm, nhưng mỗi bước chân ấy cho thấy điều gì của ông chưa hề mất đi?"
+        }
+      ],
+      "evidence": [
+        "Bà cụ ôm đồng hồ, bước xuống bậc thềm, từng bậc một."
+      ],
+      "explanation": "Những bước chậm cho thấy điều ông mong đã thành nếp sống của bà: tình thương vẫn ở lại dù ông không còn."
+    },
+    {
+      "id": "c094d4e7-d013-5712-a05a-4acbf5d30d23",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ truyện, em nghĩ thế nào về những cách quan tâm không nói thành lời? Viết 5–7 dòng, có một ví dụ trong cuộc sống của em.",
+      "rubric": [
+        {
+          "y": "Nêu suy nghĩ về sự quan tâm thầm lặng",
+          "tu_khoa": [
+            "đáng quý",
+            "chân thành",
+            "ấm áp",
+            "sâu sắc",
+            "không cần nói",
+            "bằng hành động",
+            "việc làm",
+            "trân trọng",
+            "khó nhận ra",
+            "thầm lặng",
+            "cảm động"
+          ],
+          "goi_y": "Quan tâm mà không nói ra hay ở chỗ nào, thiệt ở chỗ nào?"
+        },
+        {
+          "y": "Có ví dụ từ cuộc sống của em",
+          "tu_khoa": [
+            "mẹ em",
+            "bố em",
+            "bà em",
+            "ông em",
+            "chị em",
+            "anh em",
+            "bạn em",
+            "cô giáo",
+            "thầy giáo",
+            "có lần",
+            "hôm đó",
+            "mỗi sáng",
+            "mỗi tối"
+          ],
+          "goi_y": "Ai từng lặng lẽ làm một việc nhỏ cho em?"
+        }
+      ],
+      "evidence": [
+        "Ông ấy lén chỉnh cho nó chậm đi, rồi sáng nào cũng dậy sớm vặn kim lên cho gần đúng, chỉ chừa lại mười phút."
+      ],
+      "explanation": "Đoạn viết cần suy nghĩ riêng và một ví dụ thật."
+    }
+  ]
+}

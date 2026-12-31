@@ -15,6 +15,17 @@ Hệ thống SHALL tính mức độ khó từ độ dài câu (số âm tiết 
 - **WHEN** tính mức cho cùng một văn bản ở hai dạng Unicode NFC và NFD
 - **THEN** hai kết quả có cùng mức
 
+### Requirement: Nạp ngữ liệu có kiểm giấy phép, đáp án và căn cứ
+Lệnh nạp ngữ liệu SHALL từ chối cả lô khi một văn bản có giấy phép khác `public-domain`, `original`, `permission`; khi câu trắc nghiệm thiếu lựa chọn hoặc đáp án nằm ngoài khoảng; khi câu trả lời ngắn thiếu rubric hoặc có ý rubric không có từ khoá; hoặc khi một trích dẫn căn cứ không tìm thấy trong văn bản. Lỗi MUST nêu tên văn bản và số câu. Chế độ kiểm tra MUST chạy được mà không cần cơ sở dữ liệu.
+
+#### Scenario: Căn cứ không có trong văn bản
+- **WHEN** một câu hỏi ghi căn cứ là một trích dẫn không xuất hiện trong văn bản
+- **THEN** lệnh nạp dừng, báo văn bản và số câu bị lỗi, không ghi gì vào kho
+
+#### Scenario: Nạp lại thay câu hỏi mẫu
+- **WHEN** nạp lại một văn bản đã có (cùng `slug`)
+- **THEN** văn bản được cập nhật và câu mẫu còn trong tệp giữ nguyên mã; câu mẫu không còn trong tệp và mọi câu trắc nghiệm của bài luyện nguồn mẫu hoặc AI được cất đi (`rejected`), không xoá, để bài đã nộp vẫn đọc lại được; câu tự luận đã có người duyệt và câu của giáo viên giữ nguyên
+
 ## ADDED Requirements
 
 ### Requirement: Hiệu chỉnh độ khó đạt ngưỡng tương quan hạng
@@ -62,7 +73,7 @@ Hệ thống SHALL có lệnh xuất ghi các câu đã duyệt của những v�
 - **THEN** tệp của văn bản đó chứa đúng 4 câu đã duyệt, tệp vẫn qua chế độ kiểm của lệnh nạp
 
 ### Requirement: Báo cáo độ phủ kho
-Chế độ kiểm của lệnh nạp SHALL in số văn bản theo thể loại × lớp (không tính văn bản có trong SGK), tổng số câu đã duyệt theo bản ghi duyệt trong tệp, và số câu dùng được cho xếp mức (trắc nghiệm nhận biết hoặc thông hiểu đã duyệt) ở từng mức 1–10. Báo cáo MUST cảnh báo khi một mức từ 2 đến 9 có dưới 3 câu xếp mức hoặc khi kho chưa đạt 60 văn bản, 15 mỗi thể loại, 300 câu đã duyệt.
+Chế độ kiểm của lệnh nạp SHALL in số văn bản theo thể loại × lớp (không tính văn bản có trong SGK), tổng số câu đã duyệt theo bản ghi duyệt trong tệp, và số câu dùng được cho xếp mức (câu tự luận nhận biết hoặc thông hiểu đã duyệt) ở từng mức 1–10. Báo cáo MUST cảnh báo khi một mức từ 2 đến 9 có dưới 3 câu xếp mức hoặc khi kho chưa đạt 60 văn bản, 15 mỗi thể loại, 300 câu đã duyệt.
 
 #### Scenario: Thiếu câu xếp mức ở mức 8
 - **WHEN** kho chỉ có 2 câu xếp mức ở mức 8

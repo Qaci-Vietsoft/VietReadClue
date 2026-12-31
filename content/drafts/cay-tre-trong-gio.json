@@ -1,0 +1,204 @@
+{
+  "slug": "cay-tre-trong-gio",
+  "title": "Cây tre trong gió bão",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản thông tin viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm. Cần giáo viên bộ môn soát kiến thức khoa học. Ý khoa học đã đối chiếu với: pmc.ncbi.nlm.nih.gov/articles/PMC4233722, ocw.mit.edu (3.054, Variation in microstructure).",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "thong_tin",
+  "grade": 8,
+  "body": "Sau một trận bão, cây to có thể bật gốc, cột điện có thể gãy, còn bụi tre đầu làng thường chỉ rũ lá rồi lại đứng lên. Người xưa lấy tre ví với sự dẻo dai. Nhìn vào bên trong thân tre, ta sẽ hiểu sự dẻo dai ấy từ đâu mà có.\nTrước hết, tre không phải là cây gỗ. Nó cùng họ với lúa, ngô, cỏ. Thân tre không to thêm qua từng năm như thân gỗ: măng nhú lên to chừng nào thì cây tre sau này to chừng ấy.\nThân tre rỗng. Thoạt nghe tưởng là điểm yếu, thực ra ngược lại. Khi một thân cây bị uốn cong, phần ngoài cùng phải chịu lực kéo và lực nén nhiều nhất, còn phần lõi ở giữa gần như không phải làm gì. Tre bỏ hẳn phần lõi, dồn vật liệu ra thành ống. Với cùng một lượng vật liệu, ống rỗng cứng hơn thanh đặc khi bị uốn, mà vẫn nhẹ. Khung xe đạp cũng làm bằng ống vì lẽ đó.\nNhưng ống rỗng có một nhược điểm: uốn mạnh quá thì bẹp. Hãy thử bẻ một chiếc ống hút, bạn sẽ thấy nó dẹt ra rồi gập lại. Tre có cách chống bẹp là các đốt. Ở mỗi đốt có một vách ngăn cứng nằm ngang, giữ cho thân luôn tròn.\nChi tiết khéo nhất thì mắt thường khó thấy. Trong thành ống có những bó sợi rất chắc chạy dọc thân. Chúng không rải đều: càng ra phía vỏ, sợi càng dày. Nơi phải chịu lực nhiều nhất cũng là nơi được gia cố kĩ nhất.\nNhẹ, rỗng, có đốt, sợi dồn ra ngoài: bốn đặc điểm ấy làm nên một thân cây biết cúi xuống trước gió mà không gãy. Các kĩ sư ngày nay vẫn nghiên cứu thân tre để tìm cách làm ra những vật liệu vừa nhẹ vừa bền.",
+  "questions": [
+    {
+      "id": "c3dd4998-0223-5e72-ae86-deb6d88a3c17",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Theo văn bản, tre cùng họ với những cây nào?",
+      "rubric": [
+        {
+          "y": "Cùng họ với lúa, ngô, cỏ",
+          "tu_khoa": [
+            "lúa",
+            "ngô",
+            "cỏ"
+          ],
+          "goi_y": "Đọc đoạn hai, câu nói tre không phải là cây gỗ."
+        }
+      ],
+      "evidence": [
+        "Nó cùng họ với lúa, ngô, cỏ."
+      ],
+      "explanation": "Tre cùng họ với lúa, ngô, cỏ."
+    },
+    {
+      "id": "a9eb6dcb-df55-58ea-8793-5fe1ce44fe34",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bốn đặc điểm nào làm nên thân tre khó gãy? Ghi lại ít nhất ba đặc điểm.",
+      "rubric": [
+        {
+          "y": "Ba trong bốn đặc điểm",
+          "tu_khoa": [
+            "nhẹ",
+            "rỗng",
+            "đốt",
+            "sợi"
+          ],
+          "goi_y": "Đọc câu tổng kết ở đoạn cuối, phần trước dấu hai chấm.",
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Nhẹ, rỗng, có đốt, sợi dồn ra ngoài: bốn đặc điểm ấy làm nên một thân cây biết cúi xuống trước gió mà không gãy."
+      ],
+      "explanation": "Bốn đặc điểm: nhẹ, rỗng, có đốt, sợi dồn ra ngoài."
+    },
+    {
+      "id": "5962ff38-5c55-5e31-a352-2db57f6fc58f",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Người viết nhắc bạn đọc thử bẻ một chiếc ống hút để làm rõ điều gì về thân tre?",
+      "rubric": [
+        {
+          "y": "Cho thấy điểm yếu của vật rỗng: dễ bị dẹt khi uốn",
+          "tu_khoa": [
+            "điểm yếu",
+            "yếu điểm",
+            "hạn chế",
+            "dễ bẹp",
+            "bị bẹp",
+            "dễ gập",
+            "dễ gãy",
+            "dễ bị dẹt",
+            "bị móp",
+            "dễ móp"
+          ],
+          "goi_y": "Chiếc ống hút hỏng theo cách nào khi bị bẻ?"
+        },
+        {
+          "y": "Từ đó thấy tác dụng của các đốt (vách ngăn giữ thân tròn)",
+          "tu_khoa": [
+            "tác dụng của đốt",
+            "nhờ đốt",
+            "nhờ có đốt",
+            "đốt tre",
+            "vai trò của đốt",
+            "có đốt nên",
+            "các đốt giúp",
+            "vách ngăn giúp",
+            "đốt giúp",
+            "cần có đốt",
+            "khác với ống hút"
+          ],
+          "goi_y": "Tre cũng là ống, nhưng tre có thêm bộ phận nào mà ống hút không có?"
+        }
+      ],
+      "evidence": [
+        "Hãy thử bẻ một chiếc ống hút, bạn sẽ thấy nó dẹt ra rồi gập lại.",
+        "Ở mỗi đốt có một vách ngăn cứng nằm ngang, giữ cho thân luôn tròn."
+      ],
+      "explanation": "Ống hút cho thấy điểm yếu của ống rỗng, nhờ đó người đọc hiểu vì sao tre cần có đốt."
+    },
+    {
+      "id": "ad6b3b55-c70f-599d-9ab7-b51a145c30c9",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Văn bản viết: “Nơi phải chịu lực nhiều nhất cũng là nơi được gia cố kĩ nhất.” Em hãy giải thích câu này bằng lời của mình.",
+      "rubric": [
+        {
+          "y": "Khi uốn, phía ngoài thân tre chịu lực mạnh nhất",
+          "tu_khoa": [
+            "bên ngoài",
+            "phía ngoài",
+            "mặt ngoài",
+            "lớp ngoài",
+            "gần vỏ",
+            "phần vỏ",
+            "lớp vỏ",
+            "sát vỏ"
+          ],
+          "goi_y": "Khi thân cây bị uốn cong, phần nào phải làm việc vất vả nhất?"
+        },
+        {
+          "y": "Ở đó sợi dày hơn nên thân chắc mà không tốn vật liệu",
+          "tu_khoa": [
+            "nhiều sợi",
+            "sợi nhiều",
+            "sợi dày đặc",
+            "tập trung sợi",
+            "sợi tập trung",
+            "dày đặc",
+            "chắc hơn",
+            "khoẻ hơn",
+            "khỏe hơn",
+            "tiết kiệm",
+            "không lãng phí",
+            "hợp lí",
+            "hợp lý"
+          ],
+          "goi_y": "Những bó sợi chắc được sắp xếp thế nào từ trong ra ngoài?"
+        }
+      ],
+      "evidence": [
+        "Khi một thân cây bị uốn cong, phần ngoài cùng phải chịu lực kéo và lực nén nhiều nhất, còn phần lõi ở giữa gần như không phải làm gì.",
+        "Chúng không rải đều: càng ra phía vỏ, sợi càng dày."
+      ],
+      "explanation": "Phía ngoài chịu lực mạnh nhất khi uốn, và cũng chính ở đó các bó sợi dày nhất."
+    },
+    {
+      "id": "8cfd48e7-5379-544a-9f1f-42033410d274",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Người xưa lấy cây tre ví với sự dẻo dai của con người. Từ những điều vừa đọc, em hiểu “dẻo dai” là gì và cần điều đó khi nào? Viết 5–7 dòng.",
+      "rubric": [
+        {
+          "y": "Giải thích dẻo dai theo cách hiểu của em",
+          "tu_khoa": [
+            "không bỏ cuộc",
+            "kiên trì",
+            "kiên cường",
+            "bền bỉ",
+            "đứng dậy",
+            "vượt qua",
+            "linh hoạt",
+            "mềm mỏng",
+            "không gục ngã",
+            "thích nghi",
+            "chịu đựng",
+            "nhẫn nại"
+          ],
+          "goi_y": "Tre cúi xuống trước gió rồi làm gì? Con người làm giống thế nghĩa là sao?"
+        },
+        {
+          "y": "Có tình huống cụ thể",
+          "tu_khoa": [
+            "khi thi",
+            "bài kiểm tra",
+            "điểm kém",
+            "thất bại",
+            "khó khăn",
+            "khi bị",
+            "có lần",
+            "ví dụ",
+            "chẳng hạn",
+            "học tập",
+            "tập luyện",
+            "bị ốm",
+            "thua"
+          ],
+          "goi_y": "Ở trường hay ở nhà, lúc nào em thấy mình như cây tre gặp gió?"
+        }
+      ],
+      "evidence": [
+        "Người xưa lấy tre ví với sự dẻo dai."
+      ],
+      "explanation": "Đoạn viết cần cách hiểu của riêng em và một tình huống cụ thể."
+    }
+  ]
+}

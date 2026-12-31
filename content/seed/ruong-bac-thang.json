@@ -11,141 +11,6 @@
   "body": "Ở vùng núi phía Bắc nước ta, nhiều sườn đồi được tạo thành những bậc ruộng nối tiếp nhau từ chân núi lên gần tới đỉnh. Người ta gọi đó là ruộng bậc thang. Những nơi nổi tiếng có ruộng bậc thang đẹp là Mù Cang Chải, Hoàng Su Phì, Y Tý.\nRuộng bậc thang do đồng bào các dân tộc như Mông, Dao, Hà Nhì tạo nên qua nhiều thế hệ. Vì đất dốc, không thể cấy lúa như ở đồng bằng, người dân đào đắp sườn núi thành từng bậc phẳng. Mỗi bậc có bờ giữ nước, chạy theo đường cong của quả núi.\nNước tưới được dẫn từ khe suối trên cao. Nước chảy từ thửa ruộng trên xuống thửa ruộng dưới, cứ thế qua hàng trăm bậc. Có nơi, người ta dùng những ống tre, ống nứa nối dài để dẫn nước về ruộng.\nRuộng bậc thang không chỉ để trồng lúa. Các bậc ruộng giúp giữ đất, giữ nước, hạn chế xói mòn khi mưa lớn.\nMỗi năm, ruộng bậc thang có hai mùa đẹp nhất. Khoảng tháng Năm, tháng Sáu là mùa nước đổ, các thửa ruộng vừa được đổ nước, lấp lánh như những tấm gương. Khoảng tháng Chín, tháng Mười là mùa lúa chín, cả sườn núi vàng óng.\nNgày nay, ruộng bậc thang thu hút nhiều du khách. Nhưng với người dân, đó trước hết là nguồn lương thực và là thành quả lao động bền bỉ của cha ông.",
   "questions": [
     {
-      "kind": "mcq",
-      "skill": "nhan_biet",
-      "prompt": "Ruộng bậc thang do ai tạo nên?",
-      "choices": [
-        "Đồng bào các dân tộc vùng núi qua nhiều thế hệ",
-        "Một công ty du lịch",
-        "Mưa lũ tự bào mòn mà thành",
-        "Máy móc hiện đại xây trong vài năm"
-      ],
-      "answer_index": 0,
-      "choice_explanations": [
-        null,
-        "Du khách chỉ mới đến sau này; ruộng có từ rất lâu.",
-        "Mưa lũ gây xói mòn, còn ruộng bậc thang lại giúp chống xói mòn.",
-        "Văn bản nói ruộng được tạo nên qua nhiều thế hệ, không phải vài năm."
-      ],
-      "evidence": [
-        "Ruộng bậc thang do đồng bào các dân tộc như Mông, Dao, Hà Nhì tạo nên qua nhiều thế hệ"
-      ],
-      "explanation": "Đoạn hai: đồng bào Mông, Dao, Hà Nhì tạo nên qua nhiều thế hệ."
-    },
-    {
-      "kind": "mcq",
-      "skill": "nhan_biet",
-      "prompt": "Mùa nước đổ diễn ra vào khoảng tháng nào?",
-      "choices": [
-        "Tháng Năm, tháng Sáu",
-        "Tháng Một, tháng Hai",
-        "Tháng Chín, tháng Mười",
-        "Tháng Mười Hai"
-      ],
-      "answer_index": 0,
-      "choice_explanations": [
-        null,
-        "Văn bản không nhắc tới đầu năm.",
-        "Đó là thời gian lúa chín, không phải lúc đổ nước.",
-        "Văn bản không nhắc tới tháng cuối năm."
-      ],
-      "evidence": [
-        "Khoảng tháng Năm, tháng Sáu là mùa nước đổ"
-      ],
-      "explanation": "Đoạn năm nêu rõ hai mùa và thời gian của mỗi mùa."
-    },
-    {
-      "kind": "mcq",
-      "skill": "thong_hieu",
-      "prompt": "Vì sao người dân làm ruộng thành từng bậc?",
-      "choices": [
-        "Vì đất dốc, phải tạo mặt phẳng để giữ nước cấy lúa",
-        "Để du khách chụp ảnh cho đẹp",
-        "Vì làm như vậy dễ cày bằng máy",
-        "Để chia ruộng cho từng nhà"
-      ],
-      "answer_index": 0,
-      "choice_explanations": [
-        null,
-        "Ruộng có từ trước khi du khách đến; người dân làm để trồng lúa.",
-        "Văn bản không nói tới máy cày.",
-        "Văn bản không nói chuyện chia ruộng."
-      ],
-      "evidence": [
-        "Vì đất dốc, không thể cấy lúa như ở đồng bằng"
-      ],
-      "explanation": "Sườn núi dốc không giữ được nước; bậc phẳng có bờ giúp giữ nước cấy lúa."
-    },
-    {
-      "kind": "short",
-      "skill": "thong_hieu",
-      "prompt": "Nêu hai lợi ích của ruộng bậc thang được nhắc tới trong văn bản.",
-      "rubric": [
-        {
-          "y": "Trồng lúa, cung cấp lương thực",
-          "tu_khoa": [
-            "trồng lúa",
-            "lương thực",
-            "lúa",
-            "cấy lúa"
-          ],
-          "goi_y": "Ruộng bậc thang trước hết dùng để làm gì?"
-        },
-        {
-          "y": "Giữ đất, giữ nước, chống xói mòn hoặc thu hút du khách",
-          "tu_khoa": [
-            "giữ đất",
-            "giữ nước",
-            "xói mòn",
-            "du khách",
-            "du lịch"
-          ],
-          "goi_y": "Đọc đoạn thứ tư và đoạn cuối: còn lợi ích nào khác?"
-        }
-      ],
-      "evidence": [
-        "Các bậc ruộng giúp giữ đất, giữ nước, hạn chế xói mòn khi mưa lớn",
-        "đó trước hết là nguồn lương thực"
-      ]
-    },
-    {
-      "kind": "short",
-      "skill": "van_dung",
-      "prompt": "Nếu được đến thăm ruộng bậc thang, em sẽ làm gì để vừa tham quan vừa tôn trọng thành quả lao động của người dân?",
-      "rubric": [
-        {
-          "y": "Việc nên làm, không nên làm",
-          "tu_khoa": [
-            "không giẫm",
-            "không dẫm",
-            "không phá",
-            "không xả rác",
-            "giữ vệ sinh",
-            "đi đúng lối",
-            "xin phép",
-            "bờ ruộng"
-          ],
-          "goi_y": "Nêu việc em nên làm hoặc không nên làm."
-        },
-        {
-          "y": "Giải thích vì sao",
-          "tu_khoa": [
-            "tôn trọng",
-            "công sức",
-            "lao động",
-            "người dân",
-            "mùa màng",
-            "biết ơn",
-            "lương thực"
-          ],
-          "goi_y": "Vì sao cần làm như vậy?"
-        }
-      ],
-      "evidence": [
-        "thành quả lao động bền bỉ của cha ông"
-      ]
-    },
-    {
       "id": "bd0a006b-f4eb-59ed-90f7-9740fed50179",
       "origin": "ai",
       "kind": "short",
@@ -201,6 +66,53 @@
       "explanation": "Nước lấy từ khe suối trên cao, dẫn bằng ống tre, ống nứa nối dài."
     },
     {
+      "id": "0981d335-222a-5f39-9750-6f59f110f8d8",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về câu: “đó trước hết là nguồn lương thực và là thành quả lao động bền bỉ của cha ông”?",
+      "rubric": [
+        {
+          "y": "Với người dân, ruộng nuôi sống họ chứ không chỉ để ngắm",
+          "tu_khoa": [
+            "nuôi sống",
+            "có cái ăn",
+            "có gạo",
+            "có lúa gạo",
+            "cuộc sống của người dân",
+            "không chỉ để ngắm",
+            "không chỉ là cảnh đẹp",
+            "no đủ",
+            "ấm no",
+            "miếng cơm"
+          ],
+          "goi_y": "Khách du lịch đến để chụp ảnh. Còn với người sống ở đó thì ruộng là gì?"
+        },
+        {
+          "y": "Kết tinh công sức nhiều đời, đáng trân trọng",
+          "tu_khoa": [
+            "công sức",
+            "mồ hôi",
+            "vất vả",
+            "chăm chỉ",
+            "cần cù",
+            "nhiều đời",
+            "truyền lại",
+            "biết ơn",
+            "tự hào",
+            "trân trọng",
+            "giữ gìn",
+            "kiên trì"
+          ],
+          "goi_y": "Để có hàng trăm bậc ruộng, những người đi trước đã phải làm việc ra sao?"
+        }
+      ],
+      "evidence": [
+        "Nhưng với người dân, đó trước hết là nguồn lương thực và là thành quả lao động bền bỉ của cha ông"
+      ],
+      "explanation": "Câu văn đặt giá trị nuôi sống con người và công sức nhiều đời lên trước vẻ đẹp để ngắm."
+    },
+    {
       "id": "4414b898-1b1c-57ea-8f67-355a8d625937",
       "origin": "ai",
       "kind": "short",
@@ -234,6 +146,43 @@
         "Khoảng tháng Năm, tháng Sáu là mùa nước đổ, các thửa ruộng vừa được đổ nước, lấp lánh như những tấm gương"
       ],
       "explanation": "So sánh thửa ruộng với tấm gương gợi vẻ đẹp sáng trong của mùa nước đổ và làm câu văn sinh động."
+    },
+    {
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Nếu được đến thăm ruộng bậc thang, em sẽ làm gì để vừa tham quan vừa tôn trọng thành quả lao động của người dân? Viết 3–5 câu.",
+      "rubric": [
+        {
+          "y": "Việc nên làm, không nên làm",
+          "tu_khoa": [
+            "không giẫm",
+            "không dẫm",
+            "không phá",
+            "không xả rác",
+            "giữ vệ sinh",
+            "đi đúng lối",
+            "xin phép",
+            "bờ ruộng"
+          ],
+          "goi_y": "Nêu việc em nên làm hoặc không nên làm."
+        },
+        {
+          "y": "Giải thích vì sao",
+          "tu_khoa": [
+            "tôn trọng",
+            "công sức",
+            "lao động",
+            "người dân",
+            "mùa màng",
+            "biết ơn",
+            "lương thực"
+          ],
+          "goi_y": "Vì sao cần làm như vậy?"
+        }
+      ],
+      "evidence": [
+        "thành quả lao động bền bỉ của cha ông"
+      ]
     }
   ]
 }

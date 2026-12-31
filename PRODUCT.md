@@ -12,7 +12,7 @@ web
 
 - **Học sinh lớp 6–9 (11–15 tuổi), người dùng chính.** Tự luyện ở nhà, phần lớn trên điện thoại *(suy ra)*. Lớp 9 ôn Đọc hiểu vào lớp 10; lớp 6–7 luyện đọc hằng ngày, chưa nghĩ tới thi.
 - **Thầy cô dạy Ngữ văn.** Tạo lớp, giao bài, xem ai cần chú ý, mở bài làm để xem câu trả lời và căn cứ học sinh đã tô.
-- **Phụ huynh.** Đồng ý cho con vào lớp và cần biết dữ liệu của con đi đâu. Chưa có trang riêng.
+- **Phụ huynh.** Đồng ý cho con vào lớp và cần biết dữ liệu của con đi đâu. Nhận báo cáo tuần do thầy cô đọc, chốt rồi tự chép hoặc in để gửi; không có trang riêng.
 
 ## Product Purpose
 
@@ -24,14 +24,15 @@ Mỗi câu trả lời đi cùng **câu căn cứ em tự tô trong văn bản**
 
 ## Operating Context
 
-- Một lượt luyện: đọc hết văn bản, mở câu hỏi, trả lời và tô căn cứ, nộp, sửa một lần. Câu chưa đạt quay lại sau 1, 3, 7 ngày.
+- Một lượt luyện: đọc hết văn bản, mở câu hỏi, viết câu trả lời và tô căn cứ, nộp, sửa một lần. Câu chưa đạt quay lại sau 1, 3, 7 ngày.
 - Làm đề: có đồng hồ như phòng thi, không có gợi ý trong lúc làm; bài tự lưu trên máy sau mỗi lần gõ.
 - Lớp học: học sinh vào bằng mã lớp và biệt danh, không cần tài khoản. Thầy cô đăng nhập Google.
 
 ## Capabilities and Constraints
 
 - Bốn thể loại (thơ, truyện, nghị luận, thông tin), ba mức (nhận biết, thông hiểu, vận dụng), mức đọc 1–10.
-- Đề tự soạn phải theo khung đề thật, tự luận là chính, và được giáo viên Ngữ văn duyệt.
+- Mọi câu học sinh làm (luyện, ôn lại, kiểm tra đầu vào, đề tự soạn) là tự luận. Câu chọn đáp án chỉ còn trong bài nộp cũ và đề thật đã công bố.
+- Đề tự soạn phải theo khung đề thật và được giáo viên Ngữ văn duyệt.
 - AI chấm chỉ bật khi đã qua bộ đo; khi tắt thì chấm theo từ khoá và phải nói rõ.
 - Ngữ liệu: văn bản hết thời hạn bảo hộ hoặc nhóm tự viết; đề thật phải ghi nguồn.
 - Một thang điểm cho mọi trang: từ 80%, 60–79%, dưới 60%.
@@ -39,7 +40,7 @@ Mỗi câu trả lời đi cùng **câu căn cứ em tự tô trong văn bản**
 
 ## Brand Commitments
 
-- Tên: **ReadClue**. Anh em với VietNotion nhưng không được giống nhau: "Mực tím" thuộc VietNotion.
+- Tên: **ReadClue**. Anh em với VietNotion. Từ 31/12/2026 ReadClue cũng dùng màu tím (chủ dự án chọn theo ảnh mẫu), nên hai app phân biệt bằng biểu trưng, bốn màu thể loại và bố cục.
 - Giọng với học sinh: gọi "em", câu ngắn, từ thường ngày, nói việc làm tiếp theo. Khen đúng việc em làm được; không chê, không doạ mất chuỗi ngày.
 - Giọng với thầy cô và phụ huynh: rõ, đủ thông tin, không quảng cáo. Viết đủ tên kỹ năng khi có chỗ.
 - Nhận xét và câu hỏi do AI làm đều có nhãn ghi rõ là AI.

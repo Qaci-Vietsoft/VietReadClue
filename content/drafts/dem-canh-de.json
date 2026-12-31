@@ -1,0 +1,217 @@
+{
+  "slug": "dem-canh-de",
+  "title": "Đêm canh đê",
+  "author": "Nhóm ReadClue",
+  "source": "Truyện ngắn viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 9,
+  "body": "Nước lên từ chiều. Cả xóm Bãi chia nhau canh đê, mỗi tốp một chòi, cách nhau ba trăm bước. Tôi mười lăm tuổi, lần đầu được xếp vào tốp của bác Thụ.\nViệc của tôi dễ nhất: cứ nửa giờ soi đèn xuống cây thước cắm mép nước, đọc số, ghi vào sổ. Nếu nước quá vạch đỏ thì gõ kẻng. Bác Thụ đi tuần dọc mái đê, dặn đúng một câu: “Con số ấy cả xóm ngủ nhờ vào đấy.”\nChín giờ, mười giờ, tôi ghi rất đều. Mưa gõ trên mái lá. Mười một giờ rưỡi, tôi ngồi xuống bao cát, định nghỉ một chút.\nKhi tôi giật mình tỉnh dậy, đồng hồ chỉ hai giờ kém năm. Tôi lao ra mép nước. Còn cách vạch đỏ một gang tay. Chân tôi run không đứng nổi.\nTôi mở sổ. Các dòng mười hai giờ, mười hai rưỡi, một giờ, một rưỡi đều đã có số. Chữ to, nghiêng, không phải chữ tôi.\nBác Thụ ngồi ở góc chòi vắt áo mưa. Bác không nhìn tôi. “Hai giờ rồi,” bác nói. “Đọc số đi.”\nTôi đọc. Từ lúc đó đến sáng tôi không ngồi xuống lần nào.\nBảy giờ, nước rút. Trưởng xóm đi thu sổ từng chòi, lật xem, khen: “Chòi này ghi đủ nhất.” Mọi người quay sang nhìn tôi cười. Bác Thụ đang cuộn dây thừng, vẫn không nói gì.\nCổ họng tôi khô khốc. Tôi nghe thấy tiếng mình, nhỏ nhưng rõ: “Thưa bác, bốn dòng ở giữa không phải cháu ghi. Cháu ngủ quên.”\nBến đê im một lát. Rồi bác Thụ xách cuộn dây lên vai, đi ngang qua, đặt bàn tay ướt lên đầu tôi. “Đêm nay,” bác bảo trưởng xóm, “lại cho nó gác với tôi.”",
+  "questions": [
+    {
+      "id": "65d64449-733f-5b87-854c-e96a832ac507",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Nhân vật “tôi” được giao việc gì trong đêm canh đê? Khi nào thì phải gõ kẻng?",
+      "rubric": [
+        {
+          "y": "Nửa giờ một lần soi đèn, đọc mực nước và ghi vào sổ",
+          "tu_khoa": [
+            "ghi sổ",
+            "ghi vào sổ",
+            "đọc số",
+            "soi đèn",
+            "mực nước",
+            "xem nước"
+          ],
+          "goi_y": "Đọc câu bắt đầu bằng “Việc của tôi dễ nhất”."
+        },
+        {
+          "y": "Khi nước quá vạch đỏ",
+          "tu_khoa": [
+            "vạch đỏ"
+          ],
+          "goi_y": "Trên cây thước có dấu gì để báo nguy?"
+        }
+      ],
+      "evidence": [
+        "Việc của tôi dễ nhất: cứ nửa giờ soi đèn xuống cây thước cắm mép nước, đọc số, ghi vào sổ.",
+        "Nếu nước quá vạch đỏ thì gõ kẻng."
+      ],
+      "explanation": "“Tôi” cứ nửa giờ đọc mực nước, ghi sổ; nước quá vạch đỏ thì gõ kẻng."
+    },
+    {
+      "id": "b7b1273d-253e-577f-a353-72ce78c3416e",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Khi mở sổ lúc hai giờ kém năm, nhân vật “tôi” phát hiện điều gì?",
+      "rubric": [
+        {
+          "y": "Bốn dòng trong lúc mình ngủ đã có số, chữ của người khác",
+          "tu_khoa": [
+            "đã có số",
+            "có số",
+            "không phải chữ",
+            "chữ người khác",
+            "chữ của bác",
+            "bác thụ ghi",
+            "bác thụ đã ghi",
+            "ghi hộ",
+            "ghi thay"
+          ],
+          "goi_y": "Đọc đoạn bắt đầu bằng “Tôi mở sổ”."
+        }
+      ],
+      "evidence": [
+        "Các dòng mười hai giờ, mười hai rưỡi, một giờ, một rưỡi đều đã có số.",
+        "Chữ to, nghiêng, không phải chữ tôi."
+      ],
+      "explanation": "Các dòng trong lúc “tôi” ngủ đều đã được ghi bằng chữ của người khác."
+    },
+    {
+      "id": "038eed5b-674a-5be1-9b76-291a3a5faae8",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Bác Thụ dặn: “Con số ấy cả xóm ngủ nhờ vào đấy.” Em hiểu câu nói này như thế nào?",
+      "rubric": [
+        {
+          "y": "Mọi người yên tâm ngủ vì tin có người canh",
+          "tu_khoa": [
+            "yên tâm",
+            "yên tâm ngủ",
+            "yên giấc",
+            "tin tưởng",
+            "tin vào",
+            "trông cậy",
+            "dựa vào",
+            "an toàn",
+            "tính mạng",
+            "phó thác",
+            "giao phó"
+          ],
+          "goi_y": "Nếu con số ghi sai hoặc bị bỏ trống thì chuyện gì xảy ra với những người đang ngủ?"
+        },
+        {
+          "y": "Việc nhỏ nhưng trách nhiệm lớn",
+          "tu_khoa": [
+            "trách nhiệm",
+            "quan trọng",
+            "không được lơ là",
+            "việc nhỏ",
+            "nghiêm túc",
+            "hệ trọng",
+            "ý thức",
+            "không được chủ quan",
+            "nặng nề",
+            "lớn lao"
+          ],
+          "goi_y": "Việc được coi là “dễ nhất” ấy thật ra nặng hay nhẹ?"
+        }
+      ],
+      "evidence": [
+        "Bác Thụ đi tuần dọc mái đê, dặn đúng một câu: “Con số ấy cả xóm ngủ nhờ vào đấy.”"
+      ],
+      "explanation": "Giấc ngủ yên của cả xóm dựa vào con số ấy, nên việc ghi sổ tuy nhỏ mà trách nhiệm rất lớn."
+    },
+    {
+      "id": "d8770538-db19-5d7f-b736-0fb32c9d3101",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Sau khi “tôi” tự nhận mình ngủ quên, bác Thụ bảo trưởng xóm: “lại cho nó gác với tôi.” Vì sao bác nói như vậy?",
+      "rubric": [
+        {
+          "y": "Bác quý sự trung thực, dám nhận lỗi của “tôi”",
+          "tu_khoa": [
+            "trung thực",
+            "thật thà",
+            "dũng cảm",
+            "dám nhận",
+            "nhận lỗi",
+            "thành thật",
+            "thẳng thắn",
+            "không giấu",
+            "không dối",
+            "biết lỗi"
+          ],
+          "goi_y": "Lúc được khen, “tôi” có thể im lặng. Việc “tôi” chọn làm đáng quý ở điều gì?"
+        },
+        {
+          "y": "Bác tin “tôi” sẽ làm tốt và cho cơ hội sửa sai",
+          "tu_khoa": [
+            "tin tưởng",
+            "tin rằng",
+            "đặt niềm tin",
+            "cơ hội",
+            "sửa sai",
+            "sửa lỗi",
+            "làm lại",
+            "bao dung",
+            "tha thứ",
+            "trưởng thành",
+            "rút kinh nghiệm"
+          ],
+          "goi_y": "Giao lại đúng việc vừa làm hỏng là cách bác nói với “tôi” điều gì?"
+        }
+      ],
+      "evidence": [
+        "“Đêm nay,” bác bảo trưởng xóm, “lại cho nó gác với tôi.”"
+      ],
+      "explanation": "Bác Thụ chờ chính “tôi” nói ra sự thật; lời đề nghị cho gác tiếp là sự tin tưởng dành cho người dám nhận lỗi."
+    },
+    {
+      "id": "b65630ef-320a-569c-b8a0-989ce2999be0",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Bác Thụ đã ghi hộ mà không nói gì trước mọi người. Theo em, cách dạy người trẻ như thế có điểm gì hay? Viết 5–7 dòng, nêu ý kiến và lí lẽ của em.",
+      "rubric": [
+        {
+          "y": "Nêu ý kiến về cách làm của bác Thụ",
+          "tu_khoa": [
+            "tế nhị",
+            "tự nhận ra",
+            "tự giác",
+            "không làm xấu hổ",
+            "không mắng",
+            "giữ thể diện",
+            "bao dung",
+            "tự nhận lỗi",
+            "tôn trọng",
+            "cơ hội",
+            "tôi đồng ý",
+            "em đồng ý",
+            "em thấy hay"
+          ],
+          "goi_y": "Nếu bác mắng ngay trước mọi người thì khác gì với việc bác im lặng chờ?"
+        },
+        {
+          "y": "Có lí lẽ hoặc liên hệ thực tế",
+          "tu_khoa": [
+            "bởi vì",
+            "vì khi",
+            "nếu như",
+            "nếu bác",
+            "ví dụ",
+            "chẳng hạn",
+            "có lần",
+            "tuy nhiên",
+            "thầy cô",
+            "bố mẹ em",
+            "ở lớp em"
+          ],
+          "goi_y": "Điều gì khiến em tin cách ấy có tác dụng, hoặc có khi chưa đủ?"
+        }
+      ],
+      "evidence": [
+        "Bác Thụ đang cuộn dây thừng, vẫn không nói gì."
+      ],
+      "explanation": "Đoạn viết cần ý kiến rõ và lí lẽ hoặc liên hệ; có thể khen hoặc nêu điểm còn băn khoăn."
+    }
+  ]
+}

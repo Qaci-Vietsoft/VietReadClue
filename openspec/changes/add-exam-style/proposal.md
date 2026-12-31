@@ -13,7 +13,7 @@ Nguyên nhân nằm trong mã: lệnh soạn câu cố định 3 trắc nghiệm
 - **`draft-content --exam <mã khung>`** soạn cả đề tự luận theo khung, luôn là bản nháp.
 - **Câu đếm số lượng** ("ghi lại ba hình ảnh") có `so_can`, điểm chia theo số đáp án đúng.
 - **Điểm theo mô hình khi mô hình đã chấm**, từ khoá không còn kéo điểm lên (sửa trong `add-rubric-item-grading`).
-- **21 bài luyện có câu tự luận thay trắc nghiệm.** 63 câu mới ở trạng thái nháp. Khi giáo viên đã duyệt và AI chấm đang bật, học sinh chỉ thấy câu tự luận. Trắc nghiệm được giữ cho bài xếp mức.
+- **Bài luyện, bài giao và bài xếp mức chỉ còn tự luận**, dù AI chấm bật hay tắt. 63 câu trắc nghiệm của 21 bài được rút khỏi kho luyện (giữ lại trong cơ sở dữ liệu để bài đã nộp vẫn đọc được); 63 câu tự luận thay thế ở trạng thái nháp, chờ giáo viên duyệt.
 - 10 đề nháp (4 lớp 9, 3 lớp 6, 3 lớp 7) và phiếu duyệt cho giáo viên Ngữ văn.
 
 ## Capabilities
@@ -24,11 +24,12 @@ Nguyên nhân nằm trong mã: lệnh soạn câu cố định 3 trắc nghiệm
 
 ### Modified Capabilities
 
-- `practice/practice-session`: thêm quy tắc bài luyện chuyển sang tự luận khi đủ điều kiện.
+- `practice/practice-session`: bài luyện chỉ có câu tự luận; bài đã nộp có trắc nghiệm vẫn đọc được.
+- `adaptive/placement`: xếp mức bằng câu tự luận nhận biết, chấm bằng từ khoá.
 
 ## Impact
 
 - Máy chủ: `exam.rs`, mới `exam_style.rs`, `drafting.rs`, `bin/{seed,draft_content}.rs`, `grading.rs`, `routes/practice.rs`; `llm-gateway` thêm `Task::DraftExam`. Không có migration.
 - Nội dung: `content/exams/`, `content/exams/templates/`, `content/seed/`.
 - Web: trang chủ mời đề đúng lớp, Kho đề xếp đề luyện lên đầu. `GET /api/exams` trả thêm `khoi`, `ky_thi`, `loai`.
-- Người: giáo viên Ngữ văn duyệt 10 đề và 63 câu; chốt các giả định ghi trong `gia_dinh` của khung; gán nhãn ít nhất 80 bài để đạt ngưỡng T24 trước khi bật AI chấm.
+- Người: giáo viên Ngữ văn duyệt 10 đề và 73 câu của bài đang mở (63 câu mới, 10 câu viết lại); chốt các giả định ghi trong `gia_dinh` của khung; gán nhãn ít nhất 80 bài để đạt ngưỡng T24 trước khi bật AI chấm.

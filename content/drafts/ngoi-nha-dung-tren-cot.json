@@ -1,0 +1,211 @@
+{
+  "slug": "ngoi-nha-dung-tren-cot",
+  "title": "Ngôi nhà đứng trên cột",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản thông tin viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm. Cần giáo viên bộ môn soát kiến thức khoa học. Ý khoa học đã đối chiếu với: nhandan.vn (Nhà sàn của người Thái), nongnghiepmoitruong.vn (nhà sàn người Tày), tapchixaydung.vn.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "thong_tin",
+  "grade": 7,
+  "body": "Ở nhiều vùng núi nước ta, người Thái, người Tày, người Mường và nhiều dân tộc khác có truyền thống ở nhà sàn. Nhìn từ xa, ngôi nhà như đứng trên những chiếc chân gỗ. Vì sao người ta không dựng nhà sát đất cho tiện?\nCâu trả lời nằm ở chính mảnh đất dưới chân. Miền núi mưa nhiều, mặt đất ẩm, sương xuống lạnh. Nâng sàn lên cao thì hơi ẩm khó bám vào chỗ ngủ, gió luồn được bên dưới nên sàn luôn khô. Đất dốc cũng không còn là trở ngại: cột phía thấp làm dài hơn cột phía cao là mặt sàn bằng phẳng, không phải san cả quả đồi.\nMột ngôi nhà sàn thường chia ba tầng. Gầm sàn là chỗ để nông cụ, củi, có nơi trước kia còn nhốt trâu bò. Mặt sàn là nơi cả nhà ăn, ngủ, tiếp khách. Trên cùng, sát mái, là gác cất thóc, ngô và đồ khô.\nGiữa mặt sàn thường có bếp lửa. Bếp không chỉ để nấu ăn. Khói bếp bay lên làm khô ngô, thóc trên gác, lại phủ lên tre, nứa, gỗ một lớp bồ hóng khiến mối mọt ngại đến gần. Buổi tối, bếp là nơi người già kể chuyện, trẻ con ngồi nghe.\nNgày nay nhiều gia đình đã đổi khác. Trâu bò được đưa ra chuồng riêng cho sạch. Gỗ hiếm dần, có nhà thay cột gỗ bằng cột bê tông, thay mái lá bằng mái ngói hoặc tôn. Có người tiếc, có người mừng vì nhà bền hơn. Nhưng ở nhiều bản, dù vật liệu thay đổi, người ta vẫn giữ sàn cao và vẫn giữ một chỗ cho bếp lửa.",
+  "questions": [
+    {
+      "id": "b1ab686f-e995-5378-acd2-3ad824435715",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Một ngôi nhà sàn thường chia ba tầng. Mặt sàn dùng để làm gì?",
+      "rubric": [
+        {
+          "y": "Nơi cả nhà ăn, ngủ, tiếp khách",
+          "tu_khoa": [
+            "ăn",
+            "ngủ",
+            "tiếp khách",
+            "sinh hoạt"
+          ],
+          "goi_y": "Đọc câu nói về tầng ở giữa trong đoạn ba."
+        }
+      ],
+      "evidence": [
+        "Mặt sàn là nơi cả nhà ăn, ngủ, tiếp khách."
+      ],
+      "explanation": "Mặt sàn là nơi cả nhà ăn, ngủ, tiếp khách."
+    },
+    {
+      "id": "c1a0d1ee-9e30-53df-bc6f-5cb00960b21c",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Văn bản nêu những thay đổi nào của nhà sàn ngày nay? Ghi lại hai thay đổi.",
+      "rubric": [
+        {
+          "y": "Hai thay đổi",
+          "tu_khoa": [
+            "chuồng riêng",
+            "bê tông",
+            "mái ngói",
+            "tôn"
+          ],
+          "goi_y": "Đọc đoạn cuối, chú ý những chỗ có từ “thay” hoặc “đưa ra”.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Trâu bò được đưa ra chuồng riêng cho sạch.",
+        "Gỗ hiếm dần, có nhà thay cột gỗ bằng cột bê tông, thay mái lá bằng mái ngói hoặc tôn."
+      ],
+      "explanation": "Trâu bò được đưa ra chuồng riêng; cột gỗ, mái lá được thay bằng bê tông, ngói hoặc tôn."
+    },
+    {
+      "id": "ec35b803-2bc9-5cbf-a5b4-0796597ad555",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao có thể nói nhà sàn là cách ở rất hợp với miền núi? Nêu hai lí do bằng lời của em.",
+      "rubric": [
+        {
+          "y": "Tránh được ẩm và lạnh từ mặt đất",
+          "tu_khoa": [
+            "tránh ẩm",
+            "chống ẩm",
+            "không bị ẩm",
+            "đỡ ẩm",
+            "tránh hơi ẩm",
+            "khô ráo",
+            "tránh lạnh",
+            "đỡ lạnh",
+            "thoáng",
+            "thoáng mát",
+            "không ẩm"
+          ],
+          "goi_y": "Mặt đất vùng núi có điều gì khiến ngủ sát đất dễ ốm?"
+        },
+        {
+          "y": "Dựng được trên đất dốc, không phải san đồi",
+          "tu_khoa": [
+            "đất dốc",
+            "sườn dốc",
+            "địa hình dốc",
+            "không cần san",
+            "khỏi san",
+            "không phải san",
+            "đỡ san",
+            "sườn đồi",
+            "sườn núi",
+            "đất không bằng"
+          ],
+          "goi_y": "Nếu nền nghiêng thì làm thế nào để vẫn có chỗ ở bằng phẳng?"
+        }
+      ],
+      "evidence": [
+        "Nâng sàn lên cao thì hơi ẩm khó bám vào chỗ ngủ, gió luồn được bên dưới nên sàn luôn khô.",
+        "Đất dốc cũng không còn là trở ngại: cột phía thấp làm dài hơn cột phía cao là mặt sàn bằng phẳng, không phải san cả quả đồi."
+      ],
+      "explanation": "Nhà sàn vừa tránh được ẩm lạnh, vừa dựng được trên đất dốc mà không phải san đồi."
+    },
+    {
+      "id": "eaed31a6-4b59-574b-81af-12adfb3735d6",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Văn bản viết: “Bếp không chỉ để nấu ăn.” Theo em, bếp lửa còn có những ý nghĩa nào với ngôi nhà và với gia đình?",
+      "rubric": [
+        {
+          "y": "Bảo quản lương thực và giữ nhà bền",
+          "tu_khoa": [
+            "bảo quản",
+            "giữ thóc",
+            "giữ ngô",
+            "hong khô",
+            "sấy khô",
+            "chống mối",
+            "chống mọt",
+            "tránh mối",
+            "mối không",
+            "đuổi mối",
+            "giữ nhà",
+            "giữ gỗ",
+            "giữ gìn",
+            "gỗ bền",
+            "nhà lâu hỏng"
+          ],
+          "goi_y": "Khói bay lên có ích gì cho thóc và cho gỗ?"
+        },
+        {
+          "y": "Gắn kết các thành viên, truyền lại chuyện xưa",
+          "tu_khoa": [
+            "gắn kết",
+            "gắn bó",
+            "sum họp",
+            "quây quần",
+            "đoàn tụ",
+            "truyền lại",
+            "nối các thế hệ",
+            "thế hệ",
+            "ấm áp",
+            "ấm cúng",
+            "đầm ấm",
+            "tụ họp"
+          ],
+          "goi_y": "Buổi tối, ông bà và các cháu ở bên nhau quanh đâu? Điều đó đem lại gì?"
+        }
+      ],
+      "evidence": [
+        "Khói bếp bay lên làm khô ngô, thóc trên gác, lại phủ lên tre, nứa, gỗ một lớp bồ hóng khiến mối mọt ngại đến gần.",
+        "Buổi tối, bếp là nơi người già kể chuyện, trẻ con ngồi nghe."
+      ],
+      "explanation": "Bếp giúp giữ lương thực, giữ gỗ khỏi mối mọt, và là nơi các thế hệ quây quần."
+    },
+    {
+      "id": "fc370db6-74a8-5927-963f-d6722aacb9b4",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Có người tiếc khi nhà sàn dùng cột bê tông, có người mừng. Em nghiêng về ý kiến nào? Viết 5–7 dòng, nêu lí lẽ của em.",
+      "rubric": [
+        {
+          "y": "Nêu rõ ý kiến của mình",
+          "tu_khoa": [
+            "em nghĩ",
+            "theo em",
+            "em đồng ý",
+            "em ủng hộ",
+            "em tiếc",
+            "em mừng",
+            "em cho rằng",
+            "em nghiêng về",
+            "em thấy"
+          ],
+          "goi_y": "Em chọn bên nào, hay thấy cả hai đều có phần đúng?"
+        },
+        {
+          "y": "Có lí lẽ về độ bền, rừng hoặc bản sắc",
+          "tu_khoa": [
+            "bảo vệ rừng",
+            "chặt cây",
+            "chặt rừng",
+            "phá rừng",
+            "an toàn",
+            "chắc chắn",
+            "bản sắc",
+            "truyền thống",
+            "văn hoá",
+            "văn hóa",
+            "vẻ đẹp",
+            "chi phí",
+            "tiết kiệm",
+            "chống bão",
+            "nét riêng"
+          ],
+          "goi_y": "Hãy nghĩ tới rừng cây, tới lúc mưa bão, hoặc tới nét đẹp riêng của bản làng."
+        }
+      ],
+      "evidence": [
+        "Có người tiếc, có người mừng vì nhà bền hơn."
+      ],
+      "explanation": "Đoạn viết cần ý kiến rõ và ít nhất một lí lẽ; ý kiến nào cũng được chấp nhận."
+    }
+  ]
+}

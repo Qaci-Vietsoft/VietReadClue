@@ -129,7 +129,7 @@ Mỗi tính năng có:
 - Điểm câu cộng từ trọng số các ý đạt, không lấy điểm mô hình tự cho.
 - Góp ý bị lọc để không lộ từ khoá của ý còn thiếu.
 - Có trần lượt gọi mô hình. Hết trần thì chấm từ khoá và báo rõ cho HS.
-- Câu trắc nghiệm có giải thích riêng cho từng phương án sai.
+- Bài luyện chỉ có câu tự luận. Câu trắc nghiệm chỉ còn trong đề thật đã công bố và bài đã nộp trước đây; các câu ấy có giải thích riêng cho từng phương án sai.
 
 **Bằng ai / hơn ở đâu:**
 - Bằng HocKha (nhận xét từng ý) và Azota (AI chấm theo tiêu chí GV).

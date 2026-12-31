@@ -1,0 +1,205 @@
+{
+  "slug": "khac-y-kien",
+  "title": "Khác ý kiến không phải là chống nhau",
+  "author": "Nhóm ReadClue",
+  "source": "Văn bản nghị luận viết riêng cho ReadClue",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Người biên tập đọc, sửa rồi thay trường editor bằng tên nhóm hoặc người chịu trách nhiệm.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "nghi_luan",
+  "grade": 9,
+  "body": "Trong nhóm chuyện trò của lớp, một bạn viết: “Mình thấy không nên bỏ tiền làm áo lớp, năm nào cũng mặc đúng một lần.” Mười phút sau, bạn ấy nhận được hơn hai mươi tin nhắn. Không tin nào bàn về cái áo. Người thì bảo bạn keo kiệt, người thì bảo bạn không yêu lớp. Hôm sau bạn rời nhóm.\nChuyện nhỏ, nhưng nó cho thấy một nhầm lẫn lớn: ta tưởng người nói khác mình là người chống lại mình.\nHai điều ấy khác xa nhau. Ý kiến là thứ ta đang cầm trên tay, có thể đặt xuống, đổi cái khác. Con người thì không. Khi ai đó bảo “ý này chưa ổn”, họ đang chỉ vào món đồ, không chỉ vào ta. Nhầm món đồ với chủ của nó, ta sẽ thấy mình bị tấn công cả những khi chẳng ai tấn công.\nMột tập thể cần người nói khác. Nếu cả lớp đều gật đầu, rất có thể không phải vì ai cũng đồng ý mà vì có người không dám nói. Bạn học sinh kia đã nêu một điều đáng bàn: tiền áo có xứng với một lần mặc không? Biết đâu bàn tiếp, lớp sẽ nghĩ ra một chiếc áo mặc được cả năm. Hai mươi tin nhắn kia đã làm mất cơ hội đó.\nDĩ nhiên, không phải ý kiến nào cũng đáng được tôn trọng như nhau. Lời xúc phạm người khác vì ngoại hình, quê quán thì không phải là “ý kiến khác”, và ta có quyền ngăn lại. Tôn trọng cũng không có nghĩa là phải đồng ý. Ta có thể nói: “Mình vẫn muốn làm áo, vì đây là năm cuối. Nhưng bạn nói đúng chuyện tốn tiền, hay mình chọn loại rẻ hơn?”\nCâu trả lời ấy dài hơn chữ “keo kiệt” khá nhiều. Nó đòi ta phải đọc, phải nghĩ, phải chịu khó một chút. Nhưng sau câu trả lời ấy, không ai phải rời nhóm.",
+  "questions": [
+    {
+      "id": "e63cf0b3-5e00-56d2-b745-79055d8f34e2",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Theo người viết, câu chuyện áo lớp cho thấy nhầm lẫn nào?",
+      "rubric": [
+        {
+          "y": "Tưởng người nói khác mình là người chống lại mình",
+          "tu_khoa": [
+            "chống lại mình",
+            "nói khác mình",
+            "chống mình",
+            "chống lại"
+          ],
+          "goi_y": "Đọc đoạn hai, phần sau dấu hai chấm."
+        }
+      ],
+      "evidence": [
+        "Chuyện nhỏ, nhưng nó cho thấy một nhầm lẫn lớn: ta tưởng người nói khác mình là người chống lại mình."
+      ],
+      "explanation": "Ta tưởng người nói khác mình là người chống lại mình."
+    },
+    {
+      "id": "3436eed5-7489-5010-acaf-65abf6bcb4c0",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Theo người viết, loại lời nói nào không được coi là “ý kiến khác” và cần ngăn lại?",
+      "rubric": [
+        {
+          "y": "Lời xúc phạm người khác vì ngoại hình, quê quán",
+          "tu_khoa": [
+            "xúc phạm",
+            "ngoại hình",
+            "quê quán"
+          ],
+          "goi_y": "Đọc đoạn bắt đầu bằng “Dĩ nhiên”."
+        }
+      ],
+      "evidence": [
+        "Lời xúc phạm người khác vì ngoại hình, quê quán thì không phải là “ý kiến khác”, và ta có quyền ngăn lại."
+      ],
+      "explanation": "Lời xúc phạm người khác vì ngoại hình, quê quán."
+    },
+    {
+      "id": "b60907bc-b1ce-50a5-95b2-cf3f3a427ee1",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Người viết ví ý kiến như “thứ ta đang cầm trên tay, có thể đặt xuống, đổi cái khác”. Cách ví ấy nhằm nói điều gì?",
+      "rubric": [
+        {
+          "y": "Ý kiến có thể thay đổi, tách khỏi con người",
+          "tu_khoa": [
+            "thay đổi",
+            "thay được",
+            "không cố định",
+            "tách khỏi",
+            "tách rời",
+            "tách biệt",
+            "khác với con người",
+            "không phải là con người",
+            "không phải bản thân",
+            "không gắn chặt"
+          ],
+          "goi_y": "Một món đồ có dính liền với người cầm nó không?"
+        },
+        {
+          "y": "Vì vậy bị góp ý không có nghĩa là bị chê bai, không nên tự ái",
+          "tu_khoa": [
+            "không nên tự ái",
+            "đừng tự ái",
+            "tự ái",
+            "không nên giận",
+            "không giận",
+            "bị chê",
+            "chê bai",
+            "bị xúc phạm",
+            "bình tĩnh",
+            "góp ý",
+            "phê bình",
+            "không nhắm vào"
+          ],
+          "goi_y": "Nếu ai đó nhận xét món đồ em đang cầm, em có cần nổi nóng không?"
+        }
+      ],
+      "evidence": [
+        "Ý kiến là thứ ta đang cầm trên tay, có thể đặt xuống, đổi cái khác.",
+        "Khi ai đó bảo “ý này chưa ổn”, họ đang chỉ vào món đồ, không chỉ vào ta."
+      ],
+      "explanation": "Ý kiến tách khỏi con người và có thể đổi, nên khi được góp ý ta không cần tự ái."
+    },
+    {
+      "id": "0db22db9-5a4b-5ec2-9afd-4f1affb18e82",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Đoạn văn bắt đầu bằng “Dĩ nhiên” có vai trò gì trong bài nghị luận này?",
+      "rubric": [
+        {
+          "y": "Nêu giới hạn, tránh hiểu sai hoặc hiểu cực đoan ý kiến của bài",
+          "tu_khoa": [
+            "giới hạn",
+            "tránh hiểu lầm",
+            "tránh hiểu sai",
+            "hiểu lầm",
+            "hiểu sai",
+            "ngoại lệ",
+            "cực đoan",
+            "phạm vi",
+            "bổ sung",
+            "không phải tất cả",
+            "làm rõ thêm",
+            "rõ hơn"
+          ],
+          "goi_y": "Có ai đọc bài rồi nói: “Vậy tôi chửi người khác cũng là ý kiến” không? Người viết đã đón trước điều đó ra sao?"
+        },
+        {
+          "y": "Làm lập luận chặt chẽ, có cách làm cụ thể",
+          "tu_khoa": [
+            "chặt chẽ",
+            "thuyết phục",
+            "toàn diện",
+            "nhiều mặt",
+            "nhiều phía",
+            "khách quan",
+            "công bằng",
+            "cách làm cụ thể",
+            "đưa ra cách",
+            "gợi ý cách",
+            "hướng dẫn",
+            "làm mẫu"
+          ],
+          "goi_y": "Nhờ đoạn này, em thấy bài viết đáng tin hơn hay kém đi? Người viết còn đưa thêm câu nói mẫu nào?"
+        }
+      ],
+      "evidence": [
+        "Dĩ nhiên, không phải ý kiến nào cũng đáng được tôn trọng như nhau.",
+        "Tôn trọng cũng không có nghĩa là phải đồng ý."
+      ],
+      "explanation": "Đoạn này đặt giới hạn để ý kiến không bị hiểu sai, khiến lập luận chặt chẽ hơn và chỉ ra cách làm."
+    },
+    {
+      "id": "e7e71007-95a0-5058-a1f6-d8c52ac1838d",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Lớp em đang bàn một việc mà em không đồng tình với số đông. Em sẽ nói thế nào để vừa giữ ý kiến của mình vừa tôn trọng các bạn? Viết 5–7 dòng, có câu nói cụ thể và lí do.",
+      "rubric": [
+        {
+          "y": "Có câu nói cụ thể, vừa nêu ý mình vừa tôn trọng bạn",
+          "tu_khoa": [
+            "mình nghĩ",
+            "mình thấy",
+            "mình hiểu",
+            "mình đồng ý",
+            "mình vẫn",
+            "em nghĩ",
+            "tớ nghĩ",
+            "tớ thấy",
+            "các bạn nói đúng",
+            "bạn nói đúng",
+            "hay là",
+            "có thể nào"
+          ],
+          "goi_y": "Hãy thử viết đúng câu em sẽ nói ra. Em mở đầu bằng gì để bạn chịu nghe?"
+        },
+        {
+          "y": "Giải thích vì sao chọn cách nói ấy",
+          "tu_khoa": [
+            "bởi vì",
+            "vì nếu",
+            "vì như thế",
+            "vì như vậy",
+            "vì khi",
+            "để các bạn",
+            "để không",
+            "để mọi người",
+            "như vậy sẽ",
+            "tránh làm",
+            "không làm tổn thương"
+          ],
+          "goi_y": "Cách nói ấy giúp cuộc bàn bạc đi tới đâu, so với việc im lặng hoặc cãi lại?"
+        }
+      ],
+      "evidence": [
+        "Tôn trọng cũng không có nghĩa là phải đồng ý."
+      ],
+      "explanation": "Đoạn viết cần câu nói cụ thể, giữ được ý kiến riêng mà vẫn tôn trọng người khác, kèm lí do."
+    }
+  ]
+}

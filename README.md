@@ -79,10 +79,13 @@ cd web && npm test                   # xếp mức, lên/xuống cấp, ôn 1-3-
 | `DATABASE_URL` | PostgreSQL |
 | `READCLUE_ADDR` | Địa chỉ nghe, mặc định `127.0.0.1:8090` |
 | `READCLUE_WEB_DIR` | Thư mục web đã build; bỏ trống khi chạy `npm run dev` |
-| `READCLUE_LLM_URL`, `READCLUE_LLM_MODEL`, `READCLUE_LLM_API_KEY` | Mô hình chuẩn OpenAI (llama.cpp, vLLM, Ollama, Gemini…) để chấm trả lời ngắn và soạn nháp câu hỏi. Bỏ trống: chỉ chấm theo từ khoá rubric |
+| `READCLUE_LLM_MODE` | `local`: mô hình tự chạy. `provider`: dịch vụ của một hãng. Bỏ trống: như trước khi có chế độ, và chỉ chấm theo từ khoá nếu không đặt địa chỉ |
+| `READCLUE_LLM_PROVIDER` | Hãng khi dùng `provider`: `qwen` (đang chọn, `qwen4-35b-a3b`), `claude`, `gpt`, `gemini`, `grok`, `deepseek`, hoặc `khac` (chuẩn OpenAI, tự đặt địa chỉ) |
+| `READCLUE_LLM_URL`, `READCLUE_LLM_MODEL`, `READCLUE_LLM_API_KEY` | Địa chỉ (chỉ cho `local` và `khac`), tên mô hình, khoá. Ví dụ từng hãng ở `server/.env.example` |
 | `READCLUE_REVIEWER_KEY` | Khoá vào trang duyệt kho câu hỏi (≥ 12 ký tự). Bỏ trống: tắt trang duyệt |
 | `READCLUE_FIREBASE_PROJECT_ID` | Đăng nhập giáo viên bằng Google. Dự án ReadClue: `vietreadclue`. Đặt biến này thì chỉ nhận đăng nhập Google |
 | `READCLUE_DEV_AUTH` | `1`: đăng nhập thử theo tên, không kiểm Google. Chỉ dùng trên máy phát triển, bị bỏ qua khi đã có Firebase |
+| `READCLUE_TUTOR`, `READCLUE_VOICE_URL` | Hỏi cô ảo 1-1 (mặc định tắt) và địa chỉ máy đọc, máy nghe trong mạng riêng. Xem [docs/huong-thay-co-ao.md](docs/huong-thay-co-ao.md) |
 | `READCLUE_ATTEMPT_SECRET` | Khoá ký mã lần làm của vòng sửa (≥ 32 byte). Bỏ trống: khoá ngẫu nhiên, khởi động lại thì học sinh mất quyền sửa bài đang làm dở |
 
 ### Đăng nhập Google cho giáo viên

@@ -10,77 +10,114 @@
   "body": "Khắc khoải đưa sầu giọng lửng lơ,\nẤy hồn Thục đế thác bao giờ?\nNăm canh máu chảy đêm hè vắng,\nSáu khắc hồn tan bóng nguyệt mờ.\nCó phải tiếc xuân mà đứng gọi,\nHay là nhớ nước vẫn nằm mơ?\nThâu đêm ròng rã kêu ai đó,\nGiục khách giang hồ dạ ngẩn ngơ.",
   "questions": [
     {
-      "id": "f4c4b04d-15ca-52af-9809-e5367d61d25f",
+      "id": "411d967c-010b-5e94-8c18-1906436f6b45",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
-      "prompt": "Tiếng cuốc trong bài vang lên vào lúc nào?",
-      "choices": [
-        "Đêm hè",
-        "Sáng mùa xuân",
-        "Chiều thu",
-        "Trưa đông"
+      "prompt": "Tiếng cuốc trong bài thơ vang lên vào lúc nào? Ghi lại hai từ ngữ cho biết điều đó.",
+      "rubric": [
+        {
+          "y": "Ban đêm, đêm hè",
+          "tu_khoa": [
+            "ban đêm",
+            "đêm hè",
+            "suốt đêm",
+            "đêm khuya",
+            "trong đêm",
+            "về đêm",
+            "cả đêm",
+            "thâu đêm"
+          ],
+          "goi_y": "Đó là buổi nào trong ngày, mùa nào trong năm?"
+        },
+        {
+          "y": "Hai từ ngữ chỉ thời gian trong bài",
+          "tu_khoa": [
+            "năm canh",
+            "đêm hè",
+            "sáu khắc",
+            "nguyệt mờ",
+            "thâu đêm"
+          ],
+          "goi_y": "Đọc lại dòng thứ ba, thứ tư và thứ bảy.",
+          "so_can": 2
+        }
       ],
-      "answer_index": 0,
       "evidence": [
-        "Năm canh máu chảy đêm hè vắng"
+        "Năm canh máu chảy đêm hè vắng",
+        "Thâu đêm ròng rã kêu ai đó"
       ],
-      "explanation": "Dòng thơ thứ ba nêu rõ thời gian.",
-      "choice_explanations": [
-        null,
-        "“Tiếc xuân” là điều nhà thơ hỏi, không phải thời gian nghe cuốc kêu.",
-        "Bài không nhắc tới mùa thu.",
-        "Bài không nhắc tới mùa đông."
-      ]
+      "explanation": "Các từ ngữ năm canh, đêm hè, sáu khắc, thâu đêm cho biết cuốc kêu suốt đêm hè."
     },
     {
-      "id": "d4110add-ac7a-5769-a4a8-5187979e11e4",
+      "id": "7722e69c-05c1-566b-a290-63657b86f86e",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
-      "prompt": "Bài thơ được viết theo thể thơ nào?",
-      "choices": [
-        "Lục bát",
-        "Thơ tự do",
-        "Thất ngôn bát cú",
-        "Thất ngôn tứ tuyệt"
+      "prompt": "Nhà thơ dùng biện pháp tu từ nào trong hai dòng “Có phải tiếc xuân mà đứng gọi, / Hay là nhớ nước vẫn nằm mơ?”",
+      "rubric": [
+        {
+          "y": "Câu hỏi tu từ (hoặc nhân hoá con cuốc)",
+          "tu_khoa": [
+            "câu hỏi tu từ",
+            "hỏi tu từ",
+            "nhân hoá",
+            "nhân hóa"
+          ],
+          "goi_y": "Hai dòng này kết thúc bằng dấu gì? Con chim được nói tới như một ai?"
+        }
       ],
-      "answer_index": 2,
+      "evidence": [
+        "Có phải tiếc xuân mà đứng gọi",
+        "Hay là nhớ nước vẫn nằm mơ?"
+      ],
+      "explanation": "Hai câu hỏi không cần lời đáp; con cuốc cũng được gán cho nỗi tiếc, nỗi nhớ của con người."
+    },
+    {
+      "id": "bf93aa6b-0cf9-5aa1-a1ba-f65e563c48eb",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Từ “khắc khoải” ở dòng thơ đầu gợi tiếng cuốc kêu như thế nào và mở ra tâm trạng gì?",
+      "rubric": [
+        {
+          "y": "Tiếng kêu kéo dài, da diết, không yên",
+          "tu_khoa": [
+            "kéo dài",
+            "da diết",
+            "dai dẳng",
+            "lặp đi lặp lại",
+            "triền miên",
+            "không dứt",
+            "không ngừng",
+            "không yên",
+            "liên tục",
+            "từng hồi"
+          ],
+          "goi_y": "Em hình dung tiếng kêu ấy một lần rồi thôi hay ra sao?"
+        },
+        {
+          "y": "Tâm trạng buồn thương, lo âu",
+          "tu_khoa": [
+            "buồn thương",
+            "buồn bã",
+            "nỗi buồn",
+            "lo âu",
+            "u sầu",
+            "đau đáu",
+            "thương nhớ",
+            "trăn trở",
+            "day dứt",
+            "xót xa",
+            "bồn chồn"
+          ],
+          "goi_y": "Nghe âm thanh như vậy trong đêm, lòng người nghe thế nào?"
+        }
+      ],
       "evidence": [
         "Khắc khoải đưa sầu giọng lửng lơ"
       ],
-      "explanation": "Bài có tám dòng, mỗi dòng bảy chữ.",
-      "choice_explanations": [
-        "Thể này xen kẽ dòng sáu và dòng tám chữ.",
-        "Các dòng trong bài đều nhau và có luật.",
-        null,
-        "Thể này chỉ có bốn dòng."
-      ]
-    },
-    {
-      "id": "b32055a3-3dbe-57d7-b6ba-95ad821395ac",
-      "origin": "ai",
-      "kind": "mcq",
-      "skill": "thong_hieu",
-      "prompt": "Theo truyền thuyết, vua nước Thục mất nước, chết hoá thành chim cuốc. Việc nhắc “hồn Thục đế” gợi điều gì?",
-      "choices": [
-        "Niềm vui được làm vua",
-        "Nỗi đau mất nước",
-        "Ước mơ được bay",
-        "Nỗi sợ bóng đêm"
-      ],
-      "answer_index": 1,
-      "evidence": [
-        "Ấy hồn Thục đế thác bao giờ?",
-        "Hay là nhớ nước vẫn nằm mơ?"
-      ],
-      "explanation": "Điển tích gắn tiếng cuốc với người mất nước; nhà thơ sống lúc nước ta rơi vào tay thực dân Pháp.",
-      "choice_explanations": [
-        "Giọng thơ buồn, “đưa sầu”, không có niềm vui.",
-        null,
-        "Bài không nói tới mong ước này.",
-        "Đêm vắng làm nền cho tiếng kêu, không phải điều gây sợ."
-      ]
+      "explanation": "“Khắc khoải” vừa tả tiếng kêu đều đều, da diết, vừa gợi nỗi buồn lo không yên trong lòng người nghe."
     },
     {
       "id": "137a5e10-07e0-5d13-8096-6577ce57c4c8",

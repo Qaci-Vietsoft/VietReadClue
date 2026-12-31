@@ -11,78 +11,113 @@
   "body": "Cuối hành lang tầng hai có một tủ sách không khoá. Trên cánh tủ dán tờ giấy: “Lấy một cuốn, trả một cuốn.” Không ai biết tủ có từ bao giờ.\nVy hay ghé vào giờ ra chơi. Em để ý trong mỗi cuốn đều kẹp một mẩu giấy nhỏ, chữ nghiêng nghiêng, ghi vài dòng về cuốn sách. Có mẩu viết: “Đọc chậm trang 40 nhé.” Có mẩu chỉ hỏi: “Nếu là em, em có tha thứ không?” Vy bắt đầu viết câu trả lời ở mặt sau rồi kẹp lại. Tuần sau, dưới dòng chữ của em có thêm một câu hỏi khác.\nVy đoán người viết là cô thư viện, nhưng cô lắc đầu. Em đoán là một anh chị lớp trên. Cả lớp chia nhau rình suốt một tuần mà chẳng thấy ai.\nHôm tổng vệ sinh cuối năm, Vy ở lại muộn. Bác Lâm bảo vệ đi khoá cửa từng phòng. Đến tủ sách, bác dừng lại, đeo kính, rút trong túi áo ra một mẩu giấy. Bác viết chậm lắm, vừa viết vừa mấp máy môi.\nVy nép sau cột, không lên tiếng. Bác đi rồi, em mới mở cuốn sách ra. Mẩu giấy ghi: “Hồi nhỏ bác phải nghỉ học sớm. Nhờ các cháu trả lời mà bác đọc được nhiều hơn.”\nTối đó Vy chọn mãi trên giá sách nhà mình. Sáng hôm sau, trong tủ có thêm một cuốn mới, kẹp mẩu giấy nắn nót: “Bác đọc chậm trang 12 nhé.”",
   "questions": [
     {
-      "id": "499aac69-cfe6-5847-a183-93b237d914a9",
+      "id": "dce83022-1972-5734-8188-8577c10fbc49",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
-      "prompt": "Trên cánh tủ sách dán dòng chữ nào?",
-      "choices": [
-        "Đọc chậm trang 40 nhé",
-        "Nếu là em, em có tha thứ không?",
-        "Bác đọc chậm trang 12 nhé",
-        "Lấy một cuốn, trả một cuốn"
+      "prompt": "Trong mỗi cuốn sách ở tủ có kẹp thứ gì? Cuối cùng Vy biết ai là người viết?",
+      "rubric": [
+        {
+          "y": "Một mẩu giấy nhỏ ghi vài dòng về cuốn sách",
+          "tu_khoa": [
+            "mẩu giấy",
+            "tờ giấy",
+            "giấy nhỏ"
+          ],
+          "goi_y": "Đọc câu thứ hai của đoạn hai."
+        },
+        {
+          "y": "Bác Lâm bảo vệ",
+          "tu_khoa": [
+            "bác lâm",
+            "bảo vệ"
+          ],
+          "goi_y": "Hôm tổng vệ sinh, Vy nhìn thấy người nào dừng lại bên tủ?"
+        }
       ],
-      "answer_index": 3,
       "evidence": [
-        "Trên cánh tủ dán tờ giấy: “Lấy một cuốn, trả một cuốn.”"
+        "trong mỗi cuốn đều kẹp một mẩu giấy nhỏ",
+        "Bác Lâm bảo vệ đi khoá cửa từng phòng"
       ],
-      "explanation": "Câu thứ hai của truyện ghi rõ tờ giấy dán trên cánh tủ.",
-      "choice_explanations": [
-        "Dòng này nằm trong một mẩu giấy kẹp trong sách.",
-        "Đây là câu hỏi viết trong một mẩu giấy khác.",
-        "Dòng này do Vy viết ở cuối truyện.",
-        null
-      ]
+      "explanation": "Mỗi cuốn sách kẹp một mẩu giấy nhỏ, người viết là bác Lâm bảo vệ."
     },
     {
-      "id": "d92d4d27-e1b7-58b1-9ed7-dba546934f0e",
+      "id": "7a992897-5355-5f3a-b132-80d6c5a8cc61",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
-      "prompt": "Ai là người viết những mẩu giấy kẹp trong sách?",
-      "choices": [
-        "Bác Lâm bảo vệ",
-        "Cô thư viện",
-        "Một anh chị lớp trên",
-        "Bạn cùng lớp của Vy"
+      "prompt": "Trong mẩu giấy cuối cùng, bác Lâm kể điều gì về mình?",
+      "rubric": [
+        {
+          "y": "Hồi nhỏ bác phải nghỉ học sớm",
+          "tu_khoa": [
+            "nghỉ học",
+            "bỏ học",
+            "thôi học"
+          ],
+          "goi_y": "Chuyện gì xảy ra với bác hồi nhỏ?"
+        },
+        {
+          "y": "Nhờ các cháu trả lời mà bác đọc được nhiều hơn",
+          "tu_khoa": [
+            "đọc được nhiều hơn",
+            "đọc nhiều hơn",
+            "đọc được nhiều",
+            "các cháu trả lời",
+            "nhờ các cháu"
+          ],
+          "goi_y": "Những câu hồi đáp của học sinh đem lại gì cho bác?"
+        }
       ],
-      "answer_index": 0,
       "evidence": [
-        "Bác Lâm bảo vệ đi khoá cửa từng phòng",
-        "rút trong túi áo ra một mẩu giấy"
+        "Hồi nhỏ bác phải nghỉ học sớm.",
+        "Nhờ các cháu trả lời mà bác đọc được nhiều hơn."
       ],
-      "explanation": "Hôm ở lại muộn, Vy thấy bác Lâm viết và kẹp mẩu giấy vào sách.",
-      "choice_explanations": [
-        null,
-        "Vy từng đoán như vậy, nhưng cô lắc đầu.",
-        "Đó chỉ là lời đoán của Vy.",
-        "Cả lớp còn chia nhau rình để tìm người viết."
-      ]
+      "explanation": "Bác kể hồi nhỏ phải nghỉ học sớm và nhờ các cháu trả lời mà đọc được nhiều hơn."
     },
     {
-      "id": "553f8101-872c-589f-a638-acd941dca3e3",
+      "id": "b14fded9-9b03-5a83-b120-1a4c93f300f8",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "thong_hieu",
-      "prompt": "Vì sao Vy nép sau cột mà không lên tiếng?",
-      "choices": [
-        "Vì Vy sợ bị phạt do ở lại muộn",
-        "Vì Vy muốn giữ riêng điều bí mật và tôn trọng bác",
-        "Vì Vy không nhận ra bác",
-        "Vì Vy đang chơi trốn tìm"
+      "prompt": "Khi thấy bác Lâm viết mẩu giấy, Vy “nép sau cột, không lên tiếng”. Theo em, vì sao Vy làm như vậy?",
+      "rubric": [
+        {
+          "y": "Vy tế nhị, không muốn bác ngại, muốn giữ bí mật cho bác",
+          "tu_khoa": [
+            "tế nhị",
+            "bác ngại",
+            "bác ngượng",
+            "bác xấu hổ",
+            "giữ bí mật",
+            "làm phiền",
+            "giật mình",
+            "không muốn bác",
+            "bác không muốn",
+            "ý tứ"
+          ],
+          "goi_y": "Nếu Vy gọi to lên lúc ấy, bác sẽ cảm thấy thế nào?"
+        },
+        {
+          "y": "Vy bất ngờ, xúc động trước điều vừa thấy",
+          "tu_khoa": [
+            "bất ngờ",
+            "xúc động",
+            "ngạc nhiên",
+            "cảm động",
+            "trân trọng",
+            "tôn trọng",
+            "sửng sốt",
+            "quý bác",
+            "thương bác"
+          ],
+          "goi_y": "Người Vy tìm suốt bấy lâu hoá ra là bác. Trong lòng Vy có thể có điều gì?"
+        }
       ],
-      "answer_index": 1,
       "evidence": [
-        "Vy nép sau cột, không lên tiếng",
-        "Bác đi rồi, em mới mở cuốn sách ra"
+        "Vy nép sau cột, không lên tiếng"
       ],
-      "explanation": "Vy đợi bác đi rồi mới đọc và trả lời bằng một mẩu giấy khác: em giữ gìn niềm vui thầm lặng của bác.",
-      "choice_explanations": [
-        "Truyện không nói tới việc phạt; hôm ấy là ngày tổng vệ sinh.",
-        null,
-        "Truyện gọi rõ tên bác Lâm.",
-        "Không có trò chơi nào trong đoạn này."
-      ]
+      "explanation": "Vy vừa bất ngờ, xúc động, vừa tế nhị giữ im lặng để bác không ngại."
     },
     {
       "id": "5a0414e9-ff6d-5808-aaef-0ebc568c82c0",

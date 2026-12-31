@@ -31,7 +31,7 @@ Lập ngày 18/12/2026 từ `docs/product-brief.md`. Phần **Xong khi** và **T
 
 | Ticket | Việc | Ai làm | Ước lượng | Phụ thuộc | Trạng thái | Người nhận / PR |
 |---|---|---|---|---|---|---|
-| [T07](T07-bai-luyen-kieu-de-thi-4-5-cau-trac-nghiem-khoi-dong-tra.md) | Bài luyện kiểu đề thi: 4–5 câu, trắc nghiệm khởi động + trả lời ngắn | Agent | 2 ngày | T03, T06 | Đang làm | agent, nhánh `feat/p0-khung` |
+| [T07](T07-bai-luyen-kieu-de-thi-4-5-cau-trac-nghiem-khoi-dong-tra.md) | Bài luyện kiểu đề thi: 5 câu tự luận | Agent | 2 ngày | T03, T06 | Đang làm | agent, nhánh `feat/p0-khung` |
 | [T08](T08-smart-highlight-to-cau-can-cu-va-hien-doan-can-cu-dung.md) | Smart Highlight: tô câu căn cứ và hiện đoạn căn cứ đúng khi sai | Agent | 2–3 ngày | T07 | Đang làm | agent, nhánh `feat/p0-khung` |
 | [T09](T09-cham-tra-loi-ngan-theo-rubric-phan-hoi-goi-mo-qua-llm-g.md) | Chấm trả lời ngắn theo rubric, phản hồi gợi mở (qua llm-gateway + pii-shield) | Agent | 2–3 ngày | T05, T07 | Đang làm | agent, nhánh `feat/p0-khung` |
 | [T12](T12-bai-xep-muc-8-cau-len-xuong-cap-theo-nguong.md) | Bài xếp mức 8 câu, lên/xuống cấp theo ngưỡng | Agent | 2 ngày | T07 | Đang làm | agent, nhánh `feat/p0-khung` |
@@ -77,7 +77,7 @@ Lập ngày 18/12/2026 từ `docs/product-brief.md`. Phần **Xong khi** và **T
 | T04 | Công thức tạm (độ dài câu, tỉ lệ âm tiết ít gặp, độ dài văn bản) | Hiệu chỉnh với ViMMRC 2.0; thay danh sách âm tiết thông dụng bằng bảng tần suất |
 | T05 | Lời nhắc soạn câu hỏi 3 mức, đường `/api/review/passages/:id/draft-questions` (luôn vào nháp) | Bộ đo chất lượng; chạy thử với mô hình thật |
 | T06 | Trang `/duyet`: sửa câu hỏi, đáp án, rubric, căn cứ; duyệt/nháp/loại; khoá duyệt riêng | Ghi lịch sử sửa |
-| T07 | Bài luyện 4–5 câu, trắc nghiệm + trả lời ngắn | |
+| T07 | Bài luyện 5 câu tự luận | |
 | T08 | Bấm câu để tô căn cứ; sau khi nộp tô vàng căn cứ đúng; neo bằng số câu + trích dẫn | Tô một phần câu (chọn cụm từ) |
 | T09 | Chấm theo từ khoá rubric (không dấu vẫn khớp) + mô hình qua gateway nếu có cấu hình; góp ý gợi mở | Đo độ khớp với điểm giáo viên chấm |
 | T10 | Tạo lớp, mã lớp 6 ký tự, khoá giáo viên, vào lớp bằng biệt danh, giao bài có hạn | |

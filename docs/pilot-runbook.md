@@ -13,6 +13,8 @@
 3. Dựng bản thử nghiệm riêng (cơ sở dữ liệu riêng, **không** đặt `READCLUE_DEMO_MODE`). Đặt `READCLUE_POLICY_VERSION`, `READCLUE_POLICY_APPROVED_ON` theo văn bản duyệt và `READCLUE_PILOT_KEY` (ít nhất 12 ký tự).
 4. Kiểm `/api/health` có `demo: false`; `/chinh-sach` hiện đúng phiên bản và ngày.
 5. Hai đề trước/sau đã được giáo viên Ngữ văn duyệt. Trong lúc thử nghiệm, hai đề này tự ẩn khỏi Kho đề chung.
+6. Các bài sẽ giao trong ngày 2–13 đã được duyệt đủ 5 câu tự luận (phiếu: `content/PHIEU-DUYET.md`). Bài chưa duyệt đủ chỉ có 1 hoặc 2 câu.
+7. Nói trước với thầy cô: máy chấm theo từ khoá, em trả lời đúng bằng từ khác có thể bị chấm thiếu. Thầy cô xem lại ý bị chấm "chưa đạt" trước khi bấm "Duyệt xong".
 
 > Chưa đặt phiên bản chính sách thì máy chủ vẫn chấm bài nhưng **không lưu bài của lớp nào**, kể cả lớp đang dùng từ trước.
 

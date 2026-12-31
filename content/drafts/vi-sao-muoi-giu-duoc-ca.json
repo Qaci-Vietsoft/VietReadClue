@@ -11,77 +11,107 @@
   "body": "Một con cá tươi để ngoài trời nóng chỉ nửa ngày đã có mùi. Cũng con cá ấy đem ướp muối rồi phơi khô thì cất được nhiều tháng. Người đi biển biết cách này từ rất lâu, trước khi có tủ lạnh. Vậy muối đã làm gì?\nCá hỏng chủ yếu do vi khuẩn. Chúng sinh sôi rất nhanh trong thịt cá vì ở đó vừa có chất dinh dưỡng, vừa có nhiều nước. Không có nước, vi khuẩn không lớn lên được.\nKhi ta xát muối lên cá, nước từ trong thịt cá bị rút ra ngoài, hoà với muối thành nước mặn. Thịt cá vì thế săn lại. Muối cũng rút nước ra khỏi chính các vi khuẩn, làm phần lớn chúng ngừng phát triển hoặc chết. Đem phơi nắng, cá mất thêm nước nên càng để được lâu.\nMuối còn giúp người Việt làm ra nước mắm. Người ta trộn cá với muối theo tỉ lệ nhất định rồi ủ trong thùng, chum nhiều tháng. Lượng muối lớn ngăn các vi khuẩn gây thối. Trong khi đó, các men có sẵn trong ruột cá từ từ phân giải chất đạm, tạo nên thứ nước màu cánh gián, thơm và đậm vị.\nTuy vậy, ăn mặn thường xuyên không tốt cho sức khoẻ, nhất là với tim mạch. Cá khô, cá muối nên được ngâm bớt mặn trước khi nấu và chỉ nên ăn vừa phải. Muối là người giữ của giỏi, nhưng không phải thứ càng nhiều càng tốt.",
   "questions": [
     {
-      "id": "34bed707-0f03-5101-8ebd-9063c3f5029c",
+      "id": "46a042fb-02b7-5927-9d79-1b490c59f274",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
-      "prompt": "Theo văn bản, cá hỏng chủ yếu do đâu?",
-      "choices": [
-        "Do vi khuẩn",
-        "Do ánh trăng",
-        "Do muối",
-        "Do gió biển"
+      "prompt": "Theo văn bản, cá hỏng chủ yếu do đâu? Vì sao thứ ấy sinh sôi rất nhanh trong thịt cá?",
+      "rubric": [
+        {
+          "y": "Do vi khuẩn",
+          "tu_khoa": [
+            "vi khuẩn"
+          ],
+          "goi_y": "Đọc câu đầu đoạn hai."
+        },
+        {
+          "y": "Vì thịt cá có chất dinh dưỡng và nhiều nước",
+          "tu_khoa": [
+            "dinh dưỡng",
+            "nhiều nước",
+            "có nước"
+          ],
+          "goi_y": "Trong thịt cá có sẵn hai thứ gì?"
+        }
       ],
-      "answer_index": 0,
       "evidence": [
-        "Cá hỏng chủ yếu do vi khuẩn"
+        "Cá hỏng chủ yếu do vi khuẩn",
+        "ở đó vừa có chất dinh dưỡng, vừa có nhiều nước"
       ],
-      "explanation": "Câu mở đầu đoạn hai nêu nguyên nhân này.",
-      "choice_explanations": [
-        null,
-        "Văn bản không nhắc tới ánh trăng.",
-        "Muối giúp cá để được lâu.",
-        "Văn bản không nói gió làm cá hỏng."
-      ]
+      "explanation": "Vi khuẩn sinh sôi nhanh vì thịt cá có chất dinh dưỡng và nhiều nước."
     },
     {
-      "id": "7cad2412-a78d-59ea-9aa9-b50364465c08",
+      "id": "2b456003-65de-5657-bee0-52b15d8a6705",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
-      "prompt": "Trong khi ủ nước mắm, cái gì phân giải chất đạm của cá?",
-      "choices": [
-        "Nước mưa rơi vào thùng ủ",
-        "Ánh nắng chiếu vào chum",
-        "Các vi khuẩn gây thối",
-        "Các men có sẵn trong ruột cá"
+      "prompt": "Khi xát muối lên cá, muối tác động thế nào tới thịt cá?",
+      "rubric": [
+        {
+          "y": "Rút nước ra, làm thịt săn lại",
+          "tu_khoa": [
+            "rút nước",
+            "bị rút",
+            "rút ra",
+            "hút nước",
+            "mất nước",
+            "săn lại"
+          ],
+          "goi_y": "Đọc hai câu đầu đoạn ba: thứ gì trong thịt cá đi ra ngoài?"
+        }
       ],
-      "answer_index": 3,
       "evidence": [
-        "các men có sẵn trong ruột cá từ từ phân giải chất đạm"
+        "nước từ trong thịt cá bị rút ra ngoài"
       ],
-      "explanation": "Đoạn bốn giải thích quá trình này.",
-      "choice_explanations": [
-        "Văn bản không nhắc tới nước mưa.",
-        "Ánh nắng được nhắc ở cách làm cá khô.",
-        "Lượng muối lớn đã ngăn nhóm này lại.",
-        null
-      ]
+      "explanation": "Muối rút nước từ trong thịt cá ra ngoài nên thịt cá săn lại."
     },
     {
-      "id": "5cad066a-f86e-5502-84db-f823827e01c4",
+      "id": "6ba36867-fbce-5b4e-b4f1-548b8e576820",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "thong_hieu",
-      "prompt": "Vì sao cá ướp muối rồi còn đem phơi nắng thì để được lâu hơn?",
-      "choices": [
-        "Vì nắng làm cá đổi màu",
-        "Vì cá mất thêm nước, vi khuẩn càng khó phát triển",
-        "Vì nắng làm muối tan hết",
-        "Vì cá có thêm chất dinh dưỡng"
+      "prompt": "Có người chỉ rắc một chút muối lên cá rồi để ngoài trời nóng, hôm sau cá vẫn hỏng. Dựa vào đoạn hai và đoạn ba, em hãy giải thích vì sao.",
+      "rubric": [
+        {
+          "y": "Ít muối thì chỉ rút được ít nước, cá còn nhiều nước",
+          "tu_khoa": [
+            "còn nước",
+            "vẫn còn nước",
+            "vẫn còn nhiều nước",
+            "còn nhiều nước",
+            "không rút hết",
+            "chưa rút hết",
+            "rút ít nước",
+            "rút được ít",
+            "không đủ muối",
+            "muối không đủ",
+            "quá ít muối",
+            "ít muối"
+          ],
+          "goi_y": "Lượng muối nhỏ có lấy đi được phần lớn nước trong thịt cá không?"
+        },
+        {
+          "y": "Vi khuẩn vẫn sinh sôi",
+          "tu_khoa": [
+            "vẫn sinh sôi",
+            "vẫn phát triển",
+            "vẫn sống",
+            "vẫn lớn",
+            "tiếp tục sinh sôi",
+            "tiếp tục phát triển",
+            "không ngăn được",
+            "chưa chết",
+            "không chết",
+            "sinh sôi được",
+            "phát triển được"
+          ],
+          "goi_y": "Khi thịt cá vẫn ẩm, những sinh vật nhỏ xíu làm hỏng cá sẽ ra sao?"
+        }
       ],
-      "answer_index": 1,
       "evidence": [
-        "Đem phơi nắng, cá mất thêm nước nên càng để được lâu",
         "Không có nước, vi khuẩn không lớn lên được"
       ],
-      "explanation": "Phải nối hai thông tin: phơi làm cá bớt nước, mà vi khuẩn cần nước để sống.",
-      "choice_explanations": [
-        "Văn bản không coi màu cá là lí do.",
-        null,
-        "Văn bản không nói điều này.",
-        "Phơi không thêm chất dinh dưỡng cho cá."
-      ]
+      "explanation": "Một chút muối không rút đủ nước ra khỏi thịt cá, nên vi khuẩn vẫn sinh sôi và làm hỏng cá."
     },
     {
       "id": "8b536c8c-e1e9-51a2-825f-656f97855e3d",
@@ -91,26 +121,36 @@
       "prompt": "Câu cuối viết: “Muối là người giữ của giỏi, nhưng không phải thứ càng nhiều càng tốt.” Em hiểu câu này như thế nào?",
       "rubric": [
         {
-          "y": "Muối giúp bảo quản thức ăn được lâu",
+          "y": "Muối giúp bảo quản thức ăn",
           "tu_khoa": [
             "bảo quản",
             "giữ được lâu",
-            "để được lâu",
+            "giữ thức ăn",
             "không bị hỏng",
             "khỏi hỏng",
-            "lâu hỏng"
+            "lâu hỏng",
+            "không bị thối",
+            "không bị ôi",
+            "cất được lâu"
           ],
           "goi_y": "“Của” ở đây là cá. Muối giúp gì cho cá?"
         },
         {
-          "y": "Ăn quá mặn có hại, cần dùng vừa phải",
+          "y": "Dùng quá nhiều thì có hại cho người ăn",
           "tu_khoa": [
-            "vừa phải",
             "có hại",
-            "không tốt",
-            "tim mạch",
-            "sức khỏe",
-            "hạn chế"
+            "gây hại",
+            "hại cho",
+            "gây bệnh",
+            "bị bệnh",
+            "cao huyết áp",
+            "đau tim",
+            "bệnh tim",
+            "hạn chế",
+            "điều độ",
+            "không nên ăn mặn",
+            "không ăn quá mặn",
+            "ăn nhạt"
           ],
           "goi_y": "Đọc lại câu ngay đầu đoạn cuối: người viết nhắc ta điều gì khi ăn?"
         }
@@ -131,29 +171,40 @@
         {
           "y": "Giới thiệu một cách cụ thể",
           "tu_khoa": [
-            "phơi",
             "muối dưa",
             "muối cà",
             "hun khói",
             "tủ lạnh",
-            "ngâm",
-            "sấy",
-            "làm mắm"
+            "tủ đá",
+            "ngăn đá",
+            "sấy khô",
+            "phơi khô",
+            "gác bếp",
+            "làm mắm",
+            "làm mứt",
+            "ngâm đường",
+            "ngâm giấm",
+            "đóng hộp"
           ],
           "goi_y": "Em nhớ món gì trong bếp nhà mình để được lâu?"
         },
         {
-          "y": "Giải thích dựa vào kiến thức trong bài",
+          "y": "Giải thích vì sao cách ấy ngăn được sự hỏng",
           "tu_khoa": [
-            "vi khuẩn",
             "mất nước",
-            "rút nước",
+            "hết nước",
             "ít nước",
-            "khô",
-            "lạnh",
-            "chậm phát triển"
+            "chậm phát triển",
+            "không phát triển",
+            "không sinh sôi",
+            "khó sinh sôi",
+            "khó sống",
+            "bị diệt",
+            "diệt vi khuẩn",
+            "ngăn vi khuẩn",
+            "chậm lại"
           ],
-          "goi_y": "Cách ấy ngăn thứ gây hỏng thức ăn ra sao?"
+          "goi_y": "Cách ấy tác động ra sao tới thứ làm hỏng thức ăn?"
         }
       ],
       "evidence": [

@@ -11,77 +11,102 @@
   "body": "Bố đi làm xa, để lại cho Tân chiếc xe đạp cũ. Khung xe tróc sơn từng mảng, chuông kêu không ra tiếng, mỗi lần đạp thì xích kêu lạch cạch. Tân ngượng, sáng nào cũng dựng xe tận gốc bàng cuối sân trường cho khuất mắt các bạn.\nMột chiều tan học, trời đổ mưa. Bé Hoa lớp dưới đứng nép ở cổng, tay ôm chiếc cặp ướt, mắt ngóng ra đường. Nhà em ở tận xóm Đình, mẹ em ốm nên không ai đón.\nTân ngần ngừ một lúc rồi dắt xe ra. “Lên đi, anh chở. Xe anh hơi ồn đấy.”\nHoa trèo lên, bám chặt vào yên. Con đường đất trơn như đổ mỡ. Lên dốc Đình, Tân phải nhổm người mà đạp. Chiếc xe cũ kêu lạch cạch, nhưng không tuột xích lần nào. Yên sau được bố buộc thêm một miếng đệm bằng vải bạt, nước mưa trôi tuột đi, chỗ Hoa ngồi vẫn khô.\nLúc ấy Tân mới nhớ ra. Đêm trước hôm đi, bố ngồi rất lâu ngoài hiên với cái đèn pin, tra dầu từng mắt xích, buộc đi buộc lại miếng đệm. Tân hỏi bố làm gì, bố chỉ bảo: “Cho chắc.”\nSáng hôm sau, Tân dựng xe ngay hàng đầu, cạnh cổng trường. Có bạn hỏi xe ai mà cũ thế. Tân đáp: “Xe bố tớ.”",
   "questions": [
     {
-      "id": "9c1525db-8edf-56f3-8c73-f4095da05767",
+      "id": "181740a3-cbec-5224-8c8d-af9cd5ea8684",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
-      "prompt": "Những ngày đầu, Tân dựng xe ở đâu?",
-      "choices": [
-        "Ngay hàng đầu, cạnh cổng trường",
-        "Dưới gốc bàng cuối sân trường",
-        "Ngoài hiên nhà",
-        "Ở nhà bé Hoa"
+      "prompt": "Ghi lại hai chi tiết cho thấy chiếc xe đạp của bố đã cũ.",
+      "rubric": [
+        {
+          "y": "Hai chi tiết tả chiếc xe",
+          "tu_khoa": [
+            "tróc sơn",
+            "không ra tiếng",
+            "lạch cạch"
+          ],
+          "goi_y": "Đọc câu thứ hai của truyện.",
+          "so_can": 2
+        }
       ],
-      "answer_index": 1,
       "evidence": [
-        "dựng xe tận gốc bàng cuối sân trường"
+        "Khung xe tróc sơn từng mảng, chuông kêu không ra tiếng, mỗi lần đạp thì xích kêu lạch cạch"
       ],
-      "explanation": "Đoạn đầu kể Tân dựng xe tận gốc bàng cuối sân trường cho khuất mắt các bạn.",
-      "choice_explanations": [
-        "Đó là chỗ Tân dựng xe vào sáng cuối truyện, khi em đã nghĩ khác.",
-        null,
-        "Hiên nhà là nơi bố ngồi sửa xe ban đêm.",
-        "Tân chỉ chở Hoa về, không để xe ở đó."
-      ]
+      "explanation": "Khung xe tróc sơn, chuông kêu không ra tiếng, xích kêu lạch cạch."
     },
     {
-      "id": "83c41cc8-895d-59da-b065-a1c5c4132a28",
+      "id": "8d049518-c272-502c-8ac2-81867e0622b5",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
-      "prompt": "Vì sao chiều mưa hôm ấy bé Hoa chưa về được?",
-      "choices": [
-        "Hoa bị mất cặp",
-        "Hoa muốn đi xe của Tân",
-        "Mẹ ốm, không ai đón em",
-        "Hoa đang đợi bố"
+      "prompt": "Lúc đầu Tân dựng xe ở đâu? Sáng hôm sau buổi chiều mưa, Tân dựng xe ở đâu?",
+      "rubric": [
+        {
+          "y": "Lúc đầu: gốc bàng cuối sân trường",
+          "tu_khoa": [
+            "gốc bàng",
+            "cuối sân"
+          ],
+          "goi_y": "Đọc câu cuối đoạn một."
+        },
+        {
+          "y": "Về sau: ngay hàng đầu, cạnh cổng trường",
+          "tu_khoa": [
+            "hàng đầu",
+            "cạnh cổng",
+            "gần cổng"
+          ],
+          "goi_y": "Đọc câu đầu đoạn cuối."
+        }
       ],
-      "answer_index": 2,
       "evidence": [
-        "mẹ em ốm nên không ai đón"
+        "dựng xe tận gốc bàng cuối sân trường",
+        "Tân dựng xe ngay hàng đầu, cạnh cổng trường"
       ],
-      "explanation": "Truyện kể nhà Hoa ở xa, mẹ ốm nên không có người đón.",
-      "choice_explanations": [
-        "Hoa vẫn ôm chiếc cặp ướt trong tay.",
-        "Hoa đứng nép ở cổng trước khi Tân ngỏ lời chở.",
-        null,
-        "Truyện không nhắc tới bố của Hoa."
-      ]
+      "explanation": "Tân dựng xe ở gốc bàng cuối sân, về sau dựng ngay hàng đầu cạnh cổng trường."
     },
     {
-      "id": "a38a6234-22e9-5e70-bb0d-541905a06851",
+      "id": "a789a5dd-beb9-5a71-b9d9-e3e0030e5464",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "thong_hieu",
-      "prompt": "Câu trả lời “Xe bố tớ” ở cuối truyện cho thấy điều gì ở Tân?",
-      "choices": [
-        "Tân quý chiếc xe và tự hào về bố",
-        "Tân mong bố mua cho xe mới",
-        "Tân giận vì bạn chê chiếc xe cũ",
-        "Tân muốn khoe mình đạp xe giỏi"
+      "prompt": "Câu trả lời “Xe bố tớ” ở cuối truyện cho thấy Tân đã thay đổi như thế nào?",
+      "rubric": [
+        {
+          "y": "Tân không còn ngượng vì chiếc xe cũ",
+          "tu_khoa": [
+            "không còn ngượng",
+            "hết ngượng",
+            "không ngượng",
+            "không còn xấu hổ",
+            "hết xấu hổ",
+            "không xấu hổ",
+            "không ngại",
+            "không còn ngại",
+            "không giấu"
+          ],
+          "goi_y": "Đầu truyện, Tân muốn khuất mắt các bạn. Bây giờ thì sao?"
+        },
+        {
+          "y": "Tân tự hào, hiểu và trân trọng tình thương của bố",
+          "tu_khoa": [
+            "tự hào",
+            "hãnh diện",
+            "biết ơn",
+            "yêu bố",
+            "thương bố",
+            "hiểu bố",
+            "hiểu tình",
+            "hiểu ra",
+            "trân trọng",
+            "tình yêu của bố"
+          ],
+          "goi_y": "Vì sao bạn hỏi về chiếc xe mà Tân lại nhắc tới một người?"
+        }
       ],
-      "answer_index": 0,
       "evidence": [
-        "Tân dựng xe ngay hàng đầu, cạnh cổng trường",
-        "Xe bố tớ"
+        "Xe bố tớ."
       ],
-      "explanation": "Từ chỗ giấu xe, Tân dựng xe ở hàng đầu và nói rõ đó là xe của bố: em không còn ngượng nữa.",
-      "choice_explanations": [
-        null,
-        "Không có chi tiết nào nói Tân đòi mua xe khác.",
-        "Tân đáp ngắn gọn, truyện không tả sự bực bội.",
-        "Tân nhắc tới bố, không nhắc tới tài đạp xe."
-      ]
+      "explanation": "Từ chỗ ngượng vì xe cũ, Tân nói thẳng đó là xe của bố với niềm tự hào vì đã hiểu tình thương của bố."
     },
     {
       "id": "82f8ff70-4d35-57dd-8bf3-aedb7b70b6cd",
@@ -132,12 +157,28 @@
         {
           "y": "Kể được đồ vật hoặc việc làm cụ thể của người thân",
           "tu_khoa": [
-            "bố",
-            "mẹ",
-            "ông",
-            "bà",
-            "anh",
-            "chị"
+            "bố em",
+            "mẹ em",
+            "ông em",
+            "bà em",
+            "anh em",
+            "chị em",
+            "bố đã",
+            "mẹ đã",
+            "bà đã",
+            "ông đã",
+            "mẹ thức",
+            "bố thức",
+            "chiếc áo",
+            "đôi giày",
+            "hộp cơm",
+            "chiếc khăn",
+            "mẹ nấu",
+            "bố sửa",
+            "bà nội",
+            "ông nội",
+            "bà ngoại",
+            "ông ngoại"
           ],
           "goi_y": "Em nhớ tới người nào trong nhà? Người ấy đã làm gì?"
         },
@@ -146,12 +187,17 @@
           "tu_khoa": [
             "hiểu ra",
             "nhận ra",
+            "mới biết",
             "biết ơn",
             "cảm động",
             "yêu bố",
             "yêu mẹ",
+            "thương bố",
+            "thương mẹ",
+            "thương bà",
+            "thương ông",
             "trân trọng",
-            "quý"
+            "quý trọng"
           ],
           "goi_y": "Sau chuyện đó, em nghĩ về người ấy khác trước như thế nào?"
         }

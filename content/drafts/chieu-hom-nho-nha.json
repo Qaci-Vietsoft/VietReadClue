@@ -1,0 +1,222 @@
+{
+  "slug": "chieu-hom-nho-nha",
+  "title": "Chiều hôm nhớ nhà",
+  "author": "Bà Huyện Thanh Quan",
+  "source": "Wikisource tiếng Việt",
+  "license": "public-domain",
+  "license_note": "Tác giả đã hết thời hạn bảo hộ (mất năm 1848). Lấy từ https://vi.wikisource.org/wiki/Chi%E1%BB%81u_h%C3%B4m_nh%E1%BB%9B_nh%C3%A0. Có chỉnh dấu câu và gạch nối theo cách viết nay; cần giáo viên đối chiếu bản in và xem bài có trong SGK đang dùng không.",
+  "genre": "tho",
+  "grade": 8,
+  "body": "Vàng toả non tây, bóng ác tà;\nĐầm đầm ngọn cỏ, tuyết phun hoa.\nNgàn mai lác đác chim về tổ;\nDặm liễu bâng khuâng khách nhớ nhà.\nCòi mục thét trăng miền khoáng dã;\nChài ngư tung gió bãi bình sa.\nLòng quê một bước nhường ngao ngán,\nMấy kẻ tình chung có thấu là?",
+  "questions": [
+    {
+      "id": "e1b130d0-41c0-5316-966c-ed7c5893560c",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ được viết theo thể thơ nào? Nêu dấu hiệu giúp em nhận ra.",
+      "rubric": [
+        {
+          "y": "Thất ngôn bát cú Đường luật",
+          "tu_khoa": [
+            "thất ngôn bát cú",
+            "thất ngôn"
+          ],
+          "goi_y": "Gọi tên thể thơ cổ có tám dòng."
+        },
+        {
+          "y": "Tám dòng, mỗi dòng bảy chữ",
+          "tu_khoa": [
+            "bảy chữ",
+            "7 chữ",
+            "bảy tiếng",
+            "7 tiếng",
+            "tám dòng",
+            "tám câu",
+            "8 dòng",
+            "8 câu"
+          ],
+          "goi_y": "Đếm số dòng của bài và số chữ ở một dòng bất kì."
+        }
+      ],
+      "evidence": [
+        "Vàng toả non tây, bóng ác tà"
+      ],
+      "explanation": "Bài có tám dòng, mỗi dòng bảy chữ, theo thể thất ngôn bát cú."
+    },
+    {
+      "id": "022b49ae-7790-57a4-9fdc-07174d090a9b",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ tả cảnh vào lúc nào trong ngày? Ghi lại từ ngữ cho em biết điều đó.",
+      "rubric": [
+        {
+          "y": "Buổi chiều tà, hoàng hôn",
+          "tu_khoa": [
+            "chiều tà",
+            "buổi chiều",
+            "chiều hôm",
+            "hoàng hôn",
+            "chiều tối",
+            "xế chiều",
+            "mặt trời lặn"
+          ],
+          "goi_y": "Mặt trời đang ở phía nào, lên cao hay xuống thấp?"
+        },
+        {
+          "y": "Từ ngữ trong bài: bóng ác tà, vàng toả non tây",
+          "tu_khoa": [
+            "bóng ác",
+            "ác tà",
+            "non tây",
+            "chim về tổ"
+          ],
+          "goi_y": "Đọc dòng thơ thứ nhất và thứ ba."
+        }
+      ],
+      "evidence": [
+        "Vàng toả non tây, bóng ác tà"
+      ],
+      "explanation": "“Bóng ác tà” là mặt trời sắp lặn: cảnh ở lúc chiều tà."
+    },
+    {
+      "id": "f87ac41f-c78b-59a4-8868-afd5fca8ff43",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hai dòng thơ “Ngàn mai lác đác chim về tổ; / Dặm liễu bâng khuâng khách nhớ nhà” đặt cánh chim bên người khách. Cách đặt ấy có tác dụng gì?",
+      "rubric": [
+        {
+          "y": "Đối lập: chim có nơi trở về, người thì còn ở xa",
+          "tu_khoa": [
+            "đối lập",
+            "trái ngược",
+            "tương phản",
+            "chưa được về",
+            "chưa về",
+            "không được về",
+            "xa nhà",
+            "xa quê",
+            "còn chim thì",
+            "tha hương"
+          ],
+          "goi_y": "Chim đang làm gì? Người khách có làm được như thế không?"
+        },
+        {
+          "y": "Làm nỗi nhớ nhà, nỗi cô đơn thêm sâu",
+          "tu_khoa": [
+            "cô đơn",
+            "lẻ loi",
+            "tủi thân",
+            "da diết",
+            "nỗi nhớ",
+            "nhớ quê",
+            "buồn hơn",
+            "khao khát",
+            "mong về",
+            "làm nổi bật"
+          ],
+          "goi_y": "Nhìn cánh chim ấy, trong lòng người đi xa dậy lên điều gì?"
+        }
+      ],
+      "evidence": [
+        "Ngàn mai lác đác chim về tổ",
+        "Dặm liễu bâng khuâng khách nhớ nhà."
+      ],
+      "explanation": "Chim được về tổ còn người vẫn trên đường xa: sự đối lập làm nỗi nhớ nhà thêm thấm thía."
+    },
+    {
+      "id": "87481609-d051-5cb7-bbf7-a14bdd94060f",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Dòng thơ cuối “Mấy kẻ tình chung có thấu là?” là một câu hỏi. Câu hỏi ấy bộc lộ điều gì trong lòng nhà thơ?",
+      "rubric": [
+        {
+          "y": "Nỗi cô đơn, không có ai để sẻ chia",
+          "tu_khoa": [
+            "cô đơn",
+            "một mình",
+            "không ai",
+            "chẳng ai",
+            "lẻ loi",
+            "không người chia sẻ",
+            "thiếu người",
+            "cô độc"
+          ],
+          "goi_y": "Khi phải hỏi như vậy, bên cạnh nhà thơ có người nào không?"
+        },
+        {
+          "y": "Mong có người hiểu và đồng cảm với nỗi lòng mình",
+          "tu_khoa": [
+            "đồng cảm",
+            "thấu hiểu",
+            "hiểu cho",
+            "hiểu được",
+            "chia sẻ",
+            "sẻ chia",
+            "tri kỉ",
+            "tri kỷ",
+            "cảm thông",
+            "tâm sự"
+          ],
+          "goi_y": "Hỏi mà không chờ trả lời thường để gửi đi một mong muốn. Đó là mong muốn gì?"
+        }
+      ],
+      "evidence": [
+        "Mấy kẻ tình chung có thấu là?"
+      ],
+      "explanation": "Câu hỏi tu từ bộc lộ nỗi cô đơn nơi đất khách và mong muốn có người thấu hiểu."
+    },
+    {
+      "id": "30fbbdca-7a44-5c45-8a3c-6b1e800d475a",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Em đã bao giờ xa nhà (dù chỉ một, hai ngày) chưa? Viết 5–7 dòng kể lại lúc em nhớ nhà nhất và điều em hiểu ra.",
+      "rubric": [
+        {
+          "y": "Kể thời điểm và nơi chốn cụ thể",
+          "tu_khoa": [
+            "về quê",
+            "đi trại",
+            "cắm trại",
+            "nhà bà",
+            "nhà ngoại",
+            "buổi tối",
+            "đêm đầu",
+            "đi du lịch",
+            "nằm viện",
+            "hôm ấy",
+            "lần đó",
+            "có lần",
+            "lúc ăn cơm"
+          ],
+          "goi_y": "Khi đó em ở đâu, vào lúc nào trong ngày?"
+        },
+        {
+          "y": "Nêu cảm xúc hoặc điều hiểu ra",
+          "tu_khoa": [
+            "nhớ mẹ",
+            "nhớ bố",
+            "nhớ nhà",
+            "bữa cơm",
+            "muốn về",
+            "trân trọng",
+            "hiểu ra",
+            "nhận ra",
+            "yêu gia đình",
+            "thương bố mẹ",
+            "buồn"
+          ],
+          "goi_y": "Xa rồi em mới thấy điều gì ở nhà là quý?"
+        }
+      ],
+      "evidence": [
+        "Dặm liễu bâng khuâng khách nhớ nhà."
+      ],
+      "explanation": "Đoạn viết cần một tình huống thật và cảm xúc, suy nghĩ của em."
+    }
+  ]
+}

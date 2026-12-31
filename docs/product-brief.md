@@ -45,7 +45,7 @@ Xem [12 use case, ma trận bằng chứng và cách đo](use-cases.md). Dùng l
 
 1. **Kho ngữ liệu có cấp độ:** khởi đầu ~120 bài (4 thể loại × lớp 6–9), chỉ dùng văn bản hết bản quyền hoặc được phép dùng; độ khó tính từ đặc trưng văn bản (âm tiết, độ dài câu, từ hiếm), tham chiếu ViMMRC 2.0 (bài và câu hỏi từ SGK Ngữ văn 1–12) để hiệu chỉnh.
 2. **Câu hỏi soạn trước bằng mô hình lớn** theo khung 3 mức, giáo viên duyệt trước khi đưa vào kho (không phụ thuộc AI trên máy học sinh).
-3. **Đề thi thử Đọc hiểu vào 10** theo mẫu Hà Nội, 5 câu tự luận trên thang 4. Bài luyện thường có thể dùng trắc nghiệm khởi động.
+3. **Đề thi thử Đọc hiểu vào 10** theo mẫu Hà Nội, 5 câu tự luận trên thang 4. Bài luyện thường cũng chỉ có câu tự luận: 2 nhận biết, 2 thông hiểu, 1 vận dụng (chốt 12/2026).
 4. **Smart Highlight:** tô câu căn cứ khi trả lời; xem gợi ý theo bậc, sửa một lần và đối chiếu đoạn đúng.
 5. **Chấm câu trả lời ngắn theo rubric**, phản hồi gợi mở (gọi mô hình ở máy chủ; có lựa chọn khoá riêng như VietNotion/VietPDF).
 6. **Bài xếp mức 8 câu,** lên/xuống cấp theo ngưỡng; giảm cảm giác bị phạt khi xuống cấp.

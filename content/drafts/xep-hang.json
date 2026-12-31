@@ -11,112 +11,143 @@
   "body": "Giờ ra chơi, căng tin trường tôi chỉ có một ô cửa. Hôm nào các bạn xếp hàng, ai cũng mua xong trước khi trống vào lớp. Hôm nào chen nhau, người khoẻ mua được trước, còn các em lớp nhỏ thì đứng ngoài, và cô bán hàng luống cuống nên bán chậm hẳn. Cùng một ô cửa, cùng chừng ấy người, khác nhau chỉ ở một hàng người.\nCó bạn bảo xếp hàng là mất thời gian. Tôi nghĩ ngược lại. Chen lấn chỉ làm một vài người nhanh hơn, còn tất cả những người khác chậm đi. Xếp hàng làm cho thời gian chờ được chia đều, ai cũng biết khi nào tới lượt mình.\nXếp hàng còn là một cách nói không cần lời: “Việc của bạn cũng quan trọng như việc của tôi.” Người đến trước được phục vụ trước, không kể to nhỏ, giàu nghèo, quen hay lạ. Ít có nơi nào mà sự công bằng lại hiện ra rõ ràng như thế.\nDĩ nhiên cũng có lúc ta nên nhường. Một cụ già, một người đang đau, một em bé khóc đòi mẹ có thể được mời lên trước. Nhưng nhường là do người trong hàng tự nguyện, không phải do ai đó tự cho mình quyền bước lên.\nLần tới, khi đứng sau một người lạ, bạn hãy thử nghĩ: mình không chỉ đang chờ mua một ổ bánh mì. Mình đang giữ cho cả hàng người phía sau một lời hứa.",
   "questions": [
     {
-      "id": "9eb07d2b-4762-5b92-89c2-46e128b83612",
-      "origin": "ai",
-      "kind": "mcq",
-      "skill": "nhan_biet",
-      "prompt": "Theo văn bản, khi các bạn chen nhau thì chuyện gì xảy ra ở căng tin?",
-      "choices": [
-        "Ai cũng mua xong sớm",
-        "Cô bán hàng bán nhanh hơn",
-        "Căng tin mở thêm ô cửa",
-        "Các em lớp nhỏ phải đứng ngoài"
-      ],
-      "answer_index": 3,
-      "evidence": [
-        "còn các em lớp nhỏ thì đứng ngoài"
-      ],
-      "explanation": "Đoạn đầu tả cảnh chen lấn: người khoẻ mua trước, các em nhỏ đứng ngoài.",
-      "choice_explanations": [
-        "Điều này xảy ra vào hôm các bạn xếp hàng.",
-        "Cô luống cuống nên bán chậm hẳn.",
-        "Căng tin chỉ có một ô cửa.",
-        null
-      ]
-    },
-    {
-      "id": "65445a7b-6a23-5bb8-b866-b30f0b2efe40",
-      "origin": "ai",
-      "kind": "mcq",
-      "skill": "nhan_biet",
-      "prompt": "Theo tác giả, xếp hàng làm cho thời gian chờ như thế nào?",
-      "choices": [
-        "Dài hơn cho mọi người",
-        "Được chia đều",
-        "Chỉ ngắn với người khoẻ",
-        "Không còn nữa"
-      ],
-      "answer_index": 1,
-      "evidence": [
-        "Xếp hàng làm cho thời gian chờ được chia đều"
-      ],
-      "explanation": "Đoạn hai nêu trực tiếp ý này.",
-      "choice_explanations": [
-        "Tác giả phản đối ý kiến cho rằng xếp hàng mất thời gian.",
-        null,
-        "Đó là kết quả của việc chen lấn.",
-        "Vẫn phải chờ, nhưng ai cũng biết lúc nào tới lượt."
-      ]
-    },
-    {
-      "id": "d3ab18f8-89e2-5849-a8f3-1c752eef6a44",
-      "origin": "ai",
-      "kind": "mcq",
-      "skill": "thong_hieu",
-      "prompt": "Tác giả đưa ra trường hợp cụ già, người đang đau để làm rõ điều gì?",
-      "choices": [
-        "Nhường là việc nên làm khi người trong hàng tự nguyện",
-        "Xếp hàng là việc không cần thiết",
-        "Người già không nên đi mua hàng",
-        "Ai vội thì được lên trước"
-      ],
-      "answer_index": 0,
-      "evidence": [
-        "Nhưng nhường là do người trong hàng tự nguyện"
-      ],
-      "explanation": "Đoạn bốn bổ sung: có lúc nên nhường, nhưng không ai được tự cho mình quyền chen lên.",
-      "choice_explanations": [
-        null,
-        "Cả bài bảo vệ việc xếp hàng.",
-        "Tác giả nói có thể mời cụ già lên trước.",
-        "Tác giả phản đối việc tự cho mình quyền bước lên."
-      ]
-    },
-    {
-      "id": "54b1eaf3-f924-5149-9507-0b49643dc52c",
+      "id": "181c84a8-a2e3-5b9e-8124-89739aebe87d",
       "origin": "ai",
       "kind": "short",
-      "skill": "thong_hieu",
-      "prompt": "Nêu hai lí do tác giả đưa ra để cho rằng nên xếp hàng.",
+      "skill": "nhan_biet",
+      "prompt": "Theo đoạn một, những hôm các bạn chen nhau ở căng tin thì chuyện gì xảy ra? Nêu hai điều.",
       "rubric": [
         {
-          "y": "Thời gian chờ được chia đều, ai cũng mua được, trật tự hơn",
+          "y": "Hai điều xảy ra khi chen nhau",
           "tu_khoa": [
-            "chia đều",
-            "nhanh hơn",
-            "mua xong",
-            "tới lượt",
-            "trật tự",
-            "đỡ mất thời gian"
+            "mua được trước",
+            "đứng ngoài",
+            "bán chậm"
           ],
-          "goi_y": "Đọc lại đoạn một và hai: xếp hàng khác chen lấn ở kết quả nào?"
-        },
-        {
-          "y": "Thể hiện sự công bằng, tôn trọng người khác",
-          "tu_khoa": [
-            "công bằng",
-            "tôn trọng",
-            "quan trọng như",
-            "bình đẳng"
-          ],
-          "goi_y": "Đoạn ba nói xếp hàng là một cách nói không cần lời. Nó gửi tới người bên cạnh điều gì?"
+          "goi_y": "Đọc câu thứ ba của đoạn một: người khoẻ, các em nhỏ và cô bán hàng, mỗi người ra sao?",
+          "so_can": 2
         }
       ],
       "evidence": [
-        "Xếp hàng làm cho thời gian chờ được chia đều, ai cũng biết khi nào tới lượt mình",
-        "Ít có nơi nào mà sự công bằng lại hiện ra rõ ràng như thế"
+        "người khoẻ mua được trước, còn các em lớp nhỏ thì đứng ngoài, và cô bán hàng luống cuống nên bán chậm hẳn"
       ],
-      "explanation": "Xếp hàng vừa có ích cho tất cả, vừa công bằng."
+      "explanation": "Người khoẻ mua được trước, các em lớp nhỏ đứng ngoài, cô bán hàng bán chậm hẳn."
+    },
+    {
+      "id": "7863c8f9-a171-5c92-8ca3-040d0cf48bf6",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Theo tác giả, ta nên nhường những ai lên trước? Việc nhường ấy phải do đâu mà có?",
+      "rubric": [
+        {
+          "y": "Cụ già, người đang đau, em bé",
+          "tu_khoa": [
+            "cụ già",
+            "người già",
+            "đang đau",
+            "em bé",
+            "người ốm",
+            "người đau"
+          ],
+          "goi_y": "Đọc câu thứ hai của đoạn bốn."
+        },
+        {
+          "y": "Do người trong hàng tự nguyện",
+          "tu_khoa": [
+            "tự nguyện",
+            "người trong hàng"
+          ],
+          "goi_y": "Đọc câu cuối của đoạn bốn: ai là người quyết định nhường?"
+        }
+      ],
+      "evidence": [
+        "Một cụ già, một người đang đau, một em bé khóc đòi mẹ có thể được mời lên trước",
+        "nhường là do người trong hàng tự nguyện"
+      ],
+      "explanation": "Nên nhường cụ già, người đang đau, em bé; việc nhường do người trong hàng tự nguyện."
+    },
+    {
+      "id": "d9782be8-93b7-557c-b67e-8b5d7bac1321",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Bài viết khép lại bằng câu “Mình đang giữ cho cả hàng người phía sau một lời hứa.” Theo em, đó là lời hứa gì?",
+      "rubric": [
+        {
+          "y": "Hứa giữ đúng thứ tự, ai rồi cũng có phần",
+          "tu_khoa": [
+            "đến lượt",
+            "không chen",
+            "đúng thứ tự",
+            "theo thứ tự",
+            "lần lượt",
+            "ai cũng có phần",
+            "ai cũng được mua",
+            "không vượt lên",
+            "giữ trật tự"
+          ],
+          "goi_y": "Những người phía sau tin rằng em sẽ không làm việc gì?"
+        },
+        {
+          "y": "Cho thấy trách nhiệm, sự tôn trọng với người lạ",
+          "tu_khoa": [
+            "trách nhiệm",
+            "tôn trọng",
+            "lòng tin",
+            "niềm tin",
+            "tin tưởng",
+            "văn minh",
+            "ý thức",
+            "nghĩ cho người khác"
+          ],
+          "goi_y": "Giữ lời với cả những người mình không quen thể hiện điều gì ở em?"
+        }
+      ],
+      "evidence": [
+        "Mình đang giữ cho cả hàng người phía sau một lời hứa"
+      ],
+      "explanation": "“Lời hứa” là không chen lên để ai cũng đến lượt; giữ được nó là có trách nhiệm và tôn trọng người khác."
+    },
+    {
+      "id": "6a74ce20-42a9-52ad-8d84-056f38662718",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao tác giả gọi xếp hàng là “một cách nói không cần lời”?",
+      "rubric": [
+        {
+          "y": "Vì hành động đứng vào hàng tự nó đã nói lên thái độ",
+          "tu_khoa": [
+            "hành động",
+            "việc làm",
+            "cử chỉ",
+            "thái độ",
+            "cách cư xử",
+            "không cần nói ra",
+            "tự nó"
+          ],
+          "goi_y": "Em không mở miệng, vậy người bên cạnh hiểu ý em nhờ đâu?"
+        },
+        {
+          "y": "Điều được nói ra: coi người khác ngang với mình",
+          "tu_khoa": [
+            "tôn trọng",
+            "coi trọng",
+            "bình đẳng",
+            "ngang nhau",
+            "ngang hàng",
+            "như nhau",
+            "lịch sự",
+            "không ai hơn ai"
+          ],
+          "goi_y": "Đọc câu trong ngoặc kép ở đoạn ba: người xếp hàng coi mình và người bên cạnh thế nào?"
+        }
+      ],
+      "evidence": [
+        "Xếp hàng còn là một cách nói không cần lời"
+      ],
+      "explanation": "Chỉ bằng việc đứng đúng chỗ, người xếp hàng cho thấy mình coi việc của người khác cũng quan trọng như việc của mình."
     },
     {
       "id": "04de2321-f3f7-508c-a80c-7e9c2e664bd7",
@@ -136,7 +167,13 @@
             "bệnh viện",
             "xe buýt",
             "thang máy",
-            "chen lấn"
+            "trạm xe",
+            "cầu thang",
+            "lễ hội",
+            "quán ăn",
+            "rạp phim",
+            "ngã tư",
+            "chợ"
           ],
           "goi_y": "Em hay gặp cảnh lộn xộn ở đâu? Người ta đang làm gì?"
         },
@@ -146,10 +183,15 @@
             "kẻ vạch",
             "biển báo",
             "nhắc nhở",
-            "xếp hàng",
+            "nhắc các bạn",
             "phân công",
             "làm gương",
-            "tự giác"
+            "tự giác",
+            "lấy số",
+            "dán thông báo",
+            "chia lối",
+            "đội trực",
+            "tuyên truyền"
           ],
           "goi_y": "Em, bạn bè hoặc người quản lí nơi ấy có thể thay đổi điều gì?"
         }

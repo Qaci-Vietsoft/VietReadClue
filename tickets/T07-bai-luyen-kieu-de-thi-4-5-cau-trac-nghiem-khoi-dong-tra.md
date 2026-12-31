@@ -1,4 +1,4 @@
-# T07: Bài luyện kiểu đề thi: 4–5 câu, trắc nghiệm khởi động + trả lời ngắn
+# T07: Bài luyện kiểu đề thi: 5 câu tự luận
 
 - **Phase**: 2
 - **Ai làm**: Agent
@@ -9,7 +9,7 @@
 
 ## Mục tiêu
 
-Bài luyện kiểu đề thi: 4–5 câu, trắc nghiệm khởi động + trả lời ngắn. Bối cảnh và lý do: xem `docs/product-brief.md`.
+Bài luyện kiểu đề thi: 2 câu nhận biết, 2 câu thông hiểu, 1 câu vận dụng, tất cả là tự luận (đổi 12/2026, trước đó có trắc nghiệm khởi động). Bối cảnh và lý do: xem `docs/product-brief.md`.
 
 ## Xong khi
 

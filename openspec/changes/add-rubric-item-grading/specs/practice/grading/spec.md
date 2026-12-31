@@ -44,7 +44,7 @@ Khi máy chủ có cấu hình mô hình và người vận hành bật AI chấ
 ## ADDED Requirements
 
 ### Requirement: Điểm theo phán định của mô hình
-Khi mô hình trả kết quả hợp lệ thì điểm SHALL theo phán định của mô hình: ý mô hình báo thiếu là không đạt dù bài có từ khoá; ý mô hình báo đạt mà trích dẫn không có trong bài thì chỉ đạt khi khớp từ khoá. Ý yêu cầu một số lượng đáp án MUST được đếm bằng danh sách đáp án và cho điểm theo tỉ lệ.
+Khi mô hình trả kết quả hợp lệ thì điểm SHALL theo phán định của mô hình: ý mô hình báo thiếu là không đạt dù bài có từ khoá; ý mô hình báo đạt mà trích dẫn không có trong bài thì chỉ đạt khi khớp từ khoá. Ý yêu cầu một số lượng đáp án MUST được đếm bằng danh sách đáp án và cho điểm theo tỉ lệ. Riêng ý đếm lí do hay nguyên nhân, lời nhắc SHALL kèm danh sách đáp án được nhận, và máy chủ SHALL đếm thêm số đoạn khác nhau mô hình trích có thật trong bài làm rồi lấy số lớn hơn.
 
 #### Scenario: Có từ khoá nhưng nói ngược ý
 - **WHEN** ý cần là "biểu cảm", học sinh viết "Miêu tả chứ không phải biểu cảm" và mô hình báo ý đó không đạt
@@ -53,6 +53,10 @@ Khi mô hình trả kết quả hợp lệ thì điểm SHALL theo phán định
 #### Scenario: Nêu thiếu số lượng
 - **WHEN** ý cần ba hình ảnh và bài làm nêu đúng một
 - **THEN** ý được một phần ba số điểm, dù mô hình báo đạt
+
+#### Scenario: Nêu lí do bằng lời của mình
+- **WHEN** ý cần hai lí do, bài làm nêu đúng hai lí do không trùng từ khoá nào và mô hình trích đúng hai đoạn đó
+- **THEN** ý được đủ điểm; đoạn trích không có trong bài làm hoặc trùng nhau không được đếm
 
 ### Requirement: Kết quả chấm trả lời ngắn theo từng ý
 Kết quả chấm mỗi câu trả lời ngắn SHALL có, cho từng ý rubric theo đúng thứ tự, kết luận đạt hay không và một trích dẫn (đoạn trong bài làm chứng minh ý, rỗng khi không đạt). Kết quả kèm điểm câu bằng tổng trọng số ý đạt chia tổng trọng số (0–1), nhận xét, gợi ý và cách chấm `rule` hoặc `model`. Chấm từ khoá cũng trả đúng hình dạng này, trích dẫn là đoạn khớp từ khoá.
@@ -111,3 +115,10 @@ Câu trắc nghiệm SHALL có thể kèm một giải thích cho mỗi phương
 #### Scenario: Giải thích lộ đáp án
 - **WHEN** người duyệt lưu giải thích cho phương án B có chứa nguyên văn phương án đúng
 - **THEN** yêu cầu bị từ chối với lỗi nêu phương án B
+
+### Requirement: Câu yêu cầu viết đoạn cần đủ độ dài
+Khi đề nêu số câu hoặc số dòng cần viết mà bài làm ngắn hơn hẳn (dưới 5 âm tiết cho mỗi câu, dòng tối thiểu), điểm SHALL không quá 50% dù khớp từ khoá hay được mô hình cho đạt, và nhận xét SHALL nói rõ độ dài đề yêu cầu. Ý đã nêu đúng MUST vẫn được ghi nhận.
+
+#### Scenario: Chỉ gõ từ khoá cho câu viết 3–5 câu
+- **WHEN** đề yêu cầu viết 3–5 câu và bài làm là "có lần. bài học"
+- **THEN** câu chưa đạt, học sinh được mời sửa và thấy "đề yêu cầu 3–5 câu"

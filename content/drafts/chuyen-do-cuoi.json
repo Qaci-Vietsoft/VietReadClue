@@ -11,77 +11,109 @@
   "body": "Cây cầu mới khánh thành vào thứ Bảy, nên thứ Sáu là chuyến đò cuối của ông Sáu Rành.\nBến vắng từ trưa. Người ta đã quen đi thử trên cầu, dù rào chắn chưa dỡ. Ông vẫn tát nước, lau ván, cuộn dây như mọi ngày. Thằng Đạt, cháu ông, ngồi trên bờ, nói với xuống: “Có ai qua nữa đâu mà ông lau?”\nGần tối, một người đàn bà tay xách nách mang chạy tới. Chị về thăm mẹ, chuyến xe trễ mất ba tiếng. Chị cứ xin lỗi mãi vì bắt ông chờ. Ông cười: “Tôi có chờ gì đâu. Tôi ở đây mà.”\nĐò ra giữa sông thì trăng lên. Cây cầu in một vệt dài, đen sẫm, vắt ngang phía trên. Chị nhìn cầu rồi nhìn ông, định hỏi điều gì lại thôi. Ông chèo chậm hơn thường ngày một chút.\nSang bến, chị đưa tiền, ông gạt đi. Chị dúi vào tay thằng Đạt gói kẹo dừa rồi tất tả đi lên dốc. Đạt thấy ông đứng nhìn theo cho tới khi cái nón lá khuất hẳn sau rặng tre.\nLúc quay về, Đạt xin chèo. Mái chèo nặng, con đò cứ xoay ngang. Ông không giành lại, chỉ đặt tay lên tay cháu.\n“Mai có cầu rồi, học chèo làm gì hả ông?”\n“Ừ, có cầu là mừng,” ông nói. “Nhưng con nước thì con vẫn nên biết.”",
   "questions": [
     {
-      "id": "455106ba-e76c-5bff-8bd4-9d476666af4d",
+      "id": "d0b4c112-f432-5fb8-9d27-e04da83cc589",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
       "prompt": "Vì sao thứ Sáu là chuyến đò cuối của ông Sáu Rành?",
-      "choices": [
-        "Ông bị ốm, không chèo được",
-        "Con đò cũ đã hỏng",
-        "Hôm sau cây cầu mới khánh thành",
-        "Bến sông sắp bị lấp"
+      "rubric": [
+        {
+          "y": "Vì cây cầu mới sắp khánh thành",
+          "tu_khoa": [
+            "cầu mới",
+            "cây cầu",
+            "khánh thành",
+            "có cầu",
+            "xây cầu"
+          ],
+          "goi_y": "Đọc câu đầu truyện: thứ Bảy có sự kiện gì?"
+        }
       ],
-      "answer_index": 2,
       "evidence": [
-        "Cây cầu mới khánh thành vào thứ Bảy, nên thứ Sáu là chuyến đò cuối"
+        "Cây cầu mới khánh thành vào thứ Bảy"
       ],
-      "explanation": "Câu mở đầu nêu rõ lí do.",
-      "choice_explanations": [
-        "Ông vẫn tát nước, lau ván, chèo đò bình thường.",
-        "Con đò vẫn chở khách sang sông tối hôm ấy.",
-        null,
-        "Bến chỉ vắng khách, không bị lấp."
-      ]
+      "explanation": "Hôm sau cầu mới khánh thành, người dân không cần đi đò nữa."
     },
     {
-      "id": "74d1d4fc-af6e-510d-9e6b-22d002d25ffe",
+      "id": "eead5dab-0227-5331-8ba8-c218b2e84e53",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
-      "prompt": "Người khách cuối cùng đến bến muộn vì sao?",
-      "choices": [
-        "Chị ngủ quên",
-        "Chuyến xe trễ ba tiếng",
-        "Chị đi thử cây cầu",
-        "Chị bị lạc đường"
+      "prompt": "Truyện được kể theo ngôi thứ mấy? Dấu hiệu nào giúp em nhận ra?",
+      "rubric": [
+        {
+          "y": "Ngôi thứ ba",
+          "tu_khoa": [
+            "ngôi thứ ba",
+            "ngôi thứ 3",
+            "ngôi ba",
+            "ngôi 3"
+          ],
+          "goi_y": "Người kể có xuất hiện trong truyện không?"
+        },
+        {
+          "y": "Người kể giấu mình, gọi nhân vật bằng tên",
+          "tu_khoa": [
+            "giấu mình",
+            "không xưng",
+            "gọi tên",
+            "gọi nhân vật",
+            "bằng tên",
+            "đứng ngoài",
+            "không tham gia",
+            "không xuất hiện"
+          ],
+          "goi_y": "Người kể nhắc tới ông Sáu Rành và Đạt bằng cách nào?"
+        }
       ],
-      "answer_index": 1,
       "evidence": [
-        "chuyến xe trễ mất ba tiếng"
+        "Đạt thấy ông đứng nhìn theo"
       ],
-      "explanation": "Truyện kể chị về thăm mẹ nhưng xe tới trễ.",
-      "choice_explanations": [
-        "Truyện không nhắc tới chuyện này.",
-        null,
-        "Người trong vùng đi thử cầu, không phải chị.",
-        "Chị tìm tới đúng bến, chỉ là tới muộn."
-      ]
+      "explanation": "Người kể không xưng “tôi” mà gọi nhân vật là ông Sáu Rành, Đạt, chị."
     },
     {
-      "id": "12395d8e-7286-5300-a786-eafe168ed0c6",
+      "id": "81d2b59d-f380-5ec3-b54d-1df8c9b44535",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "thong_hieu",
-      "prompt": "Câu nói “Tôi có chờ gì đâu. Tôi ở đây mà.” cho thấy điều gì ở ông Sáu Rành?",
-      "choices": [
-        "Ông gắn bó với bến đò, coi đưa khách là lẽ tự nhiên",
-        "Ông mệt nên không muốn chở chị sang sông",
-        "Ông trách khéo vì chị đến quá muộn",
-        "Ông không biết hôm ấy còn có khách qua sông"
+      "prompt": "Chi tiết “Ông chèo chậm hơn thường ngày một chút” hé lộ tâm trạng gì của ông Sáu Rành?",
+      "rubric": [
+        {
+          "y": "Lưu luyến, không muốn chuyến đi kết thúc",
+          "tu_khoa": [
+            "lưu luyến",
+            "tiếc nuối",
+            "luyến tiếc",
+            "bịn rịn",
+            "quyến luyến",
+            "không nỡ",
+            "kéo dài",
+            "không muốn kết thúc",
+            "nuối tiếc"
+          ],
+          "goi_y": "Khi không muốn một điều kết thúc, em thường làm nhanh hay từ tốn?"
+        },
+        {
+          "y": "Gắn bó sâu nặng với con đò, dòng sông",
+          "tu_khoa": [
+            "gắn bó",
+            "yêu nghề",
+            "yêu dòng sông",
+            "yêu con đò",
+            "cả đời",
+            "nhiều năm",
+            "thân thuộc",
+            "nhớ nghề",
+            "kỉ niệm",
+            "kỷ niệm"
+          ],
+          "goi_y": "Ông đã làm công việc này lâu chưa? Nó có ý nghĩa gì với ông?"
+        }
       ],
-      "answer_index": 0,
       "evidence": [
-        "Tôi có chờ gì đâu",
-        "Tôi ở đây mà"
+        "Ông chèo chậm hơn thường ngày một chút"
       ],
-      "explanation": "Ông không coi việc đợi khách là phiền; có mặt ở bến đã là nếp sống của ông.",
-      "choice_explanations": [
-        null,
-        "Ông vẫn chở chị sang sông và không lấy tiền.",
-        "Ông cười khi nói câu ấy để chị khỏi áy náy.",
-        "Ông nói câu này khi chị đã đứng ở bến."
-      ]
+      "explanation": "Ông không nói ra, nhưng nhịp chèo chậm lại cho thấy ông lưu luyến công việc đã gắn bó bao năm."
     },
     {
       "id": "ce3abebb-1e7b-5bd1-8cec-d5dc971ea337",
@@ -135,12 +167,17 @@
           "y": "Nêu được một nghề hoặc nếp sinh hoạt cụ thể",
           "tu_khoa": [
             "nghề",
-            "làng",
-            "chợ",
+            "làng nghề",
+            "chợ quê",
+            "chợ phiên",
+            "chợ nổi",
             "lễ hội",
             "trò chơi",
             "phong tục",
-            "gánh"
+            "hát ru",
+            "gánh hàng",
+            "đan lát",
+            "dệt vải"
           ],
           "goi_y": "Hãy nhớ lại điều ông bà hay kể mà nay ít thấy."
         },
@@ -150,10 +187,12 @@
             "giữ gìn",
             "bảo tồn",
             "ghi lại",
+            "quay phim",
             "kể lại",
             "học nghề",
             "truyền lại",
-            "trân trọng"
+            "trân trọng",
+            "giới thiệu"
           ],
           "goi_y": "Em có thể làm gì để người sau vẫn biết tới điều đó?"
         }

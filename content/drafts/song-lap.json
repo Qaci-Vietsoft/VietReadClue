@@ -10,77 +10,116 @@
   "body": "Sông kia rày đã nên đồng,\nChỗ làm nhà cửa, chỗ trồng ngô khoai.\nVẳng nghe tiếng ếch bên tai,\nGiật mình còn tưởng tiếng ai gọi đò.",
   "questions": [
     {
-      "id": "9a7284b1-47c1-5dcb-8226-c3926cb05611",
+      "id": "67bccf8a-6172-56f5-9a1f-632d13c6e5b0",
       "origin": "ai",
-      "kind": "mcq",
+      "kind": "short",
       "skill": "nhan_biet",
-      "prompt": "Bài thơ được viết theo thể thơ nào?",
-      "choices": [
-        "Thất ngôn tứ tuyệt",
-        "Lục bát",
-        "Song thất lục bát",
-        "Năm chữ"
+      "prompt": "Bài thơ được viết theo thể thơ nào? Nêu dấu hiệu giúp em nhận ra.",
+      "rubric": [
+        {
+          "y": "Lục bát",
+          "tu_khoa": [
+            "lục bát"
+          ],
+          "goi_y": "Đây là thể thơ quen thuộc của ca dao."
+        },
+        {
+          "y": "Dòng sáu chữ xen dòng tám chữ",
+          "tu_khoa": [
+            "sáu chữ",
+            "6 chữ",
+            "sáu tiếng",
+            "6 tiếng",
+            "tám chữ",
+            "8 chữ",
+            "tám tiếng",
+            "8 tiếng",
+            "câu sáu",
+            "câu tám"
+          ],
+          "goi_y": "Đếm số chữ của dòng một và dòng hai."
+        }
       ],
-      "answer_index": 1,
-      "evidence": [
-        "Sông kia rày đã nên đồng"
-      ],
-      "explanation": "Các dòng sáu chữ và tám chữ xen kẽ nhau.",
-      "choice_explanations": [
-        "Thể này có bốn dòng, mỗi dòng bảy chữ.",
-        null,
-        "Thể này mở đầu mỗi khổ bằng hai dòng bảy chữ.",
-        "Các dòng trong bài dài sáu và tám chữ."
-      ]
-    },
-    {
-      "id": "4fc39d3b-2b74-503d-8667-fb5b8b3cd835",
-      "origin": "ai",
-      "kind": "mcq",
-      "skill": "nhan_biet",
-      "prompt": "Theo bài thơ, dòng sông xưa nay đã thành gì?",
-      "choices": [
-        "Đồng ruộng, nhà cửa",
-        "Một cái hồ lớn",
-        "Bến đò mới",
-        "Khu rừng"
-      ],
-      "answer_index": 0,
       "evidence": [
         "Sông kia rày đã nên đồng",
         "Chỗ làm nhà cửa, chỗ trồng ngô khoai"
       ],
-      "explanation": "Hai dòng đầu kể sông đã thành đồng, có nhà cửa và ngô khoai.",
-      "choice_explanations": [
-        null,
-        "Bài không nhắc tới hồ.",
-        "Tiếng gọi đò chỉ là điều nhà thơ tưởng ra.",
-        "Nơi ấy trồng ngô khoai, không có rừng."
-      ]
+      "explanation": "Một dòng sáu chữ đi với một dòng tám chữ, đúng thể lục bát."
     },
     {
-      "id": "08ccaea4-bd06-5016-9b41-2bccf750142a",
+      "id": "d69fa96c-818a-57b1-a0a1-a629a0aeca71",
       "origin": "ai",
-      "kind": "mcq",
-      "skill": "thong_hieu",
-      "prompt": "Vì sao nhà thơ “giật mình” khi nghe tiếng ếch?",
-      "choices": [
-        "Vì từ nhỏ vốn đã sợ ếch",
-        "Vì tiếng ếch kêu quá to",
-        "Vì có người gọi mình thật",
-        "Vì tưởng là tiếng gọi đò ngày xưa"
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Con sông xưa nay đã đổi thành những gì? Ghi lại hai chi tiết trong bài thơ.",
+      "rubric": [
+        {
+          "y": "Hai chi tiết về sự thay đổi",
+          "tu_khoa": [
+            "nên đồng",
+            "nhà cửa",
+            "ngô khoai"
+          ],
+          "goi_y": "Đọc hai dòng thơ đầu.",
+          "so_can": 2
+        }
       ],
-      "answer_index": 3,
+      "evidence": [
+        "Sông kia rày đã nên đồng",
+        "Chỗ làm nhà cửa, chỗ trồng ngô khoai"
+      ],
+      "explanation": "Sông đã thành đồng, chỗ thì làm nhà cửa, chỗ thì trồng ngô khoai."
+    },
+    {
+      "id": "08470516-11bd-5012-b500-086395b69a1d",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vì sao chỉ một tiếng ếch cũng khiến nhà thơ tưởng là “tiếng ai gọi đò”?",
+      "rubric": [
+        {
+          "y": "Đêm yên tĩnh, tiếng ếch gợi cảnh sông nước ngày trước",
+          "tu_khoa": [
+            "yên tĩnh",
+            "vắng lặng",
+            "tĩnh lặng",
+            "im ắng",
+            "yên ắng",
+            "đêm khuya",
+            "vắng vẻ",
+            "sông nước",
+            "cảnh sông",
+            "bến sông",
+            "bến đò",
+            "dòng sông cũ"
+          ],
+          "goi_y": "Con ếch hay sống ở đâu? Muốn nghe rõ nó thì xung quanh phải thế nào?"
+        },
+        {
+          "y": "Hình ảnh con sông vẫn in sâu trong lòng nhà thơ",
+          "tu_khoa": [
+            "in sâu",
+            "khắc sâu",
+            "trong lòng",
+            "trong tâm trí",
+            "trong kí ức",
+            "trong ký ức",
+            "chưa quên",
+            "không quên",
+            "vẫn nhớ",
+            "luôn nhớ",
+            "gắn bó",
+            "nhớ sông",
+            "nhớ con sông",
+            "ám ảnh"
+          ],
+          "goi_y": "Ta chỉ nghe nhầm thành điều mình hay nghĩ tới. Vậy nhà thơ vẫn đang giữ điều gì?"
+        }
+      ],
       "evidence": [
         "Giật mình còn tưởng tiếng ai gọi đò"
       ],
-      "explanation": "Con sông không còn, nhưng trong lòng nhà thơ bến đò cũ vẫn còn.",
-      "choice_explanations": [
-        "Bài không tả nỗi sợ loài vật.",
-        "“Vẳng nghe” là nghe từ xa, không phải tiếng lớn.",
-        "Đó chỉ là điều “còn tưởng”.",
-        null
-      ]
+      "explanation": "Trong đêm vắng, tiếng ếch gợi lại cảnh sông nước; nghe nhầm như vậy vì con sông vẫn sống trong lòng nhà thơ."
     },
     {
       "id": "66b39e8e-9241-55c5-9b84-f091d418023b",
@@ -140,20 +179,28 @@
             "ngôi trường",
             "cánh đồng",
             "dòng sông",
-            "ngôi nhà"
+            "ngôi nhà",
+            "khu phố",
+            "sân bóng"
           ],
           "goi_y": "Hãy so sánh nơi ấy hồi em còn bé với hiện tại."
         },
         {
           "y": "Bày tỏ cảm xúc",
           "tu_khoa": [
-            "nhớ",
-            "tiếc",
-            "buồn",
-            "vui",
+            "em nhớ",
+            "rất nhớ",
+            "nhớ lắm",
+            "nhớ mãi",
+            "tiếc nuối",
+            "hơi buồn",
+            "em buồn",
+            "buồn lắm",
+            "vui vì",
             "bâng khuâng",
-            "yêu",
-            "trân trọng"
+            "yêu nơi",
+            "trân trọng",
+            "hụt hẫng"
           ],
           "goi_y": "Khi quay lại nơi ấy, trong lòng em thế nào?"
         }
