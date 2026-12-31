@@ -507,6 +507,8 @@ export interface ExamSourceInfo {
 /** Một thẻ đề trong kho. `co_the_lam = false`: chỉ có thông tin, kèm `ly_do`. */
 export interface BankExam extends ExamSourceInfo {
   exam_id: string | null;
+  /** Lớp của đề; máy chủ cũ chưa trả thì bỏ trống. */
+  khoi?: number | null;
   van_ban: { ten: string; tac_gia: string | null; the_loai: Genre }[];
   so_cau: number;
   tong_diem: number;

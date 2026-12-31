@@ -5,8 +5,8 @@ import { ErrorBox, useAsync } from "../components/common";
 import { OriginalLink } from "../components/ExamSource";
 import { FileText, Icon, Search, SlidersHorizontal } from "../components/icons";
 import { Sec } from "../components/Sec";
-import { aiListNote, examFits, examSource, firstResult, formatClock, formatPoints, loadStore, remainingSeconds } from "../exam";
-import { answerLabel, bankSource, examKindName, FILTER_KEYS, kyThiName, lastBankExam, queryFromSearch, sourceLine } from "../examBank";
+import { aiListNote, bankFits, examFits, examSource, firstResult, formatClock, formatPoints, loadStore, remainingSeconds } from "../exam";
+import { answerLabel, bankSource, examKindName, FILTER_KEYS, isOldProgram, kyThiName, lastBankExam, queryFromSearch, sourceLine } from "../examBank";
 import { genreName } from "../labels";
 import { lowKeyExams } from "../progress";
 import { useProgress } from "../store";
@@ -65,9 +65,12 @@ export function ExamBank() {
   const mocks = (own.data ?? []).filter((e) => !e.nguon);
   const ownIds = new Set(filtering ? [] : mocks.map((e) => e.id));
   const de = (bank.data?.de ?? []).filter((e) => !e.exam_id || !ownIds.has(e.exam_id));
-  // Đề làm được lên trên, đề chỉ có thẻ thông tin xuống dưới; trong mỗi nhóm giữ thứ tự máy chủ trả.
-  const ready = de.filter(isDoable);
-  const waiting = de.filter((e) => !isDoable(e));
+  // Đề làm được lên trên, đề chỉ có thẻ thông tin xuống dưới; còn lại giữ thứ tự máy chủ trả.
+  // Đề đúng lớp (hoặc đúng kỳ vào 10 em đang ôn) đứng trước, đề chương trình cũ đứng sau.
+  const order = (e: BankExam) => (bankFits(e, progress.profile) ? 0 : 2) + (isOldProgram(e) ? 1 : 0);
+  const sorted = [...de].sort((a, b) => order(a) - order(b));
+  const ready = sorted.filter(isDoable);
+  const waiting = sorted.filter((e) => !isDoable(e));
   // Lý do trùng nhau ở nhiều đề thì ghi một lần đầu nhóm, thẻ chỉ ghi khi khác.
   const counts = new Map<string, number>();
   for (const e of waiting) counts.set(reasonOf(e), (counts.get(reasonOf(e)) ?? 0) + 1);
@@ -81,7 +84,7 @@ export function ExamBank() {
         </p>
       </div>
 
-      {young && own.data && !mocks.some(fits) && (
+      {young && own.data && bank.data && !mocks.some(fits) && !de.some((e) => bankFits(e, progress.profile)) && (
         <div className="notice row">
           <span>Đây là đề dành cho lớp 9. Em xem cho biết cũng được, còn hằng ngày cứ đọc bài vừa sức mình nhé.</span>
           <Link className="btn sm" to="/thu-vien">Về Thư viện</Link>
@@ -91,7 +94,7 @@ export function ExamBank() {
 
       {!filtering && mocks.length > 0 && <MockExams list={mocks} fits={fits} />}
 
-      <Sec id="de-cong-bo" title={filtering ? "Tìm đề" : "Đề thi vào 10 đã công bố"} panel>
+      <Sec id="de-cong-bo" title={filtering ? "Tìm đề" : "Đề thi đã công bố"} panel>
         {bank.error && <ErrorBox message={bank.error} onRetry={bank.reload} />}
         {/* Kho chưa có đề nào thì không bày bộ lọc rỗng. */}
         {bank.data && de.length === 0 && !filtering ? <p className="muted">Chưa có đề nào trong mục này.</p> : <>
@@ -221,7 +224,7 @@ export function BankCard({ exam: e, hideReason = false }: { exam: BankExam; hide
           <span>{e.so_cau} câu, {e.tong_diem > 0 ? `${formatPoints(e.tong_diem)} điểm` : "chưa rõ điểm"}</span>
           {last && <span className="done-note good">Đã làm {formatPoints(last.diem)}/{formatPoints(last.tong)}</span>}
         </p>
-        <p className="bank-source">{sourceLine(e)}</p>
+        <p className="bank-source">{sourceLine(e)}{isOldProgram(e) && " · Chương trình cũ"}</p>
         {/* Barem AI chỉ mang nhãn "GV đã duyệt" khi đề đã mở; trước đó đề chưa có hướng dẫn chấm. */}
         <p className="bank-answer">
           {e.dap_an_loai === "ai_soan_da_duyet" && !doable

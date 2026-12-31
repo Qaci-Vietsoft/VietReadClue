@@ -5,7 +5,7 @@
 // `startedAt + phút × 60 − bây giờ`, nên tải lại trang, đóng tab hay ngủ máy đều không làm
 // đồng hồ dừng hay chạy lại từ đầu.
 
-import { api, type ExamDetail, type ExamResult, type ExamRevision, type ExamSubmitIn, type ExamSummary, type Skill } from "./api";
+import { api, type BankExam, type ExamDetail, type ExamResult, type ExamRevision, type ExamSubmitIn, type ExamSummary, type Skill } from "./api";
 import type { Profile } from "./progress";
 
 const KEY = "readclue.exam.v1";
@@ -223,6 +223,13 @@ export function formatPoints(x: number): string {
 
 /** Đề có đúng lớp và mục tiêu của em không: ôn vào 10 (hoặc lớp 9) thì đề vào 10, còn lại thì đề kiểm tra của lớp mình. */
 export function examFits(e: ExamSummary, profile: Profile | undefined): boolean {
+  if (!profile) return false;
+  if (profile.goal === "on_thi_10") return e.ky_thi === "vao_10";
+  return profile.grade !== null && e.khoi === profile.grade;
+}
+
+/** Như `examFits`, cho thẻ của kho đề đã công bố. */
+export function bankFits(e: Pick<BankExam, "ky_thi" | "khoi">, profile: Profile | undefined): boolean {
   if (!profile) return false;
   if (profile.goal === "on_thi_10") return e.ky_thi === "vao_10";
   return profile.grade !== null && e.khoi === profile.grade;

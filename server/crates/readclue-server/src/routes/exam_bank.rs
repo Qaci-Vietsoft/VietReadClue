@@ -98,6 +98,7 @@ pub(super) async fn bank_list(State(state): State<AppState>, Query(f): Query<Ban
                 "ky_thi": e.row.exam_kind,
                 "loai": e.row.exam_source,
                 "nam": e.nam(),
+                "khoi": e.row.grade,
                 "dia_phuong": e.dia_phuong(),
                 "don_vi": e.row.issuer,
                 "nguon_url": e.row.source_url,
