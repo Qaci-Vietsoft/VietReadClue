@@ -4,7 +4,7 @@ Làm giống VietNotion, dùng chung tài khoản và môi trường:
 
 | Mảnh | Dịch vụ | Cấu hình |
 |---|---|---|
-| Giao diện web (React) | Cloudflare Pages, project `readclue` (bản cũ `readclue-qaci` vẫn chạy song song, cùng secret) | `deploy/pages/` (proxy `/api/*` và `/__/auth/*`, `_headers`), dựng bằng `deploy/build-pages.sh` |
+| Giao diện web (React) | Cloudflare Pages, project `readclue` | `deploy/pages/` (proxy `/api/*` và `/__/auth/*`, `_headers`), dựng bằng `deploy/build-pages.sh` |
 | Máy chủ (Rust, axum) | Azure Container Apps `readclue-server`, nhóm `vietnotion-rg`, môi trường `vietnotion-env` (Malaysia West) | `server/Dockerfile`, ảnh `ghcr.io/qaci-vietsoft/readclue-server` do workflow `cd.yml` dựng |
 | Cơ sở dữ liệu | Neon Postgres (vùng Singapore), cơ sở dữ liệu `readclue` riêng trên cùng project với VietNotion | chỉ là `DATABASE_URL` |
 | Đăng nhập giáo viên | Firebase Auth, dự án `vietreadclue` | `READCLUE_FIREBASE_PROJECT_ID` ở máy chủ, `web/.env.production` ở giao diện |
@@ -67,7 +67,7 @@ unset PROXY_SECRET
 
 ## Bản đang chạy (v0.4.0, 2026-12-24)
 
-- Giao diện: https://readclue.pages.dev (dựng từ `main`, commit `132a720`; bản cũ https://readclue-qaci.pages.dev cùng bản dựng)
+- Giao diện: https://readclue.pages.dev (dựng từ `main`, commit `132a720`)
 - Máy chủ: ảnh `ghcr.io/qaci-vietsoft/readclue-server:v0.4.0`, https://readclue-server.nicedesert-9bd6a937.malaysiawest.azurecontainerapps.io (chỉ `/api/health` gọi thẳng được: đã bật khoá cổng web)
 - Secret của container app: `database-url`, `reviewer-key`, `attempt-secret` (`READCLUE_ATTEMPT_SECRET`), `proxy-secret` (`READCLUE_PROXY_SECRET`, cùng giá trị với secret `PROXY_SECRET` của Pages, cả production và preview).
 - `--min-replicas 0`: máy ngủ khi không ai dùng, lần mở đầu chờ khoảng 10–20 giây.
@@ -81,6 +81,12 @@ unset PROXY_SECRET
 3. Giáo viên duyệt phần 1 của `content/PHIEU-DUYET.md` trên `/duyet` ngay sau khi nạp. Trước lúc đó mỗi bài chỉ có 1 hoặc 2 câu.
 4. Kiểm: mở vài bài thấy câu xếp nhận biết, thông hiểu, vận dụng và không còn trắc nghiệm; bài xếp mức nhận câu trả lời gõ.
 
+### Khi đưa kho lời giải của cô lên
+
+1. Đưa máy chủ (migration 0014) và giao diện lên cùng lúc. Để trống `READCLUE_EXPLAIN`: học sinh chỉ nghe lời ghép từ đáp án và lời đã duyệt.
+2. Từ máy có `corpus/private/giai-thich/` (không có trong repo): `seed ../corpus/private/giai-thich --check`, rồi chạy lại không có `--check` với `DATABASE_URL` của Neon. Chạy lại bao nhiêu lần cũng được, không đè lên lời đã có người duyệt.
+3. Giáo viên duyệt ở `/duyet`, thẻ **Lời giải của cô**. Lời chưa duyệt thì học sinh không nghe được. Lời soạn cho câu nào thì câu ấy cũng phải được duyệt.
+
 ### Trước khi đưa bản có migration 0007–0011 lên
 
 - Migration chỉ thêm bảng và cột; đã chạy thử trên bản sao dữ liệu máy phát triển, số lớp, học sinh và bài nộp không đổi. Vẫn nên tạo nhánh Neon để có đường lùi.
@@ -90,7 +96,7 @@ unset PROXY_SECRET
 ## Việc làm một lần còn lại
 
 Firebase Console, dự án `vietreadclue` → Authentication: bấm **Get started**, bật **Google**, rồi ở
-**Settings → Authorized domains** thêm `readclue.pages.dev` (và `readclue-qaci.pages.dev` nếu còn dùng bản cũ). Chưa làm bước này thì giáo viên
+**Settings → Authorized domains** thêm `readclue.pages.dev`. Chưa làm bước này thì giáo viên
 chưa đăng nhập được; phần học sinh vẫn dùng bình thường.
 
 ## Cập nhật về sau
