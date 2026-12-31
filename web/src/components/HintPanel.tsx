@@ -68,7 +68,7 @@ export function HintPanel({ kind, isPoem, state, busy, error, onAsk }: Props) {
       {two && <p className="small hint-out">{two.cau_hoi}</p>}
       {three && (
         <p className="small hint-out">
-          Câu căn cứ được tô <span className="mark-hint">viền cam</span> trong văn bản: câu {(three.can_cu ?? []).map((i) => i + 1).join(", ")}.
+          Câu căn cứ được tô <span className="mark-hint">viền cam</span> trong bài đọc.
         </p>
       )}
       {[one, two, three].map((h) => h?.du_phong && (

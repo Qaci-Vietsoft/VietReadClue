@@ -83,7 +83,7 @@ export function answerLabel(loai: AnswerSource, nguon: string | null, form: "nga
 /** Màu chip của nhãn đáp án. */
 export const answerTone = (loai: AnswerSource) => (loai === "chinh_thuc" ? "good" : loai === "tham_khao" ? "warn" : "level");
 
-/** Bỏ dấu, chữ thường: "Thanh Thảo" → "thanh thao". Dùng cho dữ liệu giả (máy chủ tự tìm không dấu). */
+/** Bỏ dấu, chữ thường: "Thanh Thảo" → "thanh thao". Dùng cho ô tìm ở Thư viện và dữ liệu giả của kho đề. */
 export function fold(s: string): string {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().trim();
 }

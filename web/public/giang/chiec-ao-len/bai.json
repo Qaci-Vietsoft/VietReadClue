@@ -1,0 +1,192 @@
+{
+  "slug": "chiec-ao-len",
+  "ten": "Chiếc áo len xanh rêu",
+  "tac_gia": "Nhóm ReadClue",
+  "origin": "ai",
+  "duyet": "chủ dự án, 2026-12-31",
+  "buoc": [
+    {
+      "id": "chao",
+      "dang": "chao",
+      "loi": "Chào em. Hôm nay {cô} kể em nghe một câu chuyện nhỏ, về một chiếc áo len màu xanh rêu. Đầu truyện và cuối truyện, chiếc áo vẫn thế, nhưng cách bạn nhỏ nhìn nó thì khác hẳn. Em nghe xem vì sao nhé."
+    },
+    {
+      "id": "doc",
+      "dang": "doc",
+      "loi": "Mùa đông năm ấy, Lan được mẹ đan cho một chiếc áo len màu xanh rêu.\nÁo ấm, nhưng Lan thấy nó quê mùa quá, chẳng giống chiếc áo khoác in hình mà mấy bạn trong lớp mới mua.\nSáng nào ra khỏi nhà, Lan cũng mặc áo len, nhưng vừa đến đầu ngõ là cởi ra nhét vào cặp.\nCô bé chịu lạnh suốt buổi học, hai bàn tay tím tái.\nMột tối, Lan thấy mẹ ngồi bên bóng đèn, cặm cụi gỡ một chiếc áo len cũ.\nLan hỏi mẹ làm gì.\nMẹ cười: “Mẹ gỡ ra đan cho con đôi găng tay.\nLen này mẹ giữ từ hồi còn con gái đấy.”\nLan nhìn những sợi len xanh rêu cuộn tròn trong rổ, cùng màu với chiếc áo nằm trong cặp mình.\nCô bé chợt hiểu chiếc áo ấy được đan từ đâu.\nMẹ đã gỡ áo của mẹ, để mùa đông này mẹ chỉ còn chiếc áo bông mỏng.\nLan không nói gì.\nCô bé lấy chiếc áo len trong cặp ra, gấp lại thật phẳng.\nSáng hôm sau, gió mùa về, trời rét căm căm.\nLan mặc áo len đi suốt từ nhà đến trường.\nLần đầu tiên, cô bé thấy màu xanh rêu đẹp đến thế.",
+      "nghi": 0.3
+    },
+    {
+      "id": "hoi",
+      "dang": "hoi",
+      "loi": "Em tìm giúp {cô} nhé: đến câu nào thì Lan hiểu ra chiếc áo của mình được đan từ đâu? Em bấm vào câu đó.",
+      "hoi": {
+        "kieu": "chon-cau",
+        "dung": [
+          9
+        ],
+        "khen": {
+          "id": "hoi-dung",
+          "loi": "Chính xác. Lan chợt hiểu chiếc áo ấy được đan từ đâu. Từ chỗ này, câu chuyện rẽ sang hướng khác."
+        },
+        "goi_y": [
+          {
+            "id": "hoi-sai",
+            "loi": "Chưa phải câu này. Em tìm ở đoạn sau khi Lan nhìn thấy những sợi len trong rổ của mẹ nhé."
+          },
+          {
+            "id": "hoi-sai-2",
+            "loi": "{Cô} gợi ý thêm: trong câu ấy có hai chữ “chợt hiểu”. Em tìm lại xem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "giang-1",
+      "dang": "giang",
+      "dong": [
+        1,
+        2
+      ],
+      "bang": "Lúc đầu: xấu hổ, giấu áo vào cặp",
+      "thu": {
+        "id": "giang-1-thu",
+        "loi": "Sáng nào Lan cũng cởi áo ra, nhét vào cặp, dù trời rất lạnh. Em đoán lúc ấy Lan đang nghĩ gì?"
+      },
+      "loi": "Lúc đầu, Lan thấy chiếc áo quê mùa. Ra khỏi nhà vẫn mặc, nhưng đến đầu ngõ là bạn ấy cởi ra. Truyện không nói Lan xấu hổ, nhưng nhìn việc Lan làm, mình đoán được ngay.",
+      "ro_hon": [
+        {
+          "id": "giang-1-ro",
+          "loi": "Trong truyện, muốn biết nhân vật nghĩ gì, em nhìn xem nhân vật làm gì. Lan thà chịu lạnh còn hơn mặc áo mẹ đan. Vậy là bạn ấy ngại với bạn bè lắm."
+        },
+        {
+          "id": "giang-1-ro-2",
+          "loi": "Em để ý hai chỗ nhé. Ở nhà, Lan mặc áo. Ra đến đầu ngõ, Lan cởi áo giấu vào cặp. Như vậy là Lan không muốn bạn bè nhìn thấy, mà cũng không dám nói thật với mẹ."
+        },
+        {
+          "id": "giang-1-ro-3",
+          "loi": "{Cô} lấy ví dụ nhé. Có bạn được mẹ gói cơm cho mang đi, đến lớp lại giấu hộp cơm vì sợ bị cười. Lan cũng thế. Chiếc áo không có lỗi gì, chỉ là Lan sợ bị so sánh."
+        }
+      ]
+    },
+    {
+      "id": "giang-2",
+      "dang": "giang",
+      "dong": [
+        9,
+        10
+      ],
+      "bang": "Áo của mẹ thành áo của con",
+      "thu": {
+        "id": "giang-2-thu",
+        "loi": "Mẹ đã gỡ chính áo của mẹ để đan áo cho Lan. Việc đó cho em biết điều gì về mẹ?"
+      },
+      "loi": "Đây là chỗ quan trọng nhất. Mẹ gỡ áo len của mình để đan áo cho Lan. Mẹ chịu lạnh, để con được ấm. Mà mẹ không hề kể ra. Lan phải tự nhìn những sợi len, rồi tự hiểu.",
+      "ro_hon": [
+        {
+          "id": "giang-2-ro",
+          "loi": "{Cô} nói đơn giản hơn nhé. Mẹ có một chiếc áo len ấm. Mẹ gỡ nó ra để đan cho con, còn mình thì mặc áo mỏng. Đó là sự hi sinh, và mẹ làm trong im lặng."
+        },
+        {
+          "id": "giang-2-ro-2",
+          "loi": "Em nối ba chi tiết này lại nhé. Len trong rổ màu xanh rêu. Áo trong cặp cũng màu xanh rêu. Còn mẹ thì chỉ có chiếc áo bông mỏng. Ba điều ấy cho Lan biết: áo của mẹ đã thành áo của con."
+        },
+        {
+          "id": "giang-2-ro-3",
+          "loi": "Mẹ chỉ nói rất nhẹ: len này mẹ giữ từ hồi còn con gái. Mẹ không nói là mẹ sẽ bị lạnh. Người đọc phải tự nhận ra điều đó, giống như Lan vậy."
+        }
+      ]
+    },
+    {
+      "id": "giang-3",
+      "dang": "giang",
+      "dong": [
+        11,
+        12
+      ],
+      "bang": "Gấp thật phẳng: lời xin lỗi không nói ra",
+      "thu": {
+        "id": "giang-3-thu",
+        "loi": "Biết chuyện rồi, Lan không nói gì, chỉ gấp chiếc áo lại thật phẳng. Theo em, vì sao bạn ấy làm vậy?"
+      },
+      "loi": "Biết chuyện rồi, Lan không khóc, cũng không nói gì. Bạn ấy chỉ gấp chiếc áo lại thật phẳng. Một việc nhỏ thôi, nhưng trước đó Lan toàn nhét áo vào cặp. Nhét, rồi gấp phẳng. Em thấy khác nhau chưa?",
+      "ro_hon": [
+        {
+          "id": "giang-3-ro",
+          "loi": "Em so hai hành động nhé. Nhét vào là coi thường. Gấp phẳng là nâng niu. Lan không nói con xin lỗi mẹ, nhưng đôi tay bạn ấy đã nói rồi."
+        },
+        {
+          "id": "giang-3-ro-2",
+          "loi": "Khi mình quý một món đồ, tay mình tự nhiên nhẹ hơn. Lan gấp chiếc áo thật phẳng, nghĩa là bạn ấy đã biết quý nó. Truyện không cần nói ra, mình vẫn thấy."
+        },
+        {
+          "id": "giang-3-ro-3",
+          "loi": "Em thử nghĩ xem, vì sao Lan không nói gì? Có lúc xúc động quá, mình không nói thành lời được. Lan làm một việc nhỏ thay cho lời nói."
+        }
+      ]
+    },
+    {
+      "id": "giang-4",
+      "dang": "giang",
+      "dong": [
+        15
+      ],
+      "bang": "Màu áo không đổi, lòng người đổi",
+      "thu": {
+        "id": "giang-4-thu",
+        "loi": "Vẫn là chiếc áo cũ, sao đến cuối truyện Lan lại thấy nó đẹp đến thế?"
+      },
+      "loi": "Câu cuối, Lan thấy màu xanh rêu đẹp đến thế. Chiếc áo vẫn là chiếc áo cũ. Vậy điều gì đã đổi? Là cách Lan nhìn. Khi biết trong áo có tình thương của mẹ, thứ quê mùa bỗng thành quý giá.",
+      "ro_hon": [
+        {
+          "id": "giang-4-ro",
+          "loi": "Em có món đồ nào cũ mà em không muốn bỏ đi không? Nó quý vì có người thương mình ở trong đó. Chiếc áo len cũng thế."
+        },
+        {
+          "id": "giang-4-ro-2",
+          "loi": "Em đặt đầu truyện cạnh cuối truyện nhé. Lúc đầu, Lan thấy áo quê mùa. Lúc cuối, Lan thấy áo đẹp. Áo vẫn màu xanh rêu ấy. Chỉ khác là bây giờ Lan biết mẹ đã nhường hơi ấm cho mình."
+        },
+        {
+          "id": "giang-4-ro-3",
+          "loi": "Có những thứ mình thấy đẹp không phải vì màu hay kiểu, mà vì biết ai đã làm nó cho mình. Câu cuối truyện nói đúng điều đó."
+        }
+      ]
+    },
+    {
+      "id": "tro-choi",
+      "dang": "choi",
+      "loi": "Mình chơi nối nhé. Bên trái là việc nhân vật làm, bên phải là điều việc ấy cho mình biết.",
+      "cot": [
+        "Việc làm",
+        "Cho biết"
+      ],
+      "cap": [
+        [
+          "cởi áo nhét vào cặp",
+          "Lan ngại với bạn bè"
+        ],
+        [
+          "mẹ gỡ áo của mình",
+          "mẹ hi sinh vì con"
+        ],
+        [
+          "gấp áo thật phẳng",
+          "Lan trân trọng chiếc áo"
+        ],
+        [
+          "mặc áo đi suốt đường",
+          "Lan không còn xấu hổ"
+        ]
+      ],
+      "xong": {
+        "id": "tro-choi-xong",
+        "loi": "Tuyệt lắm! Em vừa đọc được cả những điều truyện không nói ra."
+      }
+    },
+    {
+      "id": "ket",
+      "dang": "ket",
+      "loi": "Câu chuyện ngắn thôi, không ai nói một tiếng thương nào, mà mình vẫn thấy tình thương ở trong đó. Giờ em sang phần luyện tập, viết điều em nhận ra nhé."
+    }
+  ]
+}

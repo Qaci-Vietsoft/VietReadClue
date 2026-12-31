@@ -86,10 +86,10 @@ function Workspace({ token }: { token: string }) {
 
 function QuestionRow({ q, onOpen }: { q: ReviewQuestion; onOpen: () => void }) {
   return (
-    <div className="card question-row">
+    <div className="question-row">
       <span className="assign-main">
         <span className="small muted">
-          Câu {q.position + 1} · {skillName[q.skill]} · {q.kind === "mcq" ? "trắc nghiệm" : "tự luận"}{q.origin === "ai" && " · AI soạn"}
+          Câu {q.position + 1} · {skillName[q.skill]}{q.kind === "mcq" && ", câu chọn đáp án (cũ)"}{q.origin === "ai" && ", AI soạn"}
         </span>
         <b>{q.prompt}</b>
       </span>
@@ -99,20 +99,19 @@ function QuestionRow({ q, onOpen }: { q: ReviewQuestion; onOpen: () => void }) {
   );
 }
 
-/** Câu thầy cô tự soạn: chọn loại câu và mức trước, rồi mở khung sửa. */
+/** Câu thầy cô tự soạn: chỉ có câu tự luận. Chọn mức, viết câu hỏi và các ý cần có rồi duyệt. */
 function NewQuestion({ token, passage, onClose, onSaved }: { token: string; passage: { id: string; title: string; genre: string; sentences: Sentence[] }; onClose: () => void; onSaved: () => void }) {
-  const [kind, setKind] = useState<"mcq" | "short">("short");
   const [skill, setSkill] = useState<Skill>("thong_hieu");
   const blank: EditableQuestion = {
-    id: `moi-${kind}`,
-    passage_title: `Câu mới, ${passage.title}`,
-    kind,
+    id: "moi",
+    passage_title: `Câu tự luận mới, ${passage.title}`,
+    kind: "short",
     skill,
     prompt: "",
-    choices: kind === "mcq" ? ["", "", "", ""] : null,
-    answer_index: kind === "mcq" ? 0 : null,
+    choices: null,
+    answer_index: null,
     choice_explanations: null,
-    rubric: kind === "short" ? [{ y: "", tu_khoa: [], goi_y: "" }] : null,
+    rubric: [{ y: "", tu_khoa: [], goi_y: "" }],
     evidence: [],
     explanation: null,
     origin: "teacher",
@@ -120,17 +119,11 @@ function NewQuestion({ token, passage, onClose, onSaved }: { token: string; pass
   };
   return (
     <div className="stack">
-      <div className="card grid grid-4">
-        <div className="field">
-          <label htmlFor="nk">Loại câu</label>
-          <select id="nk" value={kind} onChange={(e) => setKind(e.target.value as "mcq" | "short")}><option value="short">Tự luận</option><option value="mcq">Trắc nghiệm</option></select>
-        </div>
-        <div className="field">
-          <label htmlFor="ns">Mức</label>
-          <select id="ns" value={skill} onChange={(e) => setSkill(e.target.value as Skill)}>{SKILLS.map((s) => <option key={s} value={s}>{skillName[s]}</option>)}</select>
-        </div>
+      <div className="field due-field">
+        <label htmlFor="ns">Mức câu hỏi</label>
+        <select id="ns" value={skill} onChange={(e) => setSkill(e.target.value as Skill)}>{SKILLS.map((s) => <option key={s} value={s}>{skillName[s]}</option>)}</select>
       </div>
-      <QuestionEditor key={kind} q={blank} isPoem={passage.genre === "tho"} onClose={onClose} onSave={async (patch) => { await api.addMyQuestion(token, passage.id, { ...patch, kind, skill }); onSaved(); }} />
+      <QuestionEditor q={blank} isPoem={passage.genre === "tho"} onClose={onClose} onSave={async (patch) => { await api.addMyQuestion(token, passage.id, { ...patch, kind: "short", skill }); onSaved(); }} />
     </div>
   );
 }

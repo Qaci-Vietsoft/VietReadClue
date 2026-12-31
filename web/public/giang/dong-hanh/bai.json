@@ -1,0 +1,252 @@
+{
+  "slug": "dong-hanh",
+  "origin": "ai",
+  "duyet": "chủ dự án, 2026-12-31",
+  "loi": [
+    {
+      "id": "chao",
+      "loi": "Chào em, {cô} là {Tên}. {Cô} sẽ đi cùng em lúc đọc bài. Chỗ nào bí, em cứ hỏi {cô} nhé."
+    },
+    {
+      "id": "hom-nay",
+      "o": "nha",
+      "hoi": "Hôm nay em nên làm gì?",
+      "loi": "Em làm bài đầu tiên ở trang này nhé. Mỗi ngày một bài là đủ, không cần cố làm thật nhiều.",
+      "khac": [
+        {
+          "id": "hom-nay-2",
+          "loi": "Hôm nay em chỉ cần làm một việc: mở bài ở đầu trang, đọc kỹ rồi trả lời. Xong bài đó, em nghỉ cũng được."
+        }
+      ]
+    },
+    {
+      "id": "cach-hoc",
+      "o": "nha",
+      "hoi": "Học ở đây thế nào?",
+      "loi": "Em chọn một bài, đọc hết một lượt, rồi trả lời bằng lời của mình. Câu nào chưa đạt, em được sửa một lần, có gợi ý từng bước.",
+      "khac": [
+        {
+          "id": "cach-hoc-2",
+          "loi": "Có ba bước thôi: đọc bài, tự viết câu trả lời, rồi xem lại chỗ còn thiếu. Viết chưa đúng cũng không sao, nhờ thế mình mới biết chỗ để sửa."
+        }
+      ]
+    },
+    {
+      "id": "chon-bai",
+      "o": "thu-vien",
+      "hoi": "Em nên chọn bài nào?",
+      "loi": "Em chọn thể loại mình còn yếu, hoặc một bài ngắn để khởi động. Bài nào khó quá thì em quay về bài dễ hơn, không sao cả.",
+      "khac": [
+        {
+          "id": "chon-bai-2",
+          "loi": "Nếu chưa biết chọn gì, em thử một truyện ngắn trước nhé. Truyện có nhân vật, có chuyện xảy ra, nên thường dễ đọc hơn thơ và nghị luận."
+        }
+      ]
+    },
+    {
+      "id": "cach-doc",
+      "o": "doc",
+      "hoi": "Đọc sao cho hiểu?",
+      "loi": "Lượt đầu, em đọc liền một mạch, chưa cần hiểu hết. Đọc xong, em tự hỏi: bài này nói về ai, về chuyện gì. Trả lời được hai câu đó rồi hãy xem câu hỏi.",
+      "khac": [
+        {
+          "id": "cach-doc-2",
+          "loi": "Em thử đọc từng đoạn. Hết một đoạn thì dừng lại, nói thầm một câu: đoạn này kể chuyện gì. Đọc hết bài, ghép mấy câu ấy lại là em có tóm tắt."
+        }
+      ]
+    },
+    {
+      "id": "tu-kho",
+      "o": "doc",
+      "hoi": "Gặp từ khó thì làm sao?",
+      "loi": "Em đừng dừng lại lâu. Em đọc câu trước và câu sau của từ đó, rồi thử đoán nghĩa. Thường là đoán được.",
+      "khac": [
+        {
+          "id": "tu-kho-2",
+          "loi": "Em thử thay từ đó bằng một từ em biết, rồi đọc lại cả câu. Nghe xuôi tai là em đoán gần đúng rồi. Chưa ra thì em cứ đọc tiếp, lát nữa quay lại."
+        }
+      ]
+    },
+    {
+      "id": "hoi-nb",
+      "o": "lam",
+      "muc": "nhan_biet",
+      "hoi": "Câu này hỏi gì?",
+      "loi": "Câu này hỏi điều có sẵn trong bài. Em tìm đúng chỗ, rồi ghi lại thật gọn. Không cần giải thích thêm.",
+      "khac": [
+        {
+          "id": "hoi-nb-2",
+          "loi": "Em tìm từ quan trọng nhất trong câu hỏi, rồi dò xem từ ấy nằm ở đâu trong bài. Câu trả lời thường ở ngay gần đó."
+        }
+      ]
+    },
+    {
+      "id": "hoi-th",
+      "o": "lam",
+      "muc": "thong_hieu",
+      "hoi": "Câu này hỏi gì?",
+      "loi": "Câu này muốn biết em hiểu bài đến đâu. Em nêu ý của mình trước, rồi chỉ ra từ ngữ nào trong bài cho em thấy điều đó.",
+      "khac": [
+        {
+          "id": "hoi-th-2",
+          "loi": "Câu này không chép nguyên trong bài ra được. Em tự hỏi: chỗ ấy cho mình hiểu ra điều gì? Em viết điều đó trước, rồi mới nói vì sao em biết."
+        }
+      ]
+    },
+    {
+      "id": "hoi-vd",
+      "o": "lam",
+      "muc": "van_dung",
+      "hoi": "Câu này hỏi gì?",
+      "loi": "Câu này hỏi suy nghĩ của chính em. Em nói rõ ý kiến, đưa ra lý do, rồi lấy một ví dụ từ bài đọc hoặc từ cuộc sống.",
+      "khac": [
+        {
+          "id": "hoi-vd-2",
+          "loi": "Câu này không chỉ có một cách trả lời. Em chọn ý mà em tin là đúng, nói vì sao em nghĩ vậy, rồi kể một chuyện thật để chứng minh."
+        }
+      ]
+    },
+    {
+      "id": "cau-dau",
+      "o": "lam",
+      "hoi": "Em chưa biết viết câu đầu",
+      "loi": "Em lấy lại lời của câu hỏi để mở đầu. Ví dụ đề hỏi: vì sao bạn nhỏ im lặng? Em viết: bạn nhỏ im lặng vì sợ mẹ buồn. Thế là em có câu đầu tiên rồi.",
+      "khac": [
+        {
+          "id": "cau-dau-2",
+          "loi": "Em thử nói miệng trước nhé. Nếu bạn ngồi cạnh hỏi em câu này, em sẽ trả lời thế nào? Em viết đúng câu vừa nói ra, rồi sửa cho gọn sau."
+        },
+        {
+          "id": "cau-dau-3",
+          "loi": "Em viết một câu thật ngắn, trả lời thẳng vào câu hỏi, chưa cần hay. Có câu đó rồi, em mới thêm từ ngữ trong bài để giải thích."
+        }
+      ]
+    },
+    {
+      "id": "can-cu",
+      "o": "lam",
+      "hoi": "Tô căn cứ để làm gì?",
+      "loi": "Căn cứ là chỗ trong bài chứng minh cho câu trả lời của em. Tìm được căn cứ, em biết ngay mình đang trả lời đúng hướng hay đang đoán.",
+      "khac": [
+        {
+          "id": "can-cu-2",
+          "loi": "Giống như khi em khen một bạn tốt bụng, người ta sẽ hỏi: sao em biết? Chỗ em tô chính là câu trả lời: em biết, vì trong bài có viết như thế."
+        }
+      ]
+    },
+    {
+      "id": "sua-bai",
+      "o": "sua",
+      "hoi": "Giờ em làm gì tiếp?",
+      "loi": "Em mở câu chưa đạt trước. Xem gợi ý, đọc lại đoạn đó, rồi sửa. Điểm lần đầu vẫn giữ nguyên, nên em cứ thoải mái sửa.",
+      "khac": [
+        {
+          "id": "sua-bai-2",
+          "loi": "Em chọn một câu thôi, câu nào em thấy mình gần đúng nhất. Em thêm ý còn thiếu vào câu trả lời cũ, không cần viết lại từ đầu."
+        }
+      ]
+    },
+    {
+      "id": "on-tap",
+      "o": "on-tap",
+      "hoi": "Vì sao phải ôn lại?",
+      "loi": "Học xong vài ngày là mình bắt đầu quên. Ôn đúng lúc sắp quên thì nhớ được lâu hơn. Mỗi lần chỉ một câu thôi.",
+      "khac": [
+        {
+          "id": "on-tap-2",
+          "loi": "Giống như tập đạp xe, lâu không đi thì chân lại ngượng. Mỗi câu ở đây giúp em nhớ lại một chút, chỉ mất vài phút."
+        }
+      ]
+    },
+    {
+      "id": "lam-de",
+      "o": "de",
+      "hoi": "Làm đề thế nào?",
+      "loi": "Em xem hết các câu một lượt, rồi làm câu dễ trước. Em canh giờ như đi thi thật. Trong lúc em làm đề, {cô} sẽ không nhắc bài.",
+      "khac": [
+        {
+          "id": "lam-de-2",
+          "loi": "Em chia giờ trước khi viết nhé. Phần đọc hiểu làm cho gọn, để dành nhiều thời gian cho bài viết. Vài phút cuối thì đọc lại và sửa lỗi chính tả."
+        }
+      ]
+    },
+    {
+      "id": "tien-do",
+      "o": "tien-do",
+      "hoi": "Xem trang này thế nào?",
+      "loi": "Em tìm phần đang thấp nhất. Đó là phần mình luyện tiếp. Các con số ở đây để em biết đi đâu, không phải để so với bạn.",
+      "khac": [
+        {
+          "id": "tien-do-2",
+          "loi": "Em xem phần nào mình đang tốt, phần nào còn yếu. Rồi em chọn đúng một phần yếu, và làm một bài về phần đó."
+        }
+      ]
+    },
+    {
+      "id": "vao-lop",
+      "o": "lop",
+      "hoi": "Vào lớp thế nào?",
+      "loi": "Em xin thầy cô mã lớp, gõ vào ô ở trang này, rồi chọn một biệt danh. Bài thầy cô giao sẽ hiện ngay ở đây.",
+      "khac": [
+        {
+          "id": "vao-lop-2",
+          "loi": "Mã lớp là mã thầy cô gửi cho cả lớp. Em gõ đúng mã đó, rồi đặt một biệt danh, không cần dùng tên thật."
+        }
+      ]
+    },
+    {
+      "id": "kq-tot",
+      "loi": "Giỏi lắm! Em hiểu bài này rất chắc.",
+      "khac": [
+        {
+          "id": "kq-tot-2",
+          "loi": "Làm tốt lắm! Bài này em nắm vững rồi đấy."
+        },
+        {
+          "id": "kq-tot-3",
+          "loi": "Tuyệt vời! Em trả lời rõ ràng và đúng ý lắm."
+        }
+      ]
+    },
+    {
+      "id": "kq-vua",
+      "loi": "Khá lắm! Em nắm được phần lớn bài rồi. Mình xem nốt mấy câu còn thiếu nhé.",
+      "khac": [
+        {
+          "id": "kq-vua-2",
+          "loi": "Ổn rồi đấy! Còn vài ý nữa thôi, mình xem tiếp nhé."
+        }
+      ]
+    },
+    {
+      "id": "kq-thap",
+      "loi": "Em đã làm hết bài, thế là tốt rồi. Giờ mình xem lại từng câu nhé.",
+      "khac": [
+        {
+          "id": "kq-thap-2",
+          "loi": "Bài này khó đấy. Không sao, mình gỡ từng câu một nhé."
+        }
+      ]
+    },
+    {
+      "id": "sua-dung",
+      "loi": "Đúng rồi! Em tự sửa được rồi đấy.",
+      "khac": [
+        {
+          "id": "sua-dung-2",
+          "loi": "Chuẩn rồi! Lần này em viết đủ ý hơn hẳn."
+        }
+      ]
+    },
+    {
+      "id": "sua-chua",
+      "loi": "Câu này vẫn chưa đủ ý. Em xem phần giải thích, rồi đọc lại chỗ được tô vàng nhé.",
+      "khac": [
+        {
+          "id": "sua-chua-2",
+          "loi": "Vẫn còn thiếu ý, nhưng không sao. Em đọc lời giải thích, lần sau gặp câu giống thế này em sẽ làm được."
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { Tip } from "../Tip";
 import { useEffect, useRef, useState } from "react";
 import { api, type ReviewItem, type SubmissionAnswer, type SubmissionDetail } from "../../api";
 import { formatPoints } from "../../exam";
@@ -77,7 +78,7 @@ export function SubmissionView({ token, classId, id, left, onBack, onNext }: {
       <div className="row">
         <button className="btn sm" onClick={onBack}><Icon as={ArrowLeft} />Danh sách</button>
       </div>
-      <div className="grade-head">
+      <div className="grade-head mark-line">
         <h2 ref={heading} tabIndex={-1}>{s.nickname} · {s.exam?.ten ?? s.title}</h2>
         <p>
           Điểm lần đầu <b>{total(s.score)}</b>
@@ -88,11 +89,11 @@ export function SubmissionView({ token, classId, id, left, onBack, onNext }: {
       </div>
       <div className="practice">
         <article className="card reader" tabIndex={0} aria-label="Văn bản">
-          <div className="hint-bar"><Icon as={Highlighter} /><span>Câu {active + 1}: <span className="mark-evidence">vàng</span> là căn cứ đáp án, <span className="mark-pick">gạch xanh</span> là câu học sinh tô.</span></div>
+          <div className="hint-bar"><Icon as={Highlighter} /><span>Câu {active + 1}: <span className="mark-evidence">vàng</span> là căn cứ đáp án, <span className="mark-pick">gạch tím</span> là câu học sinh tô.</span></div>
           {(s.passages?.length ?? 0) > 1 && <h2>{passage.title}</h2>}
           <PassageView sentences={passage.sentences} isPoem={passage.genre === "tho"} byline={passage.author} picked={a?.evidence ?? []} expected={a?.expected_evidence ?? []} />
         </article>
-        <div className="stack">
+        <div className="stack qpanel">
           {s.answers.map((x, i) => (
             <AnswerReview key={x.question_id} index={i} answer={x} active={i === active} inExam={!!s.exam} onActivate={() => setActive(i)} onChange={(attempt, it, dat) => void change(x, attempt, it, dat)} />
           ))}
@@ -160,7 +161,7 @@ function AnswerReview({ index, answer: a, active, inExam, onActivate, onChange }
       {a.lan_sua?.skipped_at && <p className="small muted grade-line">Em chọn xem đáp án, không sửa câu này.</p>}
       {view.y.length > 0 ? (
         <>
-          <p className="small muted grade-line">{how === "model" ? "AI chấm từng ý, chỗ em viết được gạch chân." : "Máy chấm từng ý theo từ khoá, chỗ em viết được gạch chân."} Thầy cô đổi nếu chưa đúng.</p>
+          <p className="small muted grade-line tip-line">{how === "model" ? "AI chấm từng ý." : "Máy chấm từng ý theo từ khoá."} Thầy cô đổi nếu chưa đúng.<Tip about="cách chấm">Chỗ gạch chân trong bài là câu chữ của em được tính cho ý đó.</Tip></p>
           <ul className="verdicts">
             {view.y.map((it) => <Verdict key={it.i} it={it} name={`${a.question_id}-${attempt}-${it.i}`} onChange={(dat) => onChange(attempt, it, dat)} />)}
           </ul>

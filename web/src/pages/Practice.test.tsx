@@ -101,7 +101,7 @@ let root: Root;
 /** Giả lập độ rộng màn hình cho `matchMedia` (jsdom không có). */
 function setNarrow(narrow: boolean) {
   window.matchMedia = ((query: string) => ({
-    matches: narrow && query.includes("max-width: 720px"),
+    matches: query.includes("reduced-motion") || (narrow && query.includes("max-width: 720px")),
     media: query,
     onchange: null,
     addEventListener: () => {},

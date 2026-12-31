@@ -1,3 +1,4 @@
+import { Tip } from "../Tip";
 import { useState } from "react";
 import { api, type PilotBaseline as Baseline, type TeacherClass } from "../../api";
 import { day } from "../../labels";
@@ -38,7 +39,7 @@ export function PilotBaseline({ token, pilot, onSaved }: { token: string; pilot:
           }
         }}
       >
-        <p className="muted">Ghi theo một bài đọc hiểu gần nhất thầy cô làm trước khi dùng ReadClue. Sau hai tuần sẽ so với thời gian trên ứng dụng.</p>
+        <p className="muted tip-line">Ghi theo bài đọc hiểu gần nhất, trước khi dùng ReadClue.<Tip about="số liệu này dùng làm gì">Sau hai tuần, ReadClue so số này với thời gian thầy cô làm trên ứng dụng.</Tip></p>
         <div className="grid grid-4">
           {FIELDS.map(([k, label]) => (
             <div className="field" key={k}>

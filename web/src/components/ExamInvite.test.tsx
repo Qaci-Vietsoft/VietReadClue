@@ -55,7 +55,7 @@ describe("mời làm đề ở trang chủ", () => {
   it("lớp nào mời đề lớp đó, lớp 7 ôn vào 10 thì mời đề vào 10", async () => {
     await open(<ExamInvite />, 6);
     expect(link()).toBe("/de-thi/l6a");
-    expect(host.textContent).toContain("Đề l6a7 câu · 40 phút · 5 điểm");
+    expect(host.textContent).toContain("Đề l6a7 câu, 40 phút, 5 điểm");
     act(() => root.unmount());
     root = createRoot(host);
     await open(<ExamInvite />, 7, "on_thi_10");
@@ -94,9 +94,9 @@ describe("mời làm đề ở trang chủ", () => {
 describe("đề luyện trong Kho đề", () => {
   it("đề đúng lớp hiện sẵn, đề lớp khác gập lại, có nhãn AI, không còn câu 'dành cho lớp 9'", async () => {
     await open(<ExamBank />, 7);
-    expect([...host.querySelectorAll(".passage-card h3")].map((h) => h.textContent)).toEqual(["Đề l7", "Đề v10", "Đề l6a", "Đề l6b"]);
+    expect([...host.querySelectorAll(".mock-rows h3")].map((h) => h.textContent)).toEqual(["Đề l7", "Đề v10", "Đề l6a", "Đề l6b"]);
     expect(host.textContent).toContain("Bài đọc và câu hỏi do AI soạn, giáo viên đã duyệt.");
-    expect([...host.querySelectorAll("details .passage-card")]).toHaveLength(3);
+    expect([...host.querySelectorAll("details .mock-rows a")]).toHaveLength(3);
     expect(host.querySelectorAll(".bank-card")).toHaveLength(0);
     expect(host.textContent).not.toContain("Đây là đề dành cho lớp 9");
   });

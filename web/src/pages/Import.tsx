@@ -1,3 +1,4 @@
+import { Tip } from "../components/Tip";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api, type Genre } from "../api";
@@ -84,9 +85,9 @@ function ImportForm({ token }: { token: string }) {
       <BackLink to="/giao-vien">Lớp của tôi</BackLink>
       <div>
         <h1>Nhập văn bản</h1>
-        <p className="muted">AI soạn nháp 5 câu hỏi. Học sinh chỉ thấy câu thầy cô đã duyệt, và chỉ lớp được giao mới mở được bài.</p>
+        <p className="muted tip-line">AI soạn nháp 5 câu hỏi, thầy cô duyệt rồi giao.<Tip about="ai xem được bài này">Học sinh chỉ thấy câu thầy cô đã duyệt, và chỉ lớp được giao mới mở được bài.</Tip></p>
       </div>
-      <div className="card stack">
+      <div className="stack">
         <div className="field">
           <label htmlFor="pdf">Lấy chữ từ tệp PDF (không bắt buộc)</label>
           <input id="pdf" type="file" accept="application/pdf,.pdf" disabled={reading} onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />

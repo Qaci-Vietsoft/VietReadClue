@@ -105,7 +105,8 @@ describe("làm quen 3 bước", () => {
     await act(async () => radio("30 phút").click());
     await click("Tiếp");
     expect(host.querySelector("h1")?.textContent).toBe("Làm bài xếp mức?");
-    expect(text()).toContain("quanh mức 8");
+    await act(async () => host.querySelector<HTMLButtonElement>('[aria-label="Giải thích: bài xếp mức"]')!.click());
+    expect(document.querySelector('[role="tooltip"]')?.textContent).toContain("quanh mức 8");
     await click("Làm bài xếp mức");
     expect(path).toBe("/xep-muc?tu=lam-quen");
     expect(load().profile).toMatchObject({ grade: 9, goal: "on_thi_10", minutesPerDay: 30, weeklyDays: 5, status: "done" });

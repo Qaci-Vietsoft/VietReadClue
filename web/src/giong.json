@@ -1,0 +1,8 @@
+[
+  { "id": "bac-nu", "vung": "bac", "gioi": "nu", "vieneu": "Quỳnh Anh" },
+  { "id": "bac-nam", "vung": "bac", "gioi": "nam", "vieneu": "Thanh Bình" },
+  { "id": "trung-nu", "vung": "trung", "gioi": "nu", "vieneu": "Ngọc Trân" },
+  { "id": "trung-nam", "vung": "trung", "gioi": "nam", "vieneu": "Quang Sơn" },
+  { "id": "nam-nu", "vung": "nam", "gioi": "nu", "vieneu": "Mỹ Duyên" },
+  { "id": "nam-nam", "vung": "nam", "gioi": "nam", "vieneu": "Thái Sơn" }
+]

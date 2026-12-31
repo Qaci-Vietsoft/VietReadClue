@@ -7,6 +7,7 @@ import { memberCard, type MemberCard } from "../store";
 import { formatPoints } from "../exam";
 import { day, dayTime, genreName, pct } from "../labels";
 import { useServerStatus } from "../serverStatus";
+import { Sec } from "../components/Sec";
 import { Icon, LogOut } from "../components/icons";
 
 const LEFT = "Em không còn trong lớp này. Tiến độ tự luyện trên máy vẫn còn. Muốn vào lại, em xin thầy cô mã lớp.";
@@ -39,7 +40,7 @@ export function ClassPage() {
 /// Bản trình diễn (dữ liệu giả lập): không vào lớp được, máy chủ cũng từ chối (T28).
 function DemoNotice() {
   return (
-    <div className="card stack" style={{ maxWidth: 520 }}>
+    <div className="stack form-page">
       <h1>Vào lớp</h1>
       <p role="note">
         <b>Đây là bản trình diễn với dữ liệu giả lập</b>, nên không vào lớp được bằng mã hay liên kết. Em vẫn tự luyện đọc bình
@@ -87,7 +88,7 @@ function Join({ code: linkCode, note, onJoined }: { code?: string; note: string 
   };
 
   return (
-    <form className="card stack" style={{ maxWidth: 520 }} onSubmit={submit} noValidate>
+    <form className="label-card stack" onSubmit={submit} noValidate>
       <h1>{className ? `Vào lớp ${className}` : "Vào lớp"}</h1>
       {note && <p className="notice" role="status">{note}</p>}
       <p className="muted">Giáo viên sẽ cho em mã lớp gồm 6 ký tự. Không cần email hay số điện thoại.</p>
@@ -102,8 +103,8 @@ function Join({ code: linkCode, note, onJoined }: { code?: string; note: string 
         {fields.message("nick")}
         <span id="nick-note" className="small muted">Dùng tên gọi để thầy cô nhận ra em. Không ghi số điện thoại, ngày sinh hay địa chỉ.</span>
       </div>
-      <label className="row small" style={{ alignItems: "flex-start", gap: "0.5rem", flexWrap: "nowrap" }}>
-        <input id="consent" type="checkbox" checked={consent} {...fields.aria("consent")} onChange={(e) => setConsent(e.target.checked)} style={{ marginTop: "0.3rem" }} />
+      <label className="check-row small">
+        <input id="consent" type="checkbox" checked={consent} {...fields.aria("consent")} onChange={(e) => setConsent(e.target.checked)} />
         <span>
           <b>Phụ huynh xác nhận:</b> tôi đồng ý để con tôi dùng ReadClue trong lớp này. Bài làm và biệt danh của con được lưu trên máy
           chủ để giáo viên chấm và theo dõi, không dùng cho mục đích khác. <Link to="/chinh-sach">Đọc chính sách quyền riêng tư</Link>
@@ -140,8 +141,9 @@ function MyClass({ card, onLeave }: { card: MemberCard; onLeave: (why: string | 
   }
   if (!data) return null;
   const p = data.pilot;
+  const open = data.assignments.filter((a) => a.best_score === null).length;
   return (
-    <div className="stack">
+    <div className="page">
       <div className="row">
         <div>
           <h1 style={{ margin: 0 }}>{data.class_name}</h1>
@@ -157,22 +159,19 @@ function MyClass({ card, onLeave }: { card: MemberCard; onLeave: (why: string | 
         </p>
       )}
       {(p?.de_truoc || p?.de_sau) && (
-        <section className="card" aria-labelledby="de-cua-lop">
-          <h2 id="de-cua-lop">Hai đề của lớp</h2>
+        <Sec id="de-cua-lop" title="Hai đề của lớp" panel>
           <ul className="assign-list">
             {[p.de_truoc, p.de_sau].map((e, i) => e && <PilotRow key={e.assignment.id} exam={e} name={i === 0 ? "Đề đầu" : "Đề cuối"} />)}
           </ul>
-        </section>
+        </Sec>
       )}
       {p?.nhom === "tu_chon" ? (
-        <section className="card stack" aria-labelledby="tu-chon">
-          <h2 id="tu-chon">Em tự chọn bài để luyện</h2>
+        <Sec id="tu-chon" title="Em tự chọn bài để luyện" panel>
           <p>Mỗi ngày ReadClue gợi ý một bài vừa sức và vài câu cần ôn. Em làm lúc nào cũng được.</p>
           <div><Link className="btn primary" to="/">Xem việc hôm nay</Link></div>
-        </section>
+        </Sec>
       ) : (
-        <section className="card" aria-labelledby="bai-duoc-giao">
-          <h2 id="bai-duoc-giao">Bài được giao</h2>
+        <Sec id="bai-duoc-giao" title="Bài được giao" note={open > 0 ? `Còn ${open} bài chưa làm` : undefined} panel>
           {data.assignments.length === 0 ? <p className="muted">Thầy cô chưa giao bài nào.</p> : (
             <ul className="assign-list">
               {data.assignments.map((a) => (
@@ -183,7 +182,7 @@ function MyClass({ card, onLeave }: { card: MemberCard; onLeave: (why: string | 
               ))}
             </ul>
           )}
-        </section>
+        </Sec>
       )}
     </div>
   );
@@ -198,7 +197,7 @@ function AssignmentText({ a }: { a: StudentAssignment }) {
   const done = a.best_score !== null;
   const late = !done && !!a.due_at && new Date(a.due_at) < new Date();
   return (
-    <span className="assign-main">
+    <span className="assign-main work">
       <b>{a.title}</b>
       <span className="small muted">
         {a.exam_id ? "Đề thi thử, có đồng hồ" : genreName[a.genre]}

@@ -97,7 +97,7 @@ describe("trang làm đề", () => {
     const text = el.textContent!;
     expect(text).toContain("Hà Nội · tuyển sinh 10 năm 2026");
     expect(text).toContain("40 phút");
-    expect(text).toContain("Thang Đọc hiểu: 4 điểm");
+    expect(text).toContain("Đọc hiểu (4 điểm)");
     expect(text).toContain("Đề thật còn phần Viết, ReadClue chưa chấm phần này");
     expect(el.querySelector('[role="timer"]')).toBeNull(); // chưa bấm bắt đầu thì chưa đếm
     expect(button(el, "Bắt đầu")).toBeTruthy();

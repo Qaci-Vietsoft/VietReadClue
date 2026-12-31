@@ -14,6 +14,7 @@ import {
   GraduationCap,
   House,
   Icon,
+  Info,
   MonitorSmartphone,
   Moon,
   PanelLeftClose,
@@ -23,6 +24,7 @@ import {
   Users,
 } from "./components/icons";
 import { Home } from "./pages/Home";
+import { About } from "./pages/About";
 import { Library } from "./pages/Library";
 import { Practice } from "./pages/Practice";
 import { Placement } from "./pages/Placement";
@@ -36,27 +38,30 @@ import { ExamBank } from "./pages/ExamBank";
 import { TypePractice } from "./pages/TypePractice";
 import { Loading } from "./components/common";
 import { Exam } from "./pages/Exam";
+import { CompanionPanel, SideCompanion, TopCompanion } from "./components/Companion";
+import { CompanionProvider, useCompanion } from "./companion";
 
 // Trang ít người mở: tải riêng để máy học sinh không phải tải mã của thầy cô.
 const Import = lazy(() => import("./pages/Import").then((m) => ({ default: m.Import })));
 const TeacherPassage = lazy(() => import("./pages/TeacherPassage").then((m) => ({ default: m.TeacherPassage })));
 const ParentReport = lazy(() => import("./pages/ParentReport").then((m) => ({ default: m.ParentReport })));
+const LiveLesson = lazy(() => import("./pages/LiveLesson").then((m) => ({ default: m.LiveLesson })));
 const Policy = lazy(() => import("./pages/Policy").then((m) => ({ default: m.Policy })));
 const Preorder = lazy(() => import("./pages/Preorder").then((m) => ({ default: m.Preorder })));
 const PilotStats = lazy(() => import("./pages/PilotStats").then((m) => ({ default: m.PilotStats })));
 
 /**
- * Khung trang theo VietNotion (design system VietSoft): máy tính có thanh bên trái và vùng nội
- * dung nền xám nhạt; điện thoại (≤ 760px) bỏ thanh bên, dùng thanh trên gọn và thanh mục dưới
- * đáy cho dễ bấm bằng ngón cái. Hai bộ điều hướng cùng trỏ một nhóm đường dẫn; CSS chỉ hiện một
+ * Khung trang: thanh bên trắng (máy tính) với các mục có biểu tượng; điện thoại (≤ 760px) bỏ thanh
+ * bên, dùng thanh trên gọn và thanh mục nổi dưới đáy cho dễ bấm bằng ngón cái. Hai bộ điều hướng cùng trỏ một nhóm đường dẫn; CSS chỉ hiện một
  * bộ tuỳ cỡ màn hình (bộ bị ẩn bằng `display: none` nên trình đọc màn hình cũng bỏ qua).
  */
 export function App() {
   return (
     <ProgressProvider>
+      <CompanionProvider>
       <RouteEffects />
       <a className="skip-link" href="#noi-dung">Bỏ qua phần điều hướng</a>
-      <div className="app">
+      <Shell>
         <Sidebar />
         <div className="app-main">
           <TopBar />
@@ -67,6 +72,7 @@ export function App() {
               <Route path="/" element={<Home />} />
               <Route path="/thu-vien" element={<Library />} />
               <Route path="/luyen/:id" element={<Practice />} />
+              <Route path="/hoc-voi-co/:slug" element={<LiveLesson />} />
               <Route path="/xep-muc" element={<Placement />} />
               <Route path="/lam-quen" element={<Onboarding />} />
               <Route path="/de-thi" element={<ExamBank />} />
@@ -80,6 +86,7 @@ export function App() {
               <Route path="/giao-vien/nhap" element={<Import />} />
               <Route path="/giao-vien/van-ban/:id" element={<TeacherPassage />} />
               <Route path="/giao-vien/bao-cao/:lop/:hs" element={<ParentReport />} />
+              <Route path="/gioi-thieu" element={<About />} />
               <Route path="/chinh-sach" element={<Policy />} />
               <Route path="/dat-truoc/:code" element={<Preorder />} />
               <Route path="/thong-ke-thu-nghiem" element={<PilotStats />} />
@@ -88,12 +95,19 @@ export function App() {
             </Routes>
             </Suspense>
           </main>
-          <footer className="foot"><Link to="/chinh-sach">Chính sách quyền riêng tư</Link></footer>
+          <footer className="foot"><Link className="foot-about" to="/gioi-thieu">Về ReadClue</Link><Link to="/chinh-sach">Chính sách quyền riêng tư</Link></footer>
         </div>
         <BottomNav />
-      </div>
+        <CompanionPanel />
+      </Shell>
+      </CompanionProvider>
     </ProgressProvider>
   );
+}
+
+/** Khung hỏi cô đang mở thì đứng vào chỗ thanh bên. Trạng thái ghi thẳng thành lớp CSS, không để trình duyệt tự dò. */
+function Shell({ children }: { children: ReactNode }) {
+  return <div className={`app${useCompanion().open ? " asking" : ""}`}>{children}</div>;
 }
 
 function NotFound() {
@@ -122,11 +136,16 @@ function DueBadge() {
   return <span className="badge-dot" aria-label={`${due} câu đến hạn`}>{due}</span>;
 }
 
+/** Biểu trưng, tên app, dưới là lớp em đang học (nếu em đã chọn). */
 function Brand() {
+  const grade = useProgress().progress.profile?.grade;
   return (
-    <NavLink to="/" className="brand" aria-label="ReadClue, trang chủ">
+    <NavLink to="/" className="brand" translate="no">
       <img src="/icon.svg" alt="" />
-      <span className="side-text">ReadClue</span>
+      <span className="brand-label">
+        <span className="brand-name">ReadClue<span className="sr-only">, trang chủ. </span></span>
+        <span className="brand-sub">Đọc hiểu{grade ? ` lớp ${grade}` : ""}</span>
+      </span>
     </NavLink>
   );
 }
@@ -135,7 +154,7 @@ function Brand() {
 function SideItem({ to, icon, label, extra }: { to: string; icon: LucideIcon; label: string; extra?: ReactNode }) {
   return (
     <NavLink to={to} className="side-item" title={label}>
-      <span className="side-icon"><Icon as={icon} size={18} /></span>
+      <span className="side-icon"><Icon as={icon} size={20} /></span>
       <span className="side-label side-text">{label}</span>
       {extra}
     </NavLink>
@@ -197,11 +216,15 @@ function Sidebar() {
         <SideItem to="/lop" icon={Users} label="Lớp của em" />
         {examsLast && exams}
       </nav>
+      <nav className="side-nav side-more" aria-label="Giới thiệu">
+        <SideItem to="/gioi-thieu" icon={Info} label="Về ReadClue" />
+      </nav>
       {teacher && <nav className="side-nav" aria-labelledby="nhom-giao-vien">
         <h2 id="nhom-giao-vien" className="side-group"><span className="side-text">Dành cho giáo viên</span></h2>
         <SideItem to="/giao-vien" icon={GraduationCap} label="Giáo viên" />
         <SideItem to="/duyet" icon={ClipboardCheck} label="Duyệt câu" />
       </nav>}
+      <SideCompanion />
       <div className="side-foot">
         {!teacher && <Link className="side-teacher side-text" to="/giao-vien">Dành cho thầy cô</Link>}
         <ThemeButton withLabel />
@@ -217,6 +240,7 @@ function TopBar() {
     <header className="topbar">
       <Brand />
       <span className="spacer" />
+      <TopCompanion />
       {teacher && <NavLink to="/giao-vien" className="topbar-link"><Icon as={GraduationCap} size={18} />Giáo viên</NavLink>}
       <ThemeButton />
     </header>
@@ -247,7 +271,7 @@ function BottomNav() {
   );
 }
 
-/** Nút Giao diện như VietNotion: bấm để đổi Sáng → Tối → Theo máy. */
+/** Nút Giao diện: bấm để đổi Sáng → Tối → Theo máy. */
 function ThemeButton({ withLabel = false }: { withLabel?: boolean }) {
   const { choice } = useTheme();
   const next = nextTheme(choice);

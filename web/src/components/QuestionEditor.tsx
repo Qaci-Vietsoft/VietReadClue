@@ -1,6 +1,8 @@
+import { Tip } from "./Tip";
 import { useState } from "react";
 import type { ReviewPatch, ReviewQuestion, RubricPoint } from "../api";
-import { ErrorBox, SkillChip } from "./common";
+import { skillName } from "../labels";
+import { ErrorBox } from "./common";
 import { Highlighter, Icon } from "./icons";
 import { PassageView } from "./PassageView";
 
@@ -51,8 +53,8 @@ export function QuestionEditor({ q, isPoem = false, onSave, onClose }: { q: Edit
           onToggle={(i) => setEvidence(evidence.includes(i) ? evidence.filter((x) => x !== i) : [...evidence, i].sort((a, b) => a - b))}
         />
       </article>
-      <div className="card stack">
-        <div className="row" style={{ gap: "0.4rem" }}><b>{q.passage_title}</b><SkillChip skill={q.skill} />{q.origin !== "teacher" && <span className="chip">{ORIGIN_NAME[q.origin]}</span>}</div>
+      <div className="stack qpanel">
+        <p className="editor-head"><b>{q.passage_title}</b><span className="muted small">{skillName[q.skill]}{q.origin !== "teacher" && `, ${ORIGIN_NAME[q.origin]}`}</span></p>
         <div className="field"><label htmlFor="qp">Câu hỏi</label><textarea id="qp" value={prompt} onChange={(e) => setPrompt(e.target.value)} style={{ minHeight: 70 }} /></div>
         {q.kind === "mcq" ? (
           <fieldset className="field" style={{ border: 0, padding: 0, margin: 0 }}>
@@ -76,7 +78,7 @@ export function QuestionEditor({ q, isPoem = false, onSave, onClose }: { q: Edit
                 )}
               </div>
             ))}
-            <p className="small muted" style={{ margin: 0 }}>Giải thích phương án sai hiện cho học sinh chọn đúng phương án đó, sau khi nộp. Có thì cần đủ mọi phương án sai; để trống hết nếu chưa soạn.</p>
+            <p className="small muted tip-line" style={{ margin: 0 }}>Giải thích đủ mọi phương án sai, hoặc để trống hết.<Tip about="giải thích phương án sai">Lời giải thích hiện cho học sinh đã chọn đúng phương án sai đó, sau khi nộp bài.</Tip></p>
           </fieldset>
         ) : (
           <div className="stack" style={{ gap: "0.6rem" }}>

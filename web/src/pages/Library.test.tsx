@@ -44,7 +44,7 @@ const links = () => [...host.querySelectorAll('a[href^="/luyen/"]')].map((a) => 
 it("biết mức của em: chia nhóm theo độ khó, mỗi bài hiện đúng một lần", async () => {
   save({ ...empty(), level: 4, profile: defaultProfile(7) });
   await open();
-  expect(headings()).toEqual(["Vừa sức em", "Khó hơn một chút", "Dễ hơn, đọc nhẹ nhàng"]);
+  expect(headings()).toEqual(["Gợi ý cho em", "Vừa sức em", "Khó hơn một chút", "Dễ hơn, đọc nhẹ nhàng"]);
   expect(host.querySelector(".pick-card")).toBeTruthy();
   expect(links().sort()).toEqual(["/luyen/de", "/luyen/kho", "/luyen/vua1", "/luyen/vua2"]);
 });

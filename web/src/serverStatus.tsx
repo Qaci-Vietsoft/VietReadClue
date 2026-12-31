@@ -15,6 +15,9 @@ export type ServerPhase = "checking" | "waking" | "ready" | "down";
 export interface ServerStatus {
   phase: ServerPhase;
   demo: boolean;
+  /** Hỏi cô ảo được không, và có máy đọc, máy nghe không. */
+  tutor: boolean;
+  voice: boolean;
   retry: () => void;
 }
 
@@ -22,13 +25,14 @@ export const SLOW_MS = 2_000;
 export const RETRY_MS = 3_000;
 export const GIVE_UP_MS = 60_000;
 
-const Ctx = createContext<ServerStatus>({ phase: "ready", demo: false, retry: () => undefined });
+const Ctx = createContext<ServerStatus>({ phase: "ready", demo: false, tutor: false, voice: false, retry: () => undefined });
 
 export const useServerStatus = () => useContext(Ctx);
 
 export function ServerStatusProvider({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<ServerPhase>("checking");
   const [demo, setDemo] = useState(false);
+  const [extra, setExtra] = useState({ tutor: false, voice: false });
   const [round, setRound] = useState(0);
 
   useEffect(() => {
@@ -42,6 +46,7 @@ export function ServerStatusProvider({ children }: { children: ReactNode }) {
         .then((h) => {
           if (!alive) return;
           setDemo(h.demo === true);
+          setExtra({ tutor: h.tutor === true, voice: h.voice === true });
           setPhase("ready");
         })
         .catch(() => {
@@ -67,7 +72,7 @@ export function ServerStatusProvider({ children }: { children: ReactNode }) {
     setRound((r) => r + 1);
   }, []);
 
-  return <Ctx.Provider value={{ phase, demo, retry }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ phase, demo, ...extra, retry }}>{children}</Ctx.Provider>;
 }
 
 /** Dải đầu mọi trang: "Dữ liệu giả lập" trên bản demo, "đang khởi động máy chủ" khi máy còn ngủ. */

@@ -1,3 +1,4 @@
+import { Tip } from "../components/Tip";
 import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, type ReportContent } from "../api";
@@ -112,8 +113,8 @@ function Report({ token }: { token: string }) {
       </section>
       {r.offer_code && !editing && (
         <section className="card stack no-print" aria-labelledby="hoi-gia">
-          <h2 id="hoi-gia">Liên kết hỏi ý kiến về giá</h2>
-          <p className="muted">Tin riêng của lớp thử nghiệm, gửi tách khỏi báo cáo. Mỗi gia đình một liên kết, trả lời trong 3 ngày.</p>
+          <div className="tip-line"><h2 id="hoi-gia">Liên kết hỏi ý kiến về giá</h2><Tip about="liên kết này">Tin riêng của lớp thử nghiệm, gửi tách khỏi báo cáo. Mỗi gia đình một liên kết.</Tip></div>
+          <p className="muted">Gia đình trả lời trong 3 ngày.</p>
           <p className="keybox">{`${window.location.origin}/dat-truoc/${r.offer_code}`}</p>
           <div className="row"><CopyButton text={`${window.location.origin}/dat-truoc/${r.offer_code}`} label="Chép liên kết" /></div>
         </section>

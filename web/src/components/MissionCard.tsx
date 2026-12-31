@@ -3,14 +3,24 @@ import { Link } from "react-router-dom";
 import { api, type PassageSummary } from "../api";
 import { genreName, skillName } from "../labels";
 import { applyEstimate, dayKey, MISSION_TEXT as T, missionFor, missionStatus, reasonText, REVIEW_MIN, todayMission, totalMinutes } from "../mission";
+import { dueReviews } from "../progress";
 import { useProgress } from "../store";
-import { ErrorBox, GenreTile } from "./common";
+import { keepOpening, keptOpening, opening } from "../opening";
+import { ErrorBox } from "./common";
+import { Books } from "./Books";
+import { Teacher } from "./Teacher";
+import { useCompanion } from "../companion";
+import { useVoice } from "../voices";
+import { Room } from "./Scene";
+import { Sec } from "./Sec";
 import { Circle, CircleCheck, Icon } from "./icons";
 
 /// Thẻ "Nhiệm vụ hôm nay" ở đầu trang chủ: bài mới + lý do + phút, câu ôn đến hạn, trạng thái xong.
 /// Nhiệm vụ chọn một lần mỗi ngày và lưu trên máy; trạng thái xong suy ra từ bài đã làm và nhật ký ôn.
 export function MissionCard({ passages, error, onRetry }: { passages: PassageSummary[] | null; error: string | null; onRetry: () => void }) {
   const { progress, update } = useProgress();
+  const pal = useCompanion();
+  const { voice } = useVoice();
   const today = dayKey(new Date());
   const [estimateFailed, setEstimateFailed] = useState<string | null>(null);
 
@@ -28,7 +38,11 @@ export function MissionCard({ passages, error, onRetry }: { passages: PassageSum
     let live = true;
     api
       .passage(pendingId)
-      .then((d) => live && update((p) => applyEstimate(p, d)))
+      .then((d) => {
+        if (!live) return;
+        if (d.sentences?.length) keepOpening(d.id, opening(d.sentences, d.genre));
+        update((p) => applyEstimate(p, d));
+      })
       .catch(() => live && setEstimateFailed(pendingId));
     return () => {
       live = false;
@@ -62,25 +76,37 @@ export function MissionCard({ passages, error, onRetry }: { passages: PassageSum
   const m = mission.minutes;
   const minutesLabel = m ? T.about(totalMinutes(m)) : estimateFailed === pendingId ? T.noEstimate : T.estimating;
 
+  const due = dueReviews(progress).length;
+  const lines = summary ? keptOpening(summary.id) : [];
+
   return (
-    <Shell aside={<span className="chip" aria-live="polite">{minutesLabel}</span>}>
+    <Shell aside={<span aria-live="polite">{minutesLabel}</span>}>
       <ul className="mission-list">
         {summary && (
           <li className={status.newDone ? "mission-item main done" : "mission-item main"}>
-            {status.newDone ? <Check done /> : <GenreTile genre={summary.genre} />}
-            <div className="mission-body">
-              <span className="muted small">{status.redo ? T.redo : T.newPassage}</span>
-              <b className="mission-title">{summary.title}</b>
-              <span className="small">{reasonText(mission.reason)}</span>
-              <span className="muted small">
-                {genreName[summary.genre]} · mức {summary.level}
-                {m && ` · khoảng ${m.read + m.questions} phút`}
-              </span>
-            </div>
             {status.newDone ? (
-              <span className="chip good">{T.done}</span>
+              <>
+                <Check done />
+                <div className="mission-body">
+                  <span className="muted small">{status.redo ? T.redo : T.newPassage}</span>
+                  <b className="mission-title">{summary.title}</b>
+                </div>
+                <span className="chip good">{T.done}</span>
+              </>
             ) : (
-              <Link className="btn primary big" to={`/luyen/${summary.id}`} aria-label={`${T.start} bài ${summary.title}`}>{T.start}</Link>
+              <div className={pal.on ? "opener with-teacher" : "opener"}>
+                <div className="opener-main">
+                <span className="opener-kind">
+                  {status.redo ? T.redo : T.newPassage}: {genreName[summary.genre].toLowerCase()} lớp {summary.grade}
+                  {m && status.reviews.length > 0 && `, khoảng ${m.read + m.questions} phút`}
+                </span>
+                <h3 className="opener-title">{summary.title}</h3>
+                {lines.length > 0 && <p className="opener-text">{lines.map((l, i) => <span key={i}>{l}</span>)}</p>}
+                <p className="opener-why">{reasonText(mission.reason)}</p>
+                <Link className="btn big" to={`/luyen/${summary.id}`} aria-label={`${T.start} bài ${summary.title}`}>{T.start}</Link>
+                </div>
+                {pal.on ? <><span className="opener-room"><Room /></span><span className="opener-teacher"><Teacher gender={voice.gioi} pose={pal.pose === "nghi" ? "hoi" : pal.pose} /></span></> : <Books />}
+              </div>
             )}
           </li>
         )}
@@ -101,7 +127,12 @@ export function MissionCard({ passages, error, onRetry }: { passages: PassageSum
             </li>
           ))}
       </ul>
-      {m && status.reviews.length === 0 && <p className="muted small" style={{ margin: 0 }}>{T.noReview}</p>}
+      {/* Hết giờ trong ngày thì câu đến hạn không vào nhiệm vụ: nói đúng là còn, đừng báo là không có. */}
+      {m && status.reviews.length === 0 && (
+        <p className="muted small" style={{ margin: 0 }}>
+          {due > 0 ? <>Còn {due} câu đến hạn ôn. Đọc xong mà còn thời gian, em vào <Link to="/on-tap">Ôn tập</Link> nhé.</> : T.noReview}
+        </p>
+      )}
       {status.allDone && (
         <div className="notice invite" role="status">
           <span style={{ flex: 1, minWidth: "12rem" }}>
@@ -116,13 +147,7 @@ export function MissionCard({ passages, error, onRetry }: { passages: PassageSum
 
 function Shell({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
   return (
-    <section className="card stack mission" aria-labelledby="nhiem-vu">
-      <div className="row" style={{ justifyContent: "space-between" }}>
-        <h2 id="nhiem-vu" style={{ margin: 0 }}>{T.title}</h2>
-        {aside}
-      </div>
-      {children}
-    </section>
+    <Sec id="nhiem-vu" className="mission" title={T.title} note={aside}>{children}</Sec>
   );
 }
 

@@ -1,10 +1,11 @@
+import { Tip } from "./Tip";
 /**
  * Ba thẻ "ai cần chú ý" đầu bảng điểm giáo viên (T33-2): ô kỹ năng × thể loại yếu nhất của lớp,
  * học sinh chưa nộp bài giao, học sinh tụt điểm; kèm bộ chọn bài giao để lọc bảng điểm.
  * Số liệu tính ở máy chủ (`routes/attention.rs`), ở đây chỉ hiển thị.
  */
 import { useState } from "react";
-import { ChevronDown, ClipboardX, Target, TrendingDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import type { AssignmentRef, Attention, TeacherClass } from "../api";
 import { Icon } from "./icons";
 import { genreName, pct, scoreTone, skillName } from "../labels";
@@ -38,15 +39,15 @@ export function AttentionCards({ attention, filtered, onFilter }: { attention: A
   );
 }
 
-function CardHead({ icon, title }: { icon: typeof Target; title: string }) {
-  return <h3 className="attention-head"><span className="attention-icon"><Icon as={icon} /></span>{title}</h3>;
+function CardHead({ title, tip }: { title: string; tip?: string }) {
+  return <div className="tip-line"><h3 className="attention-head">{title}</h3>{tip && <Tip about={title}>{tip}</Tip>}</div>;
 }
 
 function WeakestCard({ weakest }: { weakest: Attention["weakest"] }) {
   const c = weakest.cell;
   return (
-    <article className="card attention-card">
-      <CardHead icon={Target} title="Kỹ năng yếu nhất của lớp" />
+    <article className="attention-card">
+      <CardHead title="Kỹ năng yếu nhất của lớp" tip={`Chỉ xét ô có ít nhất ${weakest.min_questions} câu của ${weakest.min_students} học sinh.`} />
       {c ? (
         <>
           <p className="attention-big">{skillName[c.skill]} · {genreName[c.genre]}</p>
@@ -58,7 +59,6 @@ function WeakestCard({ weakest }: { weakest: Attention["weakest"] }) {
       ) : (
         <p className="attention-big muted">Chưa đủ bài để nhận xét</p>
       )}
-      <p className="small muted attention-note">Chỉ xét ô có ít nhất {weakest.min_questions} câu của {weakest.min_students} học sinh.</p>
     </article>
   );
 }
@@ -67,16 +67,16 @@ function UnsubmittedCard({ unsubmitted, onFilter }: { unsubmitted: Attention["un
   const [open, setOpen] = useState<string | null>(null);
   if (!unsubmitted) {
     return (
-      <article className="card attention-card">
-        <CardHead icon={ClipboardX} title="Chưa nộp bài" />
+      <article className="attention-card">
+        <CardHead title="Chưa nộp bài" />
         <p className="muted" style={{ margin: 0 }}>Lớp chưa giao bài nào.</p>
       </article>
     );
   }
   const a = unsubmitted.assignment;
   return (
-    <article className="card attention-card">
-      <CardHead icon={ClipboardX} title="Chưa nộp bài" />
+    <article className="attention-card">
+      <CardHead title="Chưa nộp bài" />
       <p className="small" style={{ margin: 0 }}>
         <b>{a.title}</b> <span className="muted">· {dueText(a)}</span> {a.overdue && <span className="chip bad">Quá hạn</span>}
       </p>
@@ -117,8 +117,8 @@ function UnsubmittedCard({ unsubmitted, onFilter }: { unsubmitted: Attention["un
 
 function DecliningCard({ declining, filtered }: { declining: Attention["declining"]; filtered: boolean }) {
   return (
-    <article className="card attention-card">
-      <CardHead icon={TrendingDown} title="Tụt điểm" />
+    <article className="attention-card">
+      <CardHead title="Tụt điểm" tip={`So điểm lần đầu của 2 bài giao gần nhất với các bài trước. Chỉ xét em đã làm ít nhất ${declining.min_assignments} bài giao.`} />
       {declining.students.length > 0 ? (
         <ul className="attention-list">
           {declining.students.map((s) => (
@@ -134,9 +134,6 @@ function DecliningCard({ declining, filtered }: { declining: Attention["declinin
           {filtered ? "Đang xem một bài giao nên chưa so được. Chọn “Tất cả bài nộp của lớp” để xem." : `Không em nào tụt từ ${Math.round(declining.min_drop * 100)} điểm trở lên.`}
         </p>
       )}
-      <p className="small muted attention-note">
-        So điểm lần đầu của 2 bài giao gần nhất với các bài trước; chỉ xét em đã làm ít nhất {declining.min_assignments} bài giao.
-      </p>
     </article>
   );
 }

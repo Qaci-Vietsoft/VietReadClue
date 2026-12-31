@@ -1,3 +1,4 @@
+import { Tip } from "../components/Tip";
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { api, type GradedAnswer } from "../api";
@@ -5,6 +6,7 @@ import { ErrorBox, Loading, useAsync } from "../components/common";
 import { NO_HINT, type HintState } from "../components/HintPanel";
 import { ReviseFooter } from "../components/ReviseFooter";
 import { PassageView } from "../components/PassageView";
+import { Sec } from "../components/Sec";
 import { QuestionCard, type Draft } from "../components/QuestionCard";
 import { skillName } from "../labels";
 import { dueReviews, recordReview, type ReviewItem } from "../progress";
@@ -29,36 +31,36 @@ export function Review() {
   }
 
   return (
-    <div className="stack" style={{ maxWidth: 760 }}>
-      <h1>Ôn tập</h1>
-      <p className="muted">Câu làm chưa đạt sẽ quay lại sau 1 ngày, làm đúng thì giãn ra 3 ngày, rồi 7 ngày. Đúng đủ ba lần là thuộc.</p>
-      {due.length === 0 ? (
-        <div className="card">
-          <p style={{ margin: 0 }}>Hôm nay chưa có câu nào đến hạn ôn. <Link to="/thu-vien">Luyện bài mới</Link></p>
-        </div>
-      ) : (
-        <div className="stack">
-          {due.map((r) => (
-            <div key={r.questionId} className="card row">
-              <div>
-                <b>{r.title}</b>
-                <div className="muted small">{skillName[r.skill]} · lần ôn thứ {r.step + 1}/3</div>
-              </div>
-              <span className="spacer" />
-              <button className="btn primary sm" onClick={() => setCurrent(r)}>Ôn câu này</button>
-            </div>
-          ))}
-        </div>
-      )}
-      {upcoming.length > 0 && (
-        <div className="card">
-          <h3>Sắp đến hạn</h3>
-          <ul className="small" style={{ margin: 0, paddingLeft: "1.1rem" }}>
-            {upcoming.slice(0, 10).map((r) => (
-              <li key={r.questionId}>{r.title} · {skillName[r.skill]} · {new Date(r.due).toLocaleDateString("vi-VN")}</li>
+    <div className="page">
+      <div>
+        <h1>Ôn tập</h1>
+        <p className="muted tip-line" style={{ margin: 0 }}>Câu làm chưa đạt sẽ quay lại để em làm lại.<Tip about="lịch ôn">Câu quay lại sau 1 ngày. Làm đúng thì giãn ra 3 ngày, rồi 7 ngày. Đúng đủ ba lần là thuộc.</Tip></p>
+      </div>
+      <Sec id="on-hom-nay" title="Hôm nay" note={due.length > 0 ? `${due.length} câu cần ôn` : undefined} panel>
+        {due.length === 0 ? (
+          <>
+            <p>Hôm nay chưa có câu nào đến hạn ôn.</p>
+            <div><Link className="btn" to="/thu-vien">Luyện bài mới</Link></div>
+          </>
+        ) : (
+          <ul className="assign-list">
+            {due.map((r) => (
+              <li key={r.questionId}>
+                <span className="assign-main work"><b>{r.title}</b><span className="muted small">{skillName[r.skill]}, lần ôn thứ {r.step + 1}/3</span></span>
+                <button className={`btn${r === due[0] ? " primary" : ""}`} aria-label={`Ôn câu này: ${r.title}, ${skillName[r.skill]}`} onClick={() => setCurrent(r)}>Ôn câu này</button>
+              </li>
             ))}
           </ul>
-        </div>
+        )}
+      </Sec>
+      {upcoming.length > 0 && (
+        <Sec id="sap-den-han" title="Sắp đến hạn" panel>
+          <dl className="ledger">
+            {upcoming.slice(0, 10).map((r) => (
+              <div key={r.questionId}><dt>{r.title}, {skillName[r.skill].toLowerCase()}</dt><dd>{new Date(r.due).toLocaleDateString("vi-VN", { day: "numeric", month: "numeric" })}</dd></div>
+            ))}
+          </dl>
+        </Sec>
       )}
     </div>
   );
@@ -83,7 +85,8 @@ function ReviewOne({ item, onDone, backLabel = "Về danh sách ôn" }: { item: 
   if (!q) {
     return (
       <div className="card stack">
-        <p>Câu hỏi này đã được giáo viên thay đổi hoặc gỡ khỏi kho.</p>
+        <h1>Câu này không còn trong kho</h1>
+        <p>Câu hỏi đã được thay hoặc gỡ, nên em không cần ôn nữa.</p>
         <button className="btn" onClick={() => { update((pr) => ({ ...pr, review: pr.review.filter((r) => r.questionId !== item.questionId) })); onDone(); }}>Bỏ khỏi hàng ôn</button>
       </div>
     );
@@ -166,7 +169,7 @@ function ReviewOne({ item, onDone, backLabel = "Về danh sách ôn" }: { item: 
   return (
     <div className="practice">
       <article className="card reader">
-        <h2>{p.title}</h2>
+        <h1>{p.title}</h1>
         <PassageView
           sentences={p.sentences}
           isPoem={p.genre === "tho"}
@@ -177,10 +180,11 @@ function ReviewOne({ item, onDone, backLabel = "Về danh sách ôn" }: { item: 
           onToggle={!editable ? undefined : (i) => setDraft({ ...draft, evidence: draft.evidence.includes(i) ? draft.evidence.filter((x) => x !== i) : [...draft.evidence, i] })}
         />
       </article>
-      <div className="stack">
+      <div className="stack qpanel">
         <QuestionCard
           index={0}
           question={q}
+          sentences={p.sentences}
           draft={draft}
           active={editable}
           result={result ?? undefined}
@@ -207,9 +211,7 @@ function ReviewOne({ item, onDone, backLabel = "Về danh sách ôn" }: { item: 
             <button className="btn primary" disabled={busy} onClick={submit}>{busy ? "Đang chấm…" : "Kiểm tra"}</button>
           ) : (
             <>
-              <span className={`chip ${(first ?? result.score) >= 0.6 ? "good" : "warn"}`}>
-                {(first ?? result.score) >= 0.6 ? "Tốt! Câu này sẽ quay lại muộn hơn." : "Chưa sao, ngày mai mình ôn lại câu này."}
-              </span>
+              <p className="review-next" role="status">{(first ?? result.score) >= 0.6 ? "Tốt! Câu này sẽ quay lại muộn hơn." : "Chưa sao, ngày mai mình ôn lại câu này."}</p>
               <button className="btn" onClick={onDone}>{backLabel}</button>
             </>
           )}

@@ -1,3 +1,4 @@
+import { Tip } from "../components/Tip";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -66,7 +67,7 @@ export function Onboarding() {
   };
 
   const card = (
-    <div className="card stack onboard">
+    <div className="label-card stack onboard">
       <div className="row">
         <span className="muted small" aria-live="polite">Bước {step}/{total}</span>
         <span className="spacer" />
@@ -124,12 +125,11 @@ export function Onboarding() {
       {step === 3 && (
         <>
           <h1 ref={heading} tabIndex={-1}>Làm bài xếp mức?</h1>
-          <p style={{ margin: 0 }}>
-            8 câu ngắn, khoảng 10 phút, không tính điểm. ReadClue dựa vào đó để chọn bài vừa sức em và tự điều chỉnh khi em tiến bộ.
-          </p>
-          <p className="muted small" style={{ margin: 0 }}>
-            Để sau thì ReadClue gợi ý bài quanh mức {grade ? `${defaultLevelForGrade(grade)}, mức thường gặp ở lớp ${grade}` : currentLevel(progress)}.{" "}
-            Em làm bài xếp mức lúc nào cũng được.
+          <p className="tip-line" style={{ margin: 0 }}>
+            8 bài đọc ngắn, mỗi bài một câu. Không tính điểm, câu nào khó thì bỏ qua.
+            <Tip about="bài xếp mức">
+              ReadClue dựa vào đây để chọn bài vừa sức em. Để sau cũng được: ReadClue sẽ gợi ý bài quanh mức {grade ? `${defaultLevelForGrade(grade)}, mức thường gặp ở lớp ${grade}` : currentLevel(progress)}.
+            </Tip>
           </p>
           <Actions onBack={() => setStep(2)} onSkip={() => finish(false)}>
             <button type="button" className="btn primary" onClick={() => { setChose(true); finish(true); }}>Làm bài xếp mức</button>
@@ -137,8 +137,9 @@ export function Onboarding() {
         </>
       )}
 
-      <p className="small muted" style={{ margin: 0 }}>
-        ReadClue không hỏi tên, tuổi hay trường. Lựa chọn của em chỉ lưu trên máy này, đổi lại được ở trang Tiến độ.
+      <p className="small muted tip-line" style={{ margin: 0 }}>
+        ReadClue không hỏi tên, tuổi hay trường.
+        <Tip about="lựa chọn của em lưu ở đâu">Lựa chọn của em chỉ lưu trên máy này, đổi lại được ở trang Tiến độ.</Tip>
       </p>
     </div>
   );

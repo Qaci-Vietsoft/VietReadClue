@@ -12,6 +12,7 @@ const TITLES: Record<string, string> = {
   "/on-tap": "Ôn tập",
   "/tien-do": "Tiến độ",
   "/lop": "Lớp của em",
+  "/gioi-thieu": "Về ReadClue",
   "/giao-vien": "Giáo viên",
   "/duyet": "Duyệt câu hỏi",
   "/giao-vien/nhap": "Nhập văn bản",
@@ -21,6 +22,7 @@ const TITLES: Record<string, string> = {
 
 const PREFIXES: [string, string][] = [
   ["/luyen/", "Bài đọc"],
+  ["/hoc-voi-co/", "Học cùng thầy cô"],
   ["/de-thi/", "Đề thi"],
   ["/vao-lop/", "Vào lớp"],
   ["/giao-vien/van-ban/", "Văn bản của tôi"],
