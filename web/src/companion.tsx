@@ -44,7 +44,14 @@ export type Moment = "kq-tot" | "kq-vua" | "kq-thap" | "sua-dung" | "sua-chua";
 export const momentOf = (score: number): Moment => ({ good: "kq-tot", mid: "kq-vua", low: "kq-thap" } as const)[scoreTone(score)];
 const POSE_AT: Record<Moment, Pose> = { "kq-tot": "khen", "kq-vua": "khen", "kq-thap": "hoi", "sua-dung": "khen", "sua-chua": "tiec" };
 
+/** Cô đang chữa bài (`CoGiang`): đã ra khỏi thanh bên chưa; chưa thì nói gì từ đó, và nút để cô ra chỉ lại. */
+export interface Guide { out: boolean; pose: Pose | null; say: string | null; talking: boolean; again: (() => void) | null; /** Có tiếng thì có nút tắt, bật. */ sound: Sound | null }
+/** `waiting`: trình duyệt chặn tiếng tới khi em bấm vào trang. */
+export interface Sound { on: boolean; waiting: boolean; toggle: () => void }
+
 interface Companion {
+  guide: Guide | null;
+  setGuide: (g: Guide | null) => void;
   /** Có người đi cùng ở màn này không (chưa duyệt thì chỉ bản trình diễn). */
   on: boolean;
   open: boolean;
@@ -73,6 +80,7 @@ interface Companion {
 
 const none = () => undefined;
 const Ctx = createContext<Companion>({
+  guide: null, setGuide: none,
   on: false, open: false, setOpen: none, pose: "nghi", speaking: false, busy: false, place: null, setPlace: none, quick: [], turns: [], askLine: none,
   ask: async () => false, replay: () => null, report: none, sample: none, react: none, hush: none, aloud: false, setAloud: none, canAsk: false,
 });
@@ -92,6 +100,8 @@ export function useCompanionPlace(place: Place | null) {
 
 const ROUTES: [RegExp, Place["o"]][] = [[/^\/$/, "nha"], [/^\/thu-vien/, "thu-vien"], [/^\/on-tap/, "on-tap"], [/^\/de-thi\/?$/, "de"], [/^\/luyen-dang/, "de"], [/^\/tien-do/, "tien-do"], [/^\/(lop|vao-lop)/, "lop"]];
 const ALOUD = "readclue.aloud";
+/** Em chưa tắt tiếng cô (chưa chọn gì thì coi là muốn nghe, vì cô chỉ nói sau khi em bấm). */
+export const wantsVoice = () => readAloud() !== "0";
 const readAloud = () => {
   try {
     return localStorage.getItem(ALOUD);
@@ -115,6 +125,7 @@ export function CompanionProvider({ children }: { children: ReactNode }) {
   const [open, setOpenRaw] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
+  const [guide, setGuide] = useState<Guide | null>(null);
   const [pose, setPose] = useState<Pose>("nghi");
   const [aloud, setAloudRaw] = useState(() => readAloud() === "1");
   const rest = useRef<ReturnType<typeof setTimeout>>();
@@ -211,6 +222,7 @@ export function CompanionProvider({ children }: { children: ReactNode }) {
   };
 
   const value: Companion = {
+    guide, setGuide,
     on, open: open && on, setOpen, pose, speaking: !!now, busy, place, setPlace, turns, aloud, setAloud, hush, canAsk, ask,
     quick: on ? lines.loi.filter((l) => l.hoi && l.o === place.o && (!l.muc || l.muc === place.muc) && (canAsk || !spent(l))) : [],
     askLine: (l) => {

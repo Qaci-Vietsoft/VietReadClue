@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Gender } from "../voices";
 
 /** Việc thầy cô đang làm: đứng chờ, đọc thơ, chỉ bảng, hỏi, nảy ý, khen, động viên khi em chưa đúng. */
@@ -11,12 +12,13 @@ type Ink = typeof M;
  * Cô Mây và thầy Phong, thầy cô ảo: hình vẽ, không giả người thật. Tay là khớp vai và khuỷu, mỗi tư thế chỉ đổi
  * góc trong CSS nên cử chỉ chuyển liền nhau. `--mo` (miệng) do trình phát đặt, `--ex`/`--ey` (mắt nhìn) do `gaze.ts` đặt.
  */
-export function Teacher({ gender, pose = "nghi", name, className = "" }: { gender: Gender; pose?: Pose; /** Bỏ trống thì hình chỉ để trang trí. */ name?: string; className?: string }) {
+export function Teacher({ gender, pose = "nghi", name, className = "", legs = false, aim }: { gender: Gender; pose?: Pose; /** Bỏ trống thì hình chỉ để trang trí. */ name?: string; className?: string; /** Vẽ cả người, để đi lại được trong bài. */ legs?: boolean; /** Góc vai và khuỷu tay phải (độ), khi que phải chỉ đúng một chỗ. */ aim?: { ra: number; rf: number } | null }) {
   const c = gender === "nu" ? M : P;
   const label = name ? { role: "img", "aria-label": `${name}, ${gender === "nu" ? "cô" : "thầy"} giáo ảo` } : { "aria-hidden": true as const };
   return (
-    <svg className={`teacher ${gender} ${pose} ${className}`.trim()} viewBox="0 0 480 460" focusable="false" {...label}>
+    <svg className={`teacher ${gender} ${pose} ${className}`.trim()} viewBox={legs ? "0 0 480 640" : "0 0 480 460"} focusable="false" style={aim ? ({ "--ra": aim.ra, "--rf": aim.rf } as CSSProperties) : undefined} {...label}>
       <g transform="translate(40 0)">
+        {legs && <Legs c={c} gender={gender} />}
         <g className="t-body">
           {gender === "nu" && (
             <g className="t-back">
@@ -106,6 +108,22 @@ function Face({ c, gender }: { c: Ink; gender: Gender }) {
       <g className="t-grin"><path d="M179 167q21 7 42 0c0 18-9 27-21 27s-21-9-21-27Z" fill="#8c2436" /><path d="M183 169.500q17 4.500 34 0v5.500q-17 5-34 0Z" fill="#ffffff" /><path d="M189 187q11-8 22 0-4 6-11 6t-11-6Z" fill="#f0707c" /></g>
       <g className="t-mouth"><path d="M182 169q18 6 36 0c0 17-7 26-18 26s-18-9-18-26Z" fill="#8c2436" /><path d="M186 171q14 4 28 0v4q-14 4-28 0Z" fill="#ffffff" /><path d="M190 187q10-7 20 0-4 7-10 7t-10-7Z" fill="#f0707c" /></g>
     </g>
+  );
+}
+
+/** Chân: mỗi bên xoay quanh hông khi bước (`.walking`). Cô mặc váy, thầy mặc quần. */
+function Legs({ c, gender }: { c: Ink; gender: Gender }) {
+  const leg = (x: number, side: string) => (
+    <g className={`t-leg ${side}`}>
+      <path d={`M${x - 13} 450h26l-3 160h-20Z`} fill={gender === "nu" ? c.skin : "#3d3558"} />
+      <path d={`M${x - 16} 606h30q6 0 6 8v14h-42v-12q0-10 6-10Z`} fill={c.rim} />
+    </g>
+  );
+  return (
+    <>
+      {leg(174, "l")}{leg(226, "r")}
+      {gender === "nu" && <><path d="M140 440h120l28 116q-88 26-176 0Z" fill={c.under} /><path d="M176 470l-8 92M224 470l8 92" stroke={c.underShade} strokeWidth="5" strokeLinecap="round" /></>}
+    </>
   );
 }
 

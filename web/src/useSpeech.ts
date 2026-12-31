@@ -41,10 +41,14 @@ export function useSpeech() {
   const [line, setLine] = useState(-1);
   const [paused, setPaused] = useState(false);
   const [silent, setSilent] = useState(false);
+  /** Trình duyệt chặn tiếng vì em chưa bấm gì từ lúc mở trang: câu này đứng chờ, em bấm hay gõ phím là nói. */
+  const [waiting, setWaiting] = useState(false);
+  const unwait = useRef(() => {});
 
   const stop = useCallback(() => {
     run.current.id++;
     run.current.silentFrom = null;
+    unwait.current();
     audio.current?.pause();
     mouth(0);
     setNow(null);
@@ -53,6 +57,7 @@ export function useSpeech() {
   }, []);
 
   const say = useCallback((s: Clip, onEnd: () => void) => {
+    unwait.current();
     const r = run.current;
     const id = ++r.id;
     const el = (audio.current ??= new Audio());
@@ -79,8 +84,26 @@ export function useSpeech() {
       return quiet();
     }
     el.src = s.url;
-    // Tạm dừng hoặc chuyển câu giữa chừng cũng làm play() bị huỷ (AbortError): không phải máy hỏng tiếng.
-    el.play()?.then(() => run.current.id === id && setSilent(false)).catch((e: Error) => e?.name !== "AbortError" && quiet());
+    const play = () => {
+      // Tạm dừng hoặc chuyển câu giữa chừng cũng làm play() bị huỷ (AbortError): không phải máy hỏng tiếng.
+      el.play()?.then(() => run.current.id === id && setSilent(false)).catch((e: Error) => {
+        if (e?.name === "NotAllowedError" && run.current.id === id) hold();
+        else if (e?.name !== "AbortError") quiet();
+      });
+    };
+    const hold = () => {
+      const go = () => { unwait.current(); if (run.current.id === id) play(); };
+      unwait.current = () => {
+        document.removeEventListener("click", go, true);
+        document.removeEventListener("keydown", go, true);
+        unwait.current = () => {};
+        setWaiting(false);
+      };
+      document.addEventListener("click", go, true);
+      document.addEventListener("keydown", go, true);
+      setWaiting(true);
+    };
+    play();
   }, [stop]);
 
   const toggle = () => {
@@ -120,8 +143,9 @@ export function useSpeech() {
 
   useEffect(() => () => {
     run.current.id++;
+    unwait.current();
     audio.current?.pause();
   }, []);
 
-  return { say, stop, toggle, now, time, line, paused, silent };
+  return { say, stop, toggle, now, time, line, paused, silent, waiting };
 }

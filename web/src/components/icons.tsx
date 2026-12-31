@@ -50,6 +50,7 @@ export {
   Highlighter,
   LogOut,
   Moon,
+  MessageCircle,
   MonitorSmartphone,
   PanelLeftClose,
   PanelLeftOpen,

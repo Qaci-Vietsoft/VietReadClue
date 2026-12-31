@@ -280,28 +280,43 @@ function MockExams({ list, fits }: { list: ExamSummary[]; fits: (e: ExamSummary)
   );
 }
 
-/** Mỗi đề luyện một thẻ: tên đề, số câu, thời gian, điểm. */
+/** Tên đề có dạng "Cuối kì I lớp 6 · Đề luyện 1": phần đầu là tên nhóm, phần sau là tên trên thẻ. */
+const splitName = (ten: string) => {
+  const k = ten.lastIndexOf(" · ");
+  return k < 0 ? { nhom: "", ten } : { nhom: ten.slice(0, k), ten: ten.slice(k + 3) };
+};
+
+/** Đề luyện xếp theo nhóm cùng cấu trúc, mỗi đề một thẻ: tên đề, số câu, thời gian, điểm. */
 function MockRows({ list }: { list: ExamSummary[] }) {
   const [store] = useState(loadStore);
   const ip = store.inProgress;
+  const groups = new Map<string, ExamSummary[]>();
+  for (const e of list) groups.set(splitName(e.ten).nhom, [...(groups.get(splitName(e.ten).nhom) ?? []), e]);
   return (
-    <ul className="courses two mock-rows">
-      {list.map((e) => {
-        const first = firstResult(store, e.id);
-        return (
-          <li key={e.id}>
-            <Link to={`/de-thi/${e.id}`} className="course" data-genre="de">
-              <span className="course-block"><Icon as={FileText} size={28} /></span>
-              <span className="course-body">
-                <h3 className="course-title">{e.ten}</h3>
-                <span className="course-sub">{e.mau.so_cau} câu, {e.mau.thoi_gian_phut} phút, {formatPoints(e.mau.tong)} điểm</span>
-                {ip?.examId === e.id && <span className="done-note again">Đang làm dở</span>}
-                {first && <span className="done-note good">Lần đầu {formatPoints(first.tong)}/{formatPoints(first.thang)}</span>}
-              </span>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      {[...groups].map(([nhom, des]) => (
+        <div key={nhom} className="mock-group">
+          {nhom && <h3>{nhom} <span className="muted">({des.length} đề)</span></h3>}
+          <ul className="courses mock-rows">
+            {des.map((e) => {
+              const first = firstResult(store, e.id);
+              return (
+                <li key={e.id}>
+                  <Link to={`/de-thi/${e.id}`} className="course" data-genre="de">
+                    <span className="course-block"><Icon as={FileText} size={28} /></span>
+                    <span className="course-body">
+                      <h4 className="course-title">{nhom && <span className="sr-only">{nhom}, </span>}{splitName(e.ten).ten}</h4>
+                      <span className="course-sub">{e.mau.so_cau} câu, {e.mau.thoi_gian_phut} phút, {formatPoints(e.mau.tong)} điểm</span>
+                      {ip?.examId === e.id && <span className="done-note again">Đang làm dở</span>}
+                      {first && <span className="done-note good">Lần đầu {formatPoints(first.tong)}/{formatPoints(first.thang)}</span>}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </>
   );
 }

@@ -1,32 +1,50 @@
 import type { Genre } from "./api";
 
 /**
- * Bài giảng với cô ảo (thử nghiệm). Mỗi bài là một thư mục trong `public/giang/<slug>/`: `bai.json` là
- * kịch bản, `<giọng>/<id>.m4a` là tiếng dựng sẵn, `<giọng>/nhip.json` là độ mở miệng và giờ bắt đầu từng câu.
- * Trong kịch bản, `{cô}`, `{Cô}`, `{Tên}` đổi theo giọng em chọn (`voices.ts`).
- * Lời giảng cố định chứ không để AI nói tự do, nên thầy cô duyệt được từng câu trước khi học sinh nghe.
+ * Buổi học với cô ảo: cô không giảng sẵn mà dẫn em đi năm bước, nhận ra điều lạ, hỏi vì sao, tìm căn cứ, nối thành ý, soát
+ * lại. Mỗi bài là một thư mục trong `public/giang/<slug>/`: `bai.json` là kịch bản, `<giọng>/<id>.m4a` là tiếng dựng sẵn,
+ * `<giọng>/nhip.json` là độ mở miệng và giờ bắt đầu từng câu. `{cô}`, `{Cô}`, `{Tên}` đổi theo giọng (`voices.ts`).
+ * Buổi học không gọi AI: rẽ nhánh theo câu em bấm, nên thầy cô duyệt được mọi lời trước khi học sinh nghe.
  */
 export interface Speech { id: string; loi: string }
 
-export interface Step extends Speech {
-  dang: "chao" | "doc" | "hoi" | "giang" | "choi" | "ket";
-  /** Các dòng văn bản đang nói tới. */
-  dong?: number[];
-  /** Câu cô hỏi trước khi giảng, để em nói thử. Em hiểu rồi thì khỏi nghe giảng lại. */
-  thu?: Speech;
-  /** Ý chính ghi lên bảng sau khi giảng. */
-  bang?: string;
-  /** Các cách giảng khác khi em bấm "Em chưa hiểu": mỗi lần bấm nói một cách, không lặp lại lời cũ. */
-  ro_hon?: Speech[];
-  hoi?: { kieu: "chon-cau"; dung: number[]; khen: Speech; goi_y: Speech[] };
-  /** Trò nối: [chi tiết trong bài, điều nó nói tới]. */
-  cap?: [string, string][];
-  /** Tên hai cột của trò nối. */
-  cot?: [string, string];
-  xong?: Speech;
+/** Em bấm một câu trong bài. Mỗi câu có lời đáp riêng: `duoc` là câu dùng được, còn lại thì cô chỉ hướng tìm tiếp. */
+export interface Find {
+  dap: (Speech & { cau: number[]; duoc?: boolean; /** Chữ đáng chú ý trong câu, để tô và ghi lên bảng. */ chu?: string })[];
+  /** Lời đáp cho những câu không kể ở trên. */
+  khac?: Speech;
+  /** Em chưa tìm ra: thu lại còn vài câu, trong đó đúng một câu dùng được. */
+  hep: Speech & { cau: number[] };
 }
 
-export interface Lesson { slug: string; ten: string; tac_gia: string; duyet: string | null; buoc: Step[] }
+/** Em viết ý của mình rồi so với cách cô nghĩ. Không chấm. */
+export interface Write {
+  /** Vài chữ mở đầu câu, hiện mờ trong ô viết. */
+  mo: string;
+  goi_y: Speech[];
+  /** Gợi ý cuối: trò nối, mỗi cặp là [chi tiết trong bài, điều nó nói tới]. */
+  tro?: Speech & { cot: [string, string]; cap: [string, string][]; xong: Speech };
+  co: Speech;
+  /** Câu cô viết, ghi lên bảng để em so. */
+  mau: string;
+}
+
+export interface Step extends Speech {
+  dang: "chao" | "doc" | "tim" | "viet" | "soat" | "ket";
+  /** Tên bước nghĩ. */
+  viec?: string;
+  tim?: Find;
+  viet?: Write;
+  /** Em tự soát câu vừa viết: trả lời "chưa" thì cô chỉ cách sửa. */
+  soat?: { hoi: (Speech & { chua: Speech })[]; xong: Speech };
+  /** Cách nghĩ mang sang bài khác, hiện ở cuối buổi. */
+  nho?: string[];
+}
+
+/** "Em vướng một câu": cô hỏi (`thu`) trước, em nghĩ xong mới nghe cô nói (`loi`), chưa hiểu thì còn các cách nói khác. */
+export interface LineHelp extends Speech { dong: number[]; bang: string; thu: Speech; ro_hon: Speech[] }
+
+export interface Lesson { slug: string; ten: string; tac_gia: string; duyet: string | null; buoc: Step[]; cau: LineHelp[] }
 
 /** `dai`: số giây; `mieng`: mỗi chữ số là độ mở miệng (0–9) của 50 ms; `dong`: giây bắt đầu từng dòng thơ; `chu`: dấu của lời đã đọc, để biết tiếng còn khớp chữ. */
 export interface Beat { dai: number; mieng: string; dong?: number[]; chu?: string }
@@ -35,14 +53,23 @@ export type Beats = Record<string, Beat>;
 /** Lời của người đi cùng (`dong-hanh/bai.json`) đã được duyệt chưa; chưa thì chỉ bản trình diễn mới tải và hiện. */
 export const COMPANION_APPROVED = true;
 
-/** Bài đã có lời giảng. `duyet` ghi ai duyệt, ngày nào; ở đây phải khớp `bai.json`; chưa duyệt thì chỉ bản trình diễn mới hiện. */
+/** Mục lục sách lớp 6 (`content/sgk/lop-6.json`) đã có người duyệt chưa; phải khớp `duyet` trong tệp. */
+export const TEXTBOOK_APPROVED = false;
+
+/** Bài đã có buổi học. `duyet` ghi ai duyệt, ngày nào; ở đây phải khớp `bai.json`; chưa duyệt thì chỉ bản trình diễn mới hiện. */
 export const LESSONS: { slug: string; ten: string; the_loai: Genre; duyet: boolean }[] = [
-  { slug: "banh-troi-nuoc", ten: "Bánh trôi nước", the_loai: "tho", duyet: true },
-  { slug: "chiec-ao-len", ten: "Chiếc áo len xanh rêu", the_loai: "truyen", duyet: true },
-  { slug: "la-cay-doi-mau", ten: "Vì sao lá cây đổi màu?", the_loai: "thong_tin", duyet: true },
-  { slug: "ca-dao-cong-cha", ten: "Công cha như núi Thái Sơn", the_loai: "tho", duyet: true },
-  { slug: "dung-ngai-hoi", ten: "Đừng ngại hỏi", the_loai: "nghi_luan", duyet: true },
-  { slug: "thu-dieu", ten: "Thu điếu", the_loai: "tho", duyet: true },
+  { slug: "banh-troi-nuoc", ten: "Bánh trôi nước", the_loai: "tho", duyet: false },
+  { slug: "chiec-ao-len", ten: "Chiếc áo len xanh rêu", the_loai: "truyen", duyet: false },
+  { slug: "la-cay-doi-mau", ten: "Vì sao lá cây đổi màu?", the_loai: "thong_tin", duyet: false },
+  { slug: "ca-dao-cong-cha", ten: "Công cha như núi Thái Sơn", the_loai: "tho", duyet: false },
+  { slug: "dung-ngai-hoi", ten: "Đừng ngại hỏi", the_loai: "nghi_luan", duyet: false },
+  { slug: "thu-dieu", ten: "Thu điếu", the_loai: "tho", duyet: false },
+  { slug: "le-xuong-danh-khoa-dinh-dau", ten: "Lễ xướng danh khoa Đinh Dậu", the_loai: "tho", duyet: true },
+  { slug: "ca-dao-trao-phung", ten: "Chùm ca dao trào phúng", the_loai: "tho", duyet: true },
+  { slug: "truyen-cuoi-dan-gian", ten: "Chùm truyện cười dân gian Việt Nam", the_loai: "truyen", duyet: true },
+  { slug: "nam-quoc-son-ha", ten: "Nam quốc sơn hà", the_loai: "tho", duyet: true },
+  { slug: "thien-truong-van-vong", ten: "Thiên Trường vãn vọng", the_loai: "tho", duyet: true },
+  { slug: "hich-tuong-si", ten: "Hịch tướng sĩ (trích)", the_loai: "nghi_luan", duyet: true },
 ];
 
 const DONE = "readclue.learned";
@@ -70,7 +97,7 @@ export const clipUrl = (slug: string, voice: string, id: string) => `${base(slug
 
 async function get<T>(path: string): Promise<T> {
   const r = await fetch(path);
-  if (!r.ok || !(r.headers.get("content-type") ?? "").includes("json")) throw new Error("Chưa tải được bài giảng. Em thử lại nhé.");
+  if (!r.ok || !(r.headers.get("content-type") ?? "").includes("json")) throw new Error("Chưa tải được buổi học. Em thử lại nhé.");
   return r.json();
 }
 
@@ -102,6 +129,9 @@ export function lineAt(starts: number[] | undefined, t: number): number {
 
 /** Tách lời nói thành từng câu để làm phụ đề. */
 export const sentencesOf = (loi: string) => loi.match(/[^.!?\n]+[.!?]*/g)?.map((s) => s.trim()).filter(Boolean) ?? [];
+
+/** Phần câu hỏi trong lời cô, để giữ trên ô viết khi cô đã nói sang gợi ý. */
+export const questionOf = (loi: string) => sentencesOf(loi).filter((s) => s.endsWith("?")).join(" ");
 
 /** Câu phụ đề ở giây `t`: chia thời gian theo độ dài chữ, đủ khớp cho lời nói đều. */
 export function captionAt(loi: string, dai: number, t: number): string {

@@ -94,7 +94,7 @@ describe("mời làm đề ở trang chủ", () => {
 describe("đề luyện trong Kho đề", () => {
   it("đề đúng lớp hiện sẵn, đề lớp khác gập lại, có nhãn AI, không còn câu 'dành cho lớp 9'", async () => {
     await open(<ExamBank />, 7);
-    expect([...host.querySelectorAll(".mock-rows h3")].map((h) => h.textContent)).toEqual(["Đề l7", "Đề v10", "Đề l6a", "Đề l6b"]);
+    expect([...host.querySelectorAll(".mock-rows .course-title")].map((h) => h.textContent)).toEqual(["Đề l7", "Đề v10", "Đề l6a", "Đề l6b"]);
     expect(host.textContent).toContain("Bài đọc và câu hỏi do AI soạn, giáo viên đã duyệt.");
     expect([...host.querySelectorAll("details .mock-rows a")]).toHaveLength(3);
     expect(host.querySelectorAll(".bank-card")).toHaveLength(0);

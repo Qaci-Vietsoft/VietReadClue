@@ -1,29 +1,28 @@
-import { Tip } from "../components/Tip";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { api, type Sentence, type TeacherReply } from "../api";
+import { api, type Sentence } from "../api";
 import { ErrorBox, Loading, useAsync } from "../components/common";
-import { ArrowLeft, ArrowRight, Icon, MessagesSquare, Pause, Play, RotateCcw, VolumeX } from "../components/icons";
+import { ArrowLeft, ArrowRight, Icon, Lightbulb, Pause, Play, RotateCcw, VolumeX } from "../components/icons";
 import { LessonLinks } from "../components/LiveInvite";
 import { MatchGame } from "../components/MatchGame";
-import { SayBox } from "../components/SayBox";
 import { Teacher, type Pose } from "../components/Teacher";
+import { Tip } from "../components/Tip";
 import { VoicePicker } from "../components/VoicePicker";
 import { useCompanion, useCompanionPlace } from "../companion";
-import { captionAt, clipOf, lessonFor, loadLesson, loadTrack, markLearned, type Speech } from "../giang";
+import { captionAt, clipOf, lessonFor, loadLesson, loadTrack, markLearned, questionOf, type Speech, type Step } from "../giang";
 import { useServerStatus } from "../serverStatus";
-import { sayReply, useSpeech } from "../useSpeech";
+import { useSpeech } from "../useSpeech";
 import { fill, useVoice, type Voice } from "../voices";
 
-const POSE: Record<string, Pose> = { chao: "nghi", doc: "doc", hoi: "hoi", giang: "chi", choi: "hoi", ket: "nghi" };
+/** Điều em làm được ở một bước: câu đã bấm, lời đã viết, đã xem cách cô nghĩ chưa. Chỉ nằm trên màn hình này. */
+interface Work { cau?: number; chu?: string; viet?: string; xem?: boolean }
 
 /**
- * Buổi học với thầy cô ảo. Kịch bản là các chỗ dừng, còn đi thế nào thì theo em:
- * - Vào từ đầu, bỏ phần đọc, hoặc chỉ hỏi đúng câu em vướng.
- * - Trước mỗi chỗ giảng cô hỏi "em hiểu thế nào". Em nói được rồi thì cô thêm một ý và đi tiếp; gần đúng thì cô hỏi hẹp
- *   lại; chưa thì cô giảng. Em bỏ qua hai lần liền thì cô thôi hỏi, giảng luôn.
- * - Bấm vào câu nào trong bài thì cô giảng câu đó rồi quay lại chỗ đang học. Cuối buổi mời nghe lại những chỗ em vướng.
- * Không có AI (`canAsk`) thì cô giảng theo kịch bản như thường. Không chấm điểm, không lưu lời em nói.
+ * Buổi học với cô ảo: cô dẫn em tự nghĩ, không giảng sẵn.
+ * - Bấm câu trong bài: cô đáp theo đúng câu em bấm. Chưa ra thì thu lại còn hai câu, rồi mới chỉ.
+ * - Viết ý của mình: có gợi ý từng nấc, sau cùng là cách cô nghĩ để em so. Cô không đọc và không chấm câu em viết.
+ * - Bảng ghi lại đường suy nghĩ của em qua từng bước; cuối buổi còn cách nghĩ để mang sang bài khác.
+ * - Em chỉ vướng một câu thì bấm câu đó: cô hỏi trước, rồi mới nói.
  */
 export function LiveLesson() {
   const { slug = "" } = useParams();
@@ -34,7 +33,7 @@ export function LiveLesson() {
     return (
       <div className="page">
         <h1>Bài này chưa có buổi học cùng thầy cô</h1>
-        <p>Lời giảng phải được thầy cô duyệt trước khi mở cho học sinh. <Link to="/thu-vien">Về Thư viện</Link></p>
+        <p>Lời của cô phải được duyệt trước khi mở cho học sinh. <Link to="/thu-vien">Về Thư viện</Link></p>
       </div>
     );
   }
@@ -50,260 +49,247 @@ function Room({ slug, approved }: { slug: string; approved: boolean }) {
     return { passage, lesson };
   }, [slug]);
   const { voice, who } = useVoice();
-  const { voice: hasVoice } = useServerStatus();
   // Giọng nào chưa dựng xong thì vẫn học được bằng chữ.
   const { data: track } = useAsync(() => loadTrack(slug, voice), [slug, voice.id]);
   const { say, stop, toggle, now, time, line, paused, silent } = useSpeech();
   const pal = useCompanion();
   useCompanionPlace(data ? { o: "hoc", passage: data.passage } : null);
   const [at, setAt] = useState(-1); // -1: chưa vào học
-  const [answered, setAnswered] = useState(false);
-  const [praise, setPraise] = useState(false);
-  const [slip, setSlip] = useState(false);
-  const [wrongLine, setWrongLine] = useState<number | null>(null);
-  const [last, setLast] = useState<Speech | null>(null);
-  const [lost, setLost] = useState(0); // số lần em bấm "chưa hiểu" ở bước này
-  const [misses, setMisses] = useState(0);
-  const [asking, setAsking] = useState(false); // cô đang chờ em nói thử, chưa giảng
-  const [heard, setHeard] = useState<(TeacherReply & { em: string }) | null>(null); // cô đáp lại điều em vừa nói
-  const [near, setNear] = useState(0); // số lần em nói gần đúng ở bước này
-  const [busy, setBusy] = useState(false);
-  const [trouble, setTrouble] = useState<string | null>(null);
-  const [skips, setSkips] = useState(0); // số lần liền nhau em bảo cô giảng luôn
+  const [work, setWork] = useState<Record<string, Work>>({});
+  const [hints, setHints] = useState(0); // số gợi ý đã xem ở bước này
+  const [left, setLeft] = useState<number[] | null>(null); // các câu còn lại sau khi cô thu hẹp
+  const [game, setGame] = useState(false);
+  const [check, setCheck] = useState<{ k: number; sua: boolean }>({ k: -1, sua: false });
   const [picking, setPicking] = useState(false); // em chọn câu mình vướng
-  const [back, setBack] = useState<number | null>(null); // giảng xong thì quay về đâu; -1 là về chỗ chọn câu
-  const [taught, setTaught] = useState<string[]>([]);
-  const [stuck, setStuck] = useState<string[]>([]);
-  const turn = useRef(0); // tăng lên là lời AI đang chờ hoặc đang đọc bị bỏ
-  const board = useRef<HTMLDivElement>(null);
+  const [help, setHelp] = useState<{ k: number; noi: boolean; lan: number } | null>(null);
+  const [missed, setMissed] = useState<number | null>(null);
+  const [last, setLast] = useState<Speech | null>(null);
+  const [mood, setMood] = useState<Pose>("nghi");
+  const room = useRef<HTMLDivElement>(null);
+  const board = useRef<HTMLElement>(null);
   const talk = useRef<HTMLDivElement>(null);
 
-  // Điện thoại: bảng nằm dưới cô, đổi bước thì cuộn dòng đang giảng vào tầm mắt.
-  useEffect(() => {
-    if (at < 0) return;
-    // Cô đang hỏi thì câu hỏi và ô viết phải cùng ở trong tầm mắt, không cuộn xuống bài.
-    const el = asking ? talk.current : board.current?.querySelector(".on, .match, .live-notes li:last-child");
-    el?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
-  }, [at, answered, asking]);
+  const step: Step | null = data && at >= 0 ? data.lesson.buoc[at] : null;
+  const mine: Work = (step && work[step.id]) ?? {};
 
+  // Đổi bước: câu hỏi của cô và chỗ em làm phải cùng ở trong tầm mắt.
+  useEffect(() => {
+    if (at >= 0) room.current?.scrollIntoView?.({ block: "start", behavior: "smooth" });
+  }, [at]);
+  // Màn rộng cô đứng yên nên cuộn được tới chỗ bảng vừa ghi; điện thoại thì để yên cho em đọc lời cô.
+  useEffect(() => {
+    const el = game ? ".match" : typeof matchMedia !== "undefined" && matchMedia("(min-width: 961px)").matches && (mine.xem || step?.dang === "viet") ? ".trail li:last-child" : null;
+    if (el) board.current?.querySelector(el)?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+  }, [game, mine.xem, step?.id, step?.dang]);
+  useEffect(() => {
+    if (left) board.current?.querySelector(".live-poem :is(button, [role=button])")?.scrollIntoView?.({ block: "center", behavior: "smooth" });
+  }, [left]);
+  // Cô vừa nói câu mới thì lời cô phải thấy được; riêng lúc mở trò nối và lúc đọc bài thì em nhìn bảng.
+  useEffect(() => {
+    if (last && last.id !== "doc" && last.id !== step?.viet?.tro?.id) talk.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+  }, [last, step]);
   // Đọc tới dòng nào thì cuộn tới dòng đó.
   useEffect(() => {
     if (line >= 0) board.current?.querySelector(".live-poem .on")?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
   }, [line]);
 
-  // Em mở khung hỏi giữa chừng thì lời giảng tạm dừng, chờ em hỏi xong.
+  // Em mở khung hỏi giữa chừng thì cô ở đây tạm ngừng nói.
   const pauseNow = useRef(() => {});
   pauseNow.current = () => { if (now && !paused) toggle(); };
   useEffect(() => { if (pal.open) pauseNow.current(); }, [pal.open]);
 
   if (loading) return <Loading label={`${who.Ten} đang chuẩn bị bài…`} />;
-  if (error || !data) return <ErrorBox message={error ?? "Chưa tải được bài giảng."} onRetry={reload} />;
+  if (error || !data) return <ErrorBox message={error ?? "Chưa tải được buổi học."} onRetry={reload} />;
   const { lesson, passage } = data;
   const t = (s: string) => fill(s, voice.gioi);
   const steps = lesson.buoc;
+  const moves = steps.filter((s) => s.viec);
   const poem = passage.genre === "tho";
-  const step = at >= 0 ? steps[at] : null;
+  const { tim, viet, soat } = step ?? {};
 
-  const canTry = pal.on && pal.canAsk;
-  const add = (list: string[], id: string) => (list.includes(id) ? list : [...list, id]);
-  const speak = (s: Speech, then: () => void = () => {}) => {
-    turn.current++;
+  const speak = (s: Speech, pose: Pose, then: () => void = () => {}) => {
     if (pal.open) pal.setOpen(false);
     setLast(s);
+    setMood(pose);
     say({ ...s, loi: t(s.loi), ...clipOf(slug, track, s.id) }, then);
   };
   // Đổi giọng lúc chưa vào học: nghe thử lời chào bằng giọng mới.
   const sample = async (v: Voice) => {
     const s = steps[0];
-    const mine = await loadTrack(slug, v);
-    say({ ...s, loi: fill(s.loi, v.gioi), ...clipOf(slug, mine, s.id) }, () => {});
+    say({ ...s, loi: fill(s.loi, v.gioi), ...clipOf(slug, await loadTrack(slug, v), s.id) }, () => {});
   };
-  /** `thang`: giảng luôn, không hỏi trước. `im`: quay lại chỗ đã học, không nói lại từ đầu. */
-  const go = (i: number, how: { thang?: boolean; im?: boolean } = {}) => {
+  const note = (w: Work) => step && setWork((all) => ({ ...all, [step.id]: { ...all[step.id], ...w } }));
+
+  const go = (i: number) => {
     const s = steps[i];
     if (!s) return;
-    const first = !!s.thu && canTry && skips < 2 && !how.thang && !how.im;
     setAt(i);
     setPicking(false);
-    setAnswered(false);
-    setPraise(false);
-    setSlip(false);
-    setWrongLine(null);
-    setLost(0);
-    setMisses(0);
-    setNear(0);
-    setHeard(null);
-    setTrouble(null);
-    setAsking(first);
-    if (s.dang === "giang" && !first) setTaught((l) => add(l, s.id));
+    setHelp(null);
+    setHints(0);
+    setLeft(null);
+    setGame(false);
+    setMissed(null);
+    setCheck({ k: -1, sua: false });
     if (s.dang === "ket") markLearned(slug);
-    if (how.im) {
-      turn.current++;
-      stop();
-      return setLast(s);
-    }
-    // Lời chào và bài đọc nối liền nhau; các bước khác dừng lại chờ em.
-    speak(first ? s.thu! : s, s.dang === "chao" || s.dang === "doc" ? () => go(i + 1) : undefined);
+    // Lời chào và bài đọc nối liền nhau; soát lại thì nói xong hỏi luôn câu đầu; các bước khác chờ em.
+    speak(s, ({ chao: "nghi", doc: "doc", tim: "hoi", viet: "hoi", soat: "hoi", ket: "nghi" } as const)[s.dang],
+      s.dang === "chao" || s.dang === "doc" ? () => go(i + 1) : s.soat ? () => ask(s, 0) : undefined);
   };
-  /** Cô giảng chỗ đang hỏi theo kịch bản. */
-  const teach = () => {
-    if (!step) return;
-    setAsking(false);
-    setHeard(null);
-    setTrouble(null);
-    setTaught((l) => add(l, step.id));
-    speak(step);
-  };
-  const skipTry = () => {
-    setSkips(heard ? 0 : skips + 1);
-    teach();
-  };
-  /** Em nói thử cách em hiểu: cô nghe rồi chọn đi tiếp, hỏi hẹp lại hay giảng. */
-  const tryIt = async (em: string): Promise<boolean> => {
-    if (!step?.thu || busy) return false;
-    const mine = ++turn.current;
-    const alive = () => mine === turn.current;
-    stop();
-    setBusy(true);
-    setTrouble(null);
-    try {
-      const r = await api.askTeacher({ passage_id: passage.id, hoi: em, truoc: heard ? [heard.em, heard.loi] : null, da_noi: [], thay: voice.gioi === "nam", thu: { cau_hoi: t(step.thu.loi), y: t(`${step.bang ?? ""}. ${step.loi}`) } });
-      if (!alive()) return true;
-      setSkips(0);
-      // Lời không có chỗ dựa trong bài đã bị máy chủ bỏ: giảng theo kịch bản.
-      if (!r.loi) { teach(); return true; }
-      const enough = r.muc === "chua" || (r.muc === "gan" && near >= 1);
-      setHeard({ ...r, muc: enough ? "chua" : r.muc, em });
-      if (r.muc === "gan") setNear(near + 1);
-      if (r.muc === "dung") {
-        setAsking(false);
-        setTaught((l) => add(l, step.id));
-      }
-      if (enough) setStuck((l) => add(l, step.id));
-      if (hasVoice) void sayReply(say, r, voice.id, alive).then((done) => { if (done && enough) teach(); });
-      return true;
-    } catch (e) {
-      if (alive()) setTrouble((e as Error).message);
-      return false;
-    } finally {
-      setBusy(false);
-    }
-  };
-  /** Em bấm vào một câu trong bài: cô giảng câu đó, xong thì về chỗ cũ. */
-  const covers = (i: number) => steps.findIndex((s) => s.dang === "giang" && s.dong?.includes(i));
-  const explainLine = (i: number) => {
-    const k = covers(i);
-    if (k >= 0) {
-      if (k !== at) setBack(back ?? (picking ? -1 : at));
-      return go(k, { thang: true });
-    }
-    turn.current++;
-    stop();
-    pal.setOpen(true);
-    void pal.ask(`Em chưa hiểu câu này: “${passage.sentences[i].text.slice(0, 180)}”. Giảng cho em câu này nói gì.`, { hien: `Em chưa hiểu câu “${passage.sentences[i].text}”` });
-  };
-  const pickLine = () => {
-    turn.current++;
-    stop();
-    setAt(-1);
-    setBack(null);
-    setHeard(null);
-    setPicking(true);
-  };
-  const onward = () => {
-    if (back === null) return go(at + 1);
-    setBack(null);
-    if (back < 0) return pickLine();
-    go(back, { im: true });
-  };
-  const cheer = (s: Speech) => {
-    setAnswered(true);
-    setSlip(false);
-    setPraise(true);
-    speak(s, () => setPraise(false));
-  };
+  /** Chưa viết câu nào thì không có gì để soát. */
+  const draft = steps.filter((s) => s.viet).at(-1)!;
+  const mySentence = work[draft.id]?.viet?.trim() ?? "";
+  const onward = () => go(steps[at + 1]?.soat && !mySentence ? at + 2 : at + 1);
+
   const choose = (i: number) => {
-    const h = step?.hoi;
-    if (!h || answered) return;
-    if (h.dung.includes(i)) {
-      setWrongLine(null);
-      cheer(h.khen);
-    } else {
-      setWrongLine(i);
-      setSlip(true);
-      // Lần sau gợi ý rõ hơn lần trước.
-      setMisses(misses + 1);
-      speak(h.goi_y[Math.min(misses, h.goi_y.length - 1)], () => setSlip(false));
+    if (!tim) return;
+    const d = tim.dap.find((x) => x.cau.includes(i));
+    if (d?.duoc) {
+      setMissed(null);
+      setLeft(null);
+      note({ cau: i, chu: d.chu });
+      return speak(d, "khen");
     }
+    setMissed(i);
+    speak(d ?? tim.khac!, "y");
+  };
+  const hintFind = () => {
+    if (!tim) return;
+    if (!left) {
+      setMissed(null);
+      setLeft(tim.hep.cau);
+      return speak(tim.hep, "y");
+    }
+    choose(tim.hep.cau.find((i) => tim.dap.some((d) => d.duoc && d.cau.includes(i)))!);
+  };
+  const reveal = () => {
+    if (!viet) return;
+    setGame(false);
+    note({ xem: true });
+    speak(viet.co, "chi");
+  };
+  const hintWrite = () => {
+    if (!viet) return;
+    setHints(hints + 1);
+    if (hints < viet.goi_y.length) return speak(viet.goi_y[hints], "y");
+    if (viet.tro && hints === viet.goi_y.length) {
+      setGame(true);
+      return speak(viet.tro, "chi");
+    }
+    reveal();
+  };
+  const hintName = !viet ? "" : hints === 0 ? "Gợi ý cho em" : hints < viet.goi_y.length ? "Gợi ý nữa" : viet.tro && hints === viet.goi_y.length ? "Chơi nối cho dễ nghĩ" : `Xem cách ${who["cô"]} nghĩ`;
+
+  const ask = (s: Step, k: number) => {
+    setCheck({ k, sua: false });
+    const q = s.soat!.hoi[k];
+    speak(q ?? s.soat!.xong, q ? "hoi" : "khen");
+  };
+  const checking = !!soat && check.k < soat.hoi.length;
+  const fix = () => {
+    if (!soat) return;
+    setCheck({ ...check, sua: true });
+    speak(soat.hoi[check.k].chua, "y");
+    document.getElementById("em-viet")?.focus({ preventScroll: true });
   };
 
-  // Mỗi lần "chưa hiểu" là một cách giảng khác. Hết các cách soạn sẵn thì mở khung hỏi để AI giảng tiếp, kèm những lời em
-  // đã nghe để nó không nhắc lại; không có AI thì quay về lời giảng đầu.
-  const explain = () => {
-    const ways = step?.ro_hon;
-    if (!step || !ways) return;
-    setLost(lost + 1);
-    setStuck((l) => add(l, step.id));
-    setHeard(null);
-    if (lost < ways.length) return speak(ways[lost]);
-    if (!pal.on || !pal.canAsk) return speak([step, ...ways][(lost - ways.length) % (ways.length + 1)]);
-    const line = passage.sentences[step.dong?.[0] ?? 0]?.text ?? "";
-    turn.current++;
+  // Em vướng một câu: cô hỏi trước, em nghĩ xong mới nghe cô nói.
+  const helpOf = (i: number) => lesson.cau.findIndex((c) => c.dong.includes(i));
+  const openHelp = (i: number) => {
+    const k = helpOf(i);
+    setHelp({ k, noi: false, lan: 0 });
+    speak(lesson.cau[k].thu, "hoi");
+  };
+  const tellHelp = () => {
+    if (!help) return;
+    const c = lesson.cau[help.k];
+    setHelp({ ...help, noi: true, lan: help.noi ? help.lan + 1 : 0 });
+    speak(help.noi ? [...c.ro_hon, c][help.lan % (c.ro_hon.length + 1)] : c, help.noi ? "y" : "chi");
+  };
+  const pickLine = () => {
     stop();
-    pal.setOpen(true);
-    void pal.ask(`Em vẫn chưa hiểu chỗ này: “${line.slice(0, 110)}”. Ý cần hiểu: ${(step.bang ?? "").slice(0, 80)}. Giảng lại cho em bằng một ví dụ khác, dễ hơn.`, { hien: `Em vẫn chưa hiểu chỗ “${line}”`, daNoi: [step, ...ways].map((s) => t(s.loi)) });
+    setLast(null);
+    setHelp(null);
+    if (step?.dang !== "ket") setPicking(true);
   };
 
   const speaking = !!now;
-  const waits = !!step && (step.dang === "hoi" || step.dang === "choi") && !answered;
-  const pose: Pose = !step ? (picking ? "hoi" : "nghi") : busy ? "hoi" : heard ? ({ dung: "khen", gan: "hoi", chua: "y", khac: "hoi" } as const)[heard.muc ?? "chua"] : asking ? "hoi" : praise ? "khen" : slip ? "tiec" : last && step.ro_hon?.some((r) => r.id === last.id) && speaking ? "y" : POSE[step.dang];
-  // Lời AI hiện trọn vì tiếng của nó tới sau chữ; lời soạn sẵn thì chạy phụ đề từng câu.
-  const caption = heard && (!now || now.id === heard.id) ? heard.loi
-    : asking && step?.thu ? t(step.thu.loi) // câu hỏi đứng yên cả lúc em viết
-    : now ? captionAt(now.loi, now.beat?.dai ?? 2 + now.loi.length / 14, time)
-    : t(picking ? "Em bấm vào câu em chưa hiểu, {cô} giảng đúng câu đó." : !step ? "Chào em! Em bấm “Vào học” để {cô} bắt đầu nhé." : resting(step.dang, answered));
-  const lit = step?.dang === "doc" ? (line >= 0 ? [line] : []) : step?.dang === "giang" ? step.dong ?? [] : [];
-  // Bấm câu để nghe giảng: lúc chọn câu, lúc cô đang giảng và lúc kết. Câu kịch bản không giảng thì nhờ AI.
-  const tappable = picking || (step?.dang === "giang" && !asking) || step?.dang === "ket";
-  const notes = steps.filter((s) => s.bang && taught.includes(s.id) && (s !== step || !speaking || time > 2 || !!heard));
-  const again = step?.dang === "ket" ? steps.filter((s) => s.bang && stuck.includes(s.id)) : [];
+  const done = tim ? mine.cau !== undefined : viet ? !!mine.xem : soat ? !checking : true;
+  const helping = help ? lesson.cau[help.k] : null;
+  const caption = now?.id === "doc" ? captionAt(now.loi, now.beat?.dai ?? 2 + now.loi.length / 14, time)
+    : last ? t(last.loi)
+    : t(picking ? "Em bấm vào câu em chưa hiểu nhé." : step ? "Em còn vướng câu nào thì bấm vào câu đó nhé." : "Chào em! Em bấm “Vào học” để {cô} bắt đầu nhé.");
+  const lit = helping?.dong ?? (step?.dang === "doc" && line >= 0 ? [line] : []);
+  const found = steps.filter((s) => s.tim && work[s.id]?.cau !== undefined).map((s) => work[s.id]);
+  // Ở bước tìm chỉ tô câu vừa bấm; các bước sau tô hết những câu em đã tìm ra.
+  const marked = tim ? (mine.cau !== undefined ? [mine] : []) : step && step.dang !== "doc" && !helping ? found : [];
+  const trail = moves.filter((s) => work[s.id]?.cau !== undefined || work[s.id]?.xem);
+  const lineCls = (i: number) => `${lit.includes(i) ? "on" : ""}${missed === i ? " no" : ""}${left && !left.includes(i) ? " off" : ""}`.trim() || undefined;
+  /** Một dòng thơ hoặc một câu văn. Câu văn nằm liền trong đoạn nên phải là chữ thường: nút thật không xuống dòng giữa câu được. */
+  const sentence = (s: Sentence, i: number) => {
+    const text = <Marked text={s.text} hit={marked.find((w) => w.cau === i)} />;
+    const can = tim && !done ? !left || left.includes(i) : (picking || step?.dang === "ket") && helpOf(i) >= 0;
+    if (!can) return <span>{text}</span>;
+    const cls = tim || picking ? undefined : "quiet";
+    const press = () => (tim ? choose(i) : openHelp(i));
+    if (poem) return <button type="button" className={cls} onClick={press}>{text}</button>;
+    return <span role="button" tabIndex={0} className={cls} onClick={press} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); press(); } }}>{text}</span>;
+  };
+  const writing = (viet && !mine.xem) || (checking && check.sua);
 
   return (
     <div className="live">
       <div className="live-top">
         <Link className="btn sm ghost" to="/thu-vien" onClick={stop}><Icon as={ArrowLeft} /> Rời buổi học</Link>
-        <div className="live-progress" role="progressbar" aria-label="Tiến trình buổi học" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={at + 1}>
-          {steps.map((s, i) => <span key={s.id} className={i < at ? "past" : i === at ? "now" : ""} />)}
+        <div className="live-progress" role="progressbar" aria-label="Các bước suy nghĩ" aria-valuemin={0} aria-valuemax={moves.length} aria-valuenow={step?.dang === "ket" ? moves.length : moves.indexOf(step!) + 1} aria-valuetext={step?.viec}>
+          {moves.map((s, i) => <span key={s.id} className={step?.dang === "ket" || i < moves.indexOf(step!) ? "past" : s === step ? "now" : ""} />)}
         </div>
       </div>
-      <div className="live-room">
-        <section className="live-stage" aria-label={who.Ten}>
-          <div className={`live-figure${speaking && !paused ? " talking" : ""}`}><Teacher gender={voice.gioi} pose={pose} /></div>
-          <div className="live-talk" ref={talk}>
-          <p className="live-caption" aria-live={heard ? "polite" : undefined}>{busy ? <span className="live-wait">{who["Cô"]} đang nghe em<i /><i /><i /></span> : caption}</p>
-          {asking && heard?.muc !== "chua" && <SayBox key={step!.id} id="em-noi-thu" long label="Em nói thử cách em hiểu" placeholder="Em nghĩ là…" passageId={passage.id} busy={busy} before={() => { turn.current++; stop(); }} onSend={tryIt} />}
-          {trouble && <p className="say-error" role="alert">{trouble}</p>}
+      <div className="live-room" ref={room}>
+        <section className={`live-stage${step?.viec ? " work" : ""}${tim || helping ? " pin" : ""}`} aria-label={who.Ten}>
+          <div className={`live-figure${speaking && !paused ? " talking" : ""}`}><Teacher gender={voice.gioi} pose={mood} /></div>
+          <div className="live-talk">
+            <div className={`live-caption${step?.viec || helping || caption.length > 90 ? " long" : ""}`} ref={talk}>
+              {step?.viec && !helping && <b className="live-move">{step.viec}</b>}
+              <p>{caption}</p>
+            </div>
+            {writing && (
+              <div className="live-write">
+                <label htmlFor="em-viet">{viet && last?.id === step!.id ? "Ý của em" : t(questionOf((viet ? step! : draft).loi))}</label>
+                <Draft value={(viet ? mine.viet : work[draft.id]?.viet) ?? ""} hint={(viet ?? draft.viet!).mo}
+                  onChange={(v) => { const id = viet ? step!.id : draft.id; setWork((all) => ({ ...all, [id]: { ...all[id], viet: v } })); }} />
+              </div>
+            )}
           </div>
           <div className="live-controls">
-            {!step ? (
+            {(step || helping) && (speaking
+              ? <button type="button" className="btn icon" onClick={toggle} aria-label={paused ? "Nói tiếp" : "Tạm dừng"} title={paused ? "Nói tiếp" : "Tạm dừng"}><Icon as={paused ? Play : Pause} size={20} /></button>
+              : last && <button type="button" className="btn icon" onClick={() => speak(last, mood)} aria-label="Nghe lại" title="Nghe lại"><Icon as={RotateCcw} size={20} /></button>)}
+            {helping ? (
+              <>
+                <button type="button" className={`btn${help!.noi ? "" : " next"}`} onClick={tellHelp}>{!help!.noi ? `Em nghĩ rồi, nghe ${who["cô"]} nói` : help!.lan ? "Vẫn chưa hiểu" : "Em chưa hiểu"}</button>
+                <button type="button" className={`btn${help!.noi ? " next" : ""}`} onClick={pickLine}>Chọn câu khác</button>
+              </>
+            ) : !step ? (
               <>
                 <button type="button" className="btn big" onClick={() => go(0)}><Icon as={Play} size={20} />{picking ? "Học cả bài" : "Vào học"}</button>
-                {!picking && <button type="button" className="btn" onClick={() => go(steps.findIndex((s) => s.dang !== "chao" && s.dang !== "doc"))}>Em đọc bài rồi</button>}
+                {!picking && <button type="button" className="btn" onClick={() => go(steps.findIndex((s) => s.viec))}>Em đọc bài rồi</button>}
                 {!picking && <button type="button" className="btn" onClick={pickLine}>Em vướng một câu</button>}
                 <VoicePicker onPick={(v) => void sample(v)} />
               </>
+            ) : step.dang === "ket" ? (
+              <Link className="btn next" to={`/luyen/${passage.id}`} onClick={stop}>Sang phần viết<Icon as={ArrowRight} /></Link>
+            ) : checking ? (
+              check.k < 0 ? <button type="button" className="btn next" onClick={() => ask(step, 0)}>Bắt đầu soát<Icon as={ArrowRight} /></button>
+                : check.sua ? <button type="button" className="btn next" onClick={() => ask(step, check.k + 1)}>Em sửa rồi<Icon as={ArrowRight} /></button>
+                : <><button type="button" className="btn" onClick={fix}>Chưa có</button><button type="button" className="btn next" onClick={() => ask(step, check.k + 1)}>Có rồi</button></>
             ) : (
               <>
-                {speaking
-                  ? <button type="button" className="btn icon" onClick={toggle} aria-label={paused ? "Nói tiếp" : "Tạm dừng"} title={paused ? "Nói tiếp" : "Tạm dừng"}><Icon as={paused ? Play : Pause} size={20} /></button>
-                  : last && <button type="button" className="btn icon" onClick={() => speak(last)} aria-label="Nghe lại" title="Nghe lại"><Icon as={RotateCcw} size={20} /></button>}
-                {asking && <button type="button" className={`btn${heard?.muc === "chua" ? " next" : ""}`} onClick={skipTry} disabled={busy}>{heard ? `Nghe ${who["cô"]} giảng` : `${who["Cô"]} giảng luôn`}</button>}
-                {!asking && heard && <button type="button" className="btn" onClick={teach}>Nghe {who["cô"]} giảng thêm</button>}
-                {step.ro_hon && !asking && !heard && <button type="button" className="btn" onClick={explain} disabled={pal.busy}>{lost ? "Vẫn chưa hiểu" : "Em chưa hiểu"}</button>}
-                {canTry && !asking && !heard && <button type="button" className="btn" aria-expanded={pal.open} onClick={() => pal.setOpen(!pal.open)}><Icon as={MessagesSquare} size={18} />Hỏi {who["cô"]}</button>}
-                {step.dang === "ket"
-                  ? <Link className="btn next" to={`/luyen/${passage.id}`} onClick={stop}>Sang phần viết<Icon as={ArrowRight} /></Link>
-                  : !asking && <button type="button" className={`btn${waits ? "" : " next"}`} onClick={onward}>{back !== null ? (back < 0 ? "Chọn câu khác" : "Quay lại chỗ đang học") : waits ? "Bỏ qua" : speaking || heard ? "Đi tiếp" : "Em hiểu rồi"}<Icon as={ArrowRight} /></button>}
+                {tim && !done && <button type="button" className="btn" onClick={hintFind}><Icon as={Lightbulb} size={18} />{left ? "Chỉ cho em" : "Em chưa tìm ra"}</button>}
+                {viet && !done && <button type="button" className="btn" onClick={hintWrite}><Icon as={Lightbulb} size={18} />{hintName}</button>}
+                {viet && !done && (mine.viet ?? "").trim().length > 1
+                  ? <button type="button" className="btn next" onClick={reveal}>Viết xong<Icon as={ArrowRight} /></button>
+                  : <button type="button" className={`btn${done ? " next" : ""}`} onClick={onward}>{done ? "Đi tiếp" : "Bỏ qua"}<Icon as={ArrowRight} /></button>}
               </>
             )}
           </div>
@@ -311,44 +297,71 @@ function Room({ slug, approved }: { slug: string; approved: boolean }) {
         <section className="live-board" ref={board} aria-label="Bảng">
           <h1>{lesson.ten}</h1>
           {!poem && <p className="muted">{lesson.tac_gia}</p>}
-          <ol className={`live-poem${poem ? "" : " prose"}`}>
-            {passage.sentences.map((s: Sentence, i: number) => {
-              const right = step?.dang === "hoi" && answered && step.hoi!.dung.includes(i);
-              const cls = `${lit.includes(i) ? "on" : ""}${right ? " right" : ""}${wrongLine === i ? " no" : ""}`.trim();
-              return (
-                <li key={i} className={cls || undefined}>
-                  {step?.dang === "hoi" && !answered ? <button type="button" onClick={() => choose(i)}>{s.text}</button>
-                    : tappable && (covers(i) >= 0 || canTry) ? <button type="button" className={picking ? undefined : "quiet"} title={`Nghe ${who["cô"]} giảng câu này`} onClick={() => explainLine(i)}>{s.text}</button>
-                    : <span>{s.text}</span>}
-                </li>
-              );
-            })}
-          </ol>
+          {poem ? <ol className="live-poem">{passage.sentences.map((s, i) => <li key={i} className={lineCls(i)}>{sentence(s, i)}</li>)}</ol> : (
+            <div className="live-poem prose">
+              {[...new Set(passage.sentences.map((s) => s.para))].map((para) => (
+                <p key={para}>{passage.sentences.map((s, i) => (s.para === para ? <span key={i} className={lineCls(i)}>{sentence(s, i)} </span> : null))}</p>
+              ))}
+            </div>
+          )}
           {poem && <p className="muted poem-by">{lesson.tac_gia}</p>}
-          {notes.length > 0 && step?.dang !== "choi" && <ul className="live-notes">{notes.map((s) => <li key={s.id}>{s.bang}</li>)}</ul>}
-          {step?.cap && <MatchGame pairs={step.cap} heads={step.cot ?? ["Trong bài", "Ý nghĩa"]} onDone={() => step.xong && cheer(step.xong)} onWrong={() => setSlip(true)} />}
-          {again.length > 0 && (
-            <section className="live-again" aria-labelledby="nghe-lai">
-              <h2 id="nghe-lai">Chỗ em còn vướng, bấm để nghe lại</h2>
-              <ul>{again.map((s) => <li key={s.id}><button type="button" className="btn sm" onClick={() => { setBack(at); go(steps.indexOf(s), { thang: true }); }}><Icon as={RotateCcw} />{s.bang}</button></li>)}</ul>
+          {helping && help!.noi && <p className="live-bang">{helping.bang}</p>}
+          {game && viet?.tro && <MatchGame pairs={viet.tro.cap} heads={viet.tro.cot} onDone={() => speak(viet.tro!.xong, "khen")} />}
+          {trail.length > 0 && !helping && (
+            <section className="trail" aria-labelledby="duong-nghi">
+              <h2 id="duong-nghi">Đường suy nghĩ của em</h2>
+              <ol>
+                {trail.map((s) => {
+                  const w = work[s.id];
+                  return (
+                    <li key={s.id}>
+                      <b>{s.viec}</b>
+                      {s.tim ? <p className="trail-quote">“{w.chu || passage.sentences[w.cau!].text.replace(/[,.]$/, "")}”</p> : (
+                        <>
+                          {w.viet?.trim() && <p><span>Em</span>{w.viet.trim()}</p>}
+                          <p className="trail-co"><span>{who["Cô"]}</span>{t(s.viet!.mau)}</p>
+                        </>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
             </section>
           )}
-          {step?.dang === "ket" && !speaking && <LessonLinks except={[slug]} title="Hoặc học tiếp bài khác" />}
+          {step?.nho && !helping && (
+            <section className="carry" aria-labelledby="mang-sang">
+              <h2 id="mang-sang">Cách nghĩ này dùng được cho bài khác</h2>
+              <ol>{step.nho.map((x) => <li key={x}>{x}</li>)}</ol>
+            </section>
+          )}
+          {step?.dang === "ket" && !speaking && !helping && <LessonLinks except={[slug]} title="Hoặc học tiếp bài khác" />}
         </section>
       </div>
-      {silent && <p className="notice row" role="status"><Icon as={VolumeX} size={18} /><span>Máy em chưa phát được tiếng. Em đọc lời {who["cô"]} ở khung chữ, bài học vẫn chạy bình thường.</span></p>}
+      {silent && <p className="notice row" role="status"><Icon as={VolumeX} size={18} /><span>Máy em chưa phát được tiếng. Em đọc lời {who["cô"]} ở khung chữ, buổi học vẫn chạy bình thường.</span></p>}
       <p className="small muted live-note tip-line">
-        {who.Ten} là {who["cô"]} giáo ảo, lời do AI tạo{approved ? "." : ", chưa được giáo viên duyệt."}
-        <Tip about="buổi học này">Buổi học không chấm điểm. Lời em nói thử chỉ để {who["cô"]} biết nên giảng tiếp thế nào, không lưu lại. Micro chỉ bật khi em bấm, chép thành chữ xong là bỏ tiếng.</Tip>
+        {who.Ten} là {who["cô"]} giáo ảo, lời do AI soạn trước{approved ? "." : ", chưa được duyệt."}
+        <Tip about="buổi học này">Buổi học không chấm điểm. {who["Cô"]} không đọc câu em viết: em tự so với cách {who["cô"]} nghĩ. Câu em viết chỉ nằm trên màn hình này, không gửi đi và mất khi em rời buổi học.</Tip>
       </p>
     </div>
   );
 }
 
-/** Lời ở khung chữ khi cô đã nói xong và chờ em. */
-function resting(dang: string, answered: boolean): string {
-  if (dang === "hoi") return answered ? "Em làm đúng rồi. Mình đi tiếp nhé." : "{Cô} chờ em. Em bấm vào một câu trong bài.";
-  if (dang === "choi") return answered ? "Em ghép xong hết rồi!" : "Em nối đủ các cặp nhé.";
-  if (dang === "ket") return "Em sang phần viết nhé.";
-  return "Em thấy rõ chưa? Còn vướng thì bấm “Em chưa hiểu”, hoặc bấm vào câu đó trong bài.";
+/** Ô viết tự cao thêm khi em viết dài. */
+function Draft({ value, hint, onChange }: { value: string; hint: string; onChange: (v: string) => void }) {
+  const area = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    const el = area.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight + 3}px`;
+  }, [value]);
+  return <textarea id="em-viet" ref={area} rows={2} maxLength={400} autoComplete="off" placeholder={hint} value={value} onChange={(e) => onChange(e.target.value)} />;
+}
+
+/** Câu em đã chọn làm căn cứ: tô đúng chữ đáng chú ý, không có thì tô cả câu. */
+function Marked({ text, hit }: { text: string; hit?: Work }) {
+  if (!hit) return <>{text}</>;
+  const chu = hit.chu || text;
+  const i = text.indexOf(chu);
+  return <>{text.slice(0, i)}<mark>{chu}</mark>{text.slice(i + chu.length)}</>;
 }

@@ -38,9 +38,7 @@ export function useSplit() {
   return [left, set] as const;
 }
 
-export function splitStyle(left: number): CSSProperties {
-  return { "--rc-left": left } as CSSProperties;
-}
+export const splitStyle = (left: number) => ({ "--rc-left": left }) as CSSProperties;
 
 export function SplitHandle({ container, left, onChange }: { container: RefObject<HTMLElement>; left: number; onChange: (v: number) => void }) {
   const [dragging, setDragging] = useState(false);
