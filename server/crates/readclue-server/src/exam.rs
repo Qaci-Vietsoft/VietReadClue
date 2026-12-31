@@ -400,6 +400,10 @@ pub struct ExamFile {
     pub ghi_chu: Option<String>,
     pub van_ban: Vec<ExamFileText>,
     pub cau: Vec<ExamFileQuestion>,
+    /// Tệp nằm dưới `corpus/private/`: được chứa văn bản chưa xin phép. Do lệnh đọc tệp đặt theo chỗ
+    /// để tệp, không đọc từ nội dung tệp.
+    #[serde(skip)]
+    pub noi_bo: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -519,7 +523,7 @@ impl ExamFile {
             let idx: Vec<usize> = (0..self.cau.len()).filter(|&i| t.part(self.cau[i].so).is_some_and(|p| p.van_ban == v.so)).collect();
             let mut p = v.passage.clone();
             p.questions = idx.iter().map(|&i| self.cau[i].question.clone()).collect();
-            let found = content::check(&p).with_context(|| format!("đề {slug} văn bản {}", v.so))?;
+            let found = content::check_with(&p, self.noi_bo).with_context(|| format!("đề {slug} văn bản {}", v.so))?;
             for (i, a) in idx.into_iter().zip(found) {
                 anchors[i] = Some(a);
             }

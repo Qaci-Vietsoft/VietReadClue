@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { api, type ReviewerCred } from "../api";
 import { ErrorBox, Loading, useAsync } from "../components/common";
 import { skillName } from "../labels";
+import { ExplainQueue } from "../components/ExplainQueue";
 import { ORIGIN_NAME, QuestionEditor, type Status } from "../components/QuestionEditor";
 import { Tabs } from "../components/Tabs";
 import { Icon, LogOut } from "../components/icons";
@@ -25,7 +26,7 @@ export function ReviewQuestions() {
     return () => { alive = false; };
   }, []);
   if (admin === undefined) return <Loading />;
-  if (admin) return <Queue reviewer={{ session: admin }} />;
+  if (admin) return <Desk reviewer={{ session: admin }} />;
   if (!key) {
     return (
       <form className="stack form-page" onSubmit={(e) => { e.preventDefault(); reviewerKey.set(input.trim()); setKey(input.trim()); }}>
@@ -37,7 +38,28 @@ export function ReviewQuestions() {
       </form>
     );
   }
-  return <Queue reviewer={{ key }} onLogout={() => { reviewerKey.set(null); setKey(null); }} />;
+  return <Desk reviewer={{ key }} onLogout={() => { reviewerKey.set(null); setKey(null); }} />;
+}
+
+const DESK = [["cau", "Câu hỏi"], ["giai", "Lời giải của cô"]] as const;
+
+/** Bàn duyệt: câu hỏi, và lời giải cô nói khi học sinh bấm "Chưa hiểu". */
+function Desk({ reviewer: given, onLogout }: { reviewer: ReviewerCred; onLogout?: () => void }) {
+  // Giữ một đối tượng để danh sách không tải lại mỗi lần vẽ.
+  const [reviewer] = useState(given);
+  const [part, setPart] = useState<"cau" | "giai">("cau");
+  return (
+    <div className="stack">
+      <div className="row">
+        <h1 style={{ margin: 0 }}>Duyệt nội dung</h1>
+        <span className="spacer" />
+        {onLogout ? <button className="btn sm ghost" onClick={onLogout}><Icon as={LogOut} />Thoát</button> : <span className="muted">Quản trị</span>}
+      </div>
+      <Tabs id="ban-duyet" label="Phần cần duyệt" tabs={DESK} value={part} onChange={setPart}>
+        {part === "cau" ? <Queue reviewer={reviewer} onLogout={onLogout} /> : <ExplainQueue reviewer={reviewer} />}
+      </Tabs>
+    </div>
+  );
 }
 
 function Queue({ reviewer, onLogout }: { reviewer: ReviewerCred; onLogout?: () => void }) {
@@ -47,11 +69,6 @@ function Queue({ reviewer, onLogout }: { reviewer: ReviewerCred; onLogout?: () =
 
   return (
     <div className="stack">
-      <div className="row">
-        <h1 style={{ margin: 0 }}>Duyệt câu hỏi</h1>
-        <span className="spacer" />
-        {onLogout ? <button className="btn sm ghost" onClick={onLogout}><Icon as={LogOut} />Thoát</button> : <span className="muted">Quản trị</span>}
-      </div>
       <Tabs id="duyet" label="Trạng thái câu hỏi" tabs={Object.entries(STATUS_NAME) as [Status, string][]} value={status} onChange={(s) => { setStatus(s); setOpen(null); }}>
       {loading && <Loading />}
       {error && (

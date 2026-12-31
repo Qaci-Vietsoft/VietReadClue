@@ -156,10 +156,11 @@ mod tests {
         let mut c = Coverage::default();
         let mut expected: BTreeMap<(String, i16), usize> = BTreeMap::new();
         // Đếm theo tệp thật trong content/seed: bài trong SGK không tính vào bảng độ phủ.
-        let (mut counted, mut textbook, mut questions, mut tho) = (0, 0, 0, 0);
+        let (mut counted, mut textbook, mut questions, mut approved, mut tho) = (0, 0, 0, 0, 0);
         for entry in std::fs::read_dir(dir).unwrap().flatten() {
             let p: SeedPassage = serde_json::from_str(&std::fs::read_to_string(entry.path()).unwrap()).unwrap();
             questions += p.questions.len();
+            approved += p.questions.iter().filter(|q| q.review.is_some()).count();
             if p.in_textbook {
                 textbook += 1;
             } else {
@@ -170,7 +171,7 @@ mod tests {
             c.add(&p, features(&p.body, p.genre == "tho").level);
         }
         assert!(counted >= 9, "kho mẫu có ít nhất 9 văn bản ngoài SGK");
-        assert_eq!((c.passages, c.textbook, c.questions, c.approved), (counted, textbook, questions, 0));
+        assert_eq!((c.passages, c.textbook, c.questions, c.approved), (counted, textbook, questions, approved));
         assert_eq!(c.cells, expected);
         assert_eq!(c.genre_total("tho"), tho);
         let table = c.render();

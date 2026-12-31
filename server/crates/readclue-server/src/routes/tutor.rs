@@ -42,18 +42,21 @@ struct Said {
 #[derive(Default)]
 pub struct Tutor {
     pub on: bool,
+    /// Cho AI sinh thêm lời giải khi em nghe hết kho mà chưa hiểu (`READCLUE_EXPLAIN=on`).
+    pub explain: bool,
     pub voice: Option<Voice>,
     said: Mutex<VecDeque<Said>>,
 }
 
 impl Tutor {
     pub fn from_env() -> anyhow::Result<Self> {
-        let on = std::env::var("READCLUE_TUTOR").is_ok_and(|v| v.trim().eq_ignore_ascii_case("on"));
-        Ok(Self { on, voice: if on { Voice::from_env()? } else { None }, said: Mutex::default() })
+        let flag = |name: &str| std::env::var(name).is_ok_and(|v| v.trim().eq_ignore_ascii_case("on"));
+        // Tiếng không phụ thuộc AI: tắt hỏi đáp thì cô vẫn đọc được lời chữa bài soạn sẵn.
+        Ok(Self { on: flag("READCLUE_TUTOR"), explain: flag("READCLUE_EXPLAIN"), voice: Voice::from_env()?, said: Mutex::default() })
     }
 
     pub fn enabled() -> Self {
-        Self { on: true, ..Self::default() }
+        Self { on: true, explain: true, ..Self::default() }
     }
 
     fn keep(&self, s: Said) {
@@ -270,20 +273,23 @@ fn prompt(p: &PassageRow, sentences: &[Sentence], notes: &[String], open: Option
     s + &tail
 }
 
-/// Gọi mô hình, quá tải thì thử lại một lần. Lỗi nói bằng lời dành cho học sinh.
-async fn call(state: &AppState, caller: &Caller, task: Task, text: &str, xung: &str) -> Result<String, ApiError> {
-    let mut answer = model_budget::call(state, caller, task.clone(), text, Some(TIMEOUT)).await;
+/// Gọi mô hình, quá tải thì thử lại một lần. `say`: đổi lỗi thành lời dành cho học sinh, không nói "mô hình".
+pub(super) async fn call(state: &AppState, caller: &Caller, task: Task, text: &str, limit: Duration, say: impl Fn(model_budget::ModelCallError) -> ApiError) -> Result<String, ApiError> {
+    let mut answer = model_budget::call(state, caller, task.clone(), text, Some(limit)).await;
     if matches!(answer, Err(model_budget::ModelCallError::Busy | model_budget::ModelCallError::Model(llm_gateway::GatewayError::Timeout(_)))) {
         // Dịch vụ mô hình hay quá tải hoặc treo trong chốc lát: thử lại một lần, em khỏi phải bấm lại.
         tokio::time::sleep(Duration::from_millis(700)).await;
-        answer = model_budget::call(state, caller, task, text, Some(TIMEOUT)).await;
+        answer = model_budget::call(state, caller, task, text, Some(limit)).await;
     }
-    answer.map(|done| done.text).map_err(|e| match e {
-        // Lời dành cho học sinh, không nói "mô hình".
+    answer.map(|done| done.text).map_err(say)
+}
+
+fn cannot_answer(xung: &str) -> impl Fn(model_budget::ModelCallError) -> ApiError + '_ {
+    move |e| match e {
         model_budget::ModelCallError::TooFast => ApiError::coded(StatusCode::TOO_MANY_REQUESTS, "qua_nhanh", "Em hỏi nhanh quá, đợi một phút rồi hỏi tiếp nhé."),
         model_budget::ModelCallError::DailyCap => ApiError::coded(StatusCode::TOO_MANY_REQUESTS, "het_tran_ngay", "Hôm nay đã hết lượt hỏi. Mai em hỏi tiếp nhé."),
         _ => ApiError::unavailable(format!("Lúc này {xung} chưa trả lời được. Em thử lại sau ít phút nhé.")),
-    })
+    }
 }
 
 pub(super) async fn ask(State(state): State<AppState>, connect: Option<ConnectInfo<SocketAddr>>, headers: HeaderMap, Json(input): Json<AskIn>) -> ApiResult<Value> {
@@ -338,7 +344,7 @@ pub(super) async fn ask(State(state): State<AppState>, connect: Option<ConnectIn
     let sender = request_sender(&state, &headers, member.is_some(), connect.map(|c| c.0));
     let caller = Caller::Tutor(sender);
     if let Some(t) = &input.thu {
-        let raw = call(&state, &caller, Task::TutorListen, &listen_prompt(&p, &sentences, &input, t), xung).await?;
+        let raw = call(&state, &caller, Task::TutorListen, &listen_prompt(&p, &sentences, &input, t), TIMEOUT, cannot_answer(xung)).await?;
         let (muc, loi, cau) = check_heard(&raw, &sentences, &t.y);
         let id = Uuid::new_v4();
         let so_doan = spoken_parts(&loi).len();
@@ -346,7 +352,7 @@ pub(super) async fn ask(State(state): State<AppState>, connect: Option<ConnectIn
         return Ok(Json(json!({ "id": id, "loai": "nghe_em", "muc": muc, "loi": loi, "cau": cau, "so_doan": so_doan })));
     }
     let text = prompt(&p, &sentences, &notes, open, &input);
-    let raw = call(&state, &caller, Task::Tutor, &text, xung).await?;
+    let raw = call(&state, &caller, Task::Tutor, &text, TIMEOUT, cannot_answer(xung)).await?;
     let out = check(&raw, &sentences, &notes, &open.map(QuestionRow::rubric).unwrap_or_default(), xung);
     let id = Uuid::new_v4();
     state.tutor.keep(Said { id, passage: p.id, hoi: input.hoi.trim().to_string(), loi: out.loi.clone() });
@@ -367,14 +373,41 @@ pub(super) async fn speak(State(state): State<AppState>, Path(id): Path<Uuid>, Q
     let voice = state.tutor.voice.as_ref().ok_or_else(|| ApiError::unavailable("Máy chủ chưa bật giọng nói."))?;
     let loi = state.tutor.find(id, |s| s.loi.clone()).ok_or_else(|| ApiError::not_found("Lời này đã cũ, em hỏi lại nhé."))?;
     let doan = spoken_parts(&loi).into_iter().nth(q.doan).ok_or_else(|| ApiError::not_found("Lời này đã hết."))?;
-    if !q.giong.bytes().all(|b| b.is_ascii_lowercase() || b == b'-') || q.giong.len() > 20 {
+    mp3(voice, &q.giong, &doan).await
+}
+
+/// Đọc `loi` (lời của máy chủ, không phải chữ người dùng gửi) bằng giọng `giong`.
+async fn mp3(voice: &Voice, giong: &str, loi: &str) -> Result<Response, ApiError> {
+    Ok(as_mp3(read(voice, giong, loi).await?))
+}
+
+async fn read(voice: &Voice, giong: &str, loi: &str) -> Result<Vec<u8>, ApiError> {
+    if !giong.bytes().all(|b| b.is_ascii_lowercase() || b == b'-') || giong.len() > 20 {
         return Err(ApiError::bad("Giọng không có."));
     }
-    let mp3 = voice.speak(&q.giong, &doan).await.map_err(|error| {
+    voice.speak(giong, loi).await.map_err(|error| {
         tracing::warn!(%error, "máy đọc lỗi");
         ApiError::unavailable("Chưa đọc được thành tiếng.")
-    })?;
-    Ok(([(header::CONTENT_TYPE, "audio/mpeg"), (header::CACHE_CONTROL, "private, max-age=600")], mp3).into_response())
+    })
+}
+
+fn as_mp3(mp3: Vec<u8>) -> Response {
+    ([(header::CONTENT_TYPE, "audio/mpeg"), (header::CACHE_CONTROL, "private, max-age=600")], mp3).into_response()
+}
+
+/// Tăng số này khi đổi máy đọc, để tiếng cũ thôi dùng.
+const VOICE_REV: u8 = 1;
+
+/// Như [`mp3`], cho lời dùng chung của mọi học sinh (lời soạn sẵn, lời giải trong kho): đọc một lần rồi giữ tiếng lại.
+/// Không dùng cho lời trả lời riêng một em.
+pub(super) async fn mp3_kept(state: &AppState, voice: &Voice, giong: &str, loi: &str) -> Result<Response, ApiError> {
+    let khoa = hex::encode(Sha256::digest(format!("{VOICE_REV}|{giong}|{loi}")));
+    if let Some(mp3) = sqlx::query_scalar::<_, Vec<u8>>("SELECT mp3 FROM voice_clips WHERE khoa = $1").bind(&khoa).fetch_optional(&state.pool).await? {
+        return Ok(as_mp3(mp3));
+    }
+    let mp3 = read(voice, giong, loi).await?;
+    sqlx::query("INSERT INTO voice_clips (khoa, mp3) VALUES ($1, $2) ON CONFLICT (khoa) DO NOTHING").bind(&khoa).bind(&mp3).execute(&state.pool).await?;
+    Ok(as_mp3(mp3))
 }
 
 #[derive(Deserialize)]

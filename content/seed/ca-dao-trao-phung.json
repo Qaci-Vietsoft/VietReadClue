@@ -1,0 +1,287 @@
+{
+  "slug": "ca-dao-trao-phung",
+  "title": "Chùm ca dao trào phúng",
+  "author": "Ca dao",
+  "source": "Ca dao Việt Nam",
+  "license": "public-domain",
+  "license_note": "Văn học dân gian, không có quyền tác giả. Lời theo bài giảng https://baigiang.violet.vn/present/chum-ca-dao-trao-phung-15196128.html (trang này ghi nguồn Ca dao người Việt, quyển 3, Nguyễn Xuân Kính chủ biên), ngày 31/12/2026; nhóm xếp lại thứ tự dòng bài ba theo vần lục bát và thêm dấu câu. Bài một có dị bản “Con gà trống thiến”, “Đơm vơi thì thánh nhà thầy mất thiêng”. Bài có trong SGK Ngữ văn 8 (Kết nối tri thức): giáo viên cần đối chiếu từng chữ và thứ tự dòng với bản in.",
+  "genre": "tho",
+  "grade": 8,
+  "in_textbook": true,
+  "body": "Chập chập rồi lại cheng cheng,\nCon gà sống lớn để riêng cho thầy.\nĐơm xôi thì đơm cho đầy,\nĐơm mà vơi đĩa thì thầy không ưa.\n\nCon mèo mà trèo cây cau,\nHỏi thăm chú chuột đi đâu vắng nhà.\nChú chuột đi chợ đường xa,\nMua mắm mua muối giỗ cha con mèo.\n\nAnh là con trai học trò,\nEm mà thách cưới thế anh lo thế nào?\nEm khoe em đẹp như sao,\nĐể anh lận đận ra vào đã lâu.\nMẹ em thách cưới cho nhiều,\nThử xem anh nghèo có cưới được không.\nNghèo thì bán bể bán sông,\nAnh cũng cố cưới lấy công ra vào.\nCưới em trăm tám ông sao,\nTrăm tấm lụa đào, mươi cót trầu cau.\nCưới em một trăm con trâu,\nMột nghìn con lợn, bồ câu tám nghìn.\nCưới em tám vạn quan tiền,\nĐể làm tế lễ gia tiên ông bà.\nCưới em một chĩnh vàng hoa,\nMười chum vàng cốm, bạc là trăm nong.\nCưới em ba chum mật ong,\nMười thúng mỡ muỗi, ba nong quýt đầy…",
+  "questions": [
+    {
+      "id": "758bd793-c6ab-52df-a729-f427107c2f49",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Trong bài ca dao thứ nhất, thầy cúng đòi những đồ lễ nào? Ghi lại đủ hai thứ.",
+      "rubric": [
+        {
+          "y": "Con gà sống lớn và đĩa xôi đầy",
+          "tu_khoa": [
+            "gà",
+            "xôi"
+          ],
+          "goi_y": "Đọc dòng thứ hai và dòng thứ ba: mỗi dòng nhắc tới một món.",
+          "trong_so": 1.0,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Con gà sống lớn để riêng cho thầy",
+        "Đơm xôi thì đơm cho đầy"
+      ],
+      "explanation": "Thầy đòi con gà sống lớn và đĩa xôi đơm cho đầy.",
+      "review": {
+        "by": "reviewer:43a6e8ac",
+        "at": "2026-12-31T17:32:08.148808Z"
+      }
+    },
+    {
+      "id": "f06bc5bc-f82d-5815-899c-1f9205506b9f",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Trong bài ca dao thứ ba, anh học trò nói sẽ bán gì để lấy tiền cưới? Kể thêm hai lễ vật anh hứa mang tới.",
+      "rubric": [
+        {
+          "y": "Bán bể, bán sông",
+          "tu_khoa": [
+            "bán bể",
+            "bán sông",
+            "bể và sông",
+            "bán biển",
+            "biển"
+          ],
+          "goi_y": "Đọc dòng bắt đầu bằng chữ “Nghèo”.",
+          "trong_so": 1.0
+        },
+        {
+          "y": "Hai trong các lễ vật được kể",
+          "tu_khoa": [
+            "ông sao",
+            "lụa đào",
+            "trầu cau",
+            "con trâu",
+            "con lợn",
+            "bồ câu",
+            "quan tiền",
+            "vàng hoa",
+            "vàng cốm",
+            "mật ong",
+            "mỡ muỗi",
+            "quýt"
+          ],
+          "goi_y": "Xem những thứ đứng sau hai chữ “Cưới em”.",
+          "trong_so": 1.0,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Nghèo thì bán bể bán sông,",
+        "Cưới em trăm tám ông sao,",
+        "Trăm tấm lụa đào, mươi cót trầu cau.",
+        "Cưới em một trăm con trâu,",
+        "Một nghìn con lợn, bồ câu tám nghìn.",
+        "Cưới em tám vạn quan tiền,",
+        "Cưới em một chĩnh vàng hoa,",
+        "Mười chum vàng cốm, bạc là trăm nong.",
+        "Cưới em ba chum mật ong,",
+        "Mười thúng mỡ muỗi, ba nong quýt đầy…"
+      ],
+      "explanation": "Anh nói sẽ bán bể, bán sông, rồi hứa đủ thứ: trăm tám ông sao, trăm tấm lụa đào, một trăm con trâu…",
+      "review": {
+        "by": "reviewer:43a6e8ac",
+        "at": "2026-12-31T17:32:08.152479Z"
+      }
+    },
+    {
+      "id": "8feea643-5964-5ee1-bb38-5974d70caf9f",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Trong bài ca dao thứ nhất, thầy chỉ dặn dò về gà và xôi, rồi kết bằng dòng “Đơm mà vơi đĩa thì thầy không ưa”. Lời dặn ấy cho thấy thầy là người như thế nào, và người xưa tỏ thái độ gì?",
+      "rubric": [
+        {
+          "y": "Thầy tham ăn, mượn việc cúng để kiếm lợi",
+          "tu_khoa": [
+            "tham lam",
+            "tham ăn",
+            "lòng tham",
+            "hám lợi",
+            "trục lợi",
+            "kiếm lợi",
+            "vụ lợi",
+            "lợi dụng",
+            "lừa bịp",
+            "lừa gạt",
+            "lừa đảo",
+            "lừa người",
+            "giả dối",
+            "bịp bợm"
+          ],
+          "goi_y": "Thầy lo cho việc lễ hay lo cho cái bụng của mình?",
+          "trong_so": 1.0
+        },
+        {
+          "y": "Người xưa chế giễu, nhắc nhau đừng cả tin",
+          "tu_khoa": [
+            "chế giễu",
+            "giễu cợt",
+            "châm biếm",
+            "mỉa mai",
+            "cười chê",
+            "chê cười",
+            "chê bai",
+            "phê phán",
+            "lên án",
+            "đả kích",
+            "cảnh tỉnh",
+            "đừng tin",
+            "không nên tin",
+            "mê tín"
+          ],
+          "goi_y": "Người kể chuyện này đang kính trọng thầy, hay đang làm việc khác?",
+          "trong_so": 1.0
+        }
+      ],
+      "evidence": [
+        "Con gà sống lớn để riêng cho thầy.",
+        "Đơm xôi thì đơm cho đầy,",
+        "Đơm mà vơi đĩa thì thầy không ưa."
+      ],
+      "explanation": "Thầy chỉ để tâm tới đồ ăn nên lộ ra là kẻ tham, mượn việc cúng để kiếm lợi. Người xưa giễu cợt và nhắc nhau đừng cả tin.",
+      "review": {
+        "by": "reviewer:43a6e8ac",
+        "at": "2026-12-31T17:32:08.155627Z"
+      }
+    },
+    {
+      "id": "55b0487e-7570-5745-a769-43f1a4457561",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Trong bài ca dao thứ hai, hai dòng đầu là lời hỏi thăm của mèo, hai dòng sau là lời đáp. Lời hỏi thăm ấy có thật lòng không? Lời đáp “Mua mắm mua muối giỗ cha con mèo” hay ở chỗ nào?",
+      "rubric": [
+        {
+          "y": "Mèo giả vờ tử tế, thật ra muốn bắt chuột",
+          "tu_khoa": [
+            "giả vờ",
+            "giả tạo",
+            "giả bộ",
+            "giả dối",
+            "giả nhân",
+            "không thật lòng",
+            "đạo đức giả",
+            "muốn bắt",
+            "để bắt",
+            "định bắt",
+            "rình",
+            "ăn thịt"
+          ],
+          "goi_y": "Ngoài đời, mèo tìm chuột để làm gì?",
+          "trong_so": 1.0
+        },
+        {
+          "y": "Chuột khôn, bề ngoài lễ phép mà ngầm mắng lại mèo",
+          "tu_khoa": [
+            "khôn ngoan",
+            "khôn khéo",
+            "thông minh",
+            "lanh lợi",
+            "tinh ranh",
+            "hóm hỉnh",
+            "mỉa mai",
+            "đáp trả",
+            "chửi",
+            "mắng",
+            "chế giễu",
+            "châm chọc",
+            "nói kháy",
+            "không sợ",
+            "không mắc mưu",
+            "không mắc lừa"
+          ],
+          "goi_y": "Nhắc đến ngày giỗ cha người đang hỏi mình thì có còn là lời lễ phép không?",
+          "trong_so": 1.0
+        }
+      ],
+      "evidence": [
+        "Hỏi thăm chú chuột đi đâu vắng nhà",
+        "Mua mắm mua muối giỗ cha con mèo"
+      ],
+      "explanation": "Mèo hỏi thăm là giả vờ để tìm mồi. Lời đáp nghe lễ phép mà ngầm mắng lại, cho thấy kẻ yếu vẫn khôn ngoan, không mắc lừa.",
+      "review": {
+        "by": "reviewer:43a6e8ac",
+        "at": "2026-12-31T17:32:08.158254Z"
+      }
+    },
+    {
+      "id": "e74e5f12-de69-592f-8d75-82d2da74d9ea",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Ba bài ca dao cười ba chuyện khác nhau: thầy cúng tham, kẻ giả tử tế, tục thách cưới. Theo em, chuyện nào ngày nay vẫn còn đáng cười? Viết 5–7 dòng, có một ví dụ em từng thấy hoặc từng nghe.",
+      "rubric": [
+        {
+          "y": "Chọn một thói xấu và nói vì sao đáng cười",
+          "tu_khoa": [
+            "tham lam",
+            "lòng tham",
+            "lợi dụng",
+            "lừa",
+            "mê tín",
+            "bói toán",
+            "giả tạo",
+            "giả vờ",
+            "giả dối",
+            "thách cưới",
+            "đòi hỏi",
+            "khoe khoang",
+            "sĩ diện",
+            "tốn kém",
+            "đáng cười",
+            "đáng phê phán",
+            "có hại"
+          ],
+          "goi_y": "Em chọn chuyện nào trong ba chuyện? Nó gây phiền cho ai?",
+          "trong_so": 1.0
+        },
+        {
+          "y": "Có ví dụ trong đời sống hôm nay",
+          "tu_khoa": [
+            "ví dụ",
+            "chẳng hạn",
+            "em từng",
+            "em đã",
+            "có lần",
+            "trên mạng",
+            "facebook",
+            "tiktok",
+            "hàng xóm",
+            "ở quê",
+            "xóm em",
+            "lớp em",
+            "gần nhà",
+            "đám cưới",
+            "quảng cáo",
+            "tin nhắn"
+          ],
+          "goi_y": "Em gặp chuyện giống vậy ở đâu, vào dịp nào?",
+          "trong_so": 1.0
+        }
+      ],
+      "evidence": [
+        "Đơm mà vơi đĩa thì thầy không ưa.",
+        "Hỏi thăm chú chuột đi đâu vắng nhà.",
+        "Mẹ em thách cưới cho nhiều,"
+      ],
+      "explanation": "Bài viết cần chọn rõ một chuyện, nói vì sao đáng cười và có ví dụ thật.",
+      "review": {
+        "by": "reviewer:43a6e8ac",
+        "at": "2026-12-31T17:32:08.161024Z"
+      }
+    }
+  ]
+}

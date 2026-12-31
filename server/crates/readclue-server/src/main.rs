@@ -67,6 +67,9 @@ async fn main() -> anyhow::Result<()> {
     if tutor.on {
         tracing::warn!(co_giong = tutor.voice.is_some(), "READCLUE_TUTOR: học sinh hỏi được cô ảo, AI trả lời trong phạm vi bài đọc");
     }
+    if tutor.explain {
+        tracing::warn!("READCLUE_EXPLAIN: AI sinh thêm lời giải khi học sinh bấm Chưa hiểu");
+    }
     let state = AppState::new(pool, gateway)
         .with_tutor(tutor)
         .with_consent(consent)

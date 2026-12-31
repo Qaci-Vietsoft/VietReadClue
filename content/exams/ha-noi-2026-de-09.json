@@ -1,0 +1,223 @@
+{
+  "slug": "ha-noi-2026-de-09",
+  "mau": "ha-noi-2026",
+  "ten": "Vào 10 theo mẫu Hà Nội · Đề luyện 9",
+  "ky_thi": "vao_10",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-dem-sao-sang",
+        "title": "Đêm sao sáng",
+        "author": "Nguyễn Bính",
+        "source": "Thơ Nguyễn Bính, viết tháng 2-1957, https://vi.wikisource.org/wiki/Đêm_sao_sáng",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1966, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in.",
+        "genre": "tho",
+        "grade": 9,
+        "in_textbook": false,
+        "body": "Đêm hiện dần lên những chấm sao\nLòng trời đương thấp bỗng nhiên cao\nSông Ngân đã tỏ đôi bờ lạnh\nAi biết cầu Ô ở chỗ nào?\n\nTìm mũ Thần Nông chẳng thấy đâu\nThấy con Vịt lội giữa dòng sâu\nSao Hôm như mắt em ngày ấy\nRớm lệ nhìn tôi bước xuống tầu\n\nChòm sao Bắc Đẩu sáng tinh khôi\nLộng lẫy uy nghi một góc trời\nEm ở bên kia bờ vỹ tuyến\nNhìn sao thao thức mấy năm rồi\n\nSao đặc trời cao sáng suốt đêm\nSao đêm chung sáng chẳng chia miền\nTrời còn có bữa sao quên mọc\nTôi chẳng đêm nào chẳng nhớ em.",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "5571fc15-e975-58a3-acbb-732026bba634",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ trên được viết theo thể thơ nào?",
+      "rubric": [
+        {
+          "y": "Thể thơ bảy chữ (thất ngôn)",
+          "tu_khoa": [
+            "bảy chữ",
+            "7 chữ",
+            "thất ngôn"
+          ],
+          "goi_y": "Em đếm số tiếng trong mỗi dòng thơ.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Đêm hiện dần lên những chấm sao"
+      ],
+      "explanation": "Mỗi dòng có bảy tiếng nên bài thơ thuộc thể bảy chữ."
+    },
+    {
+      "so": 2,
+      "id": "2e00ac0f-79c0-5fa6-9c8a-3bf6afa3e6f4",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba hình ảnh về các vì sao, chòm sao được nhắc tới trong bài thơ.",
+      "rubric": [
+        {
+          "y": "Ba trong các hình ảnh: sông Ngân, mũ Thần Nông, con Vịt, sao Hôm, chòm Bắc Đẩu",
+          "tu_khoa": [
+            "sông Ngân",
+            "Thần Nông",
+            "con Vịt",
+            "sao Hôm",
+            "Bắc Đẩu"
+          ],
+          "goi_y": "Người ngắm trời lần lượt tìm thấy những gì trong ba khổ thơ đầu?",
+          "trong_so": 1,
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Sông Ngân đã tỏ đôi bờ lạnh",
+        "Tìm mũ Thần Nông chẳng thấy đâu",
+        "Chòm sao Bắc Đẩu sáng tinh khôi"
+      ],
+      "explanation": "Bài thơ nhắc tới sông Ngân, mũ Thần Nông, con Vịt, sao Hôm và chòm sao Bắc Đẩu."
+    },
+    {
+      "so": 3,
+      "id": "9c01dc2c-909f-5428-8ada-6cc1ac46ec86",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ so sánh trong hai dòng thơ “Sao Hôm như mắt em ngày ấy / Rớm lệ nhìn tôi bước xuống tầu”.",
+      "rubric": [
+        {
+          "y": "So sánh sao Hôm với đôi mắt rớm lệ của “em”",
+          "tu_khoa": [
+            "mắt em",
+            "đôi mắt",
+            "ánh mắt"
+          ],
+          "goi_y": "Ngôi sao gợi cho người lính nhớ tới điều gì ở người con gái?",
+          "trong_so": 1
+        },
+        {
+          "y": "Gợi buổi chia tay bịn rịn và nỗi nhớ da diết: nhìn đâu cũng thấy người thương",
+          "tu_khoa": [
+            "nỗi nhớ",
+            "nhớ nhung",
+            "da diết",
+            "lưu luyến",
+            "bịn rịn",
+            "chia tay",
+            "xúc động",
+            "yêu thương"
+          ],
+          "goi_y": "Khi nhìn trời mà thấy lại hình bóng một người, trong lòng ta đang có điều gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Sao Hôm như mắt em ngày ấy",
+        "Rớm lệ nhìn tôi bước xuống tầu"
+      ],
+      "explanation": "Sao Hôm được ví với đôi mắt rớm lệ của người ở lại. Phép so sánh làm vì sao có hồn, gợi lại phút chia tay và nỗi nhớ thương sâu nặng."
+    },
+    {
+      "so": 4,
+      "id": "637fc63d-10dd-5098-87b0-181e35caa07a",
+      "origin": "ai",
+      "dang": "nghia_tu_cau",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về dòng thơ “Sao đêm chung sáng chẳng chia miền”? Qua đó, nhà thơ gửi gắm mong ước gì?",
+      "rubric": [
+        {
+          "y": "Bầu trời sao là chung của hai miền Nam, Bắc, trong khi đất nước đang bị chia cắt",
+          "tu_khoa": [
+            "chia cắt",
+            "hai miền",
+            "bầu trời chung",
+            "cùng một bầu trời",
+            "Nam Bắc",
+            "cách xa"
+          ],
+          "goi_y": "Sao thì không có ranh giới, còn mặt đất lúc ấy thì sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Mong đất nước thống nhất, người xa cách được đoàn tụ",
+          "tu_khoa": [
+            "thống nhất",
+            "đoàn tụ",
+            "sum họp",
+            "gặp lại",
+            "hoà bình",
+            "liền một dải"
+          ],
+          "goi_y": "Người lính nhìn sao và chờ ngày nào sẽ tới?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Em ở bên kia bờ vỹ tuyến",
+        "Sao đêm chung sáng chẳng chia miền"
+      ],
+      "explanation": "Vĩ tuyến chia đôi đất nước nhưng không chia được bầu trời sao. Câu thơ khẳng định hai miền là một và gửi vào đó mong ước thống nhất, đoàn tụ."
+    },
+    {
+      "so": 5,
+      "id": "ff932997-f49f-528f-bd71-866c7561146f",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Bài thơ được viết khi hai miền Nam Bắc còn bị chia cắt. Từ nỗi nhớ của nhân vật “tôi”, hãy viết khoảng 5–7 dòng nêu suy nghĩ của em về giá trị của cuộc sống hoà bình, thống nhất hôm nay.",
+      "rubric": [
+        {
+          "y": "Nêu giá trị của hoà bình, thống nhất: được sống yên ổn, gần người thân",
+          "tu_khoa": [
+            "bình yên",
+            "yên ổn",
+            "bên gia đình",
+            "đoàn tụ",
+            "sum họp",
+            "tự do",
+            "hạnh phúc",
+            "được đến trường"
+          ],
+          "goi_y": "Hôm nay em có điều gì mà người lính trong bài thơ phải chờ đợi nhiều năm?",
+          "trong_so": 1
+        },
+        {
+          "y": "Hiểu rằng điều đó có được nhờ sự hi sinh của thế hệ trước",
+          "tu_khoa": [
+            "hi sinh",
+            "hy sinh",
+            "xương máu",
+            "cha ông",
+            "thế hệ trước",
+            "biết ơn"
+          ],
+          "goi_y": "Nhờ ai mà đất nước liền một dải?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu việc làm để giữ gìn",
+          "tu_khoa": [
+            "em sẽ",
+            "học tập",
+            "giữ gìn",
+            "xây dựng",
+            "bảo vệ",
+            "trân trọng",
+            "góp phần"
+          ],
+          "goi_y": "Ở tuổi của mình, em làm được việc gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Em ở bên kia bờ vỹ tuyến",
+        "Tôi chẳng đêm nào chẳng nhớ em."
+      ],
+      "explanation": "Đoạn viết cần nói được hoà bình, thống nhất quý ở đâu, nhờ ai mà có và em sẽ làm gì để xứng đáng."
+    }
+  ]
+}

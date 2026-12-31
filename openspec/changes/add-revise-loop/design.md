@@ -65,7 +65,9 @@ Chặn sửa lần hai (T26-2 chốt, để đạt TC-061-2 "gửi lần 2 cùng
 
 - Chờ sửa: trắc nghiệm `!correct`; trả lời ngắn `diem < 1`. Còn lại là `chot`.
 - `cho_sua`: giữ lại `correct_index`, `explanation`, `expected_evidence`. Vẫn trả `score`, `correct`, `cham_y`, `feedback`, `evidence_ok`, `choice_explanation`. T23 đã bảo đảm giải thích phương án sai không chứa phương án đúng.
-- `chot`, `da_sua`, `bo_sua`: trắc nghiệm trả đủ. Trả lời ngắn trả `expected_evidence`, nhưng `explanation` chỉ trả khi `max(d_lan_dau, d_lan_sua) ≥ 0,6`, giữ quy tắc không đưa đáp án mẫu.
+- `chot`, `da_sua`, `bo_sua`: trắc nghiệm trả đủ. Trả lời ngắn trả `expected_evidence` và `explanation`. (Trước 31/12/2026 lời giải chỉ hiện khi đạt từ 0,6; chủ dự án đổi để cô chữa được từng câu.)
+- Kho lời giải (`explanation_variants`): số 0, 1 là lời gốc dựng lại lúc cần, từ 2 là lời soạn sẵn (có `ma`) hoặc lời mô hình sinh. Lời soạn sẵn ở `corpus/private/giai-thich/<slug>.json`, nạp bằng `seed` (`giai_soan.rs`) với `trang_thai = cho_duyet`; chỉ `dung` mới tới học sinh. `GET`/`PATCH /api/review/giai-thich` cho người duyệt. Trọng số = ((hiện − chưa hiểu + 2) / (hiện + 3))². AI chỉ sinh thêm khi câu có dưới 6 lời thêm còn tốt và dưới 20 lời từng có; lời hiện từ 10 lần mà từ 60% chưa hiểu thì không chiếm chỗ. `POST /api/questions/:id/giai-thich {lan_lam, da_nghe}` trả `{giai, loi_co}` hoặc `{het: true}`; `co-doc` nhận thêm `giai`, `lan`. Tiếng của lời dùng chung giữ ở `voice_clips`. Bật sinh thêm bằng `READCLUE_EXPLAIN=on`.
+- Câu đã chốt có thêm `loi_co: [{loi, cau}]` (`chua_bai::script`): lời cô chữa từng bước, `cau` là câu văn cô chỉ vào. `cho_sua` thì `loi_co` rỗng. `POST /api/questions/:id/co-doc {lan_lam, giong, doan}` trả tiếng của lời thứ `doan`, chỉ khi mã lần làm cho thấy câu đã chốt. Câu còn chờ sửa thì gửi `loi` thay cho `doan`: lời mở đầu hay gợi ý đang hiện, chỉ đọc khi khớp `loi_goi_y.json` (web ghép chữ từ cùng tệp này) hoặc là một phần `goi_y` của câu.
 - Điểm sau sửa của bài = trung bình theo câu, lấy điểm lần sửa nếu có, không thì điểm lần đầu.
 
 ### D4. Lưu cho bài giao: migration `0004_revision_and_highlights.sql`

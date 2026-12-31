@@ -2,7 +2,7 @@
 //! `practice` (luyện tập ẩn danh, xếp mức), `classroom` (học sinh trong lớp, giáo viên),
 //! `review` (duyệt kho câu hỏi), `exam` (đề thi thử), `exam_bank` (kho đề thật, luyện theo dạng), `attention` (thẻ "ai cần chú ý" đầu bảng điểm),
 //! `consent` (phiếu đồng ý, xoá dữ liệu), `parent_report` (báo cáo tuần), `pilot` (lớp thử nghiệm),
-//! `revise` (sửa một lần và bỏ sửa sau lần nộp đầu).
+//! `revise` (sửa một lần và bỏ sửa sau lần nộp đầu), `explain` (kho lời giải, "Chưa hiểu").
 
 // Hàng SQL được đọc thẳng thành tuple ngay tại chỗ truy vấn; đặt tên kiểu cho từng truy vấn chỉ
 // làm mã khó đọc hơn.
@@ -14,6 +14,7 @@ mod classroom;
 mod consent;
 mod exam;
 mod exam_bank;
+mod explain;
 mod gradebook;
 mod hints;
 mod parent_report;
@@ -52,6 +53,7 @@ use sqlx::FromRow;
 use uuid::Uuid;
 
 use crate::attempt::{self, QuestionState};
+use crate::chua_bai::{self, Loi};
 use crate::grading::{self, ChamY, Fallback, ItemGrade, RubricPoint, PASS};
 use crate::revision::{self, TrangThai};
 use crate::text::{self, split_sentences, Anchor, Sentence, SpanAnchor};
@@ -70,6 +72,8 @@ pub fn routes() -> Router<AppState> {
         .route("/api/placement/items", get(placement_items))
         .route("/api/questions/:id/check", post(check_answer))
         .route("/api/questions/:id/hint", post(hint))
+        .route("/api/questions/:id/co-doc", post(read_aloud))
+        .route("/api/questions/:id/giai-thich", post(explain::explain_again))
         .route("/api/join", post(join_class))
         .route("/api/me", get(me))
         .route("/api/auth/login", post(crate::auth::login))
@@ -125,6 +129,7 @@ pub fn routes() -> Router<AppState> {
         .route("/api/hoi-co/:id/tieng", get(tutor::speak))
         .route("/api/hoi-co/:id/bao-sai", post(tutor::report))
         .route("/api/nghe", post(tutor::listen))
+        .route("/api/review/giai-thich", get(explain::variants).patch(explain::review_variants))
         .route("/api/review/tutor-reports", get(tutor::reports))
         .route("/api/review/tutor-reports/:id/done", post(tutor::report_done))
         .route("/api/exams", get(list_exams))

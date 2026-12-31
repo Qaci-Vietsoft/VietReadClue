@@ -19,7 +19,7 @@ import { scaleStyle, TextSizeControl, useTextScale } from "../components/TextSiz
 import { choiceKeys, choiceTab } from "../components/keys";
 import { ArrowLeft, ClockAlert, Highlighter, Icon, Timer } from "../components/icons";
 import {
-  AI_EXAM_NOTE, buildSubmit, examSource, firstResult, formatClock, formatPoints, isAnswered, loadStore, recordExamRevision, recordResult,
+  aiExamNote, buildSubmit, examSource, firstResult, formatClock, formatPoints, isAnswered, loadStore, recordExamRevision, recordResult,
   remainingSeconds, saveStore, setAnswer, setEvidence, shouldWarn, spokenClock, startExam, type ExamAnswer, type ExamStore, type InProgress,
 } from "../exam";
 import { skillName } from "../labels";
@@ -234,7 +234,7 @@ function ExamIntro({ exam, store, onStart }: { exam: ExamDetail; store: ExamStor
         <p className="paper-line">
           <b>Đọc hiểu ({formatPoints(exam.mau.tong)} điểm).</b> {exam.van_ban.length > 1 ? `${exam.van_ban.length} văn bản` : "Một văn bản"} và {exam.cau.length} câu hỏi{exam.cau.every((q) => q.kind === "short") && " tự luận"}. {exam.mau.phan_viet ?? "Đề thật còn phần Viết, ReadClue chưa chấm phần này."}
         </p>
-        {exam.loai === "ai_tao" && <p className="paper-line muted">{AI_EXAM_NOTE}</p>}
+        {exam.loai === "ai_tao" && <p className="paper-line muted">{aiExamNote(exam)}</p>}
         {canChoose && (
           <fieldset className="picks wide exam-mode">
             <legend>Em muốn làm thế nào?</legend>

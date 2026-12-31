@@ -29,7 +29,9 @@ export function WeekCard({ progress }: { progress: Progress }) {
       <Sec id="tuan-nay" title="Tuần này" panel>
         <div className="week-goal">
           <Ring value={done / goal}><b>{done}/{goal}</b>ngày</Ring>
-          <p>{done >= goal ? <>Em đã đạt mục tiêu <b>{goal} ngày</b>. Giỏi lắm!</> : <>Em đã học <b>{done} ngày</b>, còn {goal - done} ngày nữa là đủ mục tiêu tuần.</>}</p>
+          {done >= goal
+            ? <p><b>Em đã đủ {goal} ngày.</b><span>Giỏi lắm, tuần này đạt mục tiêu rồi!</span></p>
+            : <p><b>{done > 0 ? `Em đã học ${done} ngày.` : "Tuần này em chưa học."}</b><span>Còn {goal - done} ngày nữa là đủ mục tiêu.</span></p>}
         </div>
         <ol className="week">
           {days.map((d) => (
@@ -40,9 +42,9 @@ export function WeekCard({ progress }: { progress: Progress }) {
             </li>
           ))}
         </ol>
-        <div className="week-level">
+        <div className={progress.level !== null ? "week-level known" : "week-level"}>
           {progress.level !== null ? (
-            <span>Mức đọc của em: <b>{progress.level}</b></span>
+            <><span>Mức đọc của em</span><b>{progress.level}</b></>
           ) : (
             <>
               <span>Em chưa xếp mức. Bài đang gợi ý {grade ? `theo lớp ${grade}, ` : ""}quanh mức {currentLevel(progress)}.</span>

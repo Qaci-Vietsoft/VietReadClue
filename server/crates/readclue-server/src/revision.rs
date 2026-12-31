@@ -52,10 +52,15 @@ impl Kind {
 /// Sai số khi so điểm với 1 (điểm trả lời ngắn là thương hai số thực).
 const EPS: f32 = 1e-6;
 
+/// Đủ mọi ý.
+pub fn is_full(score: f32) -> bool {
+    score >= 1.0 - EPS
+}
+
 /// Trạng thái sau lần nộp đầu. Trắc nghiệm sai hoặc bỏ trống có điểm 0; trả lời ngắn chưa đủ
 /// mọi ý có điểm dưới 1. Cả hai đều chờ sửa. Còn lại là chốt ngay.
 pub fn initial_state(score: f32) -> TrangThai {
-    if score >= 1.0 - EPS {
+    if is_full(score) {
         TrangThai::Chot
     } else {
         TrangThai::ChoSua
@@ -81,19 +86,14 @@ pub struct Disclosure {
 /// Quy tắc hiện đáp án (design D3).
 ///
 /// - Chờ sửa: không hiện gì trong ba phần.
-/// - Chốt, đã sửa, bỏ sửa: trắc nghiệm hiện đủ. Trả lời ngắn hiện căn cứ đúng, còn giải thích
-///   chung chỉ hiện khi điểm cao hơn trong hai lần đạt từ 0,6 (không đưa đáp án mẫu cho bài yếu).
-pub fn disclosure(kind: Kind, t: TrangThai, first: f32, revised: Option<f32>) -> Disclosure {
+/// - Chốt, đã sửa, bỏ sửa: hiện căn cứ đúng và lời giải; trắc nghiệm hiện thêm đáp án đúng. Câu trả
+///   lời ngắn dưới 0,6 cũng có lời giải (chủ dự án chốt 31/12/2026: cô chữa từng câu), vì lúc này em
+///   không còn nộp lại câu đó được nữa.
+pub fn disclosure(kind: Kind, t: TrangThai) -> Disclosure {
     if t == TrangThai::ChoSua {
         return Disclosure { correct_index: false, explanation: false, expected_evidence: false };
     }
-    match kind {
-        Kind::Mcq => Disclosure { correct_index: true, explanation: true, expected_evidence: true },
-        Kind::Short => {
-            let best = revised.map_or(first, |r| r.max(first));
-            Disclosure { correct_index: false, explanation: best >= PASS, expected_evidence: true }
-        }
-    }
+    Disclosure { correct_index: kind == Kind::Mcq, explanation: true, expected_evidence: true }
 }
 
 /// Kết quả một câu để tổng kết.
@@ -120,7 +120,7 @@ pub struct Summary {
 pub fn finalize(items: &[Outcome]) -> Summary {
     let mean = |values: Vec<f32>| if values.is_empty() { 0.0 } else { values.iter().sum::<f32>() / values.len() as f32 };
     Summary {
-        disclosures: items.iter().map(|o| disclosure(o.kind, o.t, o.first, o.revised)).collect(),
+        disclosures: items.iter().map(|o| disclosure(o.kind, o.t)).collect(),
         score_lan_dau: mean(items.iter().map(|o| o.first).collect()),
         score_sau_sua: mean(items.iter().map(|o| o.revised.unwrap_or(o.first)).collect()),
     }
@@ -218,33 +218,27 @@ mod tests {
     // Scenario "Câu đúng ngay": chốt ngay và hiện đáp án cùng giải thích.
     #[test]
     fn cau_dung_ngay_hien_dap_an() {
-        let d = disclosure(Kind::Mcq, TrangThai::Chot, 1.0, None);
+        let d = disclosure(Kind::Mcq, TrangThai::Chot);
         assert_eq!(d, Disclosure { correct_index: true, explanation: true, expected_evidence: true });
     }
 
     // Scenario "Dữ liệu câu chờ sửa" và "Sửa xong thì hiện đáp án".
     #[test]
     fn cau_cho_sua_giu_lai_dap_an_sua_xong_thi_hien() {
-        assert_eq!(disclosure(Kind::Mcq, TrangThai::ChoSua, 0.0, None), NONE);
-        assert_eq!(disclosure(Kind::Short, TrangThai::ChoSua, 0.5, None), NONE);
-        let mcq = disclosure(Kind::Mcq, TrangThai::DaSua, 0.0, Some(0.0));
+        assert_eq!(disclosure(Kind::Mcq, TrangThai::ChoSua), NONE);
+        assert_eq!(disclosure(Kind::Short, TrangThai::ChoSua), NONE);
+        let mcq = disclosure(Kind::Mcq, TrangThai::DaSua);
         assert!(mcq.correct_index && mcq.explanation && mcq.expected_evidence, "sửa vẫn sai cũng hiện đáp án");
-        let skip = disclosure(Kind::Mcq, TrangThai::BoSua, 0.0, None);
+        let skip = disclosure(Kind::Mcq, TrangThai::BoSua);
         assert!(skip.correct_index && skip.explanation && skip.expected_evidence);
     }
 
-    // Scenario "Trả lời ngắn vẫn dưới ngưỡng sau khi sửa": 0,3 rồi 0,5 thì thấy căn cứ, không
-    // thấy giải thích chung.
+    // Scenario "Trả lời ngắn vẫn dưới ngưỡng sau khi sửa": câu đã chốt thì thấy căn cứ và lời giải.
     #[test]
-    fn tra_loi_ngan_van_duoi_nguong_sau_khi_sua() {
-        let d = disclosure(Kind::Short, TrangThai::DaSua, 0.3, Some(0.5));
-        assert_eq!(d, Disclosure { correct_index: false, explanation: false, expected_evidence: true });
-        // Điểm cao hơn trong hai lần quyết định, kể cả khi lần sửa thấp hơn lần đầu.
-        assert!(disclosure(Kind::Short, TrangThai::DaSua, 0.3, Some(0.6)).explanation);
-        assert!(disclosure(Kind::Short, TrangThai::DaSua, 0.8, Some(0.5)).explanation);
-        assert!(!disclosure(Kind::Short, TrangThai::BoSua, 0.5, None).explanation);
-        assert!(disclosure(Kind::Short, TrangThai::BoSua, 0.75, None).explanation);
-        assert!(disclosure(Kind::Short, TrangThai::Chot, 1.0, None).explanation);
+    fn tra_loi_ngan_da_chot_thi_co_loi_giai() {
+        for t in [TrangThai::Chot, TrangThai::DaSua, TrangThai::BoSua] {
+            assert_eq!(disclosure(Kind::Short, t), Disclosure { correct_index: false, explanation: true, expected_evidence: true });
+        }
     }
 
     // Scenario "Tổng kết sau khi sửa": 1; 0; 0,5; 1, sửa câu 2 thành 1, bỏ sửa câu 3.
@@ -260,7 +254,7 @@ mod tests {
         assert_eq!(s.score_lan_dau, 0.625);
         assert_eq!(s.score_sau_sua, 0.875);
         assert!(s.disclosures[1].correct_index);
-        assert!(!s.disclosures[2].explanation, "bỏ sửa với 0,5 không thấy giải thích chung");
+        assert!(s.disclosures[2].explanation && !s.disclosures[2].correct_index, "bỏ sửa thì thấy lời giải");
         assert_eq!(finalize(&[]).score_sau_sua, 0.0);
     }
 

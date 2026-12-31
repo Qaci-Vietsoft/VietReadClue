@@ -9,6 +9,7 @@
 //! của câu cùng đề bài trong kho. Câu không còn trong tệp được cất đi chứ không xoá ([`upsert`]).
 
 use std::collections::HashSet;
+use std::path::Path;
 
 use anyhow::{anyhow, bail, Context, Result};
 use chrono::{DateTime, Utc};
@@ -132,9 +133,23 @@ pub fn stored_choice_explanations(answer: usize, ex: &[Option<String>]) -> Vec<O
         .collect()
 }
 
+/// Thư mục nội bộ (`corpus/private/`, không nằm trong git): nơi duy nhất được giữ văn bản chưa xin phép.
+pub fn is_private(dir: &Path) -> bool {
+    let full = dir.canonicalize().unwrap_or_else(|_| dir.to_path_buf());
+    let parts: Vec<_> = full.components().map(|c| c.as_os_str().to_string_lossy().into_owned()).collect();
+    parts.windows(2).any(|w| w == ["corpus", "private"])
+}
+
 /// Kiểm một văn bản mẫu và neo căn cứ. Lỗi nêu rõ tệp nào, câu hỏi nào.
 pub fn check(p: &SeedPassage) -> Result<Vec<Vec<Anchor>>> {
-    if !["public-domain", "original", "permission"].contains(&p.license.as_str()) {
+    check_with(p, false)
+}
+
+/// Như [`check`]; `noi_bo` (tệp dưới `corpus/private/`, xem [`is_private`]) thì nhận cả quyền
+/// `unverified`. Máy chủ vẫn giấu các văn bản đó với học sinh.
+pub fn check_with(p: &SeedPassage, noi_bo: bool) -> Result<Vec<Vec<Anchor>>> {
+    let ok = ["public-domain", "original", "permission"].contains(&p.license.as_str()) || (noi_bo && p.license == crate::exam_bank::UNVERIFIED);
+    if !ok {
         bail!("{}: giấy phép '{}' không hợp lệ", p.slug, p.license);
     }
     if !GENRES.contains(&p.genre.as_str()) {

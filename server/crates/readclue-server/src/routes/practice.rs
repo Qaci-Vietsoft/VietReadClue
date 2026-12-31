@@ -96,9 +96,14 @@ pub(super) struct GradedAnswer {
     pub(super) highlights: Vec<SpanAnchor>,
     /// Câu căn cứ đúng. Rỗng khi câu đang chờ sửa.
     pub(super) expected_evidence: Vec<usize>,
-    /// Giải thích chung. `null` khi câu đang chờ sửa, hoặc câu trả lời ngắn chưa đạt 0,6 ở cả
-    /// hai lần.
+    /// Lời giải. `null` khi câu đang chờ sửa.
     pub(super) explanation: Option<String>,
+    /// Đáp án câu trả lời ngắn: các ý cần có. Chỉ có khi câu đã sửa xong hoặc bỏ sửa; không kèm từ khoá chấm.
+    pub(super) dap_an: Option<Vec<String>>,
+    /// Lời cô chữa câu này, kèm câu trong bài cô chỉ vào (`chua_bai`). Rỗng khi câu đang chờ sửa.
+    pub(super) loi_co: Vec<Loi>,
+    /// `loi_co` là lời giải thứ mấy trong kho (`explain`); 0 là lời gốc thứ nhất.
+    pub(super) giai: i16,
     /// Đáp án đúng của câu trắc nghiệm. `null` khi câu đang chờ sửa.
     pub(super) correct_index: Option<i32>,
     /// Giữ cho web cũ; với câu trả lời ngắn luôn bằng `cham_y.cach_cham`.
@@ -117,13 +122,15 @@ pub(super) struct GradedAnswer {
 
 impl GradedAnswer {
     /// Đặt trạng thái, bỏ các phần chưa được hiện (design D3) và thêm góp ý hợp với trạng thái.
-    /// `first` là điểm lần đầu; `revised` là điểm lần sửa (chỉ khi đang chấm lần sửa).
-    pub(super) fn finish(&mut self, t: TrangThai, first: f32, revised: Option<f32>) {
+    pub(super) fn finish(&mut self, t: TrangThai, p: &PassageRow) {
         let kind = revision::Kind::from_db(&self.kind);
-        let show = revision::disclosure(kind, t, first, revised);
+        let show = revision::disclosure(kind, t);
         self.trang_thai = t;
         if !show.correct_index {
             self.correct_index = None;
+        }
+        if !matches!(t, TrangThai::DaSua | TrangThai::BoSua) {
+            self.dap_an = None;
         }
         if !show.explanation {
             self.explanation = None;
@@ -146,6 +153,7 @@ impl GradedAnswer {
             None if has_expected => self.feedback.push("Lần sau hãy tô câu trong văn bản làm căn cứ cho câu trả lời.".into()),
             None => {}
         }
+        self.loi_co = chua_bai::script(t, revision::is_full(self.score), p.genre == "tho", &p.sentences(), &self.expected_evidence, self.dap_an.as_deref().unwrap_or_default(), self.explanation.as_deref());
     }
 }
 
@@ -211,6 +219,9 @@ pub(super) async fn grade_answer(state: &AppState, sender: &Sender, p: &PassageR
         highlights,
         expected_evidence: expected,
         explanation: q.explanation.clone(),
+        dap_an: answer_points(q),
+        loi_co: Vec::new(),
+        giai: 0,
         correct_index: None,
         graded_by: "rule",
         choice_explanation: None,
@@ -228,6 +239,11 @@ pub(super) async fn grade_answer(state: &AppState, sender: &Sender, p: &PassageR
         grade_short(state, sender, p, q, a.text.as_deref().unwrap_or(""), &mut r).await;
     }
     Ok(r)
+}
+
+/// Các ý cần có của câu trả lời ngắn, bằng lời của người soạn đề. Trắc nghiệm thì không có.
+pub(super) fn answer_points(q: &QuestionRow) -> Option<Vec<String>> {
+    (q.kind != "mcq").then(|| q.rubric().into_iter().map(|p| p.y).collect())
 }
 
 /// Ai đang gửi bài, để giới hạn số lời gọi mô hình mỗi phút (T23 design D7): học sinh trong lớp
@@ -268,7 +284,7 @@ pub(super) async fn grade(
     for (a, q) in input.answers.iter().zip(matched) {
         let mut r = grade_answer(&state, &sender, &p, &sentences, q, a).await?;
         let first = r.score;
-        r.finish(revision::initial_state(first), first, None);
+        r.finish(revision::initial_state(first), &p);
         results.push(r);
     }
     let total = if results.is_empty() { 0.0 } else { results.iter().map(|r| r.score).sum::<f32>() / results.len() as f32 };

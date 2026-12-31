@@ -1,0 +1,219 @@
+{
+  "slug": "hsg-nghi-luan-de-01",
+  "mau": "hsg-nghi-luan-2026",
+  "ten": "Học sinh giỏi, nghị luận · Đề luyện 1",
+  "ky_thi": "hsg",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-hoc-hoi",
+        "title": "Học hỏi (trích bài “Vấn thuyết” của Lưu Khai, Phan Khôi dịch)",
+        "author": "Phan Khôi",
+        "source": "Phụ nữ tân văn, 1932; đoạn trích là bài \"Vấn thuyết\" của Lưu Khai do Phan Khôi dịch, https://vi.wikisource.org/wiki/Học_hỏi",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1959, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in.",
+        "genre": "nghi_luan",
+        "grade": 9,
+        "in_textbook": false,
+        "body": "Cái học của người quân tử ắt ham hỏi. Hỏi là cái nương nhau với học mà đi. Chẳng học, không nhờ đâu mở rộng sự hay biết. Ham học mà không siêng hỏi, cũng còn chưa phải là người ham học thật.\nLẽ đã sáng rồi, mà hoặc còn chưa thông ra việc; điều lớn đã biết rồi, mà hoặc còn chưa hiểu đến điều nhỏ; như vậy, nếu không nhờ hỏi để giải quyết thì nhờ đâu?\n[…]\nCho mình phải, cho người quấy, ấy là cái bịnh mà tục tình đều mắc phải. Học có chỗ chưa thông, cũng cho mình là biết nhiều đi; lý có chỗ chưa thỏa, cũng nghĩ ức chừng rồi nói bướng đi; như vậy thì suốt đời hầu không còn có việc gì là việc đáng hỏi nữa. Kẻ giỏi hơn mình, thì ganh ghét mà không muốn hỏi; kẻ không bằng mình, thì khinh thị mà không thèm hỏi; kẻ ngang mình thì lờn mặt mà không chịu hỏi; như vậy thì cả thiên hạ hầu không còn có người nào là người đáng hỏi nữa. Người, không có người nào cho mình phục; việc, không có việc nào cho mình nghi; mà kỳ thật có phải là không người đáng phục, không việc đáng nghi đâu, ấy chỉ tại mình làm thánh làm tướng, tự dụng quá đó thôi.",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "eec05e45-b935-554e-822f-d4c1d977b59b",
+      "origin": "ai",
+      "dang": "luan_de_luan_diem",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định vấn đề nghị luận của đoạn trích.",
+      "rubric": [
+        {
+          "y": "Vai trò của việc hỏi trong học tập",
+          "tu_khoa": [
+            "học hỏi",
+            "việc hỏi",
+            "hỏi trong",
+            "ham hỏi",
+            "siêng hỏi",
+            "học và hỏi"
+          ],
+          "goi_y": "Từ nào đi bên cạnh từ “học” suốt đoạn trích?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Hỏi là cái nương nhau với học mà đi."
+      ],
+      "explanation": "Đoạn trích bàn về vai trò của việc hỏi: muốn học rộng, hiểu kĩ thì phải siêng hỏi."
+    },
+    {
+      "so": 2,
+      "id": "7cdbe956-ab11-5c05-a166-6978c9025392",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và phân tích tác dụng của một biện pháp tu từ trong câu: “Kẻ giỏi hơn mình, thì ganh ghét mà không muốn hỏi; kẻ không bằng mình, thì khinh thị mà không thèm hỏi; kẻ ngang mình thì lờn mặt mà không chịu hỏi”.",
+      "rubric": [
+        {
+          "y": "Liệt kê (ba hạng người) hoặc điệp cấu trúc “kẻ… thì… mà không… hỏi”",
+          "tu_khoa": [
+            "liệt kê",
+            "điệp",
+            "lặp cấu trúc",
+            "lặp lại",
+            "cùng cấu trúc"
+          ],
+          "goi_y": "Câu văn có ba vế. Ba vế ấy giống nhau ở cách đặt câu và khác nhau ở điều gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Vạch rõ mọi cái cớ của người tự phụ, giọng phê phán dồn dập, lập luận chặt chẽ",
+          "tu_khoa": [
+            "phê phán",
+            "tự phụ",
+            "kiêu ngạo",
+            "tự cao",
+            "chặt chẽ",
+            "thuyết phục",
+            "nhấn mạnh",
+            "dồn dập",
+            "toàn diện"
+          ],
+          "goi_y": "Với ai cũng tìm được lí do để im lặng thì người ấy mắc bệnh gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Kẻ giỏi hơn mình, thì ganh ghét mà không muốn hỏi;"
+      ],
+      "explanation": "Ba vế cùng cấu trúc kể đủ ba hạng người: hơn, kém, bằng mình. Cách viết ấy không chừa lối thoát cho kẻ tự phụ, làm lời phê phán mạnh và chặt chẽ."
+    },
+    {
+      "so": 3,
+      "id": "e427f0a8-afa9-51c8-85ae-e832c5f24a14",
+      "origin": "ai",
+      "dang": "nghia_tu_cau",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về ý kiến: “Hỏi là cái nương nhau với học mà đi.”?",
+      "rubric": [
+        {
+          "y": "Học và hỏi gắn bó, bổ sung cho nhau, không tách rời",
+          "tu_khoa": [
+            "gắn bó",
+            "bổ sung",
+            "không tách rời",
+            "không thể tách",
+            "đi đôi",
+            "hỗ trợ",
+            "song song",
+            "cùng nhau",
+            "dựa vào nhau"
+          ],
+          "goi_y": "Hai người nương nhau đi trên đường thì thiếu một người sẽ ra sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Học làm nảy ra câu hỏi, hỏi làm việc học sâu và rộng hơn",
+          "tu_khoa": [
+            "sâu hơn",
+            "sâu sắc",
+            "hiểu kĩ",
+            "hiểu kỹ",
+            "hiểu rõ",
+            "nảy ra",
+            "tiến bộ",
+            "vỡ ra",
+            "kiến thức",
+            "sâu và rộng",
+            "rộng thêm"
+          ],
+          "goi_y": "Câu hỏi hay thường đến với người đã học hay người chưa học gì? Hỏi xong thì được gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Hỏi là cái nương nhau với học mà đi.",
+        "Ham học mà không siêng hỏi, cũng còn chưa phải là người ham học thật."
+      ],
+      "explanation": "“Nương nhau” là dựa vào nhau. Có học mới biết mình chưa rõ chỗ nào để hỏi; có hỏi thì điều học được mới sâu và rộng thêm."
+    },
+    {
+      "so": 4,
+      "id": "f69af26d-f349-5e45-86cf-1ced83232ab9",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Nhiều bạn có điều chưa hiểu nhưng ngại hỏi thầy cô, bạn bè; có bạn chỉ hỏi máy. Từ đoạn trích, hãy viết khoảng 7–10 dòng trình bày suy nghĩ của em về việc hỏi trong học tập hôm nay.",
+      "rubric": [
+        {
+          "y": "Nêu suy nghĩ về giá trị của việc hỏi",
+          "tu_khoa": [
+            "cần hỏi",
+            "quan trọng",
+            "tiến bộ",
+            "hiểu sâu",
+            "hiểu rõ",
+            "chủ động",
+            "khiêm tốn",
+            "cầu thị"
+          ],
+          "goi_y": "Người dám nói “em chưa hiểu” được lợi gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Phân tích nguyên nhân ngại hỏi",
+          "tu_khoa": [
+            "sợ",
+            "xấu hổ",
+            "bị chê",
+            "tự ái",
+            "tự phụ",
+            "lười",
+            "giấu dốt"
+          ],
+          "goi_y": "Điều gì khiến cánh tay định giơ lên lại hạ xuống?",
+          "trong_so": 1
+        },
+        {
+          "y": "Bàn về hỏi máy và hỏi người",
+          "tu_khoa": [
+            "công cụ",
+            "kiểm tra lại",
+            "không phụ thuộc",
+            "trí tuệ nhân tạo",
+            "internet",
+            "tuy nhiên",
+            "chatbot"
+          ],
+          "goi_y": "Máy trả lời nhanh thật, song việc nào nó không làm thay được em?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ bản thân",
+          "tu_khoa": [
+            "em sẽ",
+            "bản thân em",
+            "có lần",
+            "mỗi ngày",
+            "ghi lại",
+            "mạnh dạn"
+          ],
+          "goi_y": "Câu nào em đang để trong lòng mà chưa hỏi ai?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Ham học mà không siêng hỏi, cũng còn chưa phải là người ham học thật."
+      ],
+      "explanation": "Bài tốt chỉ ra giá trị của việc hỏi, nói thật lí do ngại hỏi, có cái nhìn cân bằng về hỏi máy và nêu cách làm của em."
+    }
+  ]
+}

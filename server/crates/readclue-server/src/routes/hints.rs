@@ -52,7 +52,7 @@ async fn precheck(state: &AppState, exam: Option<Uuid>, member: Option<&Member>)
     Ok(())
 }
 
-async fn load_question(state: &AppState, id: Uuid) -> Result<QuestionRow, ApiError> {
+pub(super) async fn load_question(state: &AppState, id: Uuid) -> Result<QuestionRow, ApiError> {
     sqlx::query_as::<_, QuestionRow>(&format!("SELECT {QUESTION_COLS} FROM questions WHERE id = $1 AND status = 'approved'"))
         .bind(id)
         .fetch_optional(&state.pool)

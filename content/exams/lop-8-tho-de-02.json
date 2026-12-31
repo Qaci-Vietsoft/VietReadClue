@@ -1,0 +1,232 @@
+{
+  "slug": "lop-8-tho-de-02",
+  "mau": "lop-8-tho-2026",
+  "ten": "Lớp 8, thơ · Đề luyện 2",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-tang-mot-co-ganh-nuoc",
+        "title": "Bài thơ tặng một cô gánh nước",
+        "author": "Phan Bội Châu",
+        "source": "Thơ Phan Bội Châu, https://vi.wikisource.org/wiki/Bài_thơ_tặng_một_cô_gánh_nước",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1940, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in.",
+        "genre": "tho",
+        "grade": 8,
+        "in_textbook": false,
+        "body": "Vì nỗi thương người, phải nhọc mình,\nHai vai một gánh nặng đôi bình.\nSóng vơi giếng cạn, lòng đầy mãi,\nNắng dãi mưa dầm, gót chạy lanh.\nRưới cỏ thêm màu cho đất trắng,\nLàm mưa chia sức với trời xanh.\nNhà nhà có nước là vui vẻ,\nChẳng quản công trình, chẳng kể danh.",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "84078cb4-94fb-5c7d-b8a4-235b162c3c57",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ trên thuộc thể thơ nào?",
+      "rubric": [
+        {
+          "y": "Thất ngôn bát cú Đường luật",
+          "tu_khoa": [
+            "thất ngôn bát cú",
+            "bảy chữ tám câu",
+            "đường luật"
+          ],
+          "goi_y": "Em đếm số tiếng mỗi dòng và số dòng của cả bài.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Vì nỗi thương người, phải nhọc mình,"
+      ],
+      "explanation": "Bài có tám dòng, mỗi dòng bảy tiếng, các cặp câu giữa đối nhau: thất ngôn bát cú Đường luật."
+    },
+    {
+      "so": 2,
+      "id": "c9c9bc56-3d2d-5450-ae60-7d0eb994b8f9",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai hình ảnh cho thấy nỗi vất vả của cô gánh nước.",
+      "rubric": [
+        {
+          "y": "Hai trong các hình ảnh: nhọc mình, một gánh nặng trên vai, nắng dãi mưa dầm, gót chạy lanh",
+          "tu_khoa": [
+            "nhọc mình",
+            "gánh nặng",
+            "nắng dãi",
+            "gót chạy"
+          ],
+          "goi_y": "Em đọc bốn dòng thơ đầu, chú ý đôi vai, bước chân và thời tiết.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Hai vai một gánh nặng đôi bình.",
+        "Nắng dãi mưa dầm, gót chạy lanh."
+      ],
+      "explanation": "Các hình ảnh: phải nhọc mình, hai vai một gánh nặng, nắng dãi mưa dầm, gót chạy lanh."
+    },
+    {
+      "so": 3,
+      "id": "1a8fe026-ecef-57f4-8374-ed094116aa4b",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của phép đối trong hai dòng thơ “Rưới cỏ thêm màu cho đất trắng, / Làm mưa chia sức với trời xanh.”",
+      "rubric": [
+        {
+          "y": "Các vế đối nhau: rưới cỏ – làm mưa, đất trắng – trời xanh",
+          "tu_khoa": [
+            "đất trắng",
+            "trời xanh",
+            "rưới cỏ",
+            "làm mưa",
+            "đối nhau"
+          ],
+          "goi_y": "Em đặt hai dòng thơ song song rồi so từng cặp chữ ở cùng vị trí.",
+          "trong_so": 1
+        },
+        {
+          "y": "Nâng việc gánh nước lên ngang tầm đất trời, ca ngợi người lao động, câu thơ cân xứng",
+          "tu_khoa": [
+            "lớn lao",
+            "ca ngợi",
+            "tôn vinh",
+            "cao đẹp",
+            "sánh ngang",
+            "ngang tầm",
+            "cân xứng",
+            "cân đối",
+            "vĩ đại"
+          ],
+          "goi_y": "Một cô gái bên cạnh đất và trời: tác giả muốn em nhìn công việc của cô thế nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Rưới cỏ thêm màu cho đất trắng,",
+        "Làm mưa chia sức với trời xanh."
+      ],
+      "explanation": "Rưới cỏ đối với làm mưa, đất trắng đối với trời xanh. Phép đối làm câu thơ cân xứng và nâng công việc bình thường thành việc lớn lao, tiếp sức cho trời đất."
+    },
+    {
+      "so": 4,
+      "id": "0b5b9d98-d29f-52d8-9e77-147ad94760ee",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Qua hai dòng thơ “Nhà nhà có nước là vui vẻ, / Chẳng quản công trình, chẳng kể danh”, em hiểu gì về cô gánh nước và thái độ của tác giả đối với cô?",
+      "rubric": [
+        {
+          "y": "Cô gánh nước quên mình vì người khác, không đòi hỏi",
+          "tu_khoa": [
+            "quên mình",
+            "vì người khác",
+            "vì mọi người",
+            "hi sinh",
+            "hy sinh",
+            "không đòi hỏi",
+            "không vụ lợi",
+            "âm thầm",
+            "thầm lặng",
+            "không kể công",
+            "không cần tiếng tăm"
+          ],
+          "goi_y": "Cô nhận được gì cho riêng mình? Vậy cô vui vì điều gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tác giả trân trọng, cảm phục cô",
+          "tu_khoa": [
+            "trân trọng",
+            "cảm phục",
+            "khâm phục",
+            "ca ngợi",
+            "ngợi ca",
+            "quý trọng",
+            "kính trọng",
+            "yêu mến"
+          ],
+          "goi_y": "Một nhà yêu nước làm hẳn bài thơ tặng người lao động nghèo. Điều đó cho thấy tình cảm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Nhà nhà có nước là vui vẻ,",
+        "Chẳng quản công trình, chẳng kể danh."
+      ],
+      "explanation": "Cô vui khi nhà nhà có nước, không kể công, không cần tiếng tăm. Tác giả trân trọng, cảm phục vẻ đẹp ấy."
+    },
+    {
+      "so": 5,
+      "id": "6635ae4b-c32f-5351-8936-0711589440cf",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Quanh em có những người lao động thầm lặng như cô gánh nước. Hãy viết khoảng 5–7 dòng về một người như thế và nêu suy nghĩ của em.",
+      "rubric": [
+        {
+          "y": "Giới thiệu một người lao động cụ thể và công việc của họ",
+          "tu_khoa": [
+            "cô lao công",
+            "bác bảo vệ",
+            "chú công nhân",
+            "người quét rác",
+            "công việc",
+            "hằng ngày",
+            "hàng ngày",
+            "bác",
+            "chú"
+          ],
+          "goi_y": "Ai làm việc từ lúc em còn ngủ mà ít người để ý?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu ý nghĩa công việc ấy với mọi người",
+          "tu_khoa": [
+            "nhờ",
+            "sạch đẹp",
+            "giúp",
+            "cần thiết",
+            "quan trọng",
+            "có ích",
+            "nếu không có"
+          ],
+          "goi_y": "Một ngày không có họ thì chuyện gì xảy ra?",
+          "trong_so": 1
+        },
+        {
+          "y": "Bày tỏ thái độ, việc làm của em",
+          "tu_khoa": [
+            "biết ơn",
+            "trân trọng",
+            "chào hỏi",
+            "cảm ơn",
+            "giữ vệ sinh",
+            "em sẽ",
+            "tôn trọng"
+          ],
+          "goi_y": "Lần tới gặp người ấy, em nên làm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chẳng quản công trình, chẳng kể danh."
+      ],
+      "explanation": "Đoạn viết cần có một con người thật, nói được công việc ấy có ích thế nào và thái độ biết ơn của em."
+    }
+  ]
+}

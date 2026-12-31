@@ -102,7 +102,7 @@ export function QuestionCard({ index, question: q, sentences, draft, active, res
         ) : (
           <EvidenceNote picked={draft.evidence} sentences={sentences} empty="Em chưa tô căn cứ." />
         )}
-        {done && result.expected_evidence.length > 0 && <span className="muted">Căn cứ đúng được tô vàng trong bài đọc.</span>}
+        {done && !result.trang_thai && result.expected_evidence.length > 0 && <span className="muted">Căn cứ đúng được tô vàng trong bài đọc.</span>}
       </div>
 
       {result && (
@@ -118,7 +118,8 @@ export function QuestionCard({ index, question: q, sentences, draft, active, res
           {pending && result.choice_explanation && (
             <p className="small" style={{ margin: "0 0 0.4rem" }}><b>Vì sao lựa chọn vừa rồi chưa đúng:</b> {result.choice_explanation}</p>
           )}
-          {result.explanation && (result.kind === "mcq" || result.score >= 0.6) && (
+          {/* Có vòng sửa thì lời giải nằm trong lời cô chữa ở dưới (ReviseFooter). */}
+          {!result.trang_thai && result.explanation && (result.kind === "mcq" || result.score >= 0.6) && (
             <p className="small" style={{ marginTop: "0.5rem", marginBottom: 0 }}><b>Giải thích:</b> {result.explanation}</p>
           )}
           {result.graded_by === "model" && <p className="small muted" style={{ margin: "0.4rem 0 0" }}>Nhận xét do AI gợi ý theo rubric của giáo viên.</p>}
@@ -141,7 +142,7 @@ function ResultChip({ r }: { r: GradedAnswer }) {
   const low = r.trang_thai === "cho_sua" ? "warn" : "bad";
   if (r.kind === "mcq") return <span className={`chip ${r.correct ? "good" : low}`}>{r.correct ? "Đúng" : "Chưa đúng"}</span>;
   const tone = scoreTone(r.score);
-  return <span className={`chip ${tone}`}>{{ good: "Đạt", mid: "Đạt một phần", low: "Cần sửa" }[tone]}</span>;
+  return <span className={`chip ${tone}`}>{{ good: "Đạt", mid: "Đạt một phần", low: r.trang_thai === "da_sua" || r.trang_thai === "bo_sua" ? "Chưa đạt" : "Cần sửa" }[tone]}</span>;
 }
 
 /**

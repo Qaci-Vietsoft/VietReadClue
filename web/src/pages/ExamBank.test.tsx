@@ -84,7 +84,7 @@ describe("trang Kho đề", () => {
     // Không lọc: đề luyện ReadClue làm được ngay nên đứng trên kho đề đã công bố.
     const h2 = [...host.querySelectorAll("h2")].map((h) => h.textContent);
     expect(h2.indexOf("Đề luyện ReadClue")).toBeGreaterThanOrEqual(0);
-    expect(h2.indexOf("Đề luyện ReadClue")).toBeLessThan(h2.indexOf("Đề thi vào 10 đã công bố"));
+    expect(h2.indexOf("Đề luyện ReadClue")).toBeLessThan(h2.indexOf("Đề thi đã công bố"));
     expect(host.textContent).toContain("Đề giả Hà Nội (40 phút)");
   });
 
@@ -101,6 +101,23 @@ describe("trang Kho đề", () => {
     expect(ready.every((c) => !c.classList.contains("info-only"))).toBe(true);
     expect(waiting.every((c) => c.classList.contains("info-only"))).toBe(true);
     expect(host.querySelector(".bank-count")!.textContent).toContain(`${ready.length} làm được`);
+  });
+
+  it("de_dung_lop_len_truoc_ghi_lop_va_de_chuong_trinh_cu_xuong_sau", async () => {
+    localStorage.setItem("readclue.progress.v1", JSON.stringify({ version: 1, level: null, attempts: [], review: [], profile: { grade: 7, goal: "doc_hieu", minutesPerDay: 10, weeklyDays: 5, status: "done", at: "2026-12-31" } }));
+    list.mockImplementation(async (q) => {
+      const r = await fakeExamBank(q);
+      const x = r.de.find((d) => d.co_the_lam)!;
+      const de = (ma: string, dia_phuong: string, ky_thi: string, khoi: number, nam: number) => ({ ...x, ma, exam_id: ma, dia_phuong, ky_thi, khoi, nam });
+      return { ...r, de: [de("a", "Tỉnh cũ", "vao_10", 9, 2023), de("b", "Tỉnh mới", "vao_10", 9, 2026), de("c", "Trường lớp 7", "cuoi_ky", 7, 2025)] };
+    });
+    await open();
+    expect(cards().map((c) => c.querySelector(".bank-source")!.textContent)).toEqual([
+      expect.stringContaining("Cuối kỳ lớp 7 · Trường lớp 7 2025"),
+      expect.not.stringContaining("Chương trình cũ"),
+      expect.stringMatching(/Tỉnh cũ 2023.*Chương trình cũ$/),
+    ]);
+    expect(host.textContent).not.toContain("Đây là đề dành cho lớp 9");
   });
 
   it("de_chua_lam_duoc_chi_co_the_thong_tin_va_ly_do", async () => {

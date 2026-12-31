@@ -5,8 +5,8 @@ import { ErrorBox, useAsync } from "../components/common";
 import { OriginalLink } from "../components/ExamSource";
 import { FileText, Icon, Search, SlidersHorizontal } from "../components/icons";
 import { Sec } from "../components/Sec";
-import { AI_EXAM_NOTE, examFits, examSource, firstResult, formatClock, formatPoints, loadStore, remainingSeconds } from "../exam";
-import { answerLabel, bankSource, examKindName, FILTER_KEYS, kyThiName, lastBankExam, queryFromSearch, sourceLine } from "../examBank";
+import { aiListNote, bankFits, examFits, examSource, firstResult, formatClock, formatPoints, loadStore, remainingSeconds } from "../exam";
+import { answerLabel, bankSource, examKindName, FILTER_KEYS, isOldProgram, kyThiName, lastBankExam, queryFromSearch, sourceLine } from "../examBank";
 import { genreName } from "../labels";
 import { lowKeyExams } from "../progress";
 import { useProgress } from "../store";
@@ -65,9 +65,12 @@ export function ExamBank() {
   const mocks = (own.data ?? []).filter((e) => !e.nguon);
   const ownIds = new Set(filtering ? [] : mocks.map((e) => e.id));
   const de = (bank.data?.de ?? []).filter((e) => !e.exam_id || !ownIds.has(e.exam_id));
-  // Đề làm được lên trên, đề chỉ có thẻ thông tin xuống dưới; trong mỗi nhóm giữ thứ tự máy chủ trả.
-  const ready = de.filter(isDoable);
-  const waiting = de.filter((e) => !isDoable(e));
+  // Đề làm được lên trên, đề chỉ có thẻ thông tin xuống dưới; còn lại giữ thứ tự máy chủ trả.
+  // Đề đúng lớp (hoặc đúng kỳ vào 10 em đang ôn) đứng trước, đề chương trình cũ đứng sau.
+  const order = (e: BankExam) => (bankFits(e, progress.profile) ? 0 : 2) + (isOldProgram(e) ? 1 : 0);
+  const sorted = [...de].sort((a, b) => order(a) - order(b));
+  const ready = sorted.filter(isDoable);
+  const waiting = sorted.filter((e) => !isDoable(e));
   // Lý do trùng nhau ở nhiều đề thì ghi một lần đầu nhóm, thẻ chỉ ghi khi khác.
   const counts = new Map<string, number>();
   for (const e of waiting) counts.set(reasonOf(e), (counts.get(reasonOf(e)) ?? 0) + 1);
@@ -81,7 +84,7 @@ export function ExamBank() {
         </p>
       </div>
 
-      {young && own.data && !mocks.some(fits) && (
+      {young && own.data && bank.data && !mocks.some(fits) && !de.some((e) => bankFits(e, progress.profile)) && (
         <div className="notice row">
           <span>Đây là đề dành cho lớp 9. Em xem cho biết cũng được, còn hằng ngày cứ đọc bài vừa sức mình nhé.</span>
           <Link className="btn sm" to="/thu-vien">Về Thư viện</Link>
@@ -91,7 +94,7 @@ export function ExamBank() {
 
       {!filtering && mocks.length > 0 && <MockExams list={mocks} fits={fits} />}
 
-      <Sec id="de-cong-bo" title={filtering ? "Tìm đề" : "Đề thi vào 10 đã công bố"} panel>
+      <Sec id="de-cong-bo" title={filtering ? "Tìm đề" : "Đề thi đã công bố"} panel>
         {bank.error && <ErrorBox message={bank.error} onRetry={bank.reload} />}
         {/* Kho chưa có đề nào thì không bày bộ lọc rỗng. */}
         {bank.data && de.length === 0 && !filtering ? <p className="muted">Chưa có đề nào trong mục này.</p> : <>
@@ -221,7 +224,7 @@ export function BankCard({ exam: e, hideReason = false }: { exam: BankExam; hide
           <span>{e.so_cau} câu, {e.tong_diem > 0 ? `${formatPoints(e.tong_diem)} điểm` : "chưa rõ điểm"}</span>
           {last && <span className="done-note good">Đã làm {formatPoints(last.diem)}/{formatPoints(last.tong)}</span>}
         </p>
-        <p className="bank-source">{sourceLine(e)}</p>
+        <p className="bank-source">{sourceLine(e)}{isOldProgram(e) && " · Chương trình cũ"}</p>
         {/* Barem AI chỉ mang nhãn "GV đã duyệt" khi đề đã mở; trước đó đề chưa có hướng dẫn chấm. */}
         <p className="bank-answer">
           {e.dap_an_loai === "ai_soan_da_duyet" && !doable
@@ -258,6 +261,7 @@ function InProgressNotice() {
 function MockExams({ list, fits }: { list: ExamSummary[]; fits: (e: ExamSummary) => boolean }) {
   const mine = list.filter(fits);
   const others = mine.length > 0 ? list.filter((e) => !fits(e)) : [];
+  const note = aiListNote(list);
   return (
     <Sec
       id="de-luyen"
@@ -265,7 +269,7 @@ function MockExams({ list, fits }: { list: ExamSummary[]; fits: (e: ExamSummary)
       note="Phần Đọc hiểu theo cấu trúc đề thật, làm có giờ. Nộp xong em mới xem điểm và nhận xét."
     >
       <MockRows list={mine.length > 0 ? mine : list} />
-      {list.some((e) => e.loai === "ai_tao") && <p className="muted small">{AI_EXAM_NOTE}</p>}
+      {note && <p className="muted small">{note}</p>}
       {others.length > 0 && (
         <details className="about">
           <summary>Đề của lớp khác ({others.length})</summary>
@@ -276,28 +280,43 @@ function MockExams({ list, fits }: { list: ExamSummary[]; fits: (e: ExamSummary)
   );
 }
 
-/** Mỗi đề luyện một thẻ: tên đề, số câu, thời gian, điểm. */
+/** Tên đề có dạng "Cuối kì I lớp 6 · Đề luyện 1": phần đầu là tên nhóm, phần sau là tên trên thẻ. */
+const splitName = (ten: string) => {
+  const k = ten.lastIndexOf(" · ");
+  return k < 0 ? { nhom: "", ten } : { nhom: ten.slice(0, k), ten: ten.slice(k + 3) };
+};
+
+/** Đề luyện xếp theo nhóm cùng cấu trúc, mỗi đề một thẻ: tên đề, số câu, thời gian, điểm. */
 function MockRows({ list }: { list: ExamSummary[] }) {
   const [store] = useState(loadStore);
   const ip = store.inProgress;
+  const groups = new Map<string, ExamSummary[]>();
+  for (const e of list) groups.set(splitName(e.ten).nhom, [...(groups.get(splitName(e.ten).nhom) ?? []), e]);
   return (
-    <ul className="courses two mock-rows">
-      {list.map((e) => {
-        const first = firstResult(store, e.id);
-        return (
-          <li key={e.id}>
-            <Link to={`/de-thi/${e.id}`} className="course" data-genre="de">
-              <span className="course-block"><Icon as={FileText} size={28} /></span>
-              <span className="course-body">
-                <h3 className="course-title">{e.ten}</h3>
-                <span className="course-sub">{e.mau.so_cau} câu, {e.mau.thoi_gian_phut} phút, {formatPoints(e.mau.tong)} điểm</span>
-                {ip?.examId === e.id && <span className="done-note again">Đang làm dở</span>}
-                {first && <span className="done-note good">Lần đầu {formatPoints(first.tong)}/{formatPoints(first.thang)}</span>}
-              </span>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      {[...groups].map(([nhom, des]) => (
+        <div key={nhom} className="mock-group">
+          {nhom && <h3>{nhom} <span className="muted">({des.length} đề)</span></h3>}
+          <ul className="courses mock-rows">
+            {des.map((e) => {
+              const first = firstResult(store, e.id);
+              return (
+                <li key={e.id}>
+                  <Link to={`/de-thi/${e.id}`} className="course" data-genre="de">
+                    <span className="course-block"><Icon as={FileText} size={28} /></span>
+                    <span className="course-body">
+                      <h4 className="course-title">{nhom && <span className="sr-only">{nhom}, </span>}{splitName(e.ten).ten}</h4>
+                      <span className="course-sub">{e.mau.so_cau} câu, {e.mau.thoi_gian_phut} phút, {formatPoints(e.mau.tong)} điểm</span>
+                      {ip?.examId === e.id && <span className="done-note again">Đang làm dở</span>}
+                      {first && <span className="done-note good">Lần đầu {formatPoints(first.tong)}/{formatPoints(first.thang)}</span>}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </>
   );
 }

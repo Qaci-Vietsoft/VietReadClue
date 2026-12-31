@@ -1,0 +1,273 @@
+{
+  "slug": "ha-noi-2026-de-07",
+  "mau": "ha-noi-2026",
+  "ten": "Vào 10 theo mẫu Hà Nội · Đề luyện 7",
+  "ky_thi": "vao_10",
+  "ghi_chu": "Đề nháp: văn bản là thơ Nguyễn Bính lấy từ Wikisource, câu hỏi và đáp án do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-tet-cua-me-toi",
+        "title": "Tết của me tôi (trích)",
+        "author": "Nguyễn Bính",
+        "source": "Wikisource tiếng Việt (trích sáu khổ, có lược)",
+        "license": "public-domain",
+        "license_note": "Nguyễn Bính mất năm 1966, tác phẩm đã hết thời hạn bảo hộ. Lấy từ https://vi.wikisource.org/wiki/T%E1%BA%BFt_c%E1%BB%A7a_me_t%C3%B4i. Trích các khổ 1, 2, 5, 6, 7 và khổ cuối, các khổ khác đã lược. Đã sửa “đồ sôi” thành “đồ xôi”, đổi ngoặc kép thẳng thành ngoặc cong; giữ nguyên các chữ còn lại, kể cả “lanh trai” và chỗ bản nguồn viết “mẹ tôi” thay vì “me tôi”. Cần soát kĩ hai chỗ này. Cần đối chiếu bản in trước khi duyệt.",
+        "genre": "tho",
+        "grade": 9,
+        "body": "Tết đến me tôi vất vả nhiều,\nMe tôi lo liệu đủ trăm chiều.\nSân gạch tường hoa, người quét lại\nVẽ cung trừ quỷ, trồng cây nêu.\n\nNuôi hai con lợn tự ngày xưa\nMe tôi đã tính “Tết thì vừa”.\nTrữ gạo nếp thơm, mo gói bó\nDọn nhà, dọn cửa, rửa bàn thờ.\n\nGiết lợn, đồ xôi, lại giết gà\nCỗ bàn xong cả từ hôm qua\nSuốt đêm giao thừa, mẹ tôi thức\nLẩm nhẩm câu kinh Đức Chúa Ba.\n\nMe tôi gọi cả các em tôi\nĐến bên mà dặn: “Sáng ngày mai\nCác con phải dậy sao cho sớm\nĐầu năm, năm mới phải lanh trai.\n\nMặc quần, mặc áo, lên trên nhà\nThắp hương, thắp nến lễ ông bà\nChớ có cãi nhau, chớ có quấy\nĐánh đổ, đánh vỡ như người ta...”\n\nXong ba ngày tết me tôi lại\nĐầu tắt, mặt tối, nuôi chồng con,\nRồi một đôi khi người giã gạo,\nChuyện trò kể lại tuổi chân son."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "9e3803fa-d787-5355-b9b2-9e520ff240bb",
+      "origin": "ai",
+      "dang": "ngoi_ke_diem_nhin",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Đoạn thơ là lời của ai, xưng hô như thế nào?",
+      "rubric": [
+        {
+          "y": "Lời của người con trong gia đình",
+          "tu_khoa": [
+            "người con",
+            "đứa con",
+            "con của",
+            "lời con"
+          ],
+          "goi_y": "Ai là người gọi nhân vật chính trong bài là “me”?",
+          "trong_so": 1
+        },
+        {
+          "y": "Người ấy xưng “tôi” (ngôi thứ nhất)",
+          "tu_khoa": [
+            "xưng tôi",
+            "xưng “tôi”",
+            "xưng là tôi",
+            "ngôi thứ nhất",
+            "tự xưng"
+          ],
+          "goi_y": "Em tìm đại từ đi liền sau chữ “me”.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Tết đến me tôi vất vả nhiều,"
+      ],
+      "explanation": "Đoạn thơ là lời của người con, xưng “tôi” (ngôi thứ nhất), kể về mẹ mình. “Me” là cách gọi mẹ ngày trước."
+    },
+    {
+      "so": 2,
+      "id": "5c3ea9a2-70ec-5dae-9ce0-a60a6ae67e04",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm thành ngữ trong khổ thơ cuối và giải thích nghĩa của thành ngữ ấy.",
+      "rubric": [
+        {
+          "y": "Thành ngữ: “đầu tắt, mặt tối”",
+          "tu_khoa": [
+            "đầu tắt mặt tối"
+          ],
+          "goi_y": "Cụm từ bốn tiếng nào có hai vế cân nhau, nhắc tới hai bộ phận của con người?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nghĩa: làm lụng vất vả, bận rộn liên tục, không lúc nào được nghỉ",
+          "tu_khoa": [
+            "vất vả",
+            "bận rộn",
+            "cực nhọc",
+            "không được nghỉ",
+            "không ngơi tay",
+            "luôn tay",
+            "tối ngày",
+            "liên tục"
+          ],
+          "goi_y": "Người ở trong cảnh ấy có thời gian cho riêng mình không?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Đầu tắt, mặt tối, nuôi chồng con,"
+      ],
+      "explanation": "Thành ngữ là “đầu tắt mặt tối”, nghĩa là làm lụng vất vả, bận rộn liên tục, không lúc nào được nghỉ."
+    },
+    {
+      "so": 3,
+      "id": "9009be7b-8a3a-56ac-a1ab-e1e0c2831dd8",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ liệt kê trong hai dòng thơ: “Trữ gạo nếp thơm, mo gói bó / Dọn nhà, dọn cửa, rửa bàn thờ.”",
+      "rubric": [
+        {
+          "y": "Chỉ ra các việc được kể nối nhau: trữ gạo nếp, gói bó mo, dọn nhà cửa, rửa bàn thờ",
+          "tu_khoa": [
+            "trữ gạo",
+            "dọn nhà",
+            "dọn cửa",
+            "rửa bàn thờ"
+          ],
+          "goi_y": "Mẹ làm những việc nào trong hai dòng thơ ấy?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nhấn mạnh công việc dồn dập, bận rộn của mẹ những ngày giáp Tết",
+          "tu_khoa": [
+            "bận rộn",
+            "dồn dập",
+            "tất bật",
+            "nhiều việc",
+            "bộn bề",
+            "không ngơi"
+          ],
+          "goi_y": "Các việc xếp sát nhau như vậy cho em cảm giác gì về nhịp làm việc?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm nổi bật sự đảm đang, chu đáo của mẹ và lòng thương mến của người con",
+          "tu_khoa": [
+            "đảm đang",
+            "chu đáo",
+            "tần tảo",
+            "tảo tần",
+            "đảm việc",
+            "hi sinh",
+            "thương mẹ",
+            "biết ơn"
+          ],
+          "goi_y": "Một mình lo từng ấy việc, mẹ là người thế nào trong mắt con?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Trữ gạo nếp thơm, mo gói bó",
+        "Dọn nhà, dọn cửa, rửa bàn thờ."
+      ],
+      "explanation": "Phép liệt kê: trữ gạo nếp, bó mo, dọn nhà, dọn cửa, rửa bàn thờ. Các việc nối nhau dồn dập cho thấy mẹ bận rộn trăm bề, qua đó làm nổi bật người mẹ đảm đang, chu đáo và tình thương của người con."
+    },
+    {
+      "so": 4,
+      "id": "7a212b0c-f0b2-5956-a253-c117aad1fa27",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Qua lời dặn các con trước sáng mồng Một, em thấy người mẹ trong đoạn thơ là người như thế nào và mong muốn điều gì?",
+      "rubric": [
+        {
+          "y": "Mẹ là người chu đáo, nền nếp, coi trọng lễ nghĩa, tổ tiên",
+          "tu_khoa": [
+            "chu đáo",
+            "nền nếp",
+            "nề nếp",
+            "lễ nghĩa",
+            "tổ tiên",
+            "cẩn thận",
+            "gia giáo",
+            "truyền thống"
+          ],
+          "goi_y": "Vì sao việc đầu tiên mẹ dặn lại là lên nhà trên thắp hương?",
+          "trong_so": 1
+        },
+        {
+          "y": "Mẹ mong một năm mới hoà thuận, may mắn, êm ấm cho cả nhà",
+          "tu_khoa": [
+            "hoà thuận",
+            "may mắn",
+            "êm ấm",
+            "tốt lành",
+            "bình an",
+            "hạnh phúc",
+            "suôn sẻ",
+            "sum vầy"
+          ],
+          "goi_y": "Người xưa kiêng cãi cọ, đổ vỡ ngày đầu năm để cầu điều gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tình yêu thương và ý thức dạy dỗ con của mẹ",
+          "tu_khoa": [
+            "yêu thương",
+            "thương con",
+            "dạy dỗ",
+            "dạy bảo",
+            "dạy con",
+            "quan tâm",
+            "lo cho con"
+          ],
+          "goi_y": "Lời dặn tỉ mỉ ấy xuất phát từ tình cảm nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Thắp hương, thắp nến lễ ông bà",
+        "Chớ có cãi nhau, chớ có quấy"
+      ],
+      "explanation": "Người mẹ chu đáo, nền nếp, kính trọng tổ tiên (dặn con dậy sớm, thắp hương lễ ông bà). Mẹ mong năm mới hoà thuận, may mắn nên dặn con không cãi nhau, không làm đổ vỡ. Lời dặn cũng cho thấy mẹ yêu thương và để tâm dạy dỗ các con."
+    },
+    {
+      "so": 5,
+      "id": "a13dc420-f6e7-5622-85db-b0ec346b4e15",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ hình ảnh người mẹ trong đoạn thơ, hãy viết đoạn văn (khoảng 5–7 dòng) trình bày suy nghĩ của em về việc các thành viên cùng chia sẻ việc nhà.",
+      "rubric": [
+        {
+          "y": "Nêu suy nghĩ về ý nghĩa của việc chia sẻ việc nhà",
+          "tu_khoa": [
+            "bớt mệt",
+            "đỡ vất vả",
+            "gắn kết",
+            "gắn bó",
+            "trách nhiệm",
+            "yêu thương",
+            "sẻ chia",
+            "công bằng"
+          ],
+          "goi_y": "Nếu mọi người cùng làm, bữa cơm ngày Tết và người mẹ sẽ khác đi thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lí giải hoặc nêu dẫn chứng",
+          "tu_khoa": [
+            "vì",
+            "bởi",
+            "ví dụ",
+            "chẳng hạn",
+            "trong đoạn thơ",
+            "người mẹ"
+          ],
+          "goi_y": "Điều gì khiến em nghĩ như vậy? Hãy lấy một điều trong bài hoặc ở nhà em.",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ việc làm của bản thân",
+          "tu_khoa": [
+            "em sẽ",
+            "bản thân em",
+            "rửa bát",
+            "quét nhà",
+            "nấu cơm",
+            "giúp mẹ",
+            "phụ mẹ"
+          ],
+          "goi_y": "Em nhận phần nào ngay từ hôm nay?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Me tôi lo liệu đủ trăm chiều."
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: chia sẻ việc nhà là trách nhiệm chung, giúp mẹ đỡ vất vả và gia đình gắn kết; lí lẽ hoặc dẫn chứng (người mẹ trong thơ một mình lo “đủ trăm chiều”); và việc cụ thể em sẽ làm."
+    }
+  ]
+}

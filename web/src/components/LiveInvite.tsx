@@ -9,7 +9,7 @@ import { Scene } from "./Scene";
 import { Sec } from "./Sec";
 import { Teacher } from "./Teacher";
 
-/** Ở màn đọc: mời nghe thầy cô ảo giảng đúng bài này. Bài chưa duyệt chỉ hiện ở bản trình diễn. */
+/** Ở màn đọc: mời học bài này cùng cô ảo. Bài chưa duyệt chỉ hiện ở bản trình diễn. */
 export function LiveInvite({ slug }: { slug: string }) {
   const { demo } = useServerStatus();
   const { voice, who } = useVoice();
@@ -20,7 +20,7 @@ export function LiveInvite({ slug }: { slug: string }) {
       <Teacher gender={voice.gioi} pose="nghi" />
       <div className="live-invite-body">
         <h2 id="hoc-voi-co">Học cùng {who.ten}</h2>
-        <p>{who["Cô"]} đọc và giảng bài này, em vừa nghe vừa trả lời. Khoảng 3 phút.</p>
+        <p>{who["Cô"]} hỏi từng bước để em tự tìm ra bài muốn nói gì. Khoảng 5 phút.</p>
       </div>
       <Link className="btn primary" to={`/hoc-voi-co/${lesson.slug}`}><Icon as={Play} />Vào học</Link>
     </section>
@@ -36,7 +36,7 @@ export function LessonShelf() {
   if (open.length === 0) return null;
   const next = [...open.filter((l) => !done.includes(l.slug)), ...open.filter((l) => done.includes(l.slug))].slice(0, 3);
   return (
-    <Sec id="hoc-voi-co" title={`Học cùng ${who.ten}`} tip={`${who["Cô"]} đọc và giảng từng bài, em vừa nghe vừa trả lời. Mỗi buổi khoảng 3 phút.`}>
+    <Sec id="hoc-voi-co" title={`Học cùng ${who.ten}`} tip={`${who["Cô"]} đọc bài rồi hỏi từng bước, em tự tìm ra bài muốn nói gì. Mỗi buổi khoảng 5 phút.`}>
       <ul className="lessons">
         {next.map((l) => (
           <li key={l.slug}>
@@ -44,7 +44,7 @@ export function LessonShelf() {
               <Scene slug={l.slug} genre={l.the_loai} />
               <span className="lesson-kind"><GenreIcon genre={l.the_loai} size={18} />{genreName[l.the_loai]}</span>
               <b>{l.ten}</b>
-              <span className="lesson-foot">{done.includes(l.slug) ? "Học lại" : "Khoảng 3 phút"}<span className="lesson-play"><Icon as={done.includes(l.slug) ? Check : Play} size={18} /></span></span>
+              <span className="lesson-foot">{done.includes(l.slug) ? "Học lại" : "Khoảng 5 phút"}<span className="lesson-play"><Icon as={done.includes(l.slug) ? Check : Play} size={18} /></span></span>
             </Link>
           </li>
         ))}

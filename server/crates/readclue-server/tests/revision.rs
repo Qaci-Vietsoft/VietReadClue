@@ -15,6 +15,8 @@ use http_body_util::BodyExt;
 use readclue_server::attempt::AttemptKey;
 use readclue_server::auth::TeacherAuth;
 use readclue_server::content::{upsert, SeedPassage};
+use readclue_server::Tutor;
+use readclue_server::voice::Voice;
 use readclue_server::{router, AppState};
 use serde_json::{json, Value};
 use sqlx::postgres::PgPoolOptions;
@@ -75,6 +77,16 @@ impl App {
         Self(router(AppState::new(pool, None).with_auth(Some(std::sync::Arc::new(TeacherAuth::Dev))).with_attempt_key(AttemptKey::new(SECRET).unwrap())))
     }
 
+    /// Máy chủ có máy đọc giả trả lại đúng yêu cầu nhận được, để biết cô đọc chữ nào.
+    async fn with_voice(pool: PgPool) -> Self {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("http://{}", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, axum::Router::new().route("/doc", axum::routing::post(|b: axum::body::Bytes| async { b }))).await });
+        let mut tutor = Tutor::default();
+        tutor.voice = Some(Voice::new(&url).unwrap());
+        Self(router(AppState::new(pool, None).with_attempt_key(AttemptKey::new(SECRET).unwrap()).with_tutor(tutor)))
+    }
+
     async fn call(&self, method: &str, path: &str, body: Option<Value>, headers: &[(&str, &str)]) -> (StatusCode, Value) {
         let mut req = Request::builder().method(method).uri(path);
         for (k, v) in headers {
@@ -108,6 +120,8 @@ fn assert_withheld(res: &Value) {
     assert_eq!(res["trang_thai"], "cho_sua");
     assert_eq!(res["correct_index"], Value::Null, "lộ đáp án đúng");
     assert_eq!(res["explanation"], Value::Null, "lộ giải thích");
+    assert_eq!(res["dap_an"], Value::Null, "lộ đáp án");
+    assert_eq!(res["loi_co"], json!([]), "cô đọc lộ đáp án");
     assert_eq!(res["expected_evidence"], json!([]), "lộ câu căn cứ đúng");
 }
 
@@ -314,15 +328,20 @@ async fn tc_061_3_bo_sua_thi_xem_dap_an() {
     assert!(mcq["explanation"].is_string());
     assert_eq!(mcq["expected_evidence"], json!([0]));
     assert_eq!(mcq["cham_y_day_du"], Value::Null);
-    // Trả lời ngắn 0,5 bỏ sửa: thấy căn cứ đúng và gợi ý của mọi ý, không thấy giải thích chung.
+    // Trả lời ngắn 0,5 bỏ sửa: thấy căn cứ đúng, lời giải và gợi ý của mọi ý.
     let short = result(&r, &q[3]);
-    assert_eq!(short["explanation"], Value::Null);
+    assert_eq!(short["dap_an"].as_array().unwrap().len(), 2, "bỏ sửa thì thấy đáp án");
+    let loi: Vec<&str> = short["loi_co"].as_array().unwrap().iter().map(|l| l["loi"].as_str().unwrap()).collect();
+    assert_eq!(loi[0], "Mình cùng xem đáp án nhé.");
+    let marks = ["Câu trả lời cần đủ 2 ý.", "Vậy em cần nêu:"];
+    let giai = short["giai"].as_u64().unwrap() as usize;
+    assert!(loi.iter().any(|l| l.starts_with(marks[giai])), "cô đọc đáp án theo lời gốc {giai}: {loi:?}");
     assert_eq!(short["expected_evidence"], json!([3, 2]));
     let items = short["cham_y_day_du"]["y"].as_array().unwrap();
     assert_eq!(items.len(), 2);
     assert!(items.iter().all(|y| !y["goi_y"].as_str().unwrap().is_empty()));
     assert_eq!(items.iter().map(|y| y["dat"].as_bool().unwrap()).collect::<Vec<_>>(), [true, false]);
-    assert!(!r.to_string().contains("tu_khoa") && !r.to_string().contains("Thủy chung, son sắt"), "không lộ nội dung ý");
+    assert!(!r.to_string().contains("tu_khoa"), "không lộ từ khoá chấm");
     assert_eq!(r["score_lan_dau"], 0.25);
     assert_eq!(r["score_sau_sua"], 0.25, "bỏ sửa không có điểm lần sửa");
 
@@ -334,6 +353,42 @@ async fn tc_061_3_bo_sua_thi_xem_dap_an() {
         assert_eq!(status, StatusCode::CONFLICT);
         assert_no_answer(&body);
     }
+    db.drop().await;
+}
+
+/// Cô chỉ đọc lời của câu đã chốt, và chỉ đọc lời máy chủ soạn.
+#[tokio::test]
+async fn co_chi_doc_loi_cua_cau_da_chot() {
+    let Some(db) = TestDb::new().await else { return };
+    let app = App::with_voice(db.pool.clone()).await;
+    let (pid, q) = banh_troi_cu(&db.pool).await;
+    let (_, first) = app.call("POST", &format!("/api/passages/{pid}/grade"), Some(json!({"answers": [{"question_id": q[3], "text": BAI_B}]})), &[]).await;
+    let path = format!("/api/questions/{}/co-doc", q[3]);
+    let read = |lan_lam: String, doan: usize| json!({"lan_lam": lan_lam, "giong": "bac-nu", "doan": doan, "loi": "chữ em tự gửi"});
+
+    let (status, body) = app.call("POST", &path, Some(read(token(&first), 0)), &[]).await;
+    assert_eq!(status, StatusCode::NOT_FOUND, "câu còn chờ sửa thì cô chưa đọc gì");
+    assert_no_answer(&body);
+    // Gợi ý thì cô đọc được, nhưng chỉ lời soạn sẵn.
+    for (loi, want) in [("Cô khoanh khổ 1 trong bài rồi.", StatusCode::OK), ("chữ em tự gửi", StatusCode::NOT_FOUND)] {
+        let (status, _) = app.call("POST", &path, Some(json!({"lan_lam": token(&first), "giong": "bac-nu", "loi": loi})), &[]).await;
+        assert_eq!(status, want, "{loi}");
+    }
+
+    let (_, r) = app.call("POST", &format!("/api/passages/{pid}/reveal"), Some(json!({"lan_lam": token(&first), "question_ids": [q[3]]})), &[]).await;
+    for (i, l) in result(&r, &q[3])["loi_co"].as_array().unwrap().iter().enumerate() {
+        let mut ask = read(token(&r), i);
+        ask["giai"] = result(&r, &q[3])["giai"].clone();
+        // Lần hai lấy tiếng đã giữ, vẫn đúng lời.
+        for _ in 0..2 {
+            let (status, body) = app.call("POST", &path, Some(ask.clone()), &[]).await;
+            assert_eq!((status, &body["loi"]), (StatusCode::OK, &l["loi"]));
+        }
+    }
+    let (status, _) = app.call("POST", &path, Some(read(token(&r), 99)), &[]).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (status, _) = app.call("POST", &path, Some(read("sai".into(), 0)), &[]).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
     db.drop().await;
 }
 
@@ -353,7 +408,7 @@ async fn tra_loi_ngan_van_duoi_nguong_sau_khi_sua() {
     assert_eq!(status, StatusCode::OK);
     let lan_sua = &result(&r, &q[3])["lan_sua"];
     assert_eq!(lan_sua["score"], 0.5);
-    assert_eq!(lan_sua["explanation"], Value::Null, "không thấy giải thích chung");
+    assert_eq!(lan_sua["dap_an"].as_array().unwrap().len(), 2, "sửa xong vẫn thiếu ý thì thấy đáp án");
     assert_eq!(lan_sua["expected_evidence"], json!([3, 2]), "thấy căn cứ đúng");
     assert!(lan_sua["cham_y"]["y"].as_array().unwrap().iter().all(|y| !y["goi_y"].as_str().unwrap().is_empty()), "thấy gợi ý của mọi ý");
     db.drop().await;

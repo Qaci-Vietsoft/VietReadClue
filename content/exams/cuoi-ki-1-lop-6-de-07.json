@@ -1,0 +1,259 @@
+{
+  "slug": "cuoi-ki-1-lop-6-de-07",
+  "mau": "cuoi-ki-1-lop-6-2026",
+  "ten": "Cuối kì I lớp 6 · Đề luyện 7",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-chiec-non",
+        "title": "Chiếc nón",
+        "author": "Nguyễn Bính",
+        "source": "Thơ Nguyễn Bính, viết tháng 6-1957, https://vi.wikisource.org/wiki/Chiếc_nón",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1966, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in. Đã sửa lỗi gõ của nguồn: \"Bay giờ đã trải\" thành \"Bây giờ đã trải\".",
+        "genre": "tho",
+        "grade": 6,
+        "in_textbook": false,
+        "body": "Ngày đi tập kết ra đây,\nMang theo chiếc nón tự tay em chằm,\nBây giờ đã trải ba năm,\nChiếc nón em chằm chưa ngã màu sơn.\nNắng mưa há dám đội thường\nChút quà nghìn dặm quý hơn vàng mười.\nCầm giơ lên nắng mà coi,\nHàng dừa dưới bóng trăng soi đậm đà.\n\"Bắc Nam sum họp một nhà\",\nẨn trong mỗi chữ bao là tình sâu!\nYêu nhau chằm nón cho nhau,\nLấy câu sum họp làm câu hẹn hò.\n\nVách treo chiếc nón bài thơ,\nTròn như trăng buổi tiễn đưa hôm nào.",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "974390d4-3d91-532a-bee2-b70ab43dbc85",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Bài thơ kể về chiếc nón để làm gì: thuật lại sự việc hay bày tỏ lòng mình?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Ẩn trong mỗi chữ bao là tình sâu!"
+      ],
+      "explanation": "Bài thơ có kể, có tả chiếc nón nhưng chủ yếu để bộc lộ tình cảm, nên phương thức chính là biểu cảm."
+    },
+    {
+      "so": 2,
+      "id": "451c3fe9-383e-587f-8c2a-37ecbe27438b",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Bài thơ được viết theo thể thơ nào?",
+      "rubric": [
+        {
+          "y": "Thể thơ lục bát",
+          "tu_khoa": [
+            "lục bát",
+            "sáu tám",
+            "6 8"
+          ],
+          "goi_y": "Em đếm số tiếng của hai dòng thơ liền nhau.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Ngày đi tập kết ra đây,",
+        "Mang theo chiếc nón tự tay em chằm,"
+      ],
+      "explanation": "Một dòng sáu tiếng rồi một dòng tám tiếng: thể lục bát."
+    },
+    {
+      "so": 3,
+      "id": "0504718c-3032-5e5f-be09-06c9beb4847f",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Em hiểu từ “chằm” trong dòng thơ “Mang theo chiếc nón tự tay em chằm” nghĩa là gì?",
+      "rubric": [
+        {
+          "y": "Khâu, kết lá lại thành nón",
+          "tu_khoa": [
+            "khâu",
+            "kết lá",
+            "may",
+            "làm nón",
+            "làm ra",
+            "đan"
+          ],
+          "goi_y": "Để có chiếc nón, người ta phải làm gì với lá và sợi chỉ?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Mang theo chiếc nón tự tay em chằm,"
+      ],
+      "explanation": "“Chằm” là khâu các lớp lá vào khung để thành chiếc nón (chằm nón)."
+    },
+    {
+      "so": 4,
+      "id": "3eb89e58-a2ee-55f9-8be0-3c596ac166cf",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm một từ láy có trong bài thơ.",
+      "rubric": [
+        {
+          "y": "Đậm đà (chấp nhận “hẹn hò”)",
+          "tu_khoa": [
+            "đậm đà",
+            "hẹn hò"
+          ],
+          "goi_y": "Em tìm từ hai tiếng có âm đầu giống nhau, ở dòng nói về hàng dừa.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Hàng dừa dưới bóng trăng soi đậm đà.",
+        "Lấy câu sum họp làm câu hẹn hò."
+      ],
+      "explanation": "Từ láy “đậm đà” lặp lại âm đầu “đ”. Nếu em chọn “hẹn hò” thì cũng được tính."
+    },
+    {
+      "so": 5,
+      "id": "6e9ec1d4-c68d-5a2f-aff2-0ea770fa5d5c",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ trong hai dòng thơ “Vách treo chiếc nón bài thơ, / Tròn như trăng buổi tiễn đưa hôm nào.”",
+      "rubric": [
+        {
+          "y": "So sánh chiếc nón với vầng trăng đêm chia tay",
+          "tu_khoa": [
+            "so sánh",
+            "ví chiếc nón"
+          ],
+          "goi_y": "Chiếc nón tròn giống vật gì trên trời?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm chiếc nón đẹp hơn và gợi nỗi nhớ người ở lại",
+          "tu_khoa": [
+            "nỗi nhớ",
+            "nhớ người",
+            "nhớ thương",
+            "nhớ nhung",
+            "kỉ niệm",
+            "kỷ niệm",
+            "đẹp",
+            "yêu thương"
+          ],
+          "goi_y": "Nhìn nón mà thấy lại buổi tiễn đưa thì trong lòng người đi xa có điều gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Tròn như trăng buổi tiễn đưa hôm nào."
+      ],
+      "explanation": "Chiếc nón được so sánh với vầng trăng đêm chia tay. Nhờ vậy chiếc nón vừa đẹp vừa gợi kỉ niệm và nỗi nhớ."
+    },
+    {
+      "so": 6,
+      "id": "bc603ee9-795f-5030-b33d-093bd481b680",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Nêu nội dung chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Người đi tập kết nâng niu chiếc nón người thương làm tặng",
+          "tu_khoa": [
+            "nâng niu",
+            "giữ gìn",
+            "quý trọng",
+            "trân trọng",
+            "kỉ vật",
+            "kỷ vật",
+            "món quà",
+            "gìn giữ"
+          ],
+          "goi_y": "Bài thơ kể về đồ vật nào và người giữ nó đối xử với nó ra sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Bày tỏ tình yêu thương, lòng mong ngày Bắc Nam sum họp",
+          "tu_khoa": [
+            "sum họp",
+            "đoàn tụ",
+            "thống nhất",
+            "tình yêu",
+            "thuỷ chung",
+            "thủy chung",
+            "gặp lại",
+            "thương nhớ"
+          ],
+          "goi_y": "Dòng chữ ẩn trong chiếc nón nói lên ước mong gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chút quà nghìn dặm quý hơn vàng mười.",
+        "\"Bắc Nam sum họp một nhà\","
+      ],
+      "explanation": "Bài thơ nói về chiếc nón người ra Bắc tập kết luôn gìn giữ, qua đó bày tỏ tình yêu chung thuỷ và niềm mong đất nước sum họp."
+    },
+    {
+      "so": 7,
+      "id": "789f3354-d45c-5b58-889d-8d936d5b72f7",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Người trong bài thơ rất quý chiếc nón được tặng. Hãy viết khoảng 5–7 dòng kể về một món quà em được người thân tặng và cảm xúc của em về món quà ấy.",
+      "rubric": [
+        {
+          "y": "Giới thiệu món quà và người tặng",
+          "tu_khoa": [
+            "tặng em",
+            "tặng cho em",
+            "bà",
+            "mẹ",
+            "bố",
+            "ông",
+            "chị",
+            "anh"
+          ],
+          "goi_y": "Đó là vật gì, ai trao cho em, vào dịp nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu cảm xúc với món quà",
+          "tu_khoa": [
+            "vui",
+            "hạnh phúc",
+            "xúc động",
+            "biết ơn",
+            "trân trọng",
+            "nhớ",
+            "yêu quý",
+            "ấm áp"
+          ],
+          "goi_y": "Mỗi lần nhìn món quà, em thấy trong lòng ra sao?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chút quà nghìn dặm quý hơn vàng mười."
+      ],
+      "explanation": "Đoạn viết cần nói rõ món quà, người tặng và cảm xúc thật của em, có thể thêm cách em giữ gìn món quà."
+    }
+  ]
+}

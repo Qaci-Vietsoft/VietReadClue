@@ -1,0 +1,219 @@
+{
+  "slug": "vao-10-nghi-luan-de-01",
+  "mau": "vao-10-nghi-luan-2026",
+  "ten": "Vào 10, nghị luận · Đề luyện 1",
+  "ky_thi": "vao_10",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-gi-cung-cuoi",
+        "title": "Gì cũng cười (trích)",
+        "author": "Nguyễn Văn Vĩnh",
+        "source": "Báo chí Nguyễn Văn Vĩnh, https://vi.wikisource.org/wiki/Gì_cũng_cười",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1936, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in.",
+        "genre": "nghi_luan",
+        "grade": 9,
+        "in_textbook": false,
+        "body": "An Nam ta có một thói lạ là thế nào cũng cười. Người ta khen cũng cười, người ta chê cũng cười. Hay cũng hì, mà dở cũng hì; quấy cũng hì. Nhăn răng hì một tiếng, mọi việc hết nghiêm trang.\n[…]\nNhưng mà xét ra cái cười của ta nhiều khi có cái vô tình độc ác; có cái láo xược khinh người; có câu chửi người ta; có nghĩa yên trí không phải nghe hết lời người ta mà gièm trước ý tưởng người ta; không phải nhìn kỹ việc người ta làm mà đã chê sẵn công cuộc người ta.\nThực không có tức gì bằng cái tức phải đối đáp với những kẻ nghe mình nói chỉ lấy tiếng cười hì hì mà đáp. Phản đối không tức, kẻ bịt tai chẳng thèm nghe cũng không tức đến thế...\nỪ, mà gì bực mình bằng rát cổ bỏng họng, mỏi lưỡi, tê môi, để mà hỏi ý một người, mà người ấy chỉ đáp bằng một tiếng thì khen chẳng ơn, mắng chẳng cãi, hỏi chẳng thưa, trước sau chỉ có miệng cười hì hì, thì ai không phải phát tức.\nTa phải biết rằng, khi người ta nói với ta, là để hỏi tình ý ta thế nào. Ai nói với mình thì mình phải đáp. Tuỳ ý mình muốn tỏ tình ý cho người ta biết thì nói thực; không hiểu thì hỏi lại; mà không muốn nói tình ý cho người ta biết, thì khéo lấy lời lịch sự mà tỏ cho người ta hiểu rằng câu hỏi khi phạm đến một điều kín của mình. Hoặc là có khôn thì lựa lời mà tỏ cho người ta biết những điều mình muốn cho biết mà thôi, và khiến câu chuyện cho người ta không khỏi căn vặn được mình nữa.\nNhưng phàm người ta hỏi, mình đã lắng tai nghe, là mình nợ người ta câu đáp.",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "3301c092-af05-5418-8396-45754501b241",
+      "origin": "ai",
+      "dang": "luan_de_luan_diem",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Đoạn trích trên bàn về vấn đề gì?",
+      "rubric": [
+        {
+          "y": "Bàn về (phê phán) thói gì cũng cười của người nước ta lúc ấy",
+          "tu_khoa": [
+            "cũng cười",
+            "thói cười",
+            "tật cười",
+            "cười hì",
+            "hay cười"
+          ],
+          "goi_y": "Em đọc câu mở đầu: tác giả gọi điều gì là “một thói lạ”?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "An Nam ta có một thói lạ là thế nào cũng cười."
+      ],
+      "explanation": "Câu mở đầu nêu ngay vấn đề: thói quen gặp chuyện gì cũng cười."
+    },
+    {
+      "so": 2,
+      "id": "827ae53c-c2d9-5877-b794-423a3bf75446",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Theo tác giả, khi người khác nói với mình, ta nên đáp lại thế nào? Ghi lại hai cách.",
+      "rubric": [
+        {
+          "y": "Hai trong các cách: muốn tỏ ý mình thì nói thực, không hiểu thì hỏi lại, không muốn nói thì lấy lời lịch sự mà tỏ ra",
+          "tu_khoa": [
+            "nói thực",
+            "hỏi lại",
+            "lịch sự",
+            "lựa lời"
+          ],
+          "goi_y": "Em đọc đoạn văn bắt đầu bằng “Ta phải biết rằng”.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Tuỳ ý mình muốn tỏ tình ý cho người ta biết thì nói thực; không hiểu thì hỏi lại;"
+      ],
+      "explanation": "Muốn tỏ ý thì nói thực; không hiểu thì hỏi lại; không muốn nói thì khéo dùng lời lịch sự cho người ta hiểu."
+    },
+    {
+      "so": 3,
+      "id": "1df401e6-4f41-52d3-b9d9-e1fd349c1571",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của một biện pháp tu từ trong các câu “Người ta khen cũng cười, người ta chê cũng cười. Hay cũng hì, mà dở cũng hì; quấy cũng hì.”",
+      "rubric": [
+        {
+          "y": "Điệp ngữ, điệp cấu trúc “… cũng cười”, “… cũng hì” (hoặc liệt kê)",
+          "tu_khoa": [
+            "điệp",
+            "lặp",
+            "liệt kê"
+          ],
+          "goi_y": "Những chữ nào quay lại nhiều lần trong hai câu ấy?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nhấn mạnh cái cười bừa bãi, vô nghĩa và tạo giọng mỉa mai, hài hước",
+          "tu_khoa": [
+            "nhấn mạnh",
+            "mỉa mai",
+            "châm biếm",
+            "hài hước",
+            "phê phán",
+            "giễu",
+            "vô nghĩa",
+            "bừa bãi"
+          ],
+          "goi_y": "Khen chê gì cũng một kiểu như nhau thì cái cười còn ý nghĩa không?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Người ta khen cũng cười, người ta chê cũng cười.",
+        "Hay cũng hì, mà dở cũng hì; quấy cũng hì."
+      ],
+      "explanation": "Cách lặp “cũng cười”, “cũng hì” làm hiện rõ cái cười máy móc, đồng thời tạo giọng văn giễu cợt, phê phán."
+    },
+    {
+      "so": 4,
+      "id": "b09fbda4-ed69-5725-9344-46420f4a7b7e",
+      "origin": "ai",
+      "dang": "nghia_tu_cau",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về ý kiến “mình đã lắng tai nghe, là mình nợ người ta câu đáp”?",
+      "rubric": [
+        {
+          "y": "Đáp lời là bổn phận của người nghe, giống như món nợ phải trả",
+          "tu_khoa": [
+            "bổn phận",
+            "trách nhiệm",
+            "nghĩa vụ",
+            "phải trả lời",
+            "cần trả lời",
+            "cần phản hồi"
+          ],
+          "goi_y": "“Nợ” thì phải làm gì? Trong cuộc trò chuyện, thứ phải trả là gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm vậy là tôn trọng người nói và cuộc trò chuyện mới có ý nghĩa",
+          "tu_khoa": [
+            "tôn trọng",
+            "hiểu nhau",
+            "chân thành",
+            "không coi thường",
+            "cuộc trò chuyện",
+            "lịch thiệp"
+          ],
+          "goi_y": "Người nói sẽ cảm thấy thế nào khi chỉ nhận lại một tiếng cười?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Nhưng phàm người ta hỏi, mình đã lắng tai nghe, là mình nợ người ta câu đáp."
+      ],
+      "explanation": "Tác giả coi lời đáp như món nợ: đã nhận lời hỏi thì có bổn phận trả lời. Đó là cách tôn trọng người đang nói với mình."
+    },
+    {
+      "so": 5,
+      "id": "f530a930-7d45-5c86-9002-37069aca5208",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Ngày nay nhiều người chỉ thả một biểu tượng mặt cười thay cho câu trả lời. Liên hệ với đoạn trích, hãy viết khoảng 5–7 dòng nêu suy nghĩ của em về cách đáp lời khi trò chuyện.",
+      "rubric": [
+        {
+          "y": "Nêu ý kiến của mình về cách đáp lời ấy",
+          "tu_khoa": [
+            "theo em",
+            "em nghĩ",
+            "không nên",
+            "tuỳ lúc",
+            "tùy lúc",
+            "đôi khi",
+            "đồng ý"
+          ],
+          "goi_y": "Lúc nào một biểu tượng là đủ, lúc nào thì không?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lí giải: đáp lời rõ ràng giúp hiểu nhau và tôn trọng nhau",
+          "tu_khoa": [
+            "hiểu nhau",
+            "hiểu lầm",
+            "tôn trọng",
+            "quan tâm",
+            "chân thành",
+            "hời hợt",
+            "buồn"
+          ],
+          "goi_y": "Người gửi một câu hỏi nghiêm túc sẽ nghĩ gì khi chỉ nhận một hình vẽ?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu cách em sẽ làm",
+          "tu_khoa": [
+            "em sẽ",
+            "trả lời rõ",
+            "đọc kĩ",
+            "nói thật",
+            "hỏi cho rõ",
+            "trả lời đầy đủ"
+          ],
+          "goi_y": "Lần sau có bạn nhắn hỏi chuyện quan trọng, em làm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Ta phải biết rằng, khi người ta nói với ta, là để hỏi tình ý ta thế nào."
+      ],
+      "explanation": "Có thể cho rằng biểu tượng vẫn hữu ích khi trò chuyện vui, nhưng câu hỏi nghiêm túc cần lời đáp rõ ràng, chân thành."
+    }
+  ]
+}

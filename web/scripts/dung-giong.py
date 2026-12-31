@@ -22,17 +22,15 @@ XUNG = {"nu": {"cô": "cô", "Cô": "Cô", "Tên": "Mây"}, "nam": {"cô": "th�
 NGHE = os.environ.get("NGHE", "mlx-community/whisper-large-v3-turbo")
 
 
-def clips(bai):
-    """Mọi câu nói trong kịch bản. `ro_hon`, `khac`, `goi_y` là danh sách: mỗi lần em bấm, cô nói một cách khác."""
-    for b in bai.get("loi", []) + bai.get("buoc", []):
-        yield b
-        yield from b.get("ro_hon", []) + b.get("khac", [])
-        for k in ("thu", "xong"):
-            if b.get(k):
-                yield b[k]
-        if isinstance(b.get("hoi"), dict):
-            yield b["hoi"]["khen"]
-            yield from b["hoi"]["goi_y"]
+def clips(x):
+    """Mọi câu nói trong kịch bản: chỗ nào có cả `id` và `loi` là một câu, nằm sâu tới đâu cũng tính."""
+    if isinstance(x, dict):
+        if isinstance(x.get("loi"), str) and "id" in x:
+            yield x
+        x = list(x.values())
+    if isinstance(x, list):
+        for v in x:
+            yield from clips(v)
 
 
 def spoken(s):

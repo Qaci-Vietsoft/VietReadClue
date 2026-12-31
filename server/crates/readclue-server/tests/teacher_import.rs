@@ -90,7 +90,7 @@ async fn nhap_soan_duyet_giao_va_chi_lop_duoc_giao_xem() {
     let same = json!({ "prompt": qs[0]["prompt"], "rubric": qs[0]["rubric"], "evidence": [0], "status": "approved" });
     assert_eq!(app.call("PATCH", &patch(&qs[0]), Some(same), &a).await.0, StatusCode::OK);
     assert_eq!(app.call("PATCH", &patch(&qs[3]), Some(json!({ "prompt": "Vì sao tác giả khuyên đọc?", "status": "approved" })), &a).await.0, StatusCode::OK);
-    let edited: Vec<bool> = sqlx::query_scalar("SELECT edited_before_review FROM questions WHERE status = 'approved' AND origin = 'ai' ORDER BY position").fetch_all(&db.pool).await.unwrap();
+    let edited: Vec<bool> = sqlx::query_scalar("SELECT edited_before_review FROM questions WHERE status = 'approved' AND origin = 'ai' AND passage_id::text = $1 ORDER BY position").bind(&pid).fetch_all(&db.pool).await.unwrap();
     assert_eq!(edited, [false, true]);
     let add = format!("/api/teacher/passages/{pid}/questions");
     assert_eq!(app.call("POST", &add, Some(json!({ "kind": "short", "skill": "van_dung", "prompt": "Em sẽ làm gì?" })), &a).await.0, StatusCode::BAD_REQUEST, "thiếu rubric");

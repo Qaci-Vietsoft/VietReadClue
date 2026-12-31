@@ -1,0 +1,251 @@
+{
+  "slug": "ha-noi-2026-de-06",
+  "mau": "ha-noi-2026",
+  "ten": "Vào 10 theo mẫu Hà Nội · Đề luyện 6",
+  "ky_thi": "vao_10",
+  "ghi_chu": "Đề nháp: văn bản là thơ Nguyễn Bính lấy từ Wikisource, câu hỏi và đáp án do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-mua-xuan",
+        "title": "Mưa xuân",
+        "author": "Nguyễn Bính",
+        "source": "Wikisource tiếng Việt (bài “Mưa xuân (II)”, 1958)",
+        "license": "public-domain",
+        "license_note": "Nguyễn Bính mất năm 1966, tác phẩm đã hết thời hạn bảo hộ. Lấy từ https://vi.wikisource.org/wiki/M%C6%B0a_xu%C3%A2n_(II). Trên Wikisource bài có tên “Mưa xuân (II)” để phân biệt với bài “Mưa xuân” khác của cùng tác giả. Giữ nguyên chữ và dấu câu, kể cả cách viết “cây quít”. Cần đối chiếu bản in trước khi duyệt.",
+        "genre": "tho",
+        "grade": 9,
+        "body": "Chiều ấm mùi hương thoảng gió đưa\nTà tà mưa bụi rắc thưa thưa\nCây cam cây quít cành giao nối\nLá ngửa lòng tay hoa đón mưa.\n\nNào ai nhìn thấy rõ mưa xuân\nTơ nhện vừa giăng sợi trắng ngần\nBươm bướm cứ bay không ướt cánh\nNgười đi trẩy hội tóc phơi trần.\n\nĐường mát da chân lúa mát mình\nĐôi bờ cỏ dại nở hoa xanh\nGò cao đứng sững trâu kềnh bụng\nNghếch mõm nghe vang trống hội đình.\n\nNúi lên gọn nét đá tươi màu\nXe lửa về Nam chạy chạy mau\nMột toán cò bay là mặt ruộng\nThành hàng chữ nhất trắng phau phau.\n\nBãi lạch bờ dâu sẫm lá tơ\nLàng bên ẩm ướt giọng chuông mờ\nChiều xuân lưu luyến không đành hết\nLơ lửng mù sương phảng phất mưa."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "c43c9f34-3ea8-59ba-b6bd-3df04fef36de",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Thể thơ bảy chữ",
+          "tu_khoa": [
+            "bảy chữ",
+            "7 chữ",
+            "bảy tiếng",
+            "7 tiếng",
+            "thất ngôn"
+          ],
+          "goi_y": "Em đếm số chữ trong mỗi dòng thơ.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chiều ấm mùi hương thoảng gió đưa"
+      ],
+      "explanation": "Bài thơ viết theo thể thơ bảy chữ: dòng nào cũng có đúng bảy chữ, bốn dòng thành một khổ."
+    },
+    {
+      "so": 2,
+      "id": "375483e8-abb7-5371-b0d1-d18450ee3471",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai hình ảnh trong khổ thơ thứ hai cho thấy mưa xuân rất nhẹ, khó nhìn thấy.",
+      "rubric": [
+        {
+          "y": "Hai trong các hình ảnh: tơ nhện vừa giăng sợi trắng ngần; bươm bướm cứ bay không ướt cánh; người đi trẩy hội tóc phơi trần",
+          "tu_khoa": [
+            "tơ nhện",
+            "bươm bướm",
+            "tóc phơi trần"
+          ],
+          "goi_y": "Mưa ấy chạm vào con vật, đồ vật và con người mà không gây ra điều gì?",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Tơ nhện vừa giăng sợi trắng ngần",
+        "Bươm bướm cứ bay không ướt cánh",
+        "Người đi trẩy hội tóc phơi trần."
+      ],
+      "explanation": "Các hình ảnh: tơ nhện giăng sợi trắng ngần, bươm bướm bay không ướt cánh, người trẩy hội để tóc trần mà đi. Em chỉ cần nêu hai hình ảnh."
+    },
+    {
+      "so": 3,
+      "id": "a3737a9d-01f9-5b39-83ad-48af5f9fde3c",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ nhân hoá trong hai dòng thơ: “Cây cam cây quít cành giao nối / Lá ngửa lòng tay hoa đón mưa.”",
+      "rubric": [
+        {
+          "y": "Chỉ ra: lá có “lòng tay” biết ngửa ra, hoa biết “đón” mưa như con người",
+          "tu_khoa": [
+            "như con người",
+            "như người",
+            "giống con người",
+            "giống người",
+            "như bàn tay",
+            "có bàn tay"
+          ],
+          "goi_y": "Bộ phận nào, hành động nào ở đây vốn chỉ có ở chúng ta?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm cây cối trở nên có hồn, sống động, gần gũi",
+          "tu_khoa": [
+            "có hồn",
+            "sống động",
+            "sinh động",
+            "gần gũi",
+            "tươi tắn",
+            "đầy sức sống"
+          ],
+          "goi_y": "Khu vườn dưới mưa hiện ra khác một khu vườn bình thường ở điểm nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Cho thấy sự giao hoà, nâng niu giữa vạn vật với mưa xuân và tình yêu thiên nhiên của nhà thơ",
+          "tu_khoa": [
+            "giao hoà",
+            "hoà hợp",
+            "nâng niu",
+            "trân trọng",
+            "yêu thiên nhiên",
+            "vui mừng",
+            "hân hoan",
+            "háo hức"
+          ],
+          "goi_y": "Ngửa tay ra để nhận một món quà là thái độ thế nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Cây cam cây quít cành giao nối",
+        "Lá ngửa lòng tay hoa đón mưa."
+      ],
+      "explanation": "Phép nhân hoá: lá biết “ngửa lòng tay”, hoa biết “đón mưa” như con người. Nhờ đó cây cối sống động, có hồn; vạn vật như nâng niu, giao hoà với mưa xuân, và ta thấy tình yêu thiên nhiên của nhà thơ."
+    },
+    {
+      "so": 4,
+      "id": "f0023a01-77fa-51a9-8a1e-fc2cff62cf44",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hai dòng thơ “Chiều xuân lưu luyến không đành hết / Lơ lửng mù sương phảng phất mưa” cho em hiểu gì về cảnh vật và tâm trạng của nhà thơ?",
+      "rubric": [
+        {
+          "y": "Cảnh chiều xuân mờ ảo, nhẹ nhàng, chậm chạp trôi đi",
+          "tu_khoa": [
+            "mờ ảo",
+            "huyền ảo",
+            "nhẹ nhàng",
+            "mơ màng",
+            "êm đềm",
+            "dịu dàng",
+            "chậm rãi",
+            "thơ mộng"
+          ],
+          "goi_y": "Sương và mưa quyện vào nhau tạo nên khung cảnh thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tâm trạng quyến luyến, tiếc nuối, không muốn buổi chiều qua đi",
+          "tu_khoa": [
+            "quyến luyến",
+            "tiếc nuối",
+            "nuối tiếc",
+            "luyến tiếc",
+            "không muốn",
+            "bịn rịn"
+          ],
+          "goi_y": "Buổi chiều có biết bâng khuâng không, hay đó là lòng của ai?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tình yêu tha thiết với mùa xuân, với làng quê",
+          "tu_khoa": [
+            "yêu mùa xuân",
+            "yêu quê",
+            "tình yêu",
+            "yêu thiên nhiên",
+            "gắn bó",
+            "tha thiết"
+          ],
+          "goi_y": "Phải có tình cảm nào người ta mới tiếc một buổi chiều đến vậy?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chiều xuân lưu luyến không đành hết",
+        "Lơ lửng mù sương phảng phất mưa."
+      ],
+      "explanation": "Cảnh chiều xuân mờ ảo, nhẹ nhàng trong sương và mưa bụi. Nói “chiều xuân lưu luyến” thật ra là nói lòng người: nhà thơ quyến luyến, tiếc nuối, không muốn buổi chiều qua đi, vì yêu tha thiết mùa xuân và làng quê."
+    },
+    {
+      "so": 5,
+      "id": "f2d489e3-9c9a-5d3c-a559-b120a78cd321",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Nhà thơ nhận ra cả sợi tơ nhện, cánh bướm trong mưa bụi. Từ đó, hãy viết đoạn văn (khoảng 5–7 dòng) trình bày suy nghĩ của em về ý nghĩa của việc biết quan sát, lắng nghe thiên nhiên quanh mình.",
+      "rubric": [
+        {
+          "y": "Nêu ý nghĩa của việc quan sát, lắng nghe thiên nhiên",
+          "tu_khoa": [
+            "tâm hồn",
+            "thư thái",
+            "yêu cuộc sống",
+            "yêu thiên nhiên",
+            "bình yên",
+            "sống chậm",
+            "cảm nhận",
+            "phong phú"
+          ],
+          "goi_y": "Khi chịu dừng lại nhìn một điều nhỏ, bên trong em thay đổi ra sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lí giải hoặc nêu dẫn chứng",
+          "tu_khoa": [
+            "vì",
+            "bởi",
+            "ví dụ",
+            "chẳng hạn",
+            "trong bài thơ",
+            "nhà thơ"
+          ],
+          "goi_y": "Điều gì trong bài hoặc trong đời sống cho thấy em nghĩ đúng?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ việc làm của bản thân",
+          "tu_khoa": [
+            "em sẽ",
+            "bản thân em",
+            "mỗi ngày",
+            "điện thoại",
+            "bảo vệ môi trường",
+            "trồng cây"
+          ],
+          "goi_y": "Từ mai, em dành thời gian cho điều ấy bằng cách nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Tơ nhện vừa giăng sợi trắng ngần",
+        "Bươm bướm cứ bay không ướt cánh"
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: biết quan sát, lắng nghe thiên nhiên giúp tâm hồn thư thái, phong phú và thêm yêu cuộc sống; lí lẽ hoặc dẫn chứng (nhà thơ thấy được cả tơ nhện, cánh bướm trong mưa bụi); và việc em sẽ làm, ví dụ bớt nhìn điện thoại để nhìn quanh mình."
+    }
+  ]
+}

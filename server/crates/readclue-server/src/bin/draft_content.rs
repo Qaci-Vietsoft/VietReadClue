@@ -6,6 +6,9 @@
 //! Khung nằm ở `../content/exams/templates/<mã>.json`; đề sai khung hoặc quá dễ thì không ghi tệp
 //! (xem `exam_style`).
 //!
+//! Có `../corpus/private/exams` thì kèm vài lời hỏi của đề thật làm mẫu giọng và chặn chép lại nguyên câu.
+//! Tác phẩm chưa xin phép (`license: unverified`) phải để dưới `corpus/private/`, `--out` cũng vậy.
+//!
 //! Tệp văn bản có phần đầu kiểu front matter (`title`, `author`, `source`, `license`,
 //! `license_note`, `genre`, `grade`, `in_textbook`), slug lấy từ tên tệp. Mô hình cấu hình bằng
 //! `READCLUE_LLM_URL`, `READCLUE_LLM_MODEL`, `READCLUE_LLM_API_KEY` như máy chủ; mọi lời gọi đi qua
@@ -19,6 +22,7 @@ use anyhow::{bail, Context};
 use readclue_server::drafting::{draft_exam_file, draft_file};
 use readclue_server::exam::ExamTemplate;
 use readclue_server::exam_bank::Taxonomy;
+use readclue_server::exam_style::RealPrompts;
 use readclue_server::gateway_from_env_with_timeout;
 
 #[tokio::main]
@@ -50,12 +54,13 @@ async fn main() -> anyhow::Result<()> {
         }
     };
     let out = out.unwrap_or_else(|| PathBuf::from(if khung.is_some() { "../content/exams" } else { "../content/drafts" }));
+    let real = if khung.is_some() { RealPrompts::read(&PathBuf::from("../corpus/private/exams"))? } else { RealPrompts::default() };
     let gateway = gateway_from_env_with_timeout(Duration::from_secs(180))?;
     let mut failed = 0;
     for input in &inputs {
         let started = Instant::now();
         let done = match &khung {
-            Some((t, tax)) => draft_exam_file(gateway.as_deref(), t, tax, input, &out, force).await,
+            Some((t, tax)) => draft_exam_file(gateway.as_deref(), t, tax, &real, input, &out, force).await,
             None => draft_file(gateway.as_deref(), input, &out, force).await.map(|(path, d)| (path, d.attempts)),
         };
         match done {

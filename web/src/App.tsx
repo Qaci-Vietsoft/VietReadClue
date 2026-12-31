@@ -46,6 +46,7 @@ const Import = lazy(() => import("./pages/Import").then((m) => ({ default: m.Imp
 const TeacherPassage = lazy(() => import("./pages/TeacherPassage").then((m) => ({ default: m.TeacherPassage })));
 const ParentReport = lazy(() => import("./pages/ParentReport").then((m) => ({ default: m.ParentReport })));
 const LiveLesson = lazy(() => import("./pages/LiveLesson").then((m) => ({ default: m.LiveLesson })));
+const Textbook = lazy(() => import("./pages/Textbook").then((m) => ({ default: m.Textbook })));
 const Policy = lazy(() => import("./pages/Policy").then((m) => ({ default: m.Policy })));
 const Preorder = lazy(() => import("./pages/Preorder").then((m) => ({ default: m.Preorder })));
 const PilotStats = lazy(() => import("./pages/PilotStats").then((m) => ({ default: m.PilotStats })));
@@ -71,6 +72,7 @@ export function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/thu-vien" element={<Library />} />
+              <Route path="/thu-vien/sach-lop-6" element={<Textbook />} />
               <Route path="/luyen/:id" element={<Practice />} />
               <Route path="/hoc-voi-co/:slug" element={<LiveLesson />} />
               <Route path="/xep-muc" element={<Placement />} />

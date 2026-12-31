@@ -39,6 +39,105 @@
       ]
     },
     {
+      "ten": "Thạch Lam",
+      "nam_mat": 1942,
+      "nguon_goi_y": [
+        "Gió đầu mùa"
+      ]
+    },
+    {
+      "ten": "Hàn Mặc Tử",
+      "nam_mat": 1940,
+      "nguon_goi_y": [
+        "Thi nhân Việt Nam (Hoài Thanh, Hoài Chân)"
+      ]
+    },
+    {
+      "ten": "Nguyễn Bính",
+      "nam_mat": 1966,
+      "nguon_goi_y": [
+        "Thơ Nguyễn Bính"
+      ],
+      "ghi_chu": "Mất đầu năm 1966, quá 50 năm."
+    },
+    {
+      "ten": "Nguyễn Nhược Pháp",
+      "nam_mat": 1938,
+      "nguon_goi_y": [
+        "Ngày xưa"
+      ]
+    },
+    {
+      "ten": "R. Tagore",
+      "nam_mat": 1941,
+      "nguon_goi_y": [
+        "The Crescent Moon (1913)"
+      ],
+      "ghi_chu": "Chỉ dùng nguyên tác tiếng Anh để tự dịch; các bản dịch tiếng Việt có quyền riêng."
+    },
+    {
+      "ten": "H. C. Andersen",
+      "nam_mat": 1875,
+      "nguon_goi_y": [
+        "Eventyr (1845)"
+      ],
+      "ghi_chu": "Chỉ dùng cốt truyện để kể lại; các bản dịch tiếng Việt có quyền riêng."
+    },
+    {
+      "ten": "Anh em Grimm",
+      "nam_mat": 1863,
+      "nguon_goi_y": [
+        "Kinder- und Hausmärchen"
+      ],
+      "ghi_chu": "Wilhelm mất năm 1859, Jacob mất năm 1863. Chỉ dùng cốt truyện để kể lại."
+    },
+    {
+      "ten": "Trần Quốc Tuấn",
+      "nam_mat": 1300,
+      "nguon_goi_y": [
+        "Việt Nam sử lược (Trần Trọng Kim dịch)"
+      ],
+      "ghi_chu": "Bản dịch dùng của Trần Trọng Kim, mất năm 1953."
+    },
+    {
+      "ten": "Trần Nhân Tông",
+      "nam_mat": 1308,
+      "nguon_goi_y": [
+        "Bản dịch của Ngô Tất Tố (Wikisource tiếng Việt)"
+      ],
+      "ghi_chu": "Bản dịch dùng của Ngô Tất Tố, mất năm 1954."
+    },
+    {
+      "ten": "Nam Cao",
+      "nam_mat": 1951,
+      "nguon_goi_y": [
+        "Truyện ngắn Nam Cao"
+      ],
+      "ghi_chu": "Hi sinh tháng 11-1951."
+    },
+    {
+      "ten": "Phan Bội Châu",
+      "nam_mat": 1940,
+      "nguon_goi_y": [
+        "Thơ văn Phan Bội Châu"
+      ]
+    },
+    {
+      "ten": "Nguyễn Văn Vĩnh",
+      "nam_mat": 1936,
+      "nguon_goi_y": [
+        "Báo chí Nguyễn Văn Vĩnh"
+      ]
+    },
+    {
+      "ten": "Phan Khôi",
+      "nam_mat": 1959,
+      "nguon_goi_y": [
+        "Báo chí Phan Khôi 1930–1932 (Phụ nữ tân văn, Trung lập)"
+      ],
+      "ghi_chu": "Bản trên Wikisource; cần xem lời ghi bản quyền của bộ sưu tập Lại Nguyên Ân với phần chú thích, chỉ dùng nguyên văn Phan Khôi."
+    },
+    {
       "ten": "Nam Hương",
       "nam_mat": 1960,
       "nguon_goi_y": [

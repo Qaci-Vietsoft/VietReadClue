@@ -1,0 +1,42 @@
+{
+  "mo": {
+    "chon_sai": ["Lựa chọn này chưa đúng.", "Em khoan đoán lại, mình quay về bài đã."],
+    "du_y": ["Em nêu đủ ý rồi, chỉ còn phần căn cứ chưa khớp."],
+    "mot_phan": ["Em nêu được {a} trong {b} ý rồi.", "Mình tìm nốt phần còn thiếu nhé."],
+    "chua": ["Câu này em chưa chạm tới ý chính, không sao cả."],
+    "bam": ["Em bấm gợi ý 1, {cô} khoanh {phan} cần đọc lại cho em."]
+  },
+  "doc_lai": ["{Cô} khoanh {phan} {a} trong bài rồi.", "Em đọc lại {phan} {a} nhé."],
+  "ca_bai": ["Câu này không gắn với một đoạn riêng: em đọc lại cả bài nhé."],
+  "chung": ["Em thử thêm một dẫn chứng từ văn bản."],
+  "sau_cau_hoi": ["Em trả lời câu hỏi này trước, bằng một câu của em.", "Rồi em thêm nó vào bài."],
+  "sau_viec": ["Em làm thử từng bước như vậy, rồi sửa lại câu trả lời."],
+  "chi": ["Em nhìn {dong} này, căn cứ nằm ở đây.", "Cả {dong} này nữa.", "Và {dong} này."],
+  "trac_nghiem": ["Em so từng lựa chọn với chỗ này, bỏ những lựa chọn mà bài không nói tới."],
+  "cach": {
+    "nhan_biet": {
+      "doc": ["Câu này có sẵn câu trả lời trong bài.", "Em dò từng câu, thấy chỗ nói đúng điều đề hỏi thì dừng lại."],
+      "viet": ["Em ghi lại đúng phần đề hỏi, thật gọn, không cần giải thích thêm."]
+    },
+    "thong_hieu": {
+      "doc": ["Em đọc chậm, để ý những từ ngữ gợi hình ảnh hay cảm xúc.", "Rồi em tự hỏi: tác giả chọn từ ấy để làm gì?"],
+      "viet": ["Em viết theo khung: “Chỗ này cho thấy …, vì từ … gợi ra …”."]
+    },
+    "van_dung": {
+      "doc": ["Em tìm điều phần này muốn nói, rồi nghĩ xem mình đồng ý hay đã gặp chuyện giống như vậy chưa."],
+      "viet": ["Em viết theo khung: “Theo em …, vì trong bài có chi tiết ….", "Nếu là em, em sẽ …”."]
+    },
+    "ten_goi": {
+      "doc": ["Tên gọi này không viết sẵn trong bài.", "Em nhìn cách viết của phần này, nhớ lại những tên gọi đã học, rồi chọn tên hợp nhất."],
+      "viet": ["Em gọi đúng tên trước, rồi nêu một dấu hiệu trong bài cho thấy điều đó."]
+    },
+    "tu_tu": {
+      "doc": ["Em tìm chỗ nói khác cách nói thường ngày: có so sánh, có lặp lại, hay có vật được tả như người không?"],
+      "viet": ["Em viết đủ ba phần: tên biện pháp, từ ngữ thể hiện, và nó làm hình ảnh hay cảm xúc rõ hơn thế nào."]
+    },
+    "tieng_viet": {
+      "doc": ["Câu này hỏi về từ ngữ.", "Em đọc từng từ trong phần này, xem từ nào đúng với yêu cầu của đề."],
+      "viet": ["Em chép lại đúng từ ngữ trong bài, đủ số lượng đề yêu cầu."]
+    }
+  }
+}

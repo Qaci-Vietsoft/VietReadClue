@@ -53,8 +53,10 @@ export const kyThiName = (k: string) => KY_THI_NAME[k] ?? k;
 export const examKindName = (k: string) => EXAM_KIND_NAME[k as ExamKind] ?? k;
 
 /** "Đề chính thức · Vào 10 · Hà Nội 2026 · Sở GD&ĐT Hà Nội" (design mục 8). */
-export function sourceLine(x: Pick<ExamSourceInfo, "loai" | "ky_thi" | "dia_phuong" | "nam" | "don_vi">): string {
-  return [examKindName(x.loai), kyThiName(x.ky_thi), `${x.dia_phuong} ${x.nam}`, x.don_vi].filter(Boolean).join(" · ");
+export function sourceLine(x: Pick<ExamSourceInfo, "loai" | "ky_thi" | "dia_phuong" | "nam" | "don_vi"> & { khoi?: number | null }): string {
+  // Đề vào 10 luôn là lớp 9 nên không ghi lớp.
+  const ky = x.khoi && x.ky_thi !== "vao_10" ? `${kyThiName(x.ky_thi)} lớp ${x.khoi}` : kyThiName(x.ky_thi);
+  return [examKindName(x.loai), ky, `${x.dia_phuong} ${x.nam}`, x.don_vi].filter(Boolean).join(" · ");
 }
 
 /**
@@ -102,6 +104,9 @@ export function queryFromSearch(search: URLSearchParams): ExamBankQuery {
   }
   return q;
 }
+
+/** Đề vào 10 trước 2025 ra theo chương trình cũ, cấu trúc khác đề em sẽ thi. */
+export const isOldProgram = (e: Pick<ExamSourceInfo, "ky_thi" | "nam">) => e.ky_thi === "vao_10" && e.nam < 2025;
 
 // ---------- Lịch sử trên máy ----------
 

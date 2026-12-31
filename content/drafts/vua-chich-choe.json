@@ -1,0 +1,210 @@
+{
+  "slug": "vua-chich-choe",
+  "title": "Vua chích choè",
+  "author": "Phỏng theo truyện cổ Grimm, nhóm ReadClue kể lại",
+  "source": "Truyện cổ Grimm (König Drosselbart)",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Nguyên tác tiếng Đức do anh em Grimm sưu tầm (Wilhelm mất năm 1859, Jacob mất năm 1863) đã hết thời hạn bảo hộ. Nhóm kể lại và rút gọn bằng lời của mình, không chép bản dịch nào. Không chép bản kể trong sách giáo khoa.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 6,
+  "in_textbook": true,
+  "body": "Một nhà vua có cô con gái rất đẹp nhưng kiêu ngạo. Hoàng tử, công tước đến cầu hôn, nàng chê hết. Người mập thì nàng bảo như thùng rượu, người gầy thì nàng bảo như que củi. Có vị vua trẻ cằm hơi cong, nàng cười phá lên: “Trông kìa, cằm như mỏ chim chích choè!” Từ đó ai cũng gọi chàng là Vua chích choè.\nVua cha giận lắm, thề sẽ gả nàng cho người ăn mày đầu tiên đến cửa. Mấy hôm sau, một người hát rong tới. Công chúa đành theo anh ta đi bộ qua những khu rừng, đồng cỏ, thành phố. Hỏi của ai, nàng đều được trả lời: “Của Vua chích choè.” Nàng thở dài: “Giá ngày ấy ta đừng chê chàng!”\nVề túp lều nhỏ, nàng phải tự nhóm bếp, nấu ăn. Nàng tập đan sọt, nan cứa rách tay. Nàng tập kéo sợi, sợi làm ngón tay rớm máu. Nàng đem sành sứ ra chợ bán, một người lính say phóng ngựa tới làm vỡ tan tành. Cuối cùng nàng xin làm phụ bếp trong cung, hằng ngày mang chút thức ăn thừa về nhà.\nMột hôm trong cung mở tiệc cưới. Nàng nép sau cửa nhìn, bỗng nhà vua đến cầm tay mời nàng nhảy. Nàng nhận ra Vua chích choè, sợ hãi giằng ra, thức ăn giấu trong túi đổ tung toé. Mọi người cười ồ. Nàng xấu hổ bỏ chạy.\nNhà vua đuổi theo, dịu dàng nói: “Đừng sợ. Người hát rong và người lính say cũng chính là ta. Ta làm vậy để nàng bỏ thói kiêu căng.” Công chúa bật khóc: “Thiếp đã sai nhiều quá.” Nhà vua đáp: “Những ngày cay đắng qua rồi. Tiệc cưới hôm nay là của chúng mình.”",
+  "questions": [
+    {
+      "id": "a0759f7f-62a5-5cd2-957f-e04f42f67165",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai lời công chúa chê những người đến cầu hôn.",
+      "rubric": [
+        {
+          "y": "Hai trong các lời chê: như thùng rượu, như que củi, cằm như mỏ chim chích choè",
+          "tu_khoa": [
+            "thùng rượu",
+            "que củi",
+            "mỏ chim"
+          ],
+          "goi_y": "Đọc đoạn một: người mập, người gầy và vị vua trẻ bị ví với gì?",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Người mập thì nàng bảo như thùng rượu, người gầy thì nàng bảo như que củi.",
+        "Trông kìa, cằm như mỏ chim chích choè!"
+      ],
+      "explanation": "Công chúa chê người mập như thùng rượu, người gầy như que củi, vị vua trẻ có cằm như mỏ chim chích choè. Em chỉ cần nêu hai lời chê."
+    },
+    {
+      "id": "8e6b4ed0-5581-58fc-a0d3-52ee5893cd95",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Về sống trong túp lều, công chúa đã phải làm những việc gì? Kể ra ba việc.",
+      "rubric": [
+        {
+          "y": "Ba trong các việc: nhóm bếp nấu ăn, đan sọt, kéo sợi, bán sành sứ, làm phụ bếp",
+          "tu_khoa": [
+            "nấu ăn",
+            "đan sọt",
+            "kéo sợi",
+            "sành sứ",
+            "phụ bếp"
+          ],
+          "goi_y": "Đọc đoạn ba, mỗi câu kể một việc.",
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "nàng phải tự nhóm bếp, nấu ăn",
+        "Nàng tập đan sọt, nan cứa rách tay.",
+        "Nàng tập kéo sợi, sợi làm ngón tay rớm máu."
+      ],
+      "explanation": "Công chúa phải nhóm bếp nấu ăn, đan sọt, kéo sợi, bán đồ sành sứ ngoài chợ và làm phụ bếp trong cung. Em chỉ cần nêu ba việc."
+    },
+    {
+      "id": "bda34bf6-0be7-5ad0-aabc-360571c2789c",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Câu nói “Giá ngày ấy ta đừng chê chàng!” cho thấy công chúa bắt đầu thay đổi như thế nào?",
+      "rubric": [
+        {
+          "y": "Nàng hối hận vì đã chế giễu người khác",
+          "tu_khoa": [
+            "hối hận",
+            "ân hận",
+            "hối tiếc",
+            "nuối tiếc",
+            "nhận ra lỗi",
+            "nhận ra mình sai",
+            "tự trách"
+          ],
+          "goi_y": "Từ “giá” thường mở đầu lời của người đang có tâm trạng nào?"
+        },
+        {
+          "y": "Nàng bớt kiêu ngạo, bắt đầu nhìn lại mình",
+          "tu_khoa": [
+            "bớt kiêu",
+            "nhìn lại",
+            "khiêm tốn",
+            "suy nghĩ lại",
+            "tự nhìn",
+            "không còn kiêu",
+            "trưởng thành"
+          ],
+          "goi_y": "So với cô gái cười phá lên ở đầu truyện, nàng khác ở điểm nào?"
+        }
+      ],
+      "evidence": [
+        "Giá ngày ấy ta đừng chê chàng!"
+      ],
+      "explanation": "Câu nói cho thấy công chúa đã hối hận vì từng chế giễu Vua chích choè. Đó là lúc nàng bắt đầu bớt kiêu ngạo và biết nhìn lại mình."
+    },
+    {
+      "id": "6bd36ed4-7d5c-5ec4-9c68-6f6c02017812",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Vua chích choè giả làm người hát rong và người lính say để làm gì? Từ nhân vật công chúa, truyện muốn nhắc ta điều gì?",
+      "rubric": [
+        {
+          "y": "Để công chúa trải qua khó khăn mà bỏ tính kiêu ngạo, biết quý lao động",
+          "tu_khoa": [
+            "bỏ tính kiêu",
+            "bỏ thói kiêu",
+            "dạy cho",
+            "bài học",
+            "thử thách",
+            "sửa đổi",
+            "quý lao động",
+            "hiểu nỗi khổ"
+          ],
+          "goi_y": "Đọc lời nhà vua ở đoạn cuối, rồi nói lại theo cách của em."
+        },
+        {
+          "y": "Nhắc ta không chê bai, chế giễu người khác qua vẻ ngoài",
+          "tu_khoa": [
+            "không chê bai",
+            "không chế giễu",
+            "chê bai người khác",
+            "chế giễu người khác",
+            "tôn trọng",
+            "vẻ ngoài",
+            "ngoại hình",
+            "bề ngoài"
+          ],
+          "goi_y": "Lỗi đầu tiên của công chúa là gì?"
+        },
+        {
+          "y": "Người có lỗi biết nhận ra và sửa thì được tha thứ",
+          "tu_khoa": [
+            "tha thứ",
+            "nhận lỗi",
+            "biết sửa",
+            "sửa lỗi",
+            "sửa sai",
+            "cơ hội"
+          ],
+          "goi_y": "Khi công chúa khóc và nhận sai, nhà vua đối xử thế nào?"
+        }
+      ],
+      "evidence": [
+        "Ta làm vậy để nàng bỏ thói kiêu căng."
+      ],
+      "explanation": "Nhà vua giả dạng để công chúa trải qua khó khăn, từ đó bỏ tính kiêu ngạo và biết quý lao động. Truyện nhắc ta tôn trọng mọi người, không chê bai vẻ ngoài của ai, và tin rằng người biết nhận lỗi, sửa lỗi sẽ được tha thứ."
+    },
+    {
+      "id": "18f38b18-5407-5c1d-97de-68b113fae141",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Trong lớp có bạn hay bị gọi bằng biệt danh chế giễu ngoại hình. Viết đoạn văn (khoảng 5–7 dòng) nêu suy nghĩ của em và điều em sẽ làm.",
+      "rubric": [
+        {
+          "y": "Nêu suy nghĩ: việc ấy làm bạn tổn thương, là không đúng",
+          "tu_khoa": [
+            "tổn thương",
+            "không đúng",
+            "không nên",
+            "buồn",
+            "tự ti",
+            "làm sai",
+            "việc sai",
+            "thiếu tôn trọng"
+          ],
+          "goi_y": "Nếu em là người bị gọi như thế mỗi ngày, em thấy sao?"
+        },
+        {
+          "y": "Giải thích lí do, có thể nhắc đến truyện",
+          "tu_khoa": [
+            "vì",
+            "bởi",
+            "công chúa",
+            "trong truyện",
+            "mỗi người",
+            "khác nhau"
+          ],
+          "goi_y": "Câu chuyện vừa đọc cho em lí lẽ nào?"
+        },
+        {
+          "y": "Nêu việc em sẽ làm",
+          "tu_khoa": [
+            "em sẽ",
+            "khuyên",
+            "nói với cô",
+            "thầy cô",
+            "gọi tên",
+            "xin lỗi",
+            "bênh vực"
+          ],
+          "goi_y": "Em nói gì với người trêu, làm gì để bạn bị trêu biết mình không đơn độc?"
+        }
+      ],
+      "evidence": [
+        "Từ đó ai cũng gọi chàng là Vua chích choè."
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: chế giễu ngoại hình là không đúng vì làm bạn tổn thương; lí lẽ (mỗi người mỗi khác, công chúa trong truyện cũng phải trả giá vì thói chê bai); và việc em sẽ làm, ví dụ gọi đúng tên bạn, khuyên các bạn dừng lại, báo thầy cô khi cần."
+    }
+  ]
+}

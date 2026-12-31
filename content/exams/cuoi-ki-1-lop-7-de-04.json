@@ -1,0 +1,310 @@
+{
+  "slug": "cuoi-ki-1-lop-7-de-04",
+  "mau": "cuoi-ki-1-lop-7-2026",
+  "ten": "Cuối kì I lớp 7 · Đề luyện 4",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản là thơ Nguyễn Nhược Pháp lấy từ Wikisource, câu hỏi và đáp án do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-chua-huong",
+        "title": "Chùa Hương (trích)",
+        "author": "Nguyễn Nhược Pháp",
+        "source": "Wikisource tiếng Việt (trích sáu khổ, có lược)",
+        "license": "public-domain",
+        "license_note": "Nguyễn Nhược Pháp mất năm 1938, tác phẩm đã hết thời hạn bảo hộ. Lấy từ https://vi.wikisource.org/wiki/Ch%C3%B9a_H%C6%B0%C6%A1ng. Trích các khổ 1, 2, 6, 7, 14 và 15 của bài, các khổ ở giữa đã lược. Giữ cách viết cũ của bản nguồn: “chẩy” (nay viết “chảy”). Cần đối chiếu bản in trước khi duyệt.",
+        "genre": "tho",
+        "grade": 7,
+        "body": "Hôm nay đi Chùa Hương,\nHoa cỏ mờ hơi sương.\nCùng thầy me em dậy,\nEm vấn đầu soi gương.\n\nKhăn nhỏ, đuôi gà cao,\nEm đeo giải yếm đào;\nQuần lĩnh, áo the mới,\nTay cầm nón quai thao.\n\nEm đi cùng với me.\nMe em ngồi cáng tre,\nThầy theo sau cưỡi ngựa,\nThắt lưng dài đỏ hoe.\n\nThầy me ra đi đò,\nThuyền mấp mênh bên bờ.\nEm nhìn sông nước chẩy\nĐưa cánh buồm lô nhô.\n\nRéo rắt suối đưa quanh.\nVen bờ, ngọn núi xanh,\nNhịp cầu xa nho nhỏ.\nCảnh đẹp gần như tranh.\n\nSau núi Oản, Gà, Xôi,\nBao nhiêu con khỉ ngồi.\nTới núi con Voi phục,\nCó đủ cả đầu đuôi."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "20dbae17-52fe-5aa5-9ec4-440bdfc7c705",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của đoạn trích.",
+      "rubric": [
+        {
+          "y": "Thể thơ năm chữ",
+          "tu_khoa": [
+            "năm chữ",
+            "5 chữ",
+            "năm tiếng",
+            "5 tiếng",
+            "ngũ ngôn"
+          ],
+          "goi_y": "Em đếm số chữ trong mỗi dòng thơ.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Hôm nay đi Chùa Hương,"
+      ],
+      "explanation": "Đoạn trích viết theo thể thơ năm chữ: dòng nào cũng có đúng năm chữ, bốn dòng thành một khổ."
+    },
+    {
+      "so": 2,
+      "id": "cfab5b31-1762-5b97-8918-4637d019ba3a",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ngoài biểu cảm, đoạn thơ còn dùng phương thức biểu đạt nào? Nêu một phương thức.",
+      "rubric": [
+        {
+          "y": "Tự sự hoặc miêu tả",
+          "tu_khoa": [
+            "tự sự",
+            "miêu tả"
+          ],
+          "goi_y": "Cô bé lần lượt thuật lại chuyến đi, lại vẽ ra cảnh vật bằng lời. Mỗi cách viết ấy gọi tên là gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Thầy theo sau cưỡi ngựa,",
+        "Ven bờ, ngọn núi xanh,"
+      ],
+      "explanation": "Đoạn thơ còn dùng tự sự và miêu tả (nêu một là đủ). Tự sự: kể lần lượt việc dậy sớm, lên đường, xuống đò. Miêu tả: tả trang phục, dòng sông, ngọn núi, nhịp cầu."
+    },
+    {
+      "so": 3,
+      "id": "15af082d-c150-5212-9c4e-555bc028ddb6",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm hai từ láy trong đoạn thơ.",
+      "rubric": [
+        {
+          "y": "Hai trong các từ láy: mấp mênh, lô nhô, réo rắt, nho nhỏ",
+          "tu_khoa": [
+            "mấp mênh",
+            "lô nhô",
+            "réo rắt",
+            "nho nhỏ"
+          ],
+          "goi_y": "Em đọc lại các dòng tả con thuyền, cánh buồm, tiếng suối và nhịp cầu.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Thuyền mấp mênh bên bờ.",
+        "Đưa cánh buồm lô nhô.",
+        "Réo rắt suối đưa quanh.",
+        "Nhịp cầu xa nho nhỏ."
+      ],
+      "explanation": "Các từ láy là “mấp mênh”, “lô nhô”, “réo rắt”, “nho nhỏ”. Em chỉ cần nêu hai từ."
+    },
+    {
+      "so": 4,
+      "id": "42b7eb21-8d23-5834-8a9f-23bccb3f8d12",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba chi tiết tả trang phục, cách ăn mặc của nhân vật “em” trong khổ thơ thứ hai.",
+      "rubric": [
+        {
+          "y": "Ba trong các chi tiết: khăn nhỏ, đuôi gà cao, dải yếm đào, quần lĩnh, áo the mới, nón quai thao",
+          "tu_khoa": [
+            "khăn nhỏ",
+            "đuôi gà",
+            "yếm đào",
+            "quần lĩnh",
+            "áo the",
+            "quai thao"
+          ],
+          "goi_y": "Em nhìn từ mái đầu xuống trang phục, rồi tới vật cầm trên tay.",
+          "trong_so": 1,
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Khăn nhỏ, đuôi gà cao,",
+        "Em đeo giải yếm đào;",
+        "Quần lĩnh, áo the mới,",
+        "Tay cầm nón quai thao."
+      ],
+      "explanation": "Có thể chọn ba trong các chi tiết: khăn nhỏ, tóc đuôi gà cao, dải yếm đào, quần lĩnh, áo the mới, nón quai thao. Đó là bộ trang phục đẹp của cô gái miền Bắc xưa khi đi lễ chùa."
+    },
+    {
+      "so": 5,
+      "id": "6f3ce978-d7b1-5c54-b4c5-38af9a0134c5",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ so sánh trong hai dòng thơ: “Nhịp cầu xa nho nhỏ. / Cảnh đẹp gần như tranh.”",
+      "rubric": [
+        {
+          "y": "Chỉ ra: cảnh đẹp trên đường tới chùa được ví với bức tranh",
+          "tu_khoa": [
+            "bức tranh",
+            "ví với tranh",
+            "như tranh vẽ",
+            "với tranh"
+          ],
+          "goi_y": "Từ “như” đứng giữa hai sự vật nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Gợi vẻ đẹp hài hoà, nên thơ của núi, suối, cầu",
+          "tu_khoa": [
+            "hài hoà",
+            "nên thơ",
+            "thơ mộng",
+            "hữu tình",
+            "tuyệt đẹp",
+            "yên bình",
+            "thanh bình"
+          ],
+          "goi_y": "Núi, suối, nhịp cầu đặt cạnh nhau tạo nên vẻ đẹp thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Bộc lộ sự ngỡ ngàng, thích thú của cô bé trước cảnh lạ",
+          "tu_khoa": [
+            "ngỡ ngàng",
+            "thích thú",
+            "say mê",
+            "ngạc nhiên",
+            "trầm trồ",
+            "yêu thiên nhiên",
+            "say sưa"
+          ],
+          "goi_y": "Người thốt lên câu ấy là một cô bé lần đầu đi xa. Cô đang có cảm xúc gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Nhịp cầu xa nho nhỏ.",
+        "Cảnh đẹp gần như tranh."
+      ],
+      "explanation": "Phép so sánh: cảnh trên đường tới chùa được ví với một bức tranh (“gần như tranh”). So sánh ấy gợi vẻ hài hoà, nên thơ của núi, suối, cầu, đồng thời cho thấy cô bé ngỡ ngàng, thích thú trước cảnh lạ."
+    },
+    {
+      "so": 6,
+      "id": "765a3b33-56ae-5f16-a289-6e6443358fad",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hình ảnh cô bé dậy sớm, “vấn đầu soi gương” gợi cho em điều gì? Từ đó, nêu nội dung chính của đoạn thơ.",
+      "rubric": [
+        {
+          "y": "Hình ảnh ấy gợi tâm trạng háo hức, vui mừng của cô bé trước chuyến đi",
+          "tu_khoa": [
+            "háo hức",
+            "náo nức",
+            "hồi hộp",
+            "vui mừng",
+            "mong chờ",
+            "hào hứng",
+            "nôn nao"
+          ],
+          "goi_y": "Vì sao cô dậy từ lúc còn sương và chăm chút mình kĩ như thế?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nội dung chính: chuyến đi lễ chùa Hương cùng cha mẹ qua cái nhìn hồn nhiên của cô bé",
+          "tu_khoa": [
+            "hồn nhiên",
+            "trong sáng",
+            "trong trẻo",
+            "ngây thơ",
+            "đi lễ chùa",
+            "chuyến đi",
+            "trẩy hội"
+          ],
+          "goi_y": "Đoạn thơ kể việc gì, qua con mắt của ai? Con mắt ấy có nét gì đáng yêu?",
+          "trong_so": 1
+        },
+        {
+          "y": "Vẻ đẹp của thiên nhiên và nếp sinh hoạt xưa",
+          "tu_khoa": [
+            "thiên nhiên",
+            "phong cảnh",
+            "cảnh vật",
+            "nét đẹp xưa",
+            "văn hoá",
+            "truyền thống",
+            "phong tục"
+          ],
+          "goi_y": "Bên cạnh con người, đoạn thơ còn cho em ngắm những gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Em vấn đầu soi gương.",
+        "Cảnh đẹp gần như tranh."
+      ],
+      "explanation": "Hình ảnh ấy gợi sự háo hức của cô bé trước chuyến đi. Nội dung chính: đoạn thơ kể lại chuyến đi lễ chùa Hương cùng cha mẹ qua cái nhìn hồn nhiên của cô bé, qua đó ca ngợi vẻ đẹp thiên nhiên và nếp sinh hoạt xưa."
+    },
+    {
+      "so": 7,
+      "id": "e8c3094e-8a8e-53f1-b2ab-65b83f7a9e5a",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn (khoảng 5–7 dòng) ghi lại cảm xúc của em sau khi đọc đoạn thơ trên.",
+      "rubric": [
+        {
+          "y": "Nêu được cảm xúc của em về đoạn thơ",
+          "tu_khoa": [
+            "yêu thích",
+            "rất thích",
+            "thích thú",
+            "vui tươi",
+            "xúc động",
+            "bồi hồi",
+            "thú vị",
+            "ấn tượng"
+          ],
+          "goi_y": "Đi theo cô bé qua sáu khổ thơ, em thấy trong lòng ra sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Chỉ ra từ ngữ, hình ảnh gợi nên cảm xúc ấy",
+          "tu_khoa": [
+            "hình ảnh",
+            "câu thơ",
+            "dòng thơ",
+            "chi tiết",
+            "từ láy",
+            "so sánh"
+          ],
+          "goi_y": "Chỗ nào làm em thấy rõ nhất cái đẹp hoặc nét đáng yêu của đoạn thơ?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ với một chuyến đi hoặc nét đẹp truyền thống mà em biết",
+          "tu_khoa": [
+            "em từng",
+            "em nhớ",
+            "quê em",
+            "gia đình em",
+            "em sẽ",
+            "ngày nay",
+            "giữ gìn"
+          ],
+          "goi_y": "Em đã có chuyến đi nào cùng gia đình chưa? Điều gì trong đó đáng nhớ?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Hôm nay đi Chùa Hương,",
+        "Đưa cánh buồm lô nhô."
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: cảm xúc của em (ví dụ thích thú, vui tươi), hình ảnh gợi cảm xúc ấy (ví dụ cô bé “vấn đầu soi gương”) và một liên hệ với chuyến đi hay nét đẹp truyền thống em biết."
+    }
+  ]
+}

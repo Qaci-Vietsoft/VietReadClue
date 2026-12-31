@@ -1,0 +1,225 @@
+{
+  "slug": "ha-noi-2026-de-08",
+  "mau": "ha-noi-2026",
+  "ten": "Vào 10 theo mẫu Hà Nội · Đề luyện 8",
+  "ky_thi": "vao_10",
+  "ghi_chu": "Đề nháp: văn bản là tác phẩm thật đã công bố, câu hỏi và đáp án do AI soạn theo khung rút từ đề thật, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-cuoi-thang-ba",
+        "title": "Cuối tháng ba",
+        "author": "Nguyễn Bính",
+        "source": "Thơ Nguyễn Bính, https://vi.wikisource.org/wiki/Cuối_tháng_ba",
+        "license": "public-domain",
+        "license_note": "Tác giả mất năm 1966, đã quá 50 năm. Chép từ Wikisource, cần đối chiếu bản in.",
+        "genre": "tho",
+        "grade": 9,
+        "in_textbook": false,
+        "body": "Chưa hè, trời đã nắng chang chang,\nTu hú vừa kêu, vải đã vàng,\nHoa gạo tàn đi, cho sắc đỏ\nNhập vào sắc đỏ của hoa xoan.\n\nMặt hồ vua đúc khối tiền sen\nBươm bướm đông như đám rước đèn\nỞ bãi cỏ non mà lộng gió\nBắt đầu có những cánh diều lên.\n\nKhoá hội chùa Hương đã đóng rồi.\nHội đền Hùng nữa, đám thôn tôi.\nThôi tôi vào đám hai ngày chẵn\nChỉ có chèo không, nhưng cũng vui.\n\nMọi làng đặt mã, lễ kỳ yên\nMũ với hình nhân, ngựa với thuyền\nCho khỏi bà Nàng đi rắc đậu\nQuan Ôn bắt lính, khổ dân hiền.\n\nĐường lên chợ tỉnh, xa tăm tắp...\nNắng mới, ôi chao, cát bụi mù,\nCác chị trong làng đi bán lụa\nGiắt đầu từng nắm lá hương nhu.\n\nTất cả mùa xuân rộn rã đi\nXa xôi, người có nhớ thương gì?\nSông xưa chảy mãi làm đôi ngả\nTa biết xuân nhau có một thì!",
+        "questions": []
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "e3c9240c-c78f-5e8b-bf3d-7d46d16c1022",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Thể thơ bảy chữ (thất ngôn)",
+          "tu_khoa": [
+            "bảy chữ",
+            "7 chữ",
+            "thất ngôn"
+          ],
+          "goi_y": "Em đếm số tiếng trong vài dòng thơ bất kì.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chưa hè, trời đã nắng chang chang,"
+      ],
+      "explanation": "Mỗi dòng thơ có bảy tiếng nên bài thơ thuộc thể bảy chữ."
+    },
+    {
+      "so": 2,
+      "id": "03c9d3e0-0308-5001-aced-fa064fa5dbfe",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba hình ảnh báo hiệu mùa hè đang đến trong hai khổ thơ đầu.",
+      "rubric": [
+        {
+          "y": "Ba trong các hình ảnh: nắng chang chang, tu hú kêu, vải vàng, hoa gạo tàn, hoa xoan đỏ, sen, bươm bướm, cánh diều",
+          "tu_khoa": [
+            "nắng chang chang",
+            "tu hú",
+            "vải",
+            "hoa gạo",
+            "hoa xoan",
+            "sen",
+            "bươm bướm",
+            "cánh diều"
+          ],
+          "goi_y": "Em nhìn lên trời, rồi nhìn vườn cây, mặt hồ và bãi cỏ trong hai khổ ấy.",
+          "trong_so": 1,
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Tu hú vừa kêu, vải đã vàng,",
+        "Mặt hồ vua đúc khối tiền sen"
+      ],
+      "explanation": "Có thể chọn ba trong các hình ảnh: nắng chang chang, tu hú kêu, vải đã vàng, hoa gạo tàn, sắc đỏ hoa xoan, sen trên mặt hồ, bươm bướm, cánh diều."
+    },
+    {
+      "so": 3,
+      "id": "90b9efb3-076b-5bdc-a288-138327126552",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ trong dòng thơ “Bươm bướm đông như đám rước đèn”.",
+      "rubric": [
+        {
+          "y": "So sánh đàn bươm bướm với đám rước đèn",
+          "tu_khoa": [
+            "so sánh",
+            "ví bươm bướm"
+          ],
+          "goi_y": "Từ “như” trong dòng thơ nối hai sự vật nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Gợi cảnh đông vui, rực rỡ, nhộn nhịp như ngày hội và niềm thích thú của người ngắm cảnh",
+          "tu_khoa": [
+            "đông vui",
+            "rực rỡ",
+            "nhộn nhịp",
+            "tưng bừng",
+            "rộn ràng",
+            "ngày hội",
+            "sinh động",
+            "náo nức"
+          ],
+          "goi_y": "Đêm rước đèn thường có màu sắc và không khí ra sao?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Bươm bướm đông như đám rước đèn"
+      ],
+      "explanation": "Nhà thơ so sánh bươm bướm với đám rước đèn. Cách nói ấy làm cảnh cuối xuân hiện lên rực rỡ, nhộn nhịp như ngày hội, cho thấy cái nhìn yêu đời của người viết."
+    },
+    {
+      "so": 4,
+      "id": "3165a7d3-fa73-5622-9aa8-924b9d87426b",
+      "origin": "ai",
+      "dang": "nghia_tu_cau",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu thế nào về hai dòng thơ cuối: “Sông xưa chảy mãi làm đôi ngả / Ta biết xuân nhau có một thì!”?",
+      "rubric": [
+        {
+          "y": "Con người chia xa nhau, như dòng sông rẽ về hai phía",
+          "tu_khoa": [
+            "chia xa",
+            "chia li",
+            "chia ly",
+            "xa nhau",
+            "xa cách",
+            "cách xa",
+            "mỗi người một nơi"
+          ],
+          "goi_y": "Dòng sông tách làm hai gợi chuyện gì giữa “ta” và “nhau”?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tuổi xuân, tình cảm đẹp chỉ đến một lần nên đáng tiếc, đáng quý",
+          "tu_khoa": [
+            "một lần",
+            "ngắn ngủi",
+            "không trở lại",
+            "không quay lại",
+            "tiếc nuối",
+            "nuối tiếc",
+            "trân trọng",
+            "qua đi"
+          ],
+          "goi_y": "Chữ “thì” ở đây nói về quãng nào của đời người, và quãng ấy có lặp lại được không?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Sông xưa chảy mãi làm đôi ngả",
+        "Ta biết xuân nhau có một thì!"
+      ],
+      "explanation": "Hình ảnh dòng sông chia đôi ngả gợi sự xa cách. Mùa xuân của đất trời còn quay lại, còn tuổi xuân của con người chỉ có một lần, vì vậy câu thơ vừa nuối tiếc vừa nhắc ta trân trọng."
+    },
+    {
+      "so": 5,
+      "id": "f3a8630a-394f-5141-b8ed-3e351e981bd3",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ lời thơ “Ta biết xuân nhau có một thì!”, hãy viết đoạn văn (khoảng 5–7 dòng) trình bày suy nghĩ của em về việc trân trọng những năm tháng tuổi trẻ.",
+      "rubric": [
+        {
+          "y": "Nêu suy nghĩ: tuổi trẻ đẹp, ngắn và cần được trân trọng",
+          "tu_khoa": [
+            "quý giá",
+            "đáng quý",
+            "ngắn ngủi",
+            "không trở lại",
+            "đẹp nhất",
+            "một lần",
+            "không lãng phí"
+          ],
+          "goi_y": "Vì sao người ta hay tiếc khi quãng đời này đã qua?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lí giải: đó là lúc có sức khoẻ, ước mơ, thời gian để học và gắn bó với người thân, bạn bè",
+          "tu_khoa": [
+            "sức khoẻ",
+            "sức khỏe",
+            "ước mơ",
+            "học tập",
+            "học hỏi",
+            "trải nghiệm",
+            "bạn bè",
+            "gia đình"
+          ],
+          "goi_y": "Ở tuổi này em có những điều gì mà người lớn hay ao ước?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nêu việc làm của bản thân",
+          "tu_khoa": [
+            "em sẽ",
+            "bản thân em",
+            "mỗi ngày",
+            "kế hoạch",
+            "chăm chỉ",
+            "dành thời gian"
+          ],
+          "goi_y": "Từ tuần này em có thể đổi một thói quen nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Ta biết xuân nhau có một thì!"
+      ],
+      "explanation": "Đoạn viết cần nêu được giá trị của tuổi trẻ, giải thích vì sao phải trân trọng và liên hệ với việc làm cụ thể của em."
+    }
+  ]
+}

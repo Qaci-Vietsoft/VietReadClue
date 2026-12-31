@@ -83,9 +83,9 @@ pub enum AttemptError {
 impl AttemptError {
     pub fn message(self) -> &'static str {
         match self {
-            AttemptError::Expired => "Mã lần làm đã hết hạn (24 giờ). Em hãy làm lại bài từ đầu.",
-            AttemptError::WrongPassage => "Mã lần làm không thuộc bài này.",
-            AttemptError::Malformed | AttemptError::BadSignature => "Mã lần làm không hợp lệ. Em hãy nộp bài trước rồi mới sửa.",
+            AttemptError::Expired => "Lượt sửa này đã hết hạn sau 24 giờ. Em làm lại bài để được sửa tiếp nhé.",
+            AttemptError::WrongPassage => "Lượt sửa này không thuộc bài em đang mở. Em làm lại bài để được sửa tiếp nhé.",
+            AttemptError::Malformed | AttemptError::BadSignature => "Lượt sửa này không còn dùng được. Em làm lại bài để được sửa tiếp nhé.",
         }
     }
 }
