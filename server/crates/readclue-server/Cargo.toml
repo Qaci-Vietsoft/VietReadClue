@@ -13,6 +13,10 @@ name = "seed"
 path = "src/bin/seed.rs"
 
 [[bin]]
+name = "thu-tieng"
+path = "src/bin/thu_tieng.rs"
+
+[[bin]]
 name = "eval-grading"
 path = "src/bin/eval_grading.rs"
 

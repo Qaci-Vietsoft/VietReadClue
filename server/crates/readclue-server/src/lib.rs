@@ -49,7 +49,7 @@ use sqlx::PgPool;
 pub use error::ApiError;
 pub use grade_cache::GradeCache;
 pub use model_budget::{BudgetConfig, ModelBudget};
-pub use routes::Tutor;
+pub use routes::{clip_key, lines_to_record, Tutor};
 
 #[derive(Clone)]
 pub struct AppState {

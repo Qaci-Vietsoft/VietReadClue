@@ -152,6 +152,55 @@ static HINT_LINES: LazyLock<Vec<String>> = LazyLock::new(|| {
     out
 });
 
+/// Tách một lời thành từng câu, đúng như web tách để cô nói từng câu một (`sentencesOf` ở `web/src/giang.ts`).
+fn say_by_say(text: &str) -> Vec<String> {
+    let (mut out, mut cur, mut ended) = (Vec::new(), String::new(), false);
+    for c in text.chars() {
+        let end = matches!(c, '.' | '!' | '?');
+        if c == '\n' || ended && !end {
+            out.push(std::mem::take(&mut cur));
+        }
+        ended = end && !cur.is_empty();
+        if c != '\n' && (!end || ended) {
+            cur.push(c);
+        }
+    }
+    out.push(cur);
+    out.iter().map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect()
+}
+
+/// Điền các chỗ trống trong lời soạn sẵn; còn sót chỗ nào thì trả `None`.
+fn put(mau: &str, phan: &str, a: Option<usize>, b: usize) -> Option<String> {
+    let s = mau.replace("{cô}", "cô").replace("{Cô}", "Cô").replace("{phan}", phan).replace("{b}", &b.to_string());
+    let s = a.map_or(s.clone(), |a| s.replace("{a}", &a.to_string()));
+    (!s.contains('{')).then_some(s)
+}
+
+/// Những lời câu hỏi nào cũng có thể gặp, để thu tiếng sẵn: khen, câu dẫn, cách đọc và cách viết theo dạng câu.
+pub fn common_lines() -> Vec<String> {
+    let mut out: Vec<String> = PRAISE.iter().chain(&PRAISE_FIXED).chain(&[opening(TrangThai::DaSua), opening(TrangThai::BoSua), opening(TrangThai::Chot)]).map(|s| s.to_string()).collect();
+    for unit in ["dòng", "câu"] {
+        for phan in ["khổ", "đoạn"] {
+            out.extend(HINT_LINES.iter().filter_map(|m| put(&m.replace("{dong}", unit), phan, None, 0)));
+        }
+    }
+    out.iter().flat_map(|l| say_by_say(l)).collect()
+}
+
+/// Lời cô lúc em còn được sửa mà chỉ câu này mới có: chỉ đoạn cần đọc lại, đếm ý đã nêu, và gợi ý của từng ý.
+pub fn hint_lines(is_poem: bool, para: Option<usize>, points: usize, goi_y: &[String]) -> Vec<String> {
+    let phan = if is_poem { "khổ" } else { "đoạn" };
+    let mut out = Vec::new();
+    for mau in HINT_LINES.iter().filter(|m| m.contains("{a}")) {
+        if mau.contains("{b}") {
+            out.extend((1..points).filter_map(|a| put(mau, phan, Some(a), points)));
+        } else if para.is_some() {
+            out.extend(put(mau, phan, para, points));
+        }
+    }
+    out.iter().chain(goi_y).flat_map(|l| say_by_say(l)).collect()
+}
+
 /// `loi` có đúng là `mau` đã điền chỗ trống không. Mỗi chỗ trống chỉ nhận vài từ định sẵn hoặc số có một, hai chữ số.
 fn fits(mau: &str, loi: &str) -> bool {
     let Some((before, rest)) = mau.split_once('{') else { return mau == loi };
@@ -217,6 +266,36 @@ mod tests {
         let p = parts(long);
         assert!(p.len() > 1 && p.iter().all(|x| x.chars().count() <= MAX + 20), "{p:?}");
         assert_eq!(p.join(" "), long);
+    }
+
+    #[test]
+    fn tach_loi_giong_het_web() {
+        for (text, want) in [
+            ("Một câu. Hai câu? Ba!", vec!["Một câu.", "Hai câu?", "Ba!"]),
+            ("“Theo em …, vì trong bài có chi tiết …. Nếu là em, em sẽ …”.", vec!["“Theo em …, vì trong bài có chi tiết ….", "Nếu là em, em sẽ …”."]),
+            ("Vì sao?! Em nghĩ xem", vec!["Vì sao?!", "Em nghĩ xem"]),
+            ("Ai nói “không?” vậy", vec!["Ai nói “không?", "” vậy"]),
+            ("\n .Dòng một\nDòng hai", vec![".", "Dòng một", "Dòng hai"]),
+            ("", vec![]),
+        ] {
+            assert_eq!(say_by_say(text), want, "{text}");
+        }
+    }
+
+    /// Lời đã liệt kê để thu tiếng thì máy chủ phải chịu đọc; không còn chỗ trống nào sót lại.
+    #[test]
+    fn loi_can_thu_deu_duoc_phep_doc() {
+        let goi_y = ["Người kể xưng gì? Em tìm từ xưng hô.".to_string()];
+        let hints = hint_lines(true, Some(2), 3, &goi_y);
+        for loi in ["Cô khoanh khổ 2 trong bài rồi.", "Em nêu được 2 trong 3 ý rồi.", "Người kể xưng gì?"] {
+            assert!(hints.iter().any(|l| l == loi), "thiếu {loi}: {hints:?}");
+        }
+        let common = common_lines();
+        for loi in ["Em nhìn dòng này, căn cứ nằm ở đây.", "Cả câu này nữa.", "Em bấm gợi ý 1, cô khoanh đoạn cần đọc lại cho em.", "Mình cùng xem đáp án nhé."] {
+            assert!(common.iter().any(|l| l == loi), "thiếu {loi}");
+        }
+        assert!(hints.iter().chain(&common).all(|l| !l.contains(['{', '}'])));
+        assert!(hints.iter().all(|l| may_say(l, &goi_y)));
     }
 
     #[test]

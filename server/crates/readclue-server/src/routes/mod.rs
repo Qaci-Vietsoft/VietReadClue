@@ -11,6 +11,7 @@
 
 mod attention;
 mod classroom;
+mod clips;
 mod consent;
 mod exam;
 mod exam_bank;
@@ -28,6 +29,7 @@ mod tutor;
 use classroom::*;
 use exam::*;
 use exam_bank::*;
+pub use clips::{clip_key, lines_to_record};
 pub use tutor::Tutor;
 pub(crate) use gradebook::save_items;
 use gradebook::*;
@@ -251,13 +253,15 @@ async fn health(State(state): State<AppState>) -> (StatusCode, Json<Value>) {
             false
         }
     };
+    // Không có máy đọc thì cô vẫn đọc được những lời đã thu sẵn.
+    let read = state.tutor.voice.is_some() || db && sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM voice_clips)").fetch_one(&state.pool).await.unwrap_or(false);
     let ai_grading = state.ai_grading && state.gateway.is_some();
     let auth = state.auth.as_deref().map(|a| a.kind());
     let status = if db { StatusCode::OK } else { StatusCode::SERVICE_UNAVAILABLE };
     let body = json!({
         "ok": db, "db": db, "model": state.gateway.is_some(), "ai_grading": ai_grading, "auth": auth,
         "demo": state.demo, "version": &*state.version,
-        "tutor": state.tutor.on && state.gateway.is_some(), "voice": state.tutor.voice.is_some(),
+        "tutor": state.tutor.on && state.gateway.is_some(), "voice": state.tutor.voice.is_some(), "doc_loi_chua": read,
     });
     (status, Json(body))
 }

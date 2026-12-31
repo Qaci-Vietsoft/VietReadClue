@@ -398,13 +398,18 @@ fn as_mp3(mp3: Vec<u8>) -> Response {
 /// Tăng số này khi đổi máy đọc, để tiếng cũ thôi dùng.
 const VOICE_REV: u8 = 1;
 
+pub(super) fn clip_key(giong: &str, loi: &str) -> String {
+    hex::encode(Sha256::digest(format!("{VOICE_REV}|{giong}|{loi}")))
+}
+
 /// Như [`mp3`], cho lời dùng chung của mọi học sinh (lời soạn sẵn, lời giải trong kho): đọc một lần rồi giữ tiếng lại.
-/// Không dùng cho lời trả lời riêng một em.
-pub(super) async fn mp3_kept(state: &AppState, voice: &Voice, giong: &str, loi: &str) -> Result<Response, ApiError> {
-    let khoa = hex::encode(Sha256::digest(format!("{VOICE_REV}|{giong}|{loi}")));
+/// Không có máy đọc thì chỉ phát tiếng đã thu sẵn. Không dùng cho lời trả lời riêng một em.
+pub(super) async fn mp3_kept(state: &AppState, giong: &str, loi: &str) -> Result<Response, ApiError> {
+    let khoa = clip_key(giong, loi);
     if let Some(mp3) = sqlx::query_scalar::<_, Vec<u8>>("SELECT mp3 FROM voice_clips WHERE khoa = $1").bind(&khoa).fetch_optional(&state.pool).await? {
         return Ok(as_mp3(mp3));
     }
+    let voice = state.tutor.voice.as_ref().ok_or_else(|| ApiError::not_found("Lời này chưa thu tiếng."))?;
     let mp3 = read(voice, giong, loi).await?;
     sqlx::query("INSERT INTO voice_clips (khoa, mp3) VALUES ($1, $2) ON CONFLICT (khoa) DO NOTHING").bind(&khoa).bind(&mp3).execute(&state.pool).await?;
     Ok(as_mp3(mp3))

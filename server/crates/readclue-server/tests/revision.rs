@@ -376,7 +376,9 @@ async fn co_chi_doc_loi_cua_cau_da_chot() {
     }
 
     let (_, r) = app.call("POST", &format!("/api/passages/{pid}/reveal"), Some(json!({"lan_lam": token(&first), "question_ids": [q[3]]})), &[]).await;
+    let can_thu = readclue_server::lines_to_record(&db.pool, false).await.unwrap();
     for (i, l) in result(&r, &q[3])["loi_co"].as_array().unwrap().iter().enumerate() {
+        assert!(can_thu.contains(l["loi"].as_str().unwrap()), "chưa liệt kê để thu tiếng: {}", l["loi"]);
         let mut ask = read(token(&r), i);
         ask["giai"] = result(&r, &q[3])["giai"].clone();
         // Lần hai lấy tiếng đã giữ, vẫn đúng lời.
@@ -387,6 +389,15 @@ async fn co_chi_doc_loi_cua_cau_da_chot() {
     }
     let (status, _) = app.call("POST", &path, Some(read(token(&r), 99)), &[]).await;
     assert_eq!(status, StatusCode::NOT_FOUND);
+    // Máy chủ không có máy đọc vẫn phát được tiếng đã giữ; lời chưa thu thì báo không có, em chỉ đọc chữ.
+    let quiet = App::new(db.pool.clone());
+    let mut kept = read(token(&r), 0);
+    kept["giai"] = result(&r, &q[3])["giai"].clone();
+    assert_eq!(quiet.call("POST", &path, Some(kept.clone()), &[]).await.0, StatusCode::OK);
+    assert_eq!(quiet.call("GET", "/api/health", None, &[]).await.1["doc_loi_chua"], true);
+    sqlx::query("DELETE FROM voice_clips").execute(&db.pool).await.unwrap();
+    assert_eq!(quiet.call("POST", &path, Some(kept), &[]).await.0, StatusCode::NOT_FOUND);
+    assert_eq!(quiet.call("GET", "/api/health", None, &[]).await.1["doc_loi_chua"], false);
     let (status, _) = app.call("POST", &path, Some(read("sai".into(), 0)), &[]).await;
     assert_eq!(status, StatusCode::BAD_REQUEST);
     db.drop().await;

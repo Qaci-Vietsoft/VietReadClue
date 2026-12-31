@@ -89,7 +89,7 @@ export function standAt({ steps, ring }: Pick<Lesson, "steps" | "ring">, k: numb
 export function CoGiang({ box, lesson, onReach, onBack }: { box: RefObject<HTMLElement>; lesson: Lesson; onReach: (id: string, k: number) => void; onBack?: () => void }) {
   const { setAloud, hush, setGuide } = useCompanion();
   const { voice } = useVoice();
-  const { voice: canSpeak } = useServerStatus();
+  const { readsAloud: canSpeak } = useServerStatus();
   const { say, stop, now, waiting } = useSpeech();
   const [at, setAt] = useState({ id: lesson.id, k: 0, run: 0 });
   const { k, run } = at.id === lesson.id ? at : { k: 0, run: 0 };

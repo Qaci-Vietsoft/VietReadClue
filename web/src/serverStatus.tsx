@@ -18,6 +18,8 @@ export interface ServerStatus {
   /** Hỏi cô ảo được không, và có máy đọc, máy nghe không. */
   tutor: boolean;
   voice: boolean;
+  /** Cô đọc được lời chữa bài thành tiếng: có máy đọc, hoặc lời đã thu sẵn trong kho. */
+  readsAloud: boolean;
   retry: () => void;
 }
 
@@ -25,14 +27,14 @@ export const SLOW_MS = 2_000;
 export const RETRY_MS = 3_000;
 export const GIVE_UP_MS = 60_000;
 
-const Ctx = createContext<ServerStatus>({ phase: "ready", demo: false, tutor: false, voice: false, retry: () => undefined });
+const Ctx = createContext<ServerStatus>({ phase: "ready", demo: false, tutor: false, voice: false, readsAloud: false, retry: () => undefined });
 
 export const useServerStatus = () => useContext(Ctx);
 
 export function ServerStatusProvider({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<ServerPhase>("checking");
   const [demo, setDemo] = useState(false);
-  const [extra, setExtra] = useState({ tutor: false, voice: false });
+  const [extra, setExtra] = useState({ tutor: false, voice: false, readsAloud: false });
   const [round, setRound] = useState(0);
 
   useEffect(() => {
@@ -46,7 +48,7 @@ export function ServerStatusProvider({ children }: { children: ReactNode }) {
         .then((h) => {
           if (!alive) return;
           setDemo(h.demo === true);
-          setExtra({ tutor: h.tutor === true, voice: h.voice === true });
+          setExtra({ tutor: h.tutor === true, voice: h.voice === true, readsAloud: h.doc_loi_chua ?? h.voice === true });
           setPhase("ready");
         })
         .catch(() => {
