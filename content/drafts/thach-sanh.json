@@ -1,0 +1,227 @@
+{
+  "slug": "thach-sanh",
+  "title": "Thạch Sanh",
+  "author": "Truyện cổ tích, nhóm ReadClue kể lại",
+  "source": "Truyện cổ tích Việt Nam",
+  "license": "original",
+  "license_note": "AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Cốt truyện là truyện cổ tích dân gian, lời kể do nhóm viết mới và rút gọn. Không chép bản kể trong sách giáo khoa.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "truyen",
+  "grade": 6,
+  "in_textbook": true,
+  "body": "Thạch Sanh mồ côi, sống một mình dưới gốc đa, gia tài chỉ có chiếc rìu của cha. Lý Thông, người bán rượu, thấy chàng khoẻ mạnh liền rủ kết nghĩa anh em để có thêm người làm.\nTrong vùng có con chằn tinh, mỗi năm dân phải nộp cho nó một mạng người. Đến lượt mình, Lý Thông nói dối là bận cất rượu, nhờ Thạch Sanh đi canh miếu thay. Đêm ấy, chàng đánh nhau với chằn tinh và hạ được nó. Lý Thông lại doạ rằng đó là con vật vua nuôi, giục chàng trốn đi, rồi đem đầu quái vật nộp vua lĩnh thưởng.\nÍt lâu sau, công chúa bị đại bàng bắt về hang sâu. Thạch Sanh xuống hang, giết đại bàng, cứu nàng. Công chúa vừa được kéo lên, Lý Thông liền sai lấp kín cửa hang. Chàng lần tìm lối khác, cứu được con trai vua Thuỷ Tề và được tặng một cây đàn thần.\nRồi Thạch Sanh bị vu oan, phải vào ngục. Ngồi trong ngục tối, chàng gảy đàn. Công chúa từ ngày về cung không nói một lời, nghe tiếng đàn bỗng bật nói, xin vua cho gọi người gảy đàn. Nỗi oan được giải. Vua giao mẹ con Lý Thông cho chàng xét xử, chàng tha cho họ về quê, nhưng giữa đường họ bị sét đánh.\nThạch Sanh cưới công chúa. Hoàng tử các nước láng giềng tức giận kéo quân sang đánh. Chàng lại gảy đàn, quân lính nghe mà rời rã chân tay, chẳng ai muốn cầm gươm nữa. Chàng dọn một niêu cơm nhỏ mời họ. Họ cười chê niêu bé, nhưng ăn mãi, ăn mãi, niêu cơm vẫn đầy. Quân lính cúi đầu cảm tạ rồi kéo nhau về nước.",
+  "questions": [
+    {
+      "id": "adc99d95-d291-5bd8-9403-9e0fdaef2012",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai việc Lý Thông đã làm để lừa hoặc hại Thạch Sanh.",
+      "rubric": [
+        {
+          "y": "Hai trong các việc: nói dối để Thạch Sanh đi canh miếu thay; doạ chằn tinh là con vật vua nuôi rồi cướp công; sai lấp kín cửa hang",
+          "tu_khoa": [
+            "canh miếu",
+            "vua nuôi",
+            "lấp kín"
+          ],
+          "goi_y": "Em đọc lại đoạn hai và đoạn ba, tìm những việc làm của người anh kết nghĩa.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "nhờ Thạch Sanh đi canh miếu thay",
+        "Lý Thông lại doạ rằng đó là con vật vua nuôi",
+        "Lý Thông liền sai lấp kín cửa hang"
+      ],
+      "explanation": "Lý Thông lừa Thạch Sanh đi canh miếu thay mình; doạ chằn tinh là con vật vua nuôi để đuổi chàng đi rồi cướp công; sai lấp kín cửa hang để hại chàng. Em chỉ cần nêu hai việc."
+    },
+    {
+      "id": "7222bc11-0628-5052-87a7-8f0aa7156295",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Thạch Sanh có cây đàn thần nhờ đâu? Khi chàng gảy đàn trong ngục, điều gì đã xảy ra?",
+      "rubric": [
+        {
+          "y": "Chàng được tặng đàn vì cứu con trai vua Thuỷ Tề",
+          "tu_khoa": [
+            "thuỷ tề",
+            "cứu con trai vua"
+          ],
+          "goi_y": "Đọc câu cuối đoạn ba."
+        },
+        {
+          "y": "Công chúa nghe đàn thì bật nói, nhờ đó nỗi oan được giải",
+          "tu_khoa": [
+            "bật nói",
+            "nói được",
+            "cất tiếng nói",
+            "giải oan",
+            "được giải"
+          ],
+          "goi_y": "Từ ngày về cung, công chúa thế nào? Nghe đàn thì sao?"
+        }
+      ],
+      "evidence": [
+        "cứu được con trai vua Thuỷ Tề và được tặng một cây đàn thần",
+        "nghe tiếng đàn bỗng bật nói"
+      ],
+      "explanation": "Thạch Sanh được tặng cây đàn vì cứu con trai vua Thuỷ Tề. Tiếng đàn trong ngục làm công chúa đang câm lặng bỗng bật nói, nhờ vậy nỗi oan của chàng được giải."
+    },
+    {
+      "id": "780eabc2-55d9-55a8-943b-8633a938fd13",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Tìm điểm trái ngược giữa hai nhân vật Thạch Sanh và Lý Thông. Người xưa đặt họ cạnh nhau để làm gì?",
+      "rubric": [
+        {
+          "y": "Thạch Sanh thật thà, dũng cảm, giàu lòng vị tha",
+          "tu_khoa": [
+            "thật thà",
+            "dũng cảm",
+            "tốt bụng",
+            "vị tha",
+            "nhân hậu",
+            "ngay thẳng",
+            "hiền lành"
+          ],
+          "goi_y": "Cứu người, bị hại vẫn tha thứ: đó là người thế nào?"
+        },
+        {
+          "y": "Lý Thông gian xảo, ích kỉ, vong ơn",
+          "tu_khoa": [
+            "gian xảo",
+            "xảo trá",
+            "ích kỉ",
+            "độc ác",
+            "tham lam",
+            "vong ơn",
+            "lừa lọc",
+            "dối trá"
+          ],
+          "goi_y": "Hết lừa đến cướp công của người cứu mình: đó là người thế nào?"
+        },
+        {
+          "y": "Làm nổi bật cái thiện, gửi niềm tin ở hiền gặp lành, ác giả ác báo",
+          "tu_khoa": [
+            "cái thiện",
+            "thiện và ác",
+            "thiện thắng ác",
+            "ở hiền gặp lành",
+            "ác giả ác báo",
+            "công bằng",
+            "công lí"
+          ],
+          "goi_y": "Kết cục của mỗi người nói lên mong ước nào của nhân dân?"
+        }
+      ],
+      "evidence": [
+        "chàng tha cho họ về quê, nhưng giữa đường họ bị sét đánh"
+      ],
+      "explanation": "Thạch Sanh thật thà, dũng cảm, vị tha; Lý Thông gian xảo, ích kỉ, vong ơn. Đặt hai nhân vật đối lập nhau, người xưa làm nổi bật cái thiện và gửi gắm niềm tin ở hiền gặp lành, ác giả ác báo."
+    },
+    {
+      "id": "7b1741d3-0072-54d1-b6b1-40cf446b8df2",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chi tiết niêu cơm nhỏ mà quân lính “ăn mãi, ăn mãi, niêu cơm vẫn đầy” có ý nghĩa gì?",
+      "rubric": [
+        {
+          "y": "Đó là chi tiết kì ảo, cho thấy sức mạnh kì lạ của người anh hùng khiến quân giặc khâm phục",
+          "tu_khoa": [
+            "kì ảo",
+            "kì lạ",
+            "thần kì",
+            "phi thường",
+            "khâm phục",
+            "tài giỏi"
+          ],
+          "goi_y": "Ngoài đời có niêu cơm như thế không? Nó khiến quân lính nghĩ gì về Thạch Sanh?"
+        },
+        {
+          "y": "Thể hiện lòng nhân đạo: đối xử tử tế với cả quân lính bên kia",
+          "tu_khoa": [
+            "nhân đạo",
+            "khoan dung",
+            "tử tế",
+            "độ lượng",
+            "nhân ái",
+            "bao dung",
+            "rộng lượng"
+          ],
+          "goi_y": "Quân lính vừa đem gươm đến, vậy mà chàng lại mời cơm. Chàng là người thế nào?"
+        },
+        {
+          "y": "Gửi gắm ước mơ hoà bình, no đủ của nhân dân",
+          "tu_khoa": [
+            "hoà bình",
+            "no đủ",
+            "ấm no",
+            "yêu chuộng",
+            "không có chiến tranh",
+            "sống yên ổn"
+          ],
+          "goi_y": "Cơm ăn không hết và không ai còn muốn đánh nhau: người xưa mơ về cuộc sống nào?"
+        }
+      ],
+      "evidence": [
+        "ăn mãi, ăn mãi, niêu cơm vẫn đầy"
+      ],
+      "explanation": "Niêu cơm là chi tiết kì ảo, làm quân lính khâm phục. Nó thể hiện lòng nhân đạo của Thạch Sanh, đãi cơm cả những người vừa đem quân đến đánh, và gửi gắm ước mơ hoà bình, no đủ của nhân dân."
+    },
+    {
+      "id": "506d71d3-77f6-542c-b348-6402a7906de7",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Thạch Sanh tha cho mẹ con Lý Thông. Em có đồng ý với việc làm ấy không? Viết đoạn văn (khoảng 5–7 dòng) nêu ý kiến và giải thích.",
+      "rubric": [
+        {
+          "y": "Nêu rõ ý kiến đồng ý, không đồng ý hoặc đồng ý một phần",
+          "tu_khoa": [
+            "đồng ý",
+            "đồng tình",
+            "tán thành",
+            "theo em",
+            "em nghĩ",
+            "em cho rằng"
+          ],
+          "goi_y": "Nếu là người xét xử, em chọn cách nào?"
+        },
+        {
+          "y": "Đưa ra lí lẽ",
+          "tu_khoa": [
+            "vì",
+            "bởi",
+            "cơ hội",
+            "sửa sai",
+            "lỗi lầm",
+            "trừng phạt",
+            "khoan dung",
+            "tha thứ"
+          ],
+          "goi_y": "Điều gì khiến em nghĩ như vậy? Nghĩ tới cả người bị hại lẫn người có lỗi."
+        },
+        {
+          "y": "Liên hệ cách em cư xử khi có người làm mình tổn thương",
+          "tu_khoa": [
+            "em sẽ",
+            "bản thân em",
+            "trong lớp",
+            "bạn bè",
+            "bạn em",
+            "em từng"
+          ],
+          "goi_y": "Khi một người bạn làm em buồn rồi biết lỗi, em xử sự thế nào?"
+        }
+      ],
+      "evidence": [
+        "Vua giao mẹ con Lý Thông cho chàng xét xử"
+      ],
+      "explanation": "Bài làm có thể đồng ý (tha thứ là cao thượng, cho người khác cơ hội sửa sai) hoặc không đồng ý (kẻ ác nhiều lần cần chịu trách nhiệm). Điều quan trọng là nêu rõ ý kiến, có lí lẽ và liên hệ với cách em cư xử."
+    }
+  ]
+}

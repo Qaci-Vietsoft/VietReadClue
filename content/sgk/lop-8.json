@@ -1,0 +1,349 @@
+{
+  "sach": "Ngữ văn 8, bộ Kết nối tri thức với cuộc sống",
+  "nguon_muc_luc": "https://loigiaihay.com/soan-van-8-ket-noi-tri-thuc-chi-tiet-c1381.html",
+  "duyet": null,
+  "ghi_chu": "Mục lục do nhóm ReadClue lập theo SGK Ngữ văn 8, bộ Kết nối tri thức với cuộc sống (tập 1: bài 1–5, tập 2: bài 6–10), chưa đối chiếu sách in và chưa gồm phần thực hành đọc. Bài có slug là bài đã có toàn văn trong kho (seed hoặc drafts); các bài khác chỉ có câu hỏi gợi mở của nhóm. Giáo viên bộ môn cần soát lại tên văn bản, tác giả và câu hỏi.",
+  "bai": [
+    {
+      "so": 1,
+      "ten": "Câu chuyện của lịch sử",
+      "van_ban": [
+        {
+          "ten": "Lá cờ thêu sáu chữ vàng",
+          "tac_gia": "Nguyễn Huy Tưởng",
+          "the_loai": "truyen",
+          "slug": null,
+          "vi_sao": "Tác giả mất năm 1960, có thể đã hết thời hạn bảo hộ; cần người phụ trách nội dung xác nhận trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Đoạn trích kể về nhân vật nào và việc gì đang diễn ra với đất nước lúc đó?",
+            "Sáu chữ “Phá cường địch, báo hoàng ân” cho em thấy chí hướng gì của Trần Quốc Toản?",
+            "Ở tuổi của Trần Quốc Toản, em nghĩ một người trẻ có thể góp sức cho việc chung bằng những cách nào?"
+          ]
+        },
+        {
+          "ten": "Quang Trung đại phá quân Thanh (trích Hoàng Lê nhất thống chí)",
+          "tac_gia": "Ngô gia văn phái",
+          "the_loai": "truyen",
+          "slug": null,
+          "vi_sao": "Nguyên tác chữ Hán đã hết bảo hộ, nhưng bản dịch đang dùng còn bản quyền; nhóm ReadClue sẽ cân nhắc tự dịch ở đợt sau.",
+          "cau_hoi": [
+            "Trước khi tiến quân, vua Quang Trung đã làm những việc gì để chuẩn bị?",
+            "Chi tiết nào cho thấy tài cầm quân và sự quyết đoán của Quang Trung – Nguyễn Huệ?",
+            "Theo em, vì sao một đội quân ít hơn lại có thể thắng? Bài học ấy còn đúng với việc học, việc làm hôm nay không?"
+          ]
+        },
+        {
+          "ten": "Ta đi tới (trích)",
+          "tac_gia": "Tố Hữu",
+          "the_loai": "tho",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Bài thơ ra đời trong hoàn cảnh nào của đất nước? Niềm vui lớn mà người nói nhắc tới là gì?",
+            "Việc liệt kê nhiều địa danh khắp ba miền có tác dụng gì với cảm xúc của bài thơ?",
+            "Nếu viết một câu để nói về nơi em đang sống trong ngày vui chung, em sẽ viết thế nào?"
+          ]
+        }
+      ]
+    },
+    {
+      "so": 2,
+      "ten": "Vẻ đẹp cổ điển",
+      "van_ban": [
+        {
+          "ten": "Thu điếu (Câu cá mùa thu)",
+          "tac_gia": "Nguyễn Khuyến",
+          "the_loai": "tho",
+          "slug": "thu-dieu"
+        },
+        {
+          "ten": "Thiên Trường vãn vọng (Buổi chiều đứng ở phủ Thiên Trường trông ra)",
+          "tac_gia": "Trần Nhân Tông",
+          "the_loai": "tho",
+          "slug": "thien-truong-van-vong"
+        },
+        {
+          "ten": "Ca Huế trên sông Hương",
+          "tac_gia": "Hà Ánh Minh",
+          "the_loai": "thong_tin",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Văn bản cho em biết những gì về nguồn gốc và cách biểu diễn của ca Huế?",
+            "Khung cảnh nghe ca Huế trên sông Hương về đêm được miêu tả ra sao? Chi tiết nào gây ấn tượng với em?",
+            "Quê em có loại hình dân ca hay sinh hoạt văn hoá nào? Em nghĩ nên làm gì để gìn giữ nó?"
+          ]
+        }
+      ]
+    },
+    {
+      "so": 3,
+      "ten": "Lời sông núi",
+      "van_ban": [
+        {
+          "ten": "Hịch tướng sĩ",
+          "tac_gia": "Trần Quốc Tuấn",
+          "the_loai": "nghi_luan",
+          "slug": "hich-tuong-si"
+        },
+        {
+          "ten": "Tinh thần yêu nước của nhân dân ta",
+          "tac_gia": "Hồ Chí Minh",
+          "the_loai": "nghi_luan",
+          "slug": null,
+          "vi_sao": "Tác giả mất năm 1969, có thể đã hết thời hạn bảo hộ; cần người phụ trách nội dung xác nhận trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Câu văn nào nêu lên ý chính (luận điểm) của cả bài?",
+            "Tác giả chứng minh tinh thần yêu nước qua những thời kì và tầng lớp nào? Cách sắp xếp dẫn chứng ấy có gì chặt chẽ?",
+            "Theo em, ngày nay lòng yêu nước của học sinh có thể thể hiện qua những việc làm cụ thể nào?"
+          ]
+        },
+        {
+          "ten": "Nam quốc sơn hà (Sông núi nước Nam)",
+          "tac_gia": "Khuyết danh (tương truyền Lý Thường Kiệt)",
+          "the_loai": "tho",
+          "slug": "nam-quoc-son-ha"
+        }
+      ]
+    },
+    {
+      "so": 4,
+      "ten": "Tiếng cười trào phúng trong thơ",
+      "van_ban": [
+        {
+          "ten": "Lễ xướng danh khoa Đinh Dậu (Vịnh khoa thi Hương)",
+          "tac_gia": "Trần Tế Xương",
+          "the_loai": "tho",
+          "slug": "le-xuong-danh-khoa-dinh-dau"
+        },
+        {
+          "ten": "Lai Tân",
+          "tac_gia": "Hồ Chí Minh",
+          "the_loai": "tho",
+          "slug": null,
+          "vi_sao": "Tác giả mất năm 1969, có thể đã hết thời hạn bảo hộ; cần xác nhận quyền của cả nguyên tác và bản dịch trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Bài thơ nhắc tới những kẻ nào trong bộ máy cai trị ở Lai Tân? Mỗi kẻ đang làm gì?",
+            "Câu thơ cuối nói “trời đất Lai Tân vẫn thái bình”. Theo em, chữ “thái bình” ở đây có thật là thái bình không? Vì sao?",
+            "Tiếng cười kín đáo của bài thơ hướng tới điều gì? Em học được gì về cách phê phán nhẹ nhàng mà sâu cay?"
+          ]
+        },
+        {
+          "ten": "Một số giọng điệu của tiếng cười trong thơ trào phúng",
+          "tac_gia": "Trần Thị Hoa Lê",
+          "the_loai": "nghi_luan",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Văn bản nêu lên những giọng điệu nào của tiếng cười trong thơ trào phúng?",
+            "Mỗi giọng điệu được tác giả làm rõ bằng ví dụ nào? Cách đó giúp em hiểu bài ra sao?",
+            "Sau khi đọc, em phân biệt được tiếng cười “hài hước” với tiếng cười “đả kích” khác nhau thế nào?"
+          ]
+        }
+      ]
+    },
+    {
+      "so": 5,
+      "ten": "Những câu chuyện hài",
+      "van_ban": [
+        {
+          "ten": "Trưởng giả học làm sang (trích)",
+          "tac_gia": "Mô-li-e",
+          "the_loai": "kich",
+          "slug": null,
+          "vi_sao": "Nguyên tác đã hết bảo hộ nhưng bản dịch đang dùng còn bản quyền; nhóm ReadClue sẽ cân nhắc tự dịch ở đợt sau.",
+          "cau_hoi": [
+            "Ông Giuốc-đanh muốn trở thành người như thế nào? Ông đã làm những gì để đạt điều đó?",
+            "Những chi tiết nào khiến em buồn cười? Tiếng cười ấy nhắm vào thói xấu nào của ông Giuốc-đanh?",
+            "Theo em, học hỏi cái hay của người khác và “học đòi” làm sang khác nhau ở chỗ nào?"
+          ]
+        },
+        {
+          "ten": "Chùm truyện cười dân gian Việt Nam",
+          "tac_gia": "Truyện cười dân gian",
+          "the_loai": "truyen",
+          "slug": "truyen-cuoi-dan-gian"
+        },
+        {
+          "ten": "Chùm ca dao trào phúng",
+          "tac_gia": "Ca dao",
+          "the_loai": "tho",
+          "slug": "ca-dao-trao-phung"
+        }
+      ]
+    },
+    {
+      "so": 6,
+      "ten": "Chân dung cuộc sống",
+      "van_ban": [
+        {
+          "ten": "Mắt sói (trích)",
+          "tac_gia": "Đa-ni-en Pen-nắc",
+          "the_loai": "truyen",
+          "slug": null,
+          "vi_sao": "Cả nguyên tác và bản dịch còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Trong đoạn trích, cậu bé Phi Châu và con sói “gặp nhau” bằng cách nào?",
+            "Qua con mắt của sói, em biết thêm điều gì về cuộc đời của nó?",
+            "Theo em, khi thật sự lắng nghe câu chuyện của một ai đó, ta hiểu thêm được điều gì?"
+          ]
+        },
+        {
+          "ten": "Lặng lẽ Sa Pa (trích)",
+          "tac_gia": "Nguyễn Thành Long",
+          "the_loai": "truyen",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Anh thanh niên làm công việc gì, sống và làm việc trong hoàn cảnh ra sao?",
+            "Điều gì ở anh thanh niên khiến ông hoạ sĩ và cô kĩ sư xúc động, trân trọng?",
+            "Theo em, một công việc thầm lặng có thể có ý nghĩa như thế nào? Em biết ai quanh mình đang lặng lẽ làm việc tốt?"
+          ]
+        },
+        {
+          "ten": "Bếp lửa",
+          "tac_gia": "Bằng Việt",
+          "the_loai": "tho",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Hình ảnh bếp lửa gắn với những kỉ niệm nào giữa người cháu và người bà?",
+            "Vì sao từ bếp lửa, người cháu lại nghĩ tới “ngọn lửa” và tình bà? Cách liên tưởng ấy gợi cho em điều gì?",
+            "Có một người thân nào đã chăm sóc em từ những điều nhỏ bé hằng ngày không? Hãy kể một kỉ niệm em nhớ nhất."
+          ]
+        }
+      ]
+    },
+    {
+      "so": 7,
+      "ten": "Tin yêu và ước vọng",
+      "van_ban": [
+        {
+          "ten": "Đồng chí",
+          "tac_gia": "Chính Hữu",
+          "the_loai": "tho",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Những người lính trong bài thơ xuất thân từ đâu? Điều gì đã gắn kết họ thành “đồng chí”?",
+            "Hình ảnh “Đầu súng trăng treo” ở cuối bài gợi cho em cảm nhận gì?",
+            "Theo em, một tình bạn, tình đồng đội bền chặt thường được xây dựng từ những điều gì?"
+          ]
+        },
+        {
+          "ten": "Lá đỏ",
+          "tac_gia": "Nguyễn Đình Thi",
+          "the_loai": "tho",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Cuộc gặp gỡ trong bài thơ diễn ra ở đâu, giữa những ai?",
+            "Hình ảnh “em gái tiền phương” và rừng lá đỏ gợi lên không khí gì của những năm tháng ấy?",
+            "Lời hẹn “Chào em, em gái tiền phương… Hẹn gặp nhé giữa Sài Gòn” cho em cảm nhận gì về niềm tin của người ra trận?"
+          ]
+        },
+        {
+          "ten": "Những ngôi sao xa xôi (trích)",
+          "tac_gia": "Lê Minh Khuê",
+          "the_loai": "truyen",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Ba cô gái thanh niên xung phong làm công việc gì? Công việc ấy nguy hiểm ra sao?",
+            "Dù sống giữa bom đạn, các cô vẫn giữ được những nét hồn nhiên, đáng yêu nào?",
+            "Theo em, điều gì giúp con người vẫn lạc quan, yêu đời ngay cả trong hoàn cảnh khắc nghiệt?"
+          ]
+        }
+      ]
+    },
+    {
+      "so": 8,
+      "ten": "Nhà văn và trang viết",
+      "van_ban": [
+        {
+          "ten": "Nhà thơ của quê hương làng cảnh Việt Nam (trích)",
+          "tac_gia": "Xuân Diệu",
+          "the_loai": "nghi_luan",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Tác giả bàn về nhà thơ nào và những bài thơ nào của ông?",
+            "Xuân Diệu đã chỉ ra cái hay, cái đẹp của những bài thơ thu ấy qua những chi tiết nào?",
+            "Sau khi đọc, em thấy một bài phê bình văn học giúp gì cho người đọc khi thưởng thức một tác phẩm?"
+          ]
+        },
+        {
+          "ten": "Đọc văn – cuộc chơi tìm ý nghĩa",
+          "tac_gia": "Trần Đình Sử",
+          "the_loai": "nghi_luan",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Theo tác giả, vì sao đọc văn được ví như một “cuộc chơi tìm ý nghĩa”?",
+            "Tác giả đưa ra những lí lẽ nào để nói rằng mỗi người đọc có thể hiểu tác phẩm theo cách của mình?",
+            "Đã có tác phẩm nào em và bạn hiểu khác nhau chưa? Điều đó khiến em nghĩ gì về việc đọc?"
+          ]
+        },
+        {
+          "ten": "Xe đêm (trích)",
+          "tac_gia": "C. Pau-xtốp-ki",
+          "the_loai": "truyen",
+          "slug": null,
+          "vi_sao": "Tác giả mất năm 1968, nguyên tác có thể đã hết thời hạn bảo hộ, nhưng bản dịch còn bản quyền; cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Trong đoạn trích, nhà văn An-đéc-xen đã làm gì cho những người cùng đi trên chuyến xe đêm?",
+            "Qua cách An-đéc-xen trò chuyện với mọi người, em hình dung ông là người như thế nào?",
+            "Theo em, trí tưởng tượng và những lời nói đẹp có thể mang lại điều gì cho người khác?"
+          ]
+        }
+      ]
+    },
+    {
+      "so": 9,
+      "ten": "Hôm nay và ngày mai",
+      "van_ban": [
+        {
+          "ten": "Miền châu thổ sông Cửu Long cần chuyển đổi từ sống chung sang chào đón lũ",
+          "tac_gia": "Lê Anh Tuấn",
+          "the_loai": "thong_tin",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Theo văn bản, lũ ở đồng bằng sông Cửu Long mang lại những lợi ích gì, chứ không chỉ gây hại?",
+            "Tác giả đề nghị thay đổi cách nhìn và cách ứng xử với lũ như thế nào?",
+            "Qua bài đọc, em nghĩ con người nên ứng xử với thiên nhiên theo hướng nào?"
+          ]
+        },
+        {
+          "ten": "Choáng ngợp và đau đớn những cảnh báo từ loạt phim “Hành tinh của chúng ta”",
+          "tac_gia": "Lâm Lê",
+          "the_loai": "thong_tin",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Loạt phim được giới thiệu cho người xem thấy những vẻ đẹp và những mối nguy nào của Trái Đất?",
+            "Vì sao tác giả vừa thấy “choáng ngợp” vừa thấy “đau đớn” khi xem phim?",
+            "Sau khi đọc, em nghĩ mình có thể làm gì, dù nhỏ, để bảo vệ môi trường sống quanh mình?"
+          ]
+        },
+        {
+          "ten": "Diễn từ ứng khẩu của thủ lĩnh da đỏ Xi-át-tơn",
+          "tac_gia": "Thủ lĩnh Xi-át-tơn",
+          "the_loai": "nghi_luan",
+          "slug": null,
+          "vi_sao": "Bản dịch đang dùng còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Thủ lĩnh Xi-át-tơn coi đất đai, dòng sông, bầu trời có quan hệ thế nào với con người?",
+            "Ông lo lắng điều gì sẽ xảy ra nếu người ta đối xử với thiên nhiên như một món hàng?",
+            "Lời nhắn của ông từ hơn một thế kỉ trước còn đúng với thế giới hôm nay không? Vì sao?"
+          ]
+        }
+      ]
+    },
+    {
+      "so": 10,
+      "ten": "Sách – người bạn đồng hành",
+      "van_ban": []
+    }
+  ]
+}

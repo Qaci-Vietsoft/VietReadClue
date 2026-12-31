@@ -46,6 +46,13 @@
       ]
     },
     {
+      "ten": "Hàn Mặc Tử",
+      "nam_mat": 1940,
+      "nguon_goi_y": [
+        "Thi nhân Việt Nam (Hoài Thanh, Hoài Chân)"
+      ]
+    },
+    {
       "ten": "Nguyễn Bính",
       "nam_mat": 1966,
       "nguon_goi_y": [
@@ -59,6 +66,46 @@
       "nguon_goi_y": [
         "Ngày xưa"
       ]
+    },
+    {
+      "ten": "R. Tagore",
+      "nam_mat": 1941,
+      "nguon_goi_y": [
+        "The Crescent Moon (1913)"
+      ],
+      "ghi_chu": "Chỉ dùng nguyên tác tiếng Anh để tự dịch; các bản dịch tiếng Việt có quyền riêng."
+    },
+    {
+      "ten": "H. C. Andersen",
+      "nam_mat": 1875,
+      "nguon_goi_y": [
+        "Eventyr (1845)"
+      ],
+      "ghi_chu": "Chỉ dùng cốt truyện để kể lại; các bản dịch tiếng Việt có quyền riêng."
+    },
+    {
+      "ten": "Anh em Grimm",
+      "nam_mat": 1863,
+      "nguon_goi_y": [
+        "Kinder- und Hausmärchen"
+      ],
+      "ghi_chu": "Wilhelm mất năm 1859, Jacob mất năm 1863. Chỉ dùng cốt truyện để kể lại."
+    },
+    {
+      "ten": "Trần Quốc Tuấn",
+      "nam_mat": 1300,
+      "nguon_goi_y": [
+        "Việt Nam sử lược (Trần Trọng Kim dịch)"
+      ],
+      "ghi_chu": "Bản dịch dùng của Trần Trọng Kim, mất năm 1953."
+    },
+    {
+      "ten": "Trần Nhân Tông",
+      "nam_mat": 1308,
+      "nguon_goi_y": [
+        "Bản dịch của Ngô Tất Tố (Wikisource tiếng Việt)"
+      ],
+      "ghi_chu": "Bản dịch dùng của Ngô Tất Tố, mất năm 1954."
     },
     {
       "ten": "Nam Cao",

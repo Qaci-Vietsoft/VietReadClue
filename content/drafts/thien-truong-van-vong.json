@@ -1,0 +1,251 @@
+{
+  "slug": "thien-truong-van-vong",
+  "title": "Thiên Trường vãn vọng (Buổi chiều đứng ở phủ Thiên Trường trông ra)",
+  "author": "Trần Nhân Tông",
+  "source": "Wikisource tiếng Việt, bản dịch thơ của Ngô Tất Tố",
+  "license": "public-domain",
+  "license_note": "Tác giả mất năm 1308, người dịch Ngô Tất Tố mất năm 1954: cả nguyên tác và bản dịch đã hết thời hạn bảo hộ. Lấy từ https://vi.wikisource.org/wiki/Thi%C3%AAn_Tr%C6%B0%E1%BB%9Dng_v%C3%A3n_v%E1%BB%8Dng, có chỉnh dấu câu. Bốn dòng đầu là phiên âm, bốn dòng sau là dịch thơ. Bài có trong SGK Ngữ văn 8 (Kết nối tri thức): cần giáo viên đối chiếu từng chữ và tên người dịch với bản in.",
+  "genre": "tho",
+  "grade": 8,
+  "in_textbook": true,
+  "body": "Thôn hậu, thôn tiền đạm tự yên,\nBán vô bán hữu tịch dương biên.\nMục đồng địch lí quy ngưu tận,\nBạch lộ song song phi hạ điền.\n\nTrước xóm sau thôn tựa khói lồng,\nBóng chiều man mác có dường không.\nMục đồng sáo vẳng, trâu về hết,\nCò trắng từng đôi liệng xuống đồng.",
+  "questions": [
+    {
+      "id": "65e5d708-0842-5aea-a2d9-3236a5d01bdd",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Theo bản dịch thơ, bài thơ tả cảnh vào lúc nào trong ngày? Ghi lại từ ngữ cho em biết điều đó.",
+      "rubric": [
+        {
+          "y": "Buổi chiều, lúc sắp tối",
+          "tu_khoa": [
+            "buổi chiều",
+            "chiều tà",
+            "chiều tối",
+            "chiều muộn",
+            "hoàng hôn",
+            "xế chiều",
+            "cuối chiều",
+            "lúc chiều",
+            "chiều về"
+          ],
+          "goi_y": "Lúc này mặt trời đang lên hay đang xuống?"
+        },
+        {
+          "y": "Từ ngữ: bóng chiều, trâu về hết",
+          "tu_khoa": [
+            "bóng chiều",
+            "trâu về",
+            "tịch dương"
+          ],
+          "goi_y": "Đọc dòng dịch thơ thứ hai và thứ ba."
+        }
+      ],
+      "evidence": [
+        "Bóng chiều man mác có dường không",
+        "Mục đồng sáo vẳng, trâu về hết"
+      ],
+      "explanation": "“Bóng chiều”, “trâu về hết” cho biết cảnh ở lúc chiều muộn."
+    },
+    {
+      "id": "112be581-5059-5c4a-a022-3bd739d86fa9",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Trong hai dòng dịch thơ cuối, nhà thơ nghe thấy âm thanh gì và nhìn thấy con vật nào đang bay?",
+      "rubric": [
+        {
+          "y": "Tiếng sáo của mục đồng (trẻ chăn trâu)",
+          "tu_khoa": [
+            "tiếng sáo",
+            "sáo"
+          ],
+          "goi_y": "Âm thanh ấy do những đứa trẻ chăn trâu tạo ra."
+        },
+        {
+          "y": "Từng đôi cò trắng liệng xuống đồng",
+          "tu_khoa": [
+            "cò trắng",
+            "con cò",
+            "đôi cò",
+            "cánh cò",
+            "đàn cò",
+            "chim cò"
+          ],
+          "goi_y": "Con vật này có màu trắng, hay kiếm ăn ngoài ruộng."
+        }
+      ],
+      "evidence": [
+        "Mục đồng sáo vẳng, trâu về hết",
+        "Cò trắng từng đôi liệng xuống đồng"
+      ],
+      "explanation": "Nhà thơ nghe tiếng sáo mục đồng và thấy từng đôi cò trắng liệng xuống đồng."
+    },
+    {
+      "id": "676a3868-efe8-5cf1-806e-189f8b1f1e52",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Dòng thơ “Bóng chiều man mác có dường không” tả cảnh nửa như có, nửa như không. Cách tả ấy gợi ra khung cảnh thế nào, và cho thấy điều gì trong lòng người đang ngắm?",
+      "rubric": [
+        {
+          "y": "Cảnh mờ ảo, nhẹ nhàng, yên tĩnh",
+          "tu_khoa": [
+            "mờ ảo",
+            "mơ màng",
+            "mơ hồ",
+            "huyền ảo",
+            "hư ảo",
+            "mông lung",
+            "nhạt nhoà",
+            "mờ mờ",
+            "nhẹ nhàng",
+            "yên bình",
+            "yên tĩnh",
+            "thanh bình",
+            "êm đềm",
+            "nên thơ",
+            "thơ mộng"
+          ],
+          "goi_y": "Khói và nắng nhạt trộn vào nhau thì mắt mình nhìn thấy rõ hay không rõ?"
+        },
+        {
+          "y": "Người ngắm say sưa, lòng lắng lại, thư thái",
+          "tu_khoa": [
+            "say sưa",
+            "say mê",
+            "say đắm",
+            "thư thái",
+            "thanh thản",
+            "bình yên",
+            "lắng lại",
+            "lắng đọng",
+            "bâng khuâng",
+            "xao xuyến",
+            "rung động",
+            "tâm hồn",
+            "yêu thiên nhiên",
+            "yêu cảnh",
+            "chìm đắm"
+          ],
+          "goi_y": "Người đang vội có nhìn ra được một thứ mỏng manh như thế không?"
+        }
+      ],
+      "evidence": [
+        "Bóng chiều man mác có dường không"
+      ],
+      "explanation": "Khói và nắng chiều hoà vào nhau làm cảnh mờ ảo, yên bình. Phải đứng ngắm thật lâu, lòng thật thư thái mới cảm nhận được."
+    },
+    {
+      "id": "5a0177b9-ef14-5e1c-aeaf-a48d618aec6c",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Trần Nhân Tông là một vị vua. Ông không tả cung điện mà tả hình ảnh mục đồng, trâu, cò trắng. Những hình ảnh ấy cho em hiểu gì về cuộc sống ở làng quê lúc đó, và về tấm lòng nhà vua?",
+      "rubric": [
+        {
+          "y": "Cuộc sống thanh bình, yên ổn",
+          "tu_khoa": [
+            "thanh bình",
+            "yên bình",
+            "bình yên",
+            "yên ổn",
+            "yên ấm",
+            "hoà bình",
+            "no ấm",
+            "bình dị",
+            "giản dị",
+            "êm đềm",
+            "ấm no"
+          ],
+          "goi_y": "Trẻ thổi sáo, trâu về chuồng. Lúc đất nước có giặc thì có cảnh ấy không?"
+        },
+        {
+          "y": "Nhà vua gắn bó, yêu mến quê hương, gần gũi với dân",
+          "tu_khoa": [
+            "gắn bó",
+            "yêu quê",
+            "yêu mến",
+            "tình yêu",
+            "yêu làng",
+            "gần gũi",
+            "thương dân",
+            "yêu dân",
+            "gần dân",
+            "hoà mình",
+            "không xa cách",
+            "quê hương",
+            "tâm hồn"
+          ],
+          "goi_y": "Một người ở nơi cao sang mà để mắt tới con trâu, con cò thì trong lòng người ấy có gì?"
+        }
+      ],
+      "evidence": [
+        "Mục đồng sáo vẳng, trâu về hết",
+        "Cò trắng từng đôi liệng xuống đồng"
+      ],
+      "explanation": "Tiếng sáo, đàn trâu, cánh cò cho thấy làng quê yên ổn. Nhà vua yêu mến và gần gũi với cuộc sống bình dị của dân."
+    },
+    {
+      "id": "95426421-49b6-5d40-9b97-446a8b5dc772",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Em hãy tả một buổi chiều ở nơi em sống bằng 5–7 dòng. Trong đó có ít nhất một âm thanh, một hình ảnh, và cảm xúc của em.",
+      "rubric": [
+        {
+          "y": "Có âm thanh và hình ảnh cụ thể",
+          "tu_khoa": [
+            "tiếng xe",
+            "tiếng chim",
+            "tiếng ve",
+            "tiếng gà",
+            "tiếng rao",
+            "tiếng trẻ",
+            "tiếng cười",
+            "tiếng trống",
+            "tiếng chuông",
+            "tiếng còi",
+            "tiếng mẹ",
+            "mặt trời",
+            "ánh nắng",
+            "nắng chiều",
+            "cánh đồng",
+            "con đường",
+            "dòng sông",
+            "hàng cây",
+            "sân trường",
+            "khói bếp"
+          ],
+          "goi_y": "Em nhắm mắt lại xem tai nghe được gì, rồi mở mắt ra xem thấy gì."
+        },
+        {
+          "y": "Nêu cảm xúc của em",
+          "tu_khoa": [
+            "em thấy",
+            "em cảm thấy",
+            "em yêu",
+            "em thích",
+            "em nhớ",
+            "bình yên",
+            "dễ chịu",
+            "vui",
+            "buồn",
+            "thư thái",
+            "ấm áp",
+            "nhẹ nhõm",
+            "bâng khuâng"
+          ],
+          "goi_y": "Ngắm cảnh ấy xong, trong lòng em còn lại điều gì?"
+        }
+      ],
+      "evidence": [
+        "Bóng chiều man mác có dường không.",
+        "Mục đồng sáo vẳng, trâu về hết,",
+        "Cò trắng từng đôi liệng xuống đồng."
+      ],
+      "explanation": "Bài viết cần một âm thanh, một hình ảnh thật ở nơi em sống và cảm xúc của em."
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "slug": "cuoi-ki-1-lop-6-de-04",
+  "mau": "cuoi-ki-1-lop-6-2026",
+  "ten": "Cuối kì I lớp 6 · Đề luyện 4",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản là thơ Nguyễn Bính lấy từ Wikisource, câu hỏi và đáp án do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-trua-he",
+        "title": "Trưa hè (trích)",
+        "author": "Nguyễn Bính",
+        "source": "Wikisource tiếng Việt (trích 10 dòng đầu)",
+        "license": "public-domain",
+        "license_note": "Nguyễn Bính mất năm 1966, tác phẩm đã hết thời hạn bảo hộ. Lấy từ https://vi.wikisource.org/wiki/Tr%C6%B0a_h%C3%A8_(II). Trích 10 dòng đầu. Đã sửa cách viết hoa “Hồ tây” thành “Hồ Tây” và đổi dấu ngoặc kép thẳng thành ngoặc cong; ngoài ra giữ nguyên. Cần đối chiếu bản in trước khi duyệt.",
+        "genre": "tho",
+        "grade": 6,
+        "body": "Bên thềm chiếc võng nhẹ đưa\nMẹ ru bé ngủ giữa trưa mùa hè\nDịu dàng bé khép làn mi\nHồ Tây gió thoảng bay về hương sen.\nThơm thơm giấc ngủ êm đềm\nChúm đôi môi đỏ, bé tìm sữa tươi.\nMẹ buông dây võng ra rồi,\nNgây thơ bé vẫn nhoẻn cười trong mơ.\nMẹ đi gấp lụa may cờ,\nGửi lên “Vườn trẻ”, kịp giờ liên hoan."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "585e731d-e14a-5367-a737-e0d026365969",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của đoạn thơ.",
+      "rubric": [
+        {
+          "y": "Phương thức biểu đạt chính: biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Bài thơ có tả, có kể, nhưng tả và kể để làm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Dịu dàng bé khép làn mi"
+      ],
+      "explanation": "Phương thức biểu đạt chính là biểu cảm. Đoạn thơ tả giấc ngủ của bé và kể việc mẹ làm, nhưng cốt để bộc lộ tình yêu thương dành cho mẹ và bé."
+    },
+    {
+      "so": 2,
+      "id": "1fa84092-e751-5c54-a958-e586cdb9d861",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của đoạn thơ và nêu một dấu hiệu giúp em nhận ra thể thơ đó.",
+      "rubric": [
+        {
+          "y": "Thể thơ lục bát",
+          "tu_khoa": [
+            "lục bát"
+          ],
+          "goi_y": "Em đếm số tiếng của hai dòng thơ liền nhau.",
+          "trong_so": 1
+        },
+        {
+          "y": "Dấu hiệu: cứ một dòng sáu tiếng lại đến một dòng tám tiếng, tiếng cuối dòng sáu vần với tiếng thứ sáu dòng tám",
+          "tu_khoa": [
+            "sáu tiếng",
+            "6 tiếng",
+            "sáu chữ",
+            "6 chữ",
+            "tám tiếng",
+            "8 tiếng",
+            "gieo vần",
+            "hiệp vần",
+            "đưa – trưa",
+            "đưa - trưa"
+          ],
+          "goi_y": "Dòng trên và dòng dưới dài ngắn thế nào? Tiếng cuối dòng trên nghe giống tiếng nào ở dòng dưới?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Bên thềm chiếc võng nhẹ đưa",
+        "Mẹ ru bé ngủ giữa trưa mùa hè"
+      ],
+      "explanation": "Đoạn thơ viết theo thể lục bát. Dấu hiệu: từng cặp gồm một dòng sáu tiếng và một dòng tám tiếng; tiếng “đưa” cuối dòng sáu vần với tiếng “trưa” ở vị trí thứ sáu của dòng tám."
+    },
+    {
+      "so": 3,
+      "id": "a524e644-3b07-5c36-896f-e0fb67997a5f",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm hai từ láy trong đoạn thơ.",
+      "rubric": [
+        {
+          "y": "Hai trong các từ láy: dịu dàng, thơm thơm, êm đềm",
+          "tu_khoa": [
+            "dịu dàng",
+            "thơm thơm",
+            "êm đềm"
+          ],
+          "goi_y": "Em tìm những từ có hai tiếng lặp lại nhau hoặc giống nhau ở âm đầu, ở vần.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Dịu dàng bé khép làn mi",
+        "Thơm thơm giấc ngủ êm đềm"
+      ],
+      "explanation": "Các từ láy là “dịu dàng” (láy âm đầu), “thơm thơm” (láy toàn bộ), “êm đềm” (láy vần). Em chỉ cần nêu hai từ."
+    },
+    {
+      "so": 4,
+      "id": "ccb8ca7c-0934-51f8-8f11-461ec4dc4756",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm cụm danh từ chỉ một bộ phận trên gương mặt bé trong dòng thơ “Chúm đôi môi đỏ, bé tìm sữa tươi” và cho biết danh từ trung tâm của cụm ấy.",
+      "rubric": [
+        {
+          "y": "Cụm danh từ: “đôi môi đỏ”",
+          "tu_khoa": [
+            "đôi môi đỏ"
+          ],
+          "goi_y": "Bé chúm cái gì lại khi tìm sữa? Em chép đủ cả phần đứng trước và phần đứng sau.",
+          "trong_so": 1
+        },
+        {
+          "y": "Danh từ trung tâm: “môi”",
+          "tu_khoa": [
+            "trung tâm là môi",
+            "trung tâm: môi",
+            "trung tâm “môi”",
+            "danh từ môi",
+            "danh từ: môi",
+            "là “môi”"
+          ],
+          "goi_y": "Bỏ bớt từ chỉ số lượng và từ chỉ màu sắc, còn lại từ nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Chúm đôi môi đỏ, bé tìm sữa tươi."
+      ],
+      "explanation": "Cụm danh từ là “đôi môi đỏ”, danh từ trung tâm là “môi”. “Đôi” đứng trước chỉ số lượng, “đỏ” đứng sau chỉ đặc điểm."
+    },
+    {
+      "so": 5,
+      "id": "36d9f471-4016-5e74-a21e-134e1a97af59",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Trong dòng thơ “Thơm thơm giấc ngủ êm đềm”, tác giả tả giấc ngủ bằng một từ chỉ mùi hương. Đó là biện pháp tu từ gì? Nêu tác dụng.",
+      "rubric": [
+        {
+          "y": "Biện pháp ẩn dụ (chuyển đổi cảm giác): giấc ngủ không có mùi mà được cảm nhận là thơm",
+          "tu_khoa": [
+            "ẩn dụ",
+            "chuyển đổi cảm giác"
+          ],
+          "goi_y": "Người ta ngửi được giấc ngủ không? Cách gọi tên sự vật bằng một cảm giác khác là biện pháp nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm giấc ngủ của bé hiện ra ngọt ngào, trong trẻo, quyện với hương sen",
+          "tu_khoa": [
+            "ngọt ngào",
+            "trong trẻo",
+            "dễ chịu",
+            "yên bình",
+            "bình yên",
+            "thanh bình",
+            "ngon giấc"
+          ],
+          "goi_y": "Dòng thơ ấy cho em cảm giác thế nào về giấc ngủ của bé?",
+          "trong_so": 1
+        },
+        {
+          "y": "Thể hiện tình yêu thương, nâng niu của người viết với em bé",
+          "tu_khoa": [
+            "yêu thương",
+            "nâng niu",
+            "trìu mến",
+            "âu yếm",
+            "yêu quý"
+          ],
+          "goi_y": "Phải nhìn em bé bằng tình cảm nào mới thấy giấc ngủ đẹp như vậy?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Thơm thơm giấc ngủ êm đềm",
+        "Hồ Tây gió thoảng bay về hương sen."
+      ],
+      "explanation": "Đó là phép ẩn dụ chuyển đổi cảm giác: giấc ngủ vốn không có mùi nhưng được cảm nhận bằng khứu giác. Nhờ vậy giấc ngủ của bé trở nên ngọt ngào, như ướp trong hương sen Hồ Tây, và ta thấy người viết trìu mến, nâng niu em bé."
+    },
+    {
+      "so": 6,
+      "id": "f62de587-7776-5cd3-945e-4ddeee48a5ab",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Nêu nội dung chính của đoạn thơ.",
+      "rubric": [
+        {
+          "y": "Cảnh em bé ngủ yên bên mẹ trong một trưa hè thanh bình",
+          "tu_khoa": [
+            "thanh bình",
+            "yên bình",
+            "bình yên",
+            "yên ả",
+            "ngủ ngon",
+            "ngủ say",
+            "giấc ngủ của bé",
+            "giấc ngủ của em bé"
+          ],
+          "goi_y": "Buổi trưa ấy, bé đang làm gì, không khí quanh bé ra sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Tình yêu thương, sự chăm chút của mẹ dành cho con",
+          "tu_khoa": [
+            "yêu thương",
+            "tình mẹ",
+            "tình mẫu tử",
+            "chăm sóc",
+            "chăm chút",
+            "chăm lo",
+            "thương con"
+          ],
+          "goi_y": "Mẹ đưa võng, ru, rồi mới đi làm việc khác. Những việc ấy cho em thấy điều gì ở mẹ?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Mẹ ru bé ngủ giữa trưa mùa hè",
+        "Ngây thơ bé vẫn nhoẻn cười trong mơ."
+      ],
+      "explanation": "Đoạn thơ tả giấc ngủ yên lành của em bé trong một trưa hè thanh bình, qua đó ca ngợi tình yêu thương và sự chăm chút của mẹ dành cho con."
+    },
+    {
+      "so": 7,
+      "id": "43649605-5561-5717-bb89-e8a5b09ffbe5",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn ngắn (khoảng 5–7 dòng) ghi lại cảm xúc của em về đoạn thơ trên.",
+      "rubric": [
+        {
+          "y": "Nêu được cảm xúc của em về đoạn thơ",
+          "tu_khoa": [
+            "xúc động",
+            "yêu thích",
+            "rất thích",
+            "ấm áp",
+            "bồi hồi",
+            "thương mẹ",
+            "biết ơn"
+          ],
+          "goi_y": "Đọc xong, trong lòng em dâng lên điều gì?",
+          "trong_so": 1
+        },
+        {
+          "y": "Chỉ ra từ ngữ, hình ảnh gợi nên cảm xúc ấy",
+          "tu_khoa": [
+            "hình ảnh",
+            "câu thơ",
+            "dòng thơ",
+            "chi tiết",
+            "từ láy"
+          ],
+          "goi_y": "Em nhớ nhất chỗ nào trong đoạn? Hãy chép lại vài chữ rồi nói vì sao.",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ với mẹ hoặc người đã chăm sóc em",
+          "tu_khoa": [
+            "mẹ em",
+            "mẹ của em",
+            "bà em",
+            "em sẽ",
+            "hồi nhỏ",
+            "ngày bé",
+            "lúc bé"
+          ],
+          "goi_y": "Ai từng ru em ngủ? Bây giờ em muốn làm gì cho người ấy?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Mẹ ru bé ngủ giữa trưa mùa hè",
+        "Ngây thơ bé vẫn nhoẻn cười trong mơ."
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: cảm xúc của em (ví dụ ấm áp, thương mẹ), hình ảnh gợi ra cảm xúc ấy (ví dụ “bé vẫn nhoẻn cười trong mơ”) và một liên hệ với mẹ hay người từng chăm sóc em."
+    }
+  ]
+}

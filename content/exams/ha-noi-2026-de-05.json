@@ -1,0 +1,250 @@
+{
+  "slug": "ha-noi-2026-de-05",
+  "mau": "ha-noi-2026",
+  "ten": "Vào 10 theo mẫu Hà Nội · Đề luyện 5",
+  "ky_thi": "vao_10",
+  "ghi_chu": "Đề nháp: văn bản là thơ Hàn Mặc Tử lấy từ Wikisource, câu hỏi và đáp án do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-mua-xuan-chin",
+        "title": "Mùa xuân chín",
+        "author": "Hàn Mặc Tử",
+        "source": "Wikisource tiếng Việt",
+        "license": "public-domain",
+        "license_note": "Hàn Mặc Tử mất năm 1940, tác phẩm đã hết thời hạn bảo hộ. Lấy từ https://vi.wikisource.org/wiki/M%C3%B9a_xu%C3%A2n_ch%C3%ADn. Bản Wikisource ghi theo Thi nhân Việt Nam. Giữ nguyên chữ và dấu câu của bản nguồn. Cần đối chiếu bản in trước khi duyệt.",
+        "genre": "tho",
+        "grade": 9,
+        "body": "Trong làn nắng ửng: khói mơ tan.\nĐôi mái nhà tranh lấm tấm vàng.\nSột soạt gió trêu tà áo biếc,\nTrên giàn thiên lý. Bóng xuân sang.\n\nSóng cỏ xanh tươi gợn tới trời.\nBao cô thôn nữ hát trên đồi:\n- Ngày mai trong đám xuân xanh ấy,\nCó kẻ theo chồng bỏ cuộc chơi...\n\nTiếng ca vắt vẻo lưng chừng núi,\nHổn hển như lời của nước mây...\nThầm thĩ với ai ngồi dưới trúc,\nNghe ra ý vị và thơ ngây...\n\nKhách xa, gặp lúc mùa xuân chín,\nLòng trí bâng khuâng sực nhớ làng:\n- Chị ấy năm nay còn gánh thóc,\nDọc bờ sông trắng nắng chang chang?"
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "3307d779-e1ee-59c1-8090-e50322fa8907",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Phương thức biểu đạt chính: biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Bài thơ có tả, có kể, nhưng tả và kể để làm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Lòng trí bâng khuâng sực nhớ làng:"
+      ],
+      "explanation": "Phương thức biểu đạt chính là biểu cảm. Cảnh xuân, tiếng hát được tả để bộc lộ niềm say mê trước mùa xuân và nỗi nhớ làng của người khách xa."
+    },
+    {
+      "so": 2,
+      "id": "1817b216-0e6d-503e-bee7-add03564bd94",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba hình ảnh báo hiệu mùa xuân trong khổ thơ thứ nhất.",
+      "rubric": [
+        {
+          "y": "Ba trong các hình ảnh: làn nắng ửng, khói mơ tan, mái nhà tranh lấm tấm vàng, gió trêu tà áo biếc, giàn thiên lý",
+          "tu_khoa": [
+            "nắng ửng",
+            "khói mơ",
+            "mái nhà tranh",
+            "tà áo biếc",
+            "giàn thiên lý"
+          ],
+          "goi_y": "Em nhìn lần lượt từ bầu trời, xuống ngôi nhà, rồi tới khu vườn.",
+          "trong_so": 1,
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Trong làn nắng ửng: khói mơ tan.",
+        "Đôi mái nhà tranh lấm tấm vàng.",
+        "Sột soạt gió trêu tà áo biếc,"
+      ],
+      "explanation": "Có thể chọn ba trong các hình ảnh: làn nắng ửng, khói mơ tan, mái nhà tranh lấm tấm vàng, gió trêu tà áo biếc, giàn thiên lý."
+    },
+    {
+      "so": 3,
+      "id": "8c0c0ace-9a5f-5e90-8152-e2603682f1ae",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của một biện pháp tu từ trong hai dòng thơ: “Tiếng ca vắt vẻo lưng chừng núi, / Hổn hển như lời của nước mây...”",
+      "rubric": [
+        {
+          "y": "Chỉ ra một biện pháp: so sánh tiếng ca với lời của nước mây; hoặc nhân hoá, ẩn dụ chuyển đổi cảm giác (tiếng ca “vắt vẻo”, “hổn hển”)",
+          "tu_khoa": [
+            "so sánh",
+            "nhân hoá",
+            "ẩn dụ",
+            "chuyển đổi cảm giác"
+          ],
+          "goi_y": "Tiếng hát vốn chỉ nghe được. Ở đây nó còn có tư thế, có hơi thở, lại được đặt cạnh lời của ai?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm tiếng ca như có hình, có hồn, ngân cao và hoà vào thiên nhiên",
+          "tu_khoa": [
+            "có hồn",
+            "có hình",
+            "ngân nga",
+            "ngân vang",
+            "hoà vào",
+            "hoà quyện",
+            "sống động",
+            "sinh động",
+            "trẻ trung"
+          ],
+          "goi_y": "Nhờ cách tả ấy, em hình dung tiếng hát bay ở đâu, nghe ra sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Bộc lộ sự say mê, xúc động của người nghe trước tuổi trẻ và mùa xuân",
+          "tu_khoa": [
+            "say mê",
+            "say đắm",
+            "xao xuyến",
+            "rung động",
+            "ngây ngất",
+            "yêu đời",
+            "yêu mùa xuân"
+          ],
+          "goi_y": "Người đang lắng nghe có tâm trạng thế nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Tiếng ca vắt vẻo lưng chừng núi,",
+        "Hổn hển như lời của nước mây..."
+      ],
+      "explanation": "Có thể chọn phép so sánh: tiếng ca “như lời của nước mây”. (Chọn nhân hoá hay ẩn dụ chuyển đổi cảm giác ở “vắt vẻo”, “hổn hển” cũng đúng.) Nhờ đó tiếng hát như có hình, có hồn, ngân cao và hoà vào thiên nhiên, cho thấy người nghe say mê trước mùa xuân và tuổi trẻ."
+    },
+    {
+      "so": 4,
+      "id": "028c1045-3ae1-5693-8d2c-654469920327",
+      "origin": "ai",
+      "dang": "nghia_tu_cau",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Em hiểu từ “chín” trong nhan đề “Mùa xuân chín” như thế nào? Từ ấy gợi cho em suy nghĩ gì về mùa xuân và tuổi trẻ?",
+      "rubric": [
+        {
+          "y": "“Chín”: mùa xuân ở lúc đẹp nhất, tràn đầy, viên mãn nhất",
+          "tu_khoa": [
+            "đẹp nhất",
+            "tràn đầy",
+            "viên mãn",
+            "trọn vẹn",
+            "căng tràn",
+            "độ đẹp",
+            "rực rỡ nhất",
+            "đằm nhất"
+          ],
+          "goi_y": "Một trái cây đến độ này thì hương vị ra sao? Hãy chuyển ý ấy sang mùa xuân.",
+          "trong_so": 1
+        },
+        {
+          "y": "Gợi rằng cái đẹp ấy rồi sẽ qua: xuân sẽ tàn, tuổi trẻ sẽ đi",
+          "tu_khoa": [
+            "sẽ qua",
+            "trôi qua",
+            "sẽ tàn",
+            "phai tàn",
+            "ngắn ngủi",
+            "không ở lại",
+            "qua mau",
+            "chóng qua"
+          ],
+          "goi_y": "Sau độ ấy thì điều gì đến? Nhớ lại lời hát của các cô thôn nữ.",
+          "trong_so": 1
+        },
+        {
+          "y": "Thái độ nâng niu, tiếc nuối của nhà thơ",
+          "tu_khoa": [
+            "nâng niu",
+            "tiếc nuối",
+            "nuối tiếc",
+            "trân trọng",
+            "trân quý",
+            "luyến tiếc"
+          ],
+          "goi_y": "Biết điều đẹp không còn mãi, người ta thường đối với nó thế nào?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Có kẻ theo chồng bỏ cuộc chơi...",
+        "Khách xa, gặp lúc mùa xuân chín,"
+      ],
+      "explanation": "“Chín” vốn nói về trái cây, ở đây được dùng theo nghĩa chuyển: mùa xuân đang ở độ đẹp nhất, tràn đầy nhất. Nhưng chín rồi sẽ tàn, như các cô gái trẻ ngày mai sẽ “theo chồng bỏ cuộc chơi”. Vì thế nhan đề còn chứa sự nâng niu và tiếc nuối tuổi trẻ."
+    },
+    {
+      "so": 5,
+      "id": "6c3b26c7-3c61-5795-a2ee-11efe8798c1e",
+      "origin": "ai",
+      "dang": "lien_he_ban_than",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ nỗi “sực nhớ làng” của người khách xa, hãy viết đoạn văn (khoảng 5–7 dòng) trình bày suy nghĩ của em về ý nghĩa của quê hương đối với mỗi người.",
+      "rubric": [
+        {
+          "y": "Nêu ý nghĩa của quê hương với mỗi người",
+          "tu_khoa": [
+            "cội nguồn",
+            "nơi sinh ra",
+            "nuôi dưỡng",
+            "chỗ dựa",
+            "điểm tựa",
+            "nơi trở về",
+            "gắn bó",
+            "kỉ niệm"
+          ],
+          "goi_y": "Quê hương cho ta những gì mà nơi khác không có?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lí giải hoặc nêu dẫn chứng từ bài thơ, từ đời sống",
+          "tu_khoa": [
+            "vì",
+            "bởi",
+            "ví dụ",
+            "chẳng hạn",
+            "trong bài thơ",
+            "người khách"
+          ],
+          "goi_y": "Điều gì chứng tỏ suy nghĩ của em là đúng?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ việc làm của bản thân",
+          "tu_khoa": [
+            "em sẽ",
+            "bản thân em",
+            "quê em",
+            "giữ gìn",
+            "góp phần",
+            "học tập"
+          ],
+          "goi_y": "Em có thể bắt đầu từ việc nhỏ nào cho nơi mình lớn lên?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Lòng trí bâng khuâng sực nhớ làng:"
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: quê hương là cội nguồn, là nơi nuôi dưỡng và lưu giữ kỉ niệm của mỗi người; lí lẽ hoặc dẫn chứng (người khách đi xa, gặp cảnh xuân liền nhớ làng, nhớ người gánh thóc); và việc em sẽ làm cho quê hương mình."
+    }
+  ]
+}

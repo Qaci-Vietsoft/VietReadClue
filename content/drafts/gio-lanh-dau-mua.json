@@ -1,0 +1,208 @@
+{
+  "slug": "gio-lanh-dau-mua",
+  "title": "Gió lạnh đầu mùa (trích)",
+  "author": "Thạch Lam",
+  "source": "Wikisource tiếng Việt",
+  "license": "public-domain",
+  "license_note": "Thạch Lam mất năm 1942, tác phẩm đã hết thời hạn bảo hộ. Lấy từ https://vi.wikisource.org/wiki/Gió_lạnh_đầu_mùa (ghi năm 1937). Trích nguyên văn đoạn hai chị em gặp Hiên, không sửa chữ nào, chỉ bỏ dòng trống giữa các đoạn. Wikisource đánh dấu trang này mới soát một nửa; cần đối chiếu bản in trước khi duyệt.",
+  "genre": "truyen",
+  "grade": 6,
+  "in_textbook": true,
+  "body": "Chị Lan bỗng giơ tay vẫy một con bé, từ nãy vẫn đứng dựa vào cột quán, gọi:\n- Sao không lại đây, Hiên? Lại đây chơi với tôi.\nHiên là đứa con gái bên hàng xóm, bạn với Lan và Duyên. Sơn thấy chị gọi nó không lại, bước gần đến trông thấy con bé co ro đứng bên cột quán, chỉ mặc có manh áo rách tả tơi, hở cả lưng và tay. Chị Lan cũng đến hỏi:\n- Sao áo của mày rách thế, Hiên? Áo lành đâu không mặc?\nCon bé bịu xịu nói:\n- Hết áo rồi, chỉ còn cái này.\n- Sao không bảo u mày may cho?\nSơn bây giờ mới chợt nhớ ra là mẹ cái Hiên rất nghèo, chỉ có nghề đi mò cua bắt ốc thì còn lấy đâu ra tiền mà sắm áo cho con nữa. Sơn thấy động lòng thương, cũng như ban sáng Sơn đã nhớ thương đến em Duyên ngày trước vẫn cùng nói với Hiên đùa nghịch ở vườn nhà. Một ý nghĩ tốt bỗng thoáng qua trong trí, Sơn lại gần chị thì thầm:\n- Hay là chúng ta đem cho nó cái áo bông cũ, chị ạ.\n- Ừ, phải đấy. Để chị về lấy.\nVới lòng ngây thơ của tuổi trẻ, chị Lan hăm hở chạy về nhà lấy áo. Sơn đứng lặng yên đợi, trong lòng tự nhiên thấy ấm áp vui vui.",
+  "questions": [
+    {
+      "id": "de4a0f42-9d7b-5d0d-aea9-7aa20f225787",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Khi Sơn bước lại gần, Hiên hiện ra trong tình cảnh thế nào? Ghi lại hai chi tiết.",
+      "rubric": [
+        {
+          "y": "Hai trong các chi tiết: co ro đứng bên cột quán; mặc manh áo rách tả tơi; áo hở cả lưng và tay",
+          "tu_khoa": [
+            "co ro",
+            "tả tơi",
+            "hở cả lưng"
+          ],
+          "goi_y": "Em tìm câu tả con bé lúc Sơn đến gần: dáng đứng và thứ em mặc trên người.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "trông thấy con bé co ro đứng bên cột quán, chỉ mặc có manh áo rách tả tơi, hở cả lưng và tay"
+      ],
+      "explanation": "Hiên co ro đứng bên cột quán, chỉ mặc manh áo rách tả tơi, hở cả lưng và tay giữa trời lạnh. Em chỉ cần nêu hai chi tiết."
+    },
+    {
+      "id": "31a50a53-f398-5359-be1a-bacd105093c6",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Sơn đã nảy ra ý nghĩ gì để giúp Hiên? Chị Lan làm gì sau khi nghe em nói?",
+      "rubric": [
+        {
+          "y": "Sơn muốn đem cho Hiên chiếc áo bông cũ",
+          "tu_khoa": [
+            "áo bông"
+          ],
+          "goi_y": "Đọc lời Sơn thì thầm với chị."
+        },
+        {
+          "y": "Chị Lan đồng ý và hăm hở chạy về nhà lấy áo",
+          "tu_khoa": [
+            "về nhà lấy",
+            "chạy về",
+            "về lấy",
+            "đồng ý"
+          ],
+          "goi_y": "Đọc câu trả lời của chị và việc chị làm ngay sau đó."
+        }
+      ],
+      "evidence": [
+        "Hay là chúng ta đem cho nó cái áo bông cũ, chị ạ.",
+        "chị Lan hăm hở chạy về nhà lấy áo"
+      ],
+      "explanation": "Sơn nghĩ đến việc đem cho Hiên chiếc áo bông cũ. Chị Lan tán thành ngay và hăm hở chạy về nhà lấy áo."
+    },
+    {
+      "id": "b9b61372-0b3d-5557-b2f9-f75c10d20694",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chi tiết “Sơn thấy động lòng thương” cho em hiểu gì về cậu bé Sơn?",
+      "rubric": [
+        {
+          "y": "Sơn nhận ra cảnh nghèo của mẹ con Hiên",
+          "tu_khoa": [
+            "nghèo",
+            "không có tiền",
+            "khó khăn",
+            "thiếu thốn",
+            "mò cua"
+          ],
+          "goi_y": "Ngay trước đó, Sơn chợt nhớ ra điều gì về gia đình Hiên?"
+        },
+        {
+          "y": "Sơn biết đặt mình vào cảnh của bạn, biết đồng cảm",
+          "tu_khoa": [
+            "đồng cảm",
+            "cảm thông",
+            "thông cảm",
+            "đặt mình",
+            "thấu hiểu",
+            "quan tâm"
+          ],
+          "goi_y": "Sơn đang mặc áo ấm. Vì sao em vẫn thấy được cái lạnh của bạn?"
+        },
+        {
+          "y": "Sơn là cậu bé nhân hậu, giàu tình thương",
+          "tu_khoa": [
+            "nhân hậu",
+            "tốt bụng",
+            "giàu tình thương",
+            "tình thương người",
+            "nhân ái",
+            "tấm lòng"
+          ],
+          "goi_y": "Từ suy nghĩ ấy, em gọi tính cách của Sơn là gì?"
+        }
+      ],
+      "evidence": [
+        "Sơn thấy động lòng thương",
+        "mẹ cái Hiên rất nghèo"
+      ],
+      "explanation": "Chi tiết cho thấy Sơn là cậu bé nhân hậu. Em nhận ra nhà Hiên nghèo, không có tiền sắm áo, và biết đồng cảm với cái rét của bạn dù chính mình đang được mặc ấm."
+    },
+    {
+      "id": "c5a440a5-9f02-5a3f-8893-3bbf07b2937e",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Trời đang lạnh, vì sao khi đứng đợi chị, Sơn lại thấy trong lòng “ấm áp vui vui”?",
+      "rubric": [
+        {
+          "y": "Vì Sơn sắp làm được một việc tốt, sắp giúp được bạn",
+          "tu_khoa": [
+            "việc tốt",
+            "giúp được",
+            "giúp bạn",
+            "giúp đỡ",
+            "giúp hiên",
+            "làm điều tốt"
+          ],
+          "goi_y": "Sơn đang chờ chị mang gì tới, để làm gì?"
+        },
+        {
+          "y": "Cái ấm ở đây đến từ tình thương và niềm vui được sẻ chia, không phải từ quần áo",
+          "tu_khoa": [
+            "sẻ chia",
+            "chia sẻ",
+            "tình thương",
+            "lòng tốt",
+            "tình người",
+            "niềm vui khi cho",
+            "yêu thương"
+          ],
+          "goi_y": "Cảm giác ấy ở ngoài da hay ở bên trong? Điều gì tạo ra nó?"
+        }
+      ],
+      "evidence": [
+        "Sơn đứng lặng yên đợi, trong lòng tự nhiên thấy ấm áp vui vui."
+      ],
+      "explanation": "Sơn thấy ấm áp vì sắp giúp được bạn. Cái ấm ấy đến từ tình thương và niềm vui được sẻ chia, đối lập với cái rét bên ngoài: cho đi cũng làm người cho thấy ấm lòng."
+    },
+    {
+      "id": "b5f99131-0aaf-5149-be1f-3d86849cd832",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Từ việc làm của hai chị em Sơn, viết đoạn văn (khoảng 5–7 dòng) kể một lần em chia sẻ với người khác hoặc được người khác chia sẻ, và nêu cảm nghĩ của em.",
+      "rubric": [
+        {
+          "y": "Kể được một việc cụ thể, có người, có lúc",
+          "tu_khoa": [
+            "hôm ấy",
+            "hôm đó",
+            "có lần",
+            "một lần",
+            "lần ấy",
+            "năm ngoái",
+            "bạn em",
+            "lớp em"
+          ],
+          "goi_y": "Chuyện xảy ra khi nào, với ai?"
+        },
+        {
+          "y": "Nêu cảm nghĩ khi cho đi hoặc nhận được sự quan tâm",
+          "tu_khoa": [
+            "ấm lòng",
+            "hạnh phúc",
+            "biết ơn",
+            "xúc động",
+            "em vui",
+            "rất vui",
+            "nhẹ lòng"
+          ],
+          "goi_y": "Lúc ấy trong lòng em thế nào?"
+        },
+        {
+          "y": "Rút ra điều em nghĩ về sự sẻ chia",
+          "tu_khoa": [
+            "sẻ chia",
+            "chia sẻ",
+            "quan tâm",
+            "giúp đỡ",
+            "em hiểu",
+            "em nhận ra",
+            "em sẽ"
+          ],
+          "goi_y": "Chuyện ấy dạy em điều gì về cách đối xử với mọi người?"
+        }
+      ],
+      "evidence": [
+        "Một ý nghĩ tốt bỗng thoáng qua trong trí"
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: một việc cụ thể (khi nào, với ai), cảm xúc của em lúc đó và điều em rút ra, ví dụ sự sẻ chia nhỏ cũng làm cả người cho và người nhận ấm lòng."
+    }
+  ]
+}

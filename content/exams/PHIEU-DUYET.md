@@ -1,6 +1,6 @@
 # Phiếu duyệt đề Đọc hiểu
 
-Dành cho giáo viên Ngữ văn. Mười đề dưới đây do AI soạn theo khung đề thật và **chưa mở cho học sinh**. Mười chín đề ở mục “Đề mới trên tác phẩm đã công bố” dùng tác phẩm thật, chỉ câu hỏi là do AI soạn. Đề chỉ mở khi mọi câu đã được duyệt trên trang `/duyet`.
+Dành cho giáo viên Ngữ văn. Các đề dưới đây do AI soạn câu hỏi theo khung đề thật và **chưa mở cho học sinh**. Mười chín đề đầu: năm đề dùng thơ thật lấy từ Wikisource, các đề còn lại dùng thơ do nhóm soạn. Mười chín đề sau (mục “Đề mới trên tác phẩm đã công bố”) đều dùng tác phẩm thật. Đề chỉ mở khi mọi câu đã được duyệt trên trang `/duyet`.
 
 ## Cách duyệt
 
@@ -193,6 +193,181 @@ Tệp `ha-noi-2026-de-04.json` · khung `ha-noi-2026` · 128 chữ · 4 điểm
 Cần chốt:
 
 - Câu 3: đề gọi sẵn tên biện pháp “điệp từ”, học sinh chỉ nêu tác dụng. Có cần thêm yêu cầu chỉ ra không?
+
+Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
+
+## Cuối kì I lớp 6 · Đề luyện 4: “Trưa hè (trích)”
+
+Tệp `cuoi-ki-1-lop-6-de-04.json` · khung `cuoi-ki-1-lop-6-2026` · 70 chữ · 5 điểm
+
+| Câu | Mức | Điểm | Câu hỏi | Đúng khung? | Độ khó 1–5 | Cần sửa gì |
+|---|---|---|---|---|---|---|
+| 1 | NB | 0,5 | Xác định phương thức biểu đạt chính của đoạn thơ. | | | |
+| 2 | NB | 0,5 | Xác định thể thơ của đoạn thơ và nêu một dấu hiệu giúp em nhận ra thể thơ đó. | | | |
+| 3 | NB | 0,5 | Tìm hai từ láy trong đoạn thơ. | | | |
+| 4 | NB | 0,5 | Tìm cụm danh từ chỉ một bộ phận trên gương mặt bé trong dòng thơ “Chúm đôi môi đỏ, bé tìm sữa tươi” và cho biết danh từ trung tâm của cụm ấy. | | | |
+| 5 | TH | 1 | Trong dòng thơ “Thơm thơm giấc ngủ êm đềm”, tác giả tả giấc ngủ bằng một từ chỉ mùi hương. Đó là biện pháp tu từ gì? Nêu tác dụng. | | | |
+| 6 | TH | 1 | Nêu nội dung chính của đoạn thơ. | | | |
+| 7 | VD | 1 | Viết đoạn văn ngắn (khoảng 5–7 dòng) ghi lại cảm xúc của em về đoạn thơ trên. | | | |
+
+Cần chốt:
+
+- Thơ thật của Nguyễn Bính, trích 10 dòng đầu: cần đối chiếu bản in.
+- Câu 5: lớp 6 đã học ẩn dụ chuyển đổi cảm giác chưa, hay chỉ cần gọi tên “ẩn dụ”?
+
+Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
+
+## Cuối kì I lớp 6 · Đề luyện 5: “Mưa đầu hạ”
+
+Tệp `cuoi-ki-1-lop-6-de-05.json` · khung `cuoi-ki-1-lop-6-2026` · 98 chữ · 5 điểm
+
+| Câu | Mức | Điểm | Câu hỏi | Đúng khung? | Độ khó 1–5 | Cần sửa gì |
+|---|---|---|---|---|---|---|
+| 1 | NB | 0,5 | Xác định phương thức biểu đạt chính của bài thơ. | | | |
+| 2 | NB | 0,5 | Xác định thể thơ của bài thơ và chỉ ra một cặp tiếng vần với nhau trong hai dòng thơ đầu. | | | |
+| 3 | NB | 0,5 | Tìm hai từ láy trong bài thơ. | | | |
+| 4 | NB | 0,5 | Từ “ngọc” trong dòng thơ “Hứng từng hạt ngọc rơi đầy kẽ xanh” chỉ sự vật nào? Từ ấy được dùng theo nghĩa gốc hay nghĩa chuyển? | | | |
+| 5 | TH | 1 | Chỉ ra và nêu tác dụng của phép nhân hoá trong hai dòng thơ: “Lá non xoè những bàn tay, / Hứng từng hạt ngọc rơi đầy kẽ xanh.” | | | |
+| 6 | TH | 1 | Nêu nội dung chính của bài thơ. | | | |
+| 7 | VD | 1 | Viết đoạn văn ngắn (khoảng 5–7 dòng) ghi lại cảm xúc của em về bài thơ trên. | | | |
+
+Cần chốt:
+
+- Câu 7: máy có tính điểm khi học sinh kể kỉ niệm bằng cách khác không? Thêm từ khoá nếu cần.
+
+Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
+
+## Cuối kì I lớp 6 · Đề luyện 6: “Vườn của ông”
+
+Tệp `cuoi-ki-1-lop-6-de-06.json` · khung `cuoi-ki-1-lop-6-2026` · 98 chữ · 5 điểm
+
+| Câu | Mức | Điểm | Câu hỏi | Đúng khung? | Độ khó 1–5 | Cần sửa gì |
+|---|---|---|---|---|---|---|
+| 1 | NB | 0,5 | Xác định phương thức biểu đạt chính của bài thơ. | | | |
+| 2 | NB | 0,5 | Xác định thể thơ và chỉ ra cách ngắt nhịp của dòng thơ “Hàng cau đứng thẳng vươn vai”. | | | |
+| 3 | NB | 0,5 | Tìm từ láy trong dòng thơ “Chim sâu ríu rít gọi thêm bạn về” và cho biết từ ấy gợi tả điều gì. | | | |
+| 4 | NB | 0,5 | Giải thích nghĩa của từ “sần” trong dòng thơ “Bàn tay sần tựa vỏ na”. | | | |
+| 5 | TH | 1 | Chỉ ra và nêu tác dụng của biện pháp so sánh trong hai dòng thơ: “Bàn tay sần tựa vỏ na, / Mà nâng nụ bưởi như là nâng em.” | | | |
+| 6 | TH | 1 | Nêu nội dung chính của bài thơ. | | | |
+| 7 | VD | 1 | Viết đoạn văn ngắn (khoảng 5–7 dòng) ghi lại cảm xúc của em về bài thơ trên. | | | |
+
+Cần chốt:
+
+- Câu 2: dòng “Hàng cau đứng thẳng vươn vai” đang nhận nhịp 2/2/2, 2/4 và 4/2. Có nhận cả ba không?
+
+Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
+
+## Cuối kì I lớp 7 · Đề luyện 4: “Chùa Hương (trích)”
+
+Tệp `cuoi-ki-1-lop-7-de-04.json` · khung `cuoi-ki-1-lop-7-2026` · 120 chữ · 5 điểm
+
+| Câu | Mức | Điểm | Câu hỏi | Đúng khung? | Độ khó 1–5 | Cần sửa gì |
+|---|---|---|---|---|---|---|
+| 1 | NB | 0,25 | Xác định thể thơ của đoạn trích. | | | |
+| 2 | NB | 0,25 | Ngoài biểu cảm, đoạn thơ còn dùng phương thức biểu đạt nào? Nêu một phương thức. | | | |
+| 3 | NB | 0,5 | Tìm hai từ láy trong đoạn thơ. | | | |
+| 4 | NB | 0,5 | Ghi lại ba chi tiết tả trang phục, cách ăn mặc của nhân vật “em” trong khổ thơ thứ hai. | | | |
+| 5 | TH | 1 | Chỉ ra và nêu tác dụng của biện pháp tu từ so sánh trong hai dòng thơ: “Nhịp cầu xa nho nhỏ. / Cảnh đẹp gần như tranh.” | | | |
+| 6 | TH | 1 | Hình ảnh cô bé dậy sớm, “vấn đầu soi gương” gợi cho em điều gì? Từ đó, nêu nội dung chính của đoạn thơ. | | | |
+| 7 | VD | 1,5 | Viết đoạn văn (khoảng 5–7 dòng) ghi lại cảm xúc của em sau khi đọc đoạn thơ trên. | | | |
+
+Cần chốt:
+
+- Thơ thật của Nguyễn Nhược Pháp, trích sáu khổ và có lược: cần đối chiếu bản in, chốt cách viết “chẩy”, “mấp mênh”, “giải yếm”.
+
+Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
+
+## Cuối kì I lớp 7 · Đề luyện 5: “Hạt thóc”
+
+Tệp `cuoi-ki-1-lop-7-de-05.json` · khung `cuoi-ki-1-lop-7-2026` · 96 chữ · 5 điểm
+
+| Câu | Mức | Điểm | Câu hỏi | Đúng khung? | Độ khó 1–5 | Cần sửa gì |
+|---|---|---|---|---|---|---|
+| 1 | NB | 0,25 | Xác định thể thơ của bài thơ trên. | | | |
+| 2 | NB | 0,25 | Xác định phương thức biểu đạt chính của bài thơ. | | | |
+| 3 | NB | 0,5 | Tìm phó từ trong dòng thơ “Vẫn đứng thẳng hàng” và cho biết phó từ ấy bổ sung ý nghĩa gì. | | | |
+| 4 | NB | 0,5 | Ghi lại hai hình ảnh cho thấy nỗi vất vả của mẹ trong khổ thơ thứ ba và thứ tư. | | | |
+| 5 | TH | 1 | Chỉ ra và nêu tác dụng của biện pháp tu từ nhân hoá trong hai dòng thơ: “Cúi đầu thấu hiểu / Lưng mẹ đã còng.” | | | |
+| 6 | TH | 1 | Hình ảnh “giọt mồ hôi” ở khổ thơ cuối gợi cho em điều gì? Từ đó, nêu nội dung chính của bài thơ. | | | |
+| 7 | VD | 1,5 | Viết đoạn văn (khoảng 5–7 dòng) ghi lại cảm xúc của em sau khi đọc bài thơ trên. | | | |
+
+Cần chốt:
+
+- Câu 3: đang nhận ý nghĩa “tiếp diễn” của phó từ “vẫn”. Có nhận cách gọi khác không?
+
+Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
+
+## Cuối kì I lớp 7 · Đề luyện 6: “Chỗ ngồi bên cửa sổ”
+
+Tệp `cuoi-ki-1-lop-7-de-06.json` · khung `cuoi-ki-1-lop-7-2026` · 120 chữ · 5 điểm
+
+| Câu | Mức | Điểm | Câu hỏi | Đúng khung? | Độ khó 1–5 | Cần sửa gì |
+|---|---|---|---|---|---|---|
+| 1 | NB | 0,25 | Xác định thể thơ của bài thơ trên. | | | |
+| 2 | NB | 0,25 | Xác định phương thức biểu đạt chính của bài thơ. | | | |
+| 3 | NB | 0,5 | Tìm một từ láy ở khổ thơ thứ ba và một phó từ ở khổ thơ thứ năm. | | | |
+| 4 | NB | 0,5 | Ghi lại hai hình ảnh trong khổ thơ thứ nhất và thứ hai gợi sự vắng mặt của người bạn. | | | |
+| 5 | TH | 1 | Chỉ ra và nêu tác dụng của biện pháp tu từ nhân hoá trong hai dòng thơ: “Chiếc ghế bên cửa sổ / Ngồi một mình, im ru.” | | | |
+| 6 | TH | 1 | Trong dòng thơ cuối “Hai đứa ngồi lặng thinh”, người bạn ở xa mà vì sao vẫn là “hai đứa”? Từ đó, nêu nội dung chính của bài thơ. | | | |
+| 7 | VD | 1,5 | Viết đoạn văn (khoảng 5–7 dòng) ghi lại cảm xúc của em sau khi đọc bài thơ trên. | | | |
+
+Cần chốt:
+
+- Câu 3: khổ năm có hai phó từ “cũng”, “chỉ”. Đang nhận cả hai.
+
+Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
+
+## Vào 10 theo mẫu Hà Nội · Đề luyện 5: “Mùa xuân chín”
+
+Tệp `ha-noi-2026-de-05.json` · khung `ha-noi-2026` · 114 chữ · 4 điểm
+
+| Câu | Mức | Điểm | Câu hỏi | Đúng khung? | Độ khó 1–5 | Cần sửa gì |
+|---|---|---|---|---|---|---|
+| 1 | NB | 0,5 | Xác định phương thức biểu đạt chính của bài thơ. | | | |
+| 2 | NB | 0,5 | Ghi lại ba hình ảnh báo hiệu mùa xuân trong khổ thơ thứ nhất. | | | |
+| 3 | TH | 1 | Chỉ ra và nêu tác dụng của một biện pháp tu từ trong hai dòng thơ: “Tiếng ca vắt vẻo lưng chừng núi, / Hổn hển như lời của nước mây...” | | | |
+| 4 | TH | 1 | Em hiểu từ “chín” trong nhan đề “Mùa xuân chín” như thế nào? Từ ấy gợi cho em suy nghĩ gì về mùa xuân và tuổi trẻ? | | | |
+| 5 | VD | 1 | Từ nỗi “sực nhớ làng” của người khách xa, hãy viết đoạn văn (khoảng 5–7 dòng) trình bày suy nghĩ của em về ý nghĩa của quê hương đối với mỗi người. | | | |
+
+Cần chốt:
+
+- Bài “Mùa xuân chín” có trong một số bộ sách cấp trung học phổ thông. Có hợp với đề vào 10 không?
+
+Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
+
+## Vào 10 theo mẫu Hà Nội · Đề luyện 6: “Mưa xuân”
+
+Tệp `ha-noi-2026-de-06.json` · khung `ha-noi-2026` · 140 chữ · 4 điểm
+
+| Câu | Mức | Điểm | Câu hỏi | Đúng khung? | Độ khó 1–5 | Cần sửa gì |
+|---|---|---|---|---|---|---|
+| 1 | NB | 0,5 | Xác định thể thơ của bài thơ trên. | | | |
+| 2 | NB | 0,5 | Ghi lại hai hình ảnh trong khổ thơ thứ hai cho thấy mưa xuân rất nhẹ, khó nhìn thấy. | | | |
+| 3 | TH | 1 | Chỉ ra và nêu tác dụng của biện pháp tu từ nhân hoá trong hai dòng thơ: “Cây cam cây quít cành giao nối / Lá ngửa lòng tay hoa đón mưa.” | | | |
+| 4 | TH | 1 | Hai dòng thơ “Chiều xuân lưu luyến không đành hết / Lơ lửng mù sương phảng phất mưa” cho em hiểu gì về cảnh vật và tâm trạng của nhà thơ? | | | |
+| 5 | VD | 1 | Nhà thơ nhận ra cả sợi tơ nhện, cánh bướm trong mưa bụi. Từ đó, hãy viết đoạn văn (khoảng 5–7 dòng) trình bày suy nghĩ của em về ý nghĩa của việc biết quan sát, lắng nghe thiên nhiên quanh mình. | | | |
+
+Cần chốt:
+
+- Thơ thật của Nguyễn Bính: cần đối chiếu bản in.
+
+Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
+
+## Vào 10 theo mẫu Hà Nội · Đề luyện 7: “Tết của me tôi (trích)”
+
+Tệp `ha-noi-2026-de-07.json` · khung `ha-noi-2026` · 168 chữ · 4 điểm
+
+| Câu | Mức | Điểm | Câu hỏi | Đúng khung? | Độ khó 1–5 | Cần sửa gì |
+|---|---|---|---|---|---|---|
+| 1 | NB | 0,5 | Đoạn thơ là lời của ai, xưng hô như thế nào? | | | |
+| 2 | NB | 0,5 | Tìm thành ngữ trong khổ thơ cuối và giải thích nghĩa của thành ngữ ấy. | | | |
+| 3 | TH | 1 | Chỉ ra và nêu tác dụng của biện pháp tu từ liệt kê trong hai dòng thơ: “Trữ gạo nếp thơm, mo gói bó / Dọn nhà, dọn cửa, rửa bàn thờ.” | | | |
+| 4 | TH | 1 | Qua lời dặn các con trước sáng mồng Một, em thấy người mẹ trong đoạn thơ là người như thế nào và mong muốn điều gì? | | | |
+| 5 | VD | 1 | Từ hình ảnh người mẹ trong đoạn thơ, hãy viết đoạn văn (khoảng 5–7 dòng) trình bày suy nghĩ của em về việc các thành viên cùng chia sẻ việc nhà. | | | |
+
+Cần chốt:
+
+- Thơ thật của Nguyễn Bính, trích sáu khổ và có lược: cần đối chiếu bản in, chốt chữ “lanh trai” và chỗ “mẹ tôi” hay “me tôi”.
 
 Người duyệt (tên hoặc bí danh): ………………  Ngày: …………
 

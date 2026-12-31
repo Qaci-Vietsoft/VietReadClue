@@ -1,0 +1,306 @@
+{
+  "slug": "cuoi-ki-1-lop-7-de-05",
+  "mau": "cuoi-ki-1-lop-7-2026",
+  "ten": "Cuối kì I lớp 7 · Đề luyện 5",
+  "ky_thi": "cuoi_ky",
+  "ghi_chu": "Đề nháp: văn bản và câu hỏi do AI soạn theo khung, chờ giáo viên Ngữ văn duyệt. Không phải đề thật của trường hay sở nào.",
+  "van_ban": [
+    {
+      "so": 1,
+      "passage": {
+        "slug": "de-hat-thoc",
+        "title": "Hạt thóc",
+        "author": "Nhóm ReadClue",
+        "source": "Nhóm ReadClue soạn cho đề luyện",
+        "license": "original",
+        "license_note": "Văn bản do nhóm soạn với trợ giúp của AI, không trích từ tác phẩm có sẵn.",
+        "genre": "tho",
+        "grade": 7,
+        "body": "Hạt thóc ngủ vùi\nTrong lòng đất ấm\nMưa xuân đi chậm\nGõ cửa gọi mầm.\n\nMầm ngoi khỏi bùn\nÁo xanh mỏng mảnh\nĐêm khuya gió lạnh\nVẫn đứng thẳng hàng.\n\nTrưa hè chang chang\nMẹ ra nhổ cỏ\nMồ hôi mẹ nhỏ\nXuống gốc lúa non.\n\nLúa uống mặn mòi\nTrổ bông nặng trĩu\nCúi đầu thấu hiểu\nLưng mẹ đã còng.\n\nNgày mùa nắng trong\nSân vàng thóc mới\nEm ngồi em đợi\nBát cơm thơm đầy.\n\nCơm trắng trên tay\nEm ăn thật chậm\nNghe trong vị đậm\nCó giọt mồ hôi."
+      }
+    }
+  ],
+  "cau": [
+    {
+      "so": 1,
+      "id": "8579bf1a-b11a-5d94-9108-a80178d30010",
+      "origin": "ai",
+      "dang": "the_loai_the_tho",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định thể thơ của bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Thể thơ bốn chữ",
+          "tu_khoa": [
+            "bốn chữ",
+            "4 chữ",
+            "bốn tiếng",
+            "4 tiếng"
+          ],
+          "goi_y": "Em đếm số chữ trong mỗi dòng thơ.",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Hạt thóc ngủ vùi"
+      ],
+      "explanation": "Bài thơ viết theo thể thơ bốn chữ: dòng nào cũng có đúng bốn chữ."
+    },
+    {
+      "so": 2,
+      "id": "95d43331-ceb4-593b-b4a5-ef2c41332e26",
+      "origin": "ai",
+      "dang": "phuong_thuc_bieu_dat",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Xác định phương thức biểu đạt chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "Phương thức biểu đạt chính: biểu cảm",
+          "tu_khoa": [
+            "biểu cảm"
+          ],
+          "goi_y": "Bài thơ có tả, có kể, nhưng tả và kể để làm gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Có giọt mồ hôi."
+      ],
+      "explanation": "Phương thức biểu đạt chính là biểu cảm. Bài thơ kể đường đời của hạt thóc, nhưng cốt để bày tỏ lòng thương mẹ, biết ơn mẹ."
+    },
+    {
+      "so": 3,
+      "id": "a1b81afb-d351-5ffc-9366-2750b7eb66a2",
+      "origin": "ai",
+      "dang": "tieng_viet",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tìm phó từ trong dòng thơ “Vẫn đứng thẳng hàng” và cho biết phó từ ấy bổ sung ý nghĩa gì.",
+      "rubric": [
+        {
+          "y": "Phó từ: “vẫn”",
+          "tu_khoa": [
+            "vẫn"
+          ],
+          "goi_y": "Từ nào đứng ngay trước động từ “đứng”?",
+          "trong_so": 1
+        },
+        {
+          "y": "Bổ sung ý nghĩa tiếp diễn: mầm lúa cứ đứng như thế, không đổi dù gió lạnh",
+          "tu_khoa": [
+            "tiếp diễn",
+            "tiếp tục",
+            "không thay đổi",
+            "không đổi",
+            "tiếp tục không thôi",
+            "giữ nguyên"
+          ],
+          "goi_y": "Gió lạnh thổi mà mầm lúa có thôi đứng thẳng không?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Vẫn đứng thẳng hàng."
+      ],
+      "explanation": "Phó từ là “vẫn”, đứng trước động từ “đứng”, bổ sung ý nghĩa tiếp diễn: dù đêm khuya gió lạnh, mầm lúa không thay đổi tư thế đứng thẳng."
+    },
+    {
+      "so": 4,
+      "id": "f2911d9d-b172-59bc-a90e-54d82d0698e9",
+      "origin": "ai",
+      "dang": "chi_tiet_hinh_anh",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại hai hình ảnh cho thấy nỗi vất vả của mẹ trong khổ thơ thứ ba và thứ tư.",
+      "rubric": [
+        {
+          "y": "Hai trong các hình ảnh: mẹ ra nhổ cỏ giữa trưa hè chang chang; mồ hôi mẹ nhỏ xuống gốc lúa; lưng mẹ đã còng",
+          "tu_khoa": [
+            "nhổ cỏ",
+            "mồ hôi",
+            "lưng"
+          ],
+          "goi_y": "Em tìm việc mẹ làm lúc nắng gắt, rồi nhìn dáng người mẹ khi lúa trổ bông.",
+          "trong_so": 1,
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "Mẹ ra nhổ cỏ",
+        "Mồ hôi mẹ nhỏ",
+        "Lưng mẹ đã còng."
+      ],
+      "explanation": "Các hình ảnh: mẹ ra đồng nhổ cỏ giữa trưa hè chang chang, mồ hôi mẹ nhỏ xuống gốc lúa, lưng mẹ đã còng. Em chỉ cần nêu hai hình ảnh."
+    },
+    {
+      "so": 5,
+      "id": "554cdeb0-8ca1-5dc1-bcc2-9c04921bf39a",
+      "origin": "ai",
+      "dang": "bien_phap_tu_tu",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp tu từ nhân hoá trong hai dòng thơ: “Cúi đầu thấu hiểu / Lưng mẹ đã còng.”",
+      "rubric": [
+        {
+          "y": "Chỉ ra: cây lúa biết cúi đầu, biết thấu hiểu như con người",
+          "tu_khoa": [
+            "như con người",
+            "như người",
+            "giống con người",
+            "giống người",
+            "như một người con",
+            "như đứa con"
+          ],
+          "goi_y": "“Thấu hiểu” vốn là việc của ai?",
+          "trong_so": 1
+        },
+        {
+          "y": "Làm cây lúa trở nên có tình cảm, gần gũi với mẹ",
+          "tu_khoa": [
+            "có tình cảm",
+            "gần gũi",
+            "có hồn",
+            "sinh động",
+            "sống động",
+            "gắn bó"
+          ],
+          "goi_y": "Nhờ cách viết ấy, cây lúa không chỉ là một loài cây mà còn thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Bộc lộ lòng biết ơn, thương mẹ của người viết",
+          "tu_khoa": [
+            "biết ơn",
+            "thương mẹ",
+            "kính trọng",
+            "yêu thương",
+            "trân trọng",
+            "xót xa"
+          ],
+          "goi_y": "Cúi đầu trước tấm lưng của mẹ là cử chỉ bày tỏ điều gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Cúi đầu thấu hiểu",
+        "Lưng mẹ đã còng."
+      ],
+      "explanation": "Phép nhân hoá: bông lúa nặng trĩu được tả như con người biết “cúi đầu”, “thấu hiểu”. Nhờ đó cây lúa trở nên có tình cảm, gần gũi với mẹ, và bài thơ bộc lộ lòng biết ơn, xót thương trước tấm lưng còng vì lao động."
+    },
+    {
+      "so": 6,
+      "id": "bb3d7ea3-f9e2-5506-8cd4-1b3a32cc0554",
+      "origin": "ai",
+      "dang": "noi_dung_chu_de",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hình ảnh “giọt mồ hôi” ở khổ thơ cuối gợi cho em điều gì? Từ đó, nêu nội dung chính của bài thơ.",
+      "rubric": [
+        {
+          "y": "“Giọt mồ hôi”: công sức, sự nhọc nhằn của mẹ kết trong bát cơm",
+          "tu_khoa": [
+            "công sức",
+            "công lao",
+            "vất vả",
+            "nhọc nhằn",
+            "khó nhọc",
+            "lam lũ",
+            "cực nhọc"
+          ],
+          "goi_y": "Trong bát cơm làm gì có mồ hôi thật. Người con nếm thấy điều gì của mẹ?",
+          "trong_so": 1
+        },
+        {
+          "y": "Nội dung chính: hành trình từ hạt thóc thành bát cơm nhờ bàn tay người mẹ",
+          "tu_khoa": [
+            "hành trình",
+            "quá trình",
+            "từ hạt thóc",
+            "lớn lên",
+            "làm ra hạt gạo",
+            "người nông dân"
+          ],
+          "goi_y": "Bài thơ đi từ đâu đến đâu?",
+          "trong_so": 1
+        },
+        {
+          "y": "Lòng biết ơn, trân trọng hạt gạo và người làm ra nó",
+          "tu_khoa": [
+            "biết ơn",
+            "trân trọng",
+            "quý trọng",
+            "thương mẹ",
+            "nâng niu",
+            "nhớ ơn"
+          ],
+          "goi_y": "Vì sao em nhỏ “ăn thật chậm”?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Em ăn thật chậm",
+        "Có giọt mồ hôi."
+      ],
+      "explanation": "“Giọt mồ hôi” là công sức, nỗi nhọc nhằn của mẹ ở trong bát cơm. Nội dung chính: bài thơ kể hành trình từ hạt thóc đến bát cơm, qua đó bày tỏ lòng biết ơn mẹ và trân trọng hạt gạo."
+    },
+    {
+      "so": 7,
+      "id": "e6d1e8af-1e36-58c8-857f-8fb6339129e2",
+      "origin": "ai",
+      "dang": "cam_xuc_thai_do",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn (khoảng 5–7 dòng) ghi lại cảm xúc của em sau khi đọc bài thơ trên.",
+      "rubric": [
+        {
+          "y": "Nêu được cảm xúc của em về bài thơ",
+          "tu_khoa": [
+            "xúc động",
+            "biết ơn",
+            "thấm thía",
+            "bồi hồi",
+            "thương mẹ",
+            "ấm áp",
+            "xót xa",
+            "yêu thích"
+          ],
+          "goi_y": "Đọc đến khổ cuối, trong lòng em thấy thế nào?",
+          "trong_so": 1
+        },
+        {
+          "y": "Chỉ ra từ ngữ, hình ảnh gợi nên cảm xúc ấy",
+          "tu_khoa": [
+            "hình ảnh",
+            "câu thơ",
+            "dòng thơ",
+            "chi tiết",
+            "nhân hoá"
+          ],
+          "goi_y": "Dòng nào khiến em nghĩ ngợi nhiều nhất? Vì sao?",
+          "trong_so": 1
+        },
+        {
+          "y": "Liên hệ với người thân hoặc việc làm của em",
+          "tu_khoa": [
+            "mẹ em",
+            "bố mẹ",
+            "cha mẹ",
+            "em sẽ",
+            "bữa cơm",
+            "không lãng phí",
+            "giúp mẹ"
+          ],
+          "goi_y": "Từ bát cơm trong thơ, em nghĩ đến ai và muốn thay đổi điều gì?",
+          "trong_so": 1
+        }
+      ],
+      "evidence": [
+        "Mồ hôi mẹ nhỏ",
+        "Em ăn thật chậm"
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: cảm xúc của em (ví dụ xúc động, biết ơn), hình ảnh gợi cảm xúc ấy (ví dụ mồ hôi mẹ nhỏ xuống gốc lúa) và một liên hệ với người thân hoặc việc em sẽ làm."
+    }
+  ]
+}

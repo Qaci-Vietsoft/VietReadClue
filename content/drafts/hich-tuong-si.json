@@ -1,0 +1,227 @@
+{
+  "slug": "hich-tuong-si",
+  "title": "Hịch tướng sĩ (trích)",
+  "author": "Trần Quốc Tuấn",
+  "source": "Việt Nam sử lược, bản dịch của Trần Trọng Kim (Wikisource tiếng Việt)",
+  "license": "public-domain",
+  "license_note": "Tác giả mất năm 1300, người dịch Trần Trọng Kim mất năm 1953: cả nguyên tác và bản dịch đã hết thời hạn bảo hộ. Lấy từ https://vi.wikisource.org/wiki/Trang:Viet_Nam_Su_Luoc_1.djvu/152 và hai trang liền kề. Trích phần giữa bài: lược phần kể gương xưa ở đầu, vế so sánh với Vương Công Kiên, và phần cuối từ lời hứa công danh. Viết lại chính tả theo cách nay (bỏ gạch nối, “xả”), tách vài câu dài, sửa “tổ phụ” thành “tể phụ” theo nguyên bản chữ Hán. SGK Ngữ văn 8 (Kết nối tri thức) có thể dùng bản dịch khác: cần giáo viên đối chiếu.",
+  "genre": "nghi_luan",
+  "grade": 8,
+  "in_textbook": true,
+  "body": "Huống chi ta cùng các ngươi sinh ở đời nhiễu nhương, gặp phải buổi gian nan này, trông thấy những nguỵ sứ đi lại rầm rập ngoài đường, uốn lưỡi cú diều mà xỉ mắng triều đình, đem thân dê chó mà bắt nạt tể phụ, lại cậy thế Hốt Tất Liệt mà đòi ngọc lụa, ỷ thế Vân Nam Vương để vét bạc vàng; của kho có hạn, lòng tham không cùng, khác nào như đem thịt mà nuôi hổ đói, giữ sao cho khỏi tai vạ về sau!\nTa đây, ngày thì quên ăn, đêm thì quên ngủ, ruột đau như cắt, nước mắt đầm đìa, chỉ căm tức rằng chưa được xả thịt lột da của quân giặc, dẫu thân này phơi ngoài nội cỏ, xác này gói trong da ngựa, thì cũng đành lòng. Các ngươi ở cùng ta coi giữ binh quyền, cũng đã lâu ngày, không có áo thì ta cho áo, không có ăn thì ta cho ăn, quan còn nhỏ thì ta thăng thưởng, lương có ít thì ta tăng cấp, đi thuỷ thì ta cho thuyền, đi bộ thì ta cho ngựa, lúc hoạn nạn thì cùng nhau sống chết, lúc nhàn hạ thì cùng nhau vui cười.\nNay các ngươi trông thấy chủ nhục mà không biết lo, trông thấy quốc sỉ mà không biết thẹn, thân làm tướng phải hầu giặc mà không biết tức, tai nghe nhạc để hiến nguỵ sứ mà không biết căm. Hoặc lấy việc chọi gà làm vui đùa, hoặc lấy việc đánh bạc làm tiêu khiển, hoặc vui thú về vườn ruộng, hoặc quyến luyến về vợ con, hoặc nghĩ về lợi riêng mà quên việc nước, hoặc ham về săn bắn mà quên việc binh, hoặc thích rượu ngon, hoặc mê tiếng hát.\nNếu có giặc đến, thì cựa gà trống sao cho đâm thủng được áo giáp; mẹo cờ bạc sao cho dùng nổi được quân mưu; dẫu rằng ruộng lắm vườn nhiều, thân ấy nghìn vàng khôn chuộc; vả lại vợ bìu con díu, nước này trăm sự nghĩ sao; tiền của đâu mà mua cho được đầu giặc; chó săn ấy thì địch sao nổi quân thù; chén rượu ngon không làm được cho giặc say chết, tiếng hát hay không làm được cho giặc điếc tai. Khi bấy giờ chẳng những là thái ấp của ta không còn, mà bổng lộc của các ngươi cũng hết; chẳng những là gia quyến của ta bị đuổi, mà vợ con của các ngươi cũng nguy; chẳng những là ta chịu nhục bây giờ, mà trăm năm về sau, tiếng xấu hãy còn mãi mãi; mà gia thanh của các ngươi cũng chẳng khỏi mang tiếng nhục, đến lúc bấy giờ các ngươi dẫu muốn vui vẻ, phỏng có được hay không?\nNay ta bảo thật các ngươi: nên cẩn thận như nơi củi lửa, nên giữ gìn như kẻ húp canh, dạy bảo quân sĩ, luyện tập cung tên, khiến cho người nào cũng có sức khoẻ như Bàng Mông và Hậu Nghệ, thì mới có thể dẹp tan được quân giặc, mà lập nên được công danh.",
+  "questions": [
+    {
+      "id": "312aeac3-6491-5839-a73a-a2ad34136895",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ở đoạn đầu, tác giả kể nguỵ sứ (sứ giả của giặc) đã làm những gì trên đất nước ta? Ghi lại hai việc.",
+      "rubric": [
+        {
+          "y": "Hai trong các việc: nghênh ngang ngoài đường, xỉ mắng triều đình, bắt nạt tể phụ, đòi ngọc lụa, vét bạc vàng",
+          "tu_khoa": [
+            "rầm rập",
+            "xỉ mắng",
+            "bắt nạt",
+            "đòi ngọc lụa",
+            "vét bạc vàng"
+          ],
+          "goi_y": "Đọc câu văn đầu tiên, tìm các từ chỉ hành động của chúng.",
+          "so_can": 2
+        }
+      ],
+      "evidence": [
+        "uốn lưỡi cú diều mà xỉ mắng triều đình",
+        "ỷ thế Vân Nam Vương để vét bạc vàng"
+      ],
+      "explanation": "Chúng đi lại rầm rập, xỉ mắng triều đình, bắt nạt tể phụ, đòi ngọc lụa, vét bạc vàng. Em chỉ cần nêu hai việc."
+    },
+    {
+      "id": "faee0df2-3dca-5883-bacf-d9cbca40707c",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Tác giả trách các tướng sĩ mải mê những thú vui nào mà quên việc nước? Ghi lại ba thú vui.",
+      "rubric": [
+        {
+          "y": "Ba trong các thú vui được kể",
+          "tu_khoa": [
+            "chọi gà",
+            "đánh bạc",
+            "vườn ruộng",
+            "vợ con",
+            "săn bắn",
+            "rượu",
+            "tiếng hát"
+          ],
+          "goi_y": "Tìm câu văn có nhiều chữ “hoặc”.",
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Hoặc lấy việc chọi gà làm vui đùa",
+        "hoặc thích rượu ngon, hoặc mê tiếng hát"
+      ],
+      "explanation": "Các thú vui: chọi gà, đánh bạc, vườn ruộng, quyến luyến vợ con, săn bắn, rượu ngon, tiếng hát. Em chỉ cần nêu ba."
+    },
+    {
+      "id": "289dbc86-e69b-52e8-b766-ccb183a36e66",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Câu văn “Ta đây, ngày thì quên ăn, đêm thì quên ngủ, ruột đau như cắt, nước mắt đầm đìa” và phần tiếp theo của nó cho em hiểu gì về tấm lòng của Trần Quốc Tuấn?",
+      "rubric": [
+        {
+          "y": "Đau xót, lo cho đất nước, căm thù giặc",
+          "tu_khoa": [
+            "căm thù",
+            "căm ghét",
+            "căm phẫn",
+            "căm giận",
+            "đau xót",
+            "đau đớn",
+            "xót xa",
+            "lo cho nước",
+            "lo cho đất nước",
+            "lo lắng",
+            "yêu nước",
+            "vì nước"
+          ],
+          "goi_y": "Điều gì làm một vị tướng không ăn không ngủ được?"
+        },
+        {
+          "y": "Sẵn sàng hi sinh thân mình",
+          "tu_khoa": [
+            "hi sinh",
+            "hy sinh",
+            "xả thân",
+            "sẵn sàng chết",
+            "không sợ chết",
+            "không tiếc thân",
+            "không tiếc mạng",
+            "quên mình",
+            "dám chết",
+            "chấp nhận cái chết"
+          ],
+          "goi_y": "Đọc phần cuối câu ấy: vị tướng nghĩ gì về thân mình?"
+        }
+      ],
+      "evidence": [
+        "ngày thì quên ăn, đêm thì quên ngủ",
+        "dẫu thân này phơi ngoài nội cỏ, xác này gói trong da ngựa, thì cũng đành lòng"
+      ],
+      "explanation": "Ông đau xót vì nước bị làm nhục, căm thù giặc và sẵn sàng hi sinh để trả thù cho nước."
+    },
+    {
+      "id": "79a86e38-d019-5a17-a830-791198c30cfb",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Trước khi trách, tác giả nhắc lại cách mình đối đãi với các tướng sĩ. Khi nói về hậu quả, ông dùng nhiều lần cặp câu “chẳng những… mà…”. Cách lập luận ấy tác động thế nào tới người nghe?",
+      "rubric": [
+        {
+          "y": "Khiến tướng sĩ nhớ ơn, thấy hổ thẹn, tự thấy bổn phận",
+          "tu_khoa": [
+            "nhớ ơn",
+            "biết ơn",
+            "mang ơn",
+            "hổ thẹn",
+            "xấu hổ",
+            "tự trọng",
+            "tỉnh ngộ",
+            "thức tỉnh",
+            "bổn phận",
+            "trách nhiệm",
+            "nghĩa vụ",
+            "đền ơn",
+            "nhận ra lỗi",
+            "nhận ra sai"
+          ],
+          "goi_y": "Nghe kể người ta đã tốt với mình thế nào, rồi mới nghe trách, lòng em ra sao?"
+        },
+        {
+          "y": "Cho thấy số phận chủ tướng và tướng sĩ gắn liền với nhau và với đất nước",
+          "tu_khoa": [
+            "gắn liền",
+            "gắn bó",
+            "gắn chặt",
+            "cùng chung",
+            "chung số phận",
+            "chung một",
+            "cùng chịu",
+            "cùng mất",
+            "mất hết",
+            "mất tất cả",
+            "quyền lợi",
+            "liên quan"
+          ],
+          "goi_y": "Mỗi vế sau chữ “chẳng những” nói về ai? Vế sau chữ “mà” nói về ai?"
+        }
+      ],
+      "evidence": [
+        "không có áo thì ta cho áo, không có ăn thì ta cho ăn",
+        "chẳng những là thái ấp của ta không còn, mà bổng lộc của các ngươi cũng hết"
+      ],
+      "explanation": "Nhắc ơn nghĩa khiến người nghe thấy hổ thẹn vì chưa làm tròn bổn phận; cặp “chẳng những… mà…” cho thấy nước mất thì ai cũng mất."
+    },
+    {
+      "id": "b50bee1e-02e0-50d0-82b0-dbfd4f8f9d16",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Trần Quốc Tuấn phê phán những người mải vui mà quên việc chung. Theo em, ngày nay học sinh có thể mắc lỗi tương tự như thế nào, và nên sửa ra sao? Viết 5–7 dòng.",
+      "rubric": [
+        {
+          "y": "Nêu một biểu hiện mải vui, thờ ơ với việc chung",
+          "tu_khoa": [
+            "điện thoại",
+            "trò chơi",
+            "chơi game",
+            "game",
+            "mạng xã hội",
+            "tiktok",
+            "lướt mạng",
+            "thờ ơ",
+            "vô tâm",
+            "bỏ bê",
+            "trốn trực nhật",
+            "lười",
+            "đùn đẩy",
+            "không tham gia",
+            "chỉ nghĩ đến mình",
+            "chỉ lo cho mình",
+            "ích kỉ",
+            "ích kỷ"
+          ],
+          "goi_y": "Ở lớp em, việc chung nào hay bị bỏ quên, vì các bạn đang mải gì?"
+        },
+        {
+          "y": "Nêu cách sửa cụ thể",
+          "tu_khoa": [
+            "đặt giờ",
+            "thời gian biểu",
+            "hạn chế",
+            "bớt",
+            "sắp xếp",
+            "chia thời gian",
+            "tham gia",
+            "cùng nhau",
+            "nhắc nhau",
+            "phân công",
+            "giúp đỡ",
+            "tự giác",
+            "có trách nhiệm",
+            "việc lớp",
+            "trực nhật",
+            "ưu tiên"
+          ],
+          "goi_y": "Một việc nhỏ em làm được ngay ngày mai là gì?"
+        }
+      ],
+      "evidence": [
+        "hoặc nghĩ về lợi riêng mà quên việc nước"
+      ],
+      "explanation": "Bài viết cần một biểu hiện thật và một cách sửa vừa sức học sinh."
+    }
+  ]
+}

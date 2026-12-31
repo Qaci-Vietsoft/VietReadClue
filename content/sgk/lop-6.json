@@ -1,0 +1,336 @@
+{
+  "sach": "Ngữ văn 6, bộ Kết nối tri thức với cuộc sống",
+  "nguon_muc_luc": "https://loigiaihay.com/soan-van-6-ket-noi-tri-thuc-voi-cuoc-song-chi-tiet-c630.html",
+  "duyet": null,
+  "bai": [
+    {
+      "so": 1,
+      "ten": "Tôi và các bạn",
+      "van_ban": [
+        {
+          "ten": "Bài học đường đời đầu tiên",
+          "tac_gia": "Tô Hoài",
+          "the_loai": "truyen",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Dế Mèn tự hào nhất về điều gì ở bản thân? Cách nói năng của Dế Mèn với hàng xóm cho em thấy điều gì?",
+            "Việc trêu chị Cốc đã gây ra hậu quả gì, và ai phải gánh hậu quả đó?",
+            "Theo em, bài học đầu tiên mà Dế Mèn nhận được là gì? Em đã có lần nào học được một bài học tương tự chưa?"
+          ]
+        },
+        {
+          "ten": "Nếu cậu muốn có một người bạn",
+          "tac_gia": "Ăng-toan đơ Xanh-tơ Ê-xu-pe-ri",
+          "the_loai": "truyen",
+          "slug": null,
+          "vi_sao": "Nguyên tác đã hết thời hạn bảo hộ nhưng bản dịch còn bản quyền; có thể tự dịch hoặc kể lại ở đợt sau.",
+          "cau_hoi": [
+            "Con cáo giải thích việc kết thân với một người như thế nào?",
+            "Sau khi làm bạn với hoàng tử bé, cách con cáo nhìn mọi vật xung quanh thay đổi ra sao?",
+            "Em hiểu trách nhiệm của một người bạn là gì? Kể một việc em đã làm để giữ gìn tình bạn."
+          ]
+        },
+        {
+          "ten": "Bắt nạt",
+          "tac_gia": "Nguyễn Thế Hoàng Linh",
+          "the_loai": "tho",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Bài thơ nói với những ai? Giọng nói ấy nghiêm khắc, hài hước hay thân tình?",
+            "Người nói có thái độ gì với bạn đi bắt nạt và với bạn bị bắt nạt?",
+            "Nếu chứng kiến một bạn bị bắt nạt ở lớp, em sẽ làm gì, nhờ ai giúp?"
+          ]
+        }
+      ]
+    },
+    {
+      "so": 2,
+      "ten": "Gõ cửa trái tim",
+      "van_ban": [
+        {
+          "ten": "Chuyện cổ tích về loài người",
+          "tac_gia": "Xuân Quỳnh",
+          "the_loai": "tho",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Theo cách kể của bài thơ, ai xuất hiện trước tiên trên Trái Đất? Cách kể ấy có gì khác những truyện em đã biết?",
+            "Mẹ, bà, bố và thầy giáo mang đến cho trẻ em những điều gì?",
+            "Qua bài thơ, em hiểu trẻ em cần điều gì nhất để lớn lên?"
+          ]
+        },
+        {
+          "ten": "Mây và sóng",
+          "tac_gia": "R. Ta-go",
+          "the_loai": "tho",
+          "slug": "may-va-song"
+        },
+        {
+          "ten": "Bức tranh của em gái tôi",
+          "tac_gia": "Tạ Duy Anh",
+          "the_loai": "truyen",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Truyện do ai kể? Người kể có thái độ thế nào khi tài năng của em gái được phát hiện?",
+            "Khi đứng trước bức tranh được giải, tâm trạng người anh thay đổi qua những bước nào?",
+            "Đã bao giờ em ghen tị với người thân hay bạn bè chưa? Điều gì giúp em vượt qua?"
+          ]
+        }
+      ]
+    },
+    {
+      "so": 3,
+      "ten": "Yêu thương và chia sẻ",
+      "van_ban": [
+        {
+          "ten": "Cô bé bán diêm",
+          "tac_gia": "H. C. An-đéc-xen",
+          "the_loai": "truyen",
+          "slug": "co-be-ban-diem"
+        },
+        {
+          "ten": "Gió lạnh đầu mùa",
+          "tac_gia": "Thạch Lam",
+          "the_loai": "truyen",
+          "slug": "gio-lanh-dau-mua"
+        },
+        {
+          "ten": "Con chào mào",
+          "tac_gia": "Mai Văn Phấn",
+          "the_loai": "tho",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Con chim trong bài thơ được tả bằng những màu sắc, âm thanh nào?",
+            "Vì sao người nói muốn giữ con chim cho riêng mình, rồi sau đó lại thay đổi?",
+            "Theo em, yêu một vẻ đẹp của thiên nhiên có nhất thiết phải sở hữu nó không?"
+          ]
+        }
+      ]
+    },
+    {
+      "so": 4,
+      "ten": "Quê hương yêu dấu",
+      "van_ban": [
+        {
+          "ten": "Chùm ca dao về quê hương, đất nước",
+          "tac_gia": "Ca dao",
+          "the_loai": "tho",
+          "slug": "ca-dao-que-huong-dat-nuoc"
+        },
+        {
+          "ten": "Chuyện cổ nước mình",
+          "tac_gia": "Lâm Thị Mỹ Dạ",
+          "the_loai": "tho",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Bài thơ viết theo thể thơ nào? Bài gợi cho em nhớ tới những truyện cổ nào?",
+            "Người nói tìm thấy điều gì quý giá trong truyện cổ của dân tộc?",
+            "Truyện cổ nào từng dạy em một bài học? Đó là bài học gì?"
+          ]
+        },
+        {
+          "ten": "Cây tre Việt Nam",
+          "tac_gia": "Thép Mới",
+          "the_loai": "truyen",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Cây tre gắn bó với người nông dân trong những công việc nào?",
+            "Tác giả gán cho cây tre những phẩm chất nào của con người? Cách viết ấy có tác dụng gì?",
+            "Nếu chọn một loài cây tiêu biểu cho quê em, em chọn cây gì, vì sao?"
+          ]
+        }
+      ]
+    },
+    {
+      "so": 5,
+      "ten": "Những nẻo đường xứ sở",
+      "van_ban": [
+        {
+          "ten": "Cô Tô",
+          "tac_gia": "Nguyễn Tuân",
+          "the_loai": "truyen",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Quang cảnh đảo sau trận bão được tả qua những màu sắc nào?",
+            "Tác giả chọn chỗ đứng nào để ngắm mặt trời mọc? Sự chuẩn bị ấy cho thấy tình cảm gì?",
+            "Cuộc sống của người dân trên đảo gợi cho em suy nghĩ gì về con người lao động vùng biển?"
+          ]
+        },
+        {
+          "ten": "Hang Én",
+          "tac_gia": "Hà My",
+          "the_loai": "truyen",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Đường đến Hang Én đi qua những chặng nào?",
+            "Chi tiết nào cho thấy vẻ hoang sơ, kì vĩ của hang và cuộc sống của đàn én?",
+            "Khi đến thăm một nơi còn hoang sơ, theo em du khách nên cư xử thế nào?"
+          ]
+        },
+        {
+          "ten": "Cửu Long Giang ta ơi",
+          "tac_gia": "Nguyên Hồng",
+          "the_loai": "tho",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Dòng sông đến với nhân vật “tôi” lần đầu tiên ở đâu, qua người nào?",
+            "Hình ảnh nào cho thấy sông nuôi sống con người, và con người gắn bó với sông?",
+            "Quê em có con sông, dòng kênh nào? Nó có ý nghĩa gì với người dân ở đó?"
+          ]
+        }
+      ]
+    },
+    {
+      "so": 6,
+      "ten": "Chuyện kể về những người anh hùng",
+      "van_ban": [
+        {
+          "ten": "Thánh Gióng",
+          "tac_gia": "Truyền thuyết",
+          "the_loai": "truyen",
+          "slug": "thanh-giong"
+        },
+        {
+          "ten": "Sơn Tinh, Thủy Tinh",
+          "tac_gia": "Truyền thuyết",
+          "the_loai": "truyen",
+          "slug": "son-tinh-thuy-tinh"
+        },
+        {
+          "ten": "Ai ơi mồng chín tháng tư",
+          "tac_gia": "Anh Thư",
+          "the_loai": "thong_tin",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Văn bản giới thiệu lễ hội nào, diễn ra ở đâu và vào thời gian nào?",
+            "Các hoạt động trong lễ hội được trình bày theo trình tự nào? Mỗi hoạt động gợi nhớ chi tiết nào trong truyền thuyết?",
+            "Vì sao cần gìn giữ những lễ hội như vậy? Em biết lễ hội nào ở quê mình?"
+          ]
+        }
+      ]
+    },
+    {
+      "so": 7,
+      "ten": "Thế giới cổ tích",
+      "van_ban": [
+        {
+          "ten": "Thạch Sanh",
+          "tac_gia": "Truyện cổ tích",
+          "the_loai": "truyen",
+          "slug": "thach-sanh"
+        },
+        {
+          "ten": "Cây khế",
+          "tac_gia": "Truyện cổ tích",
+          "the_loai": "truyen",
+          "slug": "cay-khe"
+        },
+        {
+          "ten": "Vua chích choè",
+          "tac_gia": "Anh em Grim",
+          "the_loai": "truyen",
+          "slug": "vua-chich-choe"
+        }
+      ]
+    },
+    {
+      "so": 8,
+      "ten": "Khác biệt và gần gũi",
+      "van_ban": [
+        {
+          "ten": "Xem người ta kìa!",
+          "tac_gia": "Lạc Thanh",
+          "the_loai": "nghi_luan",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Câu nói nào của người lớn được lấy làm điểm xuất phát cho bài viết? Vì sao người con không thích nghe?",
+            "Tác giả đưa ra lí lẽ, dẫn chứng nào để bảo vệ sự khác biệt của mỗi người?",
+            "Em nên học hỏi người khác tới mức nào để vẫn là chính mình?"
+          ]
+        },
+        {
+          "ten": "Hai loại khác biệt",
+          "tac_gia": "Giong-mi Mun",
+          "the_loai": "nghi_luan",
+          "slug": null,
+          "vi_sao": "Cả nguyên tác và bản dịch còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Bài viết kể lại bài tập nào của thầy giáo? Các bạn trong lớp đã làm gì?",
+            "Nhân vật J khác các bạn ở điểm nào, và vì sao cả lớp dần tôn trọng J?",
+            "Theo em, thế nào là một sự khác biệt có ý nghĩa? Lấy một ví dụ ở lớp em."
+          ]
+        },
+        {
+          "ten": "Bài tập làm văn",
+          "tac_gia": "R. Gô-xi-nhi và J. J. Xăng-pê",
+          "the_loai": "truyen",
+          "slug": null,
+          "vi_sao": "Cả nguyên tác và bản dịch còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Cậu bé trong truyện gặp khó khăn gì với bài văn và nhờ ai giúp?",
+            "Chi tiết nào làm em buồn cười? Tiếng cười ấy hướng vào điều gì?",
+            "Vì sao bài văn về bản thân mình thì không ai viết thay được?"
+          ]
+        }
+      ]
+    },
+    {
+      "so": 9,
+      "ten": "Trái Đất - ngôi nhà chung",
+      "van_ban": [
+        {
+          "ten": "Trái Đất - cái nôi của sự sống",
+          "tac_gia": "Hồ Thanh Trang",
+          "the_loai": "thong_tin",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Nhờ đâu Trái Đất có sự sống? Nêu những điều kiện mà văn bản nhắc đến.",
+            "Các đề mục và tranh ảnh giúp em nắm thông tin như thế nào?",
+            "Trái Đất đang gặp những mối nguy nào? Em làm được việc gì để góp phần bảo vệ?"
+          ]
+        },
+        {
+          "ten": "Các loài chung sống với nhau như thế nào?",
+          "tac_gia": "Ngọc Phú",
+          "the_loai": "thong_tin",
+          "slug": null,
+          "vi_sao": "Tác phẩm còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Văn bản cho biết điều gì về số lượng và sự đa dạng của các loài?",
+            "Các loài trong một quần xã phụ thuộc vào nhau ra sao? Nêu một ví dụ.",
+            "Điều gì có thể xảy ra nếu một loài biến mất khỏi nơi nó sống?"
+          ]
+        },
+        {
+          "ten": "Trái Đất",
+          "tac_gia": "Ra-xun Gam-da-tốp",
+          "the_loai": "tho",
+          "slug": null,
+          "vi_sao": "Cả nguyên tác và bản dịch còn bản quyền, cần xin phép trước khi đưa toàn văn.",
+          "cau_hoi": [
+            "Người nói trò chuyện với Trái Đất bằng cách xưng hô nào?",
+            "Người nói phê phán những cách đối xử nào với Trái Đất? Còn chính người nói thì làm gì?",
+            "Nếu viết một lời nhắn cho Trái Đất, em sẽ viết gì?"
+          ]
+        }
+      ]
+    },
+    {
+      "so": 10,
+      "ten": "Cuốn sách tôi yêu",
+      "van_ban": []
+    }
+  ]
+}

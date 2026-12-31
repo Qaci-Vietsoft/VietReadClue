@@ -1,0 +1,238 @@
+{
+  "slug": "nam-quoc-son-ha",
+  "title": "Nam quốc sơn hà (Sông núi nước Nam)",
+  "author": "Khuyết danh, nhóm ReadClue dịch nghĩa",
+  "source": "Phiên âm theo Việt Nam sử lược (Trần Trọng Kim), Wikisource tiếng Việt",
+  "license": "original",
+  "license_note": "Nguyên tác chữ Hán khuyết danh, tương truyền của Lý Thường Kiệt, đã hết bảo hộ. Bốn dòng đầu là phiên âm, lấy từ Việt Nam sử lược trên Wikisource (dị bản: “định phận” có sách ghi “phận định”). Bốn dòng sau là phần dịch nghĩa, AI viết nháp ngày 31/12/2026, CHƯA có người biên tập. Không chép bản dịch thơ trong sách giáo khoa. Bài có trong SGK Ngữ văn 8 (Kết nối tri thức): cần người biết chữ Hán soát phần dịch nghĩa.",
+  "editor": "Nhóm ReadClue (chờ người biên tập)",
+  "genre": "tho",
+  "grade": 8,
+  "in_textbook": true,
+  "body": "Nam quốc sơn hà Nam đế cư,\nTiệt nhiên định phận tại thiên thư.\nNhư hà nghịch lỗ lai xâm phạm,\nNhữ đẳng hành khan thủ bại hư.\n\nSông núi nước Nam là nơi vua nước Nam ở,\nĐiều ấy đã định rành rành ở sách trời.\nCớ sao lũ giặc ngang ngược dám sang xâm phạm?\nRồi chúng bay sẽ thấy mình chuốc lấy bại vong.",
+  "questions": [
+    {
+      "id": "3a7c9956-2a1c-5afe-82d9-44056083e732",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Theo phần dịch nghĩa, sông núi nước Nam là nơi ở của ai, và điều ấy được định ở đâu?",
+      "rubric": [
+        {
+          "y": "Vua nước Nam",
+          "tu_khoa": [
+            "vua nước nam",
+            "vua nam",
+            "nam đế",
+            "vua của nước nam"
+          ],
+          "goi_y": "Đọc dòng dịch nghĩa thứ nhất."
+        },
+        {
+          "y": "Ở sách trời",
+          "tu_khoa": [
+            "sách trời",
+            "thiên thư"
+          ],
+          "goi_y": "Đọc dòng dịch nghĩa thứ hai: điều ấy được ghi ở một nơi rất thiêng liêng."
+        }
+      ],
+      "evidence": [
+        "Sông núi nước Nam là nơi vua nước Nam ở",
+        "Điều ấy đã định rành rành ở sách trời"
+      ],
+      "explanation": "Sông núi nước Nam là của vua nước Nam, điều ấy đã định ở sách trời."
+    },
+    {
+      "id": "2cd7584f-1c6f-508c-b9c4-339d0472e6ee",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Hai dòng cuối nói với ai và báo trước điều gì?",
+      "rubric": [
+        {
+          "y": "Nói với quân giặc xâm phạm nước Nam",
+          "tu_khoa": [
+            "lũ giặc",
+            "quân giặc",
+            "bọn giặc",
+            "giặc",
+            "quân xâm lược",
+            "kẻ xâm lược",
+            "quân tống",
+            "nghịch lỗ"
+          ],
+          "goi_y": "Nhà thơ đang quay sang hỏi những ai?"
+        },
+        {
+          "y": "Chúng sẽ thất bại",
+          "tu_khoa": [
+            "bại vong",
+            "thất bại",
+            "thua",
+            "bại trận",
+            "đại bại",
+            "tan vỡ",
+            "bị đánh bại"
+          ],
+          "goi_y": "Đọc dòng cuối cùng, xem kết cục nào đang chờ."
+        }
+      ],
+      "evidence": [
+        "Cớ sao lũ giặc ngang ngược dám sang xâm phạm",
+        "Rồi chúng bay sẽ thấy mình chuốc lấy bại vong"
+      ],
+      "explanation": "Hai dòng cuối nói thẳng với quân giặc và báo trước chúng sẽ thất bại."
+    },
+    {
+      "id": "e86fc697-19a0-5a4c-b9eb-5f989818ea38",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Ngày xưa, các triều đình phương Bắc thường chỉ coi vua nước ta là “vương”, bậc dưới của “đế” (hoàng đế). Vậy ở dòng thơ đầu, việc dùng chữ “đế” trong “Nam đế” có ý nghĩa gì?",
+      "rubric": [
+        {
+          "y": "Đặt vua nước Nam ngang hàng với hoàng đế phương Bắc",
+          "tu_khoa": [
+            "ngang hàng",
+            "ngang bằng",
+            "bình đẳng",
+            "sánh ngang",
+            "không thua kém",
+            "không kém",
+            "không thấp hơn",
+            "không dưới",
+            "ngang với"
+          ],
+          "goi_y": "So hai chữ “vương” và “đế”. Ai cao hơn ai?"
+        },
+        {
+          "y": "Khẳng định nước Nam độc lập, có chủ quyền; thể hiện lòng tự tôn dân tộc",
+          "tu_khoa": [
+            "độc lập",
+            "chủ quyền",
+            "tự chủ",
+            "có chủ",
+            "không phụ thuộc",
+            "tự tôn",
+            "tự hào",
+            "lòng tự trọng",
+            "nước riêng"
+          ],
+          "goi_y": "Một nước có hoàng đế của mình thì có phải nghe lệnh nước khác không?"
+        }
+      ],
+      "evidence": [
+        "Nam quốc sơn hà Nam đế cư,",
+        "Sông núi nước Nam là nơi vua nước Nam ở,"
+      ],
+      "explanation": "Chữ “đế” đặt vua nước Nam ngang hàng hoàng đế phương Bắc, qua đó khẳng định nước Nam độc lập, có chủ quyền."
+    },
+    {
+      "id": "7726a214-7df0-59c8-b311-4bd7faa4d642",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Dòng thơ “Cớ sao lũ giặc ngang ngược dám sang xâm phạm?” là một câu hỏi. Câu hỏi ấy cho thấy thái độ gì với quân giặc, và niềm tin gì của người viết?",
+      "rubric": [
+        {
+          "y": "Căm giận, khinh thường kẻ làm điều phi nghĩa",
+          "tu_khoa": [
+            "căm giận",
+            "căm phẫn",
+            "căm ghét",
+            "căm thù",
+            "phẫn nộ",
+            "tức giận",
+            "khinh thường",
+            "khinh bỉ",
+            "coi thường",
+            "lên án",
+            "tố cáo",
+            "kết tội",
+            "vạch tội"
+          ],
+          "goi_y": "Người hỏi có đang chờ giặc trả lời không, hay đang làm việc khác?"
+        },
+        {
+          "y": "Tin mình có chính nghĩa và nhất định thắng",
+          "tu_khoa": [
+            "chính nghĩa",
+            "lẽ phải",
+            "niềm tin",
+            "tin tưởng",
+            "tin rằng",
+            "chắc thắng",
+            "chiến thắng",
+            "sẽ thắng",
+            "tất thắng",
+            "nhất định thắng",
+            "quyết tâm"
+          ],
+          "goi_y": "Đọc thêm dòng sau. Giọng người nói có chút lo sợ nào không?"
+        }
+      ],
+      "evidence": [
+        "Cớ sao lũ giặc ngang ngược dám sang xâm phạm",
+        "Rồi chúng bay sẽ thấy mình chuốc lấy bại vong"
+      ],
+      "explanation": "Hỏi mà để kết tội: kẻ xâm phạm là phi nghĩa. Lời cảnh cáo ngay sau đó cho thấy người viết tin chắc phần thắng thuộc về mình."
+    },
+    {
+      "id": "b2cabaf3-a93d-5252-aea7-e9d3f3e02a04",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Nhiều người gọi bài thơ này là bản tuyên ngôn độc lập đầu tiên của nước ta. Dựa vào bài thơ, em hãy giải thích vì sao có thể gọi như vậy, và nêu một việc em làm được để giữ gìn đất nước hôm nay. Viết 5–7 dòng.",
+      "rubric": [
+        {
+          "y": "Bài thơ khẳng định chủ quyền và cảnh cáo kẻ xâm lược",
+          "tu_khoa": [
+            "chủ quyền",
+            "lãnh thổ",
+            "bờ cõi",
+            "độc lập",
+            "khẳng định",
+            "tuyên bố",
+            "cảnh cáo",
+            "cảnh báo",
+            "răn đe",
+            "không ai được"
+          ],
+          "goi_y": "Hai dòng đầu nói điều gì về đất nước? Hai dòng sau nói gì với kẻ thù?"
+        },
+        {
+          "y": "Nêu một việc làm của em",
+          "tu_khoa": [
+            "học tập",
+            "học tốt",
+            "chăm học",
+            "học lịch sử",
+            "tìm hiểu lịch sử",
+            "rèn luyện",
+            "không chia sẻ",
+            "không lan truyền",
+            "tin sai",
+            "biển đảo",
+            "hoàng sa",
+            "trường sa",
+            "bảo vệ môi trường",
+            "giữ gìn văn hoá",
+            "giữ gìn tiếng việt",
+            "chấp hành",
+            "tuyên truyền",
+            "giới thiệu"
+          ],
+          "goi_y": "Việc nào vừa sức một học sinh lớp 8, làm được ngay tuần này?"
+        }
+      ],
+      "evidence": [
+        "Sông núi nước Nam là nơi vua nước Nam ở,",
+        "Điều ấy đã định rành rành ở sách trời.",
+        "Cớ sao lũ giặc ngang ngược dám sang xâm phạm?",
+        "Rồi chúng bay sẽ thấy mình chuốc lấy bại vong."
+      ],
+      "explanation": "Bài thơ tuyên bố đất nước có chủ, có bờ cõi, và cảnh cáo kẻ xâm phạm. Phần liên hệ cần một việc cụ thể."
+    }
+  ]
+}

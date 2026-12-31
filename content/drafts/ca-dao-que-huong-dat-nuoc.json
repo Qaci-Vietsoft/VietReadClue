@@ -1,0 +1,215 @@
+{
+  "slug": "ca-dao-que-huong-dat-nuoc",
+  "title": "Ca dao về quê hương, đất nước",
+  "author": "Ca dao",
+  "source": "Ca dao Việt Nam",
+  "license": "public-domain",
+  "license_note": "Văn học dân gian, không có quyền tác giả. Đối chiếu lời ở https://vi.wikiquote.org/wiki/Ca_dao_Việt_Nam, ngày 31/12/2026. Bài hai dùng “bao xa” (Wikiquote ghi “bao la”) vì các tài liệu soạn bài lớp 6 đều ghi “bao xa”; bài ba sửa “ngả Ba Sình” thành “ngã ba Sình”. Dị bản khác: “Trấn Võ”, “mịt mờ”. Cần đối chiếu bản in trước khi duyệt.",
+  "genre": "tho",
+  "grade": 6,
+  "in_textbook": true,
+  "body": "Gió đưa cành trúc la đà,\nTiếng chuông Trấn Vũ, canh gà Thọ Xương.\nMịt mù khói toả ngàn sương,\nNhịp chày Yên Thái, mặt gương Tây Hồ.\n\nĐường lên xứ Lạng bao xa?\nCách một trái núi với ba quãng đồng.\nAi ơi, đứng lại mà trông,\nKìa núi thành Lạng, kìa sông Tam Cờ.\n\nĐò từ Đông Ba, đò qua Đập Đá,\nĐò từ Vĩ Dạ thẳng ngã ba Sình.\nLờ đờ bóng ngả trăng chênh,\nTiếng hò xa vọng, nặng tình nước non.",
+  "questions": [
+    {
+      "id": "13fd48a3-5f37-579c-8420-8db05839daeb",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Ghi lại ba địa danh được nhắc đến trong bài ca dao thứ nhất.",
+      "rubric": [
+        {
+          "y": "Ba trong các địa danh: Trấn Vũ, Thọ Xương, Yên Thái, Tây Hồ",
+          "tu_khoa": [
+            "trấn vũ",
+            "thọ xương",
+            "yên thái",
+            "tây hồ"
+          ],
+          "goi_y": "Em tìm những tên riêng được viết hoa trong bốn dòng đầu.",
+          "so_can": 3
+        }
+      ],
+      "evidence": [
+        "Tiếng chuông Trấn Vũ, canh gà Thọ Xương.",
+        "Nhịp chày Yên Thái, mặt gương Tây Hồ."
+      ],
+      "explanation": "Các địa danh là Trấn Vũ, Thọ Xương, Yên Thái, Tây Hồ, đều ở quanh Hồ Tây của Thăng Long xưa. Em chỉ cần nêu ba."
+    },
+    {
+      "id": "f335dc64-841c-51f0-9a9b-ed5932aa8ef4",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "nhan_biet",
+      "prompt": "Trong bài ca dao thứ hai, người nói mời gọi “ai” làm gì và ngắm những cảnh nào?",
+      "rubric": [
+        {
+          "y": "Mời “ai” đứng lại mà trông",
+          "tu_khoa": [
+            "đứng lại",
+            "dừng lại",
+            "dừng chân"
+          ],
+          "goi_y": "Đọc dòng thơ bắt đầu bằng tiếng gọi."
+        },
+        {
+          "y": "Ngắm núi thành Lạng và sông Tam Cờ",
+          "tu_khoa": [
+            "thành lạng",
+            "tam cờ"
+          ],
+          "goi_y": "Sau mỗi tiếng “kìa” là một cảnh."
+        }
+      ],
+      "evidence": [
+        "Ai ơi, đứng lại mà trông,",
+        "Kìa núi thành Lạng, kìa sông Tam Cờ."
+      ],
+      "explanation": "Người nói mời “ai” đứng lại mà trông, để ngắm núi thành Lạng và sông Tam Cờ, cảnh đẹp của xứ Lạng."
+    },
+    {
+      "id": "4e33123e-3fb9-511a-b805-efc45e26f63d",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Chỉ ra và nêu tác dụng của biện pháp ẩn dụ “mặt gương” trong dòng thơ “Nhịp chày Yên Thái, mặt gương Tây Hồ”.",
+      "rubric": [
+        {
+          "y": "Chỉ ra: “mặt gương” là mặt nước hồ phẳng, trong như tấm gương",
+          "tu_khoa": [
+            "mặt nước",
+            "mặt hồ",
+            "phẳng lặng",
+            "trong như gương",
+            "như tấm gương",
+            "như chiếc gương"
+          ],
+          "goi_y": "Ở Tây Hồ có gì phẳng và soi được bóng?"
+        },
+        {
+          "y": "Gợi vẻ đẹp trong trẻo, yên tĩnh của hồ lúc sáng sớm",
+          "tu_khoa": [
+            "yên tĩnh",
+            "trong trẻo",
+            "tĩnh lặng",
+            "thanh bình",
+            "yên bình",
+            "thơ mộng",
+            "lung linh"
+          ],
+          "goi_y": "Hồ hiện ra với vẻ đẹp nào khi sương còn phủ?"
+        },
+        {
+          "y": "Thể hiện tình yêu, niềm tự hào về cảnh đẹp kinh thành",
+          "tu_khoa": [
+            "tự hào",
+            "yêu quê hương",
+            "tình yêu",
+            "yêu mến",
+            "gắn bó",
+            "ca ngợi"
+          ],
+          "goi_y": "Người đặt ra cách gọi đẹp như thế có tình cảm gì với nơi này?"
+        }
+      ],
+      "evidence": [
+        "Nhịp chày Yên Thái, mặt gương Tây Hồ."
+      ],
+      "explanation": "“Mặt gương” là ẩn dụ chỉ mặt nước Hồ Tây phẳng lặng, trong như tấm gương. Hình ảnh gợi vẻ đẹp yên tĩnh, trong trẻo của hồ lúc sớm mai và cho thấy tình yêu, niềm tự hào của người xưa về cảnh kinh thành."
+    },
+    {
+      "id": "8a6de44d-e157-56db-9e83-4d88dcbb26bd",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "thong_hieu",
+      "prompt": "Hai dòng thơ “Lờ đờ bóng ngả trăng chênh, / Tiếng hò xa vọng, nặng tình nước non” gợi cho em cảnh sông nước xứ Huế và tình cảm con người ra sao?",
+      "rubric": [
+        {
+          "y": "Cảnh đêm trăng trên sông mênh mang, êm đềm, vắng lặng",
+          "tu_khoa": [
+            "êm đềm",
+            "mênh mang",
+            "vắng lặng",
+            "tĩnh lặng",
+            "thơ mộng",
+            "trầm lắng",
+            "yên ả",
+            "đêm trăng"
+          ],
+          "goi_y": "Trăng đã nghiêng, bóng ngả lờ đờ. Lúc ấy là khi nào, không gian thế nào?"
+        },
+        {
+          "y": "Tình yêu sâu nặng của con người với quê hương, đất nước",
+          "tu_khoa": [
+            "yêu quê hương",
+            "yêu đất nước",
+            "tình yêu quê",
+            "gắn bó",
+            "sâu nặng",
+            "tha thiết",
+            "tự hào"
+          ],
+          "goi_y": "“Nước non” là nói tới điều gì rộng lớn? Người cất tiếng hò gửi gì vào đó?"
+        }
+      ],
+      "evidence": [
+        "Lờ đờ bóng ngả trăng chênh,",
+        "Tiếng hò xa vọng, nặng tình nước non."
+      ],
+      "explanation": "Hai dòng thơ gợi một đêm trăng trên sông Huế êm đềm, trầm lắng, có tiếng hò vọng từ xa. Tiếng hò “nặng tình nước non” chứa tình yêu quê hương, đất nước sâu nặng của con người."
+    },
+    {
+      "id": "5680e67b-ea80-5904-a827-cd4b59b736e2",
+      "origin": "ai",
+      "kind": "short",
+      "skill": "van_dung",
+      "prompt": "Viết đoạn văn (khoảng 5–7 dòng) giới thiệu một cảnh đẹp của quê hương em và nêu tình cảm của em với nơi đó.",
+      "rubric": [
+        {
+          "y": "Nêu tên và vị trí của cảnh đẹp",
+          "tu_khoa": [
+            "quê em",
+            "ở xã",
+            "ở huyện",
+            "ở tỉnh",
+            "ở thành phố",
+            "ở làng",
+            "nơi em ở",
+            "nằm ở"
+          ],
+          "goi_y": "Đó là nơi nào, ở đâu?"
+        },
+        {
+          "y": "Tả một hai nét đẹp nổi bật",
+          "tu_khoa": [
+            "đẹp nhất",
+            "buổi sáng",
+            "buổi chiều",
+            "hoàng hôn",
+            "xanh mát",
+            "rộng lớn",
+            "dòng sông",
+            "cánh đồng"
+          ],
+          "goi_y": "Nếu mời “ai” đứng lại mà ngắm, em sẽ chỉ vào điều gì?"
+        },
+        {
+          "y": "Bộc lộ tình cảm của em",
+          "tu_khoa": [
+            "em yêu",
+            "yêu quý",
+            "tự hào",
+            "gắn bó",
+            "em nhớ",
+            "giữ gìn",
+            "em sẽ"
+          ],
+          "goi_y": "Khi đi xa, em mang theo cảm xúc nào về nơi ấy?"
+        }
+      ],
+      "evidence": [
+        "Ai ơi, đứng lại mà trông,"
+      ],
+      "explanation": "Đoạn văn cần đủ ba ý: cảnh đẹp ở đâu, nét nào nổi bật nhất và tình cảm của em (yêu quý, tự hào, muốn giữ gìn). Có thể học cách ca dao mời gọi: “Ai ơi, đứng lại mà trông”."
+    }
+  ]
+}
