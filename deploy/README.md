@@ -4,7 +4,7 @@ Làm giống VietNotion, dùng chung tài khoản và môi trường:
 
 | Mảnh | Dịch vụ | Cấu hình |
 |---|---|---|
-| Giao diện web (React) | Cloudflare Pages, project `readclue` | `deploy/pages/` (proxy `/api/*` và `/__/auth/*`, `_headers`), dựng bằng `deploy/build-pages.sh` |
+| Giao diện web (React) | Cloudflare Pages, project `readclue` | `deploy/pages/` (proxy `/api/*` và `/__/auth/*`, bản lưu danh sách, `_headers`), dựng bằng `deploy/build-pages.sh` |
 | Máy chủ (Rust, axum) | Azure Container Apps `readclue-server`, nhóm `vietnotion-rg`, môi trường `vietnotion-env` (Malaysia West) | `server/Dockerfile`, ảnh `ghcr.io/qaci-vietsoft/readclue-server` do workflow `cd.yml` dựng |
 | Cơ sở dữ liệu | Neon Postgres (vùng Singapore), cơ sở dữ liệu `readclue` riêng trên cùng project với VietNotion | chỉ là `DATABASE_URL` |
 | Đăng nhập giáo viên | Firebase Auth, dự án `vietreadclue` | `READCLUE_FIREBASE_PROJECT_ID` ở máy chủ, `web/.env.production` ở giao diện |
@@ -16,6 +16,18 @@ nên revision mới không bao giờ sẵn sàng và revision cũ giữ lưu lư
 
 Tải lại trang con (`/giao-vien`, `/de-thi/...`) không 404: thư mục dựng không có `404.html` nên Pages tự
 trả `index.html` cho đường không có tệp (chế độ SPA). Đừng thêm `404.html` hay luật `/* /index.html 200`.
+
+### Bản lưu tạm (cache)
+
+| Thứ | Lưu ở đâu | Bao lâu |
+|---|---|---|
+| Danh sách bài và đề (`/api/passages`, `/api/exams`, `/api/exam-bank`, `/api/exam-bank/question-types`) | Cloudflare, theo từng trung tâm dữ liệu | Trong 60 giây không hỏi máy chủ. Sau đó hỏi lại; máy chủ quá 1,5 giây chưa trả (đang ngủ) hoặc lỗi thì đưa bản cũ, tối đa 1 ngày |
+| Tiếng buổi học (`/giang/**/*.m4a?v=…`) | Trình duyệt | 7 ngày; thu lại thì `v` đổi nên nhận ngay |
+| JS, CSS (`/assets/*`) | Trình duyệt | 1 năm, tên tệp có mã băm |
+
+Vừa duyệt hay gỡ một bài thì danh sách đổi sau khoảng một phút. Xem câu trả lời lấy từ đâu ở header `x-readclue-cache`:
+`khong` (chưa có bản lưu), `moi`, `lam-moi` (vừa hỏi lại), `cu` (máy chủ chậm hoặc lỗi). Bài đọc, lớp, điểm, bài làm và
+đăng nhập không bao giờ lưu; chỉ thêm đường vào `deploy/pages/lib/danh-sach.js` khi máy chủ trả giống nhau cho mọi người.
 
 ### Biến của máy chủ và secret của Pages
 

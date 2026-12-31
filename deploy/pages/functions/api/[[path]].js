@@ -6,7 +6,10 @@
 //   /api/* gọi thẳng (trừ /api/health).
 // Địa chỉ trình duyệt (CF-Connecting-IP) đi kèm trong x-readclue-client-ip cho giới hạn theo IP.
 // Hai header này luôn bị ghi đè hoặc xoá, nên trình duyệt không tự gửi giả được.
-export async function onRequest({ request, env }) {
+// Danh sách bài và đề đi qua bản lưu ở Cloudflare (`lib/danh-sach.js`); mọi đường khác hỏi thẳng máy chủ.
+import { luuDuoc, quaBanLuu } from "../../lib/danh-sach.js";
+
+export async function onRequest({ request, env, waitUntil }) {
   if (!env.BACKEND_URL) {
     return new Response("BACKEND_URL chưa được đặt cho Cloudflare Pages", { status: 503 });
   }
@@ -24,5 +27,7 @@ export async function onRequest({ request, env }) {
   } else {
     headers.delete("x-readclue-client-ip");
   }
-  return fetch(new Request(target, { method: request.method, headers, body: request.body, redirect: "manual" }));
+  const hoiMayChu = () => fetch(new Request(target, { method: request.method, headers, body: request.body, redirect: "manual" }));
+  if (luuDuoc(request)) return quaBanLuu(request, { hoiMayChu, cache: caches.default, waitUntil });
+  return hoiMayChu();
 }
