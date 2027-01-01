@@ -79,7 +79,7 @@ unset PROXY_SECRET
 
 ## Bản đang chạy (v0.5.1, 2027-01-01)
 
-- Giao diện: https://readclue.pages.dev (dựng từ thẻ `v0.5.1`)
+- Giao diện: https://readclue.pages.dev (dựng từ `main` ngày 2027-01-01: thẻ `v0.5.1` thêm thanh bên gọn và tiếng cô thu lại)
 - Máy chủ: ảnh `ghcr.io/qaci-vietsoft/readclue-server:v0.5.1`, https://readclue-server.nicedesert-9bd6a937.malaysiawest.azurecontainerapps.io (chỉ `/api/health` gọi thẳng được: đã bật khoá cổng web)
 - Secret của container app: `database-url`, `reviewer-key`, `attempt-secret` (`READCLUE_ATTEMPT_SECRET`), `proxy-secret` (`READCLUE_PROXY_SECRET`, cùng giá trị với secret `PROXY_SECRET` của Pages, cả production và preview).
 - `--min-replicas 0`: máy ngủ khi không ai dùng, lần mở đầu chờ khoảng 10–20 giây.
@@ -111,6 +111,8 @@ Nằm ở một kho riêng tư trên Hugging Face, kèm bản lưu lời giải 
 uvx --from huggingface_hub python web/scripts/kho-giang.py tai    # máy mới, hoặc sau khi kéo mã mới về
 uvx --from huggingface_hub python web/scripts/kho-giang.py day    # sau khi sửa kịch bản hay thu lại; commit kèm web/giang.rev
 ```
+
+Bản thu gốc chưa nén (flac 48 kHz, cả buổi giảng lẫn phần chữa bài) ở `goc/co-may-2027-01-01.zip` trong kho đó: muốn đổi kiểu xuất thì làm từ đây, khỏi thu lại.
 
 Kéo bản gỡ tiếng này về thì git xoá các tệp `.m4a` cũ trên máy: chạy `tai` là có lại.
 
