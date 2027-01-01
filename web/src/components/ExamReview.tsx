@@ -210,7 +210,7 @@ export function ExamReview({ exam, initial, memberToken, onRevised, onClose }: {
         <p aria-live="polite">
           Điểm lần đầu <b>{formatPoints(outcome.r.tong)}/{thang}</b>
           {revision && <> · sau khi sửa <b>{formatPoints(revision.tong_sau_sua)}/{thang}</b></>}
-          <span className="muted"> · {waiting > 0 ? `còn ${waiting} câu được sửa một lần` : "đã chữa xong"}</span>
+          <span className="muted"> · {waiting > 0 ? `còn ${waiting} câu được sửa một lần` : exam.nguon ? "bấm vào từng câu để nghe chữa" : "đã chữa xong"}</span>
         </p>
       </div>
       <div ref={splitBox} className={`practice${narrow ? " narrow" : ""}`}>

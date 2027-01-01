@@ -486,7 +486,7 @@ export interface ExamResult {
   theo_muc: { muc: Skill; diem: number; toi_da: number }[];
   cau: { so: number; question_id: string; muc: Skill; diem_toi_da: number; diem: number; evidence_ok: boolean | null; cham_y?: ChamY | null; dang?: string; ket_qua?: GradedAnswer | null }[];
   submission_id?: string | null;
-  /** Mã lần làm để chữa bài. Đề thật có hướng dẫn chấm nên không có. */
+  /** Mã lần làm để chữa bài. Đề thật có hướng dẫn chấm nên mọi câu đã chốt: nghe chữa được, không sửa được. */
   lan_lam?: string | null;
   stored?: boolean;
   reason?: "cho_xac_nhan";

@@ -24,6 +24,7 @@ import {
 } from "../exam";
 import { skillName } from "../labels";
 import { usePageTitle } from "../pageTitle";
+import { fill, useVoice } from "../voices";
 import { memberCard, useProgress } from "../store";
 import { recordBankExam, sourceLine } from "../examBank";
 import { GuideItems, GuideLabel, OriginalLink, SourceBlock } from "../components/ExamSource";
@@ -510,7 +511,7 @@ const EVIDENCE_TIP = "Lần sau hãy tô câu trong văn bản làm căn cứ ch
 
 /**
  * Kết quả: điểm lần đầu, điểm theo mức, từng câu. Đề tự soạn có nhận xét theo từng ý (chỉ gợi ý, không
- * lộ đáp án) và lối vào "Chữa bài"; đề thật có khối nguồn và hướng dẫn chấm có nhãn.
+ * lộ đáp án) và lối vào "Chữa bài"; đề thật có khối nguồn, hướng dẫn chấm có nhãn và lối nghe cô chữa từng câu.
  */
 function ExamDone({ exam, outcome, first, onReview, onRetake }: {
   exam: ExamDetail;
@@ -522,6 +523,7 @@ function ExamDone({ exam, outcome, first, onReview, onRetake }: {
   const { r: result, timedOut, lan, review } = outcome;
   // Đang làm đề thì không có người đi cùng; nộp xong mới quay lại.
   useCompanionPlace({ o: "sua" });
+  const { voice } = useVoice();
   const scale = formatPoints(result.thang);
   const after = review?.revision;
   const left = (review?.results ?? result.cau.flatMap((c) => (c.ket_qua ? [c.ket_qua] : []))).filter((x) => x.trang_thai === "cho_sua").length;
@@ -553,7 +555,7 @@ function ExamDone({ exam, outcome, first, onReview, onRetake }: {
             <p className="small muted">{ESTIMATE_NOTE} Đây chỉ là phần Đọc hiểu; đề thật còn phần Viết.</p>
           </div>
         </div>
-        {onReview && <div><button className="btn primary big" onClick={onReview}>{left === 0 ? "Xem lại từng câu" : review ? "Chữa bài tiếp" : "Chữa bài"}</button></div>}
+        {onReview && <div><button className="btn primary big" onClick={onReview}>{exam.nguon ? fill("Nghe {cô} chữa từng câu", voice.gioi) : left === 0 ? "Xem lại từng câu" : review ? "Chữa bài tiếp" : "Chữa bài"}</button></div>}
       </div>
 
       {result.theo_muc.length > 0 && (

@@ -302,6 +302,31 @@ describe("làm đề thật trong kho đề", () => {
     expect(guide(el)!.querySelector(".guide-label")!.textContent).toBe("Hướng dẫn chấm chính thức");
   });
 
+  it("nop_xong_mo_duoc_man_co_chua_khong_co_luot_sua", async () => {
+    submit.mockImplementation(async (id, body) => {
+      const r = await fakeSubmit(id, body);
+      return {
+        ...r, lan_lam: "ma", cau: r.cau.map((c) => ({
+          ...c, ket_qua: {
+            question_id: c.question_id, kind: "short", skill: c.muc, score: 0, correct: false, feedback: [], evidence_ok: null, evidence: [], highlights: [], expected_evidence: [0], explanation: null, correct_index: null,
+            graded_by: "rule", trang_thai: "bo_sua", dap_an: ["Thể thơ lục bát"], giai: 0, loi_co: [{ loi: "Cô chữa câu này nhé.", cau: null }, { loi: "Câu trả lời cần nêu: Thể thơ lục bát.", cau: null }],
+          } as GradedAnswer,
+        })),
+      };
+    });
+    const { el } = await mount(A);
+    await click(button(el, "Bắt đầu"));
+    await answerAll(el, "Ngắn");
+    await click(button(el, "Nộp bài"));
+    expect(guide(el)).toBeTruthy(); // hướng dẫn chấm vẫn hiện như trước
+    await click(button(el, "Nghe cô chữa từng câu"));
+    expect(el.textContent).toContain("bấm vào từng câu để nghe chữa");
+    expect(el.textContent).toContain("Thể thơ lục bát");
+    expect([...el.querySelectorAll("button")].some((b) => /Nộp lại|Bỏ sửa|gợi ý/i.test(b.textContent!))).toBe(false);
+    await click(button(el, "Kết quả"));
+    expect(guide(el)).toBeTruthy();
+  });
+
   it("tu_luyen_ghi_lich_su_tren_may_khong_gui_ma_hoc_sinh", async () => {
     const { el } = await mount(A);
     await click(button(el, "Bắt đầu"));

@@ -18,7 +18,11 @@ Kho đề SHALL lọc được theo năm, địa phương, kỳ thi, loại đ�
 - **THEN** kết quả có đề Hà Nội 2026 (tác giả Thanh Thảo)
 
 ### Requirement: Làm đề thật và xem hướng dẫn chấm có nhãn
-Học sinh SHALL làm được đề thật có giờ (theo mẫu của đề) hoặc không giờ, chấm theo thang của đề như đề thi thử. Sau khi nộp, hướng dẫn chấm MUST hiện kèm nhãn "Hướng dẫn chấm chính thức", "Đáp án tham khảo (nguồn …)" hoặc "Barem do AI soạn, giáo viên đã duyệt", và trang đề MUST có link "Xem đề gốc".
+Học sinh SHALL làm được đề thật có giờ (theo mẫu của đề) hoặc không giờ, chấm theo thang của đề như đề thi thử. Sau khi nộp, hướng dẫn chấm MUST hiện kèm nhãn "Hướng dẫn chấm chính thức", "Đáp án tham khảo (nguồn …)" hoặc "Barem do AI soạn, giáo viên đã duyệt", và trang đề MUST có link "Xem đề gốc". Đề thật MUST NOT có lượt sửa vì hướng dẫn chấm đã hiện; học sinh SHALL mở được màn chữa để nghe cô chữa từng câu bằng lời soạn sẵn từ hướng dẫn chấm.
+
+#### Scenario: Nghe cô chữa đề thật
+- **WHEN** học sinh nộp đề thật rồi bấm "Nghe cô chữa từng câu"
+- **THEN** mọi câu ở trạng thái đã chốt, cô đọc lời chữa của câu đang mở, và không có nút nộp lại hay gợi ý
 
 #### Scenario: Đề có đáp án tham khảo
 - **WHEN** học sinh nộp đề chỉ có đáp án tham khảo
