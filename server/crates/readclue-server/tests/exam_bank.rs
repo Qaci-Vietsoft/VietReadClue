@@ -533,3 +533,45 @@ async fn de_t31_khong_co_khoi_nguon() {
     assert_eq!((c["co_the_lam"].clone(), c["nguon_url"].clone(), c["dap_an_loai"].clone()), (json!(true), Value::Null, json!("ai_soan_da_duyet")));
     db.drop().await;
 }
+
+/// Thu tiếng cô: đề làm được thì mọi lời chữa và gợi ý của nó có trong danh sách, đề chưa rõ quyền hay câu nháp thì không.
+#[tokio::test]
+async fn thu_tieng_chi_lay_loi_cua_de_lam_duoc() {
+    let Some(db) = TestDb::new().await else { return };
+    load_fixtures(&db.pool, true).await;
+    let app = app(db.pool.clone(), false);
+    let nb = exam_id(&db.pool, "vao-10-ninh-binh-2026-chinh-thuc").await;
+    let (_, r) = app.call("POST", &format!("/api/exams/{nb}/submit"), Some(json!({"answers": []})), &[]).await;
+    let lines = readclue_server::lines_to_record(&db.pool, false).await.unwrap();
+    // Đề thật không có lượt sửa: nộp xong cô chữa ngay từng câu, và phát được tiếng đã thu của đúng lời ấy.
+    for c in r["cau"].as_array().unwrap() {
+        let k = &c["ket_qua"];
+        assert_eq!(k["trang_thai"], "bo_sua", "{k}");
+        let id = c["question_id"].as_str().unwrap();
+        let said = k["loi_co"].as_array().unwrap();
+        assert!(said.len() > 1, "{k}");
+        for (i, l) in said.iter().enumerate() {
+            let l = l["loi"].as_str().unwrap();
+            assert!(lines.contains(l), "chưa liệt kê để thu tiếng: {l}");
+            sqlx::query("INSERT INTO voice_clips (khoa, mp3) VALUES ($1, 'x') ON CONFLICT DO NOTHING").bind(readclue_server::clip_key("bac-nu", l)).execute(&db.pool).await.unwrap();
+            let ask = json!({"lan_lam": r["lan_lam"], "giong": "bac-nu", "doan": i, "giai": k["giai"]});
+            assert_eq!(app.call("POST", &format!("/api/questions/{id}/co-doc"), Some(ask), &[]).await.0, StatusCode::OK, "{l}");
+        }
+        let (status, _) = app.call("POST", &format!("/api/exams/{nb}/revise"), Some(json!({"lan_lam": r["lan_lam"], "answers": [{"question_id": id, "text": "x"}]})), &[]).await;
+        assert_eq!(status, StatusCode::CONFLICT, "đề thật không sửa sau khi đã xem hướng dẫn chấm");
+    }
+    let has = |lines: &std::collections::BTreeSet<String>, h: &str| lines.iter().any(|l| l.contains(h));
+    let open = hints(&db.pool, nb).await;
+    assert!(!open.is_empty() && open.iter().all(|h| has(&lines, h)));
+    let closed = hints(&db.pool, exam_id(&db.pool, "vao-10-ha-noi-2026-chinh-thuc").await).await;
+    assert!(!closed.is_empty() && !closed.iter().any(|h| has(&lines, h)), "đề chưa rõ quyền không thu");
+
+    sqlx::query("UPDATE questions SET status = 'draft' WHERE exam_id = $1").bind(nb).execute(&db.pool).await.unwrap();
+    let lines = readclue_server::lines_to_record(&db.pool, true).await.unwrap();
+    assert!(!open.iter().any(|h| has(&lines, h)), "câu nháp của đề thi không thu");
+    db.drop().await;
+}
+
+async fn hints(pool: &PgPool, exam: Uuid) -> Vec<String> {
+    sqlx::query_scalar("SELECT r->>'goi_y' FROM questions, jsonb_array_elements(rubric) r WHERE exam_id = $1 AND r->>'goi_y' <> ''").bind(exam).fetch_all(pool).await.unwrap()
+}

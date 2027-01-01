@@ -240,7 +240,8 @@ async fn exam_assignment(state: &AppState, member: &Member, exam: Uuid, assignme
 /// Nộp đề: chấm từng câu bằng hàm chấm của T23, quy đổi theo thang của mẫu (`exam::score`).
 /// Tự luyện thì không ghi gì lên máy chủ. Học sinh làm đề được giao: lần nộp đầu ghi cho giáo viên,
 /// lần sau trả `lan = "lam_lai"` và không ghi. Lần đầu không trả giải thích, đáp án hay căn cứ
-/// đúng; `lan_lam` dùng để chữa bài. Đề thật kèm `huong_dan` có nhãn thay cho chữa bài.
+/// đúng; `lan_lam` dùng để chữa bài. Đề thật kèm `huong_dan` có nhãn nên mọi câu chốt ngay khi nộp: cô chữa từng câu,
+/// không có lượt sửa.
 pub(super) async fn submit_exam(
     State(state): State<AppState>,
     Path(id): Path<Uuid>,
@@ -292,25 +293,6 @@ pub(super) async fn submit_exam(
     let limit = i64::from(e.template.thoi_gian_phut) * 60 + 120;
     let raw = input.elapsed_seconds.unwrap_or(0);
     let (elapsed, timed_out) = (raw.clamp(0, limit), input.timed_out || raw > limit);
-    let cau: Vec<Value> = s
-        .cau
-        .iter()
-        .filter_map(|c| {
-            let (_, _, r) = done.iter().find(|d| d.0 == c.so)?;
-            // Phần chữa bài: cùng hình dạng với một câu của bài luyện, câu chờ sửa không lộ đáp án.
-            let p = passages.iter().map(|(_, p)| p).find(|p| rows.iter().any(|q| q.id == r.question_id && q.passage_id == p.id));
-            let review = p.filter(|_| !e.is_bank()).map(|p| {
-                let mut r = r.clone();
-                r.finish(revision::initial_state(r.score), p);
-                r
-            });
-            Some(json!({
-                "so": c.so, "question_id": r.question_id, "muc": c.muc, "diem_toi_da": mock::from_hundredths(c.toi_da),
-                "diem": mock::from_hundredths(c.dat), "evidence_ok": r.evidence_ok, "cham_y": r.cham_y, "feedback": r.feedback, "ket_qua": review,
-            }))
-        })
-        .collect();
-
     let mut submission = None;
     let mut lan = "dau";
     if let (Some(m), Some(assignment), false) = (&member, assigned, waiting) {
@@ -337,20 +319,35 @@ pub(super) async fn submit_exam(
             crate::consent::record_event(&state.pool, m.id, pilot.as_ref().map_or("nop_de_thu", |p| p.kind(id)), Some(id)).await;
         }
     }
-    // Đề thật đã kèm hướng dẫn chấm nên không có lượt chữa.
-    let lan_lam = (!e.is_bank()).then(|| {
-        let states: Vec<QuestionState> = done
-            .iter()
-            .map(|(_, _, r)| QuestionState {
-                id: r.question_id,
-                t: revision::initial_state(r.score),
-                d: r.score,
-                y: r.cham_y.as_ref().map(|c| c.y.iter().map(|v| v.dat).collect()),
-                r: None,
-            })
-            .collect();
-        attempt::issue(&state.attempt_key, id, submission, &states)
-    });
+    let settle = |score: f32| match revision::initial_state(score) {
+        TrangThai::ChoSua if e.is_bank() => TrangThai::BoSua,
+        t => t,
+    };
+    let states: Vec<QuestionState> = done
+        .iter()
+        .map(|(_, _, r)| QuestionState { id: r.question_id, t: settle(r.score), d: r.score, y: r.cham_y.as_ref().map(|c| c.y.iter().map(|v| v.dat).collect()), r: None })
+        .collect();
+    let lan_lam = attempt::issue(&state.attempt_key, id, submission, &states);
+    let attempt = attempt::verify(&state.attempt_key, &lan_lam, id).map_err(|e| ApiError::bad(e.message()))?;
+    let mut cau: Vec<Value> = Vec::new();
+    for c in &s.cau {
+        let Some((_, _, r)) = done.iter().find(|d| d.0 == c.so) else { continue };
+        let q = rows.iter().find(|q| q.id == r.question_id);
+        // Phần chữa bài: cùng hình dạng với một câu của bài luyện, câu chờ sửa không lộ đáp án.
+        let mut review = None;
+        if let Some((q, p)) = q.and_then(|q| Some((q, passages.iter().map(|(_, p)| p).find(|p| p.id == q.passage_id)?))) {
+            let mut r = r.clone();
+            r.finish(settle(r.score), p);
+            if let Some(st) = attempt.question(q.id).filter(|st| st.t == TrangThai::BoSua) {
+                (r.giai, r.loi_co) = explain::first_of(&state, &attempt, p, q, st).await?;
+            }
+            review = Some(r);
+        }
+        cau.push(json!({
+            "so": c.so, "question_id": r.question_id, "muc": c.muc, "diem_toi_da": mock::from_hundredths(c.toi_da),
+            "diem": mock::from_hundredths(c.dat), "evidence_ok": r.evidence_ok, "cham_y": r.cham_y, "feedback": r.feedback, "ket_qua": review,
+        }));
+    }
     let mut out = json!({
         "lan": lan,
         "tong": mock::from_hundredths(s.tong),
