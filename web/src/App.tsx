@@ -156,7 +156,7 @@ function Brand() {
 function SideItem({ to, icon, label, extra }: { to: string; icon: LucideIcon; label: string; extra?: ReactNode }) {
   return (
     <NavLink to={to} className="side-item" title={label}>
-      <span className="side-icon"><Icon as={icon} size={20} /></span>
+      <span className="side-icon"><Icon as={icon} size={18} /></span>
       <span className="side-label side-text">{label}</span>
       {extra}
     </NavLink>
