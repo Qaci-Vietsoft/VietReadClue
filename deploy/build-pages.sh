@@ -10,10 +10,8 @@ if [ -f "$here/pages/.env.production" ]; then
   set +a
 fi
 cd "$here/../web"
-# Kịch bản giảng không nằm trong repo: máy nào thiếu thì dừng, đừng đưa lên một trang có buổi học hỏng.
-for d in public/giang/*/; do
-  if [ ! -f "$d/bai.json" ]; then echo "Thiếu $d/bai.json: chép kịch bản từ bản lưu riêng rồi chạy lại." >&2; exit 1; fi
-done
+# Kịch bản và tiếng giảng không nằm trong repo: máy nào thiếu thì dừng, đừng đưa lên một trang có buổi học hỏng.
+python3 scripts/kho-giang.py soat
 npm ci
 npx tsc --noEmit
 npx vite build --outDir "$here/pages/dist" --emptyOutDir
