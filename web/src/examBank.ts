@@ -79,7 +79,7 @@ export function answerLabel(loai: AnswerSource, nguon: string | null, form: "nga
     if (!nguon) return "Đáp án tham khảo";
     return form === "ngan" ? `Đáp án tham khảo · ${nguon}` : `Đáp án tham khảo (nguồn: ${nguon})`;
   }
-  return form === "ngan" ? "Barem AI soạn, GV đã duyệt" : "Barem do AI soạn, giáo viên đã duyệt";
+  return form === "ngan" ? "Đáp án AI soạn, đã duyệt" : "Đáp án do AI soạn, ReadClue đã duyệt";
 }
 
 /** Màu chip của nhãn đáp án. */

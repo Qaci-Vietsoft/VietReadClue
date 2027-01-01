@@ -75,7 +75,7 @@ describe("trang Kho đề", () => {
     expect(a.querySelector<HTMLAnchorElement>('a[href="/de-thi/kho-gia-a-2026"]')!.textContent).toBe("Làm đề");
 
     expect(card("Tỉnh mẫu B").querySelector(".answer-chip")!.textContent).toBe("Hướng dẫn chấm chính thức");
-    expect(card("Thành phố mẫu").querySelector(".answer-chip")!.textContent).toBe("Barem AI soạn, GV đã duyệt");
+    expect(card("Thành phố mẫu").querySelector(".answer-chip")!.textContent).toBe("Đáp án AI soạn, đã duyệt");
     expect(card("Thành phố mẫu").querySelector(".bank-source")!.textContent).toMatch(/^Đề minh họa · Vào 10/);
 
     const link = [...a.querySelectorAll("a")].find((x) => x.textContent?.includes("Xem đề gốc"))!;
