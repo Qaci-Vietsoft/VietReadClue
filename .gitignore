@@ -36,8 +36,9 @@ src-tauri/gen/
 corpus/private/
 data/raw/
 
-# Kịch bản giảng từng bài: repo công khai nên không đưa lên. Tệp nằm trên máy dựng web, deploy/build-pages.sh kiểm đủ
-# trước khi dựng. Lời chào chung (dong-hanh) vẫn theo repo vì mọi trang đều cần.
+# Kịch bản và tiếng giảng từng bài nằm ở kho riêng trên Hugging Face (web/scripts/kho-giang.py); deploy/build-pages.sh
+# kiểm đủ trước khi dựng. Lời chào chung (dong-hanh) vẫn theo repo vì mọi trang đều cần.
+web/public/giang/**/*.m4a
 web/public/giang/*/bai.json
 !web/public/giang/dong-hanh/bai.json
 

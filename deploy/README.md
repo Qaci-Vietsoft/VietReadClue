@@ -101,6 +101,19 @@ unset PROXY_SECRET
 2. Từ máy có `corpus/private/giai-thich/` (không có trong repo): `seed ../corpus/private/giai-thich --check`, rồi chạy lại không có `--check` với `DATABASE_URL` của Neon. Chạy lại bao nhiêu lần cũng được, không đè lên lời đã có người duyệt.
 3. Giáo viên duyệt ở `/duyet`, thẻ **Lời giải của cô**. Lời chưa duyệt thì học sinh không nghe được. Lời soạn cho câu nào thì câu ấy cũng phải được duyệt.
 
+### Kịch bản và tiếng buổi giảng
+
+Nằm ở một kho riêng tư trên Hugging Face, kèm bản lưu lời giải soạn sẵn (`corpus/private/giai-thich`). Repo chỉ giữ `nhip.json` và mã bản đang dùng (`web/giang.rev`), nên dựng lại bản cũ vẫn ra đúng tiếng của bản đó. Trang thật vẫn phát tiếng từ Cloudflare Pages, học sinh không gọi sang Hugging Face.
+
+Đặt `HUGGINGFACE_API_KEY` và `HUGGINGFACE_GIANG_REPO` (`<tài khoản>/<kho>`) trong `.env` ở gốc dự án, rồi:
+
+```sh
+uvx --from huggingface_hub python web/scripts/kho-giang.py tai    # máy mới, hoặc sau khi kéo mã mới về
+uvx --from huggingface_hub python web/scripts/kho-giang.py day    # sau khi sửa kịch bản hay thu lại; commit kèm web/giang.rev
+```
+
+Kéo bản gỡ tiếng này về thì git xoá các tệp `.m4a` cũ trên máy: chạy `tai` là có lại.
+
 ### Thu tiếng cô cho phần chữa bài
 
 Trang thật không có máy đọc: cô chỉ nói được những lời đã thu sẵn trong bảng `voice_clips`, lời khác chỉ hiện chữ. Duyệt thêm câu, sửa đáp án hay lời giải thì chạy lại, chỉ phần còn thiếu được thu. Chạy trong `server/`, `DATABASE_URL` là Neon:
