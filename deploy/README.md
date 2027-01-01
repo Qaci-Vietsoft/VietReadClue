@@ -77,10 +77,10 @@ unset PROXY_SECRET
 5. Lùi nếu lỗi: `az containerapp update -n readclue-server -g vietnotion-rg --remove-env-vars READCLUE_PROXY_SECRET`
    (máy chủ lại nhận mọi yêu cầu như cũ).
 
-## Bản đang chạy (v0.5.2 và PR #37, 2027-01-01)
+## Bản đang chạy (v0.5.3, 2027-01-02)
 
-- Giao diện: https://readclue.pages.dev (dựng từ `8842307`)
-- Máy chủ: ảnh `ghcr.io/qaci-vietsoft/readclue-server:8842307`, https://readclue-server.nicedesert-9bd6a937.malaysiawest.azurecontainerapps.io (chỉ `/api/health` gọi thẳng được: đã bật khoá cổng web)
+- Giao diện: https://readclue.pages.dev (dựng từ `8842307`, cùng mã với thẻ `v0.5.3`)
+- Máy chủ: ảnh `ghcr.io/qaci-vietsoft/readclue-server:v0.5.3`, https://readclue-server.nicedesert-9bd6a937.malaysiawest.azurecontainerapps.io (chỉ `/api/health` gọi thẳng được: đã bật khoá cổng web)
 - Secret của container app: `database-url`, `reviewer-key`, `attempt-secret` (`READCLUE_ATTEMPT_SECRET`), `proxy-secret` (`READCLUE_PROXY_SECRET`, cùng giá trị với secret `PROXY_SECRET` của Pages, cả production và preview).
 - `--min-replicas 0`: máy ngủ khi không ai dùng, lần mở đầu chờ khoảng 10–20 giây.
 - AI chấm cho học sinh đang tắt (`READCLUE_AI_GRADING` chưa đặt, chờ T24 đạt 85%): trả lời ngắn chấm theo từ khoá, gợi ý bậc 2 dùng gợi ý soạn sẵn.
