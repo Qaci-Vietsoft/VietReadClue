@@ -3,6 +3,7 @@ import { isRight, solvedSay } from "../chuaBai";
 import { pctFine } from "../labels";
 import { CoChua } from "./CoChua";
 import type { Explain } from "../useExplain";
+import { useCompanion } from "../companion";
 import { fill, useVoice } from "../voices";
 import { HintPanel, type HintState } from "./HintPanel";
 
@@ -36,6 +37,7 @@ export interface FooterProps {
 /** Phần chữa bài dưới mỗi thẻ câu: lời cô, gợi ý, "Nộp lại câu này", "Bỏ sửa, xem đáp án", so điểm. */
 export function ReviseFooter({ r, first, canRevise, isPoem, sentences = [], prompt, here = true, hint, busy, anyBusy, error, changed, onRevise, onSkip, onHint, onNext, onRedo, explain }: FooterProps) {
   const { voice } = useVoice();
+  const pal = useCompanion();
   // Bản máy chủ cũ không có `trang_thai`: thẻ câu tự hiện lời giải, không có vòng sửa.
   if (!r?.trang_thai) return null;
   if (r.trang_thai !== "cho_sua") {
@@ -51,8 +53,9 @@ export function ReviseFooter({ r, first, canRevise, isPoem, sentences = [], prom
         {/* Có đáp án hay lời giải ngay dưới thì khỏi dẫn lại bằng chữ ở từng câu. Em làm đúng thì lời giải gấp lại. */}
         {isRight(r) ? key && <details className="fix-more"><summary>Xem lời giải</summary><CoChua here={here}>{key}</CoChua></details>
           : <CoChua here={here} spoken={r.trang_thai === "da_sua" || !key ? [solvedSay(r)] : []}>{key}</CoChua>}
-        {explain && explain.loi.length > 0 && (
-          <div className="fix-words"><div className="fix-key"><b>Cách giải thích khác</b>{explain.loi.map((l, i) => <p key={i}>{l}</p>)}</div></div>
+        {/* Lượt nghe đầu cô nói từng ý trong bài rồi, khỏi bày hết ra đây. */}
+        {explain && explain.loi.length > 0 && (explain.dang > 0 || !pal.on) && (
+          <div className="fix-words"><div className="fix-key"><b>{explain.dang > 0 ? "Cách giải thích khác" : "Cách nghĩ"}</b>{explain.loi.map((l, i) => <p key={i}>{l}</p>)}</div></div>
         )}
         {explain?.het && (
           <div className="explain-again" onClick={(e) => e.stopPropagation()}>
@@ -61,10 +64,13 @@ export function ReviseFooter({ r, first, canRevise, isPoem, sentences = [], prom
           </div>
         )}
         {explain?.error && <p className="small bad-text" role="alert">{explain.error}</p>}
-        {(here || !onNext) && explain && !explain.het && (
-          <div className="row"><button type="button" className="btn sm" disabled={explain.busy} onClick={(e) => { e.stopPropagation(); explain.again(); }}>{explain.busy ? fill("{Cô} đang nghĩ cách khác…", voice.gioi) : "Chưa hiểu, giải thích cách khác"}</button></div>
+        {/* Nút có ở mọi câu đã chữa: đổi câu thì thẻ không co giãn, trang không nhảy. */}
+        {(onNext || (explain && !explain.het)) && (
+          <div className="row">
+            {explain && !explain.het && <button type="button" className="btn sm" disabled={explain.busy} onClick={explain.again}>{explain.busy ? fill("{Cô} đang nghĩ cách khác…", voice.gioi) : "Chưa hiểu, giải thích cách khác"}</button>}
+            {onNext && <button type="button" className="btn sm" onClick={(e) => { e.stopPropagation(); onNext(); }}>Chữa câu tiếp theo</button>}
+          </div>
         )}
-        {here && onNext && <div className="row"><button type="button" className="btn sm" onClick={(e) => { e.stopPropagation(); onNext(); }}>Chữa câu tiếp theo</button></div>}
       </div>
     );
   }

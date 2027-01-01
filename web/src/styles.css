@@ -516,7 +516,8 @@ a.opener { text-decoration: none; }
 
 /* Một câu hỏi: "Câu 1." như trong đề, ô viết ngay dưới; câu đang làm có số câu tô tím. */
 .question { cursor: default; }
-.qcard-anchor { scroll-margin-top: 0.5rem; }
+/* Mỗi câu một lớp vẽ riêng: câu trên co giãn thì câu dưới dời cả mảng, không để lại chữ cũ chồng lên. */
+.qcard-anchor { scroll-margin-top: 0.5rem; will-change: transform; }
 .qcard-anchor + .qcard-anchor .question { border-top: 1px solid var(--ui-border); padding-top: 1.5rem; margin-top: 0.5rem; }
 .qpanel > .question + .question { border-top: 1px solid var(--ui-border); padding-top: 1.5rem; margin-top: 0.5rem; }
 .question .qhead { display: flex; gap: 0.2rem 0.6rem; align-items: center; margin-bottom: 0.4rem; flex-wrap: wrap; }
@@ -747,6 +748,8 @@ body.rc-resizing * { user-select: none !important; }
 .co-acts button { position: relative; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 34px; padding: 0 0.45rem; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; font-size: 0.875rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
 .co-acts button::after { content: ""; position: absolute; inset: -5px 0; }
 .co-acts button:hover { background: var(--ui-active); }
+.co-acts .co-next { background: var(--hero-flat); color: #ffffff; padding-inline: 0.7rem; }
+.co-acts .co-next:hover { background: var(--hero-flat); text-decoration: underline; text-underline-offset: 3px; }
 .co-loud { margin-left: auto; }
 /* Hai cột thì câu hỏi luôn ở bên cạnh, khỏi cần nút quay về. */
 @media (min-width: 1061px) { .co-back { display: none !important; } }

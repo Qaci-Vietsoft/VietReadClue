@@ -36,3 +36,22 @@ it("cô hiện cùng lúc với bài đọc (màn chữa đề) thì vẫn bắt
   act(() => root.unmount());
   vi.useRealTimers();
 });
+
+it("tới lời phải đợi thì cô dừng, em bấm Tiếp mới nói lời sau", async () => {
+  vi.useFakeTimers();
+  const host = document.body.appendChild(document.createElement("div"));
+  const root = createRoot(host);
+  const onReach = vi.fn();
+  const steps: Step[] = [{ ...s(0), say: "Chào em." }, { ...s(0), say: "Ý một.", cho: true }, { ...s(0), say: "Ý hai." }];
+  await act(async () => root.render(<Bai lesson={{ id: "q", steps, ring: [], whole: false }} onReach={onReach} />));
+  for (let i = 0; i < 40; i++) await act(async () => { await vi.advanceTimersByTimeAsync(500); });
+  expect(onReach.mock.calls.map((c) => c[1])).toContain(1);
+  expect(onReach.mock.calls.map((c) => c[1])).not.toContain(2);
+  const next = [...host.querySelectorAll("button")].find((b) => b.textContent === "Tiếp")!;
+  expect(next.className).toBe("co-next");
+  act(() => next.click());
+  await act(async () => { await vi.advanceTimersByTimeAsync(3000); });
+  expect(onReach).toHaveBeenLastCalledWith("q", 2);
+  act(() => root.unmount());
+  vi.useRealTimers();
+});

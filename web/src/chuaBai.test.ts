@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import LOI from "../../server/crates/readclue-server/src/loi_goi_y.json";
 import type { GradedAnswer, HintResult, Sentence } from "./api";
-import { brief, heardIn, lessonOf, type Lesson } from "./chuaBai";
+import { brief, heardIn, lessonOf, type Lesson, stopsOf } from "./chuaBai";
 import { withHint, NO_HINT } from "./components/HintPanel";
 import { sentencesOf } from "./giang";
 
@@ -96,4 +96,20 @@ it("ngoặc đóng đi liền câu trước, không thành một lời riêng", 
     ["", []],
   ];
   for (const [text, want] of same) expect(sentencesOf(text)).toEqual(want);
+});
+
+describe("cô dừng sau mỗi ý, đợi em bấm Tiếp", () => {
+  const nhom = (says: string[]) => stopsOf(says).reduce<string[][]>((g, stop, i) => { g[g.length - 1].push(says[i]); if (stop) g.push([]); return g; }, [[]]);
+  it("cách hỏi dẫn: hỏi xong thì dừng, chỉ câu văn rồi kết luận mới nói liền", () => {
+    expect(nhom([
+      "Mình cùng xem đáp án nhé.", "Em thử tự hỏi: Chuột Cống làm gì?", "Trong bài viết: “Tôi đây”.", "Vậy em cần nêu: Kẻ thiếu trách nhiệm.",
+      "Em so lời lúc trước với lúc sau.", "Trong bài viết: “Tôi xin cử anh Nhắt”.", "Vậy em cần nêu: Nêu đủ ba nét, ví dụ: huênh hoang,", "sĩ diện, đùn đẩy.",
+    ]).map((g) => g.length)).toEqual([2, 2, 1, 3]);
+  });
+  it("đọc đáp án: mỗi ý một lượt, lời giải không quá hai lời một lượt", () => {
+    expect(nhom([
+      "Mình cùng xem đáp án nhé.", "Em nhìn dòng này, căn cứ nằm ở đây.", "Câu trả lời cần đủ 2 ý.", "Ý 1: Phép nối.", "Ý 2: Phép lặp: từ “tôi”.", "Một.", "Hai.", "Ba.",
+    ]).map((g) => g.length)).toEqual([2, 2, 2, 2]);
+  });
+  it("một lời thì không dừng", () => expect(stopsOf(["Em làm đúng rồi."])).toEqual([false]));
 });
