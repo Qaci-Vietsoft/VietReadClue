@@ -13,6 +13,7 @@ from pathlib import Path
 
 import mlx_whisper
 import numpy as np
+from scipy.signal import butter, sosfiltfilt
 from vieneu import Vieneu
 
 WEB = Path(__file__).resolve().parent.parent
@@ -52,12 +53,20 @@ def trim(a):
     return a[max(0, loud[0] - 3 * n) : loud[-1] + 8 * n] if loud else a
 
 
+def soft(a):
+    """Kiểu xuất đã chọn bằng tai trên điện thoại (2027-01-01): bỏ tiếng ù dưới 90 Hz, âm gió s, x, ch vọt lên thì hạ riêng dải đó."""
+    a = sosfiltfilt(butter(2, 90, "highpass", fs=SR, output="sos"), a)
+    hi = sosfiltfilt(butter(4, [5000, 10000], "bandpass", fs=SR, output="sos"), a)
+    env = np.sqrt(sosfiltfilt(butter(2, 40, fs=SR, output="sos"), hi**2).clip(1e-12))
+    return (a - hi + hi * np.minimum(1, (0.035 / env) ** 0.6)).astype(np.float32)
+
+
 def speak(tts, loi, voice, rest):
     """Bài đọc dựng từng câu rồi ghép, nên biết chính xác giây bắt đầu mỗi câu."""
     parts, starts, at = [], [], 0
     lines = loi.split("\n")
     for i, line in enumerate(lines):
-        a = trim(np.asarray(tts.infer(line, voice=voice), dtype=np.float32).ravel())
+        a = soft(trim(np.asarray(tts.infer(line, voice=voice), dtype=np.float32).ravel()))
         starts.append(round(at / SR, 2))
         parts.append(a)
         at += len(a)
@@ -88,7 +97,7 @@ def save(a, path):
         with wave.open(f.name, "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
             w.writeframes((a * 32767).astype("<i2").tobytes())
-        subprocess.run(["afconvert", "-f", "m4af", "-d", "aac@24000", "-b", "32000", f.name, str(path)], check=True)
+        subprocess.run(["afconvert", "-f", "m4af", "-d", "aac@48000", "-b", "96000", f.name, str(path)], check=True)
 
 
 def main():

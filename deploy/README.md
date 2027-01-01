@@ -124,6 +124,10 @@ cargo run --bin thu-tieng -- --thieu /tmp/tieng.json --ca-nhap     # bỏ --ca-n
 cargo run --bin thu-tieng -- --nap /tmp/tieng --ca-nhap
 ```
 
+Đổi kiểu tiếng thì thêm `--lai` vào cả hai lệnh: `--thieu` liệt kê mọi lời, `--nap` thay tiếng cũ. Sao lưu `voice_clips` trước, và chạy `VACUUM voice_clips` sau khi nạp để kho không phình gấp đôi.
+
+Tiếng buổi giảng và tiếng chữa bài đều xuất 48 kHz, khoảng 80–96 kbps, bỏ ù dưới 90 Hz và hạ âm gió (`soft` trong `web/scripts/dung-giong.py`): bản 32 kbps trước đây nghe rè trên loa điện thoại.
+
 ### Trước khi đưa bản có migration 0007–0011 lên
 
 - Migration chỉ thêm bảng và cột; đã chạy thử trên bản sao dữ liệu máy phát triển, số lớp, học sinh và bài nộp không đổi. Vẫn nên tạo nhánh Neon để có đường lùi.
