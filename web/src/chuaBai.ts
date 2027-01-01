@@ -71,7 +71,7 @@ export function hintMarks(state: HintState | null | undefined): { hinted: number
 }
 
 /** Một bước của cô trong bài: đi tới câu `at` (hoặc đứng yên), chỉ vào đó và nói một lời ngắn. */
-export interface Step { say: string; at: number | null; pose: Pose; /** Lời chung, câu hỏi nào cũng giống nhau (`brief`). */ chung?: string }
+export interface Step { say: string; at: number | null; pose: Pose; /** Lời chung, câu hỏi nào cũng giống nhau (`brief`). */ chung?: string; /** Nói xong lời này thì đợi em bấm "Tiếp". */ cho?: boolean }
 export interface Lesson {
   /** Đổi `id` là cô bắt đầu lại từ bước đầu. */
   id: string;
@@ -88,6 +88,27 @@ export interface Lesson {
 }
 
 const talk = (says: string[]) => says.flatMap(sentencesOf);
+
+/** Lời mở sang phần khác: nghỉ trước lời này cho em kịp nghĩ. */
+const TURN = /^(Ý \d+:|Em thử tự hỏi:|Trong bài viết:|Câu trả lời cần)/;
+/**
+ * Lời giải nói từng ý một, xong một ý thì cô đợi em. Trả những lời mà cô dừng sau khi nói. Câu dẫn đầu tiên và lời bị cắt
+ * giữa chừng (hết bằng dấu phẩy) thì nói liền; câu hỏi thì luôn dừng; còn lại không quá hai lời một lượt.
+ */
+export function stopsOf(says: string[]): boolean[] {
+  let run = 0;
+  let ended = false;
+  return says.map((say, i) => {
+    const next = says[i + 1];
+    if (next === undefined || i === 0 || /^Câu trả lời cần đủ/.test(say)) return false;
+    run += 1;
+    ended ||= say.startsWith("Vậy em cần nêu:");
+    if (!/[.?!…][”)"]*$|[”)]$/.test(say)) return false;
+    const stop = say.endsWith("?") || ended || run > 1 || TURN.test(next) || (next.startsWith("Vậy em cần nêu:") && !say.startsWith("Trong bài viết:"));
+    if (stop) { run = 0; ended = false; }
+    return stop;
+  });
+}
 
 const MO = "mo";
 /** Lời dặn không nói gì riêng về câu đang chữa: nghe một lần là đủ. */
@@ -134,7 +155,8 @@ export function lessonOf({ r, lan = 0, explain, hint, sentences, isPoem, prompt,
     if (isRight(r)) return { id, steps: [{ say: r.loi_co?.[0]?.loi ?? solvedSay(r), at: null, pose: "khen" }], ring: [], whole: false, read: r.loi_co?.length ? read && ((i, _, giong, huy) => read(i, giong, huy)) : undefined };
     // Bài lưu từ bản trước chưa có `loi_co`.
     if (!r.loi_co?.length) return { id, steps: talk([solvedSay(r)]).map((say) => ({ say, at: ring[0] ?? null, pose: "chi" })), ring, whole: isPoem };
-    const steps = r.loi_co.map((l, i): Step => ({ say: l.loi, at: l.cau, pose: i === 0 ? "hoi" : l.cau === null ? "y" : "chi", chung: i > 0 ? common(l.loi) : r.trang_thai === "da_sua" ? undefined : l.loi }));
+    const stops = stopsOf(r.loi_co.map((l) => l.loi));
+    const steps = r.loi_co.map((l, i): Step => ({ cho: stops[i], say: l.loi, at: l.cau, pose: i === 0 ? "hoi" : l.cau === null ? "y" : "chi", chung: i > 0 ? common(l.loi) : r.trang_thai === "da_sua" ? undefined : l.loi }));
     return { id, steps, ring, whole: isPoem, chuaHieu: !explain?.het ? explain : explain.so > 1 ? { again: () => explain.replay((explain.dang + 1) % explain.so), busy: false, het: true } : undefined, read: read && ((i, _, giong, huy) => read(i, giong, huy)) };
   }
   const aloud: Lesson["read"] = read && ((_, loi, giong, huy) => read(loi, giong, huy));

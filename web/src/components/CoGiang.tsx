@@ -102,6 +102,8 @@ export function CoGiang({ box, lesson, onReach, onBack }: { box: RefObject<HTMLE
   const [walking, setWalking] = useState(false);
   const [loud, setLoud] = useState(wantsVoice);
   const [done, setDone] = useState("");
+  /** Lời vừa nói xong mà cô đang đợi em bấm "Tiếp". */
+  const [rest, setRest] = useState("");
   /** Lượt chữa mà cô đã nói xong và về thanh bên. */
   const [home, setHome] = useState("");
   const body = useRef<HTMLDivElement>(null);
@@ -145,7 +147,7 @@ export function CoGiang({ box, lesson, onReach, onBack }: { box: RefObject<HTMLE
     const ro = new ResizeObserver(place);
     ro.observe(host);
     return () => ro.disconnect();
-  }, [box, mounted, here, goal, out, wide, words, done, loud, waiting, lesson.chuaHieu?.busy]);
+  }, [box, mounted, here, goal, out, wide, words, done, rest, loud, waiting, lesson.chuaHieu?.busy]);
   useEffect(() => {
     const host = box.current;
     return () => { delete host?.dataset.co; };
@@ -241,6 +243,7 @@ export function CoGiang({ box, lesson, onReach, onBack }: { box: RefObject<HTMLE
       void clip(k + 1);
       say({ id: here, loi: words, beat: c?.beat ?? quietBeat(words), url: c?.url }, () => {
         if (k >= last) setDone(here);
+        else if (latest.current.steps[k]?.cho) setRest(here);
         else pause = setTimeout(() => alive && setAt({ id, k: k + 1, run }), 250);
       });
     });
@@ -281,7 +284,7 @@ export function CoGiang({ box, lesson, onReach, onBack }: { box: RefObject<HTMLE
                   <button type="button" onClick={again}><Icon as={RefreshCw} />Nói lại</button>
                   {lesson.chuaHieu && <button type="button" disabled={lesson.chuaHieu.busy} onClick={lesson.chuaHieu.again}>{lesson.chuaHieu.busy ? "Đợi chút…" : lesson.chuaHieu.het ? "Cách khác" : "Chưa hiểu"}</button>}
                 </>
-                : k < last && <button type="button" onClick={() => setAt({ id: lesson.id, k: k + 1, run })}>Tiếp<Icon as={ArrowRight} /></button>}
+                : k < last && <button type="button" className={rest === here ? "co-next" : undefined} onClick={() => setAt({ id: lesson.id, k: k + 1, run })}>Tiếp<Icon as={ArrowRight} /></button>}
               {onBack && <button type="button" className="co-back" onClick={onBack}><Icon as={ArrowLeft} />Câu hỏi</button>}
               {sound && <SoundButton sound={sound} />}
             </div>
