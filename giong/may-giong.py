@@ -31,7 +31,7 @@ def read(loi, giong):
     voiced = a[np.abs(a) > 0.01]
     a = np.clip(a * (0.11 / (np.sqrt((voiced**2).mean()) if len(voiced) else 1)), -0.98, 0.98)
     out = io.BytesIO()
-    sf.write(out, a[::2], SR // 2, format="MP3")
+    sf.write(out, a, SR, format="MP3")
     return out.getvalue()
 
 

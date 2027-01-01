@@ -48,7 +48,7 @@ for n, x in enumerate(todo, 1):
             break
     r, a, heard = best
     tmp = o.ra / f"{x['khoa']}.tmp"
-    sf.write(tmp, a[::2], dung.SR // 2, format="MP3")
+    sf.write(tmp, a, dung.SR, format="MP3")
     tmp.rename(tmp.with_suffix(".mp3"))
     giay += len(a) / dung.SR
     if r < 0.95:

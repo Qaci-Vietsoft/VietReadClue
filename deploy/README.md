@@ -79,7 +79,7 @@ unset PROXY_SECRET
 
 ## Bản đang chạy (v0.5.1, 2027-01-01)
 
-- Giao diện: https://readclue.pages.dev (dựng từ thẻ `v0.5.1`)
+- Giao diện: https://readclue.pages.dev (dựng từ `main` ngày 2027-01-01: thẻ `v0.5.1` thêm thanh bên gọn và tiếng cô thu lại)
 - Máy chủ: ảnh `ghcr.io/qaci-vietsoft/readclue-server:v0.5.1`, https://readclue-server.nicedesert-9bd6a937.malaysiawest.azurecontainerapps.io (chỉ `/api/health` gọi thẳng được: đã bật khoá cổng web)
 - Secret của container app: `database-url`, `reviewer-key`, `attempt-secret` (`READCLUE_ATTEMPT_SECRET`), `proxy-secret` (`READCLUE_PROXY_SECRET`, cùng giá trị với secret `PROXY_SECRET` của Pages, cả production và preview).
 - `--min-replicas 0`: máy ngủ khi không ai dùng, lần mở đầu chờ khoảng 10–20 giây.
@@ -112,6 +112,8 @@ uvx --from huggingface_hub python web/scripts/kho-giang.py tai    # máy mới, 
 uvx --from huggingface_hub python web/scripts/kho-giang.py day    # sau khi sửa kịch bản hay thu lại; commit kèm web/giang.rev
 ```
 
+Bản thu gốc chưa nén (flac 48 kHz, cả buổi giảng lẫn phần chữa bài) ở `goc/co-may-2027-01-01.zip` trong kho đó: muốn đổi kiểu xuất thì làm từ đây, khỏi thu lại.
+
 Kéo bản gỡ tiếng này về thì git xoá các tệp `.m4a` cũ trên máy: chạy `tai` là có lại.
 
 ### Thu tiếng cô cho phần chữa bài
@@ -123,6 +125,10 @@ cargo run --bin thu-tieng -- --thieu /tmp/tieng.json --ca-nhap     # bỏ --ca-n
 /tmp/vieneu/bin/python ../giong/thu-san.py /tmp/tieng.json /tmp/tieng   # khoảng 1,4 giây một lời trên Apple M5; nhiều thì chạy trên Kaggle
 cargo run --bin thu-tieng -- --nap /tmp/tieng --ca-nhap
 ```
+
+Đổi kiểu tiếng thì thêm `--lai` vào cả hai lệnh: `--thieu` liệt kê mọi lời, `--nap` thay tiếng cũ. Sao lưu `voice_clips` trước, và chạy `VACUUM voice_clips` sau khi nạp để kho không phình gấp đôi.
+
+Tiếng buổi giảng và tiếng chữa bài đều xuất 48 kHz, khoảng 80–96 kbps, bỏ ù dưới 90 Hz và hạ âm gió (`soft` trong `web/scripts/dung-giong.py`): bản 32 kbps trước đây nghe rè trên loa điện thoại.
 
 ### Trước khi đưa bản có migration 0007–0011 lên
 
