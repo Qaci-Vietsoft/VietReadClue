@@ -225,7 +225,7 @@ export function BankCard({ exam: e, hideReason = false }: { exam: BankExam; hide
           {last && <span className="done-note good">Đã làm {formatPoints(last.diem)}/{formatPoints(last.tong)}</span>}
         </p>
         <p className="bank-source">{sourceLine(e)}{isOldProgram(e) && " · Chương trình cũ"}</p>
-        {/* Barem AI chỉ mang nhãn "GV đã duyệt" khi đề đã mở; trước đó đề chưa có hướng dẫn chấm. */}
+        {/* Đáp án AI chỉ mang nhãn "đã duyệt" khi đề đã mở; trước đó đề chưa có hướng dẫn chấm. */}
         <p className="bank-answer">
           {e.dap_an_loai === "ai_soan_da_duyet" && !doable
             ? "Chưa có hướng dẫn chấm"

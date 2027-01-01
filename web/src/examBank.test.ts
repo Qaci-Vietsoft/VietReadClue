@@ -21,8 +21,8 @@ describe("nhãn kho đề (design mục 8)", () => {
     expect(answerLabel("tham_khao", "HOCMAI", "ngan")).toBe("Đáp án tham khảo · HOCMAI");
     expect(answerLabel("tham_khao", "HOCMAI", "day")).toBe("Đáp án tham khảo (nguồn: HOCMAI)");
     expect(answerLabel("tham_khao", null)).toBe("Đáp án tham khảo");
-    expect(answerLabel("ai_soan_da_duyet", null, "ngan")).toBe("Barem AI soạn, GV đã duyệt");
-    expect(answerLabel("ai_soan_da_duyet", null, "day")).toBe("Barem do AI soạn, giáo viên đã duyệt");
+    expect(answerLabel("ai_soan_da_duyet", null, "ngan")).toBe("Đáp án AI soạn, đã duyệt");
+    expect(answerLabel("ai_soan_da_duyet", null, "day")).toBe("Đáp án do AI soạn, ReadClue đã duyệt");
     for (const f of ["ngan", "day"] as const) {
       expect(answerLabel("tham_khao", "Sở", f)).not.toMatch(/chính thức/i);
       expect(answerLabel("ai_soan_da_duyet", null, f)).not.toMatch(/chính thức/i);

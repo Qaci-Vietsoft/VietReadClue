@@ -89,7 +89,7 @@ describe("luyện theo dạng", () => {
     expect(host.querySelector("article.reader")!.textContent).toContain("Tiếng ve như sợi chỉ xanh kéo dài.");
     await typeAnswer("So sánh");
     await click(button("Nộp câu này"));
-    expect(host.querySelector(".type-guide")!.textContent).toContain("Barem do AI soạn, giáo viên đã duyệt");
+    expect(host.querySelector(".type-guide")!.textContent).toContain("Đáp án do AI soạn, ReadClue đã duyệt");
 
     // Kho chỉ có 2 câu: hết lượt là hết câu thật, không có nút luyện tiếp.
     await click(button("Xem tổng kết"));

@@ -84,7 +84,7 @@ unset PROXY_SECRET
 - Secret của container app: `database-url`, `reviewer-key`, `attempt-secret` (`READCLUE_ATTEMPT_SECRET`), `proxy-secret` (`READCLUE_PROXY_SECRET`, cùng giá trị với secret `PROXY_SECRET` của Pages, cả production và preview).
 - `--min-replicas 0`: máy ngủ khi không ai dùng, lần mở đầu chờ khoảng 10–20 giây.
 - AI chấm cho học sinh đang tắt (`READCLUE_AI_GRADING` chưa đặt, chờ T24 đạt 85%): trả lời ngắn chấm theo từ khoá, gợi ý bậc 2 dùng gợi ý soạn sẵn.
-- Dữ liệu Neon (Postgres 18, sao lưu bằng image `postgres:18`): 27 bài thư viện với 70 câu đã duyệt, 101 đề thật (văn bản quyền "chưa rõ" nên chỉ hiện thẻ thông tin), 590 lời giải của cô do chủ dự án duyệt ngày 2027-01-01. Học sinh nghe được 124 lời của 62 câu đã duyệt; lời còn lại mở khi câu của nó được duyệt. 80 lời chưa nạp vì câu hỏi chưa có trên Neon. Bảng `voice_clips` có tiếng cho 4.943 lời chữa bài, tính cả câu chờ duyệt.
+- Dữ liệu Neon (Postgres 18, sao lưu bằng image `postgres:18`): 27 bài thư viện với 70 câu đã duyệt, 248 đề thật: 12 đề làm được (bài đọc đã hết thời hạn bảo hộ, chủ dự án duyệt ngày 2027-01-01), 236 đề chỉ hiện thẻ thông tin; 49 đề tự soạn còn là nháp, 590 lời giải của cô do chủ dự án duyệt ngày 2027-01-01. Học sinh nghe được 124 lời của 62 câu đã duyệt; lời còn lại mở khi câu của nó được duyệt. 80 lời chưa nạp vì câu hỏi chưa có trên Neon. Bảng `voice_clips` có tiếng cho 4.943 lời chữa bài, tính cả câu chờ duyệt.
 - `READCLUE_VERSION` đặt cứng trên container app: đổi ảnh thì đặt lại cùng lúc (`--set-env-vars READCLUE_VERSION=<commit>`), nếu không `/api/health` báo số cũ.
 - Sáu bài Ngữ văn 7 đã có trong repo nhưng chưa mở: chờ duyệt câu hỏi, nạp lên Neon rồi mới thêm vào `LESSONS`.
 
