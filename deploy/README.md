@@ -101,6 +101,16 @@ unset PROXY_SECRET
 2. Từ máy có `corpus/private/giai-thich/` (không có trong repo): `seed ../corpus/private/giai-thich --check`, rồi chạy lại không có `--check` với `DATABASE_URL` của Neon. Chạy lại bao nhiêu lần cũng được, không đè lên lời đã có người duyệt.
 3. Giáo viên duyệt ở `/duyet`, thẻ **Lời giải của cô**. Lời chưa duyệt thì học sinh không nghe được. Lời soạn cho câu nào thì câu ấy cũng phải được duyệt.
 
+### Thu tiếng cô cho phần chữa bài
+
+Trang thật không có máy đọc: cô chỉ nói được những lời đã thu sẵn trong bảng `voice_clips`, lời khác chỉ hiện chữ. Duyệt thêm câu, sửa đáp án hay lời giải thì chạy lại, chỉ phần còn thiếu được thu. Chạy trong `server/`, `DATABASE_URL` là Neon:
+
+```sh
+cargo run --bin thu-tieng -- --thieu /tmp/tieng.json --ca-nhap     # bỏ --ca-nhap nếu chỉ thu câu đã duyệt
+/tmp/vieneu/bin/python ../giong/thu-san.py /tmp/tieng.json /tmp/tieng   # khoảng 1,4 giây một lời trên Apple M5
+cargo run --bin thu-tieng -- --nap /tmp/tieng --ca-nhap
+```
+
 ### Trước khi đưa bản có migration 0007–0011 lên
 
 - Migration chỉ thêm bảng và cột; đã chạy thử trên bản sao dữ liệu máy phát triển, số lớp, học sinh và bài nộp không đổi. Vẫn nên tạo nhánh Neon để có đường lùi.

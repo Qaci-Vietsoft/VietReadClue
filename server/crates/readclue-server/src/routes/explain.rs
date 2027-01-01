@@ -19,7 +19,7 @@ const MAX_ADDED: usize = 6;
 const MAX_EVER: usize = 20;
 const TIMEOUT: Duration = Duration::from_secs(15);
 
-fn facts<'a>(p: &PassageRow, q: &'a QuestionRow, sentences: &'a [Sentence]) -> Facts<'a> {
+pub(super) fn facts<'a>(p: &PassageRow, q: &'a QuestionRow, sentences: &'a [Sentence]) -> Facts<'a> {
     let mut points = q.rubric();
     if q.kind == "mcq" {
         let right = q.choices.as_ref().zip(q.answer_index).and_then(|(c, i)| c.get(i as usize)?.as_str().map(String::from));

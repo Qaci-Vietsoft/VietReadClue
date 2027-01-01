@@ -306,7 +306,7 @@ fn full_items(q: &QuestionRow, st: &QuestionState) -> Value {
 }
 
 /// Các ý để đọc thành lời. Ý đếm số lượng ("Ghi đúng hai từ ngữ") là lời dặn người chấm: đã có lời giải thì bỏ.
-fn spoken_points(q: &QuestionRow) -> Vec<String> {
+pub(super) fn spoken_points(q: &QuestionRow) -> Vec<String> {
     if q.kind == "mcq" {
         return Vec::new();
     }
@@ -353,7 +353,6 @@ pub(super) async fn settled_question(state: &AppState, headers: &HeaderMap, id: 
 /// Đọc thành tiếng một lời cô: lời giải của câu đã chốt theo số thứ tự, hoặc lời gợi ý của câu chờ sửa. Chữ gửi lên chỉ
 /// được đọc khi trùng lời soạn sẵn trong kho, nên không đọc được chữ bất kỳ.
 pub(super) async fn read_aloud(State(state): State<AppState>, Path(id): Path<Uuid>, headers: HeaderMap, Json(input): Json<ReadIn>) -> Result<Response, ApiError> {
-    let voice = state.tutor.voice.as_ref().ok_or_else(|| ApiError::unavailable("Máy chủ chưa bật giọng nói."))?;
     let (q, p, attempt, _) = settled_question(&state, &headers, id, input.lan_lam.as_deref()).await?;
     let st = attempt.question(q.id).expect("đã kiểm câu có trong lần làm");
     let loi = match (input.doan, input.loi) {
@@ -362,5 +361,5 @@ pub(super) async fn read_aloud(State(state): State<AppState>, Path(id): Path<Uui
         _ => None,
     };
     let loi = loi.ok_or_else(|| ApiError::not_found("Không có lời này."))?;
-    tutor::mp3_kept(&state, voice, &input.giong, &loi).await
+    tutor::mp3_kept(&state, &input.giong, &loi).await
 }

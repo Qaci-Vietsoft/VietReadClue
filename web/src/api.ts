@@ -170,6 +170,8 @@ export interface Health {
   /** Học sinh hỏi được cô ảo (`READCLUE_TUTOR`); `voice`: máy đọc và máy nghe đang bật. */
   tutor?: boolean;
   voice?: boolean;
+  /** Cô đọc được lời chữa bài: có máy đọc hoặc đã thu sẵn tiếng. */
+  doc_loi_chua?: boolean;
 }
 
 export interface TeacherAsk {

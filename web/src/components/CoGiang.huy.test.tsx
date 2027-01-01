@@ -5,7 +5,7 @@ import { expect, it, vi } from "vitest";
 import type { Lesson } from "../chuaBai";
 import { CoGiang } from "./CoGiang";
 
-vi.mock("../serverStatus", () => ({ useServerStatus: () => ({ voice: true }) }));
+vi.mock("../serverStatus", () => ({ useServerStatus: () => ({ readsAloud: true }) }));
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 function Bai({ lesson }: { lesson: Lesson }) {
