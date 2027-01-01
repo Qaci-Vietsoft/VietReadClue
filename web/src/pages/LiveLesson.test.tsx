@@ -17,6 +17,8 @@ import { LiveLesson } from "./LiveLesson";
 
 /** Kịch bản không nằm trong repo công khai (`.gitignore`): máy có kịch bản thì kiểm đủ, CI thì bỏ qua các bài kiểm cần tới nó. */
 const HAVE = existsSync("public/giang/banh-troi-nuoc/bai.json");
+/** Tiếng chỉ tải về lúc dựng web (`scripts/kho-giang.py tai`); `deploy/build-pages.sh` kiểm đủ tệp. */
+const CLIPS = existsSync("public/giang/banh-troi-nuoc/bac-nu/chao.m4a");
 const read = (f: string) => JSON.parse(readFileSync(`public/giang/banh-troi-nuoc/${f}`, "utf8"));
 const lesson: Lesson = HAVE ? read("bai.json") : { buoc: [], cau: [] };
 const beats: Beats = read("bac-nu/nhip.json");
@@ -43,7 +45,7 @@ describe.skipIf(!HAVE)("kịch bản và tiếng nói", () => {
     for (const s of lines) {
       expect(beat[s.id]?.dai, s.id).toBeGreaterThan(0.8);
       expect(beat[s.id].chu, `${s.id}: sửa chữ thì phải dựng lại tiếng`).toBe(stamp(s.loi));
-      expect(statSync(`public/giang/${slug}/bac-nu/${s.id}.m4a`).size).toBeGreaterThan(1000);
+      if (CLIPS) expect(statSync(`public/giang/${slug}/bac-nu/${s.id}.m4a`).size).toBeGreaterThan(1000);
     }
   });
   it.each(LESSONS.map((l) => l.slug))("%s: bấm câu nào cô cũng có lời đáp, thu hẹp còn đúng một câu dùng được, có câu hỏi và gợi ý", (slug) => {

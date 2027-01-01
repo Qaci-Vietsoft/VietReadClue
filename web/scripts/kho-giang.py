@@ -31,6 +31,14 @@ def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def same(p, f):
+    """Tệp trên máy có đúng là tệp `f` ở kho không. Tệp nhỏ thì kho chỉ cho mã kiểu git."""
+    if f.lfs:
+        return f.lfs.sha256 == sha(p)
+    data = p.read_bytes()
+    return f.blob_id == hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
 def local():
     return {f"giang/{p.relative_to(GIANG)}": p for pat in ("*/*/*.m4a", "*/bai.json") for p in GIANG.glob(pat)}
 
@@ -78,8 +86,8 @@ def push():
         sys.exit("Kho đang công khai. Chuyển sang riêng tư rồi chạy lại: kịch bản không được để lộ.")
     files = local() | {f"giai-thich/{p.name}": p for p in EXPLAIN.glob("*.json")}
     done = api.create_commit(repo, [CommitOperationAdd(k, p) for k, p in sorted(files.items())], commit_message=f"{len(files)} tệp", repo_type="dataset")
-    there = {f.rfilename: (f.lfs.sha256 if f.lfs else None, f.size) for f in api.repo_info(repo, repo_type="dataset", revision=done.oid, files_metadata=True).siblings}
-    wrong = [k for k, p in files.items() if k not in there or there[k][1] != p.stat().st_size or there[k][0] not in (None, sha(p))]
+    there = {f.rfilename: f for f in api.repo_info(repo, repo_type="dataset", revision=done.oid, files_metadata=True).siblings}
+    wrong = [k for k, p in files.items() if k not in there or not same(p, there[k])]
     if wrong:
         sys.exit(f"Đẩy lên rồi mà {len(wrong)} tệp không khớp, ví dụ: {wrong[:5]}. Chưa ghi web/giang.rev.")
     REV.write_text(done.oid + "\n")
