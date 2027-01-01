@@ -83,3 +83,17 @@ it("câu em làm đúng thì cô chỉ khen một lời từ thanh bên, không 
   expect(of({ trang_thai: "bo_sua" }).steps).toHaveLength(3);
   expect(of({ trang_thai: "da_sua", score: 0.5 }).steps).toHaveLength(3);
 });
+
+it("ngoặc đóng đi liền câu trước, không thành một lời riêng", () => {
+  // Cùng ví dụ với `tach_loi_giong_het_web` ở máy chủ: lệch nhau thì tiếng thu sẵn không khớp lời.
+  const same: [string, string[]][] = [
+    ["Một câu. Hai câu? Ba!", ["Một câu.", "Hai câu?", "Ba!"]],
+    ["“Theo em …, vì trong bài có chi tiết …. Nếu là em, em sẽ …”.", ["“Theo em …, vì trong bài có chi tiết ….", "Nếu là em, em sẽ …”."]],
+    ["Vì sao?! Em nghĩ xem", ["Vì sao?!", "Em nghĩ xem"]],
+    ["Ai nói “không?” vậy", ["Ai nói “không?”", "vậy"]],
+    ["Vì sao gọi là “bà?”. Em nghĩ xem.", ["Vì sao gọi là “bà?”.", "Em nghĩ xem."]],
+    ["\n .Dòng một\nDòng hai", [".", "Dòng một", "Dòng hai"]],
+    ["", []],
+  ];
+  for (const [text, want] of same) expect(sentencesOf(text)).toEqual(want);
+});

@@ -133,8 +133,8 @@ export function lineAt(starts: number[] | undefined, t: number): number {
   return i;
 }
 
-/** Tách lời nói thành từng câu để làm phụ đề. */
-export const sentencesOf = (loi: string) => loi.match(/[^.!?\n]+[.!?]*/g)?.map((s) => s.trim()).filter(Boolean) ?? [];
+/** Tách lời nói thành từng câu để làm phụ đề. Ngoặc đóng đi liền câu trước nó. */
+export const sentencesOf = (loi: string) => loi.match(/[^.!?\n]+(?:[.!?]+[”’)]*)*/g)?.map((s) => s.trim()).filter(Boolean) ?? [];
 
 /** Phần câu hỏi trong lời cô, để giữ trên ô viết khi cô đã nói sang gợi ý. */
 export const questionOf = (loi: string) => sentencesOf(loi).filter((s) => s.endsWith("?")).join(" ");

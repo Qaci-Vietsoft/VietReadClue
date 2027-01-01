@@ -157,10 +157,11 @@ fn say_by_say(text: &str) -> Vec<String> {
     let (mut out, mut cur, mut ended) = (Vec::new(), String::new(), false);
     for c in text.chars() {
         let end = matches!(c, '.' | '!' | '?');
-        if c == '\n' || ended && !end {
+        let closes = ended && matches!(c, '”' | '’' | ')');
+        if c == '\n' || ended && !end && !closes {
             out.push(std::mem::take(&mut cur));
         }
-        ended = end && !cur.is_empty();
+        ended = closes || end && !cur.is_empty();
         if c != '\n' && (!end || ended) {
             cur.push(c);
         }
@@ -274,7 +275,8 @@ mod tests {
             ("Một câu. Hai câu? Ba!", vec!["Một câu.", "Hai câu?", "Ba!"]),
             ("“Theo em …, vì trong bài có chi tiết …. Nếu là em, em sẽ …”.", vec!["“Theo em …, vì trong bài có chi tiết ….", "Nếu là em, em sẽ …”."]),
             ("Vì sao?! Em nghĩ xem", vec!["Vì sao?!", "Em nghĩ xem"]),
-            ("Ai nói “không?” vậy", vec!["Ai nói “không?", "” vậy"]),
+            ("Ai nói “không?” vậy", vec!["Ai nói “không?”", "vậy"]),
+            ("Vì sao gọi là “bà?”. Em nghĩ xem.", vec!["Vì sao gọi là “bà?”.", "Em nghĩ xem."]),
             ("\n .Dòng một\nDòng hai", vec![".", "Dòng một", "Dòng hai"]),
             ("", vec![]),
         ] {
